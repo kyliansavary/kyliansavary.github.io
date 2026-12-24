@@ -33,10 +33,13 @@ body.insertAdjacentHTML('beforeend',`<div id="bar"><div id="barf"></div></div>
 <div id="nav"><button class="nv" id="bo" title="Overview (O)" aria-label="Overview">▦</button><button class="nv" id="bn" title="Speaker notes (N)" aria-label="Speaker notes">✎</button><button class="nv" id="bf" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button><button class="nv" id="br" title="Replay animation (R)" aria-label="Replay">↻</button><button class="nv" id="prev" aria-label="Previous">‹</button><button class="nv" id="next" aria-label="Next">›</button></div>
 <div id="notes"></div><div id="ov"><h2>All slides</h2><div id="ovg"></div></div>
 <div id="toast">→ next · ← back · N notes · O overview · F fullscreen · R replay</div>`);
-stage.insertAdjacentHTML('beforeend',`<a href="${meta.back||'../../#maneuvers'}" id="lib-back">← All lessons</a>`);
+stage.insertAdjacentHTML('beforeend',`<a href="${meta.back||'../../#maneuvers'}" id="lib-back" aria-label="All lessons">←<span> All lessons</span></a>`);
 setTimeout(()=>{const t=$('#toast');if(t)t.style.opacity=0},4200);
 
-function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`}
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`translate(${(innerWidth-1920*s)/2}px,${(innerHeight-1080*s)/2}px) scale(${s})`;
+  /* the back link shrinks with the slide: on small touch screens move it to the empty band above or beside the slide */
+  const b=$('#lib-back'),top=(innerHeight-1080*s)/2,left=(innerWidth-1920*s)/2,m=s<.75&&matchMedia('(pointer:coarse)').matches?(top>=60?'above':left>=56?'beside':''):'';
+  const home=m?body:stage;if(b.parentNode!==home)m?body.prepend(b):stage.appendChild(b);b.className=m;b.style.setProperty('--tap',`${Math.max(0,(44/s-42)/2)}px`)}
 addEventListener('resize',fit);fit();
 
 /* ---------- ambient: slow clouds + stars ---------- */
@@ -139,7 +142,7 @@ function next(){const s=slides[cur],h=steps(s).filter(e=>!e.classList.contains('
   if(cur<total-1)show(cur+1,1)}
 function prev(){if(cur>0)show(cur-1,-1,true)}
 function replay(){const n=cur;cur=-1;slides[n].classList.remove('on');show(n,1)}
-addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key;if(k==='Enter'&&e.target.id==='lib-back')return;
   if(['ArrowRight','ArrowDown',' ','PageDown','Enter'].includes(k)){e.preventDefault();next()}
   else if(['ArrowLeft','ArrowUp','PageUp','Backspace'].includes(k)){e.preventDefault();prev()}
   else if(k==='Home')show(0,-1);else if(k==='End')show(total-1,1,true);
