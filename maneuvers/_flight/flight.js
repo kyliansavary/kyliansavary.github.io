@@ -122,7 +122,7 @@ function show(n,dir=1,allSteps=false){
   n=Math.max(0,Math.min(total-1,n));if(n===cur&&!allSteps)return;
   stopAll();const old=slides[cur],nw=slides[n];
   if(old&&old!==nw){old.classList.remove('tin','back');old.classList.add('tout');if(dir<0)old.classList.add('back');
-    const o=old;setTimeout(()=>{o.classList.remove('on','tout','back')},560)}
+    const o=old;setTimeout(()=>{if(slides[cur]!==o)o.classList.remove('on','tout','back')},560)}
   $$('.b,.step',nw).forEach(e=>e.classList.remove('vis','past'));
   if(allSteps)steps(nw).forEach(e=>e.classList.add('vis'));
   nw.classList.remove('tout');nw.classList.add('on','tin');nw.classList.toggle('back',dir<0);
