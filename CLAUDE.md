@@ -20,3 +20,4 @@ Act as a senior website designer and editor.
 3. Look for what a removal leaves behind (roadmaps, references, notes, counts) and fix it in the same edit.
 4. Test in a browser, publish, then compare the live files with `main`. Say something is live only after that check.
 5. Send a short receipt in plain words: what changed, slides before and after, and the link. Admit mistakes and anything not checked.
+6. The owner asked, as a standing instruction (Dec 24, 2026), to "swarm everything, every time" for the best result. For each request, run agents in parallel: for example one per lesson, plus separate reviewers for facts and sources, leftovers from removed slides, and how the slides look. One session merges and publishes. A one-line fix has nothing to split, so just make it and check it.
