@@ -16,7 +16,7 @@
    'form'    to: a form address. lesson, slide, title and link are added to it; or place them yourself with
              {lesson} {slide} {title} {link}, which is what a Google Form pre-filled link needs.
    'github'  to: '' (opens a new issue on REPO; the reader needs a GitHub account). */
-const REPORT = { type: '', to: '' };
+const REPORT = { type: 'form', to: 'https://docs.google.com/forms/d/e/1FAIpQLSePBGg2Kvpdl799CyhDaZ-gbdoefvW8XCUZ7pxoOokKwdNjwg/viewform?usp=pp_url&entry.280932519={lesson}&entry.1938937369={slide}%20-%20{title}' };
 const REPO = 'kyliansavary/kyliansavary.github.io';
 
 const SRC = document.currentScript.src, ROOT = new URL('../../', SRC).href;
