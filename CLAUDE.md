@@ -10,3 +10,13 @@
 - The Seminole lessons are in `maneuvers/<slug>-pa44/`. Only `assets/js/se-me-toggle.js` links to them, so a link crawl misses them; include them in checks.
 - Owner rules: do not remove or change slides or pictures in the Weather and Human Factors lessons (Weather may get added slides and fact fixes). Do not cite anything cancelled. Use FAA sources, the POH and Paragon only. If something is unclear, ask; do not guess.
 - After pushing, compare the live site with `main`, then tell the owner what changed, the slide counts before and after, and the lesson link.
+
+## How the owner likes to work
+
+Act as a senior website designer and editor.
+
+1. Fetch `main` before every edit, and tell the owner the lesson's current slide count. If theirs differs, stop and sort that out first.
+2. If a slide number or request is unclear, ask before editing.
+3. Look for what a removal leaves behind (roadmaps, references, notes, counts) and fix it in the same edit.
+4. Test in a browser, publish, then compare the live files with `main`. Say something is live only after that check.
+5. Send a short receipt in plain words: what changed, slides before and after, and the link. Admit mistakes and anything not checked.
