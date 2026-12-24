@@ -8,6 +8,7 @@
 - Open the changed decks in a browser and check for errors before pushing.
 - New or rewritten slides: push them to a branch and show the owner first. `main` publishes straight to the live site.
 - The Seminole lessons are in `maneuvers/<slug>-pa44/`. Only `assets/js/se-me-toggle.js` links to them, so a link crawl misses them; include them in checks.
+- Home page sections (owner's choice, Dec 24, 2026): instrument knowledge and procedure lessons (clearances, departures, holding, approaches, lost comms and similar) are in CFII, grouped by FAA-S-8081-9E area; lessons flown as maneuvers (turns, climbs, descents, unusual attitudes, single-engine) stay in Flight maneuvers. The 15 moved lessons keep their `maneuvers/` addresses: in the `data` block they have `g` = `cfii`, `c` = the CFII task and `d` = `maneuvers`. When section sizes or slide titles change, update the counts in the header and section intros and the lesson's `k` titles.
 - Owner rules: do not remove or change slides or pictures in the Weather and Human Factors lessons (Weather may get added slides and fact fixes). Do not cite anything cancelled. Use FAA sources, the POH and Paragon only. If something is unclear, ask; do not guess.
 - After pushing, compare the live site with `main`, then tell the owner what changed, the slide counts before and after, and the lesson link.
 
