@@ -296,7 +296,7 @@ S.push({title:'14 CFR is filed by title, chapter, subchapter, part and section',
 }});
 
 /* ===== 7 PART 1 DEFINITIONS (14 CFR 1.1) ===== */
-S.push({title:'Part 1 defines the words every other part uses', part:'14 CFR', tag:TJ, from:'part1', call:'1.1', src:'14 CFR 1.1 General definitions (Aircraft, Airplane, Large aircraft, Small aircraft, Night, Pilot in command, Flight time, Operational control, Extended over-water operation); PHAK FAA-H-8083-25C p. 3-1; AIM 10-2-2b (p. 10-2-9)', html:()=>`
+S.push({title:'Part 1 defines the words every other part uses', part:'14 CFR', tag:TJ, from:'part1', call:'1.1', src:'14 CFR 1.1 General definitions (Aircraft, Airplane, Large aircraft, Small aircraft, Night, Pilot in command, Flight time, Operational control, Extended over-water operation); PHAK FAA-H-8083-25C p. 3-1; AIM 10-2-2b (p. 10-2-11)', html:()=>`
   <h2 class="t sm in">Part 1 defines the words every other part uses</h2>
   <p class="lead in d1" style="font-size:26px;margin-bottom:16px">14 CFR part 1 is <b>Definitions and Abbreviations</b>. § 1.1 opens: “As used in this chapter, unless the context requires otherwise:”</p>
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
@@ -506,7 +506,7 @@ S.push({title:'Preserve the wreckage and the records until the NTSB takes custod
   </div></div>`});
 
 /* ===== 18 AFTER THE EVENT (830.15) ===== */
-S.push({title:'After the call: the written report is due within 10 days of an accident', part:'49 CFR 830', tag:TJ, from:'tl830', call:'830.15', src:'49 CFR 830.15(a)–(c), Reports and statements to be filed; AIM 7-7-2d–e (p. 7-7-2)', html:()=>`
+S.push({title:'After the call: the written report is due within 10 days of an accident', part:'49 CFR 830', tag:TJ, from:'tl830', call:'830.15', src:'49 CFR 830.15(a)–(c), Reports and statements to be filed; AIM 7-7-2d–e (pp. 7-7-2–7-7-3)', html:()=>`
   <h2 class="t sm in">After the call: the written report is due within 10 days of an accident</h2>
   <div class="fig in d1" style="flex:0 0 250px">${svg('0 0 1700 250',`
    <path d="M100 120H1600" stroke="#3b4b44" stroke-width="8"/><path class="gr0" d="M100 120H1600" stroke="#d0a85c" stroke-width="8"/>
@@ -648,7 +648,7 @@ S.push({title:'The AIM explains procedures; it is not regulatory', part:'Publica
 }});
 
 /* ===== 30 CHARTS ===== */
-S.push({title:'Charts and the Chart Supplement are reissued every 56 days', part:'Publications', tag:TJ, from:'charts', call:'9-1-5', kind:'gn', src:'AIM 5-1-1d (p. 5-1-1); AIM 9-1-3, 9-1-5a and 9-1-5d (pp. 9-1-1–9-1-10); PHAK pp. 1-12–1-13 (NOTAMs)', html:()=>`
+S.push({title:'Charts and the Chart Supplement are reissued every 56 days', part:'Publications', tag:TJ, from:'charts', call:'9-1-5', kind:'gn', src:'AIM 5-1-1d (p. 5-1-2); AIM 9-1-3, 9-1-5a and 9-1-5d (pp. 9-1-1–9-1-10); PHAK pp. 1-12–1-13 (NOTAMs)', html:()=>`
   <h2 class="t sm in">Charts and the Chart Supplement are reissued every 56 days</h2>
   <div class="row"><div class="col" style="flex:0 0 1000px;gap:14px">
    ${pts(['<b>Sectional and Terminal Area Charts:</b> revised every 56 days (AIM 9-1-5a).','<b>Chart Supplement:</b> a series of flight information publications issued by FAA every 56 days (AIM 9-1-5d).','<b>Between editions:</b> NOTAMs carry time-critical changes (PHAK p. 1-12); Safety Alerts and Charting Notices are listed on the FAA AIS website (AIM 9-1-3).'],'sm')}

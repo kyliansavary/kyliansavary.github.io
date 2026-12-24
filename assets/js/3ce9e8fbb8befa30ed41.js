@@ -414,7 +414,7 @@ const AS={A:['Class A','18,000 ft MSL up to and including FL600 over the 48 stat
  V:['Federal airways','Victor airways are Class E from 1,200 ft AGL up to but not including 18,000 ft MSL, and normally 4 NM either side of the centerline. Jet routes and Q- and T-routes are designated here too.','#e9eef3'],
  G:['Class G','Not designated by Part 71. It is whatever isn\'t designated as controlled. IFR is legal there without a clearance: 91.173 requires a flight plan and clearance only in controlled airspace.','#9a6430']};
 S.push({id:'p71',title:'Part 71: airspace and airways',part:'14 CFR Part 71',fx:'warp',scene:['cruise','dusk',.45],el:'1',
-src:'14 CFR 71.1 (incorporation by reference of FAA Order JO 7400.11M, dated July 30, 2026, effective September 15, 2026) · AIM 3-2-6, 5-3-4 · Chart Supplement SE (Page Fld airspace)',
+src:'14 CFR 71.1 (incorporation by reference of FAA Order JO 7400.11M, dated July 30, 2026, effective September 15, 2026) · AIM 3-2-6, 5-3-4, 5-3-5 · Chart Supplement SE (Page Fld airspace)',
 html:()=>`<h2 class="t sm">Part 71: <span class="c">who owns</span> the sky</h2>
 <div class="row" style="gap:40px"><div class="col" style="width:640px;gap:14px">
  <div class="card in d1"><h3 class="c">Purpose and content</h3><p>Designates Class A, B, C, D and E airspace, air traffic service routes (Victor and jet airways, Q- and T-routes) and reporting points. The actual boundaries live in <b class="w">FAA Order JO 7400.11</b>, incorporated by reference.</p></div>
@@ -439,7 +439,7 @@ notes:`Part 71 purpose: it designates controlled airspace (Classes A through E),
 General content: 71.1 incorporates FAA Order JO 7400.11 by reference. That order holds the legal descriptions of every Class A to E area, airway and reporting point.
 Availability: Part 71 on eCFR; the order as a free PDF on faa.gov. Method of revision: the order is re-adopted every year effective September 15 (7400.11M, dated July 30, 2026, is current). Individual changes during the year are Federal Register rulemakings, and the charts pick them up on the next cycle.
 Local tie-in: the Chart Supplement says Page Field is Class D 1200–0300Z‡ and Class G at other times. After the tower closes, the surface area is Class G.
-Airway dimensions (AIM 3-2-6, 5-3-4): Victor airways are Class E from 1,200 ft AGL to but not including 18,000 ft MSL, normally 4 NM either side of centerline.`});
+Airway dimensions (AIM 3-2-6, 5-3-4, 5-3-5): Victor airways are Class E from 1,200 ft AGL to but not including 18,000 ft MSL, normally 4 NM either side of centerline.`});
 
 /* ---------- 91.167 / 91.169 planner ---------- */
 S.push({id:'p91fuel',title:'91.167 and 91.169: fuel and alternates',part:'14 CFR Part 91',fx:'pan',scene:['cruise','imc',.5],el:'1',
@@ -917,7 +917,7 @@ S.push(chartSlide({id:'sid',title:'SID anatomy: CSHEL EIGHT',part:'SIDs and STAR
  hots:[{t:'Title, computer code, date',r:[24,20,314,66],d:'CSHEL EIGHT DEPARTURE (RNAV). Computer code CSHEL8.CSHEL is what you file. 26022 is the date code: 2026, day 22, the cycle of its last change.'},
   {t:'Top altitude',r:[28,68,164,114],d:'Top altitude 2000. Under “climb via”, this is the altitude you stop at until ATC clears you higher.'},
   {t:'Frequencies',r:[494,72,612,190],d:'Fort Myers departure 126.8 (★ = part-time), Miami Center 134.75 overnight, ATIS, clearance delivery and ground.'},
-  {t:'Equipment and performance',r:[402,206,614,249],d:'RNAV 1 with DME/DME/IRU or GPS, and radar required. Your GNX 375 meets the GPS side: POH § 1.21 (p. 1-12) lists RNAV 1 as an approved navigation specification, with Part 91 operators authorized per AC 90-100A CHG 2.',c:pub('AIM 5-1-6')},
+  {t:'Equipment and performance',r:[402,206,614,249],d:'RNAV 1 with DME/DME/IRU or GPS, and radar required. Your GNX 375 meets the GPS side: POH § 1.21 (p. 1-12) lists RNAV 1 as an approved navigation specification, with Part 91 operators authorized per AC 90-100A CHG 2.',c:pub('AIM 5-2-9')},
   {t:'Notes',r:[414,278,572,326],d:'<b class="r">Jet aircraft only.</b> So you, in a Pilot 100i, can\'t file it or accept it. The TOLLZ transition is only for Naples and Marco Island departures.'},
   {t:'Leg data',r:[455,383,518,442],d:'From LOJUF to LENDS: 16000 is the minimum en route altitude, *2300 the MOCA, 068° the course, (159) the distance in NM.'},
   {t:'Transitions',r:[55,798,306,900],d:'Six transitions (CAMJO, JAMIZ, JAWJA, LENDS, TOLLZ, VIYAP), each with the computer code you file: CSHEL8.LENDS, for example. On the plan view they branch off at PULEC (TOLLZ, and LENDS via LOJUF) and JINOS (the other four).'},
