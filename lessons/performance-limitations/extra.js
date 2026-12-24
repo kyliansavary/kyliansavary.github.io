@@ -45,7 +45,7 @@ function stop(el){el.addEventListener('keydown',function(e){e.stopPropagation();
   set('30,29.82,33');
 })();
 
-/* ---------- weight and balance calculator: N123G basic empty weight, POH stations only ---------- */
+/* ---------- weight and balance calculator: sample airplane basic empty weight, POH stations only ---------- */
 (function(){
   var root=document.getElementById('wbcalc');if(!root)return;
   var BEW=1626.2,BARM=87.33,FR=80.5,RR=118.1,FU=95.0;
@@ -57,7 +57,7 @@ function stop(el){el.addEventListener('keydown',function(e){e.stopPropagation();
     '<div class="fld"><label>Rear seat (118.1) <b class="v3"></b></label><input type="range" min="0" max="300" step="5" value="160" class="i3" aria-label="Rear seat weight"></div>'+
     '<div class="fld"><label>Fuel (95.0) <b class="v4"></b></label><input type="range" min="0" max="48" step="1" value="48" class="i4" aria-label="Fuel in gallons"></div>'+
     '<div class="fld"><label>Fuel burned <b class="v5"></b></label><input type="range" min="0" max="40" step="1" value="12" class="i5" aria-label="Fuel burned in gallons"></div>'+
-    '<p class="figcap">N123G basic empty weight 1,626.2 lb at 87.33 in (for a real flight, use the current W&amp;B record of the airplane you fly). 8 lb start, taxi and run-up at 95.0 (POH Fig. 6-9).</p>'+
+    '<p class="figcap">Sample airplane: basic empty weight 1,626.2 lb at 87.33 in (for a real flight, use the current W&amp;B record of the airplane you fly). 8 lb start, taxi and run-up at 95.0 (POH Fig. 6-9).</p>'+
    '</div>'+
    '<div class="out" style="flex-direction:row;gap:20px">'+
     '<div style="flex:1;min-width:0"><table class="tb sm"><tr><th>Phase</th><th>lb</th><th>CG in</th><th>fwd · aft</th><th></th></tr><tbody class="rows"></tbody></table><div class="msg" style="margin-top:12px;font-size:19px"></div></div>'+
