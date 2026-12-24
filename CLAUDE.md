@@ -33,6 +33,8 @@ On Dec 24, 2026 the owner uploaded these and asked that they always be cross-che
 - Garmin G3X Touch Pilot's Guide for Certified Aircraft, 190-02472-00 Rev. B.
 - Garmin G5 Pilot's Guide for Certified Aircraft, with the GFC 500, 190-01112-12 Rev. G.
 
+Also use, as the owner asked (Dec 24, 2026): the current Aeronautical Information Manual, Basic, effective December 24, 2026, at https://www.faa.gov/air_traffic/publications/atpubs/aim_html/. The Pilot/Controller Glossary (Basic) and JO 7110.65CC have the same effective date. Check for a newer edition or change before relying on them. Printed page numbers moved in this edition; paragraph numbers mostly did not, so cite the paragraph first.
+
 Rules for using them:
 
 - Open the page and quote it; never give an airplane or avionics number from memory. If a document is not in the session, ask the owner to attach it.

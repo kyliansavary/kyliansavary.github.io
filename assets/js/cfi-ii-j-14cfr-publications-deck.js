@@ -636,7 +636,7 @@ S.push({title:'Only a current POH may be used; the training manual is no substit
   </div>`});
 
 /* ===== 29 AIM ===== */
-S.push({title:'The AIM explains procedures; it is not regulatory', part:'Publications', tag:TJ, from:'aim', call:'AIM', kind:'gd', src:'AIM (Basic 2/20/25 with Change 3, 7/9/26): Flight Information Publication Policy d, table of contents, Pilot/Controller Glossary; PHAK pp. 1-9–1-10', html:()=>{
+S.push({title:'The AIM explains procedures; it is not regulatory', part:'Publications', tag:TJ, from:'aim', call:'AIM', kind:'gd', src:'AIM (Basic, 12/24/26): Flight Information Publication Policy d, table of contents, Pilot/Controller Glossary; PHAK pp. 1-9–1-10', html:()=>{
   const C=['Air Navigation','Aeronautical Lighting and Other Airport Visual Aids','Airspace','Air Traffic Control','Air Traffic Procedures','Emergency Procedures','Safety of Flight','Medical Facts for Pilots','Aeronautical Charts and Related Publications','Helicopter Operations','Unmanned Aircraft Systems (UAS)'];
   return `<h2 class="t sm in">The AIM explains procedures; it is not regulatory</h2>
   <div class="row" style="gap:30px"><div class="col" style="flex:0 0 720px;gap:14px">
