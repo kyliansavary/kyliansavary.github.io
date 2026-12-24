@@ -21,7 +21,7 @@
 
   var css = document.createElement('style');
   css.textContent = '.acsw{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:14px 0 18px;font:600 15px/1.2 system-ui,sans-serif}' +
-    '.acsw span{opacity:.8}.acsw button{font:inherit;padding:8px 14px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.7}' +
+    '.acsw span{opacity:.8}.acsw button{font:inherit;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;opacity:.7}' +
     '.acsw button[aria-pressed=true]{opacity:1;background:rgba(127,127,127,.18)}' +
     '.me-tag{font-size:.85em;opacity:.8}';
   document.head.appendChild(css);

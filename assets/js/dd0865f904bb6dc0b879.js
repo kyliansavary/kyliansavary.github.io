@@ -88,7 +88,7 @@ G.set={
 (function(){
 const stage=$('#stage'),vp=$('#vp'),fxl=$('#fx');
 document.body.insertAdjacentHTML('afterbegin',GDEF);
-let cur=-1,curEl=null,kill=[],busy=false;
+let cur=-1,curEl=null,kill=[],pend=null;
 function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${k})`;stage.style.left=((innerWidth-1920*k)/2)+'px';stage.style.top=((innerHeight-1080*k)/2)+'px'}
 addEventListener('resize',fit);fit();
 function ctx(){return{every:(ms,f)=>{const i=setInterval(f,ms);kill.push(()=>clearInterval(i));return i},after:(ms,f)=>{const i=setTimeout(f,ms);kill.push(()=>clearTimeout(i));return i},
@@ -100,15 +100,18 @@ function chrome(sl,i){let h='';
   if(i>0)h+=`<div class="pg"><span>PG</span><b>${String(i+1).padStart(2,'0')}</b><span>/${S.length}</span></div>`;return h}
 function build(i){const sl=S[i],el=document.createElement('section');el.className='s '+(sl.cls||'');el.setAttribute('aria-label',`Slide ${i+1}: ${sl.title||''}`);el.innerHTML=chrome(sl,i)+sl.html();return el}
 function notes(i){const sl=S[i],n=sl.notes||'',box=$('#notes');box.innerHTML=`<h4>Speaker notes · slide ${i+1}: ${esc(sl.title||'')}</h4>`+(n?n.split(/\n+/).filter(x=>x.trim()).map(p=>`<p>${esc(p)}</p>`).join(''):'<p class="dim">No notes on this slide.</p>')}
-function go(n,dir){n=Math.max(0,Math.min(S.length-1,n));if(n===cur||busy)return;dir=dir||(n>cur?1:-1);
+function go(n,dir,again){n=Math.max(0,Math.min(S.length-1,n));if(n===cur&&!again)return;if(pend)pend(true);dir=dir||(n>cur?1:-1);
   kill.forEach(f=>{try{f()}catch(e){}});kill=[];
   const old=curEl,el=build(n);stage.appendChild(el);
-  const fx=RMo||!old?'none':(dir<0?'back':(S[n].fx||'pan'));cur=n;curEl=el;busy=!!old;
+  const fx=RMo||!old||again?'none':(dir<0?'back':(S[n].fx||'pan'));cur=n;curEl=el;
   try{if(location.hash!=='#s'+(n+1))history.replaceState(null,'','#s'+(n+1))}catch(e){}
   $('#barf').style.width=((n+1)/S.length*100)+'%';notes(n);markOv();
-  transit(old,el,fx,()=>{if(old&&old.parentNode)old.remove();busy=false});
+  // pend is the transition under way; pend(true) ends it now, so a quick press is never lost
+  const done=now=>{if(pend!==done)return;pend=null;if(now===true){GroundKit.settle([old,el,stage]);fxl.innerHTML=''}if(old)old.remove()};pend=done;
+  transit(old,el,fx,done);
   try{dispatchEvent(new CustomEvent('deck:go',{detail:{n,fx,sl:S[n],el}}))}catch(e){}
-  if(S[n].init){try{S[n].init(el,ctx())}catch(e){console.error('init',n+1,e)}}}
+  if(S[n].init){try{S[n].init(el,ctx())}catch(e){console.error('init',n+1,e)}}
+  kit.moved()}
 const E='cubic-bezier(.65,0,.25,1)';
 function transit(a,b,fx,done){
   if(fx==='none'){done();return}
@@ -147,20 +150,12 @@ function transit(a,b,fx,done){
 const ovg=$('#ovg');
 function buildOv(){ovg.innerHTML=S.map((s,i)=>`<button data-i="${i}"><span class="n">${i+1} · ${esc(s.part||'')}</span><span class="h">${esc(s.title||'')}</span></button>`).join('')}
 function markOv(){$$('button',ovg).forEach((b,i)=>b.classList.toggle('cur',i===cur))}
-ovg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('#ov').classList.remove('on');go(+b.dataset.i)});
-const tog=id=>$('#'+id).classList.toggle('on');
-function full(){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen()}catch(e){}}
-addEventListener('keydown',e=>{if(e.target.matches('input,textarea,select')){if(e.key==='Escape')e.target.blur();else if(!['ArrowRight','ArrowLeft'].includes(e.key)||e.target.type!=='range')return;else return}
-  const k=e.key;if(['ArrowRight','PageDown',' '].includes(k)||(k==='Enter'&&!e.target.matches('button'))){e.preventDefault();go(cur+1)}
-  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
-  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
-  else if(k==='n'||k==='N')tog('notes');else if(k==='o'||k==='O'||k==='g'||k==='G')tog('ov');else if(k==='f'||k==='F')full();
-  else if(k==='Escape'){$('#ov').classList.remove('on');$('#notes').classList.remove('on')}});
-$('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);$('#bn').onclick=()=>tog('notes');$('#bo').onclick=()=>tog('ov');$('#bf').onclick=full;
-let tX=null;vp.addEventListener('touchstart',e=>{tX=e.touches[0].clientX},{passive:true});
-vp.addEventListener('touchend',e=>{if(tX==null)return;const d=e.changedTouches[0].clientX-tX;if(Math.abs(d)>70&&!e.target.closest('input,button,.drag'))go(cur+(d<0?1:-1));tX=null});
-window.DECK={go,cur:()=>cur,start(){buildOv();const m=/^#s(\d+)$/.exec(location.hash);go(m?(+m[1]-1):0);setTimeout(()=>$('#toast').style.opacity=0,5500)}};
-addEventListener('hashchange',()=>{const m=/^#s(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==cur)go(+m[1]-1)});
+ovg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kit.overview(false);go(+b.dataset.i)});
+/* keys, buttons, swipes, slide links and window.__lesson: ground-kit.js */
+const kit=GroundKit.deck({engine:'high-altitude',total:()=>S.length,cur:()=>cur,go,busy:()=>!!pend,replay:()=>go(cur,1,true),
+  title:i=>S[i].title,notes:i=>{const sl=S[i];return GroundKit.paras(sl.notes||'')},el:i=>i===cur?curEl:null,
+  noSwipe:'input,select,textarea,.drag'});
+window.DECK={go,cur:()=>cur,start(){buildOv();kit.start()}};
 })();
 const goto=title=>{const i=S.findIndex(s=>s.title===title||s.id===title);if(i>=0)DECK.go(i)};
 
@@ -641,7 +636,7 @@ html:()=>`<h2 class="t sm">Fit the mask to the <span class="c">altitude</span></
 <div class="row"><div class="col" style="width:560px">${slider('kh','Cabin altitude','10000','40000','500','20000',' ft')}<div class="col" id="kl" style="gap:10px"></div></div>
  <div class="col grow"><div class="grid2">${card('Fit and seal','Masks and system must be compatible. Trim beards and mustaches; check the seal on the ground (PHAK 7-38).')}${card('Keep it clean','Wash with mild soap and water, rinse with clear water; inspect mask and tubing for tears, cracks, deterioration (PHAK 7-37, 7-38).')}</div>
  <div class="fig" style="flex:1"><canvas id="kcv"></canvas></div></div></div>`,
-init(el,k){const sl=$('#kh',el);const up=()=>{const h=+sl.value;setT($('#khv',el),fA(h)+' ft');$('#kl',el).innerHTML=MSK.map(m=>{const ok=h<=m[2];return `<div class="card" style="padding:12px 18px;opacity:${ok?1:.35};border-color:${ok?m[3]:'#ff4545'}"><h3 style="font-size:22px;color:${ok?m[3]:'#ff4545'}">${ok?'✓':'✕'} ${m[0]} <span class="dim mono" style="font-size:16px">${m[4]}</span></h3><p style="font-size:17px">${m[1]}</p></div>`}).join('')};k.on(sl,'input',up);up();
+init(el,k){const sl=$('#kh',el);const up=()=>{const h=+sl.value;setT($('#khv',el),fA(h)+' ft');$('#kl',el).innerHTML=MSK.map(m=>{const ok=h<=m[2];return `<div class="card" style="padding:12px 18px;border:${ok?'1px solid '+m[3]:'2px dashed #ff4545'}"><h3 style="font-size:22px;color:${ok?m[3]:'#ff4545'}">${ok?'✓':'✕'} ${m[0]} <span class="dim mono" style="font-size:16px">${m[4]}</span></h3><p style="font-size:17px">${m[1]}</p></div>`}).join('')};k.on(sl,'input',up);up();
   const c=$('#kcv',el),g=c.getContext('2d');let W,H;const rs=()=>{W=c.width=c.clientWidth;H=c.height=c.clientHeight};rs();
   k.raf(t=>{const h=+sl.value;g.clearRect(0,0,W,H);const x0=60,x1=W-20,Y=H/2,X=a=>x0+(a-10000)/30000*(x1-x0);
     MSK.forEach((m,i)=>{const y=40+i*(H-80)/(MSK.length-1);g.strokeStyle=m[3];g.lineWidth=12;g.lineCap='round';g.beginPath();g.moveTo(X(10000),y);g.lineTo(X(m[2]),y);g.stroke();g.fillStyle=m[3];g.font='700 15px B612';g.textAlign='left';g.fillText(m[0],X(10000),y-14)});

@@ -7,6 +7,9 @@
    TYPE    Barlow Condensed (titles) · Barlow (body) · B612 Mono (cockpit data)
    STAGE   fixed 1920x1080, scaled to the window
    ===================================================================== */
+/* B612 Mono draws ',' '(' ')' '[' ']' in a full-width cell: '20, 000' and square-looking brackets. Take those five from Barlow. */
+@font-face{font-family:"B612 Mono";font-weight:400;font-display:swap;src:url(../../fonts/files/acc3a2d8937d9686.woff2) format("woff2");unicode-range:U+28-29,U+2C,U+5B,U+5D}
+@font-face{font-family:"B612 Mono";font-weight:700;font-display:swap;src:url(../../fonts/files/c68ac8cdeebfefc5.woff2) format("woff2");unicode-range:U+28-29,U+2C,U+5B,U+5D}
 :root{
   --bg:#03060c;--sky0:#060a13;--sky1:#0b1424;--sky2:#11203a;--line:#1c2a44;--glass:rgba(14,22,38,.72);
   --ink:#eef2f8;--ink2:#c6cfdd;--dim:#8592a8;--faint:#4a5670;
@@ -25,7 +28,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* frame chrome */
 #hud{position:absolute;left:0;right:0;top:0;height:78px;z-index:4;display:flex;align-items:center;gap:18px;padding:0 165px 0 250px;
   font:500 19px/1 "B612 Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
-#hud .nm{color:var(--cy)}
+#hud .nm{color:var(--cy)}#hud .ac{text-transform:none}x-c{text-transform:none}
 #hud>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}#hud .nm{flex:0 3 auto}#hud>.codes{flex:0 0 auto;overflow:visible}
 #hud .codes{display:flex;gap:8px;margin-left:auto}
 #hud .codes span{border:1px solid var(--line);padding:6px 9px;border-radius:4px;color:var(--ink2);font-size:16px;letter-spacing:.08em}
@@ -97,7 +100,7 @@ table.t{border-collapse:separate;border-spacing:0;width:100%;font-size:26px;back
 table.t th{font:600 17px/1.2 "B612 Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);text-align:left;padding:18px 22px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.02)}
 table.t td{padding:16px 22px;border-bottom:1px solid rgba(28,42,68,.6);color:var(--ink2);line-height:1.3;vertical-align:top}
 table.t tr:last-child td{border-bottom:0}
-table.t td.n{font:700 30px/1.1 "B612 Mono",monospace;color:var(--gr);white-space:nowrap}
+table.t td.n{font:700 32px/1.1 Barlow,sans-serif;font-variant-numeric:tabular-nums;color:var(--gr);white-space:nowrap}
 table.t td.k{color:var(--ink);font-weight:600}
 /* ACS element chips */
 .el{display:flex;gap:20px;align-items:flex-start;padding:16px 0;border-bottom:1px solid rgba(28,42,68,.7)}
@@ -121,7 +124,7 @@ table.t td.k{color:var(--ink);font-weight:600}
 figure.fig{margin:0;display:flex;flex-direction:column;gap:12px;min-height:0;flex:1}
 figure.fig .im{flex:0 1 auto;max-height:100%;min-height:0;background:#f7f6f1;border-radius:12px;padding:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 60px rgba(0,0,0,.45)}
 figure.fig img{max-width:100%;max-height:100%;object-fit:contain;display:block}
-figure.fig figcaption{font:500 19px/1.35 "B612 Mono",monospace;color:var(--dim);letter-spacing:.02em}
+figure.fig figcaption{font:500 21px/1.3 Barlow,sans-serif;font-variant-numeric:tabular-nums;color:var(--dim);letter-spacing:.02em}
 figure.fig figcaption b{color:var(--wh);font-weight:600}
 /* drawings */
 .draw-box{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center}
@@ -147,15 +150,15 @@ use.acft{color:var(--wh)}
 .q .qq{font-size:30px;line-height:1.32;color:var(--ink)}
 .q .qq::before{content:"Q";font:700 22px/1 "B612 Mono",monospace;color:#001018;background:var(--cy);padding:6px 10px;border-radius:4px;margin-right:16px;vertical-align:4px}
 .q .qa{margin-top:16px;font-size:26px;line-height:1.38;color:var(--gr);padding-left:52px}
-.q .qa .qs{color:var(--dim);font-size:20px;display:block;margin-top:6px;font-family:"B612 Mono",monospace}
+.q .qa .qs{color:var(--dim);font-size:21px;display:block;margin-top:6px;font-variant-numeric:tabular-nums}
 /* source line */
-.s>.src{position:absolute!important;left:110px;right:530px;bottom:18px;font:500 15px/1.2 "B612 Mono",monospace;color:var(--dim);letter-spacing:.02em}
+.s>.src{position:absolute!important;left:110px;right:530px;bottom:18px;font:500 18px/1.2 Barlow,sans-serif;font-variant-numeric:tabular-nums;color:var(--dim);letter-spacing:.01em}
 .s>.src b{color:var(--ink2);font-weight:600;margin-right:6px;letter-spacing:.14em}
 /* title slide */
 .s.title{justify-content:center}
-.s.title .sub{font:600 26px/1.3 "B612 Mono",monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--cy);margin-top:26px}
-.s.title .codes{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}
-.s.title .codes span{font:600 22px/1 "B612 Mono",monospace;padding:12px 16px;border:1px solid var(--line);border-radius:6px;background:var(--glass);color:var(--ink2)}
+.s.title .sub{font:600 26px/1.3 "B612 Mono",monospace;letter-spacing:.05em;text-transform:uppercase;color:var(--cy);margin-top:26px;max-width:868px;text-wrap:balance}
+.s.title .codes{display:flex;gap:10px;margin-top:34px;flex-wrap:wrap}
+.s.title .codes span{font:600 19px/1 "B612 Mono",monospace;padding:12px 11px;border:1px solid var(--line);border-radius:6px;background:var(--glass);color:var(--ink2)}
 .s.title .codes span b{color:var(--gr)}
 .s.section{justify-content:center}
 .s.section .num{font:700 220px/.8 "Barlow Condensed",sans-serif;color:transparent;-webkit-text-stroke:2px var(--line)}
@@ -194,27 +197,69 @@ use.acft{color:var(--wh)}
 @keyframes climb-inb{from{opacity:0;transform:translateY(-100%)}to{opacity:1;transform:none}}
 @keyframes climb-outb{to{opacity:0;transform:translateY(30%)}}
 /* controls */
-#nav{position:fixed;right:18px;bottom:18px;display:flex;gap:8px;z-index:30;opacity:.35;transition:opacity .3s}
-#nav:hover{opacity:1}
-.nv{width:48px;height:48px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(10,16,28,.8);color:#fff;font-size:20px;display:grid;place-items:center}
+#nav{position:fixed;right:18px;bottom:max(8px,calc((66px - var(--nb,48px))/2));display:flex;gap:8px;z-index:30;opacity:.7;transition:opacity .3s}
+body.nav-idle #nav{opacity:.35}
+#nav:hover,#nav:focus-within,body.nav-more #nav,body.nav-idle #nav:focus-within{opacity:1}
+.nv{width:var(--nb,48px);height:var(--nb,48px);padding:0;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(10,16,28,.8);color:#fff;font-size:20px;display:grid;place-items:center;touch-action:manipulation}
 .nv:hover{background:rgba(42,216,240,.2)}
-#notes{position:fixed;left:0;right:0;bottom:0;max-height:38vh;overflow:auto;background:rgba(6,10,19,.96);border-top:1px solid var(--line);
-  padding:22px 34px 70px;font:18px/1.55 Barlow,sans-serif;color:var(--ink2);z-index:25;transform:translateY(105%);transition:transform .35s}
-#notes.open{transform:none}
-#notes h4{margin:0 0 8px;font:600 13px/1 "B612 Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--cy)}
+.nv:focus-visible,#notes .cl:focus-visible,#ov .cl:focus-visible,#ovg button:focus-visible,#lib-back:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+#prev,#next{font-size:28px;line-height:1}
+#bm{display:none}
+/* touch, upright: the row sits in the empty band under the slide */
+body.nav-under #nav{left:0;right:0;bottom:12px;justify-content:center;flex-wrap:wrap;gap:6px}
+/* touch, sideways: a column in the right margin; the rest is behind the ⋯ button */
+body.nav-side #nav{right:5px;bottom:8px;flex-direction:column;gap:6px;align-items:flex-end}
+body.nav-side #bm{display:grid}
+body.nav-side #bo,body.nav-side #bf,body.nav-side #br,body.nav-side #nav .lt-q{display:none}
+body.nav-side.nav-more #bo,body.nav-side.nav-more #bf,body.nav-side.nav-more #br,body.nav-side.nav-more #nav .lt-q{display:grid;position:absolute;right:56px;bottom:108px;background:#0a101c}
+body.nav-side.nav-more #bf{right:110px}body.nav-side.nav-more #br{right:164px}body.nav-side.nav-more #nav .lt-q{right:218px}
+/* panels */
+.ph{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ph .cl{flex:0 0 auto;width:44px;height:44px;padding:0;border-radius:12px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.06);color:#fff;font:400 28px/1 Barlow,sans-serif}
+.ph .cl:hover{background:rgba(42,216,240,.2)}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:calc(38vh + 40px);display:flex;flex-direction:column;background:rgba(6,10,19,.96);border-top:1px solid var(--line);
+  padding:10px 34px 74px;font:18px/1.55 Barlow,sans-serif;color:var(--ink2);z-index:25;transform:translateY(105%);visibility:hidden;transition:transform .35s,visibility 0s .35s}
+#notes.open{transform:none;visibility:visible;transition:transform .35s}
+#notes:focus{outline:none}
+#notesb{overflow:auto;min-height:0}
+#notes h4{margin:0;font:600 13px/1 "B612 Mono",monospace;letter-spacing:.18em;text-transform:uppercase;color:var(--cy)}
 #notes p{margin:0 0 10px;max-width:1100px}
-#ov{position:fixed;inset:0;background:rgba(3,6,12,.97);z-index:40;display:none;overflow:auto;padding:70px 60px}
+body.nav-side #notes{max-height:62vh;padding:6px 64px 8px 20px}
+body.nav-under #notes{padding:8px 18px 74px}
+#ov{position:fixed;inset:0;background:rgba(3,6,12,.97);z-index:40;display:none;overflow:auto;padding:0 60px 60px}
 #ov.open{display:block}
-#ov h2{font-size:40px;margin:0 0 26px}
+#ov .ph{position:sticky;top:0;z-index:1;padding:22px 0 16px;background:#03060c}
+#ov h2{font-size:40px;margin:0}
 #ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
 #ovg button{text-align:left;background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:14px 16px;color:var(--ink2);font-size:16px;line-height:1.3;min-height:92px}
 #ovg button i{display:block;font:600 12px/1 "B612 Mono",monospace;font-style:normal;color:var(--cy);letter-spacing:.12em;margin-bottom:8px}
 #ovg button.cur{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy)}
+@media (max-width:700px),(max-height:480px){#ov{padding:0 16px 24px}#ov .ph{padding:10px 0}#ov h2{font-size:28px}#ovg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
 #toast{pointer-events:none;position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:rgba(10,16,28,.9);border:1px solid var(--line);color:var(--ink2);
-  padding:10px 18px;border-radius:999px;font:14px "B612 Mono",monospace;z-index:35;transition:opacity .6s}
+  padding:10px 18px;border-radius:999px;font:500 15px/1.3 Barlow,sans-serif;width:max-content;z-index:35;transition:opacity .6s;text-align:center;max-width:92vw}
+body.nav-under #toast{bottom:auto;top:62px}@media (min-width:700px){body.nav-under #toast{top:12px}}
 #lib-back{position:absolute;left:28px;top:19px;z-index:50;font:600 20px/1 system-ui,sans-serif;color:#fff;background:rgba(10,14,22,.72);padding:10px 14px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.25)}
 /* small screens: a finger-sized target (flight.js sets the class and --tap) */
 #lib-back::after{content:"";position:absolute;inset:calc(-1*var(--tap,0px))}
 #lib-back.above,#lib-back.beside{position:fixed;left:8px;top:8px;z-index:35;display:flex;align-items:center;justify-content:center;gap:.3em;height:44px;box-sizing:border-box;padding:0 16px;font-size:16px}
 #lib-back.beside{left:6px;width:44px;padding:0;font-size:20px}#lib-back.beside span{display:none}#lib-back.above::after,#lib-back.beside::after{content:none}
 @media (prefers-reduced-motion:reduce){.s.tin,.s.tout{animation-duration:.01s!important}.b,.step{transition-duration:.01s}}
+@media (prefers-reduced-motion:reduce){#notes,#notes.open,#nav,#toast,#barf{transition:none}}
+
+/* ---------- print: one slide per page, all steps shown, light background ---------- */
+@media print{
+  @page{size:landscape;margin:8mm}
+  html,body{height:auto!important;overflow:visible!important;background:#fff!important}
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  #vp,#stage{position:static!important;width:auto!important;height:auto!important;overflow:visible!important;transform:none!important;background:none!important}
+  #stage::after,#amb,#hud,#pg,#bar,#nav,#notes,#ov,#toast,#lib-back{display:none!important}
+  .s{display:flex!important;position:relative!important;inset:auto!important;width:1920px;height:1080px;zoom:.505;overflow:hidden;animation:none!important;opacity:1!important;transform:none!important;clip-path:none!important;
+    background:#070d18;filter:invert(1) hue-rotate(180deg);break-after:page;break-inside:avoid;will-change:auto}
+  .s:last-of-type{break-after:auto}
+  .s .im,.s :not(.im)>img,.s .ai>svg{filter:invert(1) hue-rotate(180deg)}
+  /* signs, lights, instruments: flight.js marks slides where the colour is the lesson; those print as on screen */
+  .s.truecolor,.s.truecolor .im,.s.truecolor img,.s.truecolor .ai>svg{filter:none}
+  .s::after{content:attr(data-pg);position:absolute;right:40px;bottom:18px;font:500 18px/1.2 Barlow,sans-serif;color:var(--dim)}
+  .b,.step{opacity:1!important;transform:none!important;transition:none!important}
+  .card{backdrop-filter:none}
+}

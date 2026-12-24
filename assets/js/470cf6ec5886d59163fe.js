@@ -505,12 +505,12 @@ function notes(i){const sl=S[i],n=sl.notes||'',box=document.getElementById('note
   box.innerHTML=`<h4>SPEAKER NOTES · SLIDE ${i+1} · ${esc(sl.title)}</h4>`+(n?n.split(/\n+/).filter(x=>x.trim()).map(p=>`<p>${esc(p)}</p>`).join(''):'<p style="color:#8f9bad">No notes on this slide.</p>')}
 const bar=document.getElementById('bar');
 SEC.forEach(([m,c],j)=>{const i=document.createElement('i');i.style.setProperty('--f',S.filter(s=>s.sec===j).length);i.style.setProperty('--c',c);i.title=m;bar.appendChild(i)});
-function go(n,dir){
-  n=Math.max(0,Math.min(S.length-1,n));if(n===cur)return;
+function go(n,dir,again){
+  n=Math.max(0,Math.min(S.length-1,n));if(n===cur&&!again)return;
   if(pend){const p=pend;pend=null;p()}
   dir=dir||(n>cur?1:-1);kill.forEach(f=>f());kill=[];
   const old=curEl,el=build(n);stage.appendChild(el);
-  const fx=RM||!old?'none':(dir<0?'back':(S[n].fx||'taxi'));
+  const fx=RM||!old||again?'none':(dir<0?'back':(S[n].fx||'taxi'));
   cur=n;curEl=el;
   try{if(location.hash!=='#s'+(n+1))history.replaceState(null,'','#s'+(n+1))}catch(e){}
   [...bar.children].forEach((b,j)=>{b.classList.toggle('on',j===S[n].sec);b.classList.toggle('past',j<S[n].sec)});
@@ -520,6 +520,7 @@ function go(n,dir){
   transit(old,el,fx,done);
   try{dispatchEvent(new CustomEvent('deck:go',{detail:{n,fx,sl:S[n],el}}))}catch(e){}
   try{setup(el,n,ctx())}catch(e){console.error('setup',n+1,e)}
+  kit.moved();
 }
 const E='cubic-bezier(.65,0,.25,1)';
 function transit(a,b,fx,done){
@@ -558,30 +559,11 @@ const lb=document.getElementById('lb'),lbImg=lb.querySelector('img');lb.addEvent
 const ovg=document.getElementById('ovg');
 function buildOv(){ovg.innerHTML=S.map((s,i)=>`<button data-i="${i}" style="--c:${s.cls?CC[s.cls]:SEC[s.sec][1]}"><span class="n">${String(i+1).padStart(2,'0')} · ${esc(s.part)}</span><span class="h">${esc(s.title)}</span></button>`).join('')}
 function markOv(){ovg.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('cur',i===cur))}
-ovg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;toggle('ov',false);go(+b.dataset.i)});
-function toggle(id,v){document.getElementById(id).classList.toggle('on',v)}
-function tog(id){document.getElementById(id).classList.toggle('on')}
-function full(){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{});else document.exitFullscreen()}catch(e){}}
-addEventListener('keydown',e=>{
-  if(e.target.matches('input,textarea')){if(e.key==='Escape')e.target.blur();else return}
-  const k=e.key;
-  if(lb.classList.contains('on')&&k==='Escape'){lb.classList.remove('on');return}
-  if(['ArrowRight','PageDown',' '].includes(k)||(k==='Enter'&&!e.target.matches('button,[role=button]'))){e.preventDefault();go(cur+1)}
-  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){e.preventDefault();go(cur-1)}
-  else if(k==='Home')go(0);else if(k==='End')go(S.length-1);
-  else if(k==='n'||k==='N')tog('notes');
-  else if(k==='o'||k==='O'||k==='g'||k==='G')tog('ov');
-  else if(k==='f'||k==='F')full();
-  else if(k==='Escape'){toggle('ov',false);toggle('notes',false);lb.classList.remove('on')}
-});
-document.getElementById('prev').onclick=()=>go(cur-1);
-document.getElementById('next').onclick=()=>go(cur+1);
-document.getElementById('bn').onclick=()=>tog('notes');
-document.getElementById('bo').onclick=()=>tog('ov');
-document.getElementById('bf').onclick=full;
-let tx=null;vp.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
-vp.addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>60)go(cur+(d<0?1:-1));tx=null});
+ovg.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;kit.overview(false);go(+b.dataset.i)});
 addEventListener('pointermove',e=>{const s=document.getElementById('spot');s.style.setProperty('--mx',e.clientX+'px');s.style.setProperty('--my',e.clientY+'px')},{passive:true});
-window.DECK={go,S,start(){buildOv();const m=/^#s(\d+)$/.exec(location.hash);go(m?(+m[1]-1):0);const t=document.getElementById('toast');setTimeout(()=>t.style.opacity=0,5200)}};
-addEventListener('hashchange',()=>{const m=/^#s(\d+)$/.exec(location.hash);if(m&&+m[1]-1!==cur)go(+m[1]-1)});
+/* keys, buttons, swipes, slide links and window.__lesson: ground-kit.js */
+const kit=GroundKit.deck({engine:'airspace',total:()=>S.length,cur:()=>cur,go,busy:()=>!!pend,replay:()=>go(cur,1,true),
+  title:i=>S[i].title,notes:i=>{const sl=S[i];return GroundKit.paras(sl.notes||'')},el:i=>i===cur?curEl:null,
+  esc:()=>{const was=lb.classList.contains('on');lb.classList.remove('on');return was}});
+window.DECK={go,S,start(){buildOv();kit.start()}};
 })();

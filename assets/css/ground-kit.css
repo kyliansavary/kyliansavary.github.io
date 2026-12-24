@@ -1,0 +1,42 @@
+/* Ground kit: the button strip of the ground lessons. Added by assets/js/ground-kit.js after each page's own styles. */
+/* 'body' in front: a few lessons keep their own styles in the body, after this file */
+body #nav{opacity:.7}
+body #nav:hover,body #nav:focus-within{opacity:1}
+#nav .nv{touch-action:manipulation}
+#sndpill[hidden]{display:none}
+#bs{width:auto;padding:0 14px 0 11px;display:flex;align-items:center;gap:8px;font:600 15px/1 Barlow,system-ui,sans-serif;white-space:nowrap}
+#bs i{font-style:normal;display:inline-block;min-width:1.5em}
+#bs[aria-pressed=true] .off,#bs[aria-pressed=false] .on{display:none}
+/* the opening hint sits above the buttons and the source line, and never takes a tap */
+/* B612 draws round brackets almost square, so 61.87(c) reads as 61.87[c]: take them from Barlow, as the flight lessons do */
+@font-face{font-family:"B612";font-weight:400;font-display:swap;src:url(../../fonts/files/acc3a2d8937d9686.woff2) format("woff2");unicode-range:U+28-29}
+@font-face{font-family:"B612";font-weight:700;font-display:swap;src:url(../../fonts/files/c68ac8cdeebfefc5.woff2) format("woff2");unicode-range:U+28-29}
+@font-face{font-family:"B612 Mono";font-weight:400;font-display:swap;src:url(../../fonts/files/acc3a2d8937d9686.woff2) format("woff2");unicode-range:U+28-29,U+2C}
+@font-face{font-family:"B612 Mono";font-weight:700;font-display:swap;src:url(../../fonts/files/c68ac8cdeebfefc5.woff2) format("woff2");unicode-range:U+28-29,U+2C}
+/* the last lines of the notes scroll clear of the buttons */
+body :is(#notes,#notesp){padding-bottom:78px}
+/* a full-size target for the thumb, without a bigger button */
+#lib-back::after{content:"";position:absolute;inset:-7px}
+body #toast,body #help{white-space:normal;bottom:84px;pointer-events:none}
+
+/* narrow: the picture of the speaker is enough, the label stays for screen readers */
+@media (max-width:760px),(max-height:500px){
+  #bs{width:46px;padding:0;justify-content:center}
+  #bs span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+/* phone held sideways: a column in the free space beside the slide, not a row across its bottom */
+@media (max-height:500px) and (orientation:landscape){
+  body #nav{flex-direction:column;right:6px;bottom:8px;gap:4px}
+  #nav .nv{width:44px;min-width:44px;height:44px}
+  #bf{display:none}
+  body :is(#notes,#notesp){padding-bottom:16px;padding-right:64px}
+  /* "All lessons" becomes a round arrow beside the slide instead of covering its first line */
+  #lib-back{left:4px!important;top:6px!important;width:44px;height:44px;padding:0!important;font-size:0!important;display:grid;place-items:center}
+  #lib-back::before{content:"\2190";font:600 20px/1 system-ui,sans-serif}
+}
+
+/* where the buttons lie over the slide, the source line stops before them and wraps; it also sits a little
+   lower to make room for the extra line. --fit is the zoom deck.js gives a slide that had to be shrunk. */
+#stage.nav-over :is(.src,.acs){right:calc(var(--nav-room)/var(--fit,1))!important}
+#stage.nav-over .srcl{right:max(104px,var(--nav-room));bottom:30px;-webkit-line-clamp:3}
+#stage.nav-over .src{margin-bottom:-18px}

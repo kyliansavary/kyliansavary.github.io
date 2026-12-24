@@ -1,5 +1,5 @@
 /* Savary maneuver lessons: shared deck engine. No outside requests.
-   Keys: arrows / space / PageUp / PageDown move, Home/End, N notes, O overview, F fullscreen, R replay animation.
+   Keys, buttons, swipes, slide links and window.__lesson come from assets/js/ground-kit.js, which loads first.
    Components built from markup:
      <div class="fig fp" data-dur="12" data-glyph="top|side" data-steps="#id" [data-loop="0"] [data-pfd="#pfdid"]> <svg>…<path class="route" d=…/> …<g class="cue" data-at=".3">…</g></svg></div>
        An airplane flies the .route path, drawing a magenta trail. Cues appear at their fraction of the route.
@@ -161,7 +161,7 @@ slides.forEach(function(sl){sl._fp.forEach(function(fp){if(fp.pfd){sl._pfd=sl._p
 var total=slides.length,title=document.title;
 slides.forEach(function(sl,i){var pg=document.createElement('div');pg.className='pg';pg.innerHTML='<span>PAGE</span><b>'+('0'+(i+1)).slice(-2)+'/'+('0'+total).slice(-2)+'</b>';sl.appendChild(pg)});
 var barf=document.getElementById('barf'),notes=document.getElementById('notesp'),ov=document.getElementById('ov'),ovg=document.getElementById('ovg');
-slides.forEach(function(sl,i){var b=document.createElement('button');b.innerHTML='<span class="n">'+(i+1)+'</span><span class="h"></span>';b.querySelector('.h').textContent=sl.getAttribute('data-title')||('Slide '+(i+1));b.addEventListener('click',function(){ov.classList.remove('on');go(i)});ovg.appendChild(b)});
+slides.forEach(function(sl,i){var b=document.createElement('button');b.innerHTML='<span class="n">'+(i+1)+'</span><span class="h"></span>';b.querySelector('.h').textContent=sl.getAttribute('data-title')||('Slide '+(i+1));b.addEventListener('click',function(){kit.overview(false);go(i)});ovg.appendChild(b)});
 
 function loop(now){
   var sl=slides[cur];if(!sl)return;
@@ -171,38 +171,30 @@ function loop(now){
 function restart(sl){sl._fp.forEach(function(f){f.start=0});sl._pfd.forEach(function(p){p.start=0});
   if(reduce){sl._fp.forEach(function(f){f.set(1)});return;}
   cancelAnimationFrame(raf);raf=requestAnimationFrame(loop);}
-function go(i,back){
+/* shown: every step of the slide is visible at once (coming back, or opened from a link) */
+function show(i,back,shown){
   if(i<0||i>=total||i===cur)return;var old=slides[cur];
   if(old){old.classList.remove('on','enter','back');old.classList.add('leave');setTimeout(function(){old.classList.remove('leave')},450);}
   cur=i;var sl=slides[i];sl.classList.add('on','enter');if(back)sl.classList.add('back');
   setTimeout(function(){sl.classList.remove('enter')},1100);
-  sl._frags.forEach(function(f){f.classList.toggle('vis',!!back)});
+  sl._frags.forEach(function(f){f.classList.toggle('vis',shown)});
   barf.style.width=((i+1)/total*100)+'%';
   var n=sl.querySelector('.notes');notes.innerHTML='<h4>SPEAKER NOTES · '+(i+1)+'/'+total+'</h4>'+(n?n.innerHTML:'<p class="dim">No notes for this slide.</p>');
   [].slice.call(ovg.children).forEach(function(b,k){b.classList.toggle('cur',k===i)});
   try{if(history.replaceState)history.replaceState(null,'','#'+(i+1))}catch(e){}
-  restart(sl);
+  restart(sl);kit.moved();
 }
-function next(){var sl=slides[cur],h=sl._frags.filter(function(f){return !f.classList.contains('vis')});if(h.length){h[0].classList.add('vis');return}go(cur+1)}
-function prev(){var sl=slides[cur],v=sl._frags.filter(function(f){return f.classList.contains('vis')});if(v.length){v[v.length-1].classList.remove('vis');return}go(cur-1,true)}
-document.addEventListener('keydown',function(e){
-  if(e.target&&(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA'))return;
-  var k=e.key;
-  if(k==='ArrowRight'||k===' '||k==='PageDown'||k==='ArrowDown'){e.preventDefault();next()}
-  else if(k==='ArrowLeft'||k==='PageUp'||k==='ArrowUp'){e.preventDefault();prev()}
-  else if(k==='Home')go(0,true);else if(k==='End')go(total-1);
-  else if(k==='n'||k==='N')notes.classList.toggle('on');
-  else if(k==='o'||k==='O')ov.classList.toggle('on');
-  else if(k==='r'||k==='R')restart(slides[cur]);
-  else if(k==='f'||k==='F'){if(document.fullscreenElement)document.exitFullscreen();else if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen()}
-  else if(k==='Escape'){ov.classList.remove('on');notes.classList.remove('on')}
-});
-var tx=0,ty=0;
-vp.addEventListener('touchstart',function(e){tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
-vp.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)){dx<0?next():prev()}},{passive:true});
-function bind(id,fn){var b=document.getElementById(id);if(b)b.addEventListener('click',fn)}
-bind('bPrev',prev);bind('bNext',next);bind('bNotes',function(){notes.classList.toggle('on')});bind('bOv',function(){ov.classList.toggle('on')});bind('bReplay',function(){restart(slides[cur])});
-bind('ovClose',function(){ov.classList.remove('on')});
+function go(i){show(i,i<cur,true)}
+/* one step of the slide, or on to the next slide with its steps still hidden; false when there is nothing left */
+function step(d){
+  var sl=slides[cur],left=sl._frags.filter(function(f){return f.classList.contains('vis')===(d<0)}),f=d>0?left[0]:left[left.length-1];
+  if(f){f.classList.toggle('vis',d>0);return true}
+  if(d>0&&cur<total-1){show(cur+1,false,false);return true}
+  return false;
+}
+var kit=GroundKit.deck({engine:'ground',total:function(){return total},cur:function(){return cur},go:go,step:step,replay:function(){restart(slides[cur])},notesId:'notesp',
+  title:function(i){return slides[i].getAttribute('data-title')||''},notes:function(i){var n=slides[i].querySelector('.notes');return n?n.innerHTML:''},el:function(i){return slides[i]}});
+document.getElementById('ovClose').addEventListener('click',function(){kit.overview(false)});
 /* ---------- keep every slide inside the frame ----------
    Measures each slide's laid-out content (ignoring animations and transforms). If anything
    would run past the bottom or right edge, the slide's content is zoomed down just enough
@@ -229,13 +221,12 @@ function fitSlide(sl){
   if(maxB>FIT_BOTTOM)k=Math.min(k,(FIT_BOTTOM-FIT_TOP)/(maxB-FIT_TOP));
   if(maxR>FIT_RIGHT)k=Math.min(k,FIT_RIGHT/maxR);
   if(k<1)k=Math.max(.6,Math.floor(k*0.985*1000)/1000);
-  if(k<1){sl.style.zoom=k;sl.setAttribute('data-fit',k)}else sl.removeAttribute('data-fit');
+  sl.style.setProperty('--fit',k);if(k<1){sl.style.zoom=k;sl.setAttribute('data-fit',k)}else sl.removeAttribute('data-fit');
   return {slide:slides.indexOf(sl)+1,title:sl.getAttribute('data-title')||'',bottom:Math.round(maxB),right:Math.round(maxR),zoom:k};
 }
 function fitAll(){window.deckFit=slides.map(fitSlide).filter(function(r){return r.zoom<1})}
 fitAll();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitAll);
 addEventListener('load',fitAll);
-var h=parseInt((location.hash||'').slice(1),10);go(h>0&&h<=total?h-1:0);
-var help=document.getElementById('help');if(help)setTimeout(function(){help.classList.add('off')},4500);
+kit.start();
 })();

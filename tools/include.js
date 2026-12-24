@@ -1,0 +1,28 @@
+#!/usr/bin/env node
+/* Puts the shared script and style lines at the end of every lesson page. Safe to run again:
+   it replaces the lines already there, so raising a number in FILES and re-running gives every page the new version.
+     node tools/include.js            every lesson except Weather and Human Factors
+     node tools/include.js --all      those two as well (only once the owner has agreed)
+     node tools/include.js --check    change nothing, list pages that are not up to date */
+const fs = require('fs'), path = require('path');
+const ROOT = path.join(__dirname, '..'), HOLD = ['lessons/weather', 'lessons/human-factors'];
+const all = process.argv.includes('--all'), check = process.argv.includes('--check');
+/* In load order. To add a shared script to every lesson, put its two lines here. */
+const FILES = [['css/lesson-tools.css', 1], ['js/lesson-tools.js', 1]];
+const LINES = FILES.map(([f, v]) => f.endsWith('.css') ? `<link rel="stylesheet" href="../../assets/${f}?v=${v}">\n` : `<script src="../../assets/${f}?v=${v}"></script>\n`).join('');
+const names = FILES.map(([f]) => 'assets/' + f.replace(/\./g, '\\.')).join('|');
+const OLD = new RegExp(`<link rel="stylesheet" href="[^"]*(?:${names})[^"]*">\\n?|<script src="[^"]*(?:${names})[^"]*"></script>\\n?`, 'g');
+let seen = 0, changed = [];
+for (const folder of ['lessons', 'maneuvers']) for (const slug of fs.readdirSync(path.join(ROOT, folder)).sort()) {
+  const id = folder + '/' + slug, file = path.join(ROOT, id, 'index.html');
+  if (slug[0] === '_' || !fs.existsSync(file) || (HOLD.includes(id) && !all)) continue;
+  seen++;
+  const was = fs.readFileSync(file, 'utf8'), t = was.replace(OLD, ''), first = was.search(OLD);
+  const at = first < 0 ? t.lastIndexOf('</body>') : first; // lines already there keep their place
+  const now = at < 0 ? t.replace(/\n*$/, '\n') + LINES : t.slice(0, at) + (t[at - 1] === '\n' ? '' : '\n') + LINES + t.slice(at);
+  if (now === was) continue;
+  changed.push(id);
+  if (!check) fs.writeFileSync(file, now);
+}
+console.log(`${seen} lesson pages, ${changed.length} ${check ? 'out of date' : 'changed'}` + (changed.length ? ':\n  ' + changed.join('\n  ') : ''));
+if (check && changed.length) process.exit(1);

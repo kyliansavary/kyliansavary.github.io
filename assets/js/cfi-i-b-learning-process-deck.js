@@ -16,7 +16,7 @@ const vp = document.getElementById('vp');
 const fxl = document.getElementById('fx');
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const H = { chrome:null, fx:{}, amb:null, ambFps:8 };
-let cur = -1, curEl = null, kill = [], busy = false;
+let cur = -1, curEl = null, kill = [], pend = null;
 
 function fit(){ const k=Math.min(innerWidth/1920, innerHeight/1080); stage.style.transform=`scale(${k})`; stage.style.left=((innerWidth-1920*k)/2)+'px'; stage.style.top=((innerHeight-1080*k)/2)+'px'; }
 addEventListener('resize', fit); fit();
@@ -42,20 +42,23 @@ function notes(i){
   const box=document.getElementById('notes');
   box.innerHTML = `<h4>Speaker notes · slide ${i+1}: ${esc(sl.title||'')}</h4>` + (n ? n.split(/\n+/).filter(x=>x.trim()).map(p=>`<p>${esc(p)}</p>`).join('') : '<p class="dim">No notes on this slide.</p>');
 }
-function go(n, dir){
-  n=Math.max(0,Math.min(S.length-1,n)); if(n===cur||busy) return;
+function go(n, dir, again){
+  n=Math.max(0,Math.min(S.length-1,n)); if(n===cur&&!again) return; if(pend) pend(true);
   dir = dir || (n>cur?1:-1);
   kill.forEach(f=>{ try{f();}catch(e){} }); kill=[];
   const old=curEl, el=build(n); stage.appendChild(el);
-  const fx = RM||!old ? 'none' : (dir<0 ? 'back' : (S[n].fx||'next'));
-  cur=n; curEl=el; busy=!!old;
+  const fx = RM||!old||again ? 'none' : (dir<0 ? 'back' : (S[n].fx||'next'));
+  cur=n; curEl=el;
   try{ if(location.hash!=='#s'+(n+1)) history.replaceState(null,'','#s'+(n+1)); }catch(e){}
   document.getElementById('barf').style.width=((n+1)/S.length*100)+'%';
   notes(n); markOv();
-  let fin=false; const done=()=>{ if(fin) return; fin=true; if(old&&old.parentNode) old.remove(); busy=false; };
+  // pend is the transition under way; pend(true) ends it now, so a quick press is never lost
+  const done=now=>{ if(pend!==done) return; pend=null; if(now===true){ GroundKit.settle([old,el,stage]); fxl.innerHTML=''; } if(old) old.remove(); };
+  pend=done;
   if(old) setTimeout(done, 2200);
   transit(old,el,fx,done);
   if (S[n].init) { try{ S[n].init(el, ctx()); }catch(e){ console.error('init',n+1,e); } }
+  kit.moved();
 }
 const E='cubic-bezier(.65,0,.25,1)';
 const an=(el,k,o)=>el.animate(k,Object.assign({fill:'forwards',easing:E},o));
@@ -72,31 +75,11 @@ function transit(a,b,fx,done){
 const ovg=document.getElementById('ovg');
 function buildOv(){ ovg.innerHTML=S.map((s,i)=>`<button data-i="${i}"><span class="n">${i+1} · ${esc(s.part||'')}</span><span class="h">${esc(s.title||'')}</span></button>`).join(''); }
 function markOv(){ ovg.querySelectorAll('button').forEach((b,i)=>b.classList.toggle('cur',i===cur)); }
-ovg.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; toggle('ov',false); go(+b.dataset.i); });
-function toggle(id,v){ document.getElementById(id).classList.toggle('on',v); }
-function tog(id){ document.getElementById(id).classList.toggle('on'); }
-function full(){ try{ if(!document.fullscreenElement) document.documentElement.requestFullscreen().catch(()=>{}); else document.exitFullscreen(); }catch(e){} }
-addEventListener('keydown',e=>{
-  const tg = (e.target && e.target.matches) ? e.target : document.body;
-  if(tg.matches('input,textarea,select')) { if(e.key==='Escape') tg.blur(); else return; }
-  const k=e.key;
-  if(['ArrowRight','PageDown',' '].includes(k)||(k==='Enter'&&!tg.matches('button,a,summary,[role=button]'))){ e.preventDefault(); go(cur+1); }
-  else if(['ArrowLeft','PageUp','Backspace'].includes(k)){ e.preventDefault(); go(cur-1); }
-  else if(k==='Home') go(0); else if(k==='End') go(S.length-1);
-  else if(k==='n'||k==='N') tog('notes');
-  else if(k==='o'||k==='O'||k==='g'||k==='G') tog('ov');
-  else if(k==='f'||k==='F') full();
-  else if(k==='Escape'){ toggle('ov',false); toggle('notes',false); }
-});
-document.getElementById('prev').addEventListener('click',()=>go(cur-1));
-document.getElementById('next').addEventListener('click',()=>go(cur+1));
-document.getElementById('bn').addEventListener('click',()=>tog('notes'));
-document.getElementById('bo').addEventListener('click',()=>tog('ov'));
-document.getElementById('bf').addEventListener('click',full);
-let tx=null, ty=null; vp.addEventListener('touchstart',e=>{tx=e.touches[0].clientX; ty=e.touches[0].clientY;},{passive:true});
-vp.addEventListener('touchend',e=>{ if(tx==null)return; const d=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty; if(Math.abs(d)>60&&Math.abs(d)>Math.abs(dy)*1.3&&!e.target.closest('input')) go(cur+(d<0?1:-1)); tx=null; });
-addEventListener('hashchange',()=>{ const m=/^#s(\d+)$/.exec(location.hash); if(m&&+m[1]-1!==cur) go(+m[1]-1); });
-return { go, H, start(){ buildOv(); ambient(); const m=/^#s(\d+)$/.exec(location.hash); go(m?(+m[1]-1):0); const t=document.getElementById('toast'); setTimeout(()=>{t.style.opacity=0;},5200); } };
+ovg.addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b)return; kit.overview(false); go(+b.dataset.i); });
+/* keys, buttons, swipes, slide links and window.__lesson: ground-kit.js */
+const kit=GroundKit.deck({engine:'cfi',total:()=>S.length,cur:()=>cur,go,busy:()=>!!pend,replay:()=>go(cur,1,true),
+  title:i=>S[i].title,notes:i=>{const sl=S[i];return GroundKit.paras(NOTES[sl.id] || '')},el:i=>i===cur?curEl:null});
+return { go, H, start(){ buildOv(); ambient(); kit.start(); } };
 })();
 
 /* ---------- reusable interactive: multiple-choice quiz ---------- */

@@ -158,7 +158,6 @@ function sweep(){if(!A.on)return;const c=A.c,t=now(),o=c.createOscillator();o.ty
 function jet(){if(!A.on)return;const c=A.c,t=now(),s=src(t,2.6),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(250,t);lp.frequency.exponentialRampToValueAtTime(3200,t+.9);lp.frequency.exponentialRampToValueAtTime(380,t+2.4);const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.55,t+.8);g.gain.exponentialRampToValueAtTime(.0001,t+2.5);s.connect(lp);lp.connect(g);g.connect(A.out);g.connect(A.rev);
   const o=c.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(820,t);o.frequency.exponentialRampToValueAtTime(520,t+2.2);const of=c.createBiquadFilter();of.type='bandpass';of.frequency.value=900;of.Q.value=3;const og=c.createGain();og.gain.setValueAtTime(0,t);og.gain.linearRampToValueAtTime(.05,t+.8);og.gain.exponentialRampToValueAtTime(.0001,t+2.3);o.connect(of);of.connect(og);og.connect(A.out);o.start(t);o.stop(t+2.4)}
 function wind(){if(!A.on)return;const c=A.c,t=now(),s=src(t,2.4),lp=c.createBiquadFilter();lp.type='lowpass';lp.frequency.value=650;lp.Q.value=4;const lfo=c.createOscillator();lfo.frequency.value=.7;const lg=c.createGain();lg.gain.value=250;lfo.connect(lg);lg.connect(lp.frequency);const g=c.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.35,t+.9);g.gain.linearRampToValueAtTime(0,t+2.2);s.connect(lp);lp.connect(g);g.connect(A.out);g.connect(A.rev);lfo.start(t);lfo.stop(t+2.4)}
-function clatter(n){if(!A.on)return;const c=A.c,t0=now()+.2;for(let i=0;i<n;i++){const t=t0+i*.028+R()*.02,s=src(t,.03),hp=c.createBiquadFilter();hp.type='bandpass';hp.frequency.value=2600+R()*1800;hp.Q.value=4;const g=c.createGain();env(g,t,.001,.12+R()*.08,.025);s.connect(hp);hp.connect(g);g.connect(A.out)}}
 function sound(on){
   if(on){aInit();if(!A.c)return;A.c.resume&&A.c.resume();A.on=true;A.muted=false;A.out.gain.cancelScheduledValues(now());A.out.gain.setTargetAtTime(.8,now(),.6);setE(A.e)}
   else{A.muted=true;if(A.c){A.on=false;A.out.gain.setTargetAtTime(0,now(),.2)}}
@@ -201,7 +200,7 @@ function scene(sl){
   return{mode,fog,stop,e,div};
 }
 addEventListener('deck:go',ev=>{
-  const{fx,sl,el}=ev.detail,S=scene(sl);
+  const{n,fx,sl,el}=ev.detail,S=scene(sl);
   if(G)G.set(S.mode,S.fog,S.stop);
   cv.classList.toggle('full',S.div);
   setE(S.e);
@@ -213,7 +212,6 @@ addEventListener('deck:go',ev=>{
     else if(fx==='fog')wind();
     else whoosh(.1);
   }
-  if(S.div)clatter(46);
-  else el.querySelectorAll('h1,h2,.t').forEach(h=>{if(!h.closest('svg'))decode(h)});
+  if(n===0)el.querySelectorAll('h1,h2,.t').forEach(h=>{if(!h.closest('svg'))decode(h)});
 });
 }
