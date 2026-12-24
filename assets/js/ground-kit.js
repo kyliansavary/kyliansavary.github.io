@@ -1,7 +1,5 @@
 /* Ground kit: what every ground-lesson engine shares. Load it before the engine (it adds ground-kit.css itself).
-   Weather and Human Factors do not use it yet. This one line, placed before their other scripts, gives them the
-   sound button and keeps sound off at the start; it changes nothing else there:
-     <script src="../../assets/js/ground-kit.js?v=1"></script>
+   Every ground lesson uses it. In Weather and Human Factors it changes the buttons only (owner's decision).
 
    GroundKit.deck({engine, total, cur, go, title, notes, el, replay [, step, busy, esc, notesId, noSwipe]}) wires keys,
    buttons, swipes and #20 / #s20 links, and publishes window.__lesson. It returns {start, moved, next, prev, overview}:
