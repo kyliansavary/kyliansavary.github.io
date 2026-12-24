@@ -1,0 +1,737 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rectangular Course · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+<style>.rc-errs .er{padding:14px 18px}.rc-errs .er h4{font-size:26px;line-height:1.1;margin-bottom:8px}.rc-errs .er p{font-size:22px;line-height:1.32}</style></head><body>
+<script type="application/json" id="deck-meta">{"title":"Rectangular Course","codes":["PA.V.B","AI.IX.E"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"PA.V.B":["K1","K2","K3","K4","R1","R2","R3","R4","R5","S1","S2","S3a","S3b","S3c","S4","S5","S6","S7"],
+"AI.IX.E":["K1","K2","K3","K4","K5","R1","R2","R3","R4","R5","S1","S2","S3a","S3b","S3c","S4","S5","S6","S7","S8"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Ground reference maneuver</span>Private · CFI</div>
+  <h1 class="b" style="margin-top:26px">Rectangular<br>Course</h1>
+  <div class="sub b">Equal distance from every side<br>crab on the legs · bank for groundspeed</div>
+  <div class="codes b"><span><b>PA.V.B</b> Private ACS-6C</span><span><b>AI.IX.E</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:110px;top:120px;width:820px;height:760px">
+    <svg class="dw" viewBox="0 0 1000 920">
+      <path class="road" d="M290 0V920M770 0V920M0 310H1000M0 610H1000"/>
+      <rect class="ground" x="300" y="320" width="460" height="280" rx="6"/>
+      <path class="draw" data-d=".6" d="M640 430H430" stroke="#2ad8f0" stroke-width="8" fill="none" marker-end="url(#arw-cy)"/>
+      <text class="lbl b" x="535" y="410" data-d=".9" text-anchor="middle" style="fill:#2ad8f0">WIND</text>
+      <path id="hero" class="path draw" data-dur="3.4" d="M860 40L700 200Q680 220 652 220H290A90 90 0 0 0 200 310V610A90 90 0 0 0 290 700H770A90 90 0 0 0 860 610V310A90 90 0 0 0 770 220H330Q300 220 280 200L140 60"/>
+      <text class="lbl b" x="530" y="360" data-d="1.4" text-anchor="middle">DOWNWIND</text>
+      <text class="lbl b" x="320" y="520" data-d="1.6">BASE</text>
+      <text class="lbl b" x="530" y="575" data-d="1.8" text-anchor="middle">UPWIND</text>
+      <text class="lbl b" x="740" y="520" data-d="2" text-anchor="end">CROSSWIND</text>
+      <text class="lbl b" x="800" y="175" data-d="2.2" style="fill:#ff4fd8">ENTER 45°</text>
+      <text class="lbl b" x="40" y="110" data-d="2.4" style="fill:#ff4fd8">EXIT</text>
+      <use href="#ac-top" class="fly acft" data-path="#hero" data-dur="12" data-scale="1.5" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers the rectangular course for two tests: Private Pilot (PA.V.B, Ground Reference Maneuvers) and Flight Instructor (AI.IX.E). On both tests the evaluator selects at least one ground reference maneuver; the rectangular course is the one that builds the traffic pattern.</p><p>Flown in the Piper Pilot 100i using the Paragon Standards Manual P100i V1.6 procedure. Airplane numbers come from the PA-28-181 POH (VB-2960).</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, like the course itself</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 580">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="560">purpose · area · altitude</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="400" y="90">2 · Wind &amp; ground track</text><text class="lbl" x="400" y="60">drift · crab · groundspeed · bank</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="800" y="490">3 · P100i procedure</text><text class="lbl" x="800" y="520">Paragon steps · four turns · pattern</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1190" y="70">4 · ACS standards</text><text class="lbl" x="1190" y="40">tolerances · risks · skills</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1470" y="380">5 · Common errors</text><text class="lbl" x="1470" y="410">AFH error → fix</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS</span>Objective · PA.V.B · AI.IX.E</div>
+  <h2 class="b">The test: show you can fly a ground track, not just an airplane</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">Private · PA.V.B objective</span>“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with ground reference maneuvering which may include a rectangular course, S-turns, and turns around a point.”</div>
+      <div class="call faa b"><span class="lbl">CFI · AI.IX.E objective</span>“To determine the applicant understands ground reference maneuvers, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.”</div>
+      <div class="call warn b"><span class="lbl">Note · both tests</span>“The evaluator selects at least one ground reference maneuver for the applicant to demonstrate.”</div>
+    </div>
+    <div class="col w40">
+      <div class="call pf b"><span class="lbl">Paragon · purpose</span>The rectangular course is a training maneuver in which the airplane maintains an equal distance from all sides of the selected rectangular references. It replicates the airport traffic pattern an airplane typically flies while landing.</div>
+      <div class="stats" style="margin-top:6px">
+        <div class="stat b"><div class="v">±<span class="count" data-to="100">0</span><small>ft</small></div><div class="k">Altitude</div></div>
+        <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>kt</small></div><div class="k">Airspeed</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 36–37 · FAA-S-ACS-25 p. 62 · Paragon Standards Manual P100i V1.6, Rectangular Course, p. 175</div>
+  <aside class="notes"><p>Read the objective aloud. The Private and CFI tasks share the same knowledge, risk and skill elements; the CFI version adds K5 (common errors) and S8 (analyze and correct common errors), and every skill is “demonstrate and simultaneously explain.”</p></aside>
+</section>
+
+<!-- 4 WHAT IT TRAINS -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 7-5</span>Purpose · K1</div>
+  <h2 class="b">Four legs, four wind directions, one constant distance</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/afh-7-4.webp" alt="FAA illustration of a rectangular course flown around a field bounded by roads, with wind from the right: downwind and upwind legs need no wind correction, base and crosswind legs are flown turned into the wind, and the dotted tracks show where the airplane would drift with no correction"></div>
+      <figcaption><b>Figure 7-4.</b> Rectangular course. AFH p. 7-6</figcaption></figure>
+    <div class="col">
+      <div class="el b"><span class="c ck">K1</span><span class="x"><b>Purpose of ground reference maneuvers.</b><span class="why">AI.IX.E.K1 adds “…and procedures for…” (section 03). The rectangular course practices:</span></span></div>
+      <ul class="b">
+        <li class="b">A specific <b>relationship between the airplane and the ground</b>.</li>
+        <li class="b"><b>Dividing attention</b> between flightpath, ground references, controls, hazards and instruments.</li>
+        <li class="b"><b>Adjusting bank</b> in the turns for groundspeed changes, to keep the turns constant radius.</li>
+        <li class="b">Rolling out <b>with the wind correction angle</b> already set.</li>
+        <li class="b">Establishing and correcting the <b>wind correction angle</b> to hold the track.</li>
+        <li class="b">Preparing for the <b>airport traffic pattern</b> and landing practice.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C, Chapter 7, pp. 7-5, 7-6 (Figure 7-4) · ACS PA.V.B.K1, AI.IX.E.K1</div>
+  <aside class="notes"><p>Point at Figure 7-4: the dotted lines are what happens with no wind correction. Downwind and upwind need little or no correction in a wind parallel to those legs; base and crosswind need a crab into the wind.</p></aside>
+</section>
+
+<!-- 5 SCAN NOT FIXATE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 7-1</span>How to look outside · K1 · R1 · R4</div>
+  <h2 class="b">Scan several references; fixating on one hides your drift</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 560">
+        <rect x="0" y="0" width="800" height="250" fill="#0b1830"/>
+        <rect class="ground" x="0" y="250" width="800" height="310"/>
+        <path d="M0 250H800" stroke="#2a4a33" stroke-width="3"/>
+        <path class="road" d="M400 560L470 250M60 560L330 250"/>
+        <path d="M600 250l14-60h8l14 60z" fill="#1d3a2a"/><circle cx="618" cy="182" r="18" fill="#1d3a2a"/>
+        <circle class="pt" cx="618" cy="182" r="9"/><circle class="pt" cx="170" cy="430" r="9"/><circle class="pt" cx="445" cy="360" r="9"/><circle class="pt" cx="320" cy="262" r="9"/>
+        <path class="draw" data-d=".5" data-dur="2.6" data-keepdash d="M170 430L445 360L320 262L618 182L445 360" stroke="#ff4fd8" stroke-width="4" stroke-dasharray="12 10" fill="none"/>
+        <text class="lbl b" x="40" y="480" data-d="1" style="fill:#ffb21f">near: field edge</text>
+        <text class="lbl b" x="470" y="400" data-d="1.2" style="fill:#ffb21f">mid: road</text>
+        <text class="lbl b" x="120" y="236" data-d="1.4" style="fill:#ffb21f">far: road corner</text>
+        <text class="lbl b" x="560" y="150" data-d="1.6" style="fill:#ffb21f">horizon: tower</text>
+        <path d="M120 560Q400 470 680 560" fill="#111a2b" stroke="#2a3a58" stroke-width="4"/>
+        <text class="lbl" x="400" y="545" text-anchor="middle">GLARESHIELD</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 7-1</span>“A pilot fixating on any one reference loses the ability to determine rate, which significantly degrades a pilot’s performance.”</div>
+      <ul class="b">
+        <li class="b">Scan <b>far ahead and close</b> to see drift toward or away from the track.</li>
+        <li class="b"><b>Feel</b> matters too: control pressure tells you airspeed and load.</li>
+        <li class="b">Illusions: <b>large</b> or <b>bright</b> objects look closer; <b>clear</b> air makes things look closer than haze does; rain can make you feel higher.</li>
+        <li class="b">Keep scanning for <b>traffic</b>, an <b>emergency field</b>, and the <b>engine instruments</b> (e.g. oil pressure).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 7-1, 7-2 (Maneuvering by Reference to Ground Objects) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The AFH compares this to a driver in an intersection turn using several references (an island, a lane line, the opposing curb) to make tiny steering corrections. The airplane is the same: multiple references give you rate.</p><p>This is where R1 (division of attention) and R4 (distractions, loss of situational awareness) are managed: a scan pattern, not a stare.</p></aside>
+</section>
+
+<!-- 6 FAMILY -->
+<section data-part="why">
+  <div class="kick b"><span class="tag">S3a · S3b · S3c · S5</span>The evaluator picks the maneuver</div>
+  <h2 class="b sm">Three ground reference maneuvers, three different entries</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <!-- panel 1 rectangle -->
+      <rect class="ground" x="150" y="180" width="270" height="170" rx="4"/>
+      <path class="draw" data-d=".2" d="M330 265H230" stroke="#2ad8f0" stroke-width="6" fill="none" marker-end="url(#arw-cy)"/>
+      <path id="f1" class="path draw" data-dur="2" d="M500 30L410 120Q390 140 362 140H140A50 50 0 0 0 90 190V340A50 50 0 0 0 140 390H430A50 50 0 0 0 480 340V190A50 50 0 0 0 430 140H300"/>
+      <use href="#ac-top" class="fly acft" data-path="#f1" data-dur="7" data-scale="1.1" data-loop/>
+      <text class="lbl-lg b" x="40" y="465" data-d=".6">S3a · Rectangular course</text>
+      <text class="lbl b" x="40" y="500" data-d=".7">enter 45° to the downwind leg</text>
+      <text class="lbl b" x="40" y="530" data-d=".8">left or right pattern</text>
+      <!-- panel 2 S-turns -->
+      <path class="road" d="M600 260H1110"/>
+      <path class="draw" data-d=".2" d="M1080 40V110" stroke="#2ad8f0" stroke-width="6" fill="none" marker-end="url(#arw-cy)"/>
+      <path id="f2" class="path draw" data-d=".4" data-dur="2" d="M1000 60V260A90 90 0 0 1 820 260A90 90 0 0 0 640 260V380"/>
+      <use href="#ac-top" class="fly acft" data-path="#f2" data-d=".4" data-dur="6" data-scale="1.1" data-loop/>
+      <text class="lbl-lg b" x="600" y="465" data-d="1">S3b · S-turns</text>
+      <text class="lbl b" x="600" y="500" data-d="1.1">enter perpendicular to the line, downwind</text>
+      <text class="lbl b" x="600" y="530" data-d="1.2">S5: reverse directly over the line</text>
+      <!-- panel 3 turns around a point -->
+      <path class="draw" data-d=".2" d="M1600 40V110" stroke="#2ad8f0" stroke-width="6" fill="none" marker-end="url(#arw-cy)"/>
+      <circle cx="1400" cy="260" r="12" fill="#ffb21f"/>
+      <path id="f3" class="path draw" data-d=".8" data-dur="2" d="M1290 50V260A110 110 0 1 0 1510 260A110 110 0 1 0 1290 260"/>
+      <use href="#ac-top" class="fly acft" data-path="#f3" data-d=".8" data-dur="6" data-scale="1.1" data-loop/>
+      <text class="lbl-lg b" x="1230" y="465" data-d="1.4">S3c · Turns around a point</text>
+      <text class="lbl b" x="1230" y="500" data-d="1.5">enter downwind, at the radius</text>
+      <text class="lbl b" x="1230" y="530" data-d="1.6">S5: either direction, as specified</text>
+      <text class="lbl" x="1100" y="80" style="fill:#2ad8f0">WIND</text>
+      <text class="lbl" x="1580" y="80" text-anchor="end" style="fill:#2ad8f0">WIND</text>
+      <text class="lbl" x="280" y="300" text-anchor="middle" style="fill:#2ad8f0">WIND</text>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>ACS PA.V.B / AI.IX.E S3a–S3c, S5 · AFH pp. 7-7 to 7-10 (S-turns and turns around a point: enter downwind) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>All three are entered 600 to 1,000 ft AGL at an appropriate distance from the selected reference (S3a–S3c). The AFH says it is standard practice to enter ground reference maneuvers downwind, where groundspeed is greatest, so the steepest bank comes first.</p><p>S5 applies only to the other two maneuvers: S-turns reverse directly over the reference line; turns around a point are flown in either direction as the evaluator specifies. The S-Turns and Turns Around a Point decks cover them in depth.</p></aside>
+</section>
+
+<!-- 7 AREA AND ALTITUDE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 7-2</span>Area and altitude · S2 · R3</div>
+  <h2 class="b">600 to 1,000 ft AGL, clear of obstructions, with a field to land in</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 600">
+        <rect class="ground" x="0" y="500" width="860" height="100"/>
+        <rect class="b" data-d=".3" x="0" y="100" width="860" height="160" fill="rgba(42,216,240,.10)"/>
+        <path d="M0 100H860M0 260H860" stroke="#2ad8f0" stroke-width="2" stroke-dasharray="10 8"/>
+        <text class="lbl" x="14" y="90" style="fill:#2ad8f0">1,000 FT AGL · Paragon</text>
+        <text class="lbl" x="14" y="290" style="fill:#2ad8f0">600 FT AGL</text>
+        <path id="alt" d="M40 100H820" fill="none"/>
+        <use href="#ac-side" class="fly acft" data-side data-path="#alt" data-dur="8" data-scale="2" data-loop data-ease="none"/>
+        <path d="M560 500V380M548 500L560 380L572 500" stroke="#8aa0c0" stroke-width="4" fill="none"/><circle cx="560" cy="376" r="7" fill="#ff4d5e"/>
+        <path class="draw" data-d=".8" d="M600 376V184" stroke="#ff4d5e" stroke-width="4" marker-end="url(#arw)" style="color:#ff4d5e" fill="none"/>
+        <text class="lbl b" x="615" y="300" data-d="1" style="fill:#ff4d5e">≥ 500 ft above</text>
+        <text class="lbl b" x="615" y="328" data-d="1" style="fill:#ff4d5e">the obstruction</text>
+        <path class="draw" data-d="1.2" d="M560 440H360" stroke="#ff4d5e" stroke-width="4" marker-end="url(#arw)" style="color:#ff4d5e" fill="none"/>
+        <text class="lbl b" x="330" y="425" data-d="1.4" text-anchor="end" style="fill:#ff4d5e">≥ 2,000 ft horizontally</text>
+        <rect x="80" y="490" width="200" height="12" fill="#3fe08f" opacity=".7"/>
+        <text class="lbl b" x="80" y="550" data-d="1.6" style="fill:#3fe08f">emergency landing field</text>
+        <text class="lbl" x="845" y="585" text-anchor="end">not to scale</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Lower</b> = the ground seems to move faster, and less time and glide distance after an engine failure.</li>
+        <li class="b">Drift must be <b>easy to see</b> from both sides of the airplane.</li>
+        <li class="b">Stay well away from <b>open-air assemblies of persons</b>, <b>congested areas</b> and <b>livestock</b>.</li>
+        <li class="b">Look for other aircraft (including <b>helicopters</b>), <b>towers and wires</b>.</li>
+      </ul>
+      <div class="call pf b"><span class="lbl">Paragon steps 1–2</span>Select <b>1,000 ft AGL</b>. Select a prominent rectangular field bounded by <b>four section lines</b>, sides about equal to a typical traffic pattern, major axis about <b>parallel to the wind</b> at flight altitude.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 7-1, 7-2 · Paragon P100i V1.6, Rectangular Course, steps 1–2, p. 175 · ACS PA.V.B.S2, R3 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The AFH also has the pilot choose an altitude within the range the testing standard calls for: 600 to 1,000 ft AGL (S3a). Paragon trains at the top of that range, 1,000 ft AGL.</p><p>R3 (low altitude maneuvering, stall, spin, CFIT) is the reason for every bullet on this slide: altitude, obstruction clearance, and a field within glide.</p></aside>
+</section>
+
+<!-- 8 SECTION WIND -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Wind and ground track</span>K2 · K3</div>
+  <h2 class="b" style="font-size:100px">The air moves,<br>so the track has to be flown</h2>
+</section>
+
+<!-- 9 DRIFT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 7-2, 7-3</span>K2 · Effects of wind on ground track and relation to a ground reference</div>
+  <h2 class="b">Any wind carries the airplane sideways at the wind’s speed</h2>
+  <figure class="fig b" style="flex:0 0 auto;max-height:420px"><div class="im" style="max-height:400px"><img src="img/afh-7-1.webp" alt="FAA illustration in three panels over a road: no wind no drift; with wind from the left the airplane drifts downwind unless corrected; with proper correction the airplane is angled into the wind and stays on the road"></div>
+    <figcaption><b>Figure 7-1.</b> Wind drift. AFH p. 7-3</figcaption></figure>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card b"><h3 class="cy">Drift does not care about speed</h3><p>At 90 kt with a 10 kt wind from the right, the airplane drifts 10 NM left every hour. At 180 kt it still drifts 10 NM per hour.</p></div>
+    <div class="card b"><h3 class="cy">Angle of the wind</h3><p>A wind straight from the side drifts the airplane at the full wind speed. A wind 45° off the nose drifts it at just over 70% of the wind speed.</p></div>
+    <div class="card b"><h3 class="cy">Groundspeed</h3><p>Headed upwind, groundspeed decreases; headed downwind, it increases. The effect is greatest when the wind is along the longitudinal axis.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 7-2, 7-3, Figure 7-1 · ACS PA.V.B.K2, AI.IX.E.K2</div>
+  <aside class="notes"><p>The boat-crossing-a-river analogy in the AFH works well on the ground: the boat angles upstream to follow a straight line to the far bank. A slower boat or faster current needs a bigger angle.</p></aside>
+</section>
+
+<!-- 10 WCA -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · S4</span>Wind correction angle</div>
+  <h2 class="b">Point the nose into the wind and the track stays straight</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 660">
+        <rect class="ground" x="0" y="60" width="900" height="560"/>
+        <path class="road" d="M220 620V60M660 620V60"/>
+        <path d="M220 620V60M660 620V60" stroke="#f7f4ec" stroke-width="2" stroke-dasharray="14 14"/>
+        <path class="draw" d="M20 120H140" stroke="#2ad8f0" stroke-width="7" fill="none" marker-end="url(#arw-cy)"/>
+        <text class="lbl" x="20" y="100" style="fill:#2ad8f0">WIND</text>
+        <path id="cdA" class="ghost" d="M220 600L400 90"/>
+        <use href="#ac-top" class="fly acft" data-path="#cdA" data-rot="70.6" data-dur="5" data-scale="1.6" data-loop data-ease="none" style="color:#ffb21f"/>
+        <path id="cdB" class="path draw" d="M660 600V90"/>
+        <use href="#ac-top" class="fly acft" data-path="#cdB" data-rot="78" data-dur="5" data-scale="1.6" data-loop data-ease="none"/>
+        <text class="lbl b" x="220" y="650" data-d=".6" text-anchor="middle" style="fill:#ffb21f">heading = track: drifts</text>
+        <text class="lbl b" x="660" y="650" data-d=".9" text-anchor="middle" style="fill:#ff4fd8">crab into wind: tracks</text>
+        <text class="lbl b" x="690" y="340" data-d="1.2" style="fill:#ff4fd8">≈ 12°</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 7-2 · examples</span>At 100 kt airspeed with a 20 kt wind directly from the side, turn about <b>12°</b> into the wind. With a 10 kt wind, about <b>6°</b>.</div>
+      <ul class="b">
+        <li class="b">WCA depends on <b>wind speed</b>, the <b>angle</b> between wind and longitudinal axis, and <b>airspeed</b>.</li>
+        <li class="b">Pilots <b>do not calculate</b> drift correction for ground reference maneuvers: they adjust the airplane to the references until the drift stops.</li>
+        <li class="b">Practice offset tracks too: a parallel path <b>not more than ¾ mile</b> from the line, as on every rectangular-course leg.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 7-2, 7-3, 7-5 (Tracking Over and Parallel to a Straight Line) · ACS PA.V.B.S4 · drawing by Savary Lesson Plans (angle exaggerated for clarity)</div>
+  <aside class="notes"><p>AFH progression: first track directly over a straight road or railroad (or three references lined up), then fly an offset parallel track. That offset track is exactly what each leg of the rectangular course is.</p></aside>
+</section>
+
+<!-- 11 GROUNDSPEED PER LEG -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2</span>Groundspeed around the box</div>
+  <h2 class="b">Same 90 knots in the air, four different speeds over the ground</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 1000 640">
+        <rect class="ground" x="250" y="200" width="500" height="260" rx="6"/>
+        <path class="ghost" d="M250 120H750A80 80 0 0 1 830 200V460A80 80 0 0 1 750 540H250A80 80 0 0 1 170 460V200A80 80 0 0 1 250 120Z"/>
+        <path class="draw" data-d=".2" d="M600 330H400" stroke="#2ad8f0" stroke-width="8" fill="none" marker-end="url(#arw-cy)"/>
+        <text class="lbl" x="500" y="310" text-anchor="middle" style="fill:#2ad8f0">WIND 10 KT</text>
+        <path class="draw" data-d=".6" d="M700 120H300" stroke="#ff4fd8" stroke-width="9" fill="none" marker-end="url(#arw-mg)"/>
+        <text class="lbl-lg b" x="500" y="90" data-d=".9" text-anchor="middle" style="fill:#ff4fd8">DOWNWIND · GS 100 kt</text>
+        <path class="draw" data-d="1.2" d="M170 250V428" stroke="#ffb21f" stroke-width="9" fill="none" marker-end="url(#arw-am)"/>
+        <text class="lbl-lg b" x="150" y="330" data-d="1.4" text-anchor="end" style="fill:#ffb21f">BASE</text>
+        <text class="lbl b" x="150" y="364" data-d="1.4" text-anchor="end" style="fill:#ffb21f">GS ≈ 89</text>
+        <path class="draw" data-d="1.8" d="M340 540H660" stroke="#3fe08f" stroke-width="9" fill="none" marker-end="url(#arw-gr)"/>
+        <text class="lbl-lg b" x="500" y="600" data-d="2" text-anchor="middle" style="fill:#3fe08f">UPWIND · GS 80 kt</text>
+        <path class="draw" data-d="2.4" d="M830 428V250" stroke="#ffb21f" stroke-width="9" fill="none" marker-end="url(#arw-am)"/>
+        <text class="lbl-lg b" x="850" y="330" data-d="2.6" style="fill:#ffb21f">CROSSWIND</text>
+        <text class="lbl b" x="850" y="364" data-d="2.6" style="fill:#ffb21f">GS ≈ 89</text>
+        <text class="lbl b" x="500" y="400" data-d="2.8" text-anchor="middle">arrow length ∝ groundspeed</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 7-3</span>“When the airplane is headed upwind, the groundspeed is decreased; when headed downwind, the groundspeed is increased.”</div>
+      <table class="t b">
+        <tr><th>Leg (wind 10 kt along the long axis)</th><th>GS</th></tr>
+        <tr><td class="k">Downwind · tailwind</td><td class="n">100 kt</td></tr>
+        <tr><td class="k">Base · crosswind, crabbed</td><td class="n">≈ 89 kt</td></tr>
+        <tr><td class="k">Upwind · headwind</td><td class="n">80 kt</td></tr>
+        <tr><td class="k">Crosswind leg · crabbed</td><td class="n">≈ 89 kt</td></tr>
+      </table>
+      <div class="call tip b"><span class="lbl">So what</span>Fastest groundspeed = least time and the steepest bank. That is the downwind-to-base turn.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 7-3, 7-4 · Paragon P100i V1.6 step 4 (≈ 90 KIAS) · groundspeeds calculated for 90 kt with a 10 kt wind, IAS ≈ TAS as in the AFH example · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Math: downwind 90 + 10 = 100 kt. Upwind 90 − 10 = 80 kt. On base and crosswind the airplane crabs so that the cross component cancels the wind: GS = √(90² − 10²) ≈ 89.4 kt. Like the AFH example, this treats true, calibrated and indicated airspeed as the same.</p></aside>
+</section>
+
+<!-- 12 BANK VS GROUNDSPEED -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3</span>Effects of bank angle and groundspeed on rate and radius of turn</div>
+  <h2 class="b">Higher groundspeed needs a steeper bank for the same radius</h2>
+  <div class="row">
+    <div class="col w45">
+      <figure class="fig b"><div class="im"><img src="img/afh-7-2.webp" alt="FAA illustration: with no wind a 180 degree turn over a road gives a semicircle; with a 20 knot wind the actual ground path is stretched downwind away from the intended ground path"></div>
+        <figcaption><b>Figure 7-2.</b> Effect of wind during a turn. AFH p. 7-4</figcaption></figure>
+      <div class="card b" style="margin-top:14px"><h3 class="mono" style="font-size:24px">PHAK formulas</h3>
+        <p class="mono" style="font-size:25px;color:#eef2f8">ROT (°/s) = 1,091 × tan(bank) ÷ V (kt)<br>R (ft) = V² ÷ (11.26 × tan(bank))</p></div>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 7-3</span>“As groundspeed increases, the observed radius of the turn increases… When groundspeed increases, the pilot banks more steeply to maintain a constant-radius turn over the ground.”</div>
+      <table class="t b">
+        <tr><th>Same 890 ft radius over the ground</th><th>GS</th><th>Bank</th></tr>
+        <tr><td class="k">Headed downwind (AFH example)</td><td class="n">100 kt</td><td class="n">45°</td></tr>
+        <tr><td class="k">Crosswind (calculated)</td><td class="n">90 kt</td><td class="n">≈ 39°</td></tr>
+        <tr><td class="k">Headed upwind (AFH example)</td><td class="n">80 kt</td><td class="n">≈ 33°</td></tr>
+      </table>
+      <div class="call tip b"><span class="lbl">Put another way</span>At higher groundspeed there is less time to turn, so the pilot increases bank to increase the rate of turn. At lower groundspeed, less bank and a slower rate.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 7-3, 7-4 (90 kt airspeed, 10 kt wind example) · PHAK FAA-H-8083-25C pp. 5-38, 5-39 (formulas) · 90 kt row calculated from the radius formula · ACS PA.V.B.K3, AI.IX.E.K3</div>
+  <aside class="notes"><p>Check the AFH example with the PHAK formula: R = 100² ÷ (11.26 × tan 45°) = 10,000 ÷ 11.26 ≈ 888 ft. For the same radius at 90 kt: tan(bank) = 8,100 ÷ (11.26 × 890) = 0.808, bank ≈ 39°. At 80 kt: tan(bank) = 6,400 ÷ 10,021 = 0.639, bank ≈ 32.6° (AFH: approximately 33°).</p><p>Rate of turn at 100 kt and 45°: 1,091 × 1 ÷ 100 ≈ 10.9°/s. Upwind at 80 kt and 33°: 1,091 × 0.649 ÷ 80 ≈ 8.9°/s.</p></aside>
+</section>
+
+<!-- 13 CONSTANT BANK IN WIND -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 7-4</span>Demonstration · K2 · K3</div>
+  <h2 class="b">A constant bank in wind draws a circle in the air, not on the ground</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="160 120 720 400">
+        <path class="draw" d="M180 160H300" stroke="#2ad8f0" stroke-width="7" fill="none" marker-end="url(#arw-cy)"/>
+        <text class="lbl" x="180" y="145" style="fill:#2ad8f0">WIND</text>
+        <circle class="ghost" cx="420" cy="330" r="120"/>
+        <text class="lbl b" x="170" y="500" data-d=".4" style="fill:#8aa0c0">dashed: no-wind circle</text>
+        <path id="troch" class="path draw" data-dur="3" d="M300.0 330.0 L301.9 323.7 L304.2 317.5 L306.8 311.2 L309.7 305.1 L312.9 298.9 L316.4 292.9 L320.3 287.0 L324.4 281.2 L328.9 275.5 L333.7 270.0 L338.7 264.6 L344.0 259.5 L349.6 254.5 L355.5 249.7 L361.5 245.1 L367.9 240.8 L374.4 236.7 L381.1 232.9 L388.1 229.4 L395.2 226.1 L402.5 223.1 L409.9 220.4 L417.5 218.0 L425.1 215.9 L432.9 214.1 L440.8 212.6 L448.7 211.5 L456.7 210.7 L464.7 210.2 L472.8 210.0 L480.8 210.2 L488.8 210.7 L496.8 211.5 L504.8 212.6 L512.6 214.1 L520.4 215.9 L528.1 218.0 L535.7 220.4 L543.1 223.1 L550.4 226.1 L557.5 229.4 L564.4 232.9 L571.2 236.7 L577.7 240.8 L584.0 245.1 L590.1 249.7 L595.9 254.5 L601.5 259.5 L606.8 264.6 L611.9 270.0 L616.6 275.5 L621.1 281.2 L625.3 287.0 L629.1 292.9 L632.7 298.9 L635.9 305.1 L638.8 311.2 L641.4 317.5 L643.6 323.7 L645.6 330.0 L647.2 336.3 L648.4 342.5 L649.4 348.8 L650.0 354.9 L650.3 361.1 L650.2 367.1 L649.9 373.0 L649.3 378.8 L648.3 384.5 L647.1 390.0 L645.6 395.4 L643.8 400.5 L641.7 405.5 L639.4 410.3 L636.8 414.9 L634.0 419.2 L631.0 423.3 L627.8 427.1 L624.3 430.6 L620.7 433.9 L617.0 436.9 L613.1 439.6 L609.0 442.0 L604.9 444.1 L600.6 445.9 L596.2 447.4 L591.8 448.5 L587.4 449.3 L582.9 449.8 L578.3 450.0 L573.8 449.8 L569.3 449.3 L564.8 448.5 L560.4 447.4 L556.1 445.9 L551.8 444.1 L547.6 442.0 L543.6 439.6 L539.7 436.9 L535.9 433.9 L532.3 430.6 L528.9 427.1 L525.7 423.3 L522.7 419.2 L519.9 414.9 L517.3 410.3 L515.0 405.5 L512.9 400.5 L511.1 395.4 L509.6 390.0 L508.4 384.5 L507.4 378.8 L506.8 373.0 L506.4 367.1 L506.4 361.1 L506.7 354.9 L507.3 348.8 L508.3 342.5 L509.5 336.3 L511.1 330.0"/>
+        <use href="#ac-top" class="fly acft" data-path="#troch" data-dur="6" data-d="3" data-scale="1.3" data-loop data-ease="none"/>
+        <circle class="pt b" data-d="3" cx="300" cy="330" r="8"/><text class="lbl b" x="285" y="337" data-d="3" text-anchor="end">start</text>
+        <circle class="pt b" data-d="3.2" cx="511" cy="330" r="8"/><text class="lbl b" x="524" y="350" data-d="3.2">end</text>
+        <text class="lbl b" x="660" y="230" data-d="3.4" style="fill:#ff4fd8">wide where</text>
+        <text class="lbl b" x="660" y="256" data-d="3.4" style="fill:#ff4fd8">GS is high</text>
+        <text class="lbl b" x="640" y="480" data-d="3.6" style="fill:#ff4fd8">tighter where</text><text class="lbl b" x="640" y="506" data-d="3.6" style="fill:#ff4fd8">GS is low</text>
+      </svg>
+    </div>
+    <div class="col">
+      <p class="lead b">Fly a 360° constant medium-bank turn over a road: the airplane comes back over the road <b>downwind of the start</b>, or drifts away from it in a crosswind.</p>
+      <div class="call faa b"><span class="lbl">AFH 7-4</span>“In both examples, the path over the ground is not circular, although in reference to the air, the airplane flew a perfect continuous radius.”</div>
+      <div class="call tip b"><span class="lbl">The fix</span>Vary the bank with groundspeed: <b>steepest</b> headed downwind, <b>shallowest</b> headed upwind. Increasing or decreasing bank changes the rate of turn to hold the radius.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 7-4, 7-5 (Figure 7-3 described) · drawing by Savary Lesson Plans: constant-bank turn in a steady wind (trochoid), proportions illustrative</div>
+  <aside class="notes"><p>Fly this demonstration with the student before the rectangular course: pick a road parallel to the wind, cross it into the wind, do a medium-bank 360°, and watch where you end up. It makes the “vary the bank” idea concrete.</p></aside>
+</section>
+
+<!-- 14 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Standard procedure · AI K1 procedures</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 15 SETUP -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–3</span>Before the maneuver · S1 · S2 · R2</div>
+  <h2 class="b">Set up: altitude, field, checklist, clearing turns</h2>
+  <div class="row">
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Select an altitude of 1,000 ft AGL.</b><span class="co">PARAGON STEP 1 · ACS S3a 600–1,000 FT AGL</span></div>
+        <div class="step"><b>Select a prominent rectangular field</b> bounded by four section lines, sides about a traffic pattern, long axis about parallel to the wind.<span class="co">PARAGON STEP 2 · ACS S2</span></div>
+        <div class="step"><b>Pre-maneuver checklist</b> (CHEAPS), done before or during the clearing turns.<span class="co">PARAGON STEP 3 · ACS S1 CLEAR THE AREA</span></div>
+      </div>
+      <div class="call pf b"><span class="lbl">Paragon · CHEAPS</span><b>C</b>learing turns · <b>H</b>eading bug · <b>E</b>SP (in)active · <b>A</b>ltitude bug · <b>P</b>ower setting(s) · <b>S</b>ystems / switches: fuel pump on for low-altitude (&lt;1,500 ft AGL) maneuvers, mixture rich, landing light on, beacon/strobe on.</div>
+    </div>
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 760 600">
+        <path id="clr" class="path draw" data-dur="2.4" d="M40 520H200A140 140 0 0 0 340 380V320A140 140 0 0 0 200 180H40"/>
+        <use href="#ac-top" class="fly acft" data-path="#clr" data-dur="6" data-scale="1.5" data-loop/>
+        <circle class="pt b" cx="340" cy="350" r="9" data-d="1"/>
+        <text class="lbl b" x="365" y="345" data-d="1.1">90° · roll level, look</text>
+        <text class="lbl b" x="365" y="373" data-d="1.1">left, right, above, below</text>
+        <text class="lbl b" x="40" y="570" data-d=".6" style="fill:#ffb21f">1st 90°: pre-maneuver checklist</text>
+        <text class="lbl b" x="40" y="90" data-d="1.6" style="fill:#3fe08f">2nd 90°: configure, then begin</text>
+        <text class="lbl b" x="40" y="120" data-d="1.8" style="fill:#3fe08f">in the direction last cleared</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6: Rectangular Course steps 1–3 (p. 175), Pre-Maneuver Checklist (p. 137), Clearing Turns (p. 138) · AFH p. 7-2 (two 90° clearing turns) · ACS PA.V.B.S1, S2, R2</div>
+  <aside class="notes"><p>Paragon clearing turns: scan left and right, enter a medium-bank turn, scan above, below and ahead; after 90° roll level; repeat in the same or opposite direction; when clear, begin the maneuver immediately. Turning maneuvers should be made in the direction of the last area cleared.</p><p>The AFH adds: make any radio announcements, such as on a practice area frequency, before starting.</p></aside>
+</section>
+
+<!-- 16 ENTRY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 4</span>Entry · S3a</div>
+  <h2 class="b">Pattern speed, then enter 45° to the downwind leg</h2>
+  <div class="row">
+    <div class="col">
+      <div class="proc" style="counter-reset:p 3">
+        <div class="step">Establish <b>normal traffic pattern airspeed</b>: <b class="cy">≈ 90 KIAS, ≈ 2,100 RPM</b>.<span class="co">PARAGON STEP 4</span></div>
+        <div class="step"><b>Enter 45° to the downwind leg</b>, a left or right pattern.<span class="co">PARAGON STEP 4 · ACS S3a</span></div>
+        <div class="step">Fly parallel to the boundaries at an equal distance, <b class="am">½ to ¾ mile</b> outside them, so they are easy to see from either seat.<span class="co">AFH 7-5 · “APPROPRIATE DISTANCE”</span></div>
+      </div>
+      <div class="call poh b"><span class="lbl">P100i · POH 2.3</span>V<sub>O</sub> 113 KIAS at 2,550 lb, 98 KIAS at 1,917 lb. 90 KIAS stays below V<sub>O</sub> at every weight, as the AFH asks for ground reference maneuvers.</div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 720 640">
+        <path class="road" d="M200 640V0M0 260H720"/>
+        <rect class="ground" x="210" y="270" width="510" height="370"/>
+        <path class="draw" data-d=".3" d="M640 470H420" stroke="#2ad8f0" stroke-width="7" fill="none" marker-end="url(#arw-cy)"/>
+        <text class="lbl" x="530" y="450" text-anchor="middle" style="fill:#2ad8f0">WIND</text>
+        <path id="ent" class="path draw" data-dur="2.4" d="M680 0L560 120Q540 140 512 140H200A120 120 0 0 0 80 260V620"/>
+        <use href="#ac-top" class="fly acft" data-path="#ent" data-dur="6" data-scale="1.5" data-loop/>
+        <path d="M588 150H612M600 150V250M588 250H612" stroke="#ffb21f" stroke-width="3" fill="none"/>
+        <text class="lbl b" x="615" y="210" data-d="1">½–¾ mi</text>
+        <text class="lbl b" x="520" y="70" data-d="1.2" text-anchor="end" style="fill:#ff4fd8">45° ENTRY</text>
+        <text class="lbl b" x="230" y="200" data-d="1.4">DOWNWIND · 90 KIAS</text>
+        <text class="lbl b" x="96" y="600" data-d="1.6">BASE</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Rectangular Course step 4 (p. 175) · POH VB-2960 §2.3 · AFH pp. 7-2, 7-5, 7-6 (entry downwind, ½–¾ mile, bank ≤ 45° and airspeed ≤ maneuvering speed) · ACS PA.V.B.S3a</div>
+  <aside class="notes"><p>Why downwind: the AFH says the entry should be downwind, which puts the wind on the tail and the highest groundspeed first, so the steepest bank of the maneuver (the turn onto base) is planned from the start.</p><p>Why not closer: flying close to the references forces very steep banks, increasing load factor and stall speed, especially in the downwind-to-base turn.</p></aside>
+</section>
+
+<!-- 17 THE BOX WITH CRAB -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 5</span>Fly the box · S4</div>
+  <h2 class="b">Crab on the legs, so the distance to the field never changes</h2>
+  <div class="draw-box" style="max-height:690px">
+    <svg class="dw" viewBox="0 0 1600 860">
+      <path class="road" d="M410 0V860M1190 0V860M0 310H1600M0 590H1600"/>
+      <rect class="ground" x="420" y="320" width="760" height="260" rx="6"/>
+      <path class="draw" data-d=".3" d="M920 450H680" stroke="#2ad8f0" stroke-width="9" fill="none" marker-end="url(#arw-cy)"/>
+      <text class="lbl-lg" x="800" y="420" text-anchor="middle" style="font-size:40px;fill:#2ad8f0">WIND</text>
+      <path id="box" class="path draw" data-dur="2.6" d="M800 200H410A110 110 0 0 0 300 310V590A110 110 0 0 0 410 700H1190A110 110 0 0 0 1300 590V310A110 110 0 0 0 1190 200Z"/>
+      <g>
+        <animateMotion dur="16s" repeatCount="indefinite" rotate="auto" calcMode="linear" keyPoints="0;0.1387;0.2002;0.2998;0.3613;0.6387;0.7002;0.7998;0.8613;1" keyTimes="0;0.1060;0.1593;0.2544;0.3234;0.6766;0.7456;0.8407;0.8940;1"><mpath href="#box"/></animateMotion>
+        <g><animateTransform attributeName="transform" type="rotate" dur="16s" repeatCount="indefinite" calcMode="linear" values="0;0;-12;-12;0;0;12;12;0;0" keyTimes="0;0.1060;0.1593;0.2544;0.3234;0.6766;0.7456;0.8407;0.8940;1"/>
+          <use href="#ac-top" class="acft" transform="rotate(90) scale(1.7)"/></g>
+      </g>
+      <text class="lbl-lg b" x="800" y="160" data-d="1" text-anchor="middle" style="font-size:40px;fill:#ff4fd8">DOWNWIND · tailwind · no crab · fastest</text>
+      <text class="lbl-lg b" x="280" y="440" data-d="1.3" text-anchor="end" style="font-size:40px;fill:#ffb21f">BASE</text>
+      <text class="lbl b" x="280" y="482" data-d="1.3" text-anchor="end" style="font-size:30px;fill:#ffb21f">crab toward</text>
+      <text class="lbl b" x="280" y="518" data-d="1.3" text-anchor="end" style="font-size:30px;fill:#ffb21f">the field</text>
+      <text class="lbl-lg b" x="800" y="760" data-d="1.6" text-anchor="middle" style="font-size:40px;fill:#3fe08f">UPWIND · headwind · no crab · slowest</text>
+      <text class="lbl-lg b" x="1320" y="440" data-d="1.9" style="font-size:40px;fill:#ffb21f">CROSSWIND</text>
+      <text class="lbl b" x="1320" y="482" data-d="1.9" style="font-size:30px;fill:#ffb21f">crab away from</text>
+      <text class="lbl b" x="1320" y="518" data-d="1.9" style="font-size:30px;fill:#ffb21f">the field</text>
+      <text style="font-size:30px" class="lbl b" x="800" y="545" data-d="2.2" text-anchor="middle">field bounded by section-line roads</text>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 step 5 “Establish the proper crab angle to maintain a uniform distance from the field boundaries” and Figure 3-33 (redrawn) · AFH pp. 7-5, 7-6 · animation by Savary Lesson Plans: speed varies with groundspeed, crab angle exaggerated</div>
+  <aside class="notes"><p>Watch the animation: the airplane moves fastest on downwind and slowest on upwind, and on base and crosswind the nose points into the wind (toward the field on base, away from the field on the crosswind leg) while the track stays parallel to the road.</p><p>With the wind from the other direction, the legs that need the crab are still the legs perpendicular to the wind. If the wind is not along the long axis, every leg needs some correction.</p></aside>
+</section>
+
+<!-- 18 CORNER TIMING -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 6</span>Timing · S4 · AI K5</div>
+  <h2 class="b">Start each turn abeam one boundary, finish abeam the next</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 640">
+        <path class="road" d="M420 0V640M0 320H820"/>
+        <path d="M420 0V640M0 320H820" stroke="#f7f4ec" stroke-width="2" stroke-dasharray="12 12"/>
+        <rect class="ground" x="430" y="330" width="390" height="310"/>
+        <circle cx="420" cy="320" r="12" fill="#2ad8f0"/><text class="lbl" x="440" y="370" style="fill:#2ad8f0">field corner</text>
+        <path id="cor" class="path draw" data-dur="2.4" d="M820 140H420A180 180 0 0 0 240 320V640"/>
+        <path class="ghost b" data-d="1" d="M420 320L420 140M420 320L240 320"/>
+        <text class="lbl b" x="436" y="240" data-d="1.2" style="fill:#8aa0c0">radius = offset</text>
+        <use href="#ac-top" class="fly acft" data-path="#cor" data-dur="5" data-scale="1.6" data-loop/>
+        <circle class="pt b" data-d="1.4" cx="420" cy="140" r="11"/><text class="lbl b" x="440" y="110" data-d="1.4" style="fill:#ffb21f">START turn: abeam boundary</text>
+        <circle class="pt b" data-d="1.8" cx="240" cy="320" r="11"/><text class="lbl b" x="20" y="390" data-d="1.8" style="fill:#ffb21f">COMPLETE turn:</text><text class="lbl b" x="20" y="418" data-d="1.8" style="fill:#ffb21f">abeam boundary</text>
+        <path d="M780 540H640" stroke="#2ad8f0" stroke-width="6" marker-end="url(#arw-cy)"/><text class="lbl" x="710" y="525" text-anchor="middle" style="fill:#2ad8f0">WIND</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon step 6</span>Commence and complete turns abeam the field boundaries.</div>
+      <div class="call faa b"><span class="lbl">AFH 7-7 · roll rate</span>“When the wind is from a direction that could drift the airplane into the course, the banking roll rate should be slow. When the wind is from a direction that could drift the airplane to the outside of the course, the banking roll rate should be quick.”</div>
+      <ul class="b">
+        <li class="b">Use the <b>wingtip</b> on the road extension as the start cue.</li>
+        <li class="b">Turning late or early shows up immediately as a leg that is too close or too far: AFH error #9, <b>inaccurate timing</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 step 6 and Figure 3-33 (“start turn at boundary”, “complete turn at boundary”) · AFH pp. 7-6, 7-7 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Geometry: if the airplane starts the turn as it passes the extension of the next boundary and finishes as it crosses the extension of the old one, the turn is a quarter circle around the field corner with a radius equal to the leg offset. That is why the turns blend into the legs at the same distance.</p></aside>
+</section>
+
+<!-- 19 FOUR TURNS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 7</span>The four turns · K3 · S4</div>
+  <h2 class="b sm">Each corner gets the bank its groundspeed needs, never more than 45°</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Downwind → base:</b> roll in <b class="rd">steep</b>, rapid but not excessive; reduce bank as the tailwind becomes a crosswind. Turn <b>more than 90°</b> to crab toward the inside.<span class="co">AFH 7-6 · HIGHEST GROUNDSPEED</span></div>
+      <div class="step"><b>Base → upwind:</b> <b class="am">medium</b> bank, reducing as the crosswind becomes a headwind. Turn <b>less than 90°</b>: you were already crabbed into the wind.<span class="co">AFH 7-6</span></div>
+      <div class="step"><b>Upwind → crosswind:</b> roll in <b class="gr">slowly, shallow</b> bank; the developing crosswind drifts you inside. Turn <b>less than 90°</b>, crab toward the outside.<span class="co">AFH 7-6 · LOWEST GROUNDSPEED</span></div>
+      <div class="step"><b>Crosswind → downwind:</b> <b class="am">medium</b> bank and a turn <b>more than 90°</b>; groundspeed builds, so hold the bank, then roll out rapidly but not excessively.<span class="co">AFH 7-6</span></div>
+    </div>
+    <div class="col w40">
+      <div class="draw-box" style="flex:0 0 360px">
+        <svg class="dw" viewBox="0 0 640 400">
+          <path class="ghost" d="M150 60H490A70 70 0 0 1 560 130V270A70 70 0 0 1 490 340H150A70 70 0 0 1 80 270V130A70 70 0 0 1 150 60Z"/>
+          <path class="draw" data-d=".2" d="M150 60A70 70 0 0 0 80 130" stroke="#ff4d5e" stroke-width="10" fill="none"/>
+          <path class="draw" data-d=".6" d="M80 270A70 70 0 0 0 150 340" stroke="#ffb21f" stroke-width="7" fill="none"/>
+          <path class="draw" data-d="1" d="M490 340A70 70 0 0 0 560 270" stroke="#3fe08f" stroke-width="4" fill="none"/>
+          <path class="draw" data-d="1.4" d="M560 130A70 70 0 0 0 490 60" stroke="#ffb21f" stroke-width="7" fill="none"/>
+          <text class="lbl b" x="100" y="34" data-d=".4" style="fill:#ff4d5e">1 · steepest</text>
+          <text class="lbl b" x="100" y="380" data-d=".8" style="fill:#ffb21f">2 · medium</text>
+          <text class="lbl b" x="440" y="380" data-d="1.2" style="fill:#3fe08f">3 · shallow</text>
+          <text class="lbl b" x="440" y="34" data-d="1.6" style="fill:#ffb21f">4 · medium</text>
+          <path d="M400 200H240" stroke="#2ad8f0" stroke-width="6" marker-end="url(#arw-cy)"/>
+          <text class="lbl" x="320" y="180" text-anchor="middle" style="fill:#2ad8f0">WIND</text>
+        </svg>
+      </div>
+      <div class="call pf b"><span class="lbl">Paragon step 7</span>Vary the bank angle (not to exceed 45°) to maintain a constant radius during the turns.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 7-6, 7-7 · Paragon P100i V1.6 Rectangular Course steps 6–7 (p. 175) · drawing by Savary Lesson Plans (line weight = relative bank)</div>
+  <aside class="notes"><p>Why more or less than 90°: on base the nose is crabbed toward the inside of the course, so the turn onto base goes past 90° and the turn off base (to upwind) is short of 90°. On the crosswind leg the nose is crabbed toward the outside, so the turn onto it is short of 90° and the turn off it (to downwind) goes past 90°.</p><p>Every turn is constant radius over the ground, and the bank continuously changes as groundspeed changes inside the turn: decreasing in turns 1 and 2, increasing in turns 3 and 4.</p></aside>
+</section>
+
+<!-- 20 SIGHT PICTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Outside references</span>Nose, wingtips, ground · S6 · R1</div>
+  <h2 class="b">Eyes outside: the bank changes all the way around the box</h2>
+  <div class="row c">
+    <div class="col w45" style="align-items:center">
+      <div class="ai b" data-seq="0,0;0,-40;0,-20;0,0;0,-25;0,0;0,-15;0,0;0,-25;0,0" data-caps="DOWNWIND · WINGS LEVEL|TURN 1 · STEEP|… SHALLOWING|BASE · CRABBED|TURN 2 · MEDIUM|UPWIND · WINGS LEVEL|TURN 3 · SHALLOW|CROSSWIND · CRABBED|TURN 4 · MEDIUM|DOWNWIND" data-loop data-hold="1.2"></div>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 7-7</span>The pilot should visually use the ground-based, nose, and wingtip references to position the airplane in attitude and in orientation to the rectangular course.</div>
+      <ul class="b">
+        <li class="b"><b>Altitude:</b> hold the pitch picture on the horizon; brief crosschecks of altimeter and airspeed (±100 ft, ±10 kt).</li>
+        <li class="b"><b>Track:</b> the boundary road should stay the same distance off the wingtip on every leg.</li>
+        <li class="b"><b>Coordination:</b> aileron and rudder together in every roll-in and rollout; ball centered.</li>
+        <li class="b"><b>Traffic:</b> the scan never stops, even mid-turn.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 7-1, 7-6, 7-7 · ACS PA.V.B.S6, S7 · animated attitude indicator by Savary Lesson Plans (left pattern; bank angles illustrative, they depend on the day’s wind)</div>
+  <aside class="notes"><p>The bank values shown are only an illustration of “steep, medium, shallow, medium” for a left pattern with the wind along the long axis. On a calm day all four turns use about the same bank; on a windy day the difference is large. Never exceed 45° (Paragon step 7).</p></aside>
+</section>
+
+<!-- 21 REVERSE / RIGHT PATTERN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 8</span>Reverse course · S3a</div>
+  <h2 class="b">Left or right pattern: same rules, mirror image</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="40 -10 940 530">
+        <rect class="ground" x="110" y="150" width="270" height="200" rx="4"/>
+        <rect class="ground" x="620" y="150" width="270" height="200" rx="4"/>
+        <path id="lp" class="path draw" data-dur="2" d="M420 0L330 90Q310 110 282 110H110A40 40 0 0 0 70 150V350A40 40 0 0 0 110 390H380A40 40 0 0 0 420 350V150A40 40 0 0 0 380 110H200"/>
+        <path id="rp" class="path draw" data-d=".6" data-dur="2" d="M580 0L670 90Q690 110 718 110H890A40 40 0 0 1 930 150V350A40 40 0 0 1 890 390H620A40 40 0 0 1 580 350V150A40 40 0 0 1 620 110H800"/>
+        <use href="#ac-top" class="fly acft" data-path="#lp" data-dur="6" data-scale="1.2" data-loop/>
+        <use href="#ac-top" class="fly acft" data-path="#rp" data-d=".6" data-dur="6" data-scale="1.2" data-loop/>
+        <path d="M330 250H170" stroke="#2ad8f0" stroke-width="6" marker-end="url(#arw-cy)"/>
+        <path d="M670 250H830" stroke="#2ad8f0" stroke-width="6" marker-end="url(#arw-cy)"/>
+        <text class="lbl-lg b" x="245" y="460" data-d="1" text-anchor="middle">LEFT PATTERN</text>
+        <text class="lbl b" x="245" y="495" data-d="1.1" text-anchor="middle">field on the pilot’s side</text>
+        <text class="lbl-lg b" x="755" y="460" data-d="1.3" text-anchor="middle">RIGHT PATTERN</text>
+        <text class="lbl b" x="755" y="495" data-d="1.4" text-anchor="middle">look across the cockpit</text>
+        <text class="lbl" x="250" y="230" text-anchor="middle" style="fill:#2ad8f0">WIND</text>
+        <text class="lbl" x="750" y="230" text-anchor="middle" style="fill:#2ad8f0">WIND</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon step 8</span>Reverse course, as directed.</div>
+      <div class="call faa b"><span class="lbl">ACS S3a</span>“Enter a left or right pattern, 600 to 1,000 feet above ground level (AGL) at an appropriate distance from the selected reference area, 45° to the downwind leg.”</div>
+      <ul class="b">
+        <li class="b">The track sits <b>outside</b> the boundaries so the references can be seen <b>from either pilot seat</b>.</li>
+        <li class="b">In a right pattern the low wing is on the far side: keep the road in view and keep the offset honest.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 step 8 (p. 175) · AFH p. 7-5 · ACS PA.V.B.S3a, AI.IX.E.S3a · drawing by Savary Lesson Plans</div>
+</section>
+
+<!-- 22 TRAFFIC PATTERN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag wh">AFH 8-1 to 8-4</span>K4 · Relationship of rectangular course to airport traffic pattern</div>
+  <h2 class="b sm">The rectangular course is the traffic pattern without the runway</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/afh-8-1.webp" alt="FAA illustration of a left-hand traffic pattern around a runway with wind, showing the entry at 45 degrees to the downwind leg, then base, final, departure and crosswind legs"></div>
+      <figcaption><b>Figure 8-1.</b> Traffic patterns. AFH p. 8-2</figcaption></figure>
+    <div class="col">
+      <table class="t b">
+        <tr><th></th><th>Rectangular course</th><th>P100i traffic pattern</th></tr>
+        <tr><td class="k">Entry</td><td>45° to downwind</td><td>45° to downwind, abeam midfield</td></tr>
+        <tr><td class="k">Speed</td><td>≈ 90 KIAS · ≈ 2,100 RPM</td><td>90 KIAS · ≈ 2,100 RPM</td></tr>
+        <tr><td class="k">Height</td><td>1,000 ft AGL</td><td>TPA, usually 1,000 ft above the airport</td></tr>
+        <tr><td class="k">Offset</td><td>½–¾ mile from the field</td><td>downwind ½–1 mile from the runway</td></tr>
+        <tr><td class="k">Wind</td><td colspan="2">Same crab on base, same groundspeed changes, same “turn more / less than 90°”</td></tr>
+      </table>
+      <div class="call warn b"><span class="lbl">The trap it prevents · AFH 5-20</span>Tailwind on base → late turn → overshoot → bottom rudder: a skidding cross-control stall. Overshoot? Go around.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 8-1 to 8-4 (Figure 8-1), p. 5-20 · Paragon P100i V1.6 Traffic Pattern Operations steps 2, 5 (p. 104) and Rectangular Course step 4 (p. 175) · ACS PA.V.B.K4, AI.IX.E.K4</div>
+  <aside class="notes"><p>Leg names match: the rectangular course downwind, base, upwind and crosswind legs become downwind, base, final/departure and crosswind in the pattern. On base the AFH notes the longitudinal axis may not be aligned with the ground track if turned into the wind to counteract drift: exactly the crab practiced here.</p><p>AFH 5-20: at the low altitude of a base-to-final turn, a pilot should be reluctant to use bank angles greater than 30° and should not make a skidding turn to correct an overshoot.</p></aside>
+</section>
+
+<!-- 23 COLLISION -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">R2</span>Collision hazards</div>
+  <h2 class="b sm">Low, slow, heads-down on a road: build the traffic scan into the maneuver</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/afh-8-4.webp" alt="FAA bar chart of the location distribution of mid-air collisions in the airport traffic pattern: downwind 16 percent, final 34 percent, short final 16 percent, runway 34 percent"></div>
+      <figcaption><b>Figure 8-4.</b> Location distribution of mid-air collisions in the airport traffic pattern. AFH p. 8-6</figcaption></figure>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 8-6 · mid-air facts</span>Most occur in good visibility, between two aircraft going in the same direction, and nearly all at or near uncontrolled airports below 1,000 ft.</div>
+      <ul class="b">
+        <li class="b"><b>Before:</b> two 90° clearing turns looking left, right, above and below; radio call on the practice frequency.</li>
+        <li class="b"><b>During:</b> clear the area “initially and throughout the maneuver” (AFH error #1). Practice areas collect other ground-reference traffic at the same altitude.</li>
+        <li class="b"><b>Be seen:</b> Paragon pre-maneuver checklist: landing light on, beacon/strobe on.</li>
+        <li class="b">The same habits carry straight into the <b>pattern</b>, where these collisions happen.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 7-2, 7-7 (error list), 8-6 (Figure 8-4) · Paragon P100i V1.6 Pre-Maneuver Checklist (p. 137) · ACS PA.V.B.R2, AI.IX.E.R2</div>
+</section>
+
+<!-- 24 STALL MARGIN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">R3 · R5</span>Low altitude, steep turn, uncoordinated</div>
+  <h2 class="b">Know the stall speed at your steepest bank before you go low</h2>
+  <div class="row">
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="45">0</span><small>°</small></div><div class="k">Bank limit</div><div class="s2">Paragon step 7 · AFH 7-2</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="1.41">0</span><small>G</small></div><div class="k">Level turn at 45°</div><div class="s2">calculated: 1 ÷ cos 45°</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="56">0</span><small>KIAS</small></div><div class="k">POH example</div><div class="s2">2,350 lb · 40° · flaps up</div></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 7-2</span>“As part of preflight planning, the pilot should determine the predicted (POH/AFM) stall speed at 50° or at the highest bank angle expected during the maneuver to assure there will be a safety margin above the stall speed.”</div>
+    </div>
+    <div class="col w40">
+      <div class="call warn b"><span class="lbl">R3 · low altitude</span>At 1,000 ft AGL there is little time after a stall, spin or engine failure. Keep a landing field in reach; if the bank needed is too steep, exit and move farther from the reference (AFH 7-5).</div>
+      <div class="call warn b"><span class="lbl">R5 · uncoordinated flight</span>Using rudder alone to “tighten” a turn makes a skid. In a skid the bank may increase to a dangerous attitude; a stall then can start a spin. Aileron and rudder together, ball centered.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 5-19, 5-20, 7-2, 7-5 · POH VB-2960 Figure 5-5 (p. 5-13, power-off stall speed example) · Paragon P100i V1.6 step 7 · load factor calculated</div>
+  <aside class="notes"><p>Have the student read POH Figure 5-5 for today’s weight at 45° of bank, flaps up, before the flight. The POH example (2,350 lb, 40°, flaps up) gives 56 KIAS. Stall speed rises with the square root of load factor: √1.41 ≈ 1.19, about 19% higher at 45° in a level turn.</p><p>90 KIAS pattern speed gives a comfortable margin, but only if the bank is not allowed to go past 45° and the turn stays coordinated.</p></aside>
+</section>
+
+<!-- 25 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Every element · common errors</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 26 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S7</span>Completion standards</div>
+  <h2 class="b">Two numbers to hold and one track to fly</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">±<span class="count" data-to="100">0</span><small>ft</small></div><div class="k">Altitude</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>kt</small></div><div class="k">Airspeed</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="600">0</span>–1,000<small>ft</small></div><div class="k">AGL entry (S3a)</div></div>
+    <div class="stat b"><div class="v">≤ <span class="count" data-to="45">0</span><small>°</small></div><div class="k">Bank (Paragon)</div></div>
+  </div>
+  <table class="t b" style="margin-top:34px">
+    <tr><th>Test</th><th>Task</th><th>Skills wording</th><th>Extra elements</th></tr>
+    <tr><td class="k">Private Pilot · ACS-6C</td><td class="mono">PA.V.B</td><td>“The applicant exhibits the skill to…”</td><td>—</td></tr>
+    <tr><td class="k">Flight Instructor · ACS-25</td><td class="mono">AI.IX.E</td><td>“Demonstrates and simultaneously explains how to…”</td><td>K5 common errors · S8 analyze and correct common errors</td></tr>
+    <tr><td class="k">Paragon completion standards</td><td class="mono">P100i V1.6</td><td colspan="2">Clear the area · suitable area · enter 45° to downwind at 600–1,000 AGL · wind-drift correction · divide attention, coordinated · ±100 ft, ±10 kt</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 37 · FAA-S-ACS-25 pp. 62–63 · Paragon P100i V1.6 Rectangular Course completion standards (p. 175)</div>
+</section>
+
+<!-- 27 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R5 · identify, assess, mitigate</div>
+  <h2 class="b sm">Five risks, and how to manage each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Division of attention between aircraft control and orientation.</b><span class="why">Assess: track, altitude and traffic all compete for the eyes. Mitigate: scan several references, brief crosschecks, attitude flown on the horizon.</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Collision hazards.</b><span class="why">Mitigate: clearing turns, practice-area radio call, lights on, clear initially and throughout, look for helicopters, towers and wires.</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Low altitude maneuvering, including stall, spin, or controlled flight into terrain (CFIT).</b><span class="why">Mitigate: 600–1,000 ft AGL (Paragon 1,000), ≥ 500 ft over obstructions, bank ≤ 45°, stall speed known, landing field in reach.</span></span></div>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Mitigate: aviate first, keep the field and practice-area boundary in sight, periodic engine instrument scan, exit and re-enter rather than chase a bad leg.</span></span></div>
+  <div class="el b"><span class="c cr">R5</span><span class="x"><b>Uncoordinated flight.</b><span class="why">Mitigate: aileron and rudder together on every roll-in and rollout; never tighten a turn with rudder alone.</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS PA.V.B / AI.IX.E R1–R5 · AFH pp. 5-20, 7-1, 7-2, 7-7 · Paragon P100i V1.6 Pre-Maneuver Checklist, Rectangular Course</div>
+</section>
+
+<!-- 28 SKILLS 1 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S3</div>
+  <h2 class="b sm">Skills the examiner will watch (1 of 2)</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Clear the area.</b><span class="why">Paragon CHEAPS and two 90° clearing turns.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Select a suitable ground reference area, line, or point as appropriate.</b><span class="why">A field bounded by four section lines, about pattern-sized, long axis along the wind.</span></span></div>
+  <div class="el b"><span class="c cs">S3a</span><span class="x"><b>Rectangular course: enter a left or right pattern, 600 to 1,000 feet above ground level (AGL) at an appropriate distance from the selected reference area, 45° to the downwind leg.</b></span></div>
+  <div class="el b"><span class="c cs">S3b</span><span class="x"><b>S-turns: enter perpendicular to the selected reference line, 600 to 1,000 feet AGL at an appropriate distance from the selected reference area.</b></span></div>
+  <div class="el b"><span class="c cs">S3c</span><span class="x"><b>Turns around a point: enter at an appropriate distance from the reference point, 600 to 1,000 feet AGL at an appropriate distance from the selected reference area.</b></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 37 (PA.V.B) · FAA-S-ACS-25 p. 62 (AI.IX.E) · Paragon P100i V1.6</div>
+</section>
+
+<!-- 29 SKILLS 2 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S4–S8</div>
+  <h2 class="b sm">Skills the examiner will watch (2 of 2)</h2>
+  <div class="el b"><span class="c cs">S4</span><span class="x"><b>Apply adequate wind-drift correction during straight and turning flight to maintain a constant ground track around a rectangular reference area…</b><span class="why">Crab on the legs, bank varied with groundspeed in the turns.</span></span></div>
+  <div class="el b"><span class="c cs">S5</span><span class="x"><b>If performing S-Turns, reverse the turn directly over the selected reference line; if performing turns around a point, complete turns in either direction, as specified by the evaluator.</b></span></div>
+  <div class="el b"><span class="c cs">S6</span><span class="x"><b>Divide attention between airplane control, traffic avoidance and the ground track while maintaining coordinated flight.</b></span></div>
+  <div class="el b"><span class="c cs">S7</span><span class="x"><b>Maintain altitude ±100 feet; maintain airspeed ±10 knots.</b></span></div>
+  <div class="el b"><span class="c cs">S8</span><span class="x"><b>Analyze and correct common errors related to this Task.</b><span class="why">CFI only (AI.IX.E.S8), together with K5 “Common errors related to this Task”: next slide.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 37 (PA.V.B) · FAA-S-ACS-25 pp. 62–63 (AI.IX.E)</div>
+</section>
+
+<!-- 30 ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">AFH 7-7</span>AI K5 · Common errors related to this Task · S8 analyze and correct</div>
+  <h2 class="b sm">The AFH errors that have an FAA fix, and the fix the FAA text gives for each</h2>
+  <div class="errs rc-errs" style="grid-template-columns:repeat(3,1fr);gap:12px">
+    <div class="er b"><h4>1 · Failure to adequately clear the surrounding area for safety hazards, initially and throughout the maneuver.</h4><p><span class="lb fx">Fix</span>Two 90° clearing turns, looking left, right, above and below; look for aircraft, helicopters, towers and wires (AFH 7-2). Keep scanning for hazards (AFH 7-1).</p></div>
+    <div class="er b"><h4>3 · Failure to maintain altitude during the maneuver.</h4><p><span class="lb fx">Fix</span>Hold a constant altitude, airspeed and distance (AFH 7-5), using the natural horizon and ground references with brief instrument scans (AFH 7-1).</p></div>
+    <div class="er b"><h4>4 · Failure to properly assess wind direction.</h4><p><span class="lb fx">Fix</span>Consider wind direction when selecting the references (AFH 7-2); enter downwind, wind on the tail (AFH 7-6). Paragon step 2: long axis ≈ parallel to the wind.</p></div>
+    <div class="er b"><h4>5 · Failure to establish the appropriate wind correction angle.</h4><p><span class="lb fx">Fix</span>Angle the airplane into the wind enough to cancel the drift (AFH 7-2); adjust to the references, not a calculation (AFH 7-3).</p></div>
+    <div class="er b"><h4>6 · Failure to apply coordinated aileron and rudder pressure, resulting in slips and skids.</h4><p><span class="lb fx">Fix</span>Roll into and out of every turn with coordinated aileron and rudder pressures (AFH 7-6).</p></div>
+    <div class="er b"><h4>7 · Failure to manipulate the flight controls in a smooth and continuous manner.</h4><p><span class="lb fx">Fix</span>Use several references to make almost imperceptible adjustments (AFH 7-1); roll in “rapid, but not excessive” (AFH 7-6).</p></div>
+    <div class="er b"><h4>8 · Failure to properly divide attention between airplane control and orientation with ground references.</h4><p><span class="lb fx">Fix</span>Do not fixate on one reference: scan across several, far ahead and close (AFH 7-1, 7-5), plus flight and engine instruments at regular intervals (AFH 7-1).</p></div>
+    <div class="er b"><h4>9 · Failure to execute turns with accurate timing.</h4><p><span class="lb fx">Fix</span>Start and finish turns abeam the boundaries (Paragon step 6). Roll rate slow if the wind drifts you in, quick if it drifts you out (AFH 7-7).</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 7-7 (error list, AFH numbering and wording) · fixes: AFH pp. 7-1, 7-2, 7-3, 7-5, 7-6, 7-7 · Paragon P100i V1.6 Rectangular Course steps 2, 6 (p. 175)</div>
+  <aside class="notes"><p>CFI applicants (AI.IX.E.K5, S8) must recognize each error from the right seat and give the correction. The AFH list does not state causes for these errors, so the cards show only the error and the FAA fix. AFH error 2 (failure to establish a constant, level altitude prior to entering the maneuver) is not shown as a card because the FAA text gives no fix for it; the cards keep the AFH numbering.</p><p>Related AFH text: “It is a common error for beginning pilots to fixate on a specific reference … A pilot fixating on any one reference loses the ability to determine rate” (AFH p. 7-1).</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

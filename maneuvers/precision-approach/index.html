@@ -1,0 +1,881 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Precision Approach · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Precision Approach","codes":["IR.VI.B","CFII.VIII.B"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"IR.VI.B":["K1","K2","K3","K4","R1","R2","R3","R4","R5","R6","R7","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10","S11","S12","S13","S14","S15","S16","S17"],
+"CFII.VIII.B":["1a","1b","1c","1d","1e","1f","1g","1h","1i","2a","2b","2c","2d","2e","3","4","5"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Instrument approach procedures</span>Instrument · CFII</div>
+  <h1 class="b" style="margin-top:26px">Precision<br>Approach</h1>
+  <div class="sub b">ILS · LPV · LNAV/VNAV · fly the glideslope to DA, then land or go missed</div>
+  <div class="codes b"><span><b>IR.VI.B</b> Instrument ACS-8C</span><span><b>CFII.VIII.B</b> CFII PTS 8081-9E</span></div>
+  <div style="position:absolute;right:100px;top:110px;width:700px;height:560px">
+    <svg class="dw" viewBox="0 0 1000 800">
+      <rect x="0" y="640" width="1000" height="160" class="ground"/>
+      <rect x="720" y="626" width="250" height="14" fill="#2a3446"/>
+      <path d="M735 633H955" stroke="#f7f4ec" stroke-width="2" stroke-dasharray="14 10"/>
+      <path class="ghost" d="M60 200H240L700 560L760 632"/>
+      <path id="hero" class="path draw" data-dur="3" d="M60 200H240L640 513C680 480 720 400 820 300L980 160"/>
+      <path class="draw" data-d="3" d="M640 513L760 632" stroke="#3fe08f" stroke-width="4" stroke-dasharray="10 8" fill="none" data-keepdash/>
+      <line x1="640" y1="470" x2="640" y2="640" stroke="#ffb21f" stroke-width="3" stroke-dasharray="8 6"/>
+      <text class="lbl b" x="560" y="455" data-d="2.2" style="fill:#ffb21f">DA</text>
+      <text class="lbl b" x="70" y="180" data-d=".6">90 KIAS · ½ DOT LOW</text>
+      <text class="lbl b" x="300" y="300" data-d="1.2" style="fill:#2ad8f0">GLIDESLOPE ≈ 3°</text>
+      <text class="lbl b" x="700" y="250" data-d="2.6" style="fill:#ff4fd8">GO MISSED</text>
+      <text class="lbl b" x="700" y="700" data-d="3.2" style="fill:#3fe08f">GO VISUAL</text>
+      <use href="#ac-side" class="fly acft" data-side data-path="#hero" data-dur="8" data-scale="1.5" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers one task for two tests: the Instrument Rating practical test (IR.VI.B, ACS-8C) and the CFII practical test (Area VIII, Task B, FAA-S-8081-9E). The Instrument applicant must fly it; the CFII applicant must describe it, demonstrate it while explaining it, and analyze and correct the common errors.</p><p>The airplane is the Piper Pilot 100i (G3X Touch, GNX 375, GNC 255A, G5 standby, GFC 500 autopilot). The procedure is the Paragon Standards Manual P100i V1.6 "Precision Approach Procedure (ILS, LPV, LNAV/VNAV)". Confirm airplane numbers in the POH of the airplane you fly.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from the signal in space to the decision at DA</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · What it is</text><text class="lbl" x="20" y="560">objective · PA vs APV</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="380" y="90">2 · The systems</text><text class="lbl" x="380" y="60">ILS · WAAS/LPV · G3X · GFC 500</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="770" y="490">3 · Minimums &amp; descent</text><text class="lbl" x="770" y="520">DA · inop equipment · fpm · stabilized</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1160" y="70">4 · P100i procedure</text><text class="lbl" x="1160" y="40">Paragon tasks A–B · callouts · DA</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1380" y="380">5 · Standards · errors</text><text class="lbl" x="1380" y="410">tolerances · risks · skills · errors</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS-8C · PTS 8081-9E</span>Objective</div>
+  <h2 class="b sm">Fly an approach with approved vertical guidance, solely by instruments, down to a decision altitude</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IR.VI.B · objective</span>“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with performing precision approach procedures solely by reference to instruments.”</div>
+      <div class="call faa b"><span class="lbl">ACS Appendix 3 · Task B</span>“The applicant must accomplish a precision approach to the decision altitude (DA) using aircraft navigational equipment for centerline and vertical guidance in simulated or actual instrument meteorological conditions. A precision approach is a standard instrument approach procedure to a published decision altitude using provided approved vertical guidance.”</div>
+    </div>
+    <div class="col w45">
+      <div class="call b"><span class="lbl">CFII · VIII.B</span>Instructional knowledge of 1a–1i, common errors 2a–2e and the MFD (5), plus <b>3</b> “Demonstrates and simultaneously explains a precision instrument approach from an instructional standpoint.” <b>4</b> “Analyzes and corrects simulated common errors related to a precision instrument approach.”</div>
+      <div class="call tip b"><span class="lbl">On the checkride</span>The evaluator has discretion to have the applicant perform a <b>landing or a missed approach</b> at the completion of each approach. Brief both before the FAF.</div>
+      <div class="call pf b"><span class="lbl">Paragon P100i · p. 242</span>One procedure for <b>ILS, LPV and LNAV/VNAV</b>: Task A initial segment, Task B final segment and glideslope intercept.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 15 and Appendix 3 p. 34 · FAA-S-8081-9E p. 11, Area VIII Task B p. 41 · Paragon Standards Manual P100i V1.6 p. 242</div>
+  <aside class="notes"><p>Read the Appendix 3 definition aloud. Notice the wording: "approved vertical guidance" to a "published decision altitude". That is why Paragon uses the same procedure for the ILS and for the RNAV (GPS) approach flown to LPV or LNAV/VNAV minimums.</p><p>The CFII PTS (p. 11) repeats the same definition and adds that the applicant must use the installed RNAV system if the airplane has one.</p></aside>
+</section>
+
+<!-- 4 PA vs APV -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AIM 5-4-5</span>Three families of approaches</div>
+  <h2 class="b sm">The AIM calls the ILS a precision approach and LPV an APV; both are flown to a DA</h2>
+  <div class="grid g3">
+    <div class="card b"><h3 class="gr">Precision Approach (PA)</h3><p>“An instrument approach based on a navigation system that provides course and glidepath deviation information meeting the precision standards of ICAO Annex 10.” Examples: <b>PAR, ILS, GLS</b>.</p></div>
+    <div class="card b"><h3 class="cy">Approach with Vertical Guidance (APV)</h3><p>Provides course and glidepath deviation information but is not required to meet the precision standards. Examples: <b>Baro-VNAV, LDA with glidepath, LNAV/VNAV, LPV</b>.</p></div>
+    <div class="card b"><h3 class="am">Nonprecision Approach (NPA)</h3><p>Course deviation information but <b>no glidepath</b> deviation information. Examples: <b>VOR, NDB, LNAV</b>. A published VDA does not make it an APV: it is still flown to an MDA.</p></div>
+  </div>
+  <div class="row" style="margin-top:26px">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 1-1-18 · LPV</span>WAAS angular guidance “allows the use of the same TERPS approach criteria used for ILS approaches. LPV minima may have a decision altitude as low as 200 feet height above touchdown with visibility minimums as low as 1/2 mile.”</div>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">P100i · POH 1.21 · 2.27</span>“…TSO-C145c Class 3 approved Garmin GNX 375 navigator…” has “airworthiness approval for navigation using GPS and GPS/SBAS … for IFR en-route, terminal area, non-precision approach, and <b>approach procedures with vertical guidance</b> operations.” RNP APCH LPV minima: “Radius-to-Fix (RF) Legs are not authorized.” GFC 500: “Autopilot approved for <b>Category 1 precision approaches</b> and non-precision approaches only.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 5-4-5 a7, p. 5-4-8 · AIM 1-1-18 b, p. 1-1-35 · POH VB-2960 §1.21 pp. 1-7, 1-17 · §2.27 p. 2-18</div>
+  <aside class="notes"><p>Students often ask "is an LPV a precision approach?" The honest answer: the AIM classifies it as an APV because it does not meet ICAO Annex 10 precision standards, but for the practical test it is a "standard instrument approach procedure to a published decision altitude using provided approved vertical guidance", so it satisfies IR.VI.B. Paragon flies ILS, LPV and LNAV/VNAV with the same procedure.</p></aside>
+</section>
+
+<!-- 5 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K2 · K3 · CFII 1c · 5</div>
+  <h2 class="b" style="font-size:100px">Where the needles<br>come from</h2>
+  <div style="position:absolute;right:100px;top:250px;width:800px"><div class="el b" style="padding:10px 0"><span class="c ck">K2</span><span class="x"><b>Navigation system displays, annunciations, and modes of operation.</b><span class="why">G3X HSI, GNC 255A, GNX 375, G5 and GFC 500 in the Pilot 100i</span></span></div><div class="el b" style="padding:10px 0"><span class="c ck">K3</span><span class="x"><b>Ground-based and satellite-based navigation systems (orientation, course determination, equipment, tests and regulations, interference, appropriate use of navigation data, signal integrity).</b><span class="why">ILS and WAAS/LPV</span></span></div><div class="el b" style="padding:10px 0"><span class="c ck">CFII 5</span><span class="x"><b>Exhibits instructional knowledge on the uses of the MFD and other parameters to maintain desired flightpath.</b></span></div></div>
+</section>
+
+<!-- 6 ILS COMPONENTS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IFH 9-35 · AIM 1-1-9</span>K3 · ground-based system</div>
+  <h2 class="b sm">An ILS gives guidance, range and visual information to one runway</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/ifh-9-33.webp" alt="FAA illustration of an instrument landing system: localizer antenna at the far end of the runway, glide slope transmitter beside the touchdown zone, outer and middle markers under the approach path, and a rate of descent chart"></div>
+      <figcaption><b>Figure 9-33.</b> Instrument landing systems. IFH p. 9-36</figcaption></figure>
+    <div class="col">
+      <div class="grid g3">
+        <div class="card b"><h3 class="cy">Guidance</h3><p><b>Localizer</b> (left/right) and <b>glide slope</b> (up/down).</p></div>
+        <div class="card b"><h3 class="am">Range</h3><p><b>Marker beacons</b> and <b>DME</b>.</p></div>
+        <div class="card b"><h3 class="gr">Visual</h3><p><b>Approach lights</b>, touchdown and centerline lights, runway lights.</p></div>
+      </div>
+      <ul class="b" style="margin-top:18px">
+        <li class="b">Basic components: localizer, glide slope, outer marker; an inner marker only with CAT II/III procedures.</li>
+        <li class="b">The OM may be replaced by a compass locator, PAR, ASR, DME/VOR/NDB fixes on the procedure, or a suitable <b>RNAV (GPS)</b> system able to identify the fix.</li>
+        <li class="b"><b>CAT I</b> needs only an instrument rating and suitable equipment; CAT II and III need special certification.</li>
+        <li class="b">The chart's rate-of-descent table (lower left): <b>90 kt on a 3° slope ≈ 475 fpm</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 1-1-9 a, p. 1-1-11 · IFH FAA-H-8083-15B pp. 9-35, 9-36, Figure 9-33</div>
+  <aside class="notes"><p>Point at each box on the IFH figure: localizer antenna beyond the far end of the runway, glide slope antenna 750 to 1,250 ft down the runway and offset to one side, the outer marker 4 to 7 miles out.</p><p>Keep the rate of descent table in mind; we come back to it when we compute the descent rate for 90 KIAS.</p></aside>
+</section>
+
+<!-- 7 LOCALIZER -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AIM 1-1-9 b · IFH 9-37</span>K3 · localizer</div>
+  <h2 class="b sm">The localizer is a narrow funnel: 700 feet wide at the threshold</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 640">
+        <rect x="40" y="300" width="150" height="40" fill="#2a3446"/><text class="lbl" x="58" y="292">RUNWAY</text>
+        <rect x="20" y="306" width="14" height="28" fill="#ffb21f"/><text class="lbl" x="2" y="380" style="fill:#ffb21f">LOC ANTENNA</text>
+        <path class="draw" data-dur="1.4" d="M27 320L940 80M27 320L940 560" stroke="#2ad8f0" stroke-width="3" fill="none"/>
+        <path d="M27 320L940 80L940 560Z" fill="rgba(42,216,240,.07)"/>
+        <path class="draw" data-d="1" d="M27 320H940" stroke="#f7f4ec" stroke-width="2" stroke-dasharray="12 10" fill="none" data-keepdash/>
+        <path id="lint" class="path draw" data-d="1.4" data-dur="2" d="M720 620L560 360C540 334 520 322 470 320L210 320"/>
+        <use href="#ac-top" class="fly acft" data-path="#lint" data-d="1.4" data-dur="6" data-scale="1.2" data-loop/>
+        <text class="lbl b" x="250" y="110" data-d="1.6" style="fill:#2ad8f0">FULL-SCALE LIMIT ≈ 2.5° EACH SIDE</text>
+        <text class="lbl b" x="196" y="440" data-d="1.9" style="fill:#2ad8f0">700 FT FULL SCALE</text><text class="lbl b" x="196" y="468" data-d="1.9" style="fill:#2ad8f0">AT THRESHOLD</text>
+        <text class="lbl b" x="420" y="610" data-d="2.2" style="fill:#ff4fd8">INTERCEPT, NOT CROSS</text>
+        <text class="lbl b" x="640" y="306" data-d="2.4">FRONT COURSE</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>108.10–111.95 MHz</b>, odd tenths, one of 40 ILS channels.</li>
+        <li class="b">Ident: three letters preceded by <b>“I”</b> (two dots), e.g. I-DIA.</li>
+        <li class="b">Course width normally <b>5°</b>: full scale at 2.5° either side. Sharper and faster than a VOR radial.</li>
+        <li class="b">Usable <b>18 NM within ±10°</b>, 10 NM from 10° to 35°; 1,000 ft above terrain to 4,500 ft above the antenna.</li>
+        <li class="b">The OBS has no effect on the localizer needle; set the inbound course anyway.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">Back course caution</span>Without reverse sensing, fly <b>away</b> from the needle inbound on the back course. Use it only if a back course procedure is published and ATC authorizes it.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 1-1-9 b, pp. 1-1-11, 1-1-12, FIG 1-1-6 · IFH pp. 9-36, 9-37, 9-40 · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>Why it matters for the flight: one dot on a localizer is a much smaller distance than one dot on a VOR radial, and it gets smaller every mile. IFH 9-40: drift corrections should be small and reduced proportionately as the course narrows; by the outer marker the heading corrections should be no greater than 2°.</p><p>IFH operational error #1 (p. 9-42): assuming localizer tracking is the same as VOR tracking.</p></aside>
+</section>
+
+<!-- 8 GLIDESLOPE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AIM 1-1-9 d · IFH 9-37</span>K3 · glide slope</div>
+  <h2 class="b sm">Intercept the glide slope from below, at the published altitude, and the first slope you meet is the real one</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 600">
+        <rect x="0" y="520" width="960" height="80" class="ground"/>
+        <rect x="20" y="510" width="180" height="10" fill="#2a3446"/>
+        <circle cx="120" cy="515" r="9" fill="#ffb21f"/><text class="lbl" x="60" y="570" style="fill:#ffb21f">GS ANTENNA</text>
+        <path class="draw" data-dur="1.4" d="M120 515L940 302" stroke="#3fe08f" stroke-width="5" fill="none"/>
+        <path d="M120 515L940 282L940 322Z" fill="rgba(63,224,143,.10)"/>
+        <path class="draw" data-d="1" d="M120 515L760 60" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="10 8" fill="none" data-keepdash/>
+        <path class="draw" data-d="1.2" d="M120 515L560 30" stroke="#ff4d5e" stroke-width="2" stroke-dasharray="10 8" fill="none" data-keepdash/>
+        <text class="lbl b" x="700" y="175" data-d="1.6" style="fill:#ff4d5e">FALSE COURSES</text><text class="lbl b" x="700" y="205" data-d="1.6" style="fill:#ff4d5e">≈ 9°–12° AND UP</text>
+        <text class="lbl b" x="380" y="480" data-d="1.4" style="fill:#3fe08f">GLIDEPATH ≈ 3° · 1.4° THICK</text>
+        <path id="gsi" class="path draw" data-d="1.8" data-dur="2" d="M960 360H700L120 511"/>
+        <use href="#ac-side" class="fly acft" data-side data-path="#gsi" data-d="1.8" data-dur="7" data-scale="1.3" data-loop/>
+        <g class="b" data-d="2.2"><path d="M700 340l-14 22h12l-10 20 24-28h-12l12-14z" fill="#ffb21f"/><text class="lbl" x="660" y="420" style="fill:#ffb21f">GS INTERCEPT ALT (PFAF)</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">UHF <b>329.15–335.00 MHz</b>, paired automatically with the localizer frequency.</li>
+        <li class="b">Normally <b>3°</b>; about 1,400 ft above the runway at the OM and 200 ft at the MM. Usable to <b>10 NM</b> unless certified farther.</li>
+        <li class="b">Beam <b>1.4°</b> thick: near 1,500 ft at 10 NM, a few feet at touchdown.</li>
+                <li class="b">The lightning bolt on the chart marks the <b>GS intercept altitude = PFAF</b>.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">AIM caution</span>False courses and reverse sensing occur at angles well above the published path. “Avoid flying below the glide path to assure obstacle/terrain clearance is maintained.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 1-1-9 d, pp. 1-1-13, 1-1-14 · AIM 5-4-5 b note 2, p. 5-4-8 · IFH pp. 9-37, 9-40 (false courses at approximately 9°–12°) · drawing by Savary Lesson Plans (angles exaggerated)</div>
+  <aside class="notes"><p>IFH 9-40: if the approach is conducted at the altitudes specified on the chart, the false courses are not encountered. That is why Paragon has us level at the intercept altitude and wait for the needle to come down to us (half a dot below = we are just under the glideslope).</p><p>AIM 5-4-5 note 2: tracking the glide slope before the published intercept altitude does not ensure compliance with step-down altitudes outside the PFAF; the pilot remains responsible for them.</p></aside>
+</section>
+
+<!-- 9 NEEDLE SENSITIVITY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IFH 9-40</span>K2 · reading the glide slope</div>
+  <h2 class="b sm">One dot high at the outer marker is about 50 feet; near the middle marker it is about 8 feet</h2>
+  <div class="row">
+    <figure class="fig b w55"><div class="im"><img src="img/ifh-9-39.webp" alt="FAA illustration: aircraft above the glideslope sees the needle deflected down, aircraft below sees it deflected up; vertical displacement per dot is about 50 feet at the outer marker and about 8 feet at the middle marker, with fly-down and fly-up needle indications"></div>
+      <figcaption><b>Figure 9-39.</b> A GS receiver indication and aircraft displacement. IFH p. 9-42</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Above the glidepath the needle is deflected <b>down</b> (fly down); below it, <b>up</b> (fly up).</li>
+        <li class="b">The glidepath is about <b>1.4°</b> from full up to full down, much narrower than the localizer: very sensitive.</li>
+        <li class="b">With the proper rate of descent set at interception, <b>very small corrections</b> keep the airplane aligned.</li>
+        <li class="b">The localizer and GS <b>flags</b> disappear when enough signal is received; they show when the signal is unstable or the receiver malfunctions.</li>
+      </ul>
+      <div class="call tip b"><span class="lbl">Teaching point</span>The same needle error means less and less distance as you approach the runway, so corrections must shrink too. Big corrections close in cause “chasing the needles”, IFH operational error #5.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 9-40, 9-42, Figure 9-39</div>
+</section>
+
+<!-- 10 THREE-QUARTER SCALE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag gr">ACS Appendix 3</span>S12 · deviation standard</div>
+  <h2 class="b sm">The limit is three-quarter scale on either needle, wherever the scale is drawn</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 700 620">
+        <rect x="40" y="40" width="620" height="540" rx="24" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <g fill="none" stroke="#f7f4ec" stroke-width="3"><circle cx="130" cy="310" r="12"/><circle cx="220" cy="310" r="12"/><circle cx="440" cy="310" r="12"/><circle cx="530" cy="310" r="12"/></g>
+        <line x1="330" y1="230" x2="330" y2="390" stroke="#f7f4ec" stroke-width="3"/>
+        <g fill="#ff4d5e"><rect x="177" y="270" width="6" height="80"/><rect x="477" y="270" width="6" height="80"/></g>
+        <text class="lbl" x="170" y="400" style="fill:#ff4d5e">¾</text><text class="lbl" x="470" y="400" style="fill:#ff4d5e">¾</text>
+        <path d="M330 300l-16 20 16 20 16-20z" fill="#ff4fd8"><animate attributeName="transform" attributeType="XML" type="translate" values="0 0;0 0;120 0;150 0;120 0;0 0;-60 0;0 0" keyTimes="0;.1;.3;.4;.5;.7;.85;1" dur="9s" repeatCount="indefinite"/></path>
+        <text class="lbl" x="250" y="90">LATERAL (LOC / LPV)</text>
+        <g fill="none" stroke="#f7f4ec" stroke-width="3"><circle cx="610" cy="130" r="10"/><circle cx="610" cy="200" r="10"/><circle cx="610" cy="420" r="10"/><circle cx="610" cy="490" r="10"/></g>
+        <line x1="580" y1="310" x2="640" y2="310" stroke="#f7f4ec" stroke-width="3"/>
+        <g fill="#ff4d5e"><rect x="580" y="172" width="60" height="6"/><rect x="580" y="442" width="60" height="6"/></g>
+        <path d="M610 294l18 16-18 16-18-16z" fill="#3fe08f"><animate attributeName="transform" attributeType="XML" type="translate" values="0 0;0 0;0 -40;0 -40;0 90;0 150;0 60;0 0" keyTimes="0;.15;.3;.45;.6;.7;.85;1" dur="9s" repeatCount="indefinite"/></path>
+        <text class="lbl" x="560" y="560">GS / GP</text>
+        <text class="lbl" x="90" y="540" style="fill:#ff4d5e">RED BAR = ¾ OF FULL DEFLECTION</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">ACS-8C Appendix 3 · CFII PTS p. 11</span>“The standard is to allow no more than a ¾ scale deflection of either the vertical or lateral deviation indications during the final approach. As markings on flight instruments vary, a ¾ scale deflection … is deemed to occur when it is displaced ¾ of the distance that it may be deflected from the indication representing that the aircraft is on the correct flight path.”</div>
+      <ul class="b">
+        <li class="b">IR.VI.B.S9 (before the final segment): no more than ¾-scale CDI deflection.</li>
+        <li class="b">IR.VI.B.S12 (FAF to DA/DH): no more than ¾-scale of <b>either</b> the vertical or the lateral guidance.</li>
+        <li class="b">IFH: with no more than <b>one-quarter</b> scale deflection on the localizer, the airplane will be aligned with the runway. Aim for that, not for the limit.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C pp. 16, 34 · FAA-S-8081-9E p. 11 · IFH p. 9-37 · animated deviation display by Savary Lesson Plans (generic scale, not the G3X artwork)</div>
+  <aside class="notes"><p>The animation shows both diamonds wandering; whenever either one passes the red bar, the approach is outside the ACS standard. On the G3X and the G5 the scales are drawn differently, so think in fractions of full deflection, not in dots.</p></aside>
+</section>
+
+<!-- 11 SIGNAL INTEGRITY ILS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IFH 9-40 · AIM 1-1-9 k</span>K3 · interference · tests · S5</div>
+  <h2 class="b sm">An ILS signal can be bent by vehicles and airplanes, often with no flag to warn you</h2>
+  <div class="grid g2">
+    <div class="card b"><h3 class="am">Reflection</h3><p>Surface vehicles and even other aircraft flying below 5,000 ft AGL may disturb the signal for aircraft on the approach.</p></div>
+    <div class="card b"><h3 class="am">False courses</h3><p>The GS also produces courses at higher angles (lowest ≈ 9°–12°): needle and flag gyrations, reversed indications or a very high descent rate. Not met at the charted altitudes.</p></div>
+    <div class="card b"><h3 class="cy">Critical areas</h3><p>Protected by ATC only below a ceiling of 800 ft or visibility of 2 miles. Not protected at uncontrolled airports or in better weather: expect momentary deviations, especially coupled.</p></div>
+    <div class="card b"><h3 class="cy">Below DA</h3><p>ILS signals to CAT I runways are not flight inspected below 100 ft less than the DA: guidance anomalies may be encountered below it.</p></div>
+  </div>
+  <div class="row" style="margin-top:22px">
+    <div class="col"><div class="call tip b"><span class="lbl">Tests before you trust it</span>Tune, <b>identify the Morse code</b> (GNC 255A decodes it; press the NAV volume knob for the tones), confirm <b>no flags</b>. A marker “test” usually only tests the bulbs.</div></div>
+    <div class="col"><div class="call warn b"><span class="lbl">Flags on final</span>LOC and GS flags show an unstable signal or a receiver malfunction. A flag on final: that guidance is unusable; change minimums or go missed.</div></div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH pp. 9-40, 9-42 · AIM 1-1-9 k, pp. 1-1-17, 1-1-18 · POH VB-2960 §7 pp. 7-26, 7-27</div>
+  <aside class="notes"><p>IFH 9-40 lists two ILS errors (reflection, false courses) and marker beacon problems. The AIM explains the critical area protection levels. Teach the student to watch for a needle that jumps while traffic crosses the runway ahead: keep flying the airplane, use small corrections, and go missed if the guidance is not reliable.</p></aside>
+</section>
+
+<!-- 12 WAAS LPV -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AIM 1-1-18 · IPPH 4-25</span>K3 · satellite-based system</div>
+  <h2 class="b sm">WAAS corrects GPS and builds an electronic glidepath, with no transmitter at the airport</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/ipph-4-12.webp" alt="FAA example of an RNAV (GPS) approach chart profile and minimums: LPV DA, LNAV/VNAV DA, LNAV MDA and circling lines of minima"></div>
+      <figcaption><b>Figure 4-12.</b> RNAV GPS approach minima (old example chart, not for navigation). IPPH p. 4-24</figcaption>
+      <div class="call warn b" style="margin-top:16px"><span class="lbl">AIM · no “fail down”</span>Receivers do not fail down once the approach is active. If only the vertical flag appears, the pilot may use <b>LNAV minima</b> if the rules allow changing the type of approach after starting it.</div>
+    </figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Reference stations measure GPS errors; a master station uplinks corrections to <b>geostationary satellites</b> that broadcast them on the GPS frequency.</li>
+        <li class="b">Glidepath is <b>independent of the altimeter</b>: no cold-temperature or wrong-setting error on the path.</li>
+        <li class="b">Lateral integrity limit: <b>0.3 NM</b> for LNAV and LNAV/VNAV, <b>40 m</b> for LPV. Vertical: 50 m (LPV ≥ 250 ft, LNAV/VNAV), 35 m (LPV below 250 ft).</li>
+        <li class="b">The receiver annunciates the best level of service available (e.g. “LPV”, “LNAV/VNAV”, “LNAV available”) and does not move back up during that approach.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 1-1-18 a, d, pp. 1-1-35, 1-1-38 · IPPH FAA-H-8083-16B pp. 4-25, 4-26, Figure 4-12 · IFH p. 9-32</div>
+  <aside class="notes"><p>Use the IPPH chart: the same runway has LPV DA 1530 (253 ft HAT), LNAV/VNAV DA 1580 and LNAV MDA 1580. The lines are ordered from most to least precise; if the receiver cannot give LPV it tells you which line you can use.</p><p>IPPH 4-26: LPV approaches eliminate the critical area limitations of an ILS, and an LPV "looks and flies like an ILS".</p></aside>
+</section>
+
+<!-- 13 GPS RULES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">POH 2.25 · AIM · IFH</span>K3 · use of navigation data · tests and regulations</div>
+  <h2 class="b sm">Use only a current database, a loaded procedure, and a navigator that says the signal is good</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 2.25 · P100i limitations</span>
+        <ul class="b" style="margin:6px 0 0;font-size:25px;gap:12px">
+          <li class="b">“…approach procedure must be <b>loaded from the navigation database</b> into the GNX 375 system flight plan <b>by its name</b>. Pilots are prohibited from flying any approach path that contains manually entered waypoints.”</li>
+          <li class="b">“Use of the Garmin GPS/SBAS receivers to provide navigation guidance during the final approach segment of an <b>ILS, LOC, LOC-BC, LDA, SDF</b> … is prohibited.”</li>
+          <li class="b">“IFR Operations are prohibited if: • The <b>G3X internal GPS</b> is used as the primary navigation source. … • The GNX 375 moving map and CDI depiction are being used for course guidance.”</li>
+          <li class="b">“Advisory vertical guidance deviation information is only an aid…” · “…use the primary <b>barometric altimeter</b>…”</li>
+        </ul></div>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">Integrity · RAIM / FDE</span>Outside SBAS coverage, RAIM must be confirmed; a predicted loss over 5 minutes means delay, cancel or reroute. RAIM needs 5 satellites (or 4 + baro-aiding) to detect a fault, 6 (or 5 + baro) to exclude it.</div>
+      <div class="call faa b"><span class="lbl">NOTAMs</span>“WAAS … MAY NOT BE AVBL” NOTAMs are predictive. If the avionics still show LPV or LNAV/VNAV, the vertical guidance may be used; an outage on the approach may require <b>LNAV minima</b> or another procedure.</div>
+      <div class="call tip b"><span class="lbl">Scaling</span>±1 NM until 2 NM before the FAF, then angular like an ILS; usually 700 ft total width at the threshold.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.25 (b)–(f), pp. 2-8 to 2-13 · AIM 1-1-17, p. 1-1-22 (RAIM) · AIM 1-1-18 c5, d4, pp. 1-1-36, 1-1-39 · IFH p. 9-31</div>
+</section>
+
+<!-- 14 P100i SYSTEM -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">POH §7 · §2.25 · §4.5m</span>K2 · displays, annunciations, modes · S16 · CFII 5</div>
+  <h2 class="b sm">In the Pilot 100i the ILS comes from Nav 1 (GNC 255A): select it on the CDI by hand</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 820 620">
+        <g class="b" data-d=".2"><rect x="20" y="40" width="300" height="110" rx="14" fill="#0b1424" stroke="#ff4fd8" stroke-width="3"/><text class="lbl-lg" x="40" y="90">GNX 375</text><text class="lbl" x="40" y="128">GPS/SBAS · LPV</text></g>
+        <g class="b" data-d=".4"><rect x="20" y="250" width="300" height="110" rx="14" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="40" y="300">GNC 255A · Nav 1</text><text class="lbl" x="40" y="338">VOR · LOC · GS</text></g>
+        <g class="b" data-d=".6"><rect x="520" y="40" width="280" height="200" rx="14" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl-lg" x="540" y="90">G3X TOUCH PFD</text><text class="lbl" x="540" y="128">HSI · CDI source</text><text class="lbl" x="540" y="160">GPS or Nav 1</text><text class="lbl" x="540" y="192">map / MFD</text></g>
+        <g class="b" data-d=".8"><rect x="520" y="300" width="280" height="110" rx="14" fill="#0b1424" stroke="#f7f4ec" stroke-width="3"/><text class="lbl-lg" x="540" y="350">G5 STANDBY</text><text class="lbl" x="540" y="388">backup CDI</text></g>
+        <g class="b" data-d="1"><rect x="270" y="480" width="300" height="110" rx="14" fill="#0b1424" stroke="#ffb21f" stroke-width="3"/><text class="lbl-lg" x="290" y="530">GFC 500 AP / FD</text><text class="lbl" x="290" y="568">APR · GS · GP · GA</text></g>
+        <path class="draw" data-d="1.2" d="M320 95H520" stroke="#ff4fd8" stroke-width="4" marker-end="url(#arw-mg)" fill="none"/>
+        <path class="draw" data-d="1.4" d="M320 290C420 290 420 190 520 190" stroke="#3fe08f" stroke-width="4" marker-end="url(#arw-gr)" fill="none"/>
+        <path class="draw" data-d="1.6" d="M320 130C440 150 440 330 520 335" stroke="#ff4fd8" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arw-mg)" fill="none" data-keepdash/>
+        <path class="draw" data-d="1.8" d="M320 335C420 345 440 380 520 385" stroke="#3fe08f" stroke-width="3" stroke-dasharray="8 6" marker-end="url(#arw-gr)" fill="none" data-keepdash/>
+        <path class="draw" data-d="2" d="M660 240V300M420 480C420 330 470 215 520 215" stroke="#ffb21f" stroke-width="3" fill="none"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b" style="font-size:23px;padding:14px 22px"><span class="lbl">POH 4.5m · note</span>“The navigation source will <b>not automatically</b> change from GPS to a VHF navigation source when intercepting the final approach course of a ILS, LOC, LOC BC, LDA, or SDF approach. The CDI must be changed manually to <b>LOC2 (NAV2 source)</b> prior to conducting the approach and arming the autopilot.”<br><small>The school calls this radio Nav 1 (GNC 255A).</small></div>
+      <table class="t b" style="font-size:22px;margin-top:14px">
+        <tr><th>HSI / PFD</th><th>Meaning</th></tr>
+        <tr><td class="k">INT + VFR</td><td>G3X internal GPS in use: VFR only</td></tr>
+        <tr><td class="k">REV and VFR</td><td>GNX 375 failed, internal VFR GPS</td></tr>
+        <tr><td class="k">VFR (alone)</td><td>No VOR/LOC/ILS CDI, inadequate GPS scaling</td></tr>
+              </table>
+      <div class="call b" style="font-size:23px;padding:12px 22px;margin-top:14px"><span class="lbl">S16 · CFII 5 · MFD</span>Map: position, wind drift, missed approach; never primary.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §4.5m p. 4-20 · §3.1 pp. 3-8, 3-9 · §2.25 (b), (n), (o) pp. 2-8, 2-15 · §7 pp. 7-20, 7-26, 7-29 · drawing by Savary Lesson Plans (simplified)</div>
+  <aside class="notes"><p>Naming: the school calls the GNC 255A "Nav 1". The POH (4.5m, p. 4-20) labels this HSI source "LOC2 (NAV2 source)", and POH 2.25(y) calls it "VHF Nav 2"; it is the same receiver.</p><p>POH 7-29: the G5 receives GPS from the GNX 375 and VOR/LOC/GS from the GNC 255A, so it can show backup CDI guidance. POH 2.25(y) note 3: the GNX 375 is not required for IFR if a working VHF NAV 2 source is used for guidance.</p><p>Common trap: the GPS flight plan sequences nicely to the final approach course and the student never switches to Nav 1. The magenta needle looks fine, but flying the ILS final on GPS is prohibited and the glideslope will not be shown.</p></aside>
+</section>
+
+<!-- 15 AUTOMATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">POH 2.27 · §3 · §4.5m</span>K2 · R3 · automation · S5</div>
+  <h2 class="b sm">A coupled approach still needs a pilot: know the limits, the modes and what happens when a signal drops</h2>
+  <div class="row">
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="200">0</span><small>ft AGL</small></div><div class="k">AP minimum engagement height · approach</div><div class="s2">800 ft AGL all other operations</div></div>
+        <div class="stat b"><div class="v">≈<span class="count" data-to="15">0</span><small>NM</small></div><div class="k">GS coupling range</div><div class="s2">Will not couple farther from the runway</div></div>
+      </div>
+      <ul class="b" style="margin-top:20px">
+        <li class="b">Approved for <b>Category 1 precision</b> and nonprecision approaches only. Disengage for landing.</li>
+        <li class="b">ILS: set the CDI to <b>Nav 1</b> first, then arm the approach. LOC BC: use <b>NAV</b>, not APR.</li>
+        <li class="b">Paragon: once established on the glidepath (APR active), set the <b>missed approach altitude</b> in the altitude bug.</li>
+        <li class="b">Go-around: <b>TOGA</b> button on the throttle (FD 7.5° nose up, “GA”); the pilot adds power and reduces drag.</li>
+      </ul>
+    </div>
+    <div class="col w45">
+      <div class="call warn b"><span class="lbl">Signal lost while coupled · POH 3-44</span>“Amber GPS, VOR, LOC, or BC flashes for 10 seconds” · “the autopilot will roll the aircraft wings level and default to roll mode (<b>ROL</b>).” If on an instrument approach: “Missed Approach Procedure … <b>CONSIDER EXECUTING</b>”.</div>
+      <div class="call warn b"><span class="lbl">Mode lost · POH 3-42</span>“…the system will revert to the default mode for the affected axis, either ROL or PIT.” If on an instrument approach: “Autopilot … <b>DISCONNECT (if coupled) and continue manually or execute missed approach</b>”.</div>
+      <div class="call poh b"><span class="lbl">POH 4.5m</span>“Small deviations from the pitch reference (ALT, GS, GP, etc.) may occur when extending the flaps.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.27 p. 2-18 · §3.5e pp. 3-42, 3-44 · §4.5m p. 4-20 · §7 p. 7-22 · Paragon P100i V1.6 p. 244 (autopilot notes)</div>
+  <aside class="notes"><p>R3, management of automated navigation and autoflight systems: the risk is that the pilot stops flying and starts watching. Brief who does what: the autopilot flies, the pilot monitors the raw needles, airspeed and altitude, and is ready to disconnect at the first abnormal annunciation. The ACS (Appendix 3, non-precision task) requires one approach without the autopilot; hand-fly the precision approach often in training too.</p></aside>
+</section>
+
+<!-- 16 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K1 · K4 · CFII 1a · 1b · 1f · 1h</div>
+  <h2 class="b" style="font-size:100px">Minimums, descent rate<br>and a stable path</h2>
+  <div style="position:absolute;right:100px;top:200px;width:800px"><div class="el b" style="padding:10px 0"><span class="c ck">K1</span><span class="x"><b>Procedures and limitations associated with a precision approach, including determining required descent rates and adjusting minimums in the case of inoperative equipment.</b></span></div><div class="el b" style="padding:10px 0"><span class="c ck">K4</span><span class="x"><b>A stabilized approach, including energy management concepts.</b></span></div><div class="el b" style="padding:10px 0"><span class="c ck">1a</span><span class="x"><b>Selection of the appropriate instrument approach chart.</b></span></div><div class="el b" style="padding:10px 0"><span class="c ck">1b</span><span class="x"><b>Pertinent information on the selected instrument approach chart.</b></span></div><div class="el b" style="padding:10px 0"><span class="c ck">1f</span><span class="x"><b>Adjustments applied to the published DH/DA and visibility criteria for the aircraft approach category.</b></span></div><div class="el b" style="padding:10px 0"><span class="c ck">1h</span><span class="x"><b>Establishment and maintenance of an appropriate rate of descent during the final approach segment.</b></span></div></div>
+</section>
+
+<!-- 17 CHART -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AIM 5-4-5 · IFH 1-21</span>CFII 1a · 1b · reading the chart</div>
+  <h2 class="b sm">On the profile, find the glideslope intercept, the DA line, and which step-downs no longer apply</h2>
+  <figure class="fig b"><div class="im"><img src="img/aim-5-4-1.webp" alt="FAA chart profile for an RNAV procedure with vertical guidance showing the glidepath angle 3.00 degrees with TCH 38, the glidepath intercept altitude at the final approach fix, and a note that altitude restrictions at step-down fixes on the final segment do not apply to ILS, LPV and LNAV/VNAV lines of minima"></div>
+    <figcaption><b>FIG 5-4-1.</b> Instrument Approach Procedure Stepdown Fixes. AIM p. 5-4-10</figcaption></figure>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card b"><h3 class="cy">Select (1a)</h3><p>ATIS approach in use, weather vs. minimums, NOTAMs, airplane equipment, direction of arrival. A current chart for the right airport and runway.</p></div>
+    <div class="card b"><h3 class="am">Profile (1b)</h3><p>GS/GP angle and <b>TCH</b>, intercept altitude (lightning bolt), FAF altitude for GS-out, DA, missed approach icons.</p></div>
+    <div class="card b"><h3 class="gr">Step-downs</h3><p>Final-segment step-down altitudes apply only to an MDA line. On a DA line, obstacle clearance comes from <b>following the vertical guidance</b>.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 5-4-5 b5, pp. 5-4-9, 5-4-10, FIG 5-4-1 · IFH pp. 1-21, 1-30 · IPPH pp. 4-19, 4-35</div>
+  <aside class="notes"><p>IFH 1-21: the GS intercept altitude is a minimum altitude for GS interception after a procedure turn and, unless otherwise prescribed, also the minimum altitude for crossing the FAF when the GS is inoperative or not used. IPPH 4-19: brief the GS intercept altitude so a false glideslope is not followed; many crews cross-check the altimeter at the FAF against the charted GS altitude.</p><p>AIM 1-1-9 d7: the TCH is the height of the GS antenna, not the wheels; plan the threshold crossing accordingly.</p></aside>
+</section>
+
+<!-- 18 DA / CATEGORY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IPPH 4-19 · AIM 1-1-9 i · 5-4-7</span>K1 · DA, DH, category, visibility</div>
+  <h2 class="b sm">DA is an altitude in feet MSL where the decision is made; the Pilot 100i uses Category A minimums</h2>
+  <div class="row">
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="cy">DA</h3><p>“A specified altitude in the precision approach at which a missed approach must be initiated if the required visual reference to continue the approach has not been established.”</p></div>
+        <div class="card b"><h3 class="cy">DH</h3><p>The height at which the decision is made on an ILS, MLS or PAR. CAT I HAT normally <b>200 ft</b> above the TDZE; CAT II/III DHs are radio altimeter heights.</p></div>
+      </div>
+      <table class="t b" style="margin-top:20px">
+        <tr><th>Category</th><th>Speed (VREF or 1.3 VSO, max landing weight)</th></tr>
+        <tr><td class="k">A</td><td>Less than <b>91 kt</b></td></tr>
+        <tr><td class="k">B</td><td>91 kt or more, less than 121 kt</td></tr>
+        <tr><td class="k" style="color:#ff4d5e">Faster?</td><td>Maneuvering above the upper limit: use the next higher category (IFH 1-23)</td></tr>
+      </table>
+    </div>
+    <div class="col w40">
+      <div class="stats">
+        <div class="stat b"><div class="v">≈<span class="count" data-to="59">0</span><small>kt</small></div><div class="k">1.3 × 45 KIAS (POH, flaps full)</div><div class="s2">Category A, calculated</div></div>
+      </div>
+      <table class="t b" style="margin-top:20px">
+        <tr><th>RVR (ft)</th><th>Visibility (SM)</th></tr>
+        <tr><td class="n">1,600</td><td class="n">¼</td></tr><tr><td class="n">2,400</td><td class="n">½</td></tr><tr><td class="n">4,000</td><td class="n">¾</td></tr><tr><td class="n">5,000</td><td class="n">1</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IPPH pp. 4-19, 4-20 · AIM 1-1-9 i, p. 1-1-16 · AIM 5-4-7 e, p. 5-4-31 · AIM 5-4-20 TBL 5-4-1, p. 5-4-55 · IFH p. 1-23 · POH VB-2960 §3.3 p. 3-11 · category speed calculated</div>
+  <aside class="notes"><p>Math: POH full-flap stall speed at 2,550 lb is 45 KIAS. 1.3 × 45 = 58.5, about 59 kt, far below 91 kt, so Category A. (Paragon also uses Category A for the P100i circling area.) The category does not change because we fly the ILS at 90 KIAS: 90 is still below 91, but IFH 1-23 says that if you maneuver faster than the category limit, you use the next category.</p><p>AIM TBL 5-4-1: for an RVR between listed values use the next higher RVR, do not interpolate.</p></aside>
+</section>
+
+<!-- 19 INOPERATIVE EQUIPMENT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IFH 10-22 · AIM 1-1-9 j</span>K1 · S10 · CFII 1f · inoperative equipment</div>
+  <h2 class="b sm">Lose a component and the minimums go up: sometimes to a different line of minima</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 600">
+        <line x1="80" y1="40" x2="80" y2="560" stroke="#2a3a58" stroke-width="2"/>
+        <text class="lbl" x="20" y="30">HIGHER</text><text class="lbl" x="20" y="590">LOWER</text>
+        <g class="b" data-d=".3"><rect x="110" y="460" width="660" height="70" rx="10" fill="rgba(63,224,143,.14)" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="130" y="505">ILS · everything working</text></g>
+        <g class="b" data-d=".9"><rect x="110" y="360" width="660" height="70" rx="10" fill="rgba(42,216,240,.12)" stroke="#2ad8f0" stroke-width="3"/><text class="lbl-lg" x="130" y="405">ALS out → visibility raised</text></g>
+        <g class="b" data-d="1.5"><rect x="110" y="260" width="660" height="70" rx="10" fill="rgba(255,178,31,.12)" stroke="#ffb21f" stroke-width="3"/><text class="lbl-lg" x="130" y="305">GS out → LOC line (MDA)</text></g>
+        <g class="b" data-d="2.1"><rect x="110" y="160" width="660" height="70" rx="10" fill="rgba(255,178,31,.12)" stroke="#ffb21f" stroke-width="3"/><text class="lbl-lg" x="130" y="205">LPV vertical lost → LNAV (MDA)</text></g>
+        <g class="b" data-d="2.7"><rect x="110" y="60" width="660" height="70" rx="10" fill="rgba(255,77,94,.14)" stroke="#ff4d5e" stroke-width="3"/><text class="lbl-lg" x="130" y="105">LOC out → ILS not authorized</text></g>
+        <path class="draw" data-d="3.2" d="M790 495V95" stroke="#ff4d5e" stroke-width="4" marker-end="url(#arw)" style="color:#ff4d5e" fill="none"/>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Published minimums assume <b>all components and visual aids</b> work.</li>
+        <li class="b"><b>Glide slope inoperative:</b> the ILS reverts to a nonprecision localizer approach; GS-out minimums are the LOC line.</li>
+        <li class="b"><b>Localizer inoperative:</b> an ILS approach is not authorized.</li>
+        <li class="b"><b>Approach lights:</b> e.g. ALSF-1 out on an ILS → visibility increased by <b>¼ mile</b>.</li>
+        <li class="b">More than one inoperative: use the <b>highest</b> minimum required by any single component.</li>
+        <li class="b">Use the TPP <b>Inoperative Components table</b> and the NOTAMs; some charts say it does not apply.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH pp. 1-27, 1-30, 10-22 · AIM 1-1-9 j, p. 1-1-16 · AIM 1-1-18, p. 1-1-38 · drawing by Savary Lesson Plans (order illustrative)</div>
+  <aside class="notes"><p>The drawing is a reminder of the direction of the change, not real numbers: every chart is different. Practice with the student: give a NOTAM (for example, MALSR out of service) and have the student find the new visibility in the TPP Inoperative Components table, then decide whether today's weather still allows the approach.</p></aside>
+</section>
+
+<!-- 20 DESCENT RATE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IPPH 3-4 · IFH 9-36</span>K1 · S11 · CFII 1h · descent rate</div>
+  <h2 class="b sm">On a 3° path the descent rate is about five times the groundspeed: plan about 450–475 fpm at 90 knots</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 600">
+        <rect x="0" y="500" width="960" height="100" class="ground"/>
+        <path class="ghost" d="M60 500H900"/>
+        <path id="gs3" class="path draw" data-dur="2" d="M900 110L120 500"/>
+        <use href="#ac-side" class="fly acft" data-side data-path="#gs3" data-dur="6" data-scale="1.3" data-loop data-ease="none"/>
+        <g stroke="#2ad8f0" stroke-width="2" stroke-dasharray="6 6"><line x1="380" y1="370" x2="380" y2="500"/><line x1="640" y1="240" x2="640" y2="500"/><line x1="900" y1="110" x2="900" y2="500"/></g>
+        <g class="lbl" style="fill:#2ad8f0"><text x="340" y="540">1 NM</text><text x="600" y="540">2 NM</text><text x="860" y="540">3 NM</text>
+          <text x="392" y="450">300 FT</text><text x="652" y="380">600 FT</text><text x="760" y="100">900 FT</text></g>
+        <text class="lbl b" x="140" y="200" data-d="1.4" style="fill:#ffb21f">≈ 300 FT PER NM</text>
+        <text class="lbl b" x="140" y="232" data-d="1.6" style="fill:#ffb21f">ROD ≈ GROUNDSPEED × 5</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="475">0</span><small>fpm</small></div><div class="k">90 kt · 3° (IFH table)</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="350">0</span><small>fpm</small></div><div class="k">20 kt headwind</div><div class="s2">70 kt × 5 (calculated)</div></div>
+      </div>
+      <ul class="b" style="margin-top:18px">
+        <li class="b">The descent rate depends on <b>groundspeed</b>: headwind lowers it, tailwind raises it.</li>
+        <li class="b">S11: set this rate <b>where the vertical guidance begins</b> so the needle does not run away.</li>
+        <li class="b">Cross-check height: about <b>300 ft per NM</b> from the threshold (5 NM ≈ 1,500 ft above TDZE).</li>
+        <li class="b">The TPP rate-of-descent table gives the same numbers for each angle and groundspeed.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IPPH p. 3-4 (ROD = groundspeed × 5), p. 4-37 (300 ft per NM) · IFH p. 1-23 and Figure 9-33 p. 9-36 (90 kt, 3° = 475 fpm) · headwind value calculated · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Two FAA numbers for the same thing: the IPPH rule of thumb (90 × 5 = 450 fpm) and the IFH chart (475 fpm at 90 kt on 3°). Both are fine starting points; the glideslope needle then tells you the exact rate.</p><p>Wind math: 90 KIAS with a 20 kt headwind is about 70 kt groundspeed (ignoring TAS correction), 70 × 5 = 350 fpm. With a 10 kt tailwind, 100 × 5 = 500 fpm. Look at the G3X groundspeed before the FAF and say the target VSI out loud.</p></aside>
+</section>
+
+<!-- 21 STABILIZED / ENERGY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 4-1 · 9-4 · IPPH 4-37</span>K4 · R5 · stabilized approach and energy</div>
+  <h2 class="b sm">Stabilized means constant speed, rate, path and configuration, set early and held to the runway</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 600">
+        <rect x="0" y="520" width="820" height="80" class="ground"/>
+        <path class="ghost" d="M780 80L60 520"/>
+        <path id="stb" class="path draw" data-dur="2.4" d="M780 80C700 150 650 140 600 200S500 240 440 300L60 520"/>
+        <use href="#ac-side" class="fly acft" data-side data-path="#stb" data-dur="7" data-scale="1.2" data-loop data-ease="none"/>
+        <line x1="440" y1="120" x2="440" y2="520" stroke="#ffb21f" stroke-width="3" stroke-dasharray="10 8"/>
+        <text class="lbl b" x="300" y="110" data-d="1" style="fill:#ffb21f">1,000 FT ABOVE TDZE</text>
+        <text class="lbl b" x="300" y="140" data-d="1.1" style="fill:#ffb21f">IPPH IMC GATE</text>
+        <line x1="200" y1="380" x2="200" y2="520" stroke="#3fe08f" stroke-width="3" stroke-dasharray="10 8"/>
+        <text class="lbl b" x="60" y="360" data-d="1.4" style="fill:#3fe08f">300 FT AGL · PARAGON</text>
+        <text class="lbl b" x="520" y="300" data-d="1.8" style="fill:#ff4d5e">UNSTABLE: CORRECT EARLY</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IPPH 4-37</span>A stabilized approach is “strongly recommended for propeller-driven airplanes.” The IPPH gate for turbojets on straight-in instrument approaches is <b>1,000 ft above the airport or TDZE</b>: a good target. Below 1,000 ft AGL a descent rate greater than about <b>1,000 fpm is unacceptable</b>.</div>
+      <div class="call faa b"><span class="lbl">AFH 4-4 · energy</span>The throttle is the <b>total energy</b> controller; the elevator <b>distributes</b> it between altitude and airspeed. “Pitch plus power controls energy state.”</div>
+      <div class="call pf b"><span class="lbl">Paragon p. 105</span>No flap changes below <b>300 ft AGL</b> (instrument approaches too). Final configuration check no later than 300 ft AGL: “GUMPS complete, Flaps (XX degrees), Stabilized.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IPPH p. 4-37 · AFH FAA-H-8083-3C pp. 4-1, 4-4, 4-6, 9-4 · Paragon P100i V1.6 Traffic Pattern Operations note, p. 105 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 4-1: mismanagement of altitude and airspeed contributes to the three most common fatal accident types: loss of control in flight, CFIT and approach-and-landing accidents. On a precision approach the energy picture is simple: on speed (90 KIAS) and on path (needle centered) means the energy is right. High and fast, low and slow, are the energy errors.</p><p>IPPH 4-37: the decision about the outcome of the approach starts forming before the decision point; significant speed and configuration changes late in the approach degrade situational awareness.</p></aside>
+</section>
+
+<!-- 22 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Tasks A–B</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+  <div style="position:absolute;right:100px;top:170px;width:800px"><div class="el b" style="padding:10px 0"><span class="c ck">1c</span><span class="x"><b>Selection, tuning, identification, and determination of operational status of ground and aircraft navigation equipment.</b></span></div><div class="el b" style="padding:10px 0"><span class="c ck">1d</span><span class="x"><b>Radio communications with ATC and compliance with ATC clearances, instructions, and procedures.</b></span></div><div class="el b" style="padding:10px 0"><span class="c ck">1e</span><span class="x"><b>Appropriate aircraft configuration, airspeed, and checklist items.</b></span></div><div class="el b" style="padding:10px 0"><span class="c ck">1g</span><span class="x"><b>Maintenance of altitude, airspeed, and track, where applicable.</b></span></div><div class="el b" style="padding:10px 0"><span class="c ck">1i</span><span class="x"><b>Factors that should be considered in determining whether: (1) the approach should be continued straight-in to a landing; (2) a circling approach to a landing should be made; or (3) a missed approach should be performed.</b><span class="why">Straight-in only when Paragon step 10 a–c are met at DA; circle only if planned, briefed and the circling minimums allow it (IR.VI.D); otherwise go missed.</span></span></div></div>
+</section>
+
+<!-- 23 ABC -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–4 · p. 199</span>S2 · S3 · S7 · R2 · CFII 1c · 1d · 1e</div>
+  <h2 class="b sm">Before the approach: ATIS and load, brief, checklists — “A Large Black Cat”</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Comply with ATC clearances</b> for the initial approach segment.<span class="co">PARAGON STEP 1 · ACS S2 · S4</span></div>
+      <div class="step"><b>A · ATIS / Load:</b> listen to the arrival ATIS and load the approach into the <b>GNX 375</b>.<span class="co">PARAGON STEP 2</span></div>
+      <div class="step"><b>B · Brief</b> the approach plate, including NOTAMs.<span class="co">PARAGON STEP 3 · APPROACH BRIEF P. 199</span></div>
+      <div class="step"><b>C · Checklist:</b> Descent, Approach and Before Landing checklists.<span class="co">PARAGON STEP 4 · ACS S7</span></div>
+    </div>
+    <div class="col w45">
+      <div class="call pf b"><span class="lbl">Paragon approach brief · p. 199</span>Correct airport and current plate · <b>tune and identify</b> the navaids · set the course · read the notes · brief the <b>missed approach</b> · ATIS · approach, tower, ground frequencies · type of entry · FAF and MAP · time · minimum altitude and visibility. Brief it <b>out loud</b>.</div>
+      <div class="call poh b"><span class="lbl">POH 4.5l · 4.5m</span>Descent: “MIXTURE … RICH”. Approach and Landing: “COM/NAV Radios &amp; Avionics … <b>CHECK &amp; SET</b>” · “Altimeter/Standby Altimeter … SET” · “FUEL PUMP Switch … ON” · “FUEL Selector … PROPER TANK” · “FLAPS … SET (102 KIAS max.)” · “MIXTURE … FULL RICH”.</div>
+      <div class="call tip b"><span class="lbl">R2 · frequency</span>Identify the localizer (“I” + three letters) <b>before</b> you rely on it; tune the standby while it is calm.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6, Precision Approach Task A steps 1–4, p. 242 · Approach Brief p. 199 · POH VB-2960 §4.5l, §4.5m pp. 4-19 to 4-21 · AIM 1-1-9 b4</div>
+  <aside class="notes"><p>The brief is the single best cure for CFII common error 2a (failure to have essential knowledge of the chart). Paragon wants the brief verbal so that a second pilot (or the instructor) can check it.</p><p>IFH 9-42 operational error #2: disorientation due to poor planning and reliance on one receiver. Use all the equipment: the GPS map and distance help confirm position on the localizer.</p></aside>
+</section>
+
+<!-- 24 TASK A -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 5–8</span>Task A · initial segment · S1 · S4 · S9 · CFII 1d · 1g</div>
+  <h2 class="b sm">Full approach or vectors: be at 90 KIAS early, and do the 5 T's at every fix</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 620">
+        <rect x="40" y="290" width="130" height="34" fill="#2a3446"/><text class="lbl" x="50" y="350">RWY</text>
+        <path class="ghost" d="M170 307H940"/>
+        <path id="full" class="path draw" data-dur="2.4" d="M540 307H880L930 270A40 40 0 0 0 880 250L840 280L880 307H860M860 307H180"/>
+        <use href="#ac-top" class="fly acft" data-path="#full" data-dur="9" data-scale="1.1" data-loop/>
+        <path id="vec" class="draw" data-d="1.2" d="M700 600V470L560 330" stroke="#2ad8f0" stroke-width="4" fill="none" stroke-dasharray="12 8" data-keepdash/>
+        <g class="b" data-d=".5"><path d="M560 297l-10 10 10 10 10-10z" fill="#f7f4ec"/><text class="lbl" x="520" y="280">FAF</text></g>
+        <g class="b" data-d=".7"><circle cx="760" cy="307" r="9" fill="#ffb21f"/><text class="lbl" x="700" y="355" style="fill:#ffb21f">IF</text></g>
+        <g class="b" data-d=".9"><circle cx="880" cy="307" r="9" fill="#ffb21f"/><text class="lbl" x="850" y="355" style="fill:#ffb21f">IAF · 5 T's</text></g>
+        <text class="lbl b" x="600" y="210" data-d="1.6" style="fill:#ff4fd8">PROCEDURE TURN</text>
+        <text class="lbl b" x="710" y="520" data-d="2" style="fill:#2ad8f0">VECTORS TO FINAL</text>
+        <text class="lbl b" x="200" y="440" data-d="2.2">90 KIAS (2100–2200 RPM)</text>
+        <text class="lbl b" x="200" y="470" data-d="2.4">≥ 3 NM before the IF (full)</text>
+        <text class="lbl b" x="200" y="500" data-d="2.6" style="fill:#2ad8f0">≥ 3 NM before the FAF (vectors)</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc" style="counter-reset:p 4">
+        <div class="step"><b>Full approach:</b> <b class="cy">90 KIAS (2100–2200 RPM)</b> at least <b>3 NM before</b> the intermediate segment (IF).</div>
+        <div class="step">Crossing the <b>IAF</b>, turn to intercept the outbound course; at least <b>abeam the IAF</b>, do the Fix/Crossing Check (<b>5 T's</b>).</div>
+        <div class="step">Outbound as briefed, then the charted <b>procedure turn</b>.</div>
+        <div class="step"><b>Vectors to final:</b> 90 KIAS (2100–2200 RPM) at least <b>3 NM before the FAF</b>.</div>
+      </div>
+      <div class="call pf b"><span class="lbl">5 T's · p. 200</span><b>Turn</b> (heading bugged) · <b>Time</b> · <b>Twist</b> (course) · <b>Throttle</b> · <b>Talk</b> (frequency, mandatory reports).</div>
+      <div class="call faa b"><span class="lbl">AIM 5-5-4 · vectors</span>Vectored and cleared: <b>last assigned altitude</b> until established on a published segment.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Task A steps 5–8, p. 242 · Fix/Crossing Check p. 200 · AIM 5-5-4 a3, p. 5-5-3 · ACS IR.VI.B.S9 · drawing by Savary Lesson Plans (generic layout)</div>
+  <aside class="notes"><p>ACS S9 before the final segment: altitude ±100 ft, heading ±10°, airspeed ±10 kt, no more than ¾-scale CDI. Slowing to 90 KIAS early is what makes the final segment calm: the configuration change at the glideslope is then small.</p><p>IFH 9-42 error #4: a large localizer interception angle usually causes an overshoot. Turn to the localizer course heading as soon as the needle starts to move.</p></aside>
+</section>
+
+<!-- 25 TASK B INTERCEPT -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Task B 1–6</span>Glideslope intercept · S8 · S11 · CFII 1e</div>
+  <h2 class="b sm">Half a dot below the glideslope: 1,800 RPM, mixture rich, flaps 10°, pitch about 0°</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step">Maintain <b class="cy">90 KIAS</b>, level flight, about <b>2100–2200 RPM</b>.</div>
+      <div class="step">When approximately <b class="am">½ dot below glideslope</b>: reduce power to <b class="cy">1800 RPM</b>.</div>
+      <div class="step">Ensure <b>mixture rich</b>.</div>
+      <div class="step">Set <b>flaps 10°</b>.</div>
+      <div class="step"><b>Intercept</b> the glide slope; adjust pitch to hold it (approx. <b class="cy">0° pitch</b>).</div>
+      <div class="step"><b>Start the timer</b>, if necessary.</div>
+    </div>
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 620">
+        <rect x="0" y="560" width="960" height="60" class="ground"/>
+        <rect x="760" y="548" width="190" height="12" fill="#2a3446"/>
+        <path class="ghost" d="M330 180L810 552"/>
+        <path id="tb" class="path draw" data-dur="2.6" d="M20 230H330L800 548"/>
+        <use href="#ac-side" class="fly acft" data-side data-path="#tb" data-dur="8" data-scale="1.3" data-loop data-ease="none"/>
+        <g class="b" data-d=".6"><circle cx="160" cy="230" r="9" fill="#ffb21f"/><text class="lbl" x="40" y="200">1 · 90 KIAS LEVEL</text></g>
+        <g class="b" data-d="1"><circle cx="290" cy="230" r="9" fill="#ffb21f"/><text class="lbl" x="60" y="370" style="fill:#ffb21f">2–4 · ½ DOT LOW:</text><text class="lbl" x="60" y="400" style="fill:#ffb21f">1800 RPM · RICH · FLAPS 10°</text></g>
+        <g class="b" data-d="1.4"><circle cx="330" cy="230" r="9" fill="#3fe08f"/><text class="lbl" x="350" y="200" style="fill:#3fe08f">5–6 · INTERCEPT · ≈ 0° PITCH · TIMER</text></g>
+        <g class="b" data-d="1.8"><line x1="660" y1="440" x2="660" y2="560" stroke="#ffb21f" stroke-width="3" stroke-dasharray="8 6"/><text class="lbl" x="560" y="420" style="fill:#ffb21f">DA</text></g>
+        <text class="lbl b" x="420" y="470" data-d="2.2" style="fill:#2ad8f0">GLIDESLOPE</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Precision Approach Task B steps 1–6, p. 243 and Figure 3-48 p. 246 (redrawn) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Why half a dot early: the configuration change (power, flaps) takes a few seconds to settle, so starting it just before the needle centers puts the airplane on the glideslope already descending at about the right rate. That is exactly ACS S11: "establish a predetermined rate of descent at the point where vertical guidance begins".</p><p>Paragon's level altitude here is the GS intercept altitude: the airplane meets the glideslope from below.</p></aside>
+</section>
+
+<!-- 26 SIGHT PICTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Appendix E · F</span>Instrument crosscheck · CFII 1g · 3</div>
+  <h2 class="b sm">On the glideslope, the attitude indicator shows about level pitch; the crosscheck tells you what to fix</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="2,0;0,0;0,-4;0,0;11,0" data-caps="LEVEL · 90 KIAS|ON GLIDESLOPE · ≈ 0°|SMALL CORRECTION|BACK ON COURSE|GO MISSED · 10°–12°" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Paragon · CR descent (flying an approach)</th><th>Primary</th><th>Supporting</th></tr>
+        <tr><td class="k">Pitch</td><td class="n">VSI</td><td>AI</td></tr>
+        <tr><td class="k">Bank</td><td class="n">HI/HSI (bug)</td><td>TC, AI, CDI</td></tr>
+        <tr><td class="k">Power</td><td class="n">ASI</td><td>Tach/MP</td></tr>
+      </table>
+      <div class="call pf b"><span class="lbl">Paragon Appendix E</span>Control instruments are always the <b>attitude indicator and the power setting</b> (tachometer); everything else is a performance instrument.</div>
+      <div class="call faa b"><span class="lbl">IFH 9-40</span>From the OM inward: maintain the localizer, adjust pitch for the proper rate of descent, adjust power for airspeed, check the altimeter, and prepare for the visual transition or the missed approach.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Appendix E p. 264, Task B step 5 p. 243, Missed Approach step 2 p. 253 · IFH p. 9-40 · animated attitude indicator by Savary Lesson Plans (level-flight pitch illustrative; learn the real picture in the airplane)</div>
+  <aside class="notes"><p>The attitude indicator animation shows Paragon's numbers: approximately 0° pitch on the glideslope (Task B step 5) and 10°–12° nose high for the missed approach (Missed Approach step 2). The level-flight pitch is only illustrative.</p><p>Appendix F (p. 265) has photographs of the P100i standard pitch pictures; use them on the ground before the flight.</p></aside>
+</section>
+
+<!-- 27 TRACKING -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Task B 7–9</span>Final segment · S12 · K4 · CFII 1g · 1h</div>
+  <h2 class="b sm">Down the glideslope: hold 90 knots, crab into the wind, and make small corrections</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 6">
+      <div class="step">Adjust pitch and power as necessary to maintain the <b>glide slope and 90 knots</b>: <b>a.</b> use <b>pitch to maintain airspeed</b>, <b>b.</b> use <b>power to maintain glideslope</b>.</div>
+      <div class="step">Maintain the course with a <b>wind correction heading</b>. For deviations from course and glide slope, make <b>small corrections</b> to re-intercept.</div>
+      <div class="step">Maintain the final approach course and glide slope <b>to DA</b>.</div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 720 600">
+        <rect x="320" y="20" width="80" height="120" fill="#2a3446"/><text class="lbl" x="300" y="170">RUNWAY</text>
+        <path class="ghost" d="M360 140V600"/>
+        <path d="M360 140L250 600M360 140L470 600" stroke="#2ad8f0" stroke-width="2" fill="none" opacity=".6"/>
+        <path id="trk" class="path draw" data-dur="2" d="M400 600C400 500 360 480 362 420S358 280 360 150"/>
+        <use href="#ac-top" class="fly acft" data-path="#trk" data-dur="7" data-scale="1.3" data-rot="80" data-loop/>
+        <path class="draw" data-d="1" d="M620 300H500" stroke="#f7f4ec" stroke-width="5" marker-end="url(#arw-wh)" fill="none"/>
+        <text class="lbl b" x="540" y="280" data-d="1.2">WIND</text>
+        <text class="lbl b" x="410" y="540" data-d="1.6" style="fill:#ff4fd8">FIND THE CRAB EARLY</text>
+        <text class="lbl b" x="40" y="380" data-d="2" style="fill:#3fe08f">≤ 2° CORRECTIONS</text><text class="lbl b" x="40" y="410" data-d="2" style="fill:#3fe08f">BY THE OM</text>
+      </svg>
+    </div>
+  </div>
+  <div class="call faa b" style="margin-top:20px"><span class="lbl">Two descriptions, one technique · CFII teaching point</span>Paragon step 7 describes it as pitch for airspeed and power for glideslope; the Appendix E crosscheck and IFH 9-40 describe it as pitch for descent rate and power for airspeed. Both are true because pitch and power are coupled: the AFH energy model treats the <b>throttle as total energy</b> and the <b>elevator as its distribution</b>. Move both together, a little at a time.</div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Task B steps 7–9, p. 243, Appendix E p. 264 · IFH p. 9-40 · AFH p. 4-4 · drawing by Savary Lesson Plans (crab exaggerated)</div>
+  <aside class="notes"><p>Example: on the glideslope at 95 KIAS (fast). Paragon: raise the pitch slightly to bring the speed back to 90; if that puts the airplane above the glideslope, reduce power slightly. The total-energy view: fast and on path means too much energy, so reduce power and hold the path.</p><p>IFH 9-40: corrections should be small and reduced proportionately as the course narrows; by the OM, heading corrections should be no greater than 2°.</p></aside>
+</section>
+
+<!-- 28 CALLOUTS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon step 12 · p. 244</span>Callouts · S17 SRM · R6</div>
+  <h2 class="b sm">Say every altitude out loud: the calls keep you ahead of the decision at DA</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 600">
+        <rect x="0" y="540" width="960" height="60" class="ground"/>
+        <rect x="770" y="528" width="180" height="12" fill="#2a3446"/>
+        <path id="co" class="path draw" data-dur="2.4" d="M20 70L780 530"/>
+        <use href="#ac-side" class="fly acft" data-side data-path="#co" data-dur="8" data-scale="1.2" data-loop data-ease="none"/>
+        <g class="b" data-d=".6"><circle cx="120" cy="130" r="9" fill="#2ad8f0"/><text class="lbl" x="140" y="120" style="fill:#2ad8f0">“COURSE ALIVE” · “GLIDESLOPE ALIVE”</text></g>
+        <g class="b" data-d="1"><circle cx="300" cy="239" r="9" fill="#f7f4ec"/><text class="lbl" x="320" y="230">“1000 ABOVE DA”</text></g>
+        <g class="b" data-d="1.4"><circle cx="460" cy="336" r="9" fill="#3fe08f"/><text class="lbl" x="480" y="326" style="fill:#3fe08f">“500 ABOVE DA” + FINAL CONFIG CHECK</text></g>
+        <g class="b" data-d="1.8"><circle cx="560" cy="397" r="9" fill="#f7f4ec"/><text class="lbl" x="580" y="388">“200 ABOVE DA”</text></g>
+        <g class="b" data-d="2.2"><circle cx="600" cy="421" r="9" fill="#f7f4ec"/><text class="lbl" x="620" y="414">“100 ABOVE DA”</text></g>
+        <g class="b" data-d="2.6"><circle cx="640" cy="445" r="11" fill="#ffb21f"/><text class="lbl-lg" x="520" y="500" style="fill:#ffb21f">“DA”</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">At or prior to DA · instructor calls</span><b>“Approach Lights”</b>: may descend below DA to 100 ft above TDZE.<br><b>“Go Visual”</b>: runway in sight, transition to a visual landing.<br><b>“Go Missed Approach”</b>: no lights or visual cues in sight.</div>
+      <div class="call poh b"><span class="lbl">P100i aural alerts · POH 3-10</span>“‘<b>Five-hundred</b>’ voice alert when aircraft descends within 500 feet above the terrain or runway threshold.” · “‘<b>Minimums..Minimums</b>’ voice alert when the aircraft reaches MDA/DH set by the pilot.”</div>
+      <div class="call warn b"><span class="lbl">R6 · deteriorating weather</span>Listen for ATIS, RVR and tower updates on final. Visibility below the chart value at DA: missed approach, whatever was reported.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Precision Approach step 12 and note, p. 244 · POH VB-2960 §3.1 Aural Alerts p. 3-10 · IFH p. 10-22 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon note: in simulated instrument conditions, the instructor makes the callouts for approach lights, go visual, or go missed approach. Paragon tip: consider combining the final configuration check with the 500-above call.</p><p>IFH 10-22: only the pilot can determine if the flight visibility meets the landing requirement; if it does not, execute the missed approach regardless of the reported visibility.</p></aside>
+</section>
+
+<!-- 29 AT DA -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 10–11 · IFH 10-21</span>S13 · R7 · CFII 1i · 2e</div>
+  <h2 class="b sm">At DA you continue only with the required visual references; otherwise you go missed immediately</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon step 10 · transition to landing if</span><b>a.</b> in a position to descend to land at a normal rate using normal maneuvers; <b>b.</b> flight visibility not less than the approach requires; <b>c.</b> the runway environment is in sight.</div>
+      <div class="grid g2" style="margin-top:14px">
+        <div class="card b"><h3 class="gr">Runway environment</h3><p>Approach lights* · threshold · runway · touchdown zone (markings, lights) · VASI · REIL</p></div>
+        <div class="card b"><h3 class="am">*Approach lights rule</h3><p>On approach lights alone, not below <b>100 ft above TDZE</b> unless the <b>red terminating or red side row bars</b> are also distinctly visible.</p></div>
+      </div>
+      <div class="call warn b"><span class="lbl">Paragon step 11 · ACS S13</span>Not distinctly visible and identifiable at DA: <b>immediately</b> go missed, as published or as ATC directs.</div>
+    </div>
+    <figure class="fig b r w40"><div class="im"><img src="img/ifh-9-36.webp" alt="FAA illustration of approach lighting systems ALSF-2, ALSF-1, SSALR/MALSR, MALSF, ODALS and REIL as seen from the approach"></div>
+      <figcaption><b>Figure 9-36.</b> Precision and nonprecision ALS configuration. IFH p. 9-39</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 steps 10–11, p. 244 · IFH pp. 9-38, 9-39, 10-21 · AIM 1-1-18 d7, p. 1-1-39 · IFH p. 1-30</div>
+  <aside class="notes"><p>CFII 1i: the three outcomes. Continue straight-in to a landing when the step 10 conditions are met. Circle to land only if circling was planned and briefed and the circling minimums allow it (circling is its own task, IR.VI.D). Otherwise, missed approach.</p><p>IFH 1-30: obstacle clearance allows a momentary descent below DA while transitioning to the missed approach. That is a buffer for the transition, not permission to look longer. CFII error 2e, inappropriate application of DH/DA, is exactly "looking for the runway below DA".</p></aside>
+</section>
+
+<!-- 30 GO VISUAL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon p. 258 · AFH 9-4</span>S14 · S15 · transition to landing</div>
+  <h2 class="b sm">Go visual: keep the glidepath guidance, slow to landing speed, and fly a stable path to the aiming point</h2>
+  <div class="row">
+    <div class="col">
+      <ul class="b">
+        <li class="b">Call <b>“Go Visual”</b>; transition from approach speed to the <b>66 KIAS</b> final approach speed; adjust flaps if desired; final configuration check.</li>
+        <li class="b">Keep <b>integrating the flight instruments</b> in case conditions deteriorate; maintain <b>collision avoidance</b>.</li>
+        <li class="b">ILS or WAAS runway: <b>maintain course and glide slope/path guidance until landing is assured</b>; VASI or PAPI runway: keep its glide path.</li>
+        <li class="b">No flap changes below <b>300 ft AGL</b>; aim about <b>500 ft</b> beyond the threshold.</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">AFH 9-4 · stabilized approach</span>A constant-angle glide path toward a predetermined point on the runway, at a constant final descent airspeed and configuration. The aiming point does not move in the windshield.</div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 720 600">
+        <rect x="0" y="520" width="720" height="80" class="ground"/>
+        <rect x="300" y="508" width="400" height="12" fill="#2a3446"/>
+        <path d="M320 514h360" stroke="#f7f4ec" stroke-width="2" stroke-dasharray="14 10"/>
+        <path id="vis" class="path draw" data-dur="2.2" d="M20 210L410 506C430 516 450 516 520 516"/>
+        <use href="#ac-side" class="fly acft" data-side data-path="#vis" data-dur="6" data-scale="1.2" data-loop data-ease="none"/>
+        <circle class="pt b" data-d="1.4" cx="400" cy="512" r="9"/>
+        <text class="lbl b" x="330" y="470" data-d="1.6" style="fill:#ffb21f">AIM ≈ 500 FT</text>
+        <line x1="210" y1="300" x2="210" y2="520" stroke="#3fe08f" stroke-width="3" stroke-dasharray="8 6"/>
+        <text class="lbl b" x="225" y="300" data-d="1" style="fill:#3fe08f">DA · “GO VISUAL”</text>
+        <text class="lbl b" x="30" y="150" data-d=".6" style="fill:#2ad8f0">KEEP THE GS NEEDLE CENTERED</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Landing From an Instrument Approach steps 2–7, p. 258 · Traffic Pattern note p. 105 · POH VB-2960 §4.5m p. 4-21 (66 KIAS flaps 40°) · AFH p. 9-4 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>ACS S14 and S15 are the precision-approach half of the landing: transition only when a normal descent and normal maneuvering will do it, then keep a stabilized visual path to the touchdown zone. The rest of the landing is covered in the Landing From an Instrument Approach deck (IR.VI.E).</p><p>Paragon: aimpoint approximately 500 ft beyond the threshold for normal landings, final approach 66 KIAS (+10/−5 with gust factor).</p></aside>
+</section>
+
+<!-- 31 GO MISSED -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Missed Approach · p. 253</span>S13 · R4 · configuration on the missed approach</div>
+  <h2 class="b sm">Go missed: full power, VY attitude, positive rate, flaps up, then fly the published missed approach</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step">Call <b>“Go Missed Approach”</b>.</div>
+      <div class="step">Smoothly and positively apply <b>full power</b>; establish the <b>VY attitude</b> (approx. <b class="cy">10°–12° nose high</b>).</div>
+      <div class="step">Positive rate of climb: call <b>“Positive Rate”</b>, <b>retract flaps</b>.</div>
+      <div class="step">At <b class="cy">VY 76 KIAS</b>, fly the published missed approach or ATC instructions. GNX 375: <b>activate missed approach</b> after the MAP; CDI to GPS if needed.</div>
+      <div class="step">At <b>1,000 ft AGL</b>: establish cruise climb at <b class="cy">87 KIAS</b>.</div>
+      <div class="step"><b>Advise ATC</b> of your intentions (another approach or proceed to the alternate).</div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 720 600">
+        <rect x="0" y="520" width="720" height="80" class="ground"/>
+        <rect x="520" y="508" width="190" height="12" fill="#2a3446"/>
+        <path class="ghost" d="M300 380L520 512"/>
+        <path id="ma" class="path draw" data-dur="2.6" d="M20 200L300 380C340 404 380 400 460 330L700 110"/>
+        <use href="#ac-side" class="fly acft" data-side data-path="#ma" data-dur="7" data-scale="1.2" data-loop data-ease="none"/>
+        <line x1="300" y1="320" x2="300" y2="520" stroke="#ffb21f" stroke-width="3" stroke-dasharray="8 6"/>
+        <text class="lbl b" x="190" y="310" data-d=".8" style="fill:#ffb21f">DA</text>
+        <text class="lbl b" x="330" y="450" data-d="1.2" style="fill:#ff4fd8">POWER · ATTITUDE</text>
+        <text class="lbl b" x="420" y="300" data-d="1.6" style="fill:#3fe08f">POSITIVE RATE · FLAPS UP</text>
+        <text class="lbl b" x="470" y="160" data-d="2" style="fill:#2ad8f0">VY 76 · MISSED PROC</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Missed Approach Procedures Task A steps 1–6 and notes, p. 253 · POH VB-2960 §7 p. 7-22 (Go-Around mode) · AIM 5-5-5, p. 5-5-3 · IFH p. 10-21 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>R4, aircraft configuration during an approach and missed approach: in the P100i the approach configuration is flaps 10°, so the missed approach is power, pitch, then flaps up once climbing. With the autopilot: TOGA on the throttle, then activate (unsuspend) the missed approach on the GNX 375 once at a safe altitude and speed (Paragon note, p. 244).</p><p>AIM 5-5-5: advise ATC that a missed approach will be made, with the reason unless ATC initiated it. The full missed approach task is IR.VI.C.</p></aside>
+</section>
+
+<!-- 32 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">05</div>
+  <div class="kick b"><span class="tag gr">ACS · PTS</span>Every element · common errors</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 33 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S9 · S12</span>Completion standards</div>
+  <h2 class="b sm">Before the FAF: ±100 ft, ±10°, ±10 kt, ¾ scale. From the FAF to DA: ¾ scale on both needles, ±10 kt</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">±<span class="count" data-to="100">0</span><small>ft</small></div><div class="k">Altitude · before final</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>°</small></div><div class="k">Selected heading</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>kt</small></div><div class="k">Airspeed · whole approach</div></div>
+    <div class="stat b"><div class="v">¾<small>scale</small></div><div class="k">Max deflection · LOC and GS</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px">
+    <tr><th>Test</th><th>Task</th><th>What is evaluated</th><th>Ends</th></tr>
+    <tr><td class="k">Instrument Rating · ACS-8C</td><td class="mono">IR.VI.B</td><td>Fly the precision approach to DA/DH within the S9 and S12 tolerances</td><td>Landing or missed approach (evaluator)</td></tr>
+    <tr><td class="k">CFII · PTS 8081-9E</td><td class="mono">VIII.B</td><td>Describe 1a–1i and 2a–2e, demonstrate and simultaneously explain, analyze and correct errors, MFD</td><td>Tasks A and B always, with C, D or E</td></tr>
+    <tr><td class="k">Paragon P100i</td><td class="mono">p. 245</td><td>Completion standards 1–14 restate the ACS skills</td><td>Steps 10–11: land or go missed at DA</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C IR.VI.B S9, S12 p. 16 · Appendix 3 p. 34 · FAA-S-8081-9E Area VIII note p. 40, Task B p. 41 · Paragon P100i V1.6 completion standards p. 245</div>
+</section>
+
+<!-- 34 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R7 · identify, assess, mitigate</div>
+  <h2 class="b sm">Seven risks, and how to manage each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Deviating from the assigned approach procedure.</b><span class="why">Mitigate: brief the plate, load the approach by name, comply with the clearance; advise ATC if unable.</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Selecting a navigation frequency.</b><span class="why">Mitigate: tune and identify the “I” identifier, CDI to Nav 1 before the final segment, no flags before relying on it.</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Management of automated navigation and autoflight systems.</b><span class="why">Mitigate: know APR / GS / GP and the 200 ft AGL limit; monitor raw needles; disconnect at abnormal annunciations.</span></span></div>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Aircraft configuration during an approach and missed approach.</b><span class="why">Mitigate: 90 KIAS early, flaps 10° at the intercept, no flap change below 300 ft AGL; missed: power, attitude, positive rate, flaps up.</span></span></div>
+  <div class="el b"><span class="c cr">R5</span><span class="x"><b>An unstable approach, including excessive descent rates.</b><span class="why">Mitigate: target fpm from groundspeed; stable by the 1,000 ft IPPH gate; never more than about 1,000 fpm below 1,000 ft AGL; unstable → missed.</span></span></div>
+  <div class="el b"><span class="c cr">R6</span><span class="x"><b>Deteriorating weather conditions on approach.</b><span class="why">Mitigate: updated ATIS/RVR, brief the alternate and the missed approach, flight visibility decides at DA.</span></span></div>
+  <div class="el b"><span class="c cr">R7</span><span class="x"><b>Continuing to descend below the Decision Altitude (DA)/Decision Height (DH) when the required visual references are not visible.</b><span class="why">Mitigate: “DA” callout, minimums bug and aural alert, immediate missed approach.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C IR.VI.B R1–R7 pp. 15–16 · IPPH p. 4-37 · IFH pp. 10-21, 10-22 · POH VB-2960 pp. 2-18, 3-10, 4-20 · Paragon P100i V1.6 pp. 105, 243–244, 253</div>
+</section>
+
+<!-- 35 SKILLS 1 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S10</div>
+  <h2 class="b sm">Skills the examiner will watch: setting up and arriving</h2>
+  <div class="el b" style="padding:10px 0"><span class="c cs">S1</span><span class="x"><b>Accomplish the precision instrument approach(es) selected by the evaluator.</b></span></div>
+  <div class="el b" style="padding:10px 0"><span class="c cs">S2</span><span class="x"><b>Establish two-way communications with air traffic control (ATC) appropriate for the phase of flight or approach segment, and use proper communication phraseology.</b></span></div>
+  <div class="el b" style="padding:10px 0"><span class="c cs">S3</span><span class="x"><b>Select, tune, identify, and confirm the operational status of navigation equipment to be used for the approach.</b></span></div>
+  <div class="el b" style="padding:10px 0"><span class="c cs">S4</span><span class="x"><b>Comply with all clearances issued by ATC or the evaluator.</b></span></div>
+  <div class="el b" style="padding:10px 0"><span class="c cs">S5</span><span class="x"><b>Recognize if any flight instrumentation is inaccurate or inoperative, and take appropriate action.</b></span></div>
+  <div class="el b" style="padding:10px 0"><span class="c cs">S6</span><span class="x"><b>Advise ATC or the evaluator if unable to comply with a clearance.</b></span></div>
+  <div class="el b" style="padding:10px 0"><span class="c cs">S7</span><span class="x"><b>Complete the appropriate checklist(s).</b></span></div>
+  <div class="el b" style="padding:10px 0"><span class="c cs">S8</span><span class="x"><b>Establish the appropriate aircraft configuration and airspeed considering meteorological and operating conditions.</b></span></div>
+  <div class="el b" style="padding:10px 0"><span class="c cs">S9</span><span class="x"><b>Maintain altitude ±100 feet, selected heading ±10°, airspeed ±10 knots, no more than ¾ scale CDI deflection, and accurately track radials, courses, or bearings, prior to beginning the final approach segment.</b></span></div>
+  <div class="el b" style="padding:10px 0"><span class="c cs">S10</span><span class="x"><b>Adjust the published DA/DH and visibility criteria for the aircraft approach category, as appropriate, to account for NOTAMS, inoperative aircraft or navigation equipment, or inoperative visual aids associated with the landing environment.</b></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C IR.VI.B S1–S10 p. 16 · Paragon P100i V1.6 pp. 242–243 · POH VB-2960 §3</div>
+</section>
+
+<!-- 36 SKILLS 2 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S11–S17</div>
+  <h2 class="b sm">Skills the examiner will watch: the final segment and the decision</h2>
+  <div class="el b"><span class="c cs">S11</span><span class="x"><b>Establish a predetermined rate of descent at the point where vertical guidance begins, which approximates that required for the aircraft to follow the vertical guidance.</b></span></div>
+  <div class="el b"><span class="c cs">S12</span><span class="x"><b>Maintain a stabilized final approach from the final approach fix (FAF) to DA/DH allowing no more than ¾-scale deflection of either the vertical or lateral guidance indications, and maintain the desired airspeed ±10 knots.</b></span></div>
+  <div class="el b"><span class="c cs">S13</span><span class="x"><b>Immediately initiate the missed approach procedure when at the DA/DH, and the required visual references for the runway are not unmistakably visible and identifiable.</b></span></div>
+  <div class="el b"><span class="c cs">S14</span><span class="x"><b>Transition to a normal landing approach (missed approach for seaplanes) only when the airplane is in a position from which a descent to a landing on the runway can be made at a normal rate of descent using normal maneuvering.</b></span></div>
+  <div class="el b"><span class="c cs">S15</span><span class="x"><b>Maintain a stabilized visual flight path from the DA/DH to the runway aiming point where a normal landing may be accomplished within the touchdown zone.</b></span></div>
+  <div class="el b"><span class="c cs">S16</span><span class="x"><b>Use a multi-function display (MFD) and other graphical navigation displays, if installed, to monitor position, track wind drift, and to maintain situational awareness.</b></span></div>
+  <div class="el b"><span class="c cs">S17</span><span class="x"><b>Use single-pilot resource management (SRM) or crew resource management (CRM), as appropriate.</b></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C IR.VI.B S11–S17 p. 16 · FAA-S-8081-9E Area VIII Task B items 3–4, p. 41</div>
+  <aside class="notes"><p>CFII VIII.B items 3 and 4: the applicant "demonstrates and simultaneously explains a precision instrument approach from an instructional standpoint" and "analyzes and corrects simulated common errors related to a precision instrument approach". Fly it and teach it at the same time.</p><p>P100i links: S3 = GNC 255A tuned and identified, CDI on Nav 1 (ILS; POH label LOC2) or GPS (LPV), no flags. S5 = flags, red-X, amber flashing GPS/LOC, POH Section 3. S7 = Paragon ABC. S8 = 90 KIAS; half a dot low: 1800 RPM, mixture rich, flaps 10°.</p></aside>
+</section>
+
+<!-- 37 ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">PTS 2a–2e · IFH 9-42</span>Common errors · CFII 4</div>
+  <h2 class="b sm">Common errors: recognize each one and apply the fix the FAA gives for it</h2>
+  <div class="errs">
+    <div class="er b"><h4>2a · Failure to have essential knowledge of the information on the instrument approach procedure chart</h4><p><span class="lb fx">Fix</span>“…review the approach chart thoroughly before entering the terminal area”; single pilot, “still do an approach briefing” (IPPH pp. 3-16, 4-35). Paragon: brief it out loud (p. 199).</p></div>
+    <div class="er b"><h4>2b · Incorrect communications procedures or noncompliance with ATC clearances</h4><p><span class="lb fx">Fix</span>On vectors, “maintains the last assigned altitude until established on a segment of a published route or IAP” (AIM 5-5-4, p. 5-5-3). Paragon 5 T's “Talk” (p. 200).</p></div>
+    <div class="er b"><h4>2c · Failure to accomplish checklist items</h4><p><span class="lb fx">Fix</span>“By completing landing checklists early, aircrews can concentrate on the approach” (IPPH p. 3-16). Paragon: ABC, “C · Checklist” (p. 242).</p></div>
+    <div class="er b"><h4>2d · Faulty basic instrument flying technique</h4><p><span class="lb fx">Fix</span>“…corrections should be small and reduced proportionately as the course narrows”; at the OM “heading corrections no greater than 2°” (IFH p. 9-40).</p></div>
+    <div class="er b"><h4>2e · Inappropriate application of DH/DA</h4><p><span class="lb fx">Fix</span>Below DA only if 91.175(c) is met; otherwise “immediately execute an appropriate missed approach procedure” (14 CFR 91.175(e)). Paragon “DA” call (p. 244).</p></div>
+    <div class="er b"><h4>IFH 4 · Incorrect localizer interception angles</h4><p><span class="lb fx">Fix</span>“When intercepting, if possible, turn to the localizer course heading immediately upon the first indication of needle movement” (IFH p. 9-42).</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>Errors: FAA-S-8081-9E Area VIII Task B 2a–2e, p. 41 · IFH operational errors, p. 9-42 · Fixes: IPPH pp. 3-16, 4-35 · AIM 5-5-4 a3, p. 5-5-3 · IFH pp. 9-40, 9-42 · 14 CFR 91.175(c), (e) · Paragon P100i V1.6 pp. 199, 200, 242, 244</div>
+  <aside class="notes"><p>For CFII item 4, the applicant simulates or spots each error and corrects it while explaining. A good way to practice: the instructor deliberately leaves the CDI on GPS, or flies a 30° intercept angle at 2 NM from the FAF, and asks the applicant to analyze and correct.</p><p>The PTS names the errors but gives no fixes; each fix above is quoted from the FAA page cited on the card, and Paragon items are labelled "Paragon". IFH 9-42 also lists, as error 5, "chasing the CDI and glidepath needles, especially when you have not sufficiently studied the approach before the flight", and as error 1, that "the CDI sensing is sharper and faster on the localizer course".</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

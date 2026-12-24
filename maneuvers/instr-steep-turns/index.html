@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Steep Turns by Instruments · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Steep Turns by Instruments","codes":["IR.IV.A","CFII.VI.G"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"IR.IV.A":["K1","K2","K3","R1","R2","R3","S1","S2"],
+"CFII.VI.G":["1a","1b","1c","1d","2a","2b","2c","2d","3","4"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Attitude instrument flying</span>Instrument · CFII</div>
+  <h1 class="b" style="margin-top:26px">Steep Turns<br>by Instruments</h1>
+  <div class="sub b" style="max-width:900px">45° of bank · solely by reference to instruments · hold altitude, airspeed, bank · roll out on heading</div>
+  <div class="codes b"><span><b>IR.IV.A</b> Instrument ACS-8C</span><span><b>CFII.VI.G</b> CFII PTS 8081-9E</span></div>
+  <div style="position:absolute;right:110px;top:150px;width:760px;height:760px">
+    <svg class="dw" viewBox="-380 -380 760 760">
+      <circle r="330" fill="none" stroke="#1c2a44" stroke-width="2"/>
+      <g stroke="#2a3a58" stroke-width="3">
+        <line x1="0" y1="-330" x2="0" y2="-300"/><line x1="330" y1="0" x2="300" y2="0"/><line x1="0" y1="330" x2="0" y2="300"/><line x1="-330" y1="0" x2="-300" y2="0"/>
+      </g>
+      <g class="lbl" text-anchor="middle"><text y="-342">N</text><text y="362">S</text><text x="-356" y="8">W</text></g>
+      <circle class="ghost" r="210"/>
+      <path id="hero" class="path draw" data-dur="3" d="M210 0A210 210 0 1 0 197.3 71.8"/>
+      <path class="draw" data-d="3" d="M197.3 71.8A210 210 0 0 0 210 0" stroke="#3fe08f" stroke-width="7" fill="none"/>
+      <text class="lbl b" x="225" y="-30" data-d="1">ENTRY HDG 360</text>
+      <text class="lbl b" x="140" y="120" data-d="3.2" style="fill:#3fe08f">ROLL OUT 20° EARLY</text>
+      <text class="lbl-lg b" text-anchor="middle" y="-10" data-d="1.4" style="fill:#ff4fd8">LEFT 360°</text>
+      <text class="lbl b" text-anchor="middle" y="26" data-d="1.6">45° of bank</text>
+      <use href="#ac-top" class="fly acft" data-path="#hero" data-dur="7" data-scale="1.5" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers the steep turn flown solely by reference to instruments. Two tests use it: the Instrument Rating ACS (IR.IV.A, Instrument Flight, which tests turns, bank, altitude and airspeed control by instruments) and the CFII practical test (Area VI, Task G, Steep Turns), where the applicant must describe, demonstrate, and analyze and correct common errors.</p><p>Airplane: Piper Pilot 100i with the Garmin G3X Touch and a G5 standby. Numbers come from the POH (VB-2960) and the Paragon Standards Manual P100i V1.6.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from why it matters to the errors the examiner watches for</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="520">1 · Why</text><text class="lbl" x="20" y="550">objective · what is tested</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="380" y="90">2 · Aerodynamics &amp; instruments</text><text class="lbl" x="380" y="60">lift · load · scan · trends · precession · trim</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="800" y="490">3 · P100i procedure</text><text class="lbl" x="800" y="520">entry · hold · rollout · partial panel</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1190" y="70">4 · Standards</text><text class="lbl" x="1190" y="40">tolerances · risks · skills</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1440" y="380">5 · Common errors</text><text class="lbl" x="1440" y="410">error → FAA fix</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">IFH 7-22 · 7-53</span>Objective · IR.IV.A · CFII.VI.G</div>
+  <h2 class="b sm">On instruments, any turn steeper than standard rate is a steep turn</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 7-53 · definition</span>“For the purpose of instrument flight training, a steep turn is defined as any turn in excess of standard rate.” The goal is “pilot proficiency in controlling the aircraft with excessive bank angles.”</div>
+      <div class="call b"><span class="lbl">Instrument ACS · IR.IV.A objective</span>Exhibit satisfactory knowledge, risk management, and skills associated with performing <b>basic flight maneuvers solely by reference to instruments</b>.</div>
+      <div class="call b"><span class="lbl">CFII PTS · Area VI Task G</span>Exhibit <b>instructional knowledge</b> of steep turns and their common errors, <b>demonstrate and simultaneously explain</b> them, and <b>analyze and correct simulated common errors</b>.</div>
+    </div>
+    <figure class="fig b r w45"><div class="im"><img src="img/ifh-7-68.webp" alt="FAA illustration of a Garmin primary flight display in a steep left turn: horizon tilted, 45 degree bank, airspeed 120 knots, altitude 5,000 feet, heading 270"></div>
+      <figcaption><b>Figure 7-68.</b> Steep left turn. IFH FAA-H-8083-15B p. 7-54</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-22, 7-53, 7-54 · FAA-S-ACS-8C p. 10 · FAA-S-8081-9E p. 36</div>
+  <aside class="notes"><p>IFH 7-22 (analog section): “The exact angle of bank at which a normal turn becomes steep is unimportant. What is important is learning to control the airplane with bank attitudes in excess of those normally used on instruments.”</p><p>IFH 7-54 gives the training steps with a 45° bank. The glass display has a 45° index on the roll scale, so the bank can be set precisely instead of estimated (IFH 7-54).</p></aside>
+</section>
+
+<!-- 4 WHY / WHAT IS TESTED -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">IFH 7-22 · 7-53</span>Why we train it</div>
+  <h2 class="b sm">Not flown on the instrument checkride, but it builds the scan that saves you</h2>
+  <div class="row">
+    <div class="col">
+      <ul class="b">
+        <li class="b">Practicing steep turns increases proficiency in the basic instrument skills and enables <b>smooth, quick, and confident reactions to unexpected abnormal flight attitudes</b> (IFH 7-22).</li>
+        <li class="b">It trains the pilot to recognize and adapt to <b>rapidly changing aerodynamic forces</b> that require a faster cross-check of all flight instruments (IFH 7-53).</li>
+        <li class="b">The IFH notes the instrument practical test does not call for a steep-turn demonstration, but “this does not eliminate the need for the instrument pilot-in-training to <b>demonstrate proficiency to an instructor</b>.”</li>
+        <li class="b">The Instrument ACS has no steep-turn task; the skill feeds <b>IR.IV.A Instrument Flight</b>, which grades altitude, heading, airspeed and bank held solely by reference to instruments.</li>
+      </ul>
+    </div>
+    <div class="col w40">
+      <div class="card b"><h3 class="cy">CFII applicant must describe</h3>
+        <p><b>1a</b> procedure using full panel and partial panel for entry and recovery of a steep turn · <b>1b</b> the need for a proper instrument cross-check · <b>1c</b> roll-in/roll-out procedure · <b>1d</b> coordination of control and trim</p></div>
+      <div class="card b"><h3 class="am">…and its common errors</h3>
+        <p><b>2a</b> failure to recognize and make proper corrections for pitch, bank, or power errors · <b>2b</b> failure to compensate for precession of the horizon bar of the attitude indicator · <b>2c</b> uncoordinated use of controls · <b>2d</b> improper trim technique</p></div>
+      <div class="call b"><span class="lbl">CFII PTS · Area VI note</span>The applicant selects either the <b>primary and supporting</b> or the <b>control and performance</b> method for teaching this Area.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-22, 7-53 · FAA-S-8081-9E pp. 32, 36 · FAA-S-ACS-8C p. 10</div>
+  <aside class="notes"><p>CFII PTS Area VI note (p. 32): “The evaluator shall select TASK H and at least one other TASK.” Steep Turns is Task G, so it can be the second task. Know both teaching methods; this deck shows each.</p><p>The CFII elements are quoted in full here (PTS p. 36) and taught on the slides tagged with their codes.</p></aside>
+</section>
+
+<!-- 5 SECTION AERO -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Aerodynamics &amp; instruments</span>IR.IV.A K1–K3 · CFII 1b, 1d</div>
+  <h2 class="b" style="font-size:100px">Big bank, fast changes,<br>faster scan</h2>
+</section>
+
+<!-- 6 STANDARD RATE VS STEEP -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">IR.IV.A.K1</span>Standard rate vs. steep</div>
+  <h2 class="b sm">At 100 knots, 45° turns about three and a half times faster than standard rate</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 620">
+        <path id="sr" class="ghost" d="M450 60A250 250 0 1 1 449.9 60"/>
+        <path class="draw" data-dur="2" d="M450 60A250 250 0 1 1 449.9 60" stroke="#2ad8f0" stroke-width="5" fill="none"/>
+        <path id="st" d="M450 241A69 69 0 1 1 449.9 241" fill="none"/>
+        <path class="path draw" data-d="1" data-dur="1.2" d="M450 241A69 69 0 1 1 449.9 241"/>
+        <use href="#ac-top" class="fly acft" data-path="#sr" data-dur="16" data-scale="1.1" data-loop data-ease="none" style="color:#2ad8f0"/>
+        <use href="#ac-top" class="fly acft" data-path="#st" data-dur="4.4" data-scale="1.1" data-loop data-ease="none" data-d="1"/>
+        <text class="lbl b" x="450" y="40" text-anchor="middle" data-d="1.4" style="fill:#2ad8f0">Standard rate ≈ 15° bank · r ≈ 3,200 ft</text>
+        <text class="lbl b" x="450" y="430" text-anchor="middle" data-d="1.8" style="fill:#ff4fd8">45° bank · r ≈ 890 ft</text>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>At 100 KTAS</th><th>Bank</th><th>Rate</th><th>360° takes</th></tr>
+        <tr><td class="k">Standard rate</td><td class="n">≈ 15°</td><td class="n">3°/s</td><td class="n">2 min</td></tr>
+        <tr><td class="k">Steep turn</td><td class="n">45°</td><td class="n">≈ 10.9°/s</td><td class="n">≈ 33 s</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">IFH 7-53</span>The bank angle for a standard rate turn varies with airspeed; normal standard rate bank angles range from 10° to 20°.</div>
+      <div class="call pf b"><span class="lbl">Paragon rule of thumb</span>Airspeed ÷ 10, plus half the result: 100 KIAS → 10 + 5 = 15° for standard rate.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 7-53 · Paragon P100i V1.6 Turns (IR) Task A, p. 221 · PHAK FAA-H-8083-25C p. 5-39 (rate and radius formulas) · values calculated for 100 KTAS, rounded · drawing by Savary Lesson Plans (to scale)</div>
+  <aside class="notes"><p>Math (PHAK 5-39): rate of turn = 1,091 × tan(bank) ÷ TAS. Standard rate at 100 KTAS needs tan(bank) = 3 × 100 ÷ 1,091 = 0.275, so bank ≈ 15.4°. At 45°: 1,091 × 1 ÷ 100 = 10.9°/s, so 360° ÷ 10.9 ≈ 33 s.</p><p>Radius = TAS² ÷ (11.26 × tan bank). Standard rate: 10,000 ÷ (11.26 × 0.275) ≈ 3,230 ft. At 45°: 10,000 ÷ 11.26 ≈ 890 ft. The two airplanes in the drawing fly their circles in proportional times.</p><p>Teaching point: things happen three to four times faster than in the turns the student already knows. The scan has to keep up.</p></aside>
+</section>
+
+<!-- 7 LIFT AND LOAD -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">IR.IV.A.K1</span>Lift, load factor, stall speed</div>
+  <h2 class="b sm">At 45° the vertical lift is only 71% of total lift, so the pilot must ask for 41% more</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 800 640">
+        <line x1="40" y1="540" x2="760" y2="540" stroke="#1c2a44" stroke-width="2"/>
+        <g transform="translate(400 420) rotate(-45)"><use href="#ac-front" class="acft" transform="scale(3.2)"/></g>
+        <path class="draw" data-d=".3" d="M400 420L188 208" stroke="#3fe08f" stroke-width="7" marker-end="url(#arw-gr)" fill="none"/>
+        <text class="lbl-lg b" x="60" y="190" data-d=".6" style="fill:#3fe08f">Total lift</text>
+        <path class="draw" data-d="1.1" d="M400 420V208" stroke="#2ad8f0" stroke-width="6" marker-end="url(#arw-cy)" fill="none"/>
+        <text class="lbl b" x="545" y="230" data-d="1.3" style="fill:#2ad8f0">Vertical component</text><text class="lbl b" x="545" y="258" data-d="1.3" style="fill:#2ad8f0">≈ 71% at 45°</text>
+        <path class="draw" data-d="1.8" d="M400 208H200" stroke="#ff4fd8" stroke-width="6" marker-end="url(#arw-mg)" fill="none"/>
+        <text class="lbl b" x="200" y="150" data-d="2" style="fill:#ff4fd8">Horizontal: turns the airplane</text>
+        <path class="draw" data-d="2.4" d="M400 420V600" stroke="#f7f4ec" stroke-width="6" marker-end="url(#arw-wh)" fill="none"/>
+        <text class="lbl b" x="420" y="600" data-d="2.6">Weight</text>
+        <path class="ghost" d="M188 208V420"/>
+        <text class="lbl b" x="520" y="470" data-d="2.8" style="fill:#ffb21f">45° left bank</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="1.41">0</span><small>G</small></div><div class="k">Load factor · 45° level</div></div>
+        <div class="stat b"><div class="v">×<span class="count" data-to="1.19">0</span></div><div class="k">Stall speed rises</div><div class="s2">√1.41, calculated</div></div>
+      </div>
+      <div class="call faa b"><span class="lbl">IFH 7-54</span>Once the bank exceeds 45°, the <b>horizontal component of lift is the greater force</b>. More back pressure alone then tightens the turn instead of raising the nose.</div>
+      <div class="call poh b"><span class="lbl">P100i · POH</span>Limit +3.8 G (§2.19). Stall chart example: 2,350 lb, 40° bank, flaps up → <b>56 KIAS</b> power-off (Figure 5-5).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 7-54 · PHAK FAA-H-8083-25C pp. 5-34, 5-35 (load factor, stall speed ∝ √load factor) · POH VB-2960 §2.19 p. 2-6, Figure 5-5 p. 5-13 · values calculated (1 ÷ cos 45°, cos 45°) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Math: cos 45° = 0.707, so only 71% of total lift is vertical. To keep the vertical part equal to weight, total lift must rise to 1 ÷ 0.707 = 1.41 times weight. That is the load factor. Stall speed rises with √1.41 = 1.19.</p><p>IFH 7-54: as soon as bank increases from level flight the vertical component decreases; if allowed to continue, the altimeter, VSI tape and altitude trend show a pronounced loss of altitude, and the airspeed begins to increase due to the lowered pitch attitude.</p></aside>
+</section>
+
+<!-- 8 PITCH IS HARD + DIVING SPIRAL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">IR.IV.A.K1 · CFII 2a</span>Pitch control</div>
+  <h2 class="b sm">Pitch is the hardest part: miss it and the turn becomes a diving spiral</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 7-22</span>“Because of the greatly reduced vertical lift component, pitch control is usually the most difficult aspect of this maneuver.”</div>
+      <ul class="b">
+        <li class="b">The pitch change needed is usually only <b>3° to 5°</b>, depending on the aircraft (IFH 7-54).</li>
+        <li class="b">Students tend to <b>overbank</b>: the IFH calls more than <b>50°</b> overbanking. The outboard wing flies faster and makes more lift (IFH 7-54).</li>
+        <li class="b">Diving spiral cues: <b>altimeter and VSI moving down fast, airspeed increasing</b>, despite back pressure (IFH 7-23).</li>
+        <li class="b">The fix starts with the bank: <b>shallow it</b> with coordinated aileron and rudder, then pitch, and reduce power if airspeed increases rapidly (IFH 7-23).</li>
+      </ul>
+    </div>
+    <figure class="fig b r w50"><div class="im"><img src="img/ifh-7-37.webp" alt="FAA illustration of an analog panel in a diving spiral: steep left bank, nose low, altimeter and vertical speed unwinding, airspeed increasing"></div>
+      <figcaption><b>Figure 7-37.</b> Diving spiral. IFH p. 7-23</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-22, 7-23 (Figure 7-37), 7-54</div>
+  <aside class="notes"><p>IFH 7-23: “If a rapid downward movement of the altimeter needle or vertical speed needle, together with an increase in airspeed, is observed despite application of back elevator pressure, the airplane is in a diving spiral. Immediately shallow the bank with smooth and coordinated aileron and rudder pressures, hold or slightly relax elevator pressure, and increase the cross-check of the attitude indicator, altimeter, and VSI. Reduce power if the airspeed increase is rapid.”</p><p>IFH 7-23 also: if pitch control is consistently late on entries, roll out to straight-and-level and analyze. Practice shallower turns first, then increase the bank as the cross-check gets faster.</p></aside>
+</section>
+
+<!-- 9 PRIMARY AND SUPPORTING -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">IR.IV.A.K2 · CFII method</span>Primary and supporting</div>
+  <h2 class="b sm">Which instrument is primary changes from the roll-in to the turn</h2>
+  <div class="row">
+    <div class="col w55">
+      <table class="t b">
+        <tr><th>Paragon App. E</th><th>Primary</th><th>Supporting</th></tr>
+        <tr><td class="k">Establish turn · pitch</td><td>Altimeter</td><td>VSI, AI</td></tr>
+        <tr><td class="k">Establish turn · bank</td><td>AI, then TC</td><td>TC, AI</td></tr>
+        <tr><td class="k">Establish turn · power</td><td>ASI</td><td>Tach</td></tr>
+        <tr><td class="k">Turning (level) · pitch</td><td>Altimeter</td><td>VSI, AI</td></tr>
+        <tr><td class="k">Turning (level) · bank</td><td>TC</td><td>TC, AI</td></tr>
+        <tr><td class="k">Turning (level) · power</td><td>ASI</td><td>Tach</td></tr>
+      </table>
+      <div class="el b" style="margin-top:22px"><span class="c ck">K2</span><span class="x"><b>Interpretation, operation, and limitations of pitch, bank, and power instruments.</b><span class="why">Primary/supporting roles here; G3X trend vectors and limits (turn rate is only an indirect bank indication) on slide 12.</span></span></div>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 7-38 · steep-turn twist</span>The AI is primary “when attempting to fly at a <b>specific bank angle</b> or pitch angle.” A 45° steep turn is flown to a specific bank, so the <b>AI roll pointer is primary for bank</b>.</div>
+      <div class="call b"><span class="lbl">IFH 6-10</span>The AI is the only instrument that instantly and directly portrays the actual flight attitude.</div>
+      <div class="ai b" data-seq="0,0;3,-45;3,-45;0,0" data-caps="LEVEL|45° LEFT|AI = BANK|ROLL OUT" data-loop data-hold="1.6" style="max-width:270px;align-self:center"></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Appendix E, p. 264 (TC = turn coordinator; in the P100i, the G3X turn rate indicator) · IFH FAA-H-8083-15B pp. 6-10, 7-37, 7-38 · animated attitude indicator by Savary Lesson Plans (pitch illustrative)</div>
+  <aside class="notes"><p>Paragon’s Appendix E table is written for standard-rate turns, where the turn coordinator is primary for bank once the turn is established. In a steep turn the target is a bank angle, not a rate, so the IFH rule applies: the roll scale on the attitude indicator gives the precise bank (“within approximately 1 degree” on the glass display, IFH 7-38).</p><p>Pitch: the altimeter stays primary because the goal is constant altitude. Power: the ASI is primary to hold the entry airspeed.</p></aside>
+</section>
+
+<!-- 10 CONTROL AND PERFORMANCE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">IR.IV.A.K1 · CFII method</span>Control and performance</div>
+  <h2 class="b sm">Set bank, pitch and power on the control instruments, then read the result</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 640">
+        <defs><clipPath id="cpClip"><rect x="50" y="50" width="800" height="330"/></clipPath></defs>
+        <rect x="20" y="20" width="860" height="600" rx="18" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <g clip-path="url(#cpClip)"><g transform="translate(450 215) rotate(45) translate(0 24)"><rect x="-800" y="-800" width="1600" height="800" fill="#1d4f8a"/><rect x="-800" y="0" width="1600" height="800" fill="#6b4220"/><line x1="-800" y1="0" x2="800" y2="0" stroke="#fff" stroke-width="3"/></g></g>
+        <path d="M380 215h50l20 14 20-14h50" stroke="#ffb21f" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <rect x="80" y="80" width="100" height="270" fill="rgba(3,6,12,.75)" stroke="#2a3a58"/><text class="lbl-lg" x="100" y="225">98</text><text class="lbl" x="88" y="110">ASI</text>
+        <rect x="700" y="80" width="110" height="270" fill="rgba(3,6,12,.75)" stroke="#2a3a58"/><text class="lbl-lg" x="712" y="225">3000</text><text class="lbl" x="712" y="110">ALT</text>
+        <rect x="812" y="80" width="30" height="270" fill="rgba(3,6,12,.75)" stroke="#2a3a58"/>
+        <circle cx="450" cy="510" r="95" fill="#2a2016" stroke="#4a5568" stroke-width="3"/>
+        <path d="M450 405A105 105 0 0 0 360 458" stroke="#ff4fd8" stroke-width="8" fill="none"/>
+        <text class="lbl" x="420" y="515">HSI</text>
+        <rect x="70" y="450" width="200" height="110" rx="8" fill="#03060c" stroke="#2a3a58"/><text class="lbl-lg" x="100" y="520">2,400</text><text class="lbl" x="90" y="480">RPM</text>
+        <rect x="660" y="470" width="190" height="70" rx="8" fill="#03060c" stroke="#2a3a58"/><text class="lbl" x="676" y="512">ball ● centered</text>
+        <rect class="draw" data-d=".4" x="40" y="40" width="820" height="350" fill="none" stroke="#2ad8f0" stroke-width="6"/>
+        <rect class="draw" data-d=".8" x="62" y="442" width="216" height="126" fill="none" stroke="#2ad8f0" stroke-width="6"/>
+        <text class="lbl-lg b" data-d="1" x="250" y="330" style="fill:#2ad8f0">CONTROL: attitude</text>
+        <text class="lbl b" data-d="1" x="70" y="600" style="fill:#2ad8f0">CONTROL: power</text>
+        <g class="b" data-d="1.6"><rect x="74" y="74" width="112" height="282" fill="none" stroke="#ffb21f" stroke-width="4"/><rect x="694" y="74" width="154" height="282" fill="none" stroke="#ffb21f" stroke-width="4"/><circle cx="450" cy="510" r="108" fill="none" stroke="#ffb21f" stroke-width="4"/>
+          <text class="lbl" x="580" y="600" style="fill:#ffb21f">PERFORMANCE</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Establish</b> an attitude and power setting on the <b class="cy">control instruments</b>: 45° bank and a slightly higher pitch on the AI, about 2,400 RPM.</div>
+        <div class="step"><b>Trim</b> until control pressures are neutralized.</div>
+        <div class="step"><b>Cross-check</b> the <b class="am">performance instruments</b>: altimeter, VSI, ASI, heading.</div>
+        <div class="step"><b>Adjust</b> the attitude and/or power on the control instruments as necessary.</div>
+      </div>
+      <div class="el b" style="margin-top:18px"><span class="c ck">K1</span><span class="x"><b>Elements related to attitude instrument flying during straight-and-level flight, climbs, turns, and descents while conducting various instrument flight procedures.</b><span class="why">The steep turn uses the same attitude instrument flying method as every turn; only the forces and the pace of the cross-check change (IFH 7-53).</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 6-2, 6-3 (procedural steps 1–4) · Paragon P100i V1.6 Steep Turns steps 4–6, p. 167 and Appendix E, p. 264 · drawing by Savary Lesson Plans (simplified PFD, 45° left bank, values illustrative)</div>
+  <aside class="notes"><p>Paragon Appendix E: “Control instruments are always the attitude indicator and power setting (tachometer or manifold pressure); performance instruments are everything else (ASI, HI/HSI, altimeter, VSI, etc.).”</p><p>IFH 6-2: “Known or computed attitude changes and approximated power settings helps to reduce the pilot’s workload.” For the P100i the known numbers are Paragon’s: 95–100 KIAS at about 2,200–2,300 RPM, plus about 100 RPM in the turn.</p><p>Trim: the IFH lists it as step 2 and says to trim for steep turns; Paragon’s Turns (IR) guidance is not to trim a transition turn. See the trim slide.</p></aside>
+</section>
+
+<!-- 11 CROSS-CHECK -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">CFII 1b</span>The need for a proper instrument cross-check</div>
+  <h2 class="b sm">Hub on the attitude indicator, and speed up the spokes as the bank steepens</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/ifh-6-17.webp" alt="FAA illustration of a six-pack panel with arrows radiating from the attitude indicator to the surrounding flight instruments, showing the selected radial cross-check"></div>
+      <figcaption><b>Figure 6-17.</b> Radial cross-check. IFH p. 6-11</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Selected radial cross-check:</b> 80–90% of the time on the attitude indicator, quick glances at the others, always returning through the AI (IFH 6-11).</li>
+        <li class="b">Steep turns: “enter … the same way as a shallower turn, but <b>prepare to cross-check rapidly</b> as the turn steepens” (IFH 7-22).</li>
+        <li class="b">Use <b>all the trend indicators</b>, the VSI, altimeter and ASI: a comprehensive scan must be developed <b>before</b> training steep turns (IFH 7-54).</li>
+        <li class="b">Keep the pitch attitude relatively constant so more time goes to cross-check and interpretation (IFH 7-24).</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">Scan errors · IFH 6-11 to 6-13</span><b>Fixation</b> (staring at one instrument), <b>omission</b> (leaving one out), <b>emphasis</b> (trusting one instead of the combination).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 6-10, 6-11 (Figure 6-17), 6-12, 6-13, 7-22, 7-24, 7-54</div>
+  <aside class="notes"><p>IFH 6-10: “Cross-checking is the continuous and logical observation of instruments for attitude and performance information.” No specific method is recommended; use the instruments that give the best information for the phase of the maneuver.</p><p>Omission example the IFH gives (6-13): in a roll-out from a 180° steep turn, the pilot sets straight-and-level with the attitude indicator only and neglects the heading indicator. On an analog gyro, precession can make the AI show a slight error, correctable by quick reference to the other instruments.</p><p>Head movement: keep the scan with minimal head movement to avoid the coriolis illusion (IFH 3-6).</p></aside>
+</section>
+
+<!-- 12 READING THE G3X -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">IR.IV.A.K2</span>Interpretation on the G3X PFD</div>
+  <h2 class="b sm">Trend vectors show the problem before the numbers do</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 640">
+        <defs><clipPath id="pfdClip"><rect x="40" y="40" width="820" height="560" rx="10"/></clipPath></defs>
+        <rect x="30" y="30" width="840" height="580" rx="16" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <g clip-path="url(#pfdClip)"><g transform="translate(450 250) rotate(45) translate(0 24)"><rect x="-900" y="-900" width="1800" height="900" fill="#1d4f8a"/><rect x="-900" y="0" width="1800" height="900" fill="#6b4220"/><line x1="-900" y1="0" x2="900" y2="0" stroke="#fff" stroke-width="3"/></g></g>
+        <g transform="translate(450 250)">
+          <path d="M-150 0A150 150 0 0 1 150 0" transform="rotate(-90)" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+          <g transform="rotate(45)"><g stroke="#fff" stroke-width="4"><line x1="0" y1="-160" x2="0" y2="-180" transform="rotate(-45)"/><line x1="0" y1="-160" x2="0" y2="-185" transform="rotate(-30)"/><line x1="0" y1="-160" x2="0" y2="-185" transform="rotate(30)"/><line x1="0" y1="-160" x2="0" y2="-180" transform="rotate(45)"/></g>
+          <path d="M0-160l-11-18h22z" fill="#fff"/></g>
+          <path d="M0-158l-11 18h22z" fill="#ffb21f"/>
+          <path d="M-70 0h40l30 18 30-18h40" stroke="#ffb21f" stroke-width="8" fill="none" stroke-linecap="round"/>
+        </g>
+        <rect x="70" y="90" width="110" height="320" fill="rgba(3,6,12,.75)" stroke="#2a3a58"/><text class="lbl-lg" x="92" y="262">98</text>
+        <rect x="180" y="250" width="12" height="0" fill="#ff4fd8"><animate attributeName="height" values="0;0;70;70;0" keyTimes="0;.2;.45;.8;1" dur="6s" repeatCount="indefinite"/><animate attributeName="y" values="250;250;180;180;250" keyTimes="0;.2;.45;.8;1" dur="6s" repeatCount="indefinite"/></rect>
+        <rect x="700" y="90" width="120" height="320" fill="rgba(3,6,12,.75)" stroke="#2a3a58"/><text class="lbl-lg" x="712" y="262">3,000</text>
+        <rect x="688" y="250" width="12" height="0" fill="#ff4fd8"><animate attributeName="height" values="0;0;90;90;0" keyTimes="0;.2;.45;.8;1" dur="6s" repeatCount="indefinite"/></rect>
+        <rect x="822" y="90" width="34" height="320" fill="rgba(3,6,12,.75)" stroke="#2a3a58"/>
+        <rect x="826" y="250" width="26" height="0" fill="#3fe08f"><animate attributeName="height" values="0;0;80;80;0" keyTimes="0;.2;.45;.8;1" dur="6s" repeatCount="indefinite"/></rect>
+        <circle cx="450" cy="545" r="90" fill="#2a2016" stroke="#4a5568" stroke-width="3"/>
+        <path d="M450 450A95 95 0 0 0 370 498" stroke="#ff4fd8" stroke-width="9" fill="none"/>
+        <text class="lbl" x="420" y="552">HDG</text>
+        <rect x="415" y="296" width="70" height="20" rx="4" fill="#03060c" stroke="#fff" stroke-width="2"/><circle cx="450" cy="306" r="8" fill="#fff"/>
+        <g class="b" data-d=".8"><rect x="56" y="424" width="210" height="34" rx="6" fill="rgba(3,6,12,.8)"/><text class="lbl" x="66" y="448" style="fill:#ff4fd8">airspeed trend ↑</text></g>
+        <g class="b" data-d="1.2"><rect x="560" y="424" width="300" height="34" rx="6" fill="rgba(3,6,12,.8)"/><text class="lbl" x="568" y="448" style="fill:#ff4fd8">alt trend · VSI ↓</text></g>
+        <g class="b" data-d="2"><rect x="548" y="540" width="312" height="34" rx="6" fill="rgba(3,6,12,.8)"/><text class="lbl" x="556" y="564" style="fill:#ff4fd8">turn rate &gt; std rate</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Roll scale</b>: the attitude indicator is the only PFD instrument that shows the precise bank, within about 1° (IFH 7-37, 7-38).</li>
+        <li class="b"><b>Altitude trend</b> and <b>VSI tape</b>: the first warning of a pending altitude deviation; the glass VSI has no lag (IFH 7-36).</li>
+        <li class="b"><b>Airspeed trend</b>: where the airspeed will be in 6 seconds. A rising trend in a steep turn means the nose is low (IFH 7-37, 7-54).</li>
+        <li class="b"><b>Turn rate</b>: standard rate when the trend vector stops at the second tick; a steep turn goes well past it (POH 7-9).</li>
+        <li class="b"><b>Slip/skid</b>: centered between the scribe lines = coordinated (POH 7-9).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-36 to 7-38, 7-54 · POH VB-2960 §7.15, p. 7-9 · drawing by Savary Lesson Plans (simplified PFD, 45° left bank; trend vectors animate an altitude loss; illustrative, not the exact G3X layout)</div>
+  <aside class="notes"><p>The drawing shows the classic steep-turn mistake in its first seconds: the bank is right but pitch was not raised, so the altitude trend and VSI point down and the airspeed trend points up. Catch it on the trends, not after 100 ft are gone.</p><p>IFH 7-37: the ASI lag is a momentum lag, not an instrument lag; the airspeed trend helps. IFH 7-36: “The new glass panel displays utilize a digital air data computer that does not indicate a lag.”</p><p>Limitation to teach: the turn rate indicator gives only an indirect indication of bank (IFH 7-38).</p></aside>
+</section>
+
+<!-- 13 PRECESSION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">IR.IV.A.K3 · CFII 2b</span>Normal and abnormal indications</div>
+  <h2 class="b sm">An analog gyro may lie after a steep turn; glass does not precess</h2>
+  <div class="row">
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 600 640">
+        <defs><clipPath id="anaClip"><circle cx="160" cy="170" r="118"/></clipPath></defs>
+        <circle cx="160" cy="170" r="135" fill="#111a2b" stroke="#2a3a58" stroke-width="4"/>
+        <g clip-path="url(#anaClip)"><rect x="20" y="30" width="280" height="140" fill="#2b74c9"/><rect x="20" y="170" width="280" height="140" fill="#7a4a1f"/><line x1="20" y1="170" x2="300" y2="170" stroke="#fff" stroke-width="3"/></g>
+        <path d="M90 170h45l10 12M230 170h-45l-10 12" stroke="#ffb21f" stroke-width="7" fill="none" stroke-linecap="round"/><circle cx="160" cy="170" r="5" fill="#ffb21f"/>
+        <text class="lbl" x="70" y="335">AI: wings level</text>
+        <circle cx="440" cy="170" r="135" fill="#111a2b" stroke="#2a3a58" stroke-width="4"/>
+        <g><animateTransform attributeName="transform" type="rotate" values="0 440 170;-14 440 170" dur="5s" repeatCount="indefinite"/>
+          <g stroke="#f7f4ec" stroke-width="3"><line x1="440" y1="45" x2="440" y2="70"/><line x1="565" y1="170" x2="540" y2="170"/><line x1="440" y1="295" x2="440" y2="270"/><line x1="315" y1="170" x2="340" y2="170"/></g>
+          <g class="lbl" text-anchor="middle"><text x="440" y="98">N</text><text x="512" y="178">E</text><text x="440" y="258">S</text><text x="368" y="178">W</text></g></g>
+        <path d="M440 125v80M420 150h40M428 195h24" stroke="#ffb21f" stroke-width="5" fill="none"/>
+        <text class="lbl" x="330" y="335" style="fill:#ff4d5e">HDG: still turning</text>
+        <rect x="200" y="380" width="200" height="44" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/><line x1="285" y1="380" x2="285" y2="424" stroke="#fff" stroke-width="2"/><line x1="315" y1="380" x2="315" y2="424" stroke="#fff" stroke-width="2"/><circle cx="300" cy="402" r="16" fill="#f7f4ec"/>
+        <text class="lbl" x="215" y="458">ball: centered</text>
+        <g class="b" data-d="1"><rect x="40" y="500" width="520" height="110" rx="12" fill="rgba(255,178,31,.1)" stroke="#ffb21f" stroke-width="3"/>
+          <text class="lbl-lg" x="300" y="545" text-anchor="middle" style="fill:#ffb21f">= the gyro has precessed</text>
+          <text class="lbl" x="300" y="585" text-anchor="middle">center ball · check HI · retrim</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 7-25 · common error 3</span>“If the heading indicator shows a change in heading when the attitude indicator shows level flight, the airplane is turning. If the ball is centered, the attitude gyro has precessed; if the ball is not centered, the airplane may be in a slipping or skidding turn.”</div>
+      <ul class="b">
+        <li class="b"><b>Analog AI (normal):</b> small bank and pitch error after a 180° turn, correcting itself within a minute or so (IFH 5-19).</li>
+        <li class="b"><b>Glass (P100i):</b> solid-state AHRS, so precession error has been eliminated (IFH 7-38).</li>
+        <li class="b"><b>P100i abnormal:</b> red X over a parameter; amber <b>ATT MISCOMP</b>, <b>IAS MISCOMP</b> or <b>ALT MISCOMP</b> means crosscheck against the other source (POH 3-28).</li>
+      </ul>
+      <div class="el b"><span class="c ck">K3</span><span class="x"><b>Normal and abnormal instrument indications and operations.</b><span class="why">Abnormal in the P100i: fly the G5 standby (slide 20).</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 5-19, 7-25, 7-38 · POH VB-2960 §3.5e ADAHRS Failures, pp. 3-28, 3-29 · drawing by Savary Lesson Plans (analog instruments, illustrative)</div>
+  <aside class="notes"><p>Why the CFII PTS lists precession (2b): many training airplanes and simulators still have vacuum gyros, and the CFII must teach the student what to do. IFH 7-25 full fix: “Center the ball with rudder pressure, check the attitude indicator and heading indicator, stop the heading change if it continues, and retrim.”</p><p>In the P100i the equivalent habit is the same cross-check: after the rollout, confirm wings level on the AI with the heading holding steady and the ball centered, and compare the G3X against the G5 standby.</p></aside>
+</section>
+
+<!-- 14 COORDINATION AND TRIM -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">CFII 1d · 2c · 2d</span>Coordination of control and trim</div>
+  <h2 class="b sm">Rudder with every aileron input; know when the trim goes in and when it comes out</h2>
+  <div class="row">
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 600 460">
+        <path d="M80 120Q300 330 520 120" stroke="#2a3a58" stroke-width="64" fill="none" stroke-linecap="round"/>
+        <path d="M80 120Q300 330 520 120" stroke="#0b1424" stroke-width="54" fill="none" stroke-linecap="round"/>
+        <line x1="270" y1="160" x2="270" y2="290" stroke="#f7f4ec" stroke-width="3"/><line x1="330" y1="160" x2="330" y2="290" stroke="#f7f4ec" stroke-width="3"/>
+        <circle cx="300" cy="226" r="25" fill="#f7f4ec"><animate attributeName="cx" values="300;300;205;300;300;395;300" keyTimes="0;.2;.35;.5;.7;.85;1" dur="7s" repeatCount="indefinite"/><animate attributeName="cy" values="226;226;206;226;226;206;226" keyTimes="0;.2;.35;.5;.7;.85;1" dur="7s" repeatCount="indefinite"/></circle>
+        <text class="lbl" x="60" y="370">Slip: ball to the inside of the turn</text>
+        <text class="lbl" x="60" y="405">Skid: ball to the outside</text>
+        <text class="lbl" x="60" y="440" style="fill:#3fe08f">“Step on the ball”</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="cy">IFH 7-54</h3><p>Use trim to avoid holding control forces: once trimmed, the steep turn is “virtually a hands-off effort”, leaving time to cross-check. An instructor can demonstrate it <b>with and without</b> trim.</p></div>
+        <div class="card b"><h3 class="am">Paragon P100i</h3><p>Turns (IR): “Do not use trim in a turn, since this is a <b>transition maneuver</b> (you may use trim for sustained turns).” Steep Turns has no trim step.</p></div>
+      </div>
+      <div class="call tip b"><span class="lbl">The rule that joins them · AFH 10-2</span>The tests do not specify trim for a steep turn. If trim is used, <b>remove both the trim and the power</b> as the maneuver is completed.</div>
+      
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-26, 7-54 · Paragon P100i V1.6 Turns (IR) Task A step 5, p. 221 · AFH FAA-H-8083-3C p. 10-2 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>CFII 1d asks for “coordination of control and trim.” Teach the Paragon standard first: a single 360° steep turn is a transition maneuver, flown with back pressure and no trim. Then show the IFH technique for a sustained or repeated steep turn: trim off the back pressure, and re-trim as soon as practical after the rollout (IFH step 8).</p><p>AFH 10-2 says the practical tests do not specify trim for a steep turn, and if trim is used, both the trim and power inputs are removed as the maneuver is completed.</p></aside>
+</section>
+
+<!-- 15 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6 · IFH 7-54</span>Procedure</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 16 SETUP -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–4 · IFH 1</span>Before the turn · CFII 1a</div>
+  <h2 class="b sm">Paragon flies one Steep Turns procedure, VFR or IFR: here it is on instruments</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Select an altitude</b> that allows recovery no lower than <b class="cy">1,500 ft AGL</b>.<span class="co">PARAGON STEP 1</span></div>
+      <div class="step"><b>Pre-maneuver checklist</b> and <b>clearing turns</b> (the safety pilot or instructor clears outside).<span class="co">PARAGON STEP 2 · IFH STEP 1</span></div>
+      <div class="step"><b>Select a suitable reference and bug the heading</b>: under the hood the bugged heading is the reference.<span class="co">PARAGON STEP 3</span></div>
+      <div class="step"><b>Stabilize level cruise below VO</b>: <b class="cy">95–100 KIAS, about 2,200–2,300 RPM</b>, trimmed.<span class="co">PARAGON STEP 4</span></div>
+    </div>
+    <div class="col w40">
+      <div class="call pf b"><span class="lbl">Paragon · Steep Turns header</span>ACS task: PPL, IFR, COMM, ATP. Conditions: <b>VFR/IFR</b>. Paragon has no separate instrument steep-turn procedure, so its Steep Turns steps are flown by reference to instruments, with the IFH 7-54 technique.</div>
+      <div class="call poh b"><span class="lbl">POH §2.3 · VO</span>113 KIAS at 2,550 lb · 98 KIAS at 1,917 lb. VO decreases at lighter weight; interpolate for today’s weight.</div>
+      <div class="draw-box b" style="flex:1 1 220px">
+        <svg class="dw" viewBox="0 0 640 250">
+          <path d="M120 240A200 200 0 0 1 520 240" fill="#2a2016" stroke="#4a5568" stroke-width="3"/>
+          <g stroke="#f7f4ec" stroke-width="3"><line x1="320" y1="40" x2="320" y2="66"/><line x1="178.6" y1="98.6" x2="193" y2="113"/><line x1="461.4" y1="98.6" x2="447" y2="113"/></g>
+          <g class="lbl" text-anchor="middle"><text x="320" y="92">N</text><text x="215" y="140">33</text><text x="425" y="140">3</text></g>
+          <path class="draw" data-d=".5" d="M300 28h40v16l-20 10-20-10z" fill="none" stroke="#ff4fd8" stroke-width="5"/>
+          <path d="M320 120v90M290 150h60M302 200h36" stroke="#ffb21f" stroke-width="6" fill="none"/>
+          <text class="lbl b" x="370" y="30" data-d="1" style="fill:#ff4fd8">heading bug 360</text>
+          <text class="lbl b" x="20" y="30" data-d="1.4" style="fill:#2ad8f0">rollout target</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Steep Turns, p. 167, steps 1–4 · IFH FAA-H-8083-15B p. 7-54 step 1 · POH VB-2960 §2.3, p. 2-2 · drawing by Savary Lesson Plans (simplified heading display)</div>
+  <aside class="notes"><p>Say it out loud like a flow: “Altitude 3,500 MSL, that is more than 1,500 AGL for the recovery. Pre-maneuver checklist complete, clearing turns done. Heading 360 bugged. Stable at 98 knots, 2,250 RPM, trimmed.”</p><p>Under the hood, the safety pilot or instructor is the one who can see traffic; the student still flies the clearing turns.</p><p>VO note: Paragon’s 95–100 KIAS is below VO at the weights normally flown, but at the very light 1,917 lb weight the POH VO is 98 KIAS. Check today’s weight.</p></aside>
+</section>
+
+<!-- 17 ENTRY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 5–7 · IFH 2–3</span>Roll-in · CFII 1c</div>
+  <h2 class="b sm">Roll to 45° on the roll scale, add 100 RPM, raise the nose 3°–5° as the bank steepens</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="0,0;2,-25;4,-45;4,-45;4,-45" data-caps="LEVEL · 95–100 KIAS|ROLLING IN · BACK PRESSURE|45° LEFT · NOSE UP 3–5°|+100 RPM ≈ 2,400|HOLD · CROSS-CHECK" data-loop data-hold="1.4" style="max-width:420px"></div>
+    </div>
+    <div class="proc col" style="counter-reset:p 4">
+      <div class="step"><b>Smoothly roll</b> into a coordinated <b class="gr">45°</b> bank, using the attitude indicator roll scale (Paragon: 45° Private, 50° Commercial; the IFH trains instrument steep turns at 45°).<span class="co">PARAGON STEP 5 · IFH STEP 2</span></div>
+      <div class="step"><b>Increase power by 100 RPM</b> (<b class="cy">approx. 2,400 RPM</b>). IFH timing: as the bank rolls past 30°, to hold the entry airspeed.<span class="co">PARAGON STEP 6 · IFH STEP 3</span></div>
+      <div class="step"><b>As the bank steepens, adjust back pressure</b> to hold altitude: IFH, immediately begin to raise the pitch about <b>3° to 5°</b>, cross-checking altimeter, VSI and airspeed trend.<span class="co">PARAGON STEP 7 · IFH STEP 2 · IFH 7-22</span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Steep Turns, p. 167, steps 5–7 · IFH FAA-H-8083-15B pp. 7-22, 7-54 steps 2–3 · animated attitude indicator by Savary Lesson Plans (pitch shown is illustrative; learn the real picture in the airplane)</div>
+  <aside class="notes"><p>IFH 7-23: “The faster the rate of bank change, the more suddenly the lift changes occur. If a cross-check is fast enough to note the immediate need for pitch changes, smooth, steady back-elevator pressure will maintain constant altitude.” So: a moderate roll rate the student’s scan can keep up with.</p><p>CFII 1c (roll-in): the demonstrate-and-explain script is “Roll-in, 30… power… 45, nose up three, altimeter, VSI, airspeed trend.”</p><p>The IFH steps are written for a left turn; the right turn is the same, continued from IFH step 3 after the first rollout.</p></aside>
+</section>
+
+<!-- 18 MAINTAIN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 8 · IFH 4</span>In the turn · IR.IV.A.S2</div>
+  <h2 class="b sm">Hold bank, altitude and airspeed: fix altitude with bank and pitch together</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 620">
+        <path id="mt" class="path draw" data-dur="2.4" d="M640 310A210 210 0 1 0 640 310.1"/>
+        <circle class="ghost" cx="430" cy="310" r="210"/>
+        <g class="b" data-d=".6"><circle class="pt" cx="640" cy="310" r="9"/><text class="lbl" x="660" y="316">roll-in</text></g>
+        <g class="b" data-d="1"><circle cx="430" cy="100" r="10" fill="#ffb21f"/><text class="lbl" x="430" y="60" text-anchor="middle" style="fill:#ffb21f">altitude dropping?</text></g>
+        <g class="b" data-d="1.4"><text class="lbl" x="20" y="250" style="fill:#2ad8f0">shallow 5°</text><text class="lbl" x="20" y="278" style="fill:#2ad8f0">+ raise nose</text></g>
+        <g class="b" data-d="1.8"><circle cx="430" cy="520" r="10" fill="#3fe08f"/><text class="lbl" x="340" y="570" style="fill:#3fe08f">back on altitude: 45° again</text></g>
+        <text class="lbl-lg b" x="430" y="300" text-anchor="middle" data-d="2">45° ± 5°</text>
+        <text class="lbl b" x="430" y="335" text-anchor="middle" data-d="2.2">≈ 33 s per 360° at 100 KTAS</text>
+        <use href="#ac-top" class="fly acft" data-path="#mt" data-dur="8" data-d="2.4" data-scale="1.4" data-loop data-ease="none"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc" style="counter-reset:p 7">
+        <div class="step"><b>Maintain constant bank, altitude and airspeed</b> during the turn.<span class="co">PARAGON STEP 8</span></div>
+      </div>
+      <div class="call faa b"><span class="lbl">IFH 7-54 · altitude off?</span>Modify the bank <b>±5°</b> to vary the vertical component of lift <b>and</b> adjust back pressure: “these two actions should be accomplished simultaneously.”</div>
+      <div class="call b"><span class="lbl">Trim · IFH step 4 vs. Paragon</span>IFH: trim off the aft control forces. Paragon Turns (IR): no trim in a transition turn; trim allowed for sustained turns.</div>
+      <div class="call faa b"><span class="lbl">IFH 7-24</span>“Attend to the most important tasks first. Keep the pitch attitude relatively constant, and more time can be devoted to cross-check and instrument interpretation.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Steep Turns, p. 167, step 8 and Turns (IR), p. 221 · IFH FAA-H-8083-15B pp. 7-24, 7-54 · time per 360° calculated · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>IFH 7-54: “It is imperative when correcting for a deviation in altitude, that the pilot modify the bank angle ±5° in order to vary the vertical component of lift, not just adjust back pressure. These two actions should be accomplished simultaneously.” This is the big difference from a shallow turn: back pressure alone past 45° mostly tightens the turn.</p><p>IFH 7-24: with practice, the power settings for specific bank attitudes are learned, so power adjustments need little attention.</p><p>The ±5° correction must still keep the bank within the ±5° tolerance of the target. Small, early corrections.</p></aside>
+</section>
+
+<!-- 19 ROLLOUT -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 9–11 · IFH 5–9</span>Roll-out · CFII 1a, 1c</div>
+  <h2 class="b sm">Start the rollout about 20° early, lower the nose, take the power and trim back out</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="-310 -300 760 600">
+        <path id="rl" class="path draw" data-dur="3" d="M200 0A200 200 0 1 0 187.9 68.4"/>
+        <path class="draw" data-d="3" d="M187.9 68.4A200 200 0 0 0 200 0" stroke="#3fe08f" stroke-width="7" fill="none"/>
+        <g class="lbl"><text x="215" y="-20">HDG 360 (entry)</text><text x="-50" y="-215">HDG 270</text><text x="-305" y="8">HDG 180</text><text x="-50" y="232">HDG 090</text></g>
+        <g class="b" data-d="3"><circle cx="187.9" cy="68.4" r="9" fill="#ffb21f"/><text class="lbl" x="245" y="100" style="fill:#ffb21f">HDG 020</text><text class="lbl" x="245" y="128" style="fill:#ffb21f">begin rollout</text></g>
+        <g class="b" data-d="3.6"><text class="lbl" x="215" y="8" style="fill:#3fe08f">wings level</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#rl" data-dur="3" data-scale="1.2"/>
+        <text class="lbl-lg" text-anchor="middle" y="0">Left 45° turn</text><text class="lbl" text-anchor="middle" y="34">top view · from 360</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc" style="counter-reset:p 8">
+        <div class="step"><b>9a · Before the heading</b>, start a smooth, coordinated rollout: IFH <b class="am">≈ 20° prior</b> (Paragon’s half-the-bank rule gives ≈ 22°).<span class="co">PARAGON STEP 9a · IFH STEP 5</span></div>
+        <div class="step" style="counter-increment:p 0"><b>9b · Relax the back pressure</b> (forward pressure) to the <b>level cruise pitch</b>, or the airplane climbs.<span class="co">PARAGON STEP 9b · IFH STEP 6</span></div>
+        <div class="step" style="counter-increment:p 0"><b>9c · Reduce power</b> to the entry setting; <b>re-trim</b>, or continue into the right turn.<span class="co">PARAGON STEP 9c · IFH STEPS 7–8</span></div>
+        <div class="step"><b>Clear</b> the airspace, turn 360° the <b>opposite direction</b> (or as specified); then resume cruise and the <b>cruise checklist</b> (Paragon step 11).<span class="co">PARAGON STEPS 10–11 · IFH STEP 9</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Steep Turns, p. 167, steps 9–11 and Turns (IR) Task B, p. 222 (lead ≈ ½ bank) · IFH FAA-H-8083-15B pp. 7-24, 7-54, 7-55, steps 5–9 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>IFH 7-24: “During recovery from steep turns to straight-and-level flight, elevator and power control must be coordinated with bank control in proportion to the changes in aerodynamic forces. Back elevator pressures must be released and power decreased.”</p><p>IFH 7-54: “aft control forces must be varied with the power control to arrive back at entry altitude, heading and airspeed.”</p><p>After the rollout keep scanning: IFH 7-25 lists “failure to maintain straight-and-level cross-check after roll-out” as an error that commonly follows a perfectly executed turn. Check the heading is holding and the ball is centered.</p></aside>
+</section>
+
+<!-- 20 PARTIAL PANEL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">CFII 1a · IR.IV.A.K3</span>Partial panel</div>
+  <h2 class="b sm">Partial panel in the P100i: fly the steep turn on the G5 standby</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 620">
+        <rect x="20" y="40" width="520" height="400" rx="14" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <text class="lbl" x="40" y="74">G3X PFD</text>
+        <rect x="60" y="100" width="440" height="200" fill="#16263f"/>
+        <circle cx="280" cy="370" r="60" fill="#2a2016" stroke="#4a5568" stroke-width="3"/>
+        <line class="draw" data-d=".6" x1="225" y1="315" x2="335" y2="425" stroke="#ff4d5e" stroke-width="10"/>
+        <line class="draw" data-d=".9" x1="335" y1="315" x2="225" y2="425" stroke="#ff4d5e" stroke-width="10"/>
+        <g class="b" data-d="1.3"><rect x="360" y="310" width="165" height="100" rx="6" fill="#03060c" stroke="#ffb21f" stroke-width="2"/><text class="lbl" x="372" y="340" style="fill:#ffb21f;font-size:18px">AHRS REVERT</text><text class="lbl" x="372" y="368" style="fill:#ffb21f;font-size:18px">ADC REVERT</text><text class="lbl" x="372" y="396" style="fill:#ff4d5e;font-size:18px">HDG: red X</text></g>
+        <text class="lbl b" x="80" y="210" data-d="1.6" style="fill:#2ad8f0">attitude + air data now from G5</text>
+        <rect x="600" y="80" width="240" height="300" rx="14" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <text class="lbl" x="640" y="114">G5 STANDBY</text>
+        <defs><clipPath id="g5c"><rect x="615" y="130" width="210" height="230" rx="8"/></clipPath></defs>
+        <g clip-path="url(#g5c)"><g transform="translate(720 245)"><g><animateTransform attributeName="transform" type="rotate" values="0;0;45;45;0" keyTimes="0;.15;.35;.8;1" dur="7s" repeatCount="indefinite"/><rect x="-300" y="-300" width="600" height="300" fill="#2b74c9" transform="translate(0 20)"/><rect x="-300" y="20" width="600" height="300" fill="#7a4a1f"/><line x1="-300" y1="20" x2="300" y2="20" stroke="#fff" stroke-width="3"/></g>
+          <path d="M-60 0h30l12 10 12-10h30" stroke="#ffb21f" stroke-width="6" fill="none" stroke-linecap="round"/></g></g>
+        <text class="lbl b" x="600" y="420" data-d="2">bank · pitch · altitude</text>
+        <text class="lbl b" x="600" y="448" data-d="2">airspeed · turn rate</text>
+        <g class="b" data-d="2.4"><rect x="40" y="490" width="780" height="100" rx="12" fill="rgba(42,216,240,.08)" stroke="#2ad8f0" stroke-width="2"/>
+          <text class="lbl" x="60" y="530">Heading guidance, in order of preference:</text><text class="lbl-lg" x="60" y="570" style="fill:#2ad8f0">heading indicator → stopwatch → magnetic compass</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>P100i ADAHRS failure:</b> “Aircraft Control … Use Standby Instrument.” The G3X then shows attitude, altitude and airspeed from the G5; <b>G3X and G5 heading are inoperative</b> (POH 3-28, 3-29).</li>
+        <li class="b"><b>Paragon partial panel turns:</b> roll in with the <b>standby attitude indicator</b>, hold the bank on it, monitor the <b>standby altimeter</b> and hold back pressure (Turns (IR) Task C).</li>
+        <li class="b"><b>No heading?</b> Use the stopwatch, then the magnetic compass; abrupt attitude or airspeed changes make the compass card very hard to read (Paragon p. 223, IFH 7-22).</li>
+        <li class="b"><b>Analog partial panel</b> (AI and HI covered): the turn coordinator gives bank rate, then turn rate; the altimeter is primary for pitch, with small, smooth corrections (IFH 6-8, 7-1, 7-36).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.5e ADAHRS Failures, pp. 3-28, 3-29 and §7.17, p. 7-28 · Paragon P100i V1.6 Turns (IR) Task C, p. 223 · IFH FAA-H-8083-15B pp. 6-8, 7-1, 7-22, 7-33, 7-36 · drawing by Savary Lesson Plans (simplified displays)</div>
+  <aside class="notes"><p>CFII 1a asks for the procedure using full panel and partial panel for entry and recovery. The IFH (7-1, 7-33) says all the basic maneuvers except the instrument takeoff can be performed partial panel, and (7-22) that entering, maintaining and recovering from a steep turn are the same in principle as for shallower turns. There is no separate IFH partial-panel steep-turn procedure, so teach the same steps on the instruments that remain.</p><p>POH 7-28: the G5 “contains integrated attitude and air data sensors for display of attitude, barometric altitude, airspeed, heading, vertical speed, slip/skid and rate of turn indications.” In a total ADAHRS failure the POH says both G3X and G5 heading are inoperative, so roll out with the stopwatch or the compass after it settles.</p><p>IFH 7-36: in partial panel, “only small and precise control inputs”; rapid control movements compound the deviation and can lead to fixation on the altitude.</p></aside>
+</section>
+
+<!-- 21 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS · PTS</span>Tolerances · risks · skills · errors</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 22 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">IR.IV.A.S1</span>Completion standards</div>
+  <h2 class="b sm">Four numbers to hold, all the way around and back</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">±<span class="count" data-to="100">0</span><small>ft</small></div><div class="k">Altitude</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>kt</small></div><div class="k">Airspeed</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="5">0</span><small>°</small></div><div class="k">Bank during turns</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>°</small></div><div class="k">Heading / rollout</div></div>
+  </div>
+  <table class="t b" style="margin-top:34px">
+    <tr><th>Test</th><th>Task</th><th>What is graded</th></tr>
+    <tr><td class="k">Instrument Rating · ACS-8C</td><td class="mono">IR.IV.A</td><td>Altitude ±100 ft in level flight, selected headings ±10°, airspeed ±10 kt, bank ±5° during turns</td></tr>
+    <tr><td class="k">CFII · PTS 8081-9E</td><td class="mono">VI.G</td><td>Describe (1a–1d), common errors (2a–2d), demonstrate and simultaneously explain, analyze and correct simulated errors</td></tr>
+    <tr><td class="k">Paragon Steep Turns</td><td class="mono">p. 168</td><td>Entry altitude ±100 ft, airspeed ±10 kt, bank ±5°, roll out on the entry heading ±10°</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 10 · FAA-S-8081-9E p. 36 · Paragon P100i V1.6 Steep Turns completion standards, p. 168</div>
+  <aside class="notes"><p>The Instrument ACS tolerances for IR.IV.A are the same numbers Paragon uses for the steep turn, so the student trains to one standard.</p><p>The CFII PTS has no numeric tolerance in Task G; the CFII is graded on the quality of the teaching, the demonstration while explaining, and the analysis and correction of the errors the evaluator simulates.</p></aside>
+</section>
+
+<!-- 23 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>IR.IV.A R1–R3 · identify, assess, mitigate</div>
+  <h2 class="b sm">Three risks, and the body lies in a long steep turn</h2>
+  <div class="row">
+    <div class="col">
+      <div class="el b"><span class="c cr">R1</span><span class="x"><b>Situations that can affect physiology and degrade instrument cross-check.</b><span class="why">Illness, medication, alcohol, fatigue, sleep loss and mild hypoxia increase susceptibility to disorientation. Mitigate: be physically tuned for flight; a smooth roll rate the scan can follow (IFH 3-8, 3-9, 7-23).</span></span></div>
+      <div class="el b"><span class="c cr">R2</span><span class="x"><b>Spatial disorientation and optical illusions.</b><span class="why">A prolonged turn feels like no turn; the rollout feels like a turn the other way (graveyard spiral). Head movement mid-turn can trigger coriolis. Optical illusions are mainly a landing hazard (IFH 3-9). Mitigate: trust the instruments, minimal head movement (IFH 3-5, 3-6, 3-9).</span></span></div>
+      <div class="el b"><span class="c cr">R3</span><span class="x"><b>Flying unfamiliar aircraft or operating with unfamiliar flight display systems and avionics.</b><span class="why">Know the G3X roll scale, trend vectors, CAS messages and the G5 standby before flight; study the POH (IFH 7-33, POH 3-28, 7-28).</span></span></div>
+    </div>
+    <figure class="fig b r w45"><div class="im"><img src="img/ifh-3-7.webp" alt="FAA illustration of a graveyard spiral: an airplane in a prolonged turn descends in a tightening spiral, compared with the correct path and a graveyard spin"></div>
+      <figcaption><b>Figure 3-7.</b> Graveyard spiral. IFH p. 3-6</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>ACS IR.IV.A R1–R3 (FAA-S-ACS-8C p. 10) · IFH FAA-H-8083-15B pp. 3-5, 3-6 (Figure 3-7), 3-8, 3-9, 7-23, 7-33 · POH VB-2960 pp. 3-28, 7-28</div>
+  <aside class="notes"><p>IFH 3-6, graveyard spiral: in a prolonged coordinated constant-rate turn the pilot has the illusion of not turning. On recovery, the sensation is of turning the other way, so the pilot may re-enter the turn. Altitude is lost; the pilot pulls back, which tightens the spiral and increases the loss of altitude.</p><p>IFH 3-8: an instructor can demonstrate disorientation, e.g. a slowly established coordinated turn of about 1.5 G (approximately 50° bank) feels like a climb with the eyes closed. Do this only with an instructor or safety pilot, never at low altitude.</p><p>IFH 3-9: “Trust the instruments and disregard your sensory perceptions.”</p></aside>
+</section>
+
+<!-- 24 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>IR.IV.A S1–S2 · CFII 3–4</div>
+  <h2 class="b sm">Skills the examiner will watch</h2>
+  <div class="el b"><span class="c cs">IR S1</span><span class="x"><b>Maintain altitude ±100 feet during level flight, selected headings ±10°, airspeed ±10 knots, and bank angles ±5° during turns.</b><span class="why">Steep turn: 45° ±5°, entry altitude and 95–100 KIAS held, rollout on the bugged heading.</span></span></div>
+  <div class="el b"><span class="c cs">IR S2</span><span class="x"><b>Use proper instrument cross-check and interpretation, and apply the appropriate pitch, bank, power, and trim corrections when applicable.</b><span class="why">Radial scan, trend vectors, ±5° bank with pitch for altitude, power with the bank, trim per technique.</span></span></div>
+  <div class="el b"><span class="c cs">CFII 3</span><span class="x"><b>Demonstrates and simultaneously explains steep turns from an instructional standpoint.</b><span class="why">Fly the Paragon steps while calling the scan: “30, power… 45, nose up three, altimeter, VSI, trend.”</span></span></div>
+  <div class="el b"><span class="c cs">CFII 4</span><span class="x"><b>Analyzes and corrects simulated common errors related to steep turns.</b><span class="why">Name the error from the instruments and coach the FAA fix (next slide).</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 10 (IR.IV.A.S1–S2) · FAA-S-8081-9E p. 36 (Area VI Task G, items 3–4) · Paragon P100i V1.6 Steep Turns, p. 167</div>
+  <aside class="notes"><p>For the CFII checkride, practice talking while flying. The demonstration is graded on accuracy and on the explanation at the same time.</p><p>For item 4, the evaluator will fly the errors (for example, no back pressure on entry, no power, uncoordinated rollout) and the applicant must say what is wrong and how to fix it.</p></aside>
+</section>
+
+<!-- 25 COMMON ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">IFH 7-25 · 7-26</span>Common errors · CFII 2a–2d</div>
+  <h2 class="b sm">Common errors in turns (IFH list) and the fix the FAA gives for each</h2>
+  <div class="errs" style="gap:14px">
+    <div class="er b"><h4>Pitch 2 · Failure to … change the pitch attitude as the vertical lift component changes, resulting in consistent loss of altitude during entries</h4><p><span class="lb fx">Fix</span>Roll into 45° and immediately raise the pitch about 3°–5° <span style="white-space:nowrap">(IFH 7-54)</span>. If pitch is consistently late, roll out, analyze, and practice shallower turns first <span style="white-space:nowrap">(IFH 7-23)</span>.</p></div>
+    <div class="er b"><h4>Pitch 5 · Failure to properly adjust the pitch attitude as the vertical lift component increases during the roll-out, resulting in consistent gain in altitude …</h4><p><span class="lb fx">Fix</span>Release back pressure and decrease power <span style="white-space:nowrap">(IFH 7-24)</span>; place the pitch in the level cruise pitch attitude <span style="white-space:nowrap">(IFH 7-54 step 6)</span>.</p></div>
+    <div class="er b"><h4>Bank 1 · Overcontrolling, resulting in overbanking upon turn entry … and aggravated pitch, airspeed, and trim errors</h4><p><span class="lb fx">Fix</span>Correct altitude by changing bank ±5° together with pitch, not back pressure alone <span style="white-space:nowrap">(IFH 7-54)</span>. Diving spiral: immediately shallow the bank, hold or slightly relax elevator pressure <span style="white-space:nowrap">(IFH 7-23)</span>.</p></div>
+    <div class="er b"><h4>Power 3 · Poor coordination of throttle control with pitch-and-bank changes</h4><p><span class="lb cz">Cause</span>Slow cross-check or failure to understand the aerodynamic factors related to turns <span style="white-space:nowrap">(IFH 7-26)</span>.</p><p><span class="lb fx">Fix</span>Add power as the bank passes 30°; reduce to entry power on the roll-out <span style="white-space:nowrap">(IFH 7-54 steps 3, 7)</span>. Paragon: +100 RPM, approx. 2,400 <span style="white-space:nowrap">(Paragon p. 167)</span>.</p></div>
+    <div class="er b"><h4>Bank 3 · Failure to check for precession of the horizon bar following recovery from a turn (Bank 7 · failure to check the ball)</h4><p><span class="lb fx">Fix</span>Center the ball with rudder pressure, check the attitude indicator and heading indicator, stop the heading change if it continues, and retrim <span style="white-space:nowrap">(IFH 7-25)</span>.</p></div>
+    <div class="er b"><h4>Pitch 6 · Failure to trim during turn entry and following turn recovery (if turn is prolonged)</h4><p><span class="lb fx">Fix</span>Trim to eliminate any aft control wheel forces; re-trim as soon as practical after the roll-out <span style="white-space:nowrap">(IFH 7-54 steps 4, 8)</span>.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-25, 7-26 (Common Errors in Turns) · fixes IFH pp. 7-23, 7-24, 7-25, 7-54 · Paragon V1.6 p. 167 · FAA-S-8081-9E p. 36</div>
+  <aside class="notes"><p>IFH 7-24: the common errors in steep turns are the same as for turns, but “errors are more exaggerated, more difficult to correct, and more difficult to analyze unless rates of entry and recovery are consistent with the level of proficiency in the three basic instrument flying skills.”</p><p>Full IFH wording, Pitch 2 (7-25): “Failure to understand or remember the need for changing the pitch attitude as the vertical lift component changes, resulting in consistent loss of altitude during entries.” Pitch 5: “… resulting in consistent gain in altitude on recovery to headings.” Bank 1: “Overcontrolling, resulting in overbanking upon turn entry, overshooting and undershooting headings, as well as aggravated pitch, airspeed, and trim errors.” Power 3 (7-26): “Poor coordination of throttle control with pitch-and-bank changes associated with slow cross-check or failure to understand the aerodynamic factors related to turns.” Bank 7 (7-26): “Failure to check the ball of the turn coordinator when interpreting the instrument for bank information.”</p><p>Fix sources: IFH 7-23 diving spiral: “Immediately shallow the bank with smooth and coordinated aileron and rudder pressures, hold or slightly relax elevator pressure, and increase the cross-check of the attitude indicator, altimeter, and VSI. Reduce power if the airspeed increase is rapid.” and “If pitch control is consistently late on entries to steep turns, rollout immediately to straight-and-level flight and analyze possible errors. Practice shallower turns initially…”. IFH 7-24: “Back elevator pressures must be released and power decreased.” IFH 7-54: modify the bank angle ±5° to vary the vertical component of lift, not just adjust back pressure, both simultaneously; steps 2–8. Paragon p. 167 step 6: “Increase power by 100 RPM (approx. 2400 RPM)”; step 9c: “Reduce power setting to entry setting.”</p><p>Other IFH turn errors to watch for: preoccupation with bank during entry and recovery, overcontrolling pitch, failure to keep the straight-and-level cross-check after roll-out, fixation on a single bank instrument, failure to cross-check the ASI, erratic power control. PTS 2a–2d map to: 2a pitch/bank/power (Pitch 2, 5 · Bank 1 · Power 3), 2b precession (Bank 3), 2c uncoordinated controls (Bank 7, ball), 2d trim (Pitch 6).</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

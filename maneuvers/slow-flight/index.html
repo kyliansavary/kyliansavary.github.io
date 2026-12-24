@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maneuvering During Slow Flight · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+<style>.el .x .why{font-size:24px}.proc.tight>div{padding:6px 0 12px 78px;font-size:26px}.proc.tight>div .co{font-size:19px;margin-top:2px}</style>
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Maneuvering During Slow Flight","codes":["PA.VII.A","CA.VII.A","AI.X.A"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"PA.VII.A":["K1","R1","R2","R3","R4","R5","R6","S1","S2","S3","S4","S5"],
+"CA.VII.A":["K1","R1","R2","R3","R4","R5","R6","S1","S2","S3","S4","S5"],
+"AI.X.A":["K1","K2","K3","R1","R2","R3","R4","R5","R6","S1","S2","S3","S4","S5","S6"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Slow flight and stalls</span>Private · Commercial · CFI</div>
+  <h1 class="b" style="margin-top:26px">Slow<br>Flight</h1>
+  <div class="sub b">Just above the stall warning · high AOA · level</div>
+  <div class="codes b"><span><b>PA.VII.A</b> Private ACS-6C</span><span><b>CA.VII.A</b> Commercial ACS-7B</span><span><b>AI.X.A</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:110px;top:110px;width:820px;height:525px">
+    <svg class="dw" viewBox="0 0 1000 640">
+      <line x1="40" y1="250" x2="980" y2="250" class="ghost"/>
+      <g transform="translate(500 240) rotate(-12)">
+        <use href="#ac-side" class="acft" transform="scale(6.5)" style="color:#eef2f8"/>
+        <line class="draw" data-d=".6" x1="-300" y1="0" x2="300" y2="0" stroke="#ffb21f" stroke-width="4" stroke-dasharray="14 10" data-keepdash/>
+      </g>
+      <path class="draw" data-d="1.4" d="M800 240A300 300 0 0 0 793.4 177.6" stroke="#ffb21f" stroke-width="5" fill="none"/>
+      <text class="lbl-lg b" x="820" y="190" data-d="1.6" style="fill:#ffb21f">HIGH AOA</text>
+      <path class="draw" data-d="1.8" d="M150 320H880" stroke="#2ad8f0" stroke-width="4" marker-end="url(#arw-cy)" fill="none"/>
+      <text class="lbl b" x="150" y="360" data-d="2" style="fill:#2ad8f0">FLIGHT PATH · LEVEL</text>
+      <text class="lbl b" x="600" y="360" data-d="2">RELATIVE WIND ←</text>
+      <path id="hero" class="path draw" data-dur="2.4" data-d=".2" d="M40 520H960"/>
+      <g class="b" data-d="2.4"><circle class="pt" cx="170" cy="520" r="9"/><text class="lbl" x="100" y="480">1,500 RPM</text></g>
+      <g class="b" data-d="2.7"><circle class="pt" cx="420" cy="520" r="9"/><text class="lbl" x="350" y="570">STALL HORN</text></g>
+      <g class="b" data-d="3"><circle class="pt" cx="620" cy="520" r="9"/><text class="lbl" x="545" y="480">HORN + 5 KT</text></g>
+      <g class="b" data-d="3.3"><circle class="pt" cx="850" cy="520" r="9"/><text class="lbl" x="760" y="570">FULL POWER</text></g>
+      <use href="#ac-side" class="fly acft" data-path="#hero" data-side data-dur="8" data-d="2.4" data-scale="1.6" data-loop/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers Maneuvering During Slow Flight for three tests: Private (PA.VII.A), Commercial (CA.VII.A) and Flight Instructor (AI.X.A). The maneuver is the same; Commercial and CFI tolerances are tighter, and the CFI must also teach it and analyze errors.</p><p>Flown in the Piper Pilot 100i using the Paragon Standards Manual P100i V1.6 procedure (Paragon calls it MCA, minimum controllable airspeed). Airplane numbers come from the PA-28-181 POH VB-2960.</p><p>The big picture: the airplane is nose high and level, at a high angle of attack. The amber chord line is above the cyan flight path, and the gap between them is the AOA.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from why to what the examiner sees</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="560">objective · purpose</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="400" y="90">2 · Aerodynamics</text><text class="lbl" x="400" y="60">AOA · power curve · G · weight/CG · yaw</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="800" y="490">3 · P100i procedure</text><text class="lbl" x="800" y="520">Paragon clean + landing configuration</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1190" y="70">4 · ACS standards</text><text class="lbl" x="1190" y="40">tolerances · risks · skills</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1470" y="380">5 · Common errors</text><text class="lbl" x="1470" y="410">error → fix</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS · AFH 5-11</span>Objective</div>
+  <h2 class="b">Low airspeed, high angle of attack, high power, constant altitude</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">Private ACS-6C · Commercial ACS-7B</span>“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with maneuvering during slow flight in cruise configuration.”</div>
+      <div class="call faa b"><span class="lbl">CFI ACS-25 · AI.X.A</span>“…understands maneuvering during slow flight in cruise configuration, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.”</div>
+      <div class="call warn b"><span class="lbl">AFH 5-9 · the definition</span>During slow flight, any further increase in angle of attack, increase in load factor, or reduction in power will result in a stall warning.</div>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/afh-5-7.webp" alt="FAA illustration of a high-wing airplane in a nose-high attitude moving left, labelled: low airspeed, high angle of attack, high power setting, and constant altitude"></div>
+      <figcaption><b>Figure 5-7.</b> Slow flight: low airspeed, high angle of attack, high power, and constant altitude. AFH p. 5-11</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 42 · FAA-S-ACS-7B p. 45 · FAA-S-ACS-25 p. 64 · AFH FAA-H-8083-3C pp. 5-9, 5-11</div>
+  <aside class="notes"><p>Read the objective aloud. The ACS objective says "cruise configuration," but skill S4 lets the evaluator specify the configuration, and the AFH notes that slow flight is typically performed and evaluated in the landing configuration. Train both: Paragon has Task A (clean) and Task B (specified/landing).</p></aside>
+</section>
+
+<!-- 4 PURPOSE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 5-9 · Paragon</span>Purpose · AI.X.A.K1</div>
+  <h2 class="b">Learn the feel, sound and sight of flight near the stall, at a safe altitude</h2>
+  <div class="row">
+    <div class="col">
+      <p class="lead b">The objective is to develop the pilot's ability to fly at low speeds and high AOAs, where control response is degraded and altitude is harder to hold. It is essential that pilots:</p>
+      <ol class="b">
+        <li class="b">understand the <b>aerodynamics</b> of slow flight in various configurations and attitudes,</li>
+        <li class="b">recognize airplane <b>cues</b> in these flight conditions,</li>
+        <li class="b">smoothly manage <b>coordinated</b> control inputs while maneuvering without a stall warning, and</li>
+        <li class="b">make a <b>prompt, appropriate correction</b> should a stall warning occur.</li>
+      </ol>
+    </div>
+    <div class="col w40">
+      <div class="call pf b"><span class="lbl">Paragon · purpose</span>Slow flight also looks and feels like the <b>landing flare</b>. Emphasis should be placed on this “sight picture.”</div>
+      <div class="call faa b"><span class="lbl">AFH 5-1 · why it matters</span>Loss of control in flight (LOC-I) is the leading cause of fatal general aviation accidents in the US. Upset prevention training should include slow flight, stalls, spins and unusual attitudes.</div>
+      <div class="call tip b"><span class="lbl">AFH 5-9</span>Stall training builds on slow flight: it covers the time from the stall warning to the stall.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 5-1, 5-9 · Paragon Standards Manual P100i V1.6 pp. 143, 145 (Purpose) · ACS AI.X.A.K1</div>
+  <aside class="notes"><p>Flying at reduced airspeeds is normal on takeoff, departure, approach and landing, close to the ground (AFH 5-9). Slow flight lets the student meet those conditions with altitude to spare.</p></aside>
+</section>
+
+<!-- 5 WHAT TRAINING INCLUDES -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 5-9, 5-10</span>Procedures for proper slow flight · AI.X.A.K1</div>
+  <h2 class="b sm">Two elements, four exercises, one floor</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3 class="cy">Element 1 · the speed</h3><p>Slowing to, maneuvering at, and recovering from an airspeed at which the airplane can still maintain controlled flight <b>without activating the stall warning</b>. 5 to 10 knots above the 1G stall speed is a good target.</p></div>
+      <div class="card b"><h3 class="cy">Element 2 · the configurations</h3><p>Slow flight in configurations appropriate to <b>takeoffs, climbs, descents, approaches to landing, and go-arounds</b>.</p></div>
+      <div class="call warn b"><span class="lbl">Altitude · S2</span>Single-engine: complete the maneuver no lower than <b>1,500 ft AGL</b>, or higher if the manufacturer recommends it.</div>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="b"><b>Slow down</b> smoothly and promptly from cruise to approach speeds, no change in altitude or heading, setting power and trim.</div>
+        <div class="b"><b>Change configuration</b> (flaps, gear if any) while holding heading and altitude.</div>
+        <div class="b"><b>Turn</b> while maintaining altitude.</div>
+        <div class="b"><b>Climb and descend</b>: straight and in medium-banked (about 20°) turns, representing takeoff and landing.</div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 5-9, 5-10 · ACS PA.VII.A.S2</div>
+  <aside class="notes"><p>AFH 5-9: introduce slow flight with a target airspeed sufficiently above the stall to permit safe maneuvering, but close enough to the stall warning that the student experiences the characteristics of flight at a low airspeed.</p></aside>
+</section>
+
+<!-- 6 SECTION AERO -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Aerodynamics</span>PA / CA K1 · AI K2</div>
+  <h2 class="b" style="font-size:100px">Why the airplane feels<br>so different down here</h2>
+  <aside class="notes"><p>K1 asks for the relationship between angle of attack, airspeed, load factor, power setting, weight and CG, airplane attitude, and yaw effects, in various configurations. The next slides take them one at a time.</p></aside>
+</section>
+
+<!-- 7 AOA VS AIRSPEED -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1</span>Angle of attack and airspeed</div>
+  <h2 class="b">Slower means more angle of attack to keep lift equal to weight</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 640">
+        <g class="b" data-d=".2">
+          <text class="lbl-lg" x="10" y="120">HIGH SPEED</text><text class="lbl" x="10" y="150">small AOA</text>
+          <line x1="330" y1="120" x2="800" y2="120" class="ghost"/>
+          <g transform="translate(560 120) rotate(-3)"><use href="#ac-side" class="acft" transform="scale(3.2)" style="color:#cfd8e6"/><line x1="-190" x2="190" stroke="#ffb21f" stroke-width="3" stroke-dasharray="10 8"/></g>
+          <path d="M890 120H820" stroke="#f7f4ec" stroke-width="3" marker-end="url(#arw-wh)"/>
+          <text class="lbl" x="760" y="80" style="fill:#ffb21f">3°</text>
+        </g>
+        <g class="b" data-d="1">
+          <text class="lbl-lg" x="10" y="330">CRUISE</text><text class="lbl" x="10" y="360">moderate AOA</text>
+          <line x1="330" y1="330" x2="800" y2="330" class="ghost"/>
+          <g transform="translate(560 330) rotate(-6)"><use href="#ac-side" class="acft" transform="scale(3.2)" style="color:#cfd8e6"/><line x1="-190" x2="190" stroke="#ffb21f" stroke-width="3" stroke-dasharray="10 8"/></g>
+          <path d="M890 330H820" stroke="#f7f4ec" stroke-width="3" marker-end="url(#arw-wh)"/>
+          <text class="lbl" x="760" y="290" style="fill:#ffb21f">6°</text>
+        </g>
+        <g class="b" data-d="1.8">
+          <text class="lbl-lg" x="10" y="540" style="fill:#ff4fd8">SLOW FLIGHT</text><text class="lbl" x="10" y="570">high AOA</text>
+          <line x1="330" y1="540" x2="800" y2="540" class="ghost"/>
+          <g transform="translate(560 540) rotate(-12)"><use href="#ac-side" class="acft" transform="scale(3.2)" style="color:#ff4fd8"/><line x1="-190" x2="190" stroke="#ffb21f" stroke-width="3" stroke-dasharray="10 8"/></g>
+          <path class="draw" data-d="2.2" d="M750 540A190 190 0 0 0 745.8 500.5" stroke="#ffb21f" stroke-width="5" fill="none"/>
+          <path d="M890 540H820" stroke="#f7f4ec" stroke-width="3" marker-end="url(#arw-wh)"/>
+          <text class="lbl" x="770" y="490" style="fill:#ffb21f">12°</text>
+        </g>
+        <text class="lbl" x="330" y="625">amber = chord · white = relative wind</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 5-3</span>“As thrust is reduced and airspeed decreases, the AOA must increase in order to maintain altitude. If speed decreases enough, the required AOA will increase to the critical AOA.”</div>
+      <ul class="b">
+        <li class="b">A given airplane always stalls at the <b>same critical AOA</b> (about 16° to 20° depending on design), regardless of airspeed, weight, load factor or density altitude.</li>
+        <li class="b">A stall is the result of <b>exceeding the critical AOA</b>, not of insufficient airspeed.</li>
+        <li class="b">Slow flight parks the wing just below the AOA that triggers the warning.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C p. 5-3 (angles from Figure 5-3), p. 5-25 · AFH p. 5-9 · drawing by Savary Lesson Plans, not to scale</div>
+  <aside class="notes"><p>The three AOAs drawn (3°, 6°, 12°) are the example values of PHAK Figure 5-3, not P100i data. The point is the trend: same lift, less speed, more AOA.</p></aside>
+</section>
+
+<!-- 8 LIFT / DRAG CURVES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1</span>Lift, drag and AOA</div>
+  <h2 class="b">Near the critical AOA, drag rises much faster than lift</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/afh-5-6.webp" alt="FAA chart of coefficient of lift, coefficient of drag and lift-to-drag ratio against angle of attack; L/D max near 6 degrees, CL max near 20 degrees, drag rising steeply at high angles"></div>
+      <figcaption><b>Figure 5-6.</b> Angle of attack in degrees. AFH p. 5-10</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b class="rd">Lift coefficient</b> rises with AOA until C<sub>L-MAX</sub>, the critical AOA; past it, lift drops off.</li>
+        <li class="b"><b class="gr">Drag coefficient</b> is small at low AOA, but at high AOA small changes in AOA cause significant changes in drag.</li>
+        <li class="b"><b class="cy">L/D<sub>MAX</sub></b> is the AOA of minimum total drag. Slow flight is flown well below L/D<sub>MAX</sub>.</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">AFH 5-10</span>Below L/D<sub>MAX</sub>, “small changes in the pitch control result in disproportionally large changes in induced drag and therefore changes in airspeed.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 5-10, Figure 5-6 · PHAK FAA-H-8083-25C p. 5-5</div>
+  <aside class="notes"><p>The chart is a generic example wing. In this example, L/D max is near 6° and CL max near 20°. Do not quote these as P100i numbers.</p></aside>
+</section>
+
+<!-- 9 POWER CURVE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · power setting</span>Region of reversed command</div>
+  <h2 class="b">Behind the power curve, flying slower takes more power</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/phak-11-14.webp" alt="FAA power required curve: a U-shaped power required line, maximum power available above it, best endurance speed at the bottom, the region of reversed command shaded to the left of it"></div>
+      <figcaption><b>Figure 11-14.</b> Power required curve. PHAK p. 11-12</figcaption></figure>
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3>Normal command</h3><p>Holding altitude, a higher airspeed needs more power, a lower airspeed less power.</p></div>
+        <div class="card b"><h3 class="mg">Reversed command</h3><p>Below the minimum-power speed, a <b>lower airspeed needs more power</b> to hold altitude.</p></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 5-10 · control</span>Below L/D<sub>MAX</sub>, pitch becomes a more effective control of <b>airspeed</b> and power an effective control of the <b>path</b>.</div>
+      <div class="call warn b"><span class="lbl">AFH 5-10 · speed instability</span>If turbulence lowers the airspeed, it may keep decreasing without the pilot reducing AOA or adding power.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 11-11, 11-12, Figure 11-14 · AFH FAA-H-8083-3C p. 5-10</div>
+  <aside class="notes"><p>This is why Paragon's callout is "pitch for airspeed, power for altitude." PHAK 11-12: an airplane on a low airspeed, high pitch approach in this region may not stop a high sink rate just by lowering the nose; power is needed.</p></aside>
+</section>
+
+<!-- 10 LOAD FACTOR -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · load factor</span>Bank raises the stall speed</div>
+  <h2 class="b">A 30° bank eats about 4 knots of a very small margin</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 620">
+        <g stroke="#1c2a44" stroke-width="1.5"><line x1="120" y1="520" x2="840" y2="520"/><line x1="120" y1="60" x2="120" y2="520"/>
+          <line x1="120" y1="410" x2="840" y2="410"/><line x1="120" y1="300" x2="840" y2="300"/><line x1="120" y1="190" x2="840" y2="190"/><line x1="120" y1="80" x2="840" y2="80"/></g>
+        <g class="lbl"><text x="66" y="527">40</text><text x="66" y="417">45</text><text x="66" y="307">50</text><text x="66" y="197">55</text><text x="66" y="87">60</text>
+          <text x="108" y="560">0°</text><text x="338" y="560">10°</text><text x="572" y="560">20°</text><text x="805" y="560">30°</text>
+          <text x="10" y="40">STALL SPEED (KIAS) · 2,550 LB</text><text x="560" y="600">ANGLE OF BANK (LEVEL TURN)</text></g>
+        <path class="draw" data-dur="1.8" d="M120 300L353 291.2L587 264.8L820 218.6" stroke="#2ad8f0" stroke-width="6" fill="none"/>
+        <path class="draw" data-dur="1.8" data-d=".4" d="M120 410L353 403.4L587 379.2L820 335.2" stroke="#3fe08f" stroke-width="6" fill="none"/>
+        <g class="b" data-d="1.8"><circle cx="120" cy="300" r="9" fill="#2ad8f0"/><circle cx="820" cy="218.6" r="9" fill="#2ad8f0"/><text class="lbl" x="560" y="190" style="fill:#2ad8f0">0° flaps: 50 → 53.7</text></g>
+        <g class="b" data-d="2.1"><circle cx="120" cy="410" r="9" fill="#3fe08f"/><circle cx="820" cy="335.2" r="9" fill="#3fe08f"/><text class="lbl" x="560" y="460" style="fill:#3fe08f">full flaps: 45 → 48.4</text></g>
+        <g class="step"><rect x="120" y="218" width="720" height="82" fill="rgba(255,77,94,.12)"/><text class="lbl" x="140" y="250" style="fill:#ff4d5e">margin lost in a 30° turn, clean</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="1.15">0</span><small>G</small></div><div class="k">30° level turn</div></div>
+        <div class="stat b"><div class="v">+<span class="count" data-to="7">0</span><small>%</small></div><div class="k">stall speed at 30°</div></div>
+      </div>
+      <ul class="b">
+        <li class="b">An increased load factor <b>increases the stalling speed</b>.</li>
+        <li class="b">In slow flight turns, <b>add power</b> to hold altitude (AFH 5-11). Paragon limits banks to <b>30° or less</b>.</li>
+        <li class="b">An abrupt pull also raises load factor: the S3 definition says “any further increase in load factor” brings the warning.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.3 (stall 50 KIAS 0° flaps, 45 KIAS full flaps at 2,550 lb) and Figure 5-5 · PHAK p. 5-33 · AFH p. 5-11 · Paragon p. 143 · curves calculated: Vs × √(1 ÷ cos bank)</div>
+  <aside class="notes"><p>Math: load factor = 1 ÷ cos(bank). 10°: 1.015; 20°: 1.064; 30°: 1.155. Stall speed × √(load factor): 30° gives × 1.075, so 50 × 1.075 = 53.7 and 45 × 1.075 = 48.4 KIAS. Read POH Figure 5-5 for your weight; its curves show the same trend.</p><p>The stall horn sounds 5–10 kt above stall (POH 4.7). Slow flight at horn + 5 kt therefore has only a few knots to spare, and a 30° bank uses most of it unless the pilot adds power and accepts the airspeed target.</p></aside>
+</section>
+
+<!-- 11 WEIGHT AND CG -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · weight and CG</span>Loading changes the stall</div>
+  <h2 class="b">Heavier or more nose-heavy: higher stall speed</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/phak-5-63.webp" alt="FAA illustration comparing forward CG, which needs a stronger down load on the tail, with aft CG, which needs a lighter down load on the tail"></div>
+      <figcaption><b>Figure 5-63.</b> Effect of load distribution on balance. PHAK p. 5-43</figcaption></figure>
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="cy">Weight</h3><p>More weight, more lift needed: higher AOA at a given speed, higher stall speed. POH Figure 5-5 is entered <b>by weight</b> (max 2,550 lb).</p></div>
+        <div class="card b"><h3 class="am">Forward CG</h3><p>More tail down load adds to wing loading: <b>stalls at a higher speed</b>, more back pressure. P100i forward limit at 2,550 lb: 88.6 in (aft 93.0 in).</p></div>
+        <div class="card b"><h3 class="rd">Aft CG</h3><p>Less stable, <b>less controllable especially at slow flight speeds</b>; stall recovery gets harder.</p></div>
+        <div class="card b"><h3 class="wh">AFH 5-13</h3><p>The published 1G stall speed is valid only unaccelerated, coordinated, at one weight and one CG.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 5-43, 5-44, Figure 5-63 · AFH p. 5-13 · POH VB-2960 §2.13, §2.15, Figure 5-5</div>
+  <aside class="notes"><p>Do a weight and balance for the lesson airplane before flight. A light airplane at a forward CG and the same airplane full of people and bags will find the stall horn at different indicated airspeeds, which is why the target is found in flight from the horn, not memorized.</p></aside>
+</section>
+
+<!-- 12 POWER AND ATTITUDE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · power · attitude</span>Forces in slow flight</div>
+  <h2 class="b">Nose high, power high: thrust helps hold the airplane up</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 620">
+        <line x1="40" y1="330" x2="760" y2="330" class="ghost"/>
+        <g transform="translate(400 330) rotate(-12)"><use href="#ac-side" class="acft" transform="scale(4.6)" style="color:#cfd8e6"/></g>
+        <path class="draw" data-d=".3" d="M400 330V110" stroke="#3fe08f" stroke-width="7" marker-end="url(#arw-gr)" fill="none"/>
+        <text class="lbl-lg b" x="330" y="90" data-d=".5" style="fill:#3fe08f">LIFT</text>
+        <path class="draw" data-d=".9" d="M400 330V560" stroke="#f7f4ec" stroke-width="7" marker-end="url(#arw-wh)" fill="none"/>
+        <text class="lbl-lg b" x="420" y="580" data-d="1.1">WEIGHT</text>
+        <path class="draw" data-d="1.5" d="M420 326L640 279.2" stroke="#ff4fd8" stroke-width="7" marker-end="url(#arw-mg)" fill="none"/>
+        <text class="lbl-lg b" x="600" y="250" data-d="1.7" style="fill:#ff4fd8">THRUST</text>
+        <path class="draw" data-d="2.2" d="M660 330V286" stroke="#2ad8f0" stroke-width="5" marker-end="url(#arw-cy)" fill="none"/>
+        <text class="lbl b" x="580" y="380" data-d="2.4" style="fill:#2ad8f0">vertical part</text><text class="lbl b" x="580" y="406" data-d="2.4" style="fill:#2ad8f0">of thrust</text>
+        <path class="draw" data-d="2.8" d="M300 330H130" stroke="#ffb21f" stroke-width="7" marker-end="url(#arw-am)" fill="none"/>
+        <text class="lbl-lg b" x="110" y="300" data-d="3" style="fill:#ffb21f">DRAG</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 5-3</span>“With the aircraft in a nose-high attitude, there is a vertical component of thrust that helps support it. For one thing, wing loading tends to be less than would be expected.”</div>
+      <ul class="b">
+        <li class="b"><b>Power reduction</b> is one of the three triggers in the slow flight definition: take power away and the warning comes.</li>
+        <li class="b">The pilot notes the <b>airspeed changes from small pitch changes</b> and the <b>altitude changes from power changes</b> (AFH 5-11).</li>
+        <li class="b"><b>Attitude</b>: Paragon's slow flight pitch picture puts the <b>glare shield or top of the cowling on the horizon</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C p. 5-3 · AFH pp. 5-9, 5-11 · Paragon P100i V1.6 p. 143 step 5, p. 145 step 6 · drawing by Savary Lesson Plans, vectors not to scale</div>
+</section>
+
+<!-- 13 YAW -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · yaw effects · R3</span>Left-turning tendencies</div>
+  <h2 class="b">Low speed and high power: hold right rudder</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/phak-5-51.webp" alt="FAA illustration: at low angle of attack both propeller blades are loaded equally; at high angle of attack the downward moving blade carries more load"></div>
+      <figcaption><b>Figure 5-51.</b> Asymmetrical loading of propeller (P-factor). PHAK p. 5-33</figcaption></figure>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 5-11</span>“Torque, slipstream effect, and P-factor may produce a strong left yaw, which requires right rudder input to maintain coordinated flight. The closer the airplane is to the 1G stall, the greater the amount of right rudder pressure required.”</div>
+      <div class="row" style="gap:30px">
+        <div class="draw-box" style="flex:0 0 420px;height:300px">
+          <svg class="dw" viewBox="0 0 600 420">
+            <path d="M80 120Q300 330 520 120" stroke="#2a3a58" stroke-width="64" fill="none" stroke-linecap="round"/>
+            <path d="M80 120Q300 330 520 120" stroke="#0b1424" stroke-width="54" fill="none" stroke-linecap="round"/>
+            <line x1="270" y1="160" x2="270" y2="290" stroke="#f7f4ec" stroke-width="3"/><line x1="330" y1="160" x2="330" y2="290" stroke="#f7f4ec" stroke-width="3"/>
+            <circle cx="300" cy="226" r="25" fill="#f7f4ec"><animate attributeName="cx" values="300;300;390;390;300;300" keyTimes="0;.2;.4;.55;.75;1" dur="6s" repeatCount="indefinite"/><animate attributeName="cy" values="226;226;208;208;226;226" keyTimes="0;.2;.4;.55;.75;1" dur="6s" repeatCount="indefinite"/></circle>
+            <text class="lbl-lg" x="300" y="400" text-anchor="middle" style="font-size:44px">keep the ball centered</text>
+          </svg>
+        </div>
+        <ul class="b col">
+          <li class="b">“Torque” = torque reaction, corkscrew slipstream, gyroscopic action, <b>P-factor</b>.</li>
+          <li class="b">Expect more yaw on <b>power increases</b>: climbs and recovery.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 5-8, 5-11 · PHAK FAA-H-8083-25C pp. 5-30 to 5-33, Figure 5-51 · ball drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 5-8: the airplane is coordinated when the nose is yawed directly into the relative wind and the ball is centered. AFH 5-11: during climbs in slow flight, note the increased yawing tendency at high power settings and counter it with rudder.</p><p>PHAK 5-32: at high AOA the downward-moving blade has a greater bite and more lift, pulling the nose left.</p></aside>
+</section>
+
+<!-- 14 CONFIGURATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · configurations</span>Flaps in the P100i</div>
+  <h2 class="b sm">Flaps lower the stall speed, but every change moves the nose</h2>
+  <div class="row">
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 640 660" style="max-width:100%">
+        <rect x="150" y="30" width="70" height="580" rx="6" fill="#0b1424" stroke="#2a3a58" stroke-width="2"/>
+        <g class="lbl" text-anchor="end"><text x="140" y="608">40</text><text x="140" y="528">50</text><text x="140" y="448">60</text><text x="140" y="368">70</text><text x="140" y="288">80</text><text x="140" y="208">90</text><text x="140" y="128">100</text><text x="140" y="48">110</text></g>
+        <g stroke="#2a3a58" stroke-width="2"><line x1="150" y1="600" x2="170" y2="600"/><line x1="150" y1="520" x2="170" y2="520"/><line x1="150" y1="440" x2="170" y2="440"/><line x1="150" y1="360" x2="170" y2="360"/><line x1="150" y1="280" x2="170" y2="280"/><line x1="150" y1="200" x2="170" y2="200"/><line x1="150" y1="120" x2="170" y2="120"/><line x1="150" y1="40" x2="170" y2="40"/></g>
+        <line class="draw" x1="232" y1="560" x2="232" y2="104" stroke="#f7f4ec" stroke-width="10"/>
+        <line class="draw" data-d=".5" x1="250" y1="520" x2="250" y2="40" stroke="#3fe08f" stroke-width="10"/>
+        <g class="b" data-d="1"><line x1="225" y1="104" x2="285" y2="104" stroke="#ffb21f" stroke-width="3"/><text class="lbl" x="295" y="111" style="fill:#ffb21f">102 VFE · flaps 10°</text></g>
+        <g class="b" data-d="1.3"><line x1="225" y1="240" x2="285" y2="240" stroke="#ffb21f" stroke-width="3"/><text class="lbl" x="295" y="247" style="fill:#ffb21f">85 · flaps 25° → 40°</text></g>
+        <g class="b" data-d="1.6"><line x1="225" y1="440" x2="285" y2="440" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="295" y="447" style="fill:#2ad8f0">60 · recovery: flaps up</text></g>
+        <g class="b" data-d="1.9"><line x1="225" y1="520" x2="285" y2="520" stroke="#3fe08f" stroke-width="3"/><text class="lbl" x="295" y="527" style="fill:#3fe08f">50 · stall 0° flaps</text></g>
+        <g class="b" data-d="2.2"><line x1="225" y1="560" x2="285" y2="560" stroke="#f7f4ec" stroke-width="3"/><text class="lbl" x="295" y="567">45 · stall full flaps</text></g>
+        <path d="M152 0l22 12-22 12z" fill="#ff4fd8"><animateTransform attributeName="transform" type="translate" values="0 200;0 200;0 500;0 500;0 200" keyTimes="0;.1;.6;.85;1" dur="8s" repeatCount="indefinite"/></path>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">P100i flaps: <b>10°, 25° and 40°</b>, manually operated. White arc <b>45–102 KIAS</b>.</li>
+        <li class="b">Flap extension adds lift, then (past about 15°) a large increase in drag; pitch behavior depends on the design. <b>Re-trim</b> after each change.</li>
+        <li class="b">Extend gear and flaps after power is reduced, at airspeeds within their limits (AFH 5-11).</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">AFH 5-11 · flaps up</span>“Abruptly raising the flaps while in slow flight can cause the plane to stall.” Anticipate the AOA change as flaps are retracted.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.3, §2.5, §3.3, §7.11 · Paragon P100i V1.6 p. 145 steps 7–8, 13–15 · AFH pp. 5-11, 9-2 · speed tape drawn by Savary Lesson Plans (stall speeds at 2,550 lb)</div>
+  <aside class="notes"><p>The 85 KIAS point for 25° and the 60 KIAS point for full retraction are Paragon numbers; the POH limit for every flap setting is VFE 102 KIAS.</p></aside>
+</section>
+
+<!-- 15 CUES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · AFH 5-9, 5-13</span>Recognizing the regime</div>
+  <h2 class="b">Mushy controls, a new sound, and the seat of the pants</h2>
+  <div class="grid g4">
+    <div class="card b"><h3 class="cy">Feel</h3><p>Control pressures change; with less resistance, larger control movements are needed and response is slower. Pilots call it “sloppy” or “mushy.”</p></div>
+    <div class="card b"><h3 class="cy">Vision</h3><p>The airplane can stall in any attitude, so vision is not foolproof, but pitch awareness is important.</p></div>
+    <div class="card b"><h3 class="cy">Hearing</h3><p>As speed decreases, the sound of the air flowing along the structure changes.</p></div>
+    <div class="card b"><h3 class="cy">Kinesthesia</h3><p>The “seat of the pants” sense of changes in direction or speed can warn of an impending stall.</p></div>
+  </div>
+  <div class="row" style="margin-top:28px;flex:0 0 auto;align-items:flex-start">
+    <div class="call faa b col"><span class="lbl">AFH 5-9 · control effectiveness</span>Reducing airspeed from 30 knots to 20 knots above the stall gives a loss of control effectiveness; slowing further requires still larger control movements for the same response.</div>
+    <div class="call poh b col"><span class="lbl">P100i · POH 4.7</span>Stall characteristics are conventional. A stall warning tone sounds 5 to 10 knots above stall speed; mild airframe buffeting and gentle pitching may also precede the stall.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 5-9, 5-13 · POH VB-2960 §4.7</div>
+</section>
+
+<!-- 16 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Maneuvering During Slow Flight · MCA</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+  <aside class="notes"><p>Paragon has two tasks: Task A, clean configuration (p. 143), and Task B, specified / landing configuration (p. 145). Both share the same setup and completion standards.</p></aside>
+</section>
+
+<!-- 17 SETUP -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–4</span>Before slowing · S1 · S2 · R5</div>
+  <h2 class="b">Set up: altitude, CHEAPS, reference, stable</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step">Select an altitude that will allow recovery <b>no lower than 1,500 ft AGL</b>.<span class="co">PARAGON STEP 1 · ACS S2</span></div>
+      <div class="step">Perform the <b>Pre-Maneuver Checklist</b> (with clearing turns).<span class="co">PARAGON STEP 2 · ACS S1 · R5</span></div>
+      <div class="step">Assign an <b>outside visual reference point</b>.<span class="co">PARAGON STEP 3</span></div>
+      <div class="step">Establish a <b>stable heading, altitude and airspeed</b>.<span class="co">PARAGON STEP 4</span></div>
+    </div>
+    <div class="col w45">
+      <div class="card b"><h3 class="mg">CHEAPS · Paragon pre-maneuver</h3>
+        <p class="mono" style="font-size:24px;line-height:1.55"><b class="mg">C</b> Clearing turns · <b class="mg">H</b> Heading bug<br><b class="mg">E</b> ESP (in)active · <b class="mg">A</b> Altitude bug<br><b class="mg">P</b> Power setting(s) · <b class="mg">S</b> Systems / switches</p>
+        <p style="margin-top:10px">Fuel pump on for full-power and low-altitude maneuvers · mixture RICH · landing light ON · beacon/strobe ON.</p></div>
+      <div class="call pf b"><span class="lbl">Paragon · clearing turns</span>Medium-banked turns, scanning above, below and ahead; roll level after 90°, repeat. Then immediately begin the maneuver.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 pp. 137 (Pre-Maneuver Checklist), 138 (Clearing Turns), 143 steps 1–4 · AIM 4-4-15 · ACS PA.VII.A.S1, S2</div>
+  <aside class="notes"><p>AIM 4-4-15: appropriate clearing procedures should precede slow flight, and students at all levels should verbalize clearing ("clear left, right, above, below"). In a low-wing airplane, momentarily lower the wing in the direction of the turn and look.</p><p>Paragon allows the pre-maneuver checklist during the first 90° of the clearing turn and configuring during the second 90°, as long as clearing is not compromised.</p></aside>
+</section>
+
+<!-- 18 TASK A ENTRY PROFILE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Task A</span>Clean configuration · S3</div>
+  <h2 class="b">1,500 RPM, hold altitude, find the horn, add power</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 4">
+      <div class="step">Reduce power to <b class="cy">approx. 1,500 RPM</b>; smoothly raise the nose to the <b>slow flight pitch picture</b> (glare shield or top of cowling on the horizon) to hold altitude as airspeed decreases.<span class="co">PARAGON STEP 5</span></div>
+      <div class="step">Slow until the <b>stall horn</b> sounds, then add power (<b class="cy">approx. 1,800 RPM</b>) and fly at an indicated airspeed <b class="gr">5 knots above the stall horn airspeed</b>.<span class="co">PARAGON STEP 6 · ACS S3</span></div>
+    </div>
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+                <path id="pa" class="path draw" data-dur="2.4" d="M40 300H860"/>
+        <path d="M880 300l-28-16v32z" fill="#ff4fd8"/>
+        <g class="b" data-d=".5"><circle class="pt" cx="100" cy="300" r="9"/><line x1="100" y1="300" x2="100" y2="350" stroke="#ffb21f" stroke-width="2"/><text class="lbl" x="30" y="380">1–4 · CHEAPS · clear</text></g>
+        <g class="b" data-d=".8"><circle class="pt" cx="250" cy="300" r="9"/><line x1="250" y1="300" x2="250" y2="240" stroke="#ffb21f" stroke-width="2"/><text class="lbl" x="190" y="225">5 · 1,500 RPM</text></g>
+        <g class="b" data-d="1.1"><circle class="pt" cx="390" cy="300" r="9"/><line x1="390" y1="300" x2="390" y2="430" stroke="#ffb21f" stroke-width="2"/><text class="lbl" x="290" y="460">pitch up · hold altitude</text></g>
+        <g class="b" data-d="1.4"><circle class="pt" cx="530" cy="300" r="9"/><line x1="530" y1="300" x2="530" y2="160" stroke="#ffb21f" stroke-width="2"/><text class="lbl" x="420" y="120" style="fill:#3fe08f">6 · horn → ~1,800 RPM</text><text class="lbl" x="420" y="148" style="fill:#3fe08f">fly horn + 5 kt</text></g>
+        <g class="b" data-d="1.7"><circle class="pt" cx="700" cy="300" r="9"/><line x1="700" y1="300" x2="700" y2="350" stroke="#ffb21f" stroke-width="2"/><text class="lbl" x="620" y="380">8 · full power</text></g>
+        <g class="b" data-d="2"><circle class="pt" cx="820" cy="300" r="9"/><line x1="820" y1="300" x2="820" y2="240" stroke="#ffb21f" stroke-width="2"/><text class="lbl" x="740" y="225">9 · cruise</text></g>
+        <use href="#ac-side" class="fly acft" data-path="#pa" data-side data-dur="9" data-d="2.4" data-scale="1.5" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 143 steps 5–9 and Figure 3-22 (p. 144), redrawn by Savary Lesson Plans · AFH p. 5-11</div>
+  <aside class="notes"><p>AFH 5-11 adds the technique: as the speed approaches the target, additional power will be needed to hold altitude, and the pilot should trim for the changing control pressures. If the airplane stays trimmed for cruise, strong back pressure is needed and precise control is difficult.</p></aside>
+</section>
+
+<!-- 19 FINDING THE TARGET -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon step 6 · S3 · S5</span>The airspeed reference</div>
+  <h2 class="b">The stall horn is your “zero”: fly 5 knots above it</h2>
+  <div class="draw-box" style="flex:0 0 400px;margin-bottom:16px">
+    <svg class="dw" viewBox="0 0 1000 440">
+      <line x1="100" y1="300" x2="900" y2="300" stroke="#2a3a58" stroke-width="4"/>
+      <g stroke="#2a3a58" stroke-width="3"><line x1="160" y1="290" x2="160" y2="310"/><line x1="300" y1="290" x2="300" y2="310"/><line x1="440" y1="280" x2="440" y2="320"/><line x1="580" y1="290" x2="580" y2="310"/><line x1="720" y1="290" x2="720" y2="310"/><line x1="860" y1="290" x2="860" y2="310"/></g>
+      <g class="lbl" text-anchor="middle"><text x="160" y="345">H−10</text><text x="300" y="345">H−5</text><text x="440" y="345" style="fill:#ffb21f">H · HORN</text><text x="580" y="345">H+5</text><text x="720" y="345">H+10</text><text x="860" y="345">H+15</text></g>
+      <rect class="b" data-d=".4" x="160" y="262" width="140" height="30" fill="rgba(255,77,94,.35)"/>
+      <text class="lbl b" data-d=".5" x="110" y="390" style="fill:#ff4d5e">POH: 1G stall is 5–10 kt below the horn</text>
+      <rect class="b" data-d=".9" x="440" y="210" width="280" height="30" fill="rgba(255,178,31,.35)"/>
+      <text class="lbl b" data-d="1" x="730" y="233" style="fill:#ffb21f">PRIVATE +10/−0</text>
+      <rect class="b" data-d="1.3" x="440" y="160" width="140" height="30" fill="rgba(63,224,143,.4)"/>
+      <text class="lbl b" data-d="1.4" x="590" y="183" style="fill:#3fe08f">COMMERCIAL · CFI +5/−0</text>
+      <g class="b" data-d="1.8"><path d="M580 150l-14-26h28z" fill="#ff4fd8"/><text class="lbl-lg" x="580" y="110" text-anchor="middle" style="fill:#ff4fd8">PARAGON TARGET · H + 5</text></g>
+      <circle cy="300" r="14" fill="#2ad8f0"><animate attributeName="cx" values="880;880;440;440;580;580" keyTimes="0;.08;.45;.55;.75;1" dur="7s" repeatCount="indefinite"/></circle>
+      <text class="lbl" x="100" y="432">decelerate → horn sounds → add power and lower the nose slightly → settle at H + 5</text>
+    </svg>
+  </div>
+  <div class="row">
+    <div class="call pf b col"><span class="lbl">Paragon note</span>ACS airspeed tolerances begin at the stall horn activation: “0 kts” is the airspeed identified at stall horn activation.</div>
+    <div class="call faa b col"><span class="lbl">AFH 5-9 · finding the target</span>Slow to the stall warning in the desired configuration, pitch the nose down slightly to eliminate it, add power to hold altitude, and note the airspeed.</div>
+    <div class="call poh b col"><span class="lbl">Example · calculated</span>2,550 lb, flaps up: stall 50 KIAS, so the horn should sound around 55–60 KIAS and the target is about 60–65 KIAS. Use the horn you actually hear.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 p. 143 step 6 · ACS PA.VII.A.S5, CA.VII.A.S5 · AFH p. 5-9 · POH VB-2960 §3.3, §4.7 · example calculated: 50 + (5 to 10) + 5 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The ACS writes the airspeed tolerance as +10/−0 (Private) and +5/−0 (Commercial and CFI) without naming the reference; Paragon defines the "0" as the stall horn airspeed. Teach the Paragon interpretation and confirm the evaluator's expectation in the briefing.</p><p>The ACS Appendix 3 note: turbulence may cause a momentary stall horn. If the applicant recognizes it and promptly corrects, a momentary activation is not unsatisfactory.</p></aside>
+</section>
+
+<!-- 20 SIGHT PICTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Sight picture</span>Outside first, instruments to confirm</div>
+  <h2 class="b">Glare shield on the horizon: it looks like the landing flare</h2>
+  <div class="row c">
+    <div class="col w45" style="align-items:center">
+      <div class="ai b" data-seq="0,0;8,0;8,-20;8,0;11,0;5,0;8,20;0,0" data-caps="CRUISE · LEVEL|SLOW FLIGHT PITCH · LEVEL|LEFT TURN ≤ 30° · ADD POWER|ROLL OUT|CLIMB · ADD POWER|DESCENT · REDUCE POWER|RIGHT TURN|RECOVERY · LEVEL PICTURE" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon · two pictures</span><b>Slow flight:</b> glare shield or top of the engine cowling resting on the horizon.<br><b>Recovery:</b> level flight pitch picture, approximately the compass on the horizon.</div>
+      <ul class="b">
+        <li class="b">Keep awareness of <b>outside references</b> and continually <b>cross-check</b> the instruments (AFH 5-11).</li>
+        <li class="b">The CFI may mark horizontal reference lines in flight, during slow flight and cruise (AFH 3-6).</li>
+        <li class="b">AFH error #5: <b>fixation on the flight instruments</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 pp. 143, 145 (steps 5–6, 8) · AFH pp. 3-6, 5-11, 5-12 · animated attitude indicator by Savary Lesson Plans (pitch values illustrative; learn the real picture in the airplane)</div>
+</section>
+
+<!-- 21 MANEUVERING -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon step 7</span>Maneuvering · S4</div>
+  <h2 class="b">Pitch for airspeed, power for altitude, rudder for the ball</h2>
+  <div class="row">
+    <div class="col">
+      <div class="proc" style="counter-reset:p 6">
+        <div class="b">Perform <b>straight and level, turns, climbs and descents</b> using various bank angles of <b class="cy">30° or less</b> while maintaining MCA, adjusting pitch and power as necessary to prevent a stall.<span class="co">PARAGON STEP 7 · “PITCH FOR AIRSPEED; POWER FOR ALTITUDE”</span></div>
+      </div>
+      <div class="grid g2">
+        <div class="card b"><h3 class="am">Airspeed drifts</h3><p>Small <b>pitch</b> change: nose down slightly if slow, up slightly if fast.</p></div>
+        <div class="card b"><h3 class="am">Altitude drifts</h3><p><b>Power</b>: add if sinking, reduce if climbing. Expect yaw with each change.</p></div>
+      </div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 600">
+        <path id="mv" class="path draw" data-dur="2.6" d="M60 520H330A150 150 0 0 0 330 220H180A100 100 0 0 1 180 20H800"/>
+        <g class="b" data-d="1"><text class="lbl" x="150" y="575">straight and level</text></g>
+        <g class="b" data-d="1.3"><text class="lbl" x="500" y="380" style="fill:#2ad8f0">turn ≤ 30°: add power</text></g>
+        <g class="b" data-d="1.6"><text class="lbl" x="300" y="200" style="fill:#3fe08f">climb: power up, right rudder</text></g>
+        <g class="b" data-d="1.9"><text class="lbl" x="420" y="70" style="fill:#ffb21f">descent: power back</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#mv" data-dur="10" data-d="2.6" data-scale="1.4" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 p. 143 step 7, p. 145 step 11 · AFH FAA-H-8083-3C pp. 5-10, 5-11 · top-view path drawn by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 5-11: practice turns to learn controllability at this low speed; during turns, increase power to hold altitude. Practice climbs and descents by adjusting power from stabilized straight-and-level slow flight. Abrupt or rough control movements may result in a stall.</p><p>AFH 5-10 describes climbing turns at about 20° of bank and power-off gliding descents; Paragon allows up to 30°.</p></aside>
+</section>
+
+<!-- 22 RECOVERY TASK A -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 8–9</span>Recovery · clean</div>
+  <h2 class="b">Full power, lower the nose as speed builds, hold altitude</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 7">
+      <div class="step">Initiate recovery by smoothly applying <b class="cy">full power</b> and adjusting pitch (to the <b>level flight pitch picture</b>, approximately compass on the horizon) to <b>maintain altitude</b> as airspeed increases.<span class="co">PARAGON STEP 8</span></div>
+      <div class="step">Resume normal cruise flight and accomplish the <b>cruise checklist</b>.<span class="co">PARAGON STEP 9</span></div>
+    </div>
+    <div class="col" style="flex:0 0 380px;align-items:center;justify-content:center">
+      <div class="ai b" data-seq="8,0;8,0;3,0;0,0" data-caps="SLOW FLIGHT PICTURE|FULL POWER|NOSE LOWERS AS SPEED BUILDS|LEVEL PICTURE · CRUISE" data-loop data-hold="1.2" style="max-width:340px"></div>
+    </div>
+    <div class="col w40">
+      <div class="call faa b"><span class="lbl">AFH 5-11 · exit</span>Add power. As airspeed and lift increase, apply forward control pressure to reduce the AOA and maintain altitude. Maintain coordinated flight, level the wings as necessary, return to the desired flightpath, and adjust trim.</div>
+      <div class="call tip b"><span class="lbl">Technique</span>Full power at low speed brings the strongest left yaw of the lesson: lead it with right rudder.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 143 steps 8–9 · AFH FAA-H-8083-3C p. 5-11 (exit, yaw at high power) · attitude indicator by Savary Lesson Plans (pitch illustrative)</div>
+  <aside class="notes"><p>Common fault: the nose stays high as power comes in, and the airplane climbs. Paragon's standard is to hold altitude through the recovery.</p></aside>
+</section>
+
+<!-- 23 TASK B ENTRY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Task B</span>Specified / landing configuration · S4</div>
+  <h2 class="b">Configure on schedule, then fly horn + 5 at about 2,000 RPM</h2>
+  <div class="row">
+    <div class="proc col tight" style="counter-reset:p 4">
+      <div class="step">Reduce power to <b class="cy">1,500 RPM</b>.<span class="co">PARAGON STEP 5</span></div>
+      <div class="step">Smoothly increase pitch (<b>glare shield or top of cowling on the horizon</b>) to maintain altitude as airspeed decreases.<span class="co">PARAGON STEP 6</span></div>
+      <div class="step">As airspeed decreases below <b class="am">102 KIAS</b>, extend flaps to <b>10°</b>.<span class="co">PARAGON STEP 7</span></div>
+      <div class="step">Below <b class="am">85 KIAS</b>, extend flaps to <b>25°</b>, then <b>40°</b>, or as specified.<span class="co">PARAGON STEP 8</span></div>
+      <div class="step"><b>Re-trim</b> as necessary for the changing control pressures.<span class="co">PARAGON STEP 9</span></div>
+      <div class="step">Slow until the stall horn activates; after acknowledging it, add power (<b class="cy">approx. 2,000 RPM</b>) and accelerate to <b class="gr">5 knots above the stall horn</b>.<span class="co">PARAGON STEP 10 · ACS S3</span></div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 560">
+                <path id="pb" class="path draw" data-dur="2.4" d="M40 300H820"/>
+        <path d="M840 300l-28-16v32z" fill="#ff4fd8"/>
+        <g class="b" data-d=".5"><circle class="pt" cx="90" cy="300" r="9"/><line x1="90" y1="300" x2="90" y2="240" stroke="#ffb21f" stroke-width="2"/><text class="lbl" x="30" y="225">1,500 RPM</text></g>
+        <g class="b" data-d=".8"><circle class="pt" cx="250" cy="300" r="9"/><line x1="250" y1="300" x2="250" y2="360" stroke="#ffb21f" stroke-width="2"/><text class="lbl" x="150" y="390">&lt;102 · flaps 10°</text></g>
+        <g class="b" data-d="1.1"><circle class="pt" cx="420" cy="300" r="9"/><line x1="420" y1="300" x2="420" y2="160" stroke="#ffb21f" stroke-width="2"/><text class="lbl" x="300" y="120">&lt;85 · flaps 25° → 40°</text><text class="lbl" x="300" y="148">re-trim</text></g>
+        <g class="b" data-d="1.4"><circle class="pt" cx="600" cy="300" r="9"/><line x1="600" y1="300" x2="600" y2="430" stroke="#ffb21f" stroke-width="2"/><text class="lbl" x="440" y="460" style="fill:#3fe08f">horn → ~2,000 RPM</text><text class="lbl" x="440" y="488" style="fill:#3fe08f">fly horn + 5 kt</text></g>
+        <g class="b" data-d="1.7"><circle class="pt" cx="760" cy="300" r="9"/><line x1="760" y1="300" x2="760" y2="240" stroke="#ffb21f" stroke-width="2"/><text class="lbl" x="640" y="225">maneuver ≤ 30°</text></g>
+        <use href="#ac-side" class="fly acft" data-path="#pb" data-side data-dur="9" data-d="2.4" data-scale="1.5" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 145 steps 5–10 and Figure 3-23 (p. 146), redrawn by Savary Lesson Plans · POH VB-2960 §2.3 (VFE 102 KIAS)</div>
+  <aside class="notes"><p>AFH 5-11: slow flight is typically performed and evaluated in the landing configuration; it is recommended the before-landing checks be completed to configure the airplane. Extension typically occurs once cruise power is reduced and within the flap limits.</p><p>Landing configuration with full flaps: POH stall 45 KIAS at 2,550 lb, so the horn should be around 50–55 KIAS and the target about 55–60 KIAS (calculated, 45 + 5 to 10 + 5). Fly what you find.</p></aside>
+</section>
+
+<!-- 24 TASK B MANEUVER AND RECOVERY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 11–16</span>Maneuver and clean up</div>
+  <h2 class="b">Recover in steps: full power, 25°, 10°, then up above 60</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 10">
+      <div class="b">Straight and level, turns, climbs and descents, banks <b>30° or less</b>, at MCA: “pitch for airspeed, power for altitude.”</div>
+      <div class="step">Smoothly apply <b class="cy">full power</b> and adjust pitch to maintain altitude.</div>
+      <div class="step">Set flaps <b>25°</b>; keep adjusting pitch to hold altitude as airspeed increases.</div>
+      <div class="step">As airspeed increases, set flaps <b>10°</b>.</div>
+      <div class="step">Above <b class="am">60 KIAS</b>, retract remaining flaps.</div>
+      <div class="step">Resume normal cruise and accomplish the <b>CRUISE checklist</b>.</div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 560">
+        <line x1="60" y1="470" x2="720" y2="470" stroke="#2a3a58" stroke-width="3"/>
+        <text class="lbl" x="560" y="510">time →</text>
+        <text class="lbl" x="20" y="40">FLAPS</text>
+        <g class="lbl" text-anchor="end"><text x="50" y="117">40°</text><text x="50" y="237">25°</text><text x="50" y="357">10°</text><text x="50" y="477">0°</text></g>
+        <path class="path draw" data-dur="3" d="M60 110H180V230H330V350H500V470H720"/>
+        <g class="b" data-d=".6"><circle class="pt" cx="180" cy="110" r="9"/><text class="lbl" x="200" y="100" style="fill:#2ad8f0">full power</text></g>
+        <g class="b" data-d="1.2"><circle class="pt" cx="330" cy="230" r="9"/><text class="lbl" x="350" y="220">airspeed rising</text></g>
+        <g class="b" data-d="1.8"><circle class="pt" cx="500" cy="350" r="9"/><text class="lbl" x="520" y="340" style="fill:#ffb21f">&gt; 60 KIAS</text></g>
+        <g class="b" data-d="2.4"><text class="lbl" x="520" y="440" style="fill:#3fe08f">clean · cruise</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 145 steps 11–16 · AFH p. 5-11 · POH VB-2960 §4.5n go-around checklist (flaps retract incrementally) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 5-11: as airspeed increases, clean up the airplane and adjust trim; anticipate the change in AOA as flaps are retracted to avoid a stall. AFH error #6 is failing to anticipate exactly that.</p></aside>
+</section>
+
+<!-- 25 P100i SYSTEMS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">P100i · POH</span>Stall warning and ESP · R2</div>
+  <h2 class="b sm">Know what the airplane will tell you, and when it won't</h2>
+  <div class="grid g3">
+    <div class="card b"><h3 class="cy">Stall warning tone</h3><p>Activated by a <b>lift detector on the leading edge of the left wing</b>; a continuous tone from a Sonalert behind the panel, <b>5 to 10 kt above stall</b>. Preflight: battery master ON, lift the detector, hear the tone.</p></div>
+    <div class="card b"><h3 class="rd">When it goes quiet</h3><p>The stall warning is <b>inoperative if battery power is depleted</b>. All aural alerts, including stall warning, become inoperative in a complete electrical failure.</p></div>
+    <div class="card b"><h3 class="mg">ESP (CHEAPS “E”)</h3><p>Electronic Stability and Protection nudges the airplane back when airspeed is <b>less than ~55 knots</b> (also pitch +20°/−15°, roll 45°). The pilot can overpower it or interrupt it with A/P DISC.</p></div>
+  </div>
+  <div class="row" style="margin-top:26px;flex:0 0 auto;align-items:flex-start">
+    <div class="call poh b col"><span class="lbl">POH 7-24 · note</span>“The ESP resistive forces may be difficult to detect in situations where stall buffet/stall speed are close to 55 knots.” If ESP is active 10 seconds out of 20, the autopilot engages in LVL mode.</div>
+    <div class="call pf b col"><span class="lbl">Paragon CHEAPS · POH 7-24</span>Paragon: ESP (in)active is the “E” of the pre-maneuver checklist. POH: ESP can be disabled on the AFCS page of the G3X Touch. Brief the setting with your instructor.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §4.7 (4-25), §7.31 (7-46), §7 Autopilot ESP (7-24), §3 ESP Activation (3-38), §3 electrical failure cautions · Paragon P100i V1.6 p. 137</div>
+</section>
+
+<!-- 26 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Every element · common errors</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 27 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S5</span>Completion standards</div>
+  <h2 class="b sm">Commercial and CFI halve the altitude and airspeed band</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">±<span class="count" data-to="100">0</span><small>ft</small></div><div class="k">Private altitude</div><div class="s2">Commercial / CFI ±50 ft</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>°</small></div><div class="k">Heading · all</div></div>
+    <div class="stat b"><div class="v">+<span class="count" data-to="10">0</span><small>/−0 kt</small></div><div class="k">Private airspeed</div><div class="s2">Commercial / CFI +5/−0 kt</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>°</small></div><div class="k">Private bank</div><div class="s2">Commercial / CFI ±5°</div></div>
+  </div>
+  <table class="t b" style="margin-top:26px">
+    <tr><th>Test</th><th>Task</th><th>Altitude</th><th>Heading</th><th>Airspeed</th><th>Bank</th></tr>
+    <tr><td class="k">Private Pilot · ACS-6C</td><td class="mono">PA.VII.A</td><td class="n">±100 ft</td><td class="n">±10°</td><td class="n">+10/−0 kt</td><td class="n">±10°</td></tr>
+    <tr><td class="k">Commercial Pilot · ACS-7B</td><td class="mono">CA.VII.A</td><td class="n">±50 ft</td><td class="n">±10°</td><td class="n">+5/−0 kt</td><td class="n">±5°</td></tr>
+    <tr><td class="k">Flight Instructor · ACS-25</td><td class="mono">AI.X.A</td><td class="n">±50 ft</td><td class="n">±10°</td><td class="n">+5/−0 kt</td><td class="n">±5°</td></tr>
+  </table>
+  <div class="call faa b" style="margin-top:22px"><span class="lbl">ACS Appendix 3 · evaluation</span>Turbulence may cause a momentary stall warning. If the applicant recognizes it and promptly corrects, a momentary activation is not unsatisfactory; continual deviation, lack of correction or lack of recognition is.</div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C pp. 42, Appendix 3 · FAA-S-ACS-7B p. 45, Appendix 3 · FAA-S-ACS-25 p. 64, Appendix 3 · same tolerances in Paragon P100i V1.6 pp. 144, 146</div>
+  <aside class="notes"><p>Altitude, heading and bank are "specified" values: the evaluator names them. Airspeed is the slow flight airspeed; Paragon measures the −0 from the stall horn airspeed.</p></aside>
+</section>
+
+<!-- 28 RISK R1-R3 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R3 · identify, assess, mitigate</div>
+  <h2 class="b sm">Slow flight you did not plan is the real hazard</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Inadvertent slow flight and flight with a stall warning, which could lead to loss of control.</b><span class="why">Identify: low speed on takeoff, departure, approach and landing, distraction, power left low. Assess: LOC-I is the leading cause of fatal GA accidents (AFH 5-1). Mitigate: know the slow flight picture and sound; on any stall warning, reduce AOA promptly (AFH 5-9, 5-15).</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Range and limitations of stall warning indicators (e.g., aircraft buffet, stall horn, etc.).</b><span class="why">P100i horn: 5–10 kt above stall, needs electrical power. Buffet may be mild. Mitigate: preflight test the detector; use every cue, not only the horn (next slide).</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Uncoordinated flight.</b><span class="why">Identify: strong left yaw at low speed and high power. Assess: uncoordinated flight is a listed LOC-I factor (AFH 5-1). Mitigate: right rudder with every power increase, ball centered (AFH 5-8, 5-11).</span></span></div>
+  <div class="call warn b" style="margin-top:22px"><span class="lbl">AFH 5-15 · the response to any stall warning</span>“The most important action to an impending stall or a full stall is to reduce the AOA.” Pilots who prioritized power and altitude first have lost control.</div>
+  <div class="src"><b>SOURCE</b>ACS PA.VII.A / CA.VII.A / AI.X.A R1–R3 · AFH FAA-H-8083-3C pp. 5-1, 5-8, 5-9, 5-11, 5-15 · POH VB-2960 §4.7, §7.31</div>
+  <aside class="notes"><p>For the CFI: AI.X.A risk elements say "explains and teaches how to identify and manage." Have the student name the risk, why it matters, and the mitigation in their own words during the brief.</p></aside>
+</section>
+
+<!-- 29 R2 STALL WARNING LIMITS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">R2</span>Stall warning indicators</div>
+  <h2 class="b sm">Every warning device has a range and limits</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/afh-5-9.webp" alt="FAA conceptual AOA indicator: airfoil at 10, 16 and 17 degrees angle of attack with matching indicator displays, blue donut at normal AOA and red chevrons near the critical AOA"></div>
+      <figcaption><b>Figure 5-9.</b> A conceptual representation of an AOA indicator. AFH p. 5-14</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Certification allows the required warning to come from <b>pre-stall buffet</b> or from a <b>warning device</b>; most vintage and many light-sport and experimental airplanes have no device.</li>
+        <li class="b">A stall warning system <b>may fail</b>; other cues are buffet, <b>loss of roll authority</b>, or <b>inability to arrest a descent</b> (AFH 5-3).</li>
+        <li class="b">AOA indicators help with stall margin awareness but are limited by calibration, unheated probes, indicator type, <b>flap setting</b> and wing contamination.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">Teaching point</span>The horn is a warning, not a limit to fly at. Slow flight is flown just above it, with the cues of the earlier slide confirming it.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 5-3, 5-13, 5-14, 5-15, Figure 5-9 · ACS PA.VII.A.R2</div>
+</section>
+
+<!-- 30 R4 ENVIRONMENT -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">R4</span>Environmental elements</div>
+  <h2 class="b sm">Turbulence, microbursts and high density altitude shrink the margin</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 600">
+        <g stroke="#1c2a44" stroke-width="2"><line x1="100" y1="520" x2="820" y2="520"/><line x1="100" y1="40" x2="100" y2="520"/></g>
+        <text class="lbl" x="20" y="30">POWER</text><text class="lbl" x="660" y="560">AIRSPEED →</text>
+        <path class="draw" data-dur="1.8" d="M130 90C170 380 300 450 430 440S700 300 800 110" stroke="#2ad8f0" stroke-width="6" fill="none"/>
+        <text class="lbl b" data-d="1.4" x="360" y="490" style="fill:#2ad8f0">power required</text>
+        <path class="draw" data-d=".6" data-dur="1.6" d="M120 200Q460 150 820 190" stroke="#3fe08f" stroke-width="5" fill="none"/>
+        <text class="lbl b" data-d="1.8" x="430" y="128" style="fill:#3fe08f">power available · low DA</text>
+        <path class="draw" data-d="2.2" data-dur="1.6" d="M120 300Q460 250 820 290" stroke="#ff4d5e" stroke-width="5" fill="none" stroke-dasharray="14 10" data-keepdash/>
+        <text class="lbl b" data-d="3.2" x="270" y="250" style="fill:#ff4d5e">power available · high DA</text>
+        <rect class="b" data-d="3.4" x="120" y="60" width="110" height="460" fill="rgba(255,79,216,.10)"/>
+        <text class="lbl b" data-d="3.5" x="130" y="550" style="fill:#ff4fd8">slow flight</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card b"><h3 class="am">Turbulence</h3><p>Gusts can push the AOA to the warning: expect a momentary horn and correct promptly. Below L/D<sub>MAX</sub>, a gust-induced speed loss may keep decaying (speed instability).</p></div>
+      <div class="card b"><h3 class="am">Microbursts and wind shear</h3><p>Downdrafts up to 6,000 fpm and headwind-to-tailwind shifts reduce airspeed and performance. Avoid convective weather; practice in smooth air.</p></div>
+      <div class="card b"><h3 class="am">High density altitude</h3><p>Higher true airspeed for the same AOA, and less engine power: less excess power to hold altitude on the back side of the curve.</p></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>ACS PA.VII.A.R4 and Appendix 3 · AFH pp. 5-2, 5-10 · PHAK pp. 5-5, 7-6, 11-11, 12-11 · conceptual drawing by Savary Lesson Plans (no scale)</div>
+  <aside class="notes"><p>PHAK 7-6: higher density altitude decreases the power output of the engine. PHAK 5-5: in less dense air the airplane must fly a greater true airspeed for a given AOA. AFH 5-2: turbulence, wind shear and microbursts are environmental causes of upset and LOC-I.</p><p>The drawing is conceptual: the gap between power available and power required is the excess power that holds altitude in slow flight.</p></aside>
+</section>
+
+<!-- 31 R5 R6 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">R5 · R6</span>Collision and attention</div>
+  <h2 class="b sm">Nose high and busy: the two conditions that hide traffic</h2>
+  <div class="row">
+    <div class="col">
+      <div class="el b"><span class="c cr">R5</span><span class="x"><b>Collision hazards.</b><span class="why">Identify: the nose-high attitude creates additional blind spots; concentration on instruments reduces scan frequency (AIM 4-4-15). Assess: most midair collisions occur in good VFR, by day, within 5 miles of an airport (AFH 1-10). Mitigate: clearing turns before (Paragon), call “clear,” keep scanning during the maneuver, use ADS-B In as a supplement.</span></span></div>
+      <div class="el b"><span class="c cr">R6</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Identify: slow flight makes the pilot divide attention between control and other demands (AFH 5-9). Assess: distraction and fixation impede the ability to process information (AFH 2-14); diversion of attention can lead to upset (AFH 5-2). Mitigate: aviate first, brief the maneuver and practice area, reference point and heading bug set in CHEAPS.</span></span></div>
+      
+    </div>
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 860 640">
+        <path id="ct" class="path draw" data-dur="2.6" d="M60 560H260A160 160 0 0 0 420 400V340A160 160 0 0 1 580 180H820"/>
+        <path d="M840 180l-28-16v32z" fill="#ff4fd8"/>
+        <g class="b" data-d=".6"><text class="lbl" x="40" y="500">clear left and right</text></g>
+        <g class="b" data-d="1"><text class="lbl" x="440" y="500" style="fill:#2ad8f0">1st 90°: CHEAPS</text></g>
+        <g class="b" data-d="1.4"><text class="lbl" x="160" y="290" style="fill:#2ad8f0">2nd 90°: configure</text></g>
+        <g class="b" data-d="1.8"><text class="lbl" x="600" y="140" style="fill:#3fe08f">clear: begin at once</text></g>
+        <g class="b" data-d="2.2"><text class="lbl" x="540" y="320">scan above, below, ahead</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#ct" data-dur="7" data-d="2.6" data-scale="1.4" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <aside class="notes"><p>AIM 4-4-15: “Appropriate clearing procedures should precede the execution of all turns including chandelles, lazy eights, stalls, slow flight, climbs, straight and level, spins, and other combination maneuvers.” Students at all levels should verbalize “clear” left, right, above, or below.</p></aside>
+  <div class="src"><b>SOURCE</b>ACS PA.VII.A R5–R6 · AIM 4-4-15 · AFH FAA-H-8083-3C pp. 1-10, 2-14, 5-2, 5-9 · Paragon P100i V1.6 pp. 137, 138 · clearing-turn drawing by Savary Lesson Plans</div>
+</section>
+
+<!-- 32 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S6</div>
+  <h2 class="b sm">Skills the examiner will watch</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Clear the area.</b><span class="why">Paragon CHEAPS and clearing turns.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Select an entry altitude that allows the Task to be completed no lower than 1,500 feet AGL (ASEL, ASES)…</b><span class="why">Paragon step 1.</span></span></div>
+  <div class="el b"><span class="c cs">S3</span><span class="x"><b>Establish and maintain an airspeed at which any further increase in angle of attack, increase in load factor, or reduction in power, would result in a stall warning (e.g., aircraft buffet, stall horn, etc.).</b><span class="why">Paragon: horn + 5 kt, approx. 1,800 RPM clean, 2,000 RPM landing configuration.</span></span></div>
+  <div class="el b"><span class="c cs">S4</span><span class="x"><b>Accomplish coordinated straight-and-level flight, turns, climbs, and descents with the aircraft configured as specified by the evaluator without a stall warning…</b><span class="why">Paragon step 7 / 11, banks 30° or less.</span></span></div>
+  <div class="el b"><span class="c cs">S5</span><span class="x"><b>Maintain the specified altitude, heading, airspeed and angle of bank</b> within the tolerances of the certificate sought.</span></div>
+  <div class="el b"><span class="c cs">S6</span><span class="x"><b>Analyze and correct common errors related to this Task.</b> (CFI only · with K3, common errors)<span class="why">The CFI “demonstrates and simultaneously explains how to” do S1–S6.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 42 · FAA-S-ACS-7B p. 45 · FAA-S-ACS-25 p. 64 · Paragon P100i V1.6 pp. 143, 145</div>
+</section>
+
+<!-- 33 ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">AFH 5-12</span>Common errors · AI K3 · S6</div>
+  <h2 class="b sm" style="margin-bottom:16px">The ten AFH slow-flight errors, and the fix the AFH gives for each</h2>
+  <div class="errs" style="grid-template-columns:repeat(5,1fr);gap:12px">
+    <div class="er b" style="padding:14px 16px"><h4 style="font-size:26px">1 · Failure to adequately clear the area</h4><p style="font-size:21px;line-height:1.32"><span class="lb fx">Fix</span>Clear the area before reducing power to begin. <i style="white-space:nowrap">5-11</i></p></div>
+    <div class="er b" style="padding:14px 16px"><h4 style="font-size:26px">2 · Inadequate back-elevator pressure as power is reduced, resulting in altitude loss</h4><p style="font-size:21px;line-height:1.32"><span class="lb fx">Fix</span>Reduce thrust gradually and adjust pitch so the airspeed decreases while altitude is maintained. <i style="white-space:nowrap">5-11</i></p></div>
+    <div class="er b" style="padding:14px 16px"><h4 style="font-size:26px">3 · Excessive back-elevator pressure as power is reduced, resulting in a climb followed by rapid reduction in airspeed</h4><p style="font-size:21px;line-height:1.32"><span class="lb fx">Fix</span>Slow smoothly without altitude change; avoid abrupt or rough control movements. <i style="white-space:nowrap">5-10, 5-11</i></p></div>
+    <div class="er b" style="padding:14px 16px"><h4 style="font-size:26px">4 · Insufficient right rudder to compensate for left yaw</h4><p style="font-size:21px;line-height:1.32"><span class="lb cz">Cause</span>Torque, slipstream effect and P-factor may produce a strong left yaw. <i style="white-space:nowrap">5-11</i></p><p style="font-size:21px;line-height:1.32"><span class="lb fx">Fix</span>Right rudder to stay coordinated: more near the 1G stall and at high power. <i style="white-space:nowrap">5-11</i></p></div>
+    <div class="er b" style="padding:14px 16px"><h4 style="font-size:26px">5 · Fixation on the flight instruments</h4><p style="font-size:21px;line-height:1.32"><span class="lb fx">Fix</span>Maintain awareness of outside references and continually cross-check the instruments. <i style="white-space:nowrap">5-11</i></p></div>
+    <div class="er b" style="padding:14px 16px"><h4 style="font-size:26px">6 · Failure to anticipate changes in AOA as flaps are extended or retracted</h4><p style="font-size:21px;line-height:1.32"><span class="lb fx">Fix</span>Hold heading and altitude through configuration changes; anticipate the AOA change as flaps retract. Never raise flaps abruptly. <i style="white-space:nowrap">5-10, 5-11</i></p></div>
+    <div class="er b" style="padding:14px 16px"><h4 style="font-size:26px">7 · Inadequate power management</h4><p style="font-size:21px;line-height:1.32"><span class="lb fx">Fix</span>Add power near the target speed and in turns to hold altitude; below L/D<sub>MAX</sub> expect large power inputs. <i style="white-space:nowrap">5-10, 5-11</i></p></div>
+    <div class="er b" style="padding:14px 16px"><h4 style="font-size:26px">8 · Inability to adequately divide attention between airplane control and orientation</h4><p style="font-size:21px;line-height:1.32"><span class="lb fx">Fix</span>Practice dividing attention between control and other demands; keep outside references and the instrument cross-check. <i style="white-space:nowrap">5-9, 5-11</i></p></div>
+    <div class="er b" style="padding:14px 16px"><h4 style="font-size:26px">9 · Failure to properly trim the airplane</h4><p style="font-size:21px;line-height:1.32"><span class="lb fx">Fix</span>Trim for the changing control pressures (cruise trim leaves strong aft pressure); adjust trim on exit. <i style="white-space:nowrap">5-11</i></p></div>
+    <div class="er b" style="padding:14px 16px"><h4 style="font-size:26px">10 · Failure to respond to a stall warning</h4><p style="font-size:21px;line-height:1.32"><span class="lb fx">Fix</span>React to and correct any stall indication; the most important action is to reduce the AOA. <i style="white-space:nowrap">5-9, 5-15</i></p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 5-12 (error list) · fixes and the card-4 cause: AFH pp. 5-9, 5-10, 5-11, 5-15 (page on each card)</div>
+  <aside class="notes"><p>These are all ten items of the AFH 5-12 list, in order and in the AFH's own wording. Each fix is taken from the AFH slow-flight and stall text; the page is on the card. Only error 4 has a cause stated in the AFH (p. 5-11: torque, slipstream effect and P-factor may produce a strong left yaw), so only that card shows a cause.</p><p>Fix sources, AFH: 1, clear the area before beginning (5-11). 2, gradually reduce thrust and adjust the pitch to allow the airspeed to decrease while maintaining altitude (5-11). 3, slow smoothly and promptly without changes in altitude (5-10); abrupt or rough control movements may result in a stall (5-11). 4, right rudder to maintain coordinated flight; the closer to the 1G stall, the more right rudder; counter the increased yaw at high power (5-11). 5, maintain awareness of outside references and continually cross-check the instruments (5-11). 6, configuration changes while maintaining heading and altitude (5-10); anticipate AOA changes as gear and flaps retract; abruptly raising the flaps can cause a stall (5-11). 7, additional power needed near the target speed and in turns (5-11); below L/DMAX large power inputs or a reduction in AOA are required to prevent deceleration (5-10). 8, slow flight practice teaches dividing attention between aircraft control and other demands (5-9); outside references plus instrument cross-check (5-11). 9, trim to compensate for changes in control pressures; cruise trim leaves strong aft pressure and makes precise control difficult; adjust trim on exit (5-11). 10, react to and correct for any stall indication (5-9); the most important action for an impending stall is to reduce the AOA (5-15); impending-stall recovery: reduce AOA, level the wings, coordinate, then power as needed (5-17).</p><p>For the CFI (AI.X.A.K3, S6): name the error, demonstrate the AFH fix, and let the student fly it again.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

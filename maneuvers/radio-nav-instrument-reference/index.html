@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radio Communications, Navigation Systems/Facilities, and Radar Services · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Radio Communications, Navigation Systems/Facilities, and Radar Services","codes":["PA.VIII.F"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"PA.VIII.F":["K1","K2","K3","R1","R2","S1","S2"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Basic instrument maneuvers</span>Private Pilot · Area VIII · Task F</div>
+  <h1 class="b" style="margin-top:26px;font-size:118px">Radios, Nav &amp;<br>Radar Services</h1>
+  <div class="sub b">By instruments only: tune, identify, talk to ATC, follow a course, and keep the airplane under control</div>
+  <div class="codes b"><span><b>PA.VIII.F</b> Private ACS-6C</span><span><b>K1–K3 · R1–R2 · S1–S2</b></span></div>
+  <div style="position:absolute;right:110px;top:190px;width:760px;height:720px">
+    <svg class="dw" viewBox="0 0 800 760">
+      <circle cx="500" cy="180" r="130" class="ghost"/>
+      <g stroke="rgba(255,255,255,.28)" stroke-width="2">
+        <line x1="500" y1="40" x2="500" y2="62"/><line x1="640" y1="180" x2="618" y2="180"/><line x1="360" y1="180" x2="382" y2="180"/><line x1="500" y1="320" x2="500" y2="298"/>
+      </g>
+      <path class="ghost" d="M500 740V200"/>
+      <path d="M484 171l16-10 16 10v18l-16 10-16-10z" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><circle cx="500" cy="180" r="4" fill="#2ad8f0"/>
+      <text class="lbl b" x="530" y="150" data-d=".6" style="fill:#2ad8f0">VOR</text>
+      <text class="lbl b" x="520" y="700" data-d="1" style="fill:rgba(255,255,255,.55)">180° RADIAL</text>
+      <path id="hero" class="path draw" data-dur="3" d="M120 720L360 480Q500 340 500 260L500 200"/>
+      <text class="lbl b" x="120" y="560" data-d="1.4" style="fill:#ff4fd8">INTERCEPT</text>
+      <text class="lbl b" x="520" y="400" data-d="1.8" style="fill:#3fe08f">TRACK INBOUND · 360° TO</text>
+      <g class="b" data-d="2.2"><path d="M560 170q40-26 0-52M584 186q66-42 0-84" fill="none" stroke="#ffb21f" stroke-width="3"/><text class="lbl" x="640" y="120" style="fill:#ffb21f">· — · ·  ID</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#hero" data-dur="7" data-scale="1.5" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers Private Pilot task PA.VIII.F, Radio Communications, Navigation Systems/Facilities, and Radar Services, flown solely by reference to instruments in the Piper Pilot 100i (G3X Touch, GNC 255A Nav/Com, GNX 375 GPS/transponder).</p><p>The Paragon Standards Manual P100i V1.6 has no page for this exact task. We use its Navigation Systems and Radar Services page (pp. 186–187), its Intercepting and Tracking page (pp. 233–234) and its Instrument Flight Deck Check (p. 198). Airplane facts come from the PA-28-181 POH VB-2960.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Six legs: why, talk, ATC, navigate, fly it, standards</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 600">
+      <path id="route" class="path draw" data-dur="2.6" d="M60 470C220 470 220 160 380 160S540 430 700 430 860 140 1020 140 1180 410 1340 410 1500 170 1640 170"/>
+      <g class="b" data-d=".3"><circle cx="60" cy="470" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="540">1 · Why</text><text class="lbl" x="20" y="572">objective · IMC</text></g>
+      <g class="b" data-d=".6"><circle cx="380" cy="160" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="290" y="100">2 · Radios</text><text class="lbl" x="290" y="66">K1 · tune · call · comply</text></g>
+      <g class="b" data-d=".9"><circle cx="700" cy="430" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="610" y="500">3 · ATC &amp; radar</text><text class="lbl" x="610" y="532">K3 · facilities · services</text></g>
+      <g class="b" data-d="1.2"><circle cx="1020" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="920" y="82">4 · Navigation</text><text class="lbl" x="920" y="48">K2 · VOR · GPS · displays</text></g>
+      <g class="b" data-d="1.5"><circle cx="1340" cy="410" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1230" y="480">5 · P100i procedure</text><text class="lbl" x="1230" y="512">Paragon tune · intercept · track</text></g>
+      <g class="b" data-d="1.8"><circle cx="1640" cy="170" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1420" y="110">6 · Standards</text><text class="lbl" x="1330" y="76">skills · risks · resources</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS-6C p. 50</span>Objective · PA.VIII.F</div>
+  <h2 class="b sm">Use radios, navigation and ATC radar while flying only by instruments</h2>
+  <div class="row">
+    <div class="col">
+      <p class="lead b">“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with radio communications, navigation systems/facilities, and radar services available for use during flight solely by reference to instruments.”</p>
+      <div class="grid g3">
+        <div class="card b"><h3 class="cy">Knowledge</h3><p style="font-size:21px;line-height:1.3"><b>K1</b> Operating communications equipment, including identifying and selecting radio frequencies, requesting and following ATC instructions.<br><b>K2</b> Operating navigation equipment, including functions and displays, and following bearings, radials, or courses.<br><b>K3</b> Air traffic control facilities and services.</p></div>
+        <div class="card b"><h3 class="am">Risk</h3><p style="font-size:21px;line-height:1.3"><b>R1</b> When to seek assistance or declare an emergency in a deteriorating situation.<br><b>R2</b> Using available resources (e.g., automation, ATC, and flight deck planning aids).</p></div>
+        <div class="card b"><h3 class="gr">Skills</h3><p style="font-size:21px;line-height:1.3"><b>S1</b> Maintain airplane control while selecting proper communications frequencies, identifying the appropriate facility, and managing navigation equipment.<br><b>S2</b> Comply with ATC instructions.<br><span class="dim">S3 [Archived]</span></p></div>
+      </div>
+    </div>
+    <div class="col w40">
+      <div class="stats"><div class="stat b"><div class="v">≈<span class="count" data-to="10">0</span><small>min</small></div><div class="k">Until loss of control</div><div class="s2">untrained or rusty pilot, instruments only (AFH accident statistics)</div></div></div>
+      <div class="call faa b"><span class="lbl">AFH 18-17</span>The main goal “is not precision instrument flying; rather, it is to help the VFR pilot keep the airplane under adequate control until suitable visual references are regained.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 50 (PA.VIII.F) · AFH FAA-H-8083-3C p. 18-17</div>
+  <aside class="notes"><p>The ACS references for this task are FAA-H-8083-2, -3 (AFH), -15 (IFH) and -25 (PHAK). This Private task gives no numeric tolerance: the examiner watches control while you work the radios and whether you comply with ATC.</p><p>AFH: accident statistics show that a pilot not trained in attitude instrument flying, or whose skills have eroded, loses control in about 10 minutes once forced to rely solely on instruments.</p></aside>
+</section>
+
+<!-- 4 WHY -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 18-17</span>Why it matters · inadvertent IMC</div>
+  <h2 class="b">Inside a cloud, a VFR pilot has three jobs, in this order</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <rect x="0" y="470" width="900" height="90" class="ground"/>
+        <g fill="rgba(160,180,210,.16)" stroke="rgba(200,215,235,.35)" stroke-width="2">
+          <path d="M330 300c-40 0-60-40-30-70c-10-50 60-80 100-50c20-50 110-50 130 0c40-30 120-10 110 50c50 10 50 80 0 80H330z"/>
+        </g>
+        <path id="imc" class="ghost" d="M40 290H860"/>
+        <path class="path draw" data-dur="2.4" d="M40 290H860"/>
+        <g class="b" data-d=".4"><text class="lbl-lg" x="300" y="60" style="fill:#ff4d5e">1 · RECOGNIZE</text><text class="lbl" x="300" y="90">no horizon = IMC, an emergency</text></g>
+        <g class="b" data-d="1"><text class="lbl-lg" x="60" y="380" style="fill:#2ad8f0">2 · CONTROL</text><text class="lbl" x="60" y="410">wings level on the attitude indicator</text></g>
+        <path d="M770 470v-60l-22 60m22-60l22 60" stroke="#8aa0bf" stroke-width="4" fill="none"/><rect x="752" y="390" width="36" height="20" rx="4" fill="#8aa0bf"/>
+        <g class="b" data-d="1.6"><path d="M740 360q-40-40 0-80M712 380q-70-60 0-120" fill="none" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="640" y="140" style="fill:#3fe08f">3 · GET HELP</text><text class="lbl" x="640" y="170">ATC radar, vectors</text></g>
+        <use href="#ac-side" class="fly acft" data-path="#imc" data-dur="7" data-scale="1.6" data-side data-loop data-ease="none"/>
+      </svg>
+    </div>
+    <div class="col">
+      <ol class="b">
+        <li class="step"><b>Recognize and accept</b> the seriousness of the situation and the need for immediate action.</li>
+        <li class="step"><b>Maintain control</b> of the airplane: trust the flight instruments.</li>
+        <li class="step"><b>Obtain assistance</b> to get the airplane safely on the ground.</li>
+      </ol>
+      <div class="call faa b"><span class="lbl">AFH 18-17</span>If the pilot cannot hold attitude by the natural horizon, the condition is IMC “regardless of the circumstances or the prevailing weather conditions” and should be accepted as a genuine emergency.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 18-17, 18-18 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>This is why the radios and nav equipment are part of the instrument tasks: job 3 (assistance) uses them, but only after job 2 (control). Every radio action in this lesson sits inside a scan that keeps returning to the attitude indicator.</p></aside>
+</section>
+
+<!-- 5 SECTION RADIOS -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">K1 · S1 · S2</span>Communications equipment</div>
+  <h2 class="b" style="font-size:100px">Tune it, call it,<br>do what ATC says</h2>
+</section>
+
+<!-- 6 EQUIPMENT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1</span>Communications equipment</div>
+  <h2 class="b sm">Two VHF com radios, one audio panel, and the G3X to control them</h2>
+  <figure class="fig b" style="flex:0 0 auto"><div class="im" style="padding:10px"><img src="img/ifh-2-2.webp" alt="FAA photo of a typical audio panel with COM1, COM2, NAV1, NAV2, marker beacon and intercom controls" style="max-height:170px"></div>
+    <figcaption><b>Figure 2-2.</b> Audio panel. IFH FAA-H-8083-15B p. 2-2</figcaption></figure>
+  <div class="row" style="margin-top:22px">
+    <div class="col">
+      <ul class="b">
+        <li class="b">ATC frequencies: VHF <b class="cy">118.000–136.975 MHz</b>; radios with <b>25 kHz spacing</b> are needed for full use of the system.</li>
+        <li class="b">The <b>audio panel</b> selects what you hear and which radio transmits. Switching the transmitter between COM1 and COM2 changes both transmit and receive.</li>
+        <li class="b">A <b>headset with boom mic</b> is recommended; mic close to the lips.</li>
+      </ul>
+    </div>
+    <div class="col w45">
+      <div class="call poh b" style="font-size:22px;line-height:1.35"><span class="lbl">POH 2-8, 7-9, 7-25</span>“GNC … VHF Nav/Com Radio” · “GTR … VHF Com Radio”. “The GMA 245R Audio Panel provides audio selector functions … for onscreen control on the G3X Touch display. The GMA 245R is installed remotely behind the instrument panel.” “Along the top of the PFD are displays of Com and Nav frequencies …”</div>
+      <div class="call tip b"><span class="lbl">IFH 2-2</span>If ATC assigns a frequency you cannot select, ask for an alternative frequency.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 2-2, 2-3 · POH VB-2960 §2.25 (p. 2-8), §7.15 (pp. 7-8, 7-9), pp. 7-25, 7-26</div>
+  <aside class="notes"><p>The P100i's audio panel has no knobs on the panel: the GMA 245R is installed behind the instrument panel and is controlled from the Audio box on the G3X. Show the student the Audio/Intercom page on the ground before the flight (Paragon diagram, p. 187).</p><p>IFH: you monitor one frequency while transmitting on another, for example listening to ATIS on one receiver while talking with ATC on the other.</p></aside>
+</section>
+
+<!-- 7 SELECTING FREQUENCIES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · S1</span>Identifying and selecting frequencies</div>
+  <h2 class="b sm">Find it, preset it in standby, flip it, then listen before you talk</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 520">
+        <rect x="20" y="60" width="780" height="240" rx="18" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <rect x="60" y="100" width="700" height="140" rx="8" fill="#03060c" stroke="#1c2a44" stroke-width="2"/>
+        <text class="lbl" x="90" y="130" style="fill:#3fe08f">ACTIVE (COM)</text><text class="lbl" x="470" y="130" style="fill:#2ad8f0">STANDBY</text>
+        <g style="font:700 58px 'B612 Mono',monospace">
+          <g><text x="90" y="205" style="fill:#3fe08f;font-size:58px">134.500</text><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.5;.95;1" dur="6s" repeatCount="indefinite"/></g>
+          <g opacity="0"><text x="90" y="205" style="fill:#3fe08f;font-size:58px">134.575</text><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.45;.5;.95;1" dur="6s" repeatCount="indefinite"/></g>
+          <g><text x="470" y="205" style="fill:#2ad8f0;font-size:58px">134.575</text><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.5;.95;1" dur="6s" repeatCount="indefinite"/></g>
+          <g opacity="0"><text x="470" y="205" style="fill:#2ad8f0;font-size:58px">134.500</text><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.45;.5;.95;1" dur="6s" repeatCount="indefinite"/></g>
+        </g>
+        <rect x="372" y="160" width="76" height="44" rx="8" fill="#1c2a44" stroke="#ffb21f" stroke-width="3"><animate attributeName="stroke-width" values="3;3;9;3;3" keyTimes="0;.42;.47;.52;1" dur="6s" repeatCount="indefinite"/></rect>
+        <text x="410" y="190" text-anchor="middle" style="fill:#ffb21f;font-size:24px">⇄</text>
+        <g class="b" data-d=".6"><text class="lbl" x="40" y="350" style="fill:#ffb21f">1  FIND: chart / Chart Supplement</text></g>
+        <g class="b" data-d=".9"><text class="lbl" x="40" y="390" style="fill:#2ad8f0">2  PRESET: outer/inner tune knob</text></g>
+        <g class="b" data-d="1.2"><text class="lbl" x="40" y="430" style="fill:#ffb21f">3  FLIP: frequency transfer key</text></g>
+        <g class="b" data-d="1.5"><text class="lbl" x="40" y="470" style="fill:#3fe08f">4  LISTEN, then call</text></g>
+        <text class="lbl" x="560" y="40" style="fill:rgba(255,255,255,.4)">example frequencies</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Where to find it:</b> the Chart Supplement (formerly A/FD) and the sectional chart legend list facility frequencies.</li>
+        <li class="b"><b>MON key</b> (GNC 255A): listen to the standby frequency while still hearing the active one.</li>
+        <li class="b"><b>New facility:</b> set the frequency ATC gives you, listen, then make an initial call (AIM 4-2-3).</li>
+        <li class="b"><b>Changed frequency?</b> Pause, listen, make sure it is clear (AIM 4-2-2).</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">Under the hood · S1</span>Every knob turn is a moment away from the attitude indicator. Preset frequencies on the ground and use short glances in flight.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 2-2, 2-4 (frequencies example 134.500, 134.575) · PHAK FAA-H-8083-25C p. 14-26 · POH VB-2960 p. 7-27 · Paragon P100i V1.6 p. 187 (GNC 255 diagram) · AIM 4-2-2, 4-2-3 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>On the GNC 255A (POH 7-27): the tune knob has an outer and inner knob; the MON key monitors standby while still listening to active; C/N selects Com or Nav mode; ENT saves standby frequencies. Paragon's diagram labels the flip-flop key “Frequency Transfer (FLIP/FLOP) Key”.</p><p>The IFH notes FSS may also be reached with duplex: transmit on 122.1 MHz on the com radio and receive on a VOR frequency on the nav radio.</p></aside>
+</section>
+
+<!-- 8 SIGHT PICTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag gr">S1 · S2</span>Control first, radio second</div>
+  <h2 class="b sm">Keep the attitude indicator the center of every scan, even mid-call</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="0,0;0,0;0,-10;0,-10;0,0;0,0" data-caps="TRIMMED · WINGS LEVEL|GLANCE: TUNE · BACK TO AI|ATC TURN · BANK ≤ 10°|HOLD · CROSSCHECK HEADING|ROLL OUT ON HEADING|READ BACK · STAY LEVEL" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 6-11 · selected radial cross-check</span>The pilot spends 80 to 90 percent of flight time looking at the attitude indicator, taking only quick glances at the other instruments; the eyes move by way of the attitude indicator.</div>
+      <ul class="b">
+        <li class="b"><b>Trim</b> for hands-off level flight at cruise speed, then fly with <b>fingertip</b> pressure.</li>
+        <li class="b">Pitch changes: <b>no more than one bar width</b>. Turns: <b>no more than 10° of bank</b>.</li>
+        <li class="b">Descents: power reduced in <b>100 RPM</b> steps, never more than <b>500 fpm</b>.</li>
+        <li class="b">Use any aid: <b>autopilot or wing leveler</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 6-11 · AFH FAA-H-8083-3C pp. 18-18 to 18-20 · animated attitude indicator by Savary Lesson Plans (sequence illustrative)</div>
+  <aside class="notes"><p>This is S1 in practice: “Maintain airplane control while selecting proper communications frequencies, identifying the appropriate facility, and managing navigation equipment.” Teach the rhythm: look at the AI, one short action on the radio, back to the AI.</p><p>AFH 18-19: turns are the most dangerous maneuver for the untrained instrument pilot (over-control into a steep bank, graveyard spiral). Use the smallest practical bank, never more than 10°.</p></aside>
+</section>
+
+<!-- 9 MAKING THE CALL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AIM 4-2-2 · 4-2-3</span>K1 · requesting ATC services</div>
+  <h2 class="b sm">Think, listen, then key: who you call, who you are, what you want</h2>
+  <div class="row" style="flex:0 0 auto">
+    <div class="col">
+      <div class="card b"><h3 class="cy">Radio technique · AIM 4-2-2</h3>
+        <ul class="b" style="font-size:26px">
+          <li class="b"><b>Listen</b> before you transmit.</li>
+          <li class="b"><b>Think</b> before keying the transmitter; jot down a long message.</li>
+          <li class="b">Mic close to the lips; slight pause after pressing the button.</li>
+          <li class="b">After releasing, <b>wait a few seconds</b> before calling again.</li>
+          <li class="b">No sound at all? Check volume, frequency and a <b>stuck mike</b>.</li>
+        </ul></div>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Name of the facility</b> being called.</div>
+        <div class="step"><b>Full aircraft identification.</b></div>
+        <div class="step">On the airport surface: <b>your position</b>.</div>
+        <div class="step"><b>Type of message</b> or your request if short.</div>
+      </div>
+      <div class="call b"><span class="lbl">AIM example</span>“Miami Center, Baron Five Six Three Hotel, request V-F-R traffic advisories.”</div>
+    </div>
+  </div>
+  <div class="draw-box" style="flex:0 0 230px;margin-top:10px">
+    <svg class="dw" viewBox="0 0 1700 240">
+      <line x1="40" y1="120" x2="1660" y2="120" stroke="rgba(255,255,255,.18)" stroke-width="2"/>
+      <path class="draw" data-dur=".8" d="M40 120H420" stroke="#2ad8f0" stroke-width="4" fill="none"/>
+      <path class="draw" data-d=".8" data-dur=".5" d="M420 120H620" stroke="#ffb21f" stroke-width="4" fill="none"/>
+      <path class="draw" data-d="1.3" data-dur="1.6" d="M620 120L640 102L656 150L672 84L688 154L704 96L720 144L736 86L752 156L768 91L784 138L800 90L816 156L832 87L848 144L864 95L880 154L896 84L912 149L928 101L944 150L960 84L976 153L992 97L1008 145L1024 86L1040 156L1056 91L1072 139L1088 90L1104 156L1120 87L1136 143L1152 95L1180 120" stroke="#3fe08f" stroke-width="4" fill="none"/>
+      <path class="draw" data-d="2.9" data-dur=".8" d="M1180 120H1660" stroke="#2ad8f0" stroke-width="4" fill="none" stroke-dasharray="10 10" data-keepdash/>
+      <g class="b" data-d=".2"><text class="lbl-lg" x="40" y="70" style="fill:#2ad8f0">1 · LISTEN</text><text class="lbl" x="40" y="180">frequency clear?</text></g>
+      <g class="b" data-d=".8"><text class="lbl-lg" x="430" y="70" style="fill:#ffb21f">2 · KEY</text><text class="lbl" x="430" y="180">slight pause</text></g>
+      <g class="b" data-d="1.3"><text class="lbl-lg" x="760" y="40" style="fill:#3fe08f">3 · CALL</text><text class="lbl" x="660" y="210">facility · ident · request</text></g>
+      <g class="b" data-d="2.9"><text class="lbl-lg" x="1200" y="70" style="fill:#2ad8f0">4 · RELEASE &amp; WAIT</text><text class="lbl" x="1200" y="180">a few seconds before calling again</text></g>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-2-2 Radio Technique, 4-2-3 Contact Procedures · IFH FAA-H-8083-15B p. 2-4 (phonetic alphabet, Figure 2-5; Pilot/Controller Glossary)</div>
+  <aside class="notes"><p>AIM 4-2-3: if radio reception is reasonably assured, adding your request, position or altitude and “(ATIS) information received” to the initial call reduces frequency congestion. Use discretion: do not overload the controller.</p><p>IFH 2-4: letters and numbers are spoken with the phonetic alphabet; the Pilot/Controller Glossary in the AIM is the best source of terms.</p></aside>
+</section>
+
+<!-- 10 FOLLOWING ATC -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag gr">K1 · S2</span>Following ATC instructions</div>
+  <h2 class="b sm">Read back the numbers, comply, and ask when anything is unclear</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 4-4-7 b · readback</span>Read back the parts of ATC clearances and instructions containing <b>altitude assignments, vectors, or runway assignments</b>, and include your <b>aircraft identification</b> in all readbacks.</div>
+      <ul class="b">
+        <li class="b">Ask for clarification of a clearance or instruction; plain English is fine (IFH 2-4).</li>
+        <li class="b">ATC sounds urgent? Do not rush a maneuver into loss of control; it is reasonable to ask the controller to <b>slow down</b> (AFH 18-21).</li>
+        <li class="b">Radar vectors to a VFR pilot are <b>advisory</b>; responsibility for flying safely stays with the pilot (AIM 6-2-1).</li>
+      </ul>
+    </div>
+    <figure class="fig b r w40"><div class="im"><img src="img/ifh-2-8.webp" alt="FAA diagram of a minimum vectoring altitude chart: sectors around a radar antenna with minimum altitudes from 1,500 to 5,500 feet"></div>
+      <figcaption><b>Figure 2-8.</b> Minimum vectoring altitude (MVA) chart. IFH p. 2-6</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-4-7 b, 6-2-1 a · IFH FAA-H-8083-15B pp. 2-4, 2-6 · AFH FAA-H-8083-3C p. 18-21</div>
+  <aside class="notes"><p>IFH 2-6: terminal controllers can assign altitudes lower than published procedural altitudes, called minimum vectoring altitudes. They are displayed at the controller's position, not published to pilots. If an assigned altitude seems too low, query the controller before descending.</p><p>Comply with ATC (S2) does not mean blindly: AIM 6-3-2 b also says do not hesitate to ask questions or clarify instructions you do not understand or cannot comply with.</p></aside>
+</section>
+
+<!-- 11 SECTION ATC -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">K3</span>Air traffic control facilities and services</div>
+  <h2 class="b" style="font-size:100px">Who is on the other<br>end of the radio</h2>
+</section>
+
+<!-- 12 FACILITIES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IFH 2-4 to 2-7</span>K3 · ATC facilities</div>
+  <h2 class="b sm">From clearance delivery to Center: each facility owns a piece of the flight</h2>
+  <div class="draw-box" style="flex:0 0 400px">
+    <svg class="dw" viewBox="0 0 1700 420">
+      <rect x="0" y="360" width="1700" height="60" class="ground"/>
+      <path id="flt" class="ghost" d="M80 350C240 350 300 180 520 175H1180C1400 180 1460 350 1620 350"/>
+      <path class="path draw" data-dur="2.6" d="M80 350C240 350 300 180 520 175H1180C1400 180 1460 350 1620 350"/>
+      <g stroke="rgba(255,255,255,.2)" stroke-width="2" stroke-dasharray="6 8"><line x1="320" y1="20" x2="320" y2="360"/><line x1="660" y1="20" x2="660" y2="360"/><line x1="1040" y1="20" x2="1040" y2="360"/><line x1="1380" y1="20" x2="1380" y2="360"/></g>
+      <g class="b" data-d=".4"><text class="lbl-lg" x="10" y="50" style="fill:#3fe08f">TOWER (ATCT)</text><text class="lbl" x="10" y="82">clearance · ground</text><text class="lbl" x="10" y="110">local · runways</text></g>
+      <g class="b" data-d=".8"><text class="lbl-lg" x="340" y="50" style="fill:#2ad8f0">DEPARTURE</text><text class="lbl" x="340" y="82">TRACON · ≈30 NM</text><text class="lbl" x="340" y="110">≈10,000 ft (varies)</text></g>
+      <g class="b" data-d="1.2"><text class="lbl-lg" x="680" y="50" style="fill:#ffb21f">CENTER (ARTCC)</text><text class="lbl" x="680" y="82">en route · sectors</text><text class="lbl" x="680" y="110">remote sites</text></g>
+      <g class="b" data-d="1.6"><text class="lbl-lg" x="1060" y="50" style="fill:#2ad8f0">APPROACH</text><text class="lbl" x="1060" y="82">TRACON or Center</text></g>
+      <g class="b" data-d="2"><text class="lbl-lg" x="1400" y="50" style="fill:#3fe08f">TOWER</text><text class="lbl" x="1400" y="82">landing · ground</text></g>
+      <g class="b" data-d="2.4"><text class="lbl" x="560" y="290" style="fill:#ff4fd8">FSS: briefings · flight plans · NOTAMs · weather</text></g>
+      <use href="#ac-side" class="fly acft" data-path="#flt" data-dur="8" data-scale="1.5" data-side data-loop/>
+    </svg>
+  </div>
+  <div class="grid g4" style="margin-top:14px">
+    <div class="card b"><h3 class="gr">ATCT</h3><p>Clearance delivery, ground, local. Local owns Class D and the active runways.</p></div>
+    <div class="card b"><h3 class="cy">TRACON</h3><p>Links airport and en route. Called “Approach” unless told otherwise.</p></div>
+    <div class="card b"><h3 class="am">ARTCC</h3><p>Separation en route; also approach control at many airports outside TRACON airspace.</p></div>
+    <div class="card b"><h3 class="mg">FSS</h3><p>Briefings, flight plans, NOTAMs, weather; by radio or 1-800-WX-BRIEF.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 2-4 to 2-7 · drawing by Savary Lesson Plans (profile not to scale)</div>
+  <aside class="notes"><p>IFH 2-6: terminal airspace normally extends 30 NM from the facility with a vertical extent of 10,000 feet, but dimensions vary widely. Each sector has a discrete frequency.</p><p>IFH 2-7: Center airspace is divided into sectors and most of it by altitude into high and low sectors; because Center uses remote transmitter/receiver sites, expect to hear the same controller on different frequencies. Center frequencies are in the back of the Chart Supplement (IFH says A/FD) and on en route charts.</p></aside>
+</section>
+
+<!-- 13 RADAR AND TRANSPONDER -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3</span>Radar and the transponder</div>
+  <h2 class="b sm">Primary radar sees a reflection; the transponder answers with code and altitude</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 560">
+        <rect x="0" y="470" width="760" height="90" class="ground"/>
+        <defs><clipPath id="radclip"><rect x="0" y="0" width="760" height="470"/></clipPath></defs>
+        <g clip-path="url(#radclip)"><circle cx="160" cy="440" r="300" class="ghost"/><circle cx="160" cy="440" r="160" class="ghost"/>
+        <g transform="translate(160 440)"><path d="M0 0L300 0A300 300 0 0 0 290 -78Z" fill="rgba(63,224,143,.18)"><animateTransform attributeName="transform" type="rotate" from="0" to="-360" dur="4.7s" repeatCount="indefinite"/></path></g></g>
+        <path d="M160 470v-40" stroke="#8aa0bf" stroke-width="6"/><rect x="118" y="410" width="84" height="22" rx="6" fill="#8aa0bf"/>
+        <g transform="translate(560 170)"><use href="#ac-side" class="acft" transform="scale(1.6)"/></g>
+        <path class="draw" data-d=".6" d="M190 420L530 190" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="10 10" fill="none" marker-end="url(#arw-cy)" data-keepdash/>
+        <text class="lbl b" data-d=".8" x="200" y="290" style="fill:#2ad8f0">interrogation</text>
+        <path class="draw" data-d="1.4" d="M540 215L215 435" stroke="#3fe08f" stroke-width="4" fill="none" marker-end="url(#arw-gr)"/>
+        <text class="lbl b" data-d="1.6" x="410" y="360" style="fill:#3fe08f">reply: code + Mode C</text>
+        <g class="b" data-d="2"><rect x="470" y="60" width="270" height="70" rx="8" fill="#03060c" stroke="#3fe08f" stroke-width="2"/><text class="lbl" x="490" y="92" style="fill:#3fe08f">N123AB  045  C</text><text class="lbl" x="490" y="120" style="fill:#3fe08f">1200 · VFR</text><text class="lbl" x="470" y="45" style="fill:rgba(255,255,255,.45)">example data block</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Code / action</th><th>Meaning</th></tr>
+        <tr><td class="k mono">1200</td><td>VFR, unless ATC instructs otherwise (altitude reporting on)</td></tr>
+        <tr><td class="k mono">7700</td><td>Emergency (distress or urgency)</td></tr>
+        <tr><td class="k mono">7600</td><td>Two-way radio communications failure</td></tr>
+        <tr><td class="k mono">7500</td><td>Hijack (unlawful interference)</td></tr>
+        <tr><td class="k mono">IDENT</td><td>Only when asked: target intensified on the scope</td></tr>
+      </table>
+      <div class="call poh b" style="font-size:20px;line-height:1.35"><span class="lbl">P100i · GNX 375 (POH 7-25)</span>“… built-in Mode S transponder capable of receiving ADS-B In data (ADS-B and ADS-R) and transmitting ADS-B Out data on 1090 Extended Squitter (1090 MHz). The unit also receives ADS-B In data (ADS-B, ADS-R, TIS-B, and FIS-B) on UAT (978 MHz). The unit is equipped with IDENT capability to initiate the SPI (special position identification) pulse for 18 seconds …”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 2-3 · PHAK FAA-H-8083-25C pp. 14-24, 14-25 (Figure 14-43) · AIM 4-1-20, 6-2-2 · IFH p. 11-9 (7600) · POH VB-2960 p. 7-25 · drawing by Savary Lesson Plans (sweep period 4.7 s = PHAK fastest radar update)</div>
+  <aside class="notes"><p>IFH 2-3: primary returns are energy reflected from the airframe; secondary returns are transponder replies. In ALT, the transponder sends pressure altitude: adjusting the altimeter setting has no effect on the altitude the controller sees. Verbally confirm a code change or ident.</p><p>AIM 4-1-20 e: when changing codes, avoid passing through 7500, 7600 or 7700 (for example 2700 to 7200: go 2200 then 7200, not 7700 then 7200). Never use 7777.</p><p>PHAK 14-24: the fastest radar updates every 4.7 seconds; ADS-B updates position once a second.</p></aside>
+</section>
+
+<!-- 14 RADAR SERVICES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3</span>Radar services for VFR pilots</div>
+  <h2 class="b sm">Flight following: traffic, safety alerts, vectors on request, never a substitute for looking</h2>
+  <div class="row">
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Basic radar service:</b> safety alerts, traffic advisories, limited vectoring when requested, sequencing where established.</li>
+        <li class="b">Traffic is called by the <b>12-hour clock</b> from your <b>track</b>, with distance, direction, type and altitude if known.</li>
+        <li class="b">While receiving advisories: <b>monitor the frequency</b>, report VFR altitude changes, advise before leaving the frequency, then squawk 1200.</li>
+        <li class="b">Terminal services: <b>TRSA</b>, <b>Class C</b> and <b>Class B</b> add separation and sequencing.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">Radar limitations · IFH 9-48</span>Radar may not show aircraft not under ATC control; signals are bent, blocked by heavy clouds, precipitation and terrain; small airplanes give small primary returns.</div>
+    </div>
+    <figure class="fig b r w40"><div class="im"><img src="img/phak-14-44.webp" alt="FAA illustration: two aircraft crabbing into a crosswind; traffic called at 12 o'clock by track is seen by the pilots at 1 o'clock and 10 o'clock"></div>
+      <figcaption><b>Figure 14-44.</b> Traffic advisories. PHAK p. 14-26</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C p. 14-26 · AIM 4-1-15 · IFH FAA-H-8083-15B pp. 2-7 (MSAW), 9-48</div>
+  <aside class="notes"><p>AIM 4-1-15: VFR radar advisory service does not include vectors away from conflicting traffic unless requested. Controllers may be unable to provide the service because of radar limits, traffic volume, workload or frequency congestion.</p><p>IFH 2-7: terminal radar facilities provide Minimum Safe Altitude Warnings: the computer predicts the aircraft position 2 minutes ahead and the controller issues a safety alert if the path meets terrain or an obstruction.</p></aside>
+</section>
+
+<!-- 15 SECTION NAV -->
+<section class="section" data-tr="zoom" data-part="aero">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag">K2</span>Navigation equipment</div>
+  <h2 class="b" style="font-size:100px">Functions, displays,<br>radials and courses</h2>
+</section>
+
+<!-- 16 VOR BASICS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2</span>VOR facility</div>
+  <h2 class="b sm">A VOR sends 360 magnetic radials, but only along the line of sight</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 520">
+        <path d="M0 460Q450 380 900 460V520H0z" class="ground"/>
+        <path d="M520 430l70-130 70 125z" fill="#1d3a2a" stroke="#2a4a33" stroke-width="2"/>
+        <path d="M100 444v-36" stroke="#8aa0bf" stroke-width="6"/><ellipse cx="100" cy="404" rx="34" ry="9" fill="#e6e9ef"/><path d="M100 395l-8-30h16z" fill="#e6e9ef"/>
+        <text class="lbl" x="56" y="500">VOR</text>
+        <path class="draw" data-d=".3" d="M100 380L795 112" stroke="#3fe08f" stroke-width="4" fill="none" marker-end="url(#arw-gr)"/>
+        <path class="draw" data-d=".8" d="M100 390L700 360" stroke="#ff4d5e" stroke-width="4" fill="none" stroke-dasharray="12 10" data-keepdash/>
+        <g transform="translate(842 96)"><use href="#ac-side" class="acft" transform="scale(1.4)"/></g>
+        <g transform="translate(760 360)"><use href="#ac-side" class="acft" transform="scale(1.4)"/></g>
+        <text class="lbl b" data-d="1" x="560" y="250" style="fill:#3fe08f">HIGH: signal received</text>
+        <text class="lbl b" data-d="1.3" x="150" y="425" style="fill:#ff4d5e">LOW, behind terrain:</text><text class="lbl b" data-d="1.3" x="150" y="452" style="fill:#ff4d5e">no signal · flag</text>
+        <g class="b" data-d="1.6"><rect x="110" y="30" width="330" height="110" rx="10" fill="#03060c" stroke="#2a3a58"/><text class="lbl" x="130" y="70">108.0–117.95 MHz</text><text class="lbl" x="130" y="104">≈40–45 mi at 1,000 ft AGL</text><text class="lbl" x="130" y="130" style="fill:rgba(255,255,255,.5)">more with altitude</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Radials</b> are magnetic courses <b>FROM</b> the station, 001 through 360.</li>
+        <li class="b">The VOR gives the same indication <b>whatever the heading</b>: it only shows where you are from the station.</li>
+        <li class="b">Coverage is typically <b>at least 40 miles</b> at normal minimum IFR altitudes; ground station accuracy is generally within <b>1°</b>.</li>
+        <li class="b">The station's monitor shuts off defective equipment; during maintenance the <b>identifier is removed</b>.</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">IFH 9-11</span>“You should listen to the station identifier before relying on the instrument for navigation.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 9-3, 9-8, 9-10, 9-11 · PHAK FAA-H-8083-25C pp. 16-22, 16-23 (Figure 16-28) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>PHAK 16-22: because VOR is VHF, it is line of sight, and range varies in direct proportion to the altitude of the receiver; at 1,000 ft AGL the reception range is about 40 to 45 miles.</p><p>IFH 9-11: VORs use 108.0–117.95 MHz; between 108.0 and 112.0 MHz VORs take even tenths so localizers can use the odd tenths. PHAK 16-23: do not rely on FSS voice on the VOR frequency to identify the station, since FSSs transmit over several VORs.</p></aside>
+</section>
+
+<!-- 17 VOR INDICATOR -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2</span>Functions and displays</div>
+  <h2 class="b sm">OBS, needle, TO/FROM and flag: read the whole instrument</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/ifh-9-12.webp" alt="FAA illustration of a VOR indicator showing the course index, CDI needle, TO and FROM indicators, unreliable signal flag, dots of about 2 degrees, and the OBS knob"></div>
+      <figcaption><b>Figure 9-12.</b> The VOR indicator instrument. IFH p. 9-11</figcaption></figure>
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="cy">OBS</h3><p>Selects the course: turn it until the course is under the index.</p></div>
+        <div class="card b"><h3 class="mg">CDI</h3><p>Centers on the selected radial or its reciprocal. Full deflection = <b>12° or more</b> off; each dot ≈ <b>2°</b>.</p></div>
+        <div class="card b"><h3 class="gr">TO / FROM</h3><p>Whether the selected course, if flown, goes <b>TO or FROM</b> the station. It does <b>not</b> show heading.</p></div>
+        <div class="card b"><h3 class="rd">Flag</h3><p>OFF / NAV flag or blank TO/FROM: signal too weak for reliable indications.</p></div>
+      </div>
+      <div class="call tip b"><span class="lbl">Sensitivity check · IFH 9-16</span>Rotate the OBS to move the needle from center to the last dot: no more than 10° or 12° either side.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 9-11, 9-16 · PHAK FAA-H-8083-25C pp. 16-23, 16-24</div>
+  <aside class="notes"><p>The HSI (on the G3X) combines this display with the heading indicator, which gives a picture of position and direction and lowers workload on intercepts (IFH 9-11). On the HSI the TO/FROM indicator is a triangle: pointing to the head of the course pointer means TO (PHAK 16-24).</p><p>VFR accuracy checks are not required, but the IFR tolerances are a good guide: ±4° on a ground check (VOT or ground checkpoint), ±6° airborne, 4° between two receivers (PHAK 16-23, IFH 9-17). On a VOT (108.0 MHz) the CDI centers at 0° FROM or 180° TO.</p></aside>
+</section>
+
+<!-- 18 ORIENTATION / STATION PASSAGE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2</span>Orientation, reverse sensing, station passage</div>
+  <h2 class="b sm">Center the needle with FROM to find your radial; fly TO courses with TO</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="-400 -320 800 640">
+        <circle r="250" class="ghost"/>
+        <g class="lbl" text-anchor="middle" style="fill:rgba(255,255,255,.55)"><text y="-264">360</text><text x="292" y="8">090</text><text y="286">180</text><text x="-296" y="8">270</text></g>
+        <path d="M0-250V250M-250 0H250" stroke="rgba(255,255,255,.12)" stroke-width="2"/>
+        <path d="M-70-240L0 0L70-240z" fill="rgba(255,178,31,.12)"/>
+        <path d="M-70 240L0 0L70 240z" fill="rgba(255,178,31,.12)"/>
+        <path d="M-16-9l16-10 16 10v18l-16 10-16-10z" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/>
+        <path id="sp" class="path draw" data-dur="2.4" d="M0 300V-300"/>
+        <g class="b" data-d=".4"><text class="lbl" x="20" y="200" style="fill:#2ad8f0">OBS 360 · TO</text><text class="lbl" x="20" y="226" style="fill:#2ad8f0">on 180 radial</text></g>
+        <g class="b" data-d="1.4"><text class="lbl" x="-390" y="-150" style="fill:#ffb21f">needle fluctuates,</text><text class="lbl" x="-390" y="-124" style="fill:#ffb21f">TO flips to FROM</text></g>
+        <g class="b" data-d="2"><text class="lbl" x="20" y="-200" style="fill:#3fe08f">OBS 360 · FROM</text><text class="lbl" x="20" y="-174" style="fill:#3fe08f">on 360 radial</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#sp" data-dur="6" data-scale="1.4" data-loop data-ease="none"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="el b"><span class="c ck">WHERE</span><span class="x"><b>Turn the OBS until FROM shows and the CDI centers:</b> the index reads the radial you are on. The inbound course is its reciprocal.</span></div>
+      <div class="el b"><span class="c ck">TRACK</span><span class="x"><b>To the station:</b> OBS until TO shows, center the CDI, fly the course under the index and follow the needle.</span></div>
+      <div class="el b"><span class="c cr">REVERSE</span><span class="x"><b>OBS set to the reciprocal of your course = reverse sensing:</b> corrections go the wrong way. Set the OBS to agree with the course you fly.</span></div>
+      <div class="el b"><span class="c cs">PASSAGE</span><span class="x"><b>Station passage:</b> rapid or fluctuating needle as you near the station (zone of confusion), then a positive TO→FROM change.</span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 9-11, 9-14, 9-16 · PHAK FAA-H-8083-25C pp. 16-25, 16-26 · Paragon P100i V1.6 p. 187 (completion standard 4) · drawing by Savary Lesson Plans (cone shading illustrative)</div>
+  <aside class="notes"><p>IFH 9-14: the CDI deviates side to side over or near the station because of the zone of confusion above the antenna. A relatively constant needle movement means drifting off course; rapid or fluctuating movement means impending station passage.</p><p>PHAK 16-25: if you pass to one side of the station, the needle deflects toward the station as the indicator changes to FROM. A single VOR gives a radial; a second NAVAID is needed to fix position on that radial (IFH 9-14).</p></aside>
+</section>
+
+<!-- 19 P100i DISPLAYS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">P100i · POH §7</span>K2 · the airplane's navigation equipment</div>
+  <h2 class="b sm">Know the active nav source on the HSI before you follow any needle</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="-430 -300 860 600">
+        <circle r="230" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <g stroke="#cfd8e2" stroke-width="3">
+          <line y1="-230" y2="-205"/><line y1="-230" y2="-205" transform="rotate(30)"/><line y1="-230" y2="-205" transform="rotate(60)"/><line y1="-230" y2="-205" transform="rotate(90)"/><line y1="-230" y2="-205" transform="rotate(120)"/><line y1="-230" y2="-205" transform="rotate(150)"/><line y1="-230" y2="-205" transform="rotate(180)"/><line y1="-230" y2="-205" transform="rotate(210)"/><line y1="-230" y2="-205" transform="rotate(240)"/><line y1="-230" y2="-205" transform="rotate(270)"/><line y1="-230" y2="-205" transform="rotate(300)"/><line y1="-230" y2="-205" transform="rotate(330)"/>
+        </g>
+        <g class="lbl" text-anchor="middle" style="fill:#fff"><text y="-172">N</text><text x="180" y="8">E</text><text y="190">S</text><text x="-180" y="8">W</text></g>
+        <g transform="rotate(30)">
+          <g fill="rgba(255,255,255,.7)"><circle cx="-120" r="7"/><circle cx="-60" r="7"/><circle cx="60" r="7"/><circle cx="120" r="7"/></g>
+          <path d="M0-200V-110M0 110V200" stroke="#ff4fd8" stroke-width="10"/><path d="M0-215l-14 22h28z" fill="#ff4fd8"/>
+          <path d="M0-100V100" stroke="#ff4fd8" stroke-width="10"><animateTransform attributeName="transform" type="translate" values="-110 0;-110 0;-20 0;0 0;0 0;-110 0" keyTimes="0;.15;.55;.7;.95;1" dur="7s" repeatCount="indefinite"/></path>
+          <path d="M0-140l-14 22h28z" fill="#3fe08f"/>
+        </g>
+        <path d="M0-22v40M-26 0h52M-12 26h24" stroke="#ffb21f" stroke-width="6" stroke-linecap="round"/>
+        <g class="b" data-d=".5"><rect x="-425" y="-290" width="185" height="44" rx="6" fill="#03060c" stroke="#3fe08f"/><text class="lbl" x="-410" y="-260" style="fill:#3fe08f">VOR · NAV 1</text></g>
+        <g class="b" data-d=".9"><rect x="275" y="-290" width="150" height="44" rx="6" fill="#03060c" stroke="#ff4fd8"/><text class="lbl" x="291" y="-260" style="fill:#ff4fd8">CRS 030</text></g>
+        <g class="b" data-d="1.3"><rect x="-425" y="246" width="310" height="44" rx="6" fill="#03060c" stroke="#ffb21f"/><text class="lbl" x="-410" y="276" style="fill:#ffb21f">INT · VFR = VFR only</text></g>
+        <text class="lbl b" data-d="1.6" x="230" y="276" style="fill:rgba(255,255,255,.5)">simplified HSI</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b" style="font-size:19px;line-height:1.3"><span class="lbl">GNC 255A Nav/Com · POH 7-26, 7-27</span>“… automatic decoding of the Morse code station identifier for VOR/LOC …” <b>Nav Volume/ID knob</b>: “Press the knob and the Morse code tones will be heard. When Morse code tone is active, “ID” will appear to the left of the active Nav frequency.” <b>OBS key</b>: “… used to see the current OBS setting and graphic CDI.” <b>T/F key</b>: “… used to toggle between the bearing TO or radial FROM the active VOR.”</div>
+      <div class="call poh b" style="font-size:19px;line-height:1.3"><span class="lbl">G3X HSI · POH 2-8, 7-10</span>IFR operations are prohibited if “The G3X internal GPS is used as the primary navigation source.” “Use of the Internal G3X GPS navigation source is indicated by a cyan ‘INT’ and magenta ‘VFR’ annunciation displayed on the HSI.” “If GPS navigation data is invalid or unavailable, a yellow REV and VFR annunciation will appear on the HSI …”</div>
+      <div class="call poh b" style="font-size:19px;line-height:1.3"><span class="lbl">POH 4-20 · note</span>“The navigation source will not automatically change from GPS to a VHF navigation source when intercepting the final approach course of a ILS, LOC, LOC BC, LDA, or SDF approach. The CDI must be changed manually to LOC2 (NAV2 source) prior to conducting the approach and arming the autopilot.”<span style="display:block;margin-top:8px;font-size:20px;color:var(--ink2)">The school calls this radio Nav 1 (GNC 255A).</span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.25 (p. 2-8), §3.5e (pp. 3-28, 3-33), §4.5m (p. 4-20), pp. 7-9, 7-10, 7-25 to 7-27 · drawing by Savary Lesson Plans (simplified HSI, not the G3X screen)</div>
+  <aside class="notes"><p>POH 7-10: if GPS data is invalid, a yellow REV and VFR appear on the HSI: the external navigation source has failed and the system reverted to its internal VFR GPS. A yellow VFR alone means the external GPS gives inadequate CDI scaling for IFR.</p><p>POH 4-20 (approach note): the navigation source will not automatically change from GPS to the VHF source; the CDI must be changed manually to LOC2 (NAV2 source). The POH labels the GNC 255A source Nav 2 / LOC2 (NAV2 source) (POH 2-17, 3-26, 3-28, 4-20); the school calls this same radio “Nav 1” (owner confirmed), so the slides say Nav 1 and the POH callout quotes the POH wording with a school note. Tell students: select <b>Nav 1</b> (the GNC 255A) as the HSI source before you follow a VOR or LOC needle. The same habit applies to every VOR task: check the source annunciation before you trust the needle.</p></aside>
+</section>
+
+<!-- 20 GPS AND DME -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2</span>GPS and DME</div>
+  <h2 class="b sm">GPS ranges on satellites; DME times a reply from the ground station</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 560">
+        <path d="M0 520Q380 440 760 520V560H0z" class="ground"/>
+        <g fill="#2ad8f0"><rect x="70" y="40" width="40" height="22" rx="4"/><rect x="290" y="20" width="40" height="22" rx="4"/><rect x="510" y="40" width="40" height="22" rx="4"/><rect x="680" y="140" width="40" height="22" rx="4"/></g>
+        <g transform="translate(380 330)"><use href="#ac-top" class="acft" transform="scale(1.6)"/></g>
+        <g stroke="#2ad8f0" stroke-width="3" fill="none" stroke-dasharray="10 8">
+          <path class="draw" data-d=".2" d="M90 62L372 318" data-keepdash/><path class="draw" data-d=".5" d="M310 42L378 310" data-keepdash/><path class="draw" data-d=".8" d="M530 62L388 312" data-keepdash/><path class="draw" data-d="1.1" d="M700 162L400 326" data-keepdash/>
+        </g>
+        <text class="lbl b" data-d="1.4" x="20" y="200" style="fill:#2ad8f0">4 satellites =</text><text class="lbl b" data-d="1.4" x="20" y="228" style="fill:#2ad8f0">3-D position</text>
+        <path d="M150 500v-30" stroke="#8aa0bf" stroke-width="6"/><rect x="128" y="458" width="44" height="14" rx="3" fill="#8aa0bf"/>
+        <path class="draw" data-d="1.8" d="M170 462L360 352" stroke="#ffb21f" stroke-width="4" fill="none" marker-end="url(#arw-am)"/>
+        <path class="draw" data-d="2.3" d="M368 368L178 478" stroke="#3fe08f" stroke-width="4" fill="none" marker-end="url(#arw-gr)"/>
+        <text class="lbl b" data-d="2.4" x="430" y="415" style="fill:#ffb21f">DME: interrogate → reply</text>
+        <text class="lbl b" data-d="2.6" x="430" y="443" style="fill:#3fe08f">elapsed time = distance</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card b"><h3 class="cy">GPS · IFH 9-25, 9-26</h3><p>Receiver needs <b>at least 4 satellites</b> for a 3-D position. <b>RAIM</b> needs 5 (or 4 + baro-aiding) to detect a bad signal. Unaffected by weather. VFR and hand-held GPS units are not authorized for IFR navigation.</p></div>
+      <div class="card b"><h3 class="am">DME · IFH 9-3, 9-17</h3><p>UHF <b>962–1213 MHz</b>, distance in NM. Groundspeed is accurate only flying <b>directly to or from</b> the station. Flying over the horizon, DME usually stops first. DME ID ≈ once per 3–4 VOR IDs.</p></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 9-3, 9-17, 9-25, 9-26 · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>IFH 9-17: if you hear only one identifier about every 30 seconds, the DME is working but the associated VOR or LOC is not. Some DMEs correct for slant-range error.</p><p>A GPS receiver computes distance and bearing to a waypoint and groundspeed from its position and database (IFH 9-26); the GNC 255A T/F page also shows distance/speed/time to the active navigation facility (POH 7-27).</p></aside>
+</section>
+
+<!-- 21 SIGNAL PROBLEMS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag rd">K2 · Paragon CS 5</span>Signal loss and interference</div>
+  <h2 class="b sm">Recognize a bad signal before it leads you off course</h2>
+  <div class="row">
+    <div class="col w60">
+      <div class="grid g2">
+        <div class="card b"><h3 class="rd">Signal lost</h3><p>Flag appears, TO/FROM blank, Morse ID stops. Too far, too low, or station out of service.</p></div>
+        <div class="card b"><h3 class="am">Propeller modulation</h3><p>Some RPM settings make the CDI swing <b>up to ±6°</b>; a slight RPM change usually smooths it.</p></div>
+        <div class="card b"><h3 class="am">Transmitting on the Nav/Com</h3><p>A voice transmission can make TO/FROM fluctuate like station passage. Do not use a VOR reading taken while transmitting.</p></div>
+        <div class="card b"><h3 class="mg">Precipitation static</h3><p>Loss of VHF com, erroneous compass, squeal or motorboat sound on audio, loss of all avionics.</p></div>
+      </div>
+      <div class="call poh b" style="font-size:20px;line-height:1.3"><span class="lbl">POH 3-33 · Loss of navigation data</span>“Navigation … Use alternate source of navigation (ILS, LOC, VOR, GPS (External)).” “If no alternate navigation sources are available and an amber “REV and VFR” or “VFR” only is displayed on the HSI: Navigation … Use the CDI for course information only as needed to exit IFR conditions. (G3X is using Internal GPS)”</div>
+    </div>
+    <div class="draw-box">
+      <svg class="dw" viewBox="-260 -260 520 560">
+        <circle r="230" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <g fill="rgba(255,255,255,.75)"><circle cx="-150" r="7"/><circle cx="-120" r="7"/><circle cx="-90" r="7"/><circle cx="-60" r="7"/><circle cx="-30" r="7"/><circle cx="30" r="7"/><circle cx="60" r="7"/><circle cx="90" r="7"/><circle cx="120" r="7"/><circle cx="150" r="7"/></g>
+        <circle r="14" fill="none" stroke="#fff" stroke-width="4"/>
+        <line y1="-190" y2="190" stroke="#ffd23f" stroke-width="9"><animateTransform attributeName="transform" type="translate" values="0 0;-90 0;90 0;-90 0;90 0;0 0;0 0" keyTimes="0;.12;.26;.4;.54;.66;1" dur="6s" repeatCount="indefinite"/></line>
+        <rect x="70" y="-150" width="34" height="80" fill="#ff4d5e"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.7;.72;.95;1" dur="6s" repeatCount="indefinite"/></rect>
+        <text x="77" y="-122" style="fill:#fff;font-size:18px">N</text><text x="78" y="-100" style="fill:#fff;font-size:18px">A</text><text x="78" y="-78" style="fill:#fff;font-size:18px">V</text>
+        <path d="M-90 215v30M90 215v30" stroke="#ffb21f" stroke-width="3"/>
+        <text class="lbl" x="-200" y="275" style="fill:#ffb21f">swing up to ±6° (IFH)</text>
+        <text class="lbl" x="-150" y="-240" style="fill:rgba(255,255,255,.5)">CDI · each dot ≈ 2°</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 9-3, 9-11, 9-16 · PHAK FAA-H-8083-25C p. 16-23 · Paragon P100i V1.6 p. 187 · POH VB-2960 §3.5e, p. 3-33 · drawing by Savary Lesson Plans (needle swing, then flag: two separate problems shown in turn)</div>
+  <aside class="notes"><p>Paragon completion standard 5 (Navigation Systems and Radar Services): “Recognize signal loss or interference and take appropriate action, if appropriate.” Action: crosscheck another source (GPS, second NAVAID, ATC), tell ATC if you are receiving services.</p><p>IFH 9-16: at a few stations, usually in mountainous terrain, a brief needle oscillation can look like “approaching station”; use the TO/FROM indicator to determine positive station passage.</p></aside>
+</section>
+
+<!-- 22 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">05</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Standard procedure</div>
+  <h2 class="b" style="font-size:100px">Tune, identify,<br>intercept, track</h2>
+</section>
+
+<!-- 23 TUNE / IDENTIFY / SET -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–3</span>Before the intercept · S1</div>
+  <h2 class="b sm">Tune and identify, find where you are, then set the OBS</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Tune and identify</b> the VOR/VORTAC to be used.<span class="co">PARAGON STEP 1 · DIAGRAM P. 187</span></div>
+      <div class="step"><b>Determine position and distance</b> from the facility using all available equipment.<span class="co">PARAGON STEP 2 · ACS K2 · R2</span></div>
+      <div class="step"><b>Set the OBS</b> to the inbound/outbound course: 180°R outbound → set <b class="cy">180° FROM</b>; 180°R inbound → set <b class="cy">360° TO</b>.<span class="co">PARAGON STEP 3 · NO REVERSE SENSING</span></div>
+    </div>
+    <div class="col w45">
+      <div class="call pf b"><span class="lbl">Paragon diagram · p. 187</span>Tune, identify and monitor using the GNC 255 “OBS” mode or the G3X Audio page (select the NAV radio audio).</div>
+      <div class="call pf b"><span class="lbl">Paragon · before taxi (p. 198)</span>Set Nav 1 to the appropriate frequency (VOR, LOC). Identify and verify indications if applicable.</div>
+      <div class="call warn b"><span class="lbl">No exact Paragon page</span>Paragon has no procedure titled for PA.VIII.F. We use its Navigation Systems and Radar Services page, written for VFR/IFR conditions.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6, Navigation Systems and Radar Services, steps 1–3 and diagram (pp. 186–187) · Instrument Flight Deck Check Task B (p. 198)</div>
+  <aside class="notes"><p>Say it out loud while the student does it: “Tuned 1-1-x point x, identified by Morse, ID matches the chart, OBS set 360 TO, needle alive, no flag.” The identifier check is the first error on the IFH list (careless tuning and identification).</p><p>Do steps 1 and 3 in small pieces with the attitude indicator between them (S1).</p></aside>
+</section>
+
+<!-- 24 INTERCEPT -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 4–8</span>Intercept · S1</div>
+  <h2 class="b sm">Pick an angle, turn the short way, lead the turn onto course</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 3">
+      <div class="step"><b>Initial intercept angle:</b> consider distance from the facility, distance to the new course, and wind.</div>
+      <div class="step"><b>Intercept heading</b> = course ± angle, toward the needle. Example: 180°R outbound, CDI right, 30° → <b class="cy">210°</b>.</div>
+      <div class="step">Turn the <b>direction closest</b> to the intercept heading; hold it.</div>
+      <div class="step"><b>Check progress.</b> No needle movement in time? Verify heading, verify position, increase the angle (<b class="am">max 90°</b>).</div>
+      <div class="step">As the CDI begins to center, <b>lead the turn</b> onto the course heading.</div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 860 720">
+        <path class="ghost" d="M300 70V710"/>
+        <path d="M284 61l16-10 16 10v18l-16 10-16-10z" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/>
+        <text class="lbl" x="200" y="60" style="fill:#2ad8f0">VOR</text>
+        <text class="lbl" x="110" y="650" style="fill:rgba(255,255,255,.55)">180° RADIAL</text>
+        <path id="icpt" class="path draw" data-dur="3" d="M480 100L480 170Q480 200 465 226L330 460Q300 512 300 560L300 700"/>
+        <circle class="pt b" cx="480" cy="170" r="9"/><text class="lbl b" x="500" y="160">HDG 180 · CDI right</text>
+        <circle class="pt b" cx="420" cy="304" r="9"/><text class="lbl b" x="450" y="310" style="fill:#ffb21f">HDG 210 · 30° intercept</text>
+        <circle class="pt b" cx="320" cy="500" r="9"/><text class="lbl b" x="350" y="495" style="fill:#3fe08f">needle moving → lead</text>
+        <text class="lbl b" x="330" y="620" style="fill:#3fe08f">on course · HDG 180 FROM</text>
+        <use href="#ac-top" class="fly acft" data-path="#icpt" data-dur="6" data-d="3" data-scale="1.4" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6, Navigation Systems and Radar Services, steps 4–8 and note (p. 186) · same steps in Intercepting and Tracking Navigational Systems (p. 233) · drawing by Savary Lesson Plans (no wind)</div>
+  <aside class="notes"><p>Paragon's worked example (step 5): tracking the 180° radial outbound with the CDI deflected right, a 30° intercept angle gives an intercept heading of 210°. The needle is on the right, so the course is to the right: turn right.</p><p>Step 7 “quality of intercept”: if the CDI does not show progress in an appropriate time, verify you are on the intercept heading, verify position relative to the course, and if appropriate increase the angle. Paragon's note: maximum intercept angle is 90°.</p></aside>
+</section>
+
+<!-- 25 FAA METHOD -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag wh">IFH 9-14</span>FAA technique beside Paragon</div>
+  <h2 class="b sm">The IFH method: parallel, find the difference, double it</h2>
+  <div class="row">
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Difference</b> between radial to intercept and radial you are on: 205° − 160° = <b class="cy">045°</b>.</div>
+        <div class="step"><b>Double it</b> for the intercept angle, <b>not less than 20° nor more than 90°</b>: 45° × 2 = 090°; 205° + 090° = <b class="cy">295°</b>.</div>
+        <div class="step"><b>Rotate the OBS</b> to the desired radial or inbound course.</div>
+        <div class="step"><b>Turn to the intercept heading</b> and hold it until the CDI centers; learn to lead the turn.</div>
+        <div class="step"><b>Turn to the course heading</b> and track inbound or outbound.</div>
+      </div>
+      <div class="call tip b"><span class="lbl">IFH 9-14</span>Steps 1–3 (parallel the course first) may be skipped when turning directly to intercept.</div>
+    </div>
+    <figure class="fig b r w40"><div class="im"><img src="img/ifh-9-16.webp" alt="FAA illustration of a VOR course interception: aircraft inbound on the 160 radial turns to heading 295, intercepts and tracks inbound on the 205 radial with HSI and CDI views at each step"></div>
+      <figcaption><b>Figure 9-16.</b> Course interception (VOR). IFH p. 9-15</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 9-14, 9-15 (Figure 9-16) · compare Paragon P100i V1.6 steps 4–5 and note (p. 186)</div>
+  <aside class="notes"><p>Teach Paragon's procedure in the airplane; use the IFH method on the ground so the student can visualize position. Both agree on a maximum of 90°. The IFH also gives a minimum of 20°, matching Paragon's 20° re-intercept angle on the next slide.</p><p>IFH error #5: failure to parallel the desired radial on an interception problem makes orientation confusing, because pilots think in terms of left and right of course.</p></aside>
+</section>
+
+<!-- 26 TRACKING -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 9–12</span>Tracking with wind · S1 · S2</div>
+  <h2 class="b sm">Re-intercept with 20°, halve it as the needle centers, find the heading</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 700">
+        <path class="ghost" d="M330 30V690"/>
+        <text class="lbl" x="120" y="640" style="fill:rgba(255,255,255,.55)">COURSE 360</text>
+        <path class="wind" d="M40 260H170"/><text class="lbl" x="40" y="240">WIND</text>
+        <path id="brk" class="path draw" data-dur="3.2" d="M330 680L330 610L420 460Q430 445 420 432L340 320Q330 305 330 290L330 40"/>
+        <g class="b" data-d=".8"><circle class="pt" cx="420" cy="460" r="9"/><text class="lbl" x="450" y="490" style="fill:#ffb21f">drift right · CDI left</text></g>
+        <g class="b" data-d="1.4"><circle class="pt" cx="390" cy="390" r="9"/><text class="lbl" x="450" y="390" style="fill:#ffb21f">turn 20° toward course:</text><text class="lbl" x="450" y="416" style="fill:#ffb21f">HDG 340</text></g>
+        <g class="b" data-d="2"><circle class="pt" cx="330" cy="300" r="9"/><text class="lbl" x="370" y="290" style="fill:#3fe08f">needle centering: halve → HDG 350</text></g>
+        <g class="b" data-d="2.6"><text class="lbl" x="370" y="120" style="fill:#3fe08f">hold the wind correction heading</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#brk" data-dur="7" data-d="1" data-scale="1.4" data-loop/>
+      </svg>
+    </div>
+    <div class="proc col" style="counter-reset:p 8">
+      <div class="step"><b>Track</b> inbound/outbound by holding the appropriate heading.</div>
+      <div class="step"><b>Monitor the CDI.</b> Off center? Set a <b class="am">20° intercept angle</b> toward the course.</div>
+      <div class="step"><b>Lead the re-centering</b> by reducing <b>one-half</b> of the angle; hold that reference heading.</div>
+      <div class="step"><b>Repeat</b> until one heading holds the course: the wind correction heading (WCH).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6, Navigation Systems and Radar Services, steps 9–12 (pp. 186–187) · IFH FAA-H-8083-15B p. 9-14 · PHAK FAA-H-8083-25C pp. 16-25, 16-26 · drawing by Savary Lesson Plans (headings illustrative, drift exaggerated)</div>
+  <aside class="notes"><p>The headings 340 and 350 are an illustration of Paragon steps 10–11 for a 360° course with a wind from the left, not numbers from Paragon.</p><p>IFH 9-14 says the same: start with a 20° correction; when the needle comes back to center, decrease the correction by half. PHAK 16-26: just turning toward the needle causes overshooting and S-turns across the course; fly headings. If small needle fluctuations occur, wait a moment before changing heading.</p></aside>
+</section>
+
+<!-- 27 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">06</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Standards · skills · risks</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 28 STANDARDS & SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S1 · S2</span>Skills and completion standards</div>
+  <h2 class="b sm">The ACS sets no numbers here: control and compliance are the standard</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Maintain airplane control while selecting proper communications frequencies, identifying the appropriate facility, and managing navigation equipment.</b></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Comply with ATC instructions.</b><span class="why">S3 is [Archived] in ACS-6C.</span></span></div>
+  <table class="t b" style="margin-top:20px">
+    <tr><th>Standard</th><th>Altitude</th><th>Heading</th><th>Other</th></tr>
+    <tr><td class="k">ACS PA.VIII.F (Private)</td><td class="dim">—</td><td class="dim">—</td><td>S1 control · S2 comply with ATC</td></tr>
+    <tr><td class="k">Paragon · Nav Systems &amp; Radar (PVT)</td><td class="n">±200 ft</td><td class="n">±15°</td><td>Use proper communication procedures with radar services</td></tr>
+    <tr><td class="k">Paragon · Intercepting &amp; Tracking (IR)</td><td class="n">±100 ft</td><td class="n">±5°</td><td>±10 kt · no more than ¾-scale CDI · report failures to ATC</td></tr>
+  </table>
+  <div class="card b" style="margin-top:20px"><h3 class="cy">Paragon completion standards · Navigation Systems and Radar Services</h3>
+    <div class="grid g3" style="font-size:24px;color:var(--ink2);line-height:1.35"><div>1 · Use an installed electronic navigation system</div><div>2 · Determine the airplane's position</div><div>3 · Intercept and track a course, radial or bearing</div><div>4 · Recognize station passage, if appropriate</div><div>5 · Recognize signal loss or interference, act</div><div>6 · Proper communication procedures with radar services</div></div></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 50 · Paragon P100i V1.6 completion standards, p. 187 (Navigation Systems and Radar Services) and p. 234 (Intercepting and Tracking)</div>
+  <aside class="notes"><p>The Paragon instrument-rating standard (last row) is shown as a training target, not a Private Pilot test requirement.</p><p>Paragon completion standards, Navigation Systems and Radar Services: use an installed electronic navigation system; determine position; intercept and track a given course, radial or bearing; recognize station passage; recognize signal loss or interference; use proper communication procedures with radar services; altitude ±200 ft and heading ±15° (PVT).</p></aside>
+</section>
+
+<!-- 29 R1 ASSISTANCE -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">R1</span>When to seek assistance or declare an emergency in a deteriorating situation</div>
+  <h2 class="b sm">Ask at the first doubt; declare before it becomes distress</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 620">
+        <path class="draw" data-dur="2" d="M60 560L700 60" stroke="url(#escg)" stroke-width="10" fill="none" stroke-linecap="round"/>
+        <defs><linearGradient id="escg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#3fe08f"/><stop offset=".55" stop-color="#ffb21f"/><stop offset="1" stop-color="#ff4d5e"/></linearGradient></defs>
+        <g class="b" data-d=".4"><circle cx="120" cy="513" r="14" fill="#3fe08f"/><text class="lbl-lg" x="150" y="560" style="fill:#3fe08f">DOUBT</text><text class="lbl" x="150" y="590">position · fuel · weather</text></g>
+        <g class="b" data-d="1"><circle cx="380" cy="310" r="14" fill="#ffb21f"/><text class="lbl-lg" x="410" y="350" style="fill:#ffb21f">URGENCY · PAN-PAN</text><text class="lbl" x="410" y="380">ask for help now</text></g>
+        <g class="b" data-d="1.6"><circle cx="640" cy="107" r="14" fill="#ff4d5e"/><text class="lbl-lg" x="250" y="40" style="fill:#ff4d5e">DISTRESS · MAYDAY</text><text class="lbl" x="250" y="72">fire, failure, can't stay VFR</text></g>
+        <g class="b" data-d="2.2"><rect x="40" y="150" width="280" height="110" rx="10" fill="#03060c" stroke="#2a3a58"/><text class="lbl" x="60" y="190">121.5 MHz</text><text class="lbl" x="60" y="222">squawk 7700 if not</text><text class="lbl" x="60" y="248">already in contact</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 6-1-2</span>An aircraft is in at least an urgency condition “the moment the pilot becomes doubtful about position, fuel endurance, weather, or any other condition that could adversely affect flight safety.”</div>
+      <div class="call faa b"><span class="lbl">AIM 6-2-1 b · non-instrument rated</span>Choose a VFR course of action over a vector or approach into IFR weather. If VFR is not possible, tell the controller, say you lack an instrument rating, and <b>declare a distress condition</b>.</div>
+      <div class="call b"><span class="lbl">Message · AIM 6-3-2</span>MAYDAY ×3 or PAN-PAN ×3 · station · ident and type · nature · weather · intentions · position and heading · altitude · fuel in minutes · people on board.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-1-2, 6-2-1, 6-2-2, 6-3-1, 6-3-2 · AFH FAA-H-8083-3C p. 18-17 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AIM 6-3-2 a(2): keep the assigned code when already in radio contact with ATC; squawk 7700 if unable to establish communications immediately. 121.5 MHz is guarded by direction-finding stations, most civil towers and radar facilities; if an ARTCC does not answer on 121.5, call the nearest tower (AIM 6-3-1 h).</p><p>AIM 6-3-2 a(1): climb if possible for better communications and radar detection. AIM 6-1-2 b: “Delay has caused accidents and cost lives.”</p></aside>
+</section>
+
+<!-- 30 R1 RADIO FAILURE -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">R1 · P100i</span>When the radios go quiet</div>
+  <h2 class="b sm">COM failure in the P100i: headset, audio breaker, copilot jack, 7600</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step">“<b>Try using another headset.</b>”<span class="co">POH 3-32 · COM FAILURE</span></div>
+      <div class="step">“If that fails: <b>AUDIO CONTROL</b> circuit breaker (Row 1, Col. 8) … <b>PULL</b>” · Note: “… a fail-safe communications path becomes available between the pilot’s headset/microphone and COM1.”</div>
+      <div class="step">“If that fails: Plug headset into <b>copilot</b> mike/phone jacks and use the copilot side push to talk.”</div>
+      <div class="step">“If still unable to make radio contact: <b>TRANSPONDER … SQUAWK 7600</b>. Exit and avoid IFR conditions as soon as practical.”</div>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">PHAK 14-23 · towered airport</span>Receiver out: stay outside or above Class D until you know the traffic flow, advise the tower of type, position, altitude and intention, then watch for light signals. Transmitter out: also monitor the frequency; acknowledge by rocking wings (day) or blinking the landing light (night).</div>
+      <div class="call tip b"><span class="lbl">PHAK 14-24</span>If radio contact is lost, landing at a non-towered airport with lower traffic may be a prudent decision.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.5e COM Failure (p. 3-32) · PHAK FAA-H-8083-25C pp. 14-23, 14-24 · IFH FAA-H-8083-15B p. 11-9 · AIM 6-4-1</div>
+  <aside class="notes"><p>IFH 11-8: every flight should be planned in anticipation of a two-way radio failure. If the failure happens in VFR conditions, or VFR is encountered after it, continue VFR and land as soon as practicable (AIM 6-4-1, 14 CFR 91.185 as quoted by the AIM). While doing so, squawk 7600 and try everything to restore contact: monitor NAVAIDs, call other aircraft, call FSS (IFH 11-9).</p></aside>
+</section>
+
+<!-- 31 R2 RESOURCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">R2</span>Using available resources (e.g., automation, ATC, and flight deck planning aids)</div>
+  <h2 class="b sm">Automation, ATC and a flight deck set up before taxi</h2>
+  <div class="grid g3">
+    <div class="card b"><h3 class="cy">Automation</h3><p>GFC 500 autopilot (if installed): <b>LVL</b> commands wings level and zero vertical speed; <b>NAV</b> mode flies GPS/VOR/LOC courses. AFH: use any aid such as autopilot or wing leveler.</p></div>
+    <div class="card b"><h3 class="gr">ATC</h3><p>Radar vectors, traffic, safety alerts, nearest-airport help. Tell the controller your weather and that you are not instrument rated (AIM 6-2-1).</p></div>
+    <div class="card b"><h3 class="am">Planning aids</h3><p>Paragon before taxi: COM 1, NAV 1, COM 2 set and checked; GPS flight plan stored; alternate entered. <b>NEAREST</b> on the GNX 375 or G3X.</p></div>
+  </div>
+  <div class="row" style="margin-top:22px">
+    <div class="col">
+      <div class="call warn b"><span class="lbl">POH 7-23 · 3-34 warning</span>“Do not press the LVL switch if an autopilot or pitch trim malfunction is suspected.”</div>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon · completion standards p. 234</span>Use the MFD and other graphical displays to monitor position, track wind drift and keep situational awareness; use the autopilot for course intercepts, if installed.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 pp. 7-20, 7-23, 7-24, 3-28, 3-34 · AFH FAA-H-8083-3C p. 18-18 · AIM 6-2-1 · Paragon P100i V1.6 pp. 131, 198, 234 · IFH FAA-H-8083-15B p. 11-9</div>
+  <aside class="notes"><p>POH 7-23: Level Mode activates automatically if Electronic Stability and Protection (ESP) is engaged for more than 10 seconds in any 20-second interval. ESP itself only works when the autopilot is operable but disengaged.</p><p>Paragon p. 131 (Emergency Approach and Landing): using the NEAREST function of the GNX 375 or G3X can help find the best landing site. IFH 11-9 describes the same nearest-airport function on GPS/PFD systems.</p></aside>
+</section>
+
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

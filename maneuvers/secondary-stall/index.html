@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Secondary Stall Demonstration · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Secondary Stall Demonstration","codes":["AI.X.H"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"AI.X.H":["K1","K2","K3","K4","K5","K6","R1","R2","R3","R4","R5","S1","S2","S3","S4","S5","S6"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Stall demonstration</span>Flight Instructor · CFI only</div>
+  <h1 class="b" style="margin-top:26px">Secondary<br>Stall</h1>
+  <div class="sub b">Stall · recover too abruptly · stall again · then recover the right way</div>
+  <div class="codes b"><span><b>AI.X.H</b> Flight Instructor ACS-25</span><span><b>Paragon</b> P100i V1.6</span></div>
+  <div style="position:absolute;right:110px;top:140px;width:860px;height:760px">
+    <svg class="dw" viewBox="0 0 1000 880">
+      <path class="ghost" d="M30 230H250C330 230 360 270 400 370C440 470 480 500 530 450C565 415 600 420 630 480C680 590 730 650 800 640C860 630 900 560 980 470"/>
+      <path id="hero" class="path draw" data-dur="3.4" d="M30 230H250C330 230 360 270 400 370C440 470 480 500 530 450C565 415 600 420 630 480C680 590 730 650 800 640C860 630 900 560 980 470"/>
+      <g class="b" data-d="1"><circle class="pt" cx="300" cy="245" r="9"/><text class="lbl" x="160" y="200">1 · FIRST STALL</text></g>
+      <g class="b" data-d="1.4"><circle class="pt" cx="520" cy="458" r="9"/><text class="lbl" x="380" y="540" style="fill:#ffb21f">2 · PULL TOO SOON</text></g>
+      <g class="b" data-d="1.8"><circle class="pt" cx="605" cy="440" r="9"/><text class="lbl" x="600" y="400" style="fill:#ff4d5e">3 · SECOND STALL</text></g>
+      <g class="b" data-d="2.2"><circle class="pt" cx="800" cy="640" r="9"/><text class="lbl" x="700" y="700" style="fill:#3fe08f">4 · RECOVER PROPERLY</text></g>
+      <line class="draw" data-d="2.6" x1="20" y1="800" x2="990" y2="800" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="12 8" data-keepdash/>
+      <text class="lbl b" data-d="2.8" x="30" y="850" style="fill:#ff4d5e">COMPLETE NO LOWER THAN 3,000 FT AGL</text>
+      <use href="#ac-side" class="fly acft" data-path="#hero" data-side data-dur="8" data-scale="1.5" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers one CFI task: AI.X.H Secondary Stall Demonstration (FAA-S-ACS-25). Private and commercial certification do not include it; the flight instructor normally demonstrates it to learners for familiarization and stall/spin awareness (ACS-25 Appendix 3).</p><p>Flown in the Piper Pilot 100i using the Paragon Standards Manual P100i V1.6 “Secondary Stalls” procedure (pp. 165–166). Airplane numbers come from the PA-28-181 POH (VB-2960).</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from why it happens to the errors that cause it</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="520">1 · Why</text><text class="lbl" x="20" y="550">objective · the instinct to pull</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="390" y="90">2 · Aerodynamics</text><text class="lbl" x="390" y="60">critical AOA · pull-up · power · roll</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="800" y="490">3 · P100i procedure</text><text class="lbl" x="800" y="520">Paragon 14 steps · sight picture</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1190" y="70">4 · ACS standards</text><text class="lbl" x="1190" y="40">3,000 ft AGL · risks · skills</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1470" y="380">5 · Common errors</text><text class="lbl" x="1470" y="410">AFH list → fix</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS-25 · AFH 5-18</span>Objective</div>
+  <h2 class="b">A secondary stall is a second stall caused by a poor recovery from the first</h2>
+  <div class="row">
+    <div class="col w40">
+      <div class="call faa b"><span class="lbl">ACS AI.X.H · objective</span>“To determine the applicant understands secondary stalls, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.”</div>
+      <p class="lead b">“A secondary stall is so named because it occurs after recovery from a preceding stall.”</p>
+      <div class="call pf b"><span class="lbl">Paragon · purpose</span>To demonstrate what can happen when the pilot does not properly recover from a stall, leading to a second stall.</div>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/afh-5-13.webp" alt="FAA illustration: an airplane stalls, makes an incomplete or improper recovery by pulling up too soon, and stalls a second time"></div>
+      <figcaption><b>Figure 5-13.</b> Secondary stall. AFH p. 5-19</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 p. 72 (AI.X.H objective) · AFH FAA-H-8083-3C pp. 5-18, 5-19 · Paragon P100i V1.6 p. 165</div>
+  <aside class="notes"><p>Read the objective aloud. Note the last words: “provide effective instruction.” Every CFI task is demonstrate-and-explain: you fly it and teach it at the same time.</p><p>Point at the figure: initial stall, incomplete or improper recovery, secondary stall. The airplane is still descending when it is pulled back up, so the wing never got its margin back.</p></aside>
+</section>
+
+<!-- 4 WHY IT MATTERS -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 5-18 · ACS App. 3</span>Why we demonstrate it</div>
+  <h2 class="b">Near the ground, the instinct is to pull the nose up early and hard</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 5-18</span>“A normal recovery usually involves pointing the nose of the airplane toward the ground. However, if a stall should occur at low altitude, the pilot's natural impulse is to bring the nose up as soon as possible and to do so abruptly. This reaction is amplified as proximity to the ground increases.”</div>
+      <div class="call faa b"><span class="lbl">AFH 5-18 · how we show it</span>“To demonstrate how this occurs at altitude, the pilot makes an abrupt recovery after one stall and exceeds the critical AOA a second time.”</div>
+    </div>
+    <div class="col w45">
+      <div class="card b"><h3 class="cy">Demonstration only</h3><p>For pilot certification this is a demonstration-only maneuver. Only flight instructor applicants may be required to perform it on a practical test (AFH 5-19).</p></div>
+      <div class="card b"><h3 class="am">A full stall, every time</h3><p>“Secondary stalls include a full stall.” The evaluator has no option for a first-indication recovery in this Task (ACS App. 3).</p></div>
+      <div class="card b"><h3 class="gr">Who sees it</h3><p>The flight instructor normally demonstrates Tasks F, G and H to learners for familiarization and stall/spin awareness.</p></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 5-18, 5-19 · FAA-S-ACS-25 Appendix 3, pp. 103–104</div>
+  <aside class="notes"><p>Stalled 300 ft above the trees, a pilot's instinct is to pull. The demonstration shows, at a safe altitude, exactly what that pull does.</p></aside>
+</section>
+
+<!-- 5 SECTION AERO -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Aerodynamics</span>K1 · K2 · K3</div>
+  <h2 class="b" style="font-size:100px">Why the wing stalls<br>a second time</h2>
+</section>
+
+<!-- 6 CRITICAL AOA -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1</span>Aerodynamics of secondary stalls · critical angle of attack</div>
+  <h2 class="b">A wing stalls at its critical AOA, at any airspeed, attitude or power</h2>
+  <figure class="fig b" style="max-width:1250px;margin:0 auto"><div class="im"><img src="img/afh-5-8.webp" alt="FAA illustration of an airfoil at 10, 16 and 17 degrees angle of attack, with airflow separating as the critical angle is exceeded"></div>
+    <figcaption><b>Figure 5-8.</b> Critical angle of attack and stall. AFH p. 5-12</figcaption></figure>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card b"><h3 class="cy">One stall angle</h3><p>“A given aircraft always stalls at the same AOA regardless of airspeed, weight, load factor, or density altitude.” Typically about 16° to 20° (PHAK).</p></div>
+    <div class="card b"><h3 class="am">Any attitude</h3><p>“It is possible to exceed the critical AOA at any airspeed, at any attitude, and at any power setting.” (AFH)</p></div>
+    <div class="card b"><h3 class="gr">The only cure</h3><p>“The most important action to an impending stall or a full stall is to reduce the AOA.” (AFH)</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 5-12, 5-15 · PHAK FAA-H-8083-25C p. 5-25</div>
+  <aside class="notes"><p>The whole secondary stall lesson rests on this slide: the first stall was cured by lowering the AOA, and the second stall comes from raising it back past the same critical angle before the airplane has the airspeed to fly at that load.</p></aside>
+</section>
+
+<!-- 7 AOA TWICE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1</span>The secondary stall on an AOA trace</div>
+  <h2 class="b">The angle of attack crosses the critical line twice</h2>
+  <div class="row">
+    <div class="draw-box w60">
+      <svg class="dw" viewBox="0 0 1060 620">
+        <g stroke="#1c2a44" stroke-width="1.5"><line x1="90" y1="560" x2="1020" y2="560"/><line x1="90" y1="40" x2="90" y2="560"/></g>
+        <g class="lbl"><text x="20" y="30">ANGLE OF ATTACK</text><text x="900" y="600">TIME</text></g>
+        <line x1="90" y1="200" x2="1020" y2="200" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="12 8"/>
+        <text class="lbl" x="100" y="188" style="fill:#ff4d5e">CRITICAL AOA</text>
+        <rect x="90" y="200" width="930" height="70" fill="rgba(255,178,31,.08)"/>
+        <text class="lbl" x="760" y="258" style="fill:#ffb21f">STALL WARNING</text>
+        <path class="path draw" data-dur="4" d="M90 420C180 410 220 330 270 260S320 170 345 160C370 160 380 260 410 330C430 370 450 330 480 260S520 160 550 150C580 150 600 260 640 380C680 470 720 480 780 460C850 440 920 420 1010 410"/>
+        <g class="b" data-d="1.4"><circle cx="330" cy="170" r="10" fill="#ff4d5e"/><text class="lbl" x="250" y="120" style="fill:#ff4d5e">1st STALL</text></g>
+        <g class="b" data-d="2"><circle cx="420" cy="335" r="10" fill="#ffb21f"/><text class="lbl" x="110" y="500" style="fill:#ffb21f">● AOA only just below critical,</text><text class="lbl" x="110" y="528" style="fill:#ffb21f">then an abrupt pull</text></g>
+        <g class="b" data-d="2.6"><circle cx="545" cy="152" r="10" fill="#ff4d5e"/><text class="lbl" x="500" y="102" style="fill:#ff4d5e">2nd STALL</text></g>
+        <g class="b" data-d="3.4"><circle cx="760" cy="466" r="10" fill="#3fe08f"/><text class="lbl" x="560" y="530" style="fill:#3fe08f">nose down until the warning stops</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">The first recovery lowers the AOA, but only a little, and the airplane is still slow and descending.</li>
+        <li class="b">A quick pull raises the AOA faster than the airplane can gain speed, and the wing goes past critical again.</li>
+        <li class="b">The AFH cause: the pilot “does not sufficiently reduce the AOA by lowering the pitch attitude or attempts to break the stall by using power only.”</li>
+      </ul>
+      <div class="call tip b"><span class="lbl">Teaching point</span>Recovery is complete when the AOA is well below critical and the airplane is flying, not when the nose first drops.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 5-12, 5-15, 5-18 · trace by Savary Lesson Plans, illustrative (no AOA values implied)</div>
+  <aside class="notes"><p>Draw this on the whiteboard. The red line never moves: the airplane stalls at the same critical AOA both times. What changes is how hard and how soon the pilot pulls.</p></aside>
+</section>
+
+<!-- 8 PULL UP GEOMETRY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1</span>Attitude is not angle of attack</div>
+  <h2 class="b">Raise the nose while the airplane still sinks, and the AOA jumps</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 820 640">
+        <line x1="30" y1="280" x2="790" y2="280" stroke="#1c2a44" stroke-width="2"/>
+        <text class="lbl" x="660" y="270">HORIZON</text>
+        <g transform="translate(300 280) rotate(-12)"><use href="#ac-side" class="acft" transform="scale(3.4)"/></g>
+        <path class="draw" data-d=".3" d="M300 280L600 216" stroke="#2ad8f0" stroke-width="5" fill="none" marker-end="url(#arw-cy)"/>
+        <text class="lbl b" data-d=".5" x="470" y="190" style="fill:#2ad8f0">NOSE / CHORD LINE</text>
+        <path class="draw" data-d="1" d="M300 280L540 448" stroke="#ff4fd8" stroke-width="6" fill="none" marker-end="url(#arw-mg)"/>
+        <text class="lbl b" data-d="1.2" x="190" y="440" style="fill:#ff4fd8">FLIGHT PATH</text>
+        <text class="lbl b" data-d="1.2" x="190" y="470" style="fill:#ff4fd8">still descending</text>
+        <path class="draw" data-d="1.7" d="M640 580L500 482" stroke="#f7f4ec" stroke-width="4" fill="none" marker-end="url(#arw-wh)"/>
+        <text class="lbl b" data-d="1.9" x="660" y="620" text-anchor="end">RELATIVE WIND</text>
+        <path class="draw" data-d="2.3" d="M496 238A200 200 0 0 1 464 395" stroke="#ffb21f" stroke-width="6" fill="none"/>
+        <text class="lbl-lg b" data-d="2.5" x="525" y="335" style="fill:#ffb21f">AOA</text>
+      </svg>
+    </div>
+    <div class="col">
+      <figure class="fig b"><div class="im"><img src="img/phak-5-38.webp" alt="FAA illustration of the lift, weight and centrifugal force acting on an airplane as it pulls out of a dive"></div>
+        <figcaption><b>Figure 5-38.</b> Forces exerted when pulling out of a dive. PHAK p. 5-26</figcaption></figure>
+      <div class="call faa b"><span class="lbl">PHAK 5-25</span>“Low speed is not necessary to produce a stall… Gravity and centrifugal force prevent an immediate alteration of the flight path, but the aircraft's AOA changes abruptly from quite low to very high.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 5-25, 5-26, Figure 5-38 · drawing by Savary Lesson Plans (angles illustrative)</div>
+  <aside class="notes"><p>The relative wind comes from the direction the airplane is actually moving, opposite the flight path, not from where the nose points. After the first stall the airplane is descending steeply. Pull the nose up toward the horizon and the flight path has not changed yet, so the wing meets the air at a very large angle. That is the second stall.</p></aside>
+</section>
+
+<!-- 9 LOAD FACTOR -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · K2</span>Accelerated stall in the pull-up</div>
+  <h2 class="b">An abrupt pull adds G, and more G means a higher stall speed</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 5-19</span>“The airplane can also stall at a higher indicated airspeed when the airplane is subject to an acceleration greater than +1G, such as when turning, pulling up, or other abrupt changes in flightpath… The accelerated stall would most frequently occur inadvertently during improperly executed turns, stall and spin recoveries, pullouts from steep dives…”</div>
+      <table class="t b">
+        <tr><th>Load factor in the pull</th><th>√ load factor</th><th>P100i stall, flaps 40°, 2,550 lb</th></tr>
+        <tr><td class="k">1.0 G</td><td class="n">1.00</td><td class="n">45 KIAS (POH)</td></tr>
+        <tr><td class="k">1.5 G</td><td class="n">1.22</td><td class="n">≈ 55 KIAS</td></tr>
+        <tr><td class="k">2.0 G</td><td class="n">1.41</td><td class="n">≈ 64 KIAS</td></tr>
+      </table>
+    </div>
+    <div class="col w40">
+      <figure class="fig b"><div class="im"><img src="img/phak-5-39.webp" alt="FAA graph: percent increase in stall speed and load factor both rise steeply as bank angle increases"></div>
+        <figcaption><b>Figure 5-39.</b> Increase in stall speed and load factor. PHAK p. 5-26</figcaption></figure>
+      <div class="call tip b"><span class="lbl">So what</span>Coming out of the first stall near 45–50 KIAS, a firm pull can demand more lift than the wing can make at that speed.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 5-19, 10-2 (stall speed increases with the square root of load factor) · POH VB-2960 §3.3, §4.7 · values ≈ 45 × √G, calculated and rounded</div>
+  <aside class="notes"><p>Math: 45 × √1.5 = 45 × 1.22 = 55.1 KIAS; 45 × √2 = 45 × 1.41 = 63.6 KIAS. The POH gives 45 KIAS at maximum gross weight with full flaps, power off; at lighter weights the numbers are lower. The figure plots the same relationship against bank angle in a level turn; in a pull-up the G comes from the curved flight path instead of the bank.</p></aside>
+</section>
+
+<!-- 10 POWER ONLY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · K2</span>Power does not unstall the wing</div>
+  <h2 class="b">Adding power without lowering the nose leaves the wing stalled</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 700 560">
+        <path d="M110 400A240 240 0 0 1 590 400" stroke="#1c2a44" stroke-width="40" fill="none"/>
+        <path d="M500 220A240 240 0 0 1 590 400" stroke="#ff4d5e" stroke-width="40" fill="none"/>
+        <path d="M440 182A240 240 0 0 1 500 220" stroke="#ffb21f" stroke-width="40" fill="none"/>
+        <text class="lbl" x="560" y="200" style="fill:#ff4d5e">STALLED</text>
+        <text class="lbl" x="90" y="450">LOW AOA</text><text class="lbl" x="520" y="450">HIGH AOA</text>
+        <g><line x1="350" y1="400" x2="350" y2="200" stroke="#f7f4ec" stroke-width="8" stroke-linecap="round"/>
+          <animateTransform attributeName="transform" type="rotate" values="62 350 400;62 350 400;58 350 400;62 350 400;62 350 400;-40 350 400;-40 350 400" keyTimes="0;.15;.3;.45;.6;.75;1" dur="8s" repeatCount="indefinite"/></g>
+        <circle cx="350" cy="400" r="16" fill="#f7f4ec"/>
+        <text class="lbl-lg" x="350" y="510" text-anchor="middle" style="fill:#ffb21f">Power only → still stalled</text>
+        <text class="lbl-lg" x="350" y="550" text-anchor="middle" style="fill:#3fe08f">Nose down → unstalled</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 5-16 · step 4</span>“Adding power typically reduces the loss of altitude during a stall recovery, but it does not eliminate a stall. The reduction in AOA is imperative.”</div>
+      <div class="call faa b"><span class="lbl">AFH 5-15</span>“There have been numerous situations where pilots did not first reduce AOA, and instead prioritized power and maintaining altitude, which resulted in a loss of control.”</div>
+      <ul class="b">
+        <li class="b">A power-only recovery is one of the two AFH causes of a secondary stall.</li>
+        <li class="b">Power is step 4 of the template, after the AOA is reduced and the wings are level.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 5-15, 5-16, 5-18 · animated AOA gauge by Savary Lesson Plans (illustrative)</div>
+  <aside class="notes"><p>Watch the needle: with power alone it barely moves out of the red. Only forward elevator pressure swings it back. Have the learner say the order out loud: “Push, roll, power.”</p></aside>
+</section>
+
+<!-- 11 ROLL / AILERONS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · K5</span>Ailerons in a stall</div>
+  <h2 class="b">The root stalls first; aileron before AOA can deepen the stall at the tip</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 520">
+        <path d="M400 70L420 100V430L400 460L380 430V100z" fill="#2a3a58"/>
+        <path d="M410 200H760L770 290H410z" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <path d="M390 200H40L30 290H390z" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <rect x="410" y="200" width="0" height="90" fill="rgba(255,77,94,.45)"><animate attributeName="width" values="0;120;250;250;0" keyTimes="0;.3;.6;.9;1" dur="7s" repeatCount="indefinite"/></rect>
+        <rect x="390" y="200" width="0" height="90" fill="rgba(255,77,94,.45)" transform="translate(780 0) scale(-1 1)"><animate attributeName="width" values="0;120;250;250;0" keyTimes="0;.3;.6;.9;1" dur="7s" repeatCount="indefinite"/></rect>
+        <rect x="620" y="290" width="140" height="22" fill="#3fe08f"/><rect x="40" y="290" width="140" height="22" fill="#3fe08f"/>
+        <text class="lbl" x="400" y="40" text-anchor="middle" style="fill:#ff4d5e">stall starts at the root and spreads outward</text>
+        <text class="lbl" x="560" y="350" style="fill:#3fe08f">AILERON</text><text class="lbl" x="60" y="350" style="fill:#3fe08f">AILERON</text>
+        <text class="lbl" x="400" y="505" text-anchor="middle" style="fill:#ffb21f">down aileron = higher AOA at that tip</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 5-15</span>“If the airplane rolls left at the stall (“rolls-off”), and the pilot applies right aileron to try to level the wing, the downward-deflected aileron on the left wing produces a greater AOA (and more induced drag), and a more complete stall at the tip…”</div>
+      <ul class="b">
+        <li class="b"><b>Order:</b> reduce AOA, then roll wings level, coordinate with rudder.</li>
+        <li class="b">AFH 5-16: “Both roll stability and roll control will improve considerably after getting the wings flying again.”</li>
+        <li class="b">Cancel yaw with rudder “to prevent a stall from progressing into a spin.”</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 5-15, 5-16 · PHAK p. 5-25 (wing root designed to stall first) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Two stalls in a row give two chances for a wing drop. If the learner grabs aileron during the second stall before pushing, the drop gets worse. Push first; the ailerons work again once the wing flies.</p></aside>
+</section>
+
+<!-- 12 SITUATIONS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2</span>Flight situations where secondary stalls may occur</div>
+  <h2 class="b sm">Where secondary stalls hide: any recovery that is rushed, shallow or power-only</h2>
+  <div class="grid g3">
+    <div class="card b"><h3 class="rd">Stall close to the ground</h3><p>The natural impulse is to bring the nose up as soon as possible and abruptly, amplified near the ground (AFH 5-18).</p></div>
+    <div class="card b"><h3 class="am">AOA not reduced enough</h3><p>The pilot does not sufficiently reduce the AOA by lowering the pitch attitude (AFH 5-18).</p></div>
+    <div class="card b"><h3 class="am">Power-only recovery</h3><p>The pilot attempts to break the stall by using power only (AFH 5-18).</p></div>
+    <div class="card b"><h3 class="cy">Returning to the flightpath</h3><p>Step 6 of the template: smooth, coordinated inputs “being careful to avoid a secondary stall” while staying aware of terrain (AFH 5-16).</p></div>
+    <div class="card b"><h3 class="mg">Spin recovery pullout</h3><p>“Excessive back elevator pressure can cause a secondary stall and may result in another spin” (AFH 5-25).</p></div>
+    <div class="card b"><h3 class="gr">Dive pullouts</h3><p>Accelerated stalls occur most often in stall and spin recoveries and pullouts from steep dives (AFH 5-19).</p></div>
+  </div>
+  <div class="call pf b" style="margin-top:20px"><span class="lbl">Paragon note</span>This stall may occur after any stall when the pilot does not sufficiently reduce the AOA by lowering the pitch attitude or attempts to break the stall by using power only.</div>
+  <div class="src"><b>SOURCE</b>AFH pp. 5-16, 5-18, 5-19, 5-25 · Paragon P100i V1.6 p. 165</div>
+  <aside class="notes"><p>Tie each card to a real flight: a stall on a botched go-around, a departure stall, an upset recovery, a spin recovery. The common thread: the pilot wants the altitude back before the wing has its speed back.</p></aside>
+</section>
+
+<!-- 13 RECOGNITION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3</span>Recognition of a secondary stall</div>
+  <h2 class="b">The same stall cues, but they come back during the pull-up</h2>
+  <div class="row">
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="cy">Sound</h3><p>P100i stall warning tone, activated 5 to 10 kt above stall speed; a change in airflow noise.</p></div>
+        <div class="card b"><h3 class="cy">Feel</h3><p>Controls get soft, larger movements needed, slower response; mild buffeting.</p></div>
+        <div class="card b"><h3 class="cy">Seat of the pants</h3><p>Kinesthesia: changes in direction or speed, the sink that does not stop.</p></div>
+        <div class="card b"><h3 class="cy">Vision</h3><p>Not foolproof, since the airplane can stall in any attitude, but pitch awareness matters.</p></div>
+      </div>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">AFH 5-12 · full stall</span>“An uncommanded nose down pitch [that] cannot be readily arrested, and may be accompanied by an uncommanded rolling motion.”</div>
+      <div class="call warn b"><span class="lbl">The secondary stall cue</span>The warning tone returns or never stops while the nose is coming up after the first stall, then the nose drops again on its own.</div>
+      <div class="call faa b"><span class="lbl">AFH 5-15 · power off</span>In the power-off stall the predominant cue may be the elevator control position (full up elevator) and a high descent rate.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 5-12, 5-13, 5-15 · POH VB-2960 §4.7 · Paragon P100i V1.6 p. 33 (stall warning lift detector, left wing)</div>
+  <aside class="notes"><p>Tell the learner exactly what to listen for: after the first stall, the warning should go quiet as the nose comes down. If it keeps sounding, or comes back during the pull, the AOA is at or near critical again. That is the moment to relax back pressure.</p></aside>
+</section>
+
+<!-- 14 P100i NUMBERS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">POH</span>P100i stall numbers</div>
+  <h2 class="b">Know the P100i stall speeds and the altitude a stall can cost</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v"><span class="count" data-to="45">0</span><small>KIAS</small></div><div class="k">Stall, full flaps</div><div class="s2">power off, 2,550 lb</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="50">0</span><small>KIAS</small></div><div class="k">Stall, flaps up</div><div class="s2">power off, 2,550 lb</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="350">0</span><small>ft</small></div><div class="k">Altitude loss per stall</div><div class="s2">100 to 350 ft, by configuration and power</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="102">0</span><small>KIAS</small></div><div class="k">VFE</div><div class="s2">flaps extended maximum</div></div>
+  </div>
+  <div class="draw-box" style="flex:0 0 200px;margin-top:20px">
+    <svg class="dw" viewBox="0 0 1700 200">
+      <rect x="60" y="70" width="1580" height="40" fill="#0b1424" stroke="#2a3a58" stroke-width="2"/>
+      <rect class="b" data-d=".3" x="173" y="70" width="1286" height="14" fill="#f7f4ec"/>
+      <rect class="b" data-d=".6" x="286" y="84" width="113" height="26" fill="rgba(255,178,31,.7)"/>
+      <g class="lbl" text-anchor="middle"><text x="60" y="150">40</text><text x="286" y="150">50</text><text x="512" y="150">60</text><text x="738" y="150">70</text><text x="963" y="150">80</text><text x="1189" y="150">90</text><text x="1414" y="150">100</text><text x="1640" y="150">110</text></g>
+      <text class="lbl" x="173" y="30" text-anchor="middle">45 VSO</text>
+      <text class="lbl" x="342" y="190" text-anchor="middle" style="fill:#ffb21f">horn ≈ 50–55</text>
+      <text class="lbl" x="647" y="30" text-anchor="middle" style="fill:#2ad8f0">66 approach</text>
+      <text class="lbl" x="1459" y="30" text-anchor="middle">102 VFE · white arc 45–102</text>
+      <path d="M0 0l-14 -24h28z" fill="#ff4fd8" transform="translate(647 70)"><animateTransform attributeName="transform" type="translate" values="647 70;647 70;173 70;173 70" keyTimes="0;.2;.8;1" dur="6s" repeatCount="indefinite"/></path>
+    </svg>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 4.7</span>“The stall characteristics of the Piper Pilot are conventional… Mild airframe buffeting and gentle pitching may also precede the stall.”</div>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 5-13 · the published 1G stall speed is valid only</span>In unaccelerated 1G flight · coordinated · at one weight (typically max gross) · at one CG (typically max forward). A pull-up is not 1G.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.3, §2.5, §3.3, §4.3, §4.7 · AFH p. 5-13 · tape by Savary Lesson Plans; horn band = 45 KIAS + 5 to 10 kt, calculated</div>
+  <aside class="notes"><p>The POH altitude loss is for a single stall. The demonstration flies two full stalls back to back plus the climb-out, so plan the entry altitude so both stalls and the climb-out finish above the 3,000 ft AGL floor the ACS sets for this Task (ordinary practice stalls use 1,500 ft AGL in the AFH and Paragon).</p></aside>
+</section>
+
+<!-- 15 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Secondary Stalls · 14 steps</div>
+  <h2 class="b" style="font-size:100px">Flying the demonstration<br>in the Piper Pilot 100i</h2>
+</section>
+
+<!-- 16 SET UP -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–4 · K4</span>Entry procedure and minimum entry altitude · S1 · S2</div>
+  <h2 class="b">Set up high: 3,000 ft AGL floor, CHEAPS, clearing turns, a reference</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Select an altitude</b> that will allow recovery no lower than <b class="cy">3,000 ft AGL</b>.<span class="co">PARAGON STEP 1 · ACS S2 · K4 MINIMUM ENTRY ALTITUDE</span></div>
+      <div class="step"><b>Perform the Pre-Maneuver Checklist</b> (CHEAPS) with clearing turns.<span class="co">PARAGON STEP 2 · ACS S1 CLEAR THE AREA · R3</span></div>
+      <div class="step"><b>Assign an outside reference point.</b><span class="co">PARAGON STEP 3</span></div>
+      <div class="step"><b>Establish</b> a stable aircraft heading, altitude and airspeed.<span class="co">PARAGON STEP 4</span></div>
+    </div>
+    <div class="col w40">
+      <div class="draw-box" style="flex:0 0 330px">
+        <svg class="dw" viewBox="0 0 600 400">
+          <rect x="0" y="300" width="600" height="100" class="ground"/>
+          <path d="M440 300l40-60 40 60z" fill="#1d3a2a"/><circle cx="480" cy="232" r="10" fill="#ffb21f"/><text class="lbl" x="370" y="215" style="fill:#ffb21f">REFERENCE</text>
+          <path class="draw" d="M40 120C120 50 200 50 280 120S440 190 520 120" stroke="#2ad8f0" stroke-width="4" fill="none" stroke-dasharray="14 10" data-keepdash/>
+          <text class="lbl" x="170" y="40" style="fill:#2ad8f0">CLEARING TURNS</text>
+          <path d="M20 260H580" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="10 8"/><text class="lbl" x="30" y="250" style="fill:#ff4d5e">3,000 FT AGL FLOOR</text>
+        </svg>
+      </div>
+      <div class="card b"><h3 class="mg">CHEAPS</h3><p>Clearing turns · Heading bug · ESP (in)active · Altitude bug · Power setting(s) · Systems/Switches: fuel pump on for full-power and low-altitude (&lt;1,500 ft AGL) maneuvers, mixture RICH, landing light ON, beacon/strobe ON.</p></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 pp. 137–138 (Pre-Maneuver Checklist, Clearing Turns), p. 165 steps 1–4 · FAA-S-ACS-25 AI.X.H.S1, S2</div>
+  <aside class="notes"><p>The 3,000 ft AGL floor comes from the ACS skill element itself, and Paragon uses the same number. Paragon's clearing turns: scan left and right, medium-bank turn, scan above, below and ahead, roll out after 90°, repeat. The pre-maneuver checklist may be done during the first 90° of the clearing turn.</p></aside>
+</section>
+
+<!-- 17 CONFIGURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 5–9</span>Configure for a stalled approach · S3</div>
+  <h2 class="b sm">1,500 RPM, hold altitude, flaps in steps, then a 66 KIAS descent trimmed hands-free</h2>
+  <div class="draw-box" style="flex:0 0 330px">
+    <svg class="dw" viewBox="0 0 1700 420">
+      <path id="cfg" class="path draw" data-dur="3" d="M40 110H1040C1120 110 1160 130 1240 180L1660 380"/>
+      <g class="b" data-d=".4"><circle class="pt" cx="120" cy="110" r="9"/><text class="lbl" x="60" y="70">5 · 1,500 RPM</text></g>
+      <g class="b" data-d=".8"><circle class="pt" cx="360" cy="110" r="9"/><text class="lbl" x="250" y="170">6 · pitch up to hold altitude</text></g>
+      <g class="b" data-d="1.2"><circle class="pt" cx="620" cy="110" r="9"/><text class="lbl" x="540" y="70" style="fill:#2ad8f0">7 · below 102: flaps 10°</text></g>
+      <g class="b" data-d="1.5"><circle class="pt" cx="800" cy="110" r="9"/><text class="lbl" x="700" y="170" style="fill:#2ad8f0">below 85: flaps 25°</text></g>
+      <g class="b" data-d="1.8"><circle class="pt" cx="960" cy="110" r="9"/><text class="lbl" x="900" y="70" style="fill:#2ad8f0">then 40°</text></g>
+      <g class="b" data-d="2.2"><circle class="pt" cx="1200" cy="160" r="9"/><text class="lbl" x="1040" y="240">8 · 66 KIAS descent</text></g>
+      <g class="b" data-d="2.6"><circle class="pt" cx="1450" cy="280" r="9"/><text class="lbl" x="1060" y="330">9 · trim hands-free at 66</text></g>
+      <use href="#ac-side" class="fly acft" data-path="#cfg" data-side data-dur="6" data-d="3" data-scale="1.6" data-loop/>
+    </svg>
+  </div>
+  <div class="row" style="gap:40px">
+    <div class="proc col" style="counter-reset:p 4">
+      <div class="step">Reduce power to <b class="cy">1,500 RPM</b>.<span class="co">PARAGON STEP 5</span></div>
+      <div class="step">Smoothly <b>increase pitch to maintain altitude</b> as airspeed decreases.<span class="co">PARAGON STEP 6</span></div>
+      <div class="step">Below <b class="cy">102 KIAS</b> flaps <b>10°</b>; below <b class="cy">85 KIAS</b> flaps <b>25°</b>, then <b>40°</b>.<span class="co">PARAGON STEP 7 · ACS S3 A SPECIFIED CONFIGURATION</span></div>
+    </div>
+    <div class="proc col" style="counter-reset:p 7">
+      <div class="step">As airspeed decreases to <b class="cy">66 KIAS</b>, pitch and trim to establish a <b>66 KIAS descent</b>.<span class="co">PARAGON STEP 8</span></div>
+      <div class="step"><b>Trim for hands-free flight at 66 KIAS.</b><span class="co">PARAGON STEP 9</span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 p. 165 steps 5–9 · POH VB-2960 §2.3 (VFE 102 KIAS), §4.3 (final approach flaps 40°, 66 KIAS) · profile not to scale</div>
+  <aside class="notes"><p>This is a simulated landing approach at altitude, the most likely place for a real stall followed by a frightened pull. ACS S3 says “a specified configuration”: if the evaluator specifies another configuration, fly that one. Paragon K6 lists “failure to establish selected configuration prior to entry” as a common error.</p></aside>
+</section>
+
+<!-- 18 FIRST STALL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 10</span>The first stall · power off</div>
+  <h2 class="b">Idle, raise the nose, and let the first stall fully develop</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="-3,0;-3,0;6,0;12,0;-6,0" data-caps="66 KIAS DESCENT · TRIMMED|THROTTLE IDLE|RAISE THE NOSE|HOLD IT · HORN · BUFFET|FULL STALL · NOSE DROPS" data-loop data-hold="1.3"></div>
+    </div>
+    <div class="col">
+      <div class="proc" style="counter-reset:p 9">
+        <div class="step"><b>Reduce power to idle</b>, <b>raise the nose</b> to initiate a power-off stall.<span class="co">PARAGON STEP 10 · ACS S3 ENTER A STALL</span></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 5-17 · power-off entry</span>“Directional control should be maintained and wings held level by coordinated use of the ailerons and rudder. Once the airplane reaches an attitude that will lead to a stall, the pitch attitude is maintained with the elevator until the stall occurs.”</div>
+      <div class="call tip b"><span class="lbl">Demonstrate and explain</span>Call the cues as they arrive: “Horn… controls getting soft… buffet… there's the break.” Keep the ball centered.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 p. 165 step 10 · AFH pp. 5-12, 5-17 · attitude indicator by Savary Lesson Plans (pitch illustrative, learn the real picture in the airplane)</div>
+  <aside class="notes"><p>Do not yank the nose up: the AFH lists an inadvertent accelerated stall from pulling too fast on the entry as a common error. The first stall should be a clean, coordinated, 1G power-off full stall so the learner can compare it with the second one.</p></aside>
+</section>
+
+<!-- 19 SECOND STALL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 11</span>The secondary stall · S3</div>
+  <h2 class="b">After the full stall, keep the back pressure and exceed critical AOA again</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="-6,0;-2,0;6,0;10,-3;-8,-6" data-caps="FIRST STALL BREAK|ONLY A SMALL NOSE DROP|BACK PRESSURE HELD · NOSE RISES|HORN AGAIN · BUFFET|SECONDARY STALL" data-loop data-hold="1.3"></div>
+    </div>
+    <div class="col">
+      <div class="proc" style="counter-reset:p 10">
+        <div class="step"><b>After a full stall occurs, maintain back pressure</b> to initiate a secondary stall.<span class="co">PARAGON STEP 11 · ACS S3 EXCEED THE CRITICAL AOA A SECOND TIME</span></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 5-18</span>“The pilot makes an abrupt recovery after one stall and exceeds the critical AOA a second time.”</div>
+      <div class="call warn b"><span class="lbl">Stay coordinated</span>Two stalls in a row, slow, nose high: keep the ball centered with rudder so neither stall becomes a spin entry. Spins are prohibited in the P100i.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 p. 165 step 11 · AFH pp. 5-16, 5-18 · POH VB-2960 §2.17 · attitude indicator by Savary Lesson Plans (pitch and bank illustrative)</div>
+  <aside class="notes"><p>Explain while flying: “I am doing what a startled pilot does: I'm keeping the yoke back because I want my altitude back. The nose barely dropped, the airplane is still slow and sinking… there's the horn again… and there's the second break.”</p><p>The small bank shown on the attitude indicator is a reminder that a wing can drop: do not pick it up with aileron before the AOA is reduced.</p></aside>
+</section>
+
+<!-- 20 RECOVERY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 12–14 · K5</span>Recovery procedure · S4</div>
+  <h2 class="b">Recover promptly: reduce AOA until the warning is gone, then climb</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="-8,-6;-6,0;-2,0;7,0;5,0" data-caps="SECONDARY STALL|PUSH · WINGS LEVEL · RUDDER|WARNING GONE · POWER|NORMAL CLIMB ATTITUDE|TRIM · CRUISE CHECKLIST" data-loop data-hold="1.3"></div>
+    </div>
+    <div class="col">
+      <div class="proc" style="counter-reset:p 11">
+        <div class="step">After the secondary stall, <b>recover by promptly decreasing angle of attack until stall warning indications are gone</b>, then <b>initiate a normal climb attitude</b>.<span class="co">PARAGON STEP 12 · ACS S4 · K5</span></div>
+        <div class="step"><b>Trim</b> to relieve forward control pressures.<span class="co">PARAGON STEP 13</span></div>
+        <div class="step"><b>Resume normal cruise flight</b> and accomplish the cruise checklist.<span class="co">PARAGON STEP 14</span></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 5-19 · if a secondary stall occurs</span>Again apply nose-down elevator pressure as required to eliminate the stall warning, level the wings with ailerons, coordinate with rudder, and adjust power as needed. When no longer stalled, return to the desired flightpath.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 p. 165 steps 12–14 · AFH p. 5-19 · attitude indicator by Savary Lesson Plans (pitch illustrative)</div>
+  <aside class="notes"><p>Paragon's power-off stall recovery applies full throttle with the AOA reduction and wings level (p. 153 step 10); the POH go-around checklist is mixture full rich, throttle full open, back pressure to a positive climb attitude, flaps retract incrementally (POH §4.5n). Keep the airspeed below VFE 102 KIAS while the flaps are out.</p><p>The second recovery must be the patient one: hold the nose down until the horn stops, then ease into the climb.</p></aside>
+</section>
+
+<!-- 21 TEMPLATE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag wh">AFH 5-15</span>Stall recovery template · R1 · K5</div>
+  <h2 class="b">The FAA template, adapted to a P100i without autopilot or spoilers</h2>
+  <div class="row">
+    <figure class="fig b w55"><div class="im"><img src="img/afh-5-10.webp" alt="FAA stall recovery template table: disconnect wing leveler or autopilot, pitch nose-down until impending stall indications are eliminated, trim as needed, wings level, thrust as needed, retract speed brakes, return to desired flight path"></div>
+      <figcaption><b>Figure 5-10.</b> Stall recovery template. AFH p. 5-15</figcaption></figure>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Template</th><th>P100i in this demonstration</th></tr>
+        <tr><td class="k">1 · Autopilot</td><td>Not engaged for the demo (if installed, disconnect)</td></tr>
+        <tr><td class="k">2 · Pitch nose-down</td><td>Until the stall warning stops</td></tr>
+        <tr><td class="k">3 · Wings level</td><td>Ailerons after AOA reduced, rudder to cancel yaw</td></tr>
+        <tr><td class="k">4 · Power</td><td>As needed, right rudder as it comes in</td></tr>
+        <tr><td class="k">5 · Spoilers</td><td>Not equipped: skip</td></tr>
+        <tr><td class="k">6 · Flightpath</td><td>Smooth, coordinated, avoid a secondary stall</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 5-15, 5-16, 5-17 · Paragon P100i V1.6 p. 165 step 12 · ACS AI.X.H.R1</div>
+  <aside class="notes"><p>AFH 5-16: a single-engine training airplane without an autopilot would likely only use four of the six steps: reduce AOA until the stall warning is eliminated, roll wings level, add power as needed while coordinated, return to the desired flightpath. Step 6 is where the secondary stall lives.</p></aside>
+</section>
+
+<!-- 22 WHOLE PROFILE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–14</span>The whole demonstration · K4</div>
+  <h2 class="b">Fourteen steps, two stalls, all above the 3,000 ft AGL floor</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 620">
+      <line x1="40" y1="560" x2="1660" y2="560" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="12 8"/>
+      <text class="lbl" x="50" y="600" style="fill:#ff4d5e">3,000 FT AGL · TASK COMPLETED NO LOWER (ACS S2)</text>
+      <path id="whole" class="path draw" data-dur="4" d="M40 110H700C750 110 770 130 800 170C840 210 860 200 890 180C920 165 940 190 970 250C1010 330 1050 400 1100 410C1170 420 1250 330 1350 260C1450 200 1550 190 1660 190"/>
+      <g class="b" data-d=".4"><circle class="pt" cx="140" cy="110" r="9"/><text class="lbl" x="60" y="70">1–4 · clear · set up</text></g>
+      <g class="b" data-d=".8"><circle class="pt" cx="450" cy="110" r="9"/><text class="lbl" x="380" y="70">5–9 · configure · 66 KIAS</text></g>
+      <g class="b" data-d="1.2"><circle class="pt" cx="800" cy="170" r="9"/><text class="lbl" x="770" y="235" text-anchor="end">10 · idle</text><text class="lbl" x="770" y="263" text-anchor="end">first stall</text></g>
+      <g class="b" data-d="1.6"><circle class="pt" cx="890" cy="180" r="9"/><text class="lbl" x="840" y="110" style="fill:#ff4d5e">11 · hold back pressure</text><text class="lbl" x="840" y="138" style="fill:#ff4d5e">2nd stall</text></g>
+      <g class="b" data-d="2"><circle class="pt" cx="1100" cy="410" r="9"/><text class="lbl" x="980" y="470" style="fill:#3fe08f">12 · reduce AOA · warning gone · climb</text></g>
+      <g class="b" data-d="2.4"><circle class="pt" cx="1350" cy="260" r="9"/><text class="lbl" x="1380" y="310">13 · trim</text></g>
+      <g class="b" data-d="2.8"><circle class="pt" cx="1600" cy="190" r="9"/><text class="lbl" x="1440" y="150">14 · cruise checklist</text></g>
+      <use href="#ac-side" class="fly acft" data-path="#whole" data-side data-dur="8" data-d="4" data-scale="1.5" data-loop/>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 p. 165 steps 1–14 · FAA-S-ACS-25 AI.X.H.S2 · POH §4.7 (100–350 ft per stall) · profile by Savary Lesson Plans, not to scale</div>
+  <aside class="notes"><p>Brief this profile on the ground before the flight, including who has the controls (positive three-step exchange, ACS Appendix 2). Plan the entry altitude so that two stalls and the recovery still finish above 3,000 ft AGL.</p></aside>
+</section>
+
+<!-- 23 FOR FUTURE AVOIDANCE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag gr">S5</span>Conditions that lead to a secondary stall · for future avoidance</div>
+  <h2 class="b">Show the wrong pull and the patient recovery side by side</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <text class="lbl-lg" x="40" y="50" style="fill:#ff4d5e">Rushed: pull right after the break</text>
+        <path id="bad" class="draw" data-dur="2.4" d="M40 110H200C250 110 270 150 300 200C330 250 350 250 380 210C400 180 420 180 450 230C490 300 520 330 560 330" stroke="#ff4d5e" stroke-width="6" fill="none"/>
+        <circle cx="415" cy="190" r="10" fill="#ff4d5e" class="b" data-d="2"/><text class="lbl b" data-d="2" x="440" y="170" style="fill:#ff4d5e">STALLS AGAIN</text>
+        <text class="lbl-lg" x="40" y="320" style="fill:#3fe08f">Patient: nose down until the horn stops</text>
+        <path id="good" class="draw" data-d="2.6" data-dur="2.4" d="M40 380H200C250 380 270 420 300 470C330 510 370 520 420 505C520 470 620 420 860 390" stroke="#3fe08f" stroke-width="6" fill="none"/>
+        <circle cx="380" cy="515" r="10" fill="#3fe08f" class="b" data-d="4"/><text class="lbl b" data-d="4" x="420" y="545" style="fill:#3fe08f">FLYING · THEN CLIMB</text>
+        <use href="#ac-side" class="fly acft" data-path="#bad" data-side data-dur="4" data-scale="1.2" data-loop/>
+        <use href="#ac-side" class="fly acft" data-path="#good" data-side data-dur="4" data-d="2.6" data-scale="1.2" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Describe</b> the conditions: low altitude, the urge to pull, too little nose-down, power used instead of pitch.</li>
+        <li class="b"><b>Demonstrate</b> them at altitude: hold back pressure after the break (Paragon 11).</li>
+        <li class="b"><b>Then show the fix:</b> hold forward pressure until the warning is gone, wings level, power, and only then raise the nose smoothly.</li>
+      </ul>
+      <div class="call pf b"><span class="lbl">Paragon K6 · instruction</span>Present simulated student instruction that adequately emphasizes the hazards of poor procedure in recovering from a primary stall.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 AI.X.H.S5 · AFH pp. 5-16, 5-18, 5-19 · Paragon P100i V1.6 pp. 165–166 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>A good sequence: fly the secondary stall, recover, climb back to entry altitude, then let the learner fly a normal power-off stall and recover. The wing is flying again when the horn has stopped and the airspeed is building, not merely when the nose has come down.</p></aside>
+</section>
+
+<!-- 24 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS-25</span>Every element · common errors</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 25 STANDARDS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">AI.X.H</span>Completion standards</div>
+  <h2 class="b">A demonstration task with one hard number: 3,000 ft AGL</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">3,000<small>ft AGL</small></div><div class="k">Task completed no lower</div><div class="s2">ACS S2</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="2">0</span><small>stalls</small></div><div class="k">Critical AOA exceeded twice</div><div class="s2">ACS S3</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="1">0</span><small>full stall</small></div><div class="k">Always included</div><div class="s2">ACS Appendix 3</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px">
+    <tr><th>What the evaluator wants</th><th>Where it comes from</th></tr>
+    <tr><td class="k">Explain K1–K6 as an instructor</td><td>“Demonstrates instructional knowledge by describing and explaining”</td></tr>
+    <tr><td class="k">Teach the risks R1–R5</td><td>“Explains and teaches how to identify and manage risk”</td></tr>
+    <tr><td class="k">Fly S1–S6 while teaching</td><td>Objective: “…demonstrate appropriate skills, and provide effective instruction”</td></tr>
+    <tr><td class="k">Stall/spin awareness throughout</td><td>Appendix 2: recognize and avoid operations that could lead to an inadvertent stall or spin</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 pp. 72–73 (AI.X.H), Appendix 2 p. 100, Appendix 3 pp. 103–104 · Paragon P100i V1.6 pp. 165–166</div>
+  <aside class="notes"><p>The ACS sets no heading, airspeed or altitude tolerance for this Task. Evaluation is the 3,000 ft floor, a real second exceedance of the critical AOA, a prompt and correct recovery, and the quality of the instruction.</p></aside>
+</section>
+
+<!-- 26 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R5 · identify, assess, mitigate</div>
+  <h2 class="b sm">Five risks, and how to manage each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Stall recovery procedure.</b><span class="why">Mitigate: brief the recovery on the ground; reduce AOA until the warning is gone before roll or power; keep the ball centered; stay below VFE 102 KIAS with flaps out.</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Effect of environmental elements on airplane performance related to cross-controlled stalls (e.g., turbulence, microbursts, and high-density altitude).</b><span class="why">Mitigate: smooth air, no convective weather nearby, extra altitude on a high density altitude day (next slide).</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Collision hazards.</b><span class="why">Mitigate: clearing turns and CHEAPS (landing light, strobes), scan above, below and ahead; the demo loses altitude, so clear below.</span></span></div>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Aircraft limitations.</b><span class="why">Mitigate: spins prohibited, +3.8 / −1.5 G, VFE 102 KIAS, VNE 154 KIAS (slide after next).</span></span></div>
+  <div class="el b"><span class="c cr">R5</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Mitigate: fly first, teach second; brief who has the controls; know the practice-area boundaries and the 3,000 ft floor.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 AI.X.H R1–R5 (R2 wording as printed in the ACS) · AFH pp. 5-2, 5-15, 5-16 · POH VB-2960 §2.3, §2.17, §2.19 · Paragon P100i V1.6 pp. 137–138</div>
+  <aside class="notes"><p>Note: the ACS-25 R2 element for this Task reads “related to cross-controlled stalls”, the same text as Task G. It is quoted exactly as printed; teach it as environmental effects on this stall demonstration.</p></aside>
+</section>
+
+<!-- 27 R2 ENVIRONMENT -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">R2</span>Environmental elements</div>
+  <h2 class="b sm">Turbulence fakes the warning, a microburst steals the climb, density altitude steals the power</h2>
+  <div class="row">
+    <figure class="fig b w55"><div class="im"><img src="img/phak-12-17.webp" alt="FAA illustration: an airplane meets increasing headwind, then a strong downdraft, then an increasing tailwind in a microburst and is forced toward the ground"></div>
+      <figcaption><b>Figure 12-17.</b> Effects of a microburst wind. PHAK p. 12-11</figcaption></figure>
+    <div class="col">
+      <div class="card b"><h3 class="am">Turbulence</h3><p>Can cause upset and loss of control (AFH 5-2), and can momentarily activate the stall horn (ACS App. 3, slow flight note). Gusts make the second stall hard to time: fly the demo in smooth air.</p></div>
+      <div class="card b"><h3 class="rd">Microbursts</h3><p>Downdrafts up to 6,000 fpm; a headwind changing to a tailwind decreases airspeed and performance (PHAK 12-11).</p></div>
+      <div class="card b"><h3 class="cy">High density altitude</h3><p>Thin air reduces power, thrust and lift (PHAK 4-4): slower acceleration and more altitude lost in the recovery.</p></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 5-2 · PHAK pp. 4-4, 12-11, Figure 12-17 · FAA-S-ACS-25 Appendix 3 p. 103</div>
+</section>
+
+<!-- 28 R4 LIMITATIONS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">R4</span>Aircraft limitations</div>
+  <h2 class="b">Two stalls with flaps out: know the limits before you pull</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">+<span class="count" data-to="3.8">0</span><small>G</small></div><div class="k">Positive limit</div><div class="s2">−1.5 G negative · no inverted maneuvers</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="102">0</span><small>KIAS</small></div><div class="k">VFE</div><div class="s2">do not exceed with flaps extended</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="154">0</span><small>KIAS</small></div><div class="k">VNE</div><div class="s2">red line</div></div>
+  </div>
+  <div class="row" style="margin-top:30px;align-items:flex-start">
+    <div class="call poh b col"><span class="lbl">POH 2.17 · p. 3-49</span>Normal category: all acrobatic maneuvers including spins prohibited. “Intentional spins are prohibited in this airplane.”</div>
+    <div class="call faa b col"><span class="lbl">AFH 5-19</span>Accelerated stalls are never practiced with flaps extended “due to the lower design G-load limitations in that configuration.” A hard pull with 40° of flaps is exactly that risk.</div>
+    <div class="call warn b col"><span class="lbl">AFH errors 16–17</span>Too much push: low or negative G; too long nose-down: excessive airspeed, and VFE comes fast with the flaps out.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.3, §2.5, §2.17, §2.19, §3 p. 3-49 · AFH pp. 5-19, 5-21</div>
+  <aside class="notes"><p>Two forces pull in opposite directions: the second stall comes from pulling too hard and too soon, but a timid, endless push builds speed toward VFE with full flaps. The right recovery is just enough forward pressure to silence the warning, then a smooth transition to the climb.</p></aside>
+</section>
+
+<!-- 29 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S6 · mapped to Paragon</div>
+  <h2 class="b sm">Skills the examiner will watch, mapped to the Paragon steps</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Clear the area.</b><span class="why">Paragon 2: Pre-Maneuver Checklist and clearing turns.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Select an entry altitude that allows the Task to be completed no lower than 3,000 feet above ground level (AGL).</b><span class="why">Paragon 1.</span></span></div>
+  <div class="el b"><span class="c cs">S3</span><span class="x"><b>Enter a stall in a specified configuration and exceed the critical angle of attach [sic] a second time during the recovery.</b><span class="why">Paragon 5–11: approach configuration, power-off stall, back pressure held.</span></span></div>
+  <div class="el b"><span class="c cs">S4</span><span class="x"><b>Recover promptly and appropriately after a secondary stall occurs.</b><span class="why">Paragon 12–14.</span></span></div>
+  <div class="el b"><span class="c cs">S5</span><span class="x"><b>Describe and demonstrate conditions that lead to a secondary stall for future avoidance.</b><span class="why">Rushed pull, too little nose-down, power only (slides 12, 23).</span></span></div>
+  <div class="el b"><span class="c cs">S6</span><span class="x"><b>Analyze and correct common errors related to this Task.</b><span class="why">Next slide.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 p. 73, AI.X.H S1–S6 (S3 typo “attach” as printed) · Paragon P100i V1.6 pp. 165–166</div>
+</section>
+
+<!-- 30 ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">AFH 5-21 · K6 · S6</span>Common errors related to this Task</div>
+  <h2 class="b sm">Common errors from the AFH list, and the fix the AFH gives for each</h2>
+  <div class="errs">
+    <div class="er b"><h4>15 · Inadvertent secondary stall during recovery.</h4><p><span class="lb cz">Cause</span>The pilot “does not sufficiently reduce the AOA by lowering the pitch attitude or attempts to break the stall by using power only” (AFH 5-18).</p><p><span class="lb fx">Fix</span>Again apply nose-down elevator pressure as required to eliminate the stall warning, level the wings, coordinate with rudder, adjust power (AFH 5-19).</p></div>
+    <div class="er b"><h4>11 · Not maintaining a nose down control input until the stall warning is eliminated.</h4><p><span class="lb fx">Fix</span>“Hold the nose-down control input as required to eliminate the stall warning” before the next step (AFH 5-17; 5-15 step 2a).</p></div>
+    <div class="er b"><h4>13 · Pilot attempts to recover with power before reducing AOA.</h4><p><span class="lb fx">Fix</span>Reduce AOA first, then wings level, then power. Power “does not eliminate a stall. The reduction in AOA is imperative” (AFH 5-16 step 4).</p></div>
+    <div class="er b"><h4>12 · Pilot attempts to level the wings before reducing AOA.</h4><p><span class="lb fx">Fix</span>“First reduce the AOA before attempting to roll the airplane” (AFH 5-15); then roll wings level (AFH 5-16 step 3).</p></div>
+    <div class="er b"><h4>16 · Excessive forward-elevator pressure … low or negative G load.<br>17 · Excessive airspeed buildup during recovery.</h4><p><span class="lb fx">Fix</span>Only as much nose-down input “as required to eliminate the stall warning” (AFH 5-17); smooth, coordinated return to the desired flightpath (AFH 5-16 step 6).</p></div>
+    <div class="er b"><h4>7 · Failure to maintain proper coordination with the rudder throughout the stall and recovery.</h4><p><span class="lb fx">Fix</span>“Proactively cancel yaw with proper use of the rudder to prevent a stall from progressing into a spin” (AFH 5-16 step 3).</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 5-21 (common errors in intentional stalls #7, 11–13, 15–17) · fixes AFH pp. 5-15, 5-16, 5-17, 5-19 · cause AFH p. 5-18 · FAA-S-ACS-25 AI.X.H.K6, S6</div>
+  <aside class="notes"><p>Numbers are the AFH list numbers (AFH p. 5-21). The AFH list also includes failure to clear the area (#1) and losing situational awareness and failing to return to the desired flightpath (#18). The AFH gives a cause in its own words only for the secondary stall itself (p. 5-18): the pilot does not sufficiently lower the pitch attitude, or tries to break the stall with power only; at low altitude the natural impulse is to bring the nose up as soon as possible and abruptly. Paragon K6 errors (e.g. failure to establish the selected configuration before entry; inadequate emphasis on the hazards of a poor primary-stall recovery) are taught on the procedure and instruction slides. For the CFI applicant, S6 means spotting these in a learner and correcting them, not just avoiding them yourself.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Constant Airspeed Climbs (by instruments) · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Constant Airspeed Climbs (by instruments)","codes":["PA.VIII.B","IR.IV.A","AI.XI.B","CFII.VI.D"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"PA.VIII.B":["K1a","K1b","K1c","K1d","R1","R2","R3","R4","R5","R6","R7","R8","S1","S2","S3"],
+"IR.IV.A":["K1","K2","K3","R1","R2","R3","S1","S2"],
+"AI.XI.B":["K1a","K1b","K1c","K1d","K2","R1","R2","R3","R4","R5","R6","R7","R8","S1","S2","S3","S4"],
+"CFII.VI.D":["1a","1b","1c","1d","1e","1f","2a","2b","2c","2d","3","4"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Basic instrument maneuver</span>Private · Instrument · CFI · CFII</div>
+  <h1 class="b" style="margin-top:26px">Constant<br>Airspeed<br>Climbs</h1>
+  <div class="sub b" style="max-width:820px">Solely by instruments · climb attitude + full throttle · pitch holds the airspeed · lead the level-off</div>
+  <div class="codes b" style="max-width:860px"><span><b>PA.VIII.B</b> Private ACS-6C</span><span><b>IR.IV.A</b> Instrument ACS-8C</span><span><b>AI.XI.B</b> CFI ACS-25</span><span><b>CFII VI.D</b> CFII PTS 8081-9E</span></div>
+  <div style="position:absolute;right:110px;top:130px;width:860px;height:720px">
+    <svg class="dw" viewBox="0 0 1000 840">
+      <line x1="0" y1="640" x2="1000" y2="640" class="ghost"/><text class="lbl" x="0" y="625">3,000 FT</text>
+      <line x1="0" y1="200" x2="1000" y2="200" class="ghost"/><text class="lbl" x="0" y="185">5,000 FT · ASSIGNED</text>
+      <path id="hero" class="path draw" data-dur="3" d="M20 640H230C300 640 320 620 360 590L720 238C752 210 780 200 830 200H990"/>
+      <circle class="pt b" data-d="1" cx="250" cy="638" r="9"/><text class="lbl b" data-d="1" x="140" y="700">ENTRY · AI + FULL THROTTLE</text>
+      <text class="lbl b" data-d="1.5" x="560" y="470" style="fill:#2ad8f0">STABILIZED · 87 KIAS</text><text class="lbl b" data-d="1.5" x="560" y="500" style="fill:#2ad8f0">PITCH HOLDS AIRSPEED</text>
+      <circle class="pt b" data-d="2" cx="712" cy="246" r="9"/><text class="lbl b" data-d="2" x="430" y="270" style="fill:#ffb21f">LEAD 10% OF VSI</text>
+      <text class="lbl b" data-d="2.4" x="780" y="160" style="fill:#3fe08f">LEVEL · CRUISE · TRIM</text>
+      <use href="#ac-side" class="fly acft" data-path="#hero" data-side data-dur="8" data-scale="2" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>One deck for four tests: Private (PA.VIII.B), Instrument (IR.IV.A, the climb part of Instrument Flight), CFI (AI.XI.B) and CFII (PTS Area VI Task D, Constant Airspeed Climbs and Descents). The maneuver is the same; the tolerances and the depth of explanation change.</p><p>Flown in the Piper Pilot 100i (G3X Touch PFD, G5 standby) using the Paragon Standards Manual P100i V1.6, Climbs and Descents (IR) Task A and Task G. Airplane numbers come from the PA-28-181 POH VB-2960.</p></aside>
+</section>
+
+<!-- 2 ROUTE -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs: why, how the instruments work, how to fly it, standards, errors</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 470C300 470 300 380 470 360S700 300 880 280 1100 200 1280 170 1460 120 1640 110"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="470" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="558">objective · stakes</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="360" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="400" y="430">2 · Forces &amp; instruments</text><text class="lbl" x="400" y="460">climb forces · scan · errors</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="280" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="800" y="350">3 · P100i procedure</text><text class="lbl" x="800" y="380">Paragon A + G · turns · partial panel</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="170" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1060" y="240">4 · Standards &amp; risk</text><text class="lbl" x="1060" y="270">every ACS / PTS element</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="110" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1420" y="28">5 · Common errors</text><text class="lbl" x="1420" y="56">IFH list · error → fix</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS / PTS</span>Objective</div>
+  <h2 class="b sm">Climb at one airspeed to an assigned altitude, solely by reference to instruments</h2>
+  <div class="grid g2">
+    <div class="card b"><h3><span class="gr">PA.VIII.B</span> · Private</h3><p>“…knowledge, risk management, and skills associated with attitude instrument flying during constant airspeed climbs solely by reference to instruments.”</p></div>
+    <div class="card b"><h3><span class="gr">IR.IV.A</span> · Instrument</h3><p>“…performing basic flight maneuvers solely by reference to instruments.” K1: “Elements related to attitude instrument flying during straight-and-level flight, climbs, turns, and descents while conducting various instrument flight procedures.”</p></div>
+    <div class="card b"><h3><span class="gr">AI.XI.B</span> · CFI</h3><p>“…understands attitude instrument flying during constant airspeed climbs, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction…”</p></div>
+    <div class="card b"><h3><span class="gr">CFII VI.D</span> · CFII</h3><p>Instructional knowledge of entry, stabilized climb and level-off (full and partial panel, from cruising or climbing airspeed), plus descents; demonstrate and explain; analyze and correct simulated errors.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 46 · FAA-S-ACS-8C p. 10 · FAA-S-ACS-25 p. 75–76 · FAA-S-8081-9E p. 34 (Area VI Task D)</div>
+  <aside class="notes"><p>The Instrument ACS does not have a separate climb task: climbs are part of IR.IV.A Instrument Flight, and the tolerances there apply. The CFII PTS task covers climbs and descents together; this deck covers the climb half in depth and summarizes the descent half on one slide so the whole PTS task is taught.</p><p>CFII PTS Area VI note: the applicant selects either the primary and supporting or the control and performance method for teaching this area. Both are taught here.</p></aside>
+</section>
+
+<!-- 4 WHY -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">Why it matters</span>Foundation skill · PA.VIII.B.R1</div>
+  <h2 class="b">Every instrument procedure is built from these basic climbs</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="stats">
+        <div class="stat b"><div class="v">≈ <span class="count" data-to="10">0</span><small>min</small></div><div class="k">AFH: untrained or rusty pilot in IMC</div><div class="s2">Accident statistics: loss of control in about 10 minutes once forced to rely solely on instruments.</div></div>
+      </div>
+      <div class="call pf b"><span class="lbl">Paragon · purpose</span>“These maneuvers are the foundation to every procedure you will perform as an instrument pilot.”</div>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 4-4-10 d · IR.IV.A.K1</span>Climb at an optimum rate to 1,000 ft below the assigned altitude, then 500–1,500 fpm until reaching it. “If at anytime the pilot is unable to climb or descend at a rate of at least 500 feet a minute, advise ATC.”</div>
+      <div class="call poh b"><span class="lbl">P100i · POH Figure 5-15 example</span>2,550 lb, full throttle, 76 KIAS, 4,000 ft pressure altitude, 19 °C: <b class="wh">487 fpm</b>. A loaded P100i on a warm day may not make 500 fpm: know it, and tell ATC.</div>
+      <div class="call tip b"><span class="lbl">Goal</span>Raise the nose to a known attitude, set known power, and let the airspeed tell you if the attitude is right.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 18-17 · AIM 4-4-10 d · POH VB-2960 Figure 5-15 (p. 5-18) · Paragon P100i V1.6 Climbs and Descents (IR), p. 203</div>
+  <aside class="notes"><p>The 487 fpm comes straight from the example worked on the POH climb performance chart: maximum gross weight, full throttle, best rate of climb speed, flaps up. At that rate AIM 4-4-10 applies: advise ATC if you cannot make at least 500 fpm.</p></aside>
+</section>
+
+<!-- 5 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Forces &amp; instruments</span>PA / AI K1a–K1d · IR K1–K3</div>
+  <h2 class="b" style="font-size:100px">Why the airspeed changes,<br>and how the panel shows it</h2>
+</section>
+
+<!-- 6 FORCES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PHAK 5-23</span>Forces in a climb · IR.IV.A.K1</div>
+  <h2 class="b">In a climb, part of the weight pulls backward like drag</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 640">
+        <line x1="20" y1="420" x2="800" y2="282" class="ghost"/>
+        <text class="lbl" x="560" y="356" style="fill:#8592a8">flight path</text>
+        <g transform="translate(400 350) rotate(-10)"><use href="#ac-side" class="acft" transform="scale(3.6)"/></g>
+        <path class="draw" data-d=".3" d="M400 350L360 122" stroke="#3fe08f" stroke-width="7" marker-end="url(#arw-gr)" fill="none"/>
+        <text class="lbl-lg b" data-d=".6" x="250" y="110" style="fill:#3fe08f">Lift</text>
+        <path class="draw" data-d=".8" d="M400 350L640 308" stroke="#2ad8f0" stroke-width="7" marker-end="url(#arw-cy)" fill="none"/>
+        <text class="lbl-lg b" data-d="1" x="650" y="296" style="fill:#2ad8f0">Thrust</text>
+        <path class="draw" data-d="1.3" d="M400 350L215 383" stroke="#ff4d5e" stroke-width="7" marker-end="url(#arw-wh)" fill="none"/>
+        <text class="lbl-lg b" data-d="1.5" x="80" y="372" style="fill:#ff4d5e">Drag</text>
+        <path class="draw" data-d="1.8" d="M400 350V590" stroke="#f7f4ec" stroke-width="7" marker-end="url(#arw-wh)" fill="none"/>
+        <text class="lbl-lg b" data-d="2" x="420" y="590">Weight</text>
+        <path class="draw" data-d="2.4" d="M400 590L308 606" stroke="#ffb21f" stroke-width="5" stroke-dasharray="10 7" data-keepdash marker-end="url(#arw-am)" fill="none"/>
+        <text class="lbl b" data-d="2.6" x="40" y="640" style="fill:#ffb21f">weight component acts with drag</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Climb entry: back pressure raises the nose, AOA and lift <b>momentarily increase</b> and the climb starts. Once the path is stable, AOA and lift return to about level-flight values.</li>
+        <li class="b">On the inclined path a <b>component of weight acts with drag</b>, so total effective drag exceeds thrust and the <b>airspeed decreases</b> until forces balance.</li>
+        <li class="b">Because of <b>momentum</b>, the airspeed change is <b>gradual</b>.</li>
+      </ul>
+      <div class="stats"><div class="stat b"><div class="v">+<span class="count" data-to="17">0</span><small>% W</small></div><div class="k">PHAK: 10° climb</div><div class="s2">Thrust required = drag + 17 percent of weight</div></div></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 5-23, 5-24 (Figures 5-36, 5-37) · AFH p. 3-19 · drawing by Savary Lesson Plans (angles exaggerated)</div>
+  <aside class="notes"><p>This is why the airspeed falls off slowly after you raise the nose: the airplane has momentum, and the new drag (including the rearward part of weight) bleeds speed away over several seconds. Paragon step 3 says exactly this: hold the new attitude as the airspeed decreases to the climb speed. Do not chase it.</p><p>The 17 percent is the PHAK example (sin 10° ≈ 0.17). The excess thrust is what sustains the climb; when excess thrust is gone the airplane is at its absolute ceiling (16,400 ft for the P100i in the POH chart).</p></aside>
+</section>
+
+<!-- 7 TIMING OF POWER -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">IFH 7-47</span>Pitch and power timing · CFII 1a</div>
+  <h2 class="b">When you add power changes what the airspeed does first</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 600">
+        <g stroke="#1c2a44" stroke-width="2"><line x1="110" y1="520" x2="930" y2="520"/><line x1="110" y1="60" x2="110" y2="520"/></g>
+        <g class="lbl"><text x="10" y="50">IAS</text><text x="780" y="565">TIME →</text><text x="120" y="565">pitch-up</text></g>
+        <line x1="150" y1="290" x2="930" y2="290" stroke="#3fe08f" stroke-width="2" stroke-dasharray="8 8"/>
+        <text class="lbl" x="760" y="280" style="fill:#3fe08f">climb airspeed</text>
+        <path class="draw" data-d=".3" data-dur="2" d="M110 290H930" stroke="#2ad8f0" stroke-width="6" fill="none"/>
+        <text class="lbl b" data-d="1.4" x="560" y="325" style="fill:#2ad8f0">power with pitch: constant</text>
+        <path class="draw" data-d="1.2" data-dur="2" d="M110 290C200 290 230 170 320 170S470 290 600 290H930" stroke="#ffb21f" stroke-width="5" fill="none"/>
+        <text class="lbl b" data-d="2.2" x="240" y="150" style="fill:#ffb21f">power BEFORE pitch: speeds up</text>
+        <path class="draw" data-d="2.1" data-dur="2" d="M110 290C200 290 230 420 320 420S470 290 600 290H930" stroke="#ff4fd8" stroke-width="5" fill="none"/>
+        <text class="lbl b" data-d="3" x="240" y="460" style="fill:#ff4fd8">power AFTER pitch: slows (drag)</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card b"><h3>From climbing airspeed</h3><p>Slow to climb speed in level flight first. Then raise the pitch and add power <b class="wh">together</b>. Power after the pitch change: airspeed drops from the extra drag. Power before: airspeed rises from excess thrust.</p></div>
+      <div class="card b"><h3>From cruising airspeed</h3><p>Raise the nose; power may go in with the pitch change or after it, as the airspeed approaches climb speed. The airspeed bleeds down to the climb value.</p></div>
+      <div class="call tip b"><span class="lbl">Partial panel</span>IFH: climb entries on partial panel are more easily and accurately controlled when entered from climbing speed.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-14, 7-46, 7-47 · curves are illustrative, drawn by Savary Lesson Plans</div>
+  <aside class="notes"><p>CFII 1a asks for entry “from either cruising or climbing airspeed.” This slide is the whole difference. Paragon Task A is written from cruise: attitude first (step 1), then full throttle (step 2), then hold the attitude while the airspeed decreases (step 3).</p></aside>
+</section>
+
+<!-- 8 INTERPRETATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">K1b</span>Indication of the aircraft attitude · IR.IV.A.R3</div>
+  <h2 class="b">Attitude plus power equals performance, and every airplane is different</h2>
+  <div class="row">
+    <figure class="fig b l w60"><div class="im"><img src="img/ifh-6-20.webp" alt="FAA illustration: a small airplane and a jet climb with the same attitude indicator picture, two bar widths nose up; the small airplane shows 90 knots and 500 fpm, the jet 250 knots and 2,000 fpm"></div>
+      <figcaption><b>Figure 6-20.</b> Power and attitude equal performance. IFH p. 6-13</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Same picture on the attitude indicator (two bar widths up): the small airplane at full power shows <b>500 fpm, 90 kt</b>; the jet shows <b>2,000 fpm, 250 kt</b>.</li>
+        <li class="b">To judge <b>pitch</b>: airspeed indicator, altimeter, VSI and attitude indicator.</li>
+        <li class="b">Learn the <b>P100i numbers</b>: cruise climb <b class="cy">87</b>, VY <b class="cy">76</b>, VX <b class="cy">64</b> KIAS.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">IR.IV.A.R3 · unfamiliar aircraft</span>A new airplane or display means new pitch and power numbers. Learn them in VMC before you need them.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH pp. 6-13, 6-14 · Paragon V-Speeds Study Table p. 11 · POH VB-2960 §4.3, §4.5j</div>
+  <aside class="notes"><p>IFH: instrument interpretation begins with understanding each instrument's construction and operating principles, then applying that to the performance of the airplane being flown. This is the bridge between K1b (indication of the aircraft attitude) and the risk element about unfamiliar aircraft and avionics (IR.IV.A.R3). PHAK 2-8 asks: “Am I familiar with and current in this aircraft?”</p></aside>
+</section>
+
+<!-- 9 CONTROL AND PERFORMANCE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">IFH 6-18</span>Control and performance method · CFII Area VI</div>
+  <h2 class="b">Set the control instruments, read the performance instruments</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 600">
+        <rect class="b" x="20" y="60" width="300" height="200" rx="16" fill="rgba(42,216,240,.10)" stroke="#2ad8f0" stroke-width="3"/>
+        <text class="lbl-lg b" x="44" y="110" style="fill:#2ad8f0">CONTROL</text>
+        <text class="lbl b" x="44" y="160">Attitude indicator</text><text class="lbl b" x="44" y="200">Tachometer (RPM)</text>
+        <rect class="b" data-d=".6" x="620" y="30" width="320" height="270" rx="16" fill="rgba(63,224,143,.08)" stroke="#3fe08f" stroke-width="3"/>
+        <text class="lbl-lg b" data-d=".6" x="644" y="80" style="fill:#3fe08f">PERFORMANCE</text>
+        <text class="lbl b" data-d=".7" x="644" y="128">Airspeed indicator</text><text class="lbl b" data-d=".75" x="644" y="164">Altimeter</text><text class="lbl b" data-d=".8" x="644" y="200">Vertical speed</text><text class="lbl b" data-d=".85" x="644" y="236">Heading</text><text class="lbl b" data-d=".9" x="644" y="272">Slip/skid</text>
+        <path class="draw" data-d="1" d="M325 150H610" stroke="#f7f4ec" stroke-width="4" marker-end="url(#arw-wh)" fill="none"/>
+        <text class="lbl b" data-d="1.2" x="380" y="135">produces</text>
+        <circle cx="470" cy="450" r="110" fill="none" stroke="#1c2a44" stroke-width="2"/>
+        <path class="draw" data-d="1.6" data-dur="2.4" d="M470 340A110 110 0 1 1 469 340" stroke="#ff4fd8" stroke-width="5" fill="none"/>
+        <g class="b" data-d="1.8"><circle cx="470" cy="340" r="12" fill="#ff4fd8"/><text class="lbl" x="440" y="320" style="fill:#ff4fd8">1 ESTABLISH</text></g>
+        <g class="b" data-d="2.2"><circle cx="580" cy="450" r="12" fill="#ff4fd8"/><text class="lbl" x="600" y="458" style="fill:#ff4fd8">2 TRIM</text></g>
+        <g class="b" data-d="2.6"><circle cx="470" cy="560" r="12" fill="#ff4fd8"/><text class="lbl" x="400" y="600" style="fill:#ff4fd8">3 CROSS-CHECK</text></g>
+        <g class="b" data-d="3"><circle cx="360" cy="450" r="12" fill="#ff4fd8"/><text class="lbl" x="230" y="458" style="fill:#ff4fd8">4 ADJUST</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon Appendix E</span>“Control instruments are always the attitude indicator and power setting (tachometer or manifold pressure). Performance instruments are everything else.”</div>
+      <ul class="b">
+        <li class="b">Climb: set the <b>climb attitude</b> on the AI and <b>full throttle</b> on the tach; the airspeed then shows if the attitude is right.</li>
+        <li class="b">All changes are made <b>on the control instruments</b>, in small increments (bar widths, RPM).</li>
+        <li class="b">IFH: poor trim is one of the most common errors instructors note.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH pp. 6-18 to 6-20 (four-step process: establish, trim, cross-check, adjust) · Paragon P100i V1.6 Appendix E, p. 264 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The CFII PTS lets the applicant teach this Area with either method. Control and performance: the AI and power are controls; everything else confirms the result. Primary and supporting (next slide) names, for each phase of the maneuver, the one instrument that gives the most pertinent information for pitch, bank and power.</p></aside>
+</section>
+
+<!-- 10 PRIMARY SUPPORTING -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">IR.IV.A.K2</span>Interpretation, operation, and limitations of pitch, bank, and power instruments</div>
+  <h2 class="b sm">Entry: the attitude indicator is primary for pitch. Stabilized: the airspeed is</h2>
+  <div class="row">
+    <div class="col w45">
+      <table class="t b">
+        <tr><th>Phase</th><th>Primary</th><th>Supporting</th></tr>
+        <tr><td class="k">Climb entry</td><td>Pitch <b class="cy">AI</b><br>Bank <b class="cy">HI/HSI (bug)</b><br>Power <b class="cy">Tach</b></td><td>VSI<br>TC, AI<br>ASI</td></tr>
+        <tr><td class="k">Stabilized climb</td><td>Pitch <b class="gr">ASI</b><br>Bank <b class="gr">HI/HSI (bug)</b><br>Power <b class="gr">Tach</b></td><td>VSI<br>TC, AI<br>ASI</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">IFH 7-14</span>Once the airplane stabilizes at a constant airspeed and attitude, the ASI is primary for pitch and the heading indicator remains primary for bank.</div>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/ifh-7-26.webp" alt="FAA six-pack panel during a stabilized constant airspeed climb: airspeed indicator labeled primary pitch, heading indicator primary bank, attitude indicator supporting pitch and bank, VSI supporting pitch, turn coordinator supporting bank"></div>
+      <figcaption><b>Figure 7-26.</b> Stabilized climb at constant airspeed. IFH p. 7-15</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Appendix E “CS Climb / Descent Entry” and “CS Climb / Descent”, p. 264 · Paragon Task A primary instruments, p. 204 · IFH pp. 7-14, 7-15</div>
+  <aside class="notes"><p>CS = constant speed (constant airspeed) in the Paragon table. Paragon Task A lists the primary instruments as Pitch: Airspeed, Bank: Heading Indicator, Power: RPM gauge. On the G3X the tachometer is in the engine display strip; IFH Figure 7-63 labels the power gauges “primary power.”</p></aside>
+</section>
+
+<!-- 11 FUNCTION AND OPERATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1c</span>Function and operation · P100i</div>
+  <h2 class="b">One pitot head feeds both the G3X and the G5 standby</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 1000 620">
+        <rect x="10" y="250" width="240" height="140" rx="14" fill="#11203a" stroke="#f7f4ec" stroke-width="2"/>
+        <text class="lbl-lg" x="30" y="295">Pitot head</text><text class="lbl" x="30" y="335">left wing</text><text class="lbl" x="30" y="370">heated</text>
+        <rect class="b" data-d=".4" x="340" y="80" width="260" height="150" rx="14" fill="#11203a" stroke="#2ad8f0" stroke-width="2"/>
+        <text class="lbl-lg b" data-d=".4" x="360" y="125" style="fill:#2ad8f0">ADAHRS</text><text class="lbl b" data-d=".4" x="360" y="165">air data</text><text class="lbl b" data-d=".4" x="360" y="200">+ attitude</text>
+        <rect class="b" data-d=".8" x="690" y="70" width="300" height="170" rx="14" fill="#11203a" stroke="#3fe08f" stroke-width="2"/>
+        <text class="lbl-lg b" data-d=".8" x="710" y="115" style="fill:#3fe08f">G3X PFD</text><text class="lbl b" data-d=".8" x="710" y="155">ASI · ALT · VSI</text><text class="lbl b" data-d=".8" x="710" y="190">attitude · HDG</text>
+        <rect class="b" data-d="1.2" x="690" y="400" width="300" height="150" rx="14" fill="#11203a" stroke="#ffb21f" stroke-width="2"/>
+        <text class="lbl-lg b" data-d="1.2" x="710" y="445" style="fill:#ffb21f">G5 standby</text><text class="lbl b" data-d="1.2" x="710" y="485">own air data</text><text class="lbl b" data-d="1.2" x="710" y="520">+ attitude</text>
+        <path class="draw" data-d=".3" d="M250 280C300 280 290 155 335 155" stroke="#f7f4ec" stroke-width="4" fill="none" marker-end="url(#arw-wh)"/>
+        <path class="draw" data-d=".7" d="M600 155H685" stroke="#2ad8f0" stroke-width="4" fill="none" marker-end="url(#arw-cy)"/>
+        <path class="draw" data-d="1.1" d="M250 360C450 360 500 475 685 475" stroke="#f7f4ec" stroke-width="4" fill="none" marker-end="url(#arw-wh)"/>
+        <text class="lbl b" data-d="1.3" x="350" y="320">separate pressure lines</text>
+        <rect class="b" data-d="1.6" x="10" y="450" width="360" height="130" rx="14" fill="#11203a" stroke="#ff4d5e" stroke-width="2"/>
+        <text class="lbl b" data-d="1.6" x="30" y="495" style="fill:#ff4d5e">Alternate static</text><text class="lbl b" data-d="1.6" x="30" y="535">valve · below panel</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>AHRS</b> replaces the separate gyros of the attitude, heading and turn instruments; it determines which way is level and which way is north.</li>
+        <li class="b"><b>Air data computer</b> processes pitot pressure, static pressure and temperature for airspeed, altitude and vertical speed.</li>
+        <li class="b">P100i: total and static pressure come from a <b>single heated pitot head</b> under the left wing, plumbed to the Garmin ADAHRS and to the <b>G5 standby</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH pp. 5-2, 5-22, 5-23 · Paragon P100i V1.6 Pitot-Static System, p. 28 · POH VB-2960 §7 (p. 7-40) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Why this matters for the climb: every pitch-performance number you use (airspeed, altitude, vertical speed) comes through the pitot-static system and the air data computer. If that source is wrong, the airspeed you are “holding” with pitch is wrong too. The next slide shows how each failure looks in a climb.</p></aside>
+</section>
+
+<!-- 12 LIMITATIONS AND ERRORS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag rd">K1a</span>Instrument limitations and potential errors</div>
+  <h2 class="b sm">A blocked static port freezes the altimeter while you keep climbing</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 600">
+        <g stroke="#1c2a44" stroke-width="2"><line x1="90" y1="520" x2="840" y2="520"/><line x1="90" y1="40" x2="90" y2="520"/></g>
+        <g class="lbl"><text x="0" y="40">ALT</text><text x="700" y="565">TIME →</text></g>
+        <path class="draw" data-d=".2" data-dur="2.4" d="M90 470L840 110" stroke="#3fe08f" stroke-width="6" fill="none"/>
+        <text class="lbl b" data-d="1.6" x="380" y="160" style="fill:#3fe08f">true altitude</text>
+        <circle class="b" data-d="1" cx="350" cy="345" r="10" fill="#ff4d5e"/><text class="lbl b" data-d="1" x="470" y="325" style="fill:#ff4d5e">static port blocks</text>
+        <path class="draw" data-d="1.2" data-dur="1.6" d="M350 345H840" stroke="#ff4d5e" stroke-width="5" stroke-dasharray="12 8" data-keepdash fill="none"/>
+        <text class="lbl b" data-d="2.4" x="370" y="395" style="fill:#ff4d5e">altimeter frozen · VSI zero</text>
+        <text class="lbl b" data-d="2.8" x="370" y="430" style="fill:#ff4d5e">ASI reads LOW above blockage</text>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b" style="font-size:23px">
+        <tr><th>Failure</th><th>What you see in a climb</th></tr>
+        <tr><td class="k">Static blocked</td><td>Altimeter freezes; VSI shows zero; ASI reads lower than actual above the blockage altitude</td></tr>
+        <tr><td class="k">Pitot ram + drain blocked</td><td>ASI acts like an altimeter: it increases as you climb</td></tr>
+        <tr><td class="k">Pitot ram blocked, drain open</td><td>Indicated airspeed slowly drops to zero</td></tr>
+        <tr><td class="k">Analog VSI</td><td>Lags a few seconds; glass VSI from a digital air data computer shows no lag</td></tr>
+      </table>
+      <div class="call tip b"><span class="lbl">Cross-check catches it</span>A frozen altimeter with the attitude and power of a climb is a disagreement: believe the combination, not one instrument.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH pp. 5-2, 5-3, 5-8, 7-36 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Teach the pitot-blocked case carefully because it is dangerous in a climb: with ram air and drain blocked, the trapped pressure makes the ASI read higher as altitude increases. A pilot holding “airspeed with pitch” would raise the nose to stop the rising airspeed, slowing the airplane toward a stall. The attitude indicator and power setting tell the truth.</p></aside>
+</section>
+
+<!-- 13 ABNORMAL INDICATIONS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag rd">IR.IV.A.K3</span>Normal and abnormal instrument indications and operations</div>
+  <h2 class="b sm">Red X on the G3X: fly the G5. MISCOMP: crosscheck to find the right source</h2>
+  <div class="row">
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 600 560">
+        <rect x="20" y="20" width="560" height="380" rx="14" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <rect x="110" y="40" width="380" height="170" fill="#2b74c9"/><rect x="110" y="210" width="380" height="170" fill="#7a4a1f"/>
+        <line x1="110" y1="210" x2="490" y2="210" stroke="#fff" stroke-width="3"/>
+        <rect x="40" y="40" width="60" height="340" fill="#11203a"/><rect x="500" y="40" width="60" height="340" fill="#11203a"/>
+        <g class="b" data-d=".8"><line x1="120" y1="50" x2="480" y2="370" stroke="#ff4d5e" stroke-width="10"/><line x1="480" y1="50" x2="120" y2="370" stroke="#ff4d5e" stroke-width="10"/>
+          <rect x="190" y="185" width="220" height="50" fill="#0b1424" stroke="#ffb21f" stroke-width="3"/><text x="300" y="219" text-anchor="middle" class="lbl" style="fill:#ffb21f">ATTITUDE FAIL</text></g>
+        <g class="b" data-d="1.4"><rect x="150" y="430" width="320" height="110" rx="12" fill="#11203a" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="180" y="478" style="fill:#3fe08f">G5 STANDBY</text><text class="lbl" x="180" y="515">aircraft control</text></g>
+        <path class="draw" data-d="1.2" d="M300 405V425" stroke="#3fe08f" stroke-width="4" fill="none" marker-end="url(#arw-gr)"/>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b" style="font-size:22px">
+        <tr><th>P100i indication</th><th>Meaning · action (POH 3.5e)</th></tr>
+        <tr><td class="k">AHRS FAIL / ADC FAIL · red X</td><td>ADAHRS failed. Aircraft control: <b class="wh">use standby instrument</b>. Reset ADAHRS breaker; if still invalid, exit and avoid IFR conditions.</td></tr>
+        <tr><td class="k">AHRS REVERT · ADC REVERT</td><td>G3X now shows G5 attitude/air data; G3X and G5 heading inoperative: use the magnetic compass or other information.</td></tr>
+        <tr><td class="k">ATT / IAS / ALT MISCOMP</td><td>G3X and G5 disagree: crosscheck with another source to decide which is correct.</td></tr>
+        <tr><td class="k">Alternate static ON</td><td>Altimeter slightly high, ASI high, VSI momentary climb (IFH). P100i: vent fan off, vents closed, heater and defroster on; altimeter error &lt; 50 ft.</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.1 (CAS messages, p. 3-4) and §3.5e ADAHRS Failures (pp. 3-28, 3-29) · Paragon P100i V1.6 p. 28 · IFH p. 5-3 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Normal indications in a climb: attitude nose-up and steady, full-throttle RPM (which slowly decreases with altitude in this fixed-pitch airplane, AFH 3-19), airspeed on the target, a steady positive VSI and an altimeter winding up at that rate. Abnormal: any instrument that disagrees with the rest. The POH says the autopilot disconnects with an ADAHRS failure and can be re-engaged using the G5 as its source.</p></aside>
+</section>
+
+<!-- 14 CROSS-CHECK -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1d · R5</span>Proper instrument cross-check techniques</div>
+  <h2 class="b sm">Radial scan: the attitude indicator is the hub, every glance returns to it</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 560">
+        <rect x="10" y="10" width="800" height="540" rx="16" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <rect x="200" y="40" width="420" height="300" rx="8" fill="#2b74c9"/><rect x="200" y="210" width="420" height="130" fill="#7a4a1f"/>
+        <line x1="200" y1="210" x2="620" y2="210" stroke="#fff" stroke-width="3"/>
+        <path d="M410 170l-60 22h40l20-8 20 8h40z" fill="#ffd400"/>
+        <rect x="40" y="40" width="120" height="300" rx="6" fill="#11203a" stroke="#2a3a58"/><text class="lbl" x="62" y="200">ASI</text>
+        <rect x="660" y="40" width="120" height="300" rx="6" fill="#11203a" stroke="#2a3a58"/><text class="lbl" x="682" y="200">ALT·VSI</text>
+        <circle cx="410" cy="450" r="80" fill="#11203a" stroke="#2a3a58" stroke-width="2"/><text class="lbl" x="385" y="458">HDG</text>
+        <rect x="40" y="390" width="120" height="140" rx="6" fill="#11203a" stroke="#2a3a58"/><text class="lbl" x="58" y="468">RPM</text>
+        <g stroke="#ff4fd8" stroke-width="5" fill="none" stroke-linecap="round">
+          <path class="draw" data-d=".4" d="M410 185L110 185M110 185L405 190"/>
+          <path class="draw" data-d="1.2" d="M410 185L720 185M720 185L415 190"/>
+          <path class="draw" data-d="2" d="M410 190L410 420M410 420L414 195"/>
+          <path class="draw" data-d="2.8" d="M405 195L110 455M110 455L400 200"/>
+        </g>
+        <circle class="b" data-d=".2" cx="410" cy="185" r="14" fill="#ff4fd8"/>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Radial:</b> 80–90% of the time on the AI, quick glances out and back. IFH also describes <b>inverted-V</b> and <b>rectangular</b> scans.</li>
+        <li class="b">Climb: AI → <b>airspeed</b> (pitch) → AI → <b>heading</b> → AI → <b>RPM</b> → AI → altimeter/VSI.</li>
+      </ul>
+      <div class="grid g3">
+        <div class="card b"><h3 class="am">Fixation</h3><p>Staring at one instrument while others drift.</p></div>
+        <div class="card b"><h3 class="am">Omission</h3><p>Leaving an instrument out after an attitude change.</p></div>
+        <div class="card b"><h3 class="am">Emphasis</h3><p>Relying on the one instrument you understand best.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH pp. 6-11 to 6-13 (Figures 6-17 to 6-19), 6-26 · drawing by Savary Lesson Plans (simplified G3X layout)</div>
+  <aside class="notes"><p>IFH: no specific cross-check method is recommended; use the instruments that give the best information for the maneuver. On a glass PFD, include the engine indications and the trend vectors in the scan (IFH 6-26). During the entry and the level-off the rate of cross-check must increase (IFH climb error #2).</p></aside>
+</section>
+
+<!-- 15 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Climbs and Descents (IR) · Task A and Task G</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 16 SETUP -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Before the entry</span>Speed · bugs · lookout · PA R3</div>
+  <h2 class="b">Know the target airspeed, heading and altitude before you raise the nose</h2>
+  <div class="row">
+    <div class="col w45">
+      <table class="t b">
+        <tr><th>P100i climb speed</th><th>KIAS</th><th>Use</th></tr>
+        <tr><td class="k">Enroute / cruise climb</td><td class="n">87</td><td>Climbs above 1,000 ft AGL; better forward speed and visibility over the nose</td></tr>
+        <tr><td class="k">VY best rate</td><td class="n">76</td><td>Most altitude per minute</td></tr>
+        <tr><td class="k">VX best angle</td><td class="n">64</td><td>Most altitude per distance</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Bug the heading</b> (primary bank instrument) and set the <b>airspeed reference</b> to the climb speed, as in Paragon Figure 3-37.</li>
+        <li class="b">Set the <b>selected altitude</b> and note the <b>level-off lead</b> (10% of the expected climb rate).</li>
+        <li class="b"><b>Lookout:</b> with a view-limiting device, the safety pilot or CFI is the eyes outside.</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">AIM 4-3-16 c · simulated instrument flight</span>“Be sure that the weather is good enough to compensate for the restricted visibility of the safety pilot and your greater concentration on your flight instruments.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §4.5j Climb Checklist (p. 4-18) · Paragon V-Speeds Study Table p. 11 and Figure 3-37, p. 204 · AFH p. 3-17 · AIM 4-3-16 c</div>
+  <aside class="notes"><p>The ACS does not name a climb speed; the evaluator assigns one or you pick the POH speed for the purpose. Paragon calls 87 KIAS “cruise climb, for climbs above 1,000 ft AGL.” The POH recommends 87 KIAS for climbing enroute: better forward speed and increased visibility over the nose. AFH adds better engine cooling and control authority.</p><p>Collision hazards (R3): the student under the hood cannot see traffic. Brief the positive exchange of controls and who is responsible for the lookout before the hood goes on.</p></aside>
+</section>
+
+<!-- 17 ENTRY STEPS 1-3 -->
+<section data-part="procedure" data-tr="climb">
+  <div class="kick b"><span class="tag">Paragon Task A · 1–3</span>Entry · PA S1 · CFII 1a</div>
+  <h2 class="b">Attitude first, then full throttle, then hold it while the speed bleeds off</h2>
+  <div class="row">
+    <div class="proc col w40">
+      <div class="step"><b>Raise the nose</b> to the desired pitch attitude <b>using the attitude indicator</b>.<span class="co">PARAGON STEP 1 · AI PRIMARY FOR PITCH ON ENTRY</span></div>
+      <div class="step"><b>Increase the throttle to full RPM.</b><span class="co">PARAGON STEP 2 · TACH PRIMARY FOR POWER</span></div>
+      <div class="step"><b>Hold the new attitude</b> as the airspeed decreases to the desired climb speed.<span class="co">PARAGON STEP 3 · DON'T CHASE THE NEEDLE</span></div>
+    </div>
+    <div class="draw-box">
+      <svg class="dw" viewBox="0 0 1000 600">
+        <line x1="0" y1="520" x2="1000" y2="520" class="ghost"/>
+        <path id="ent" class="path draw" data-dur="2.6" d="M20 520H300C360 520 380 505 420 480L960 110"/>
+        <circle class="pt b" data-d=".6" cx="320" cy="519" r="10"/><text class="lbl b" data-d=".6" x="240" y="570">1 · AI: climb attitude</text>
+        <circle class="pt b" data-d="1" cx="420" cy="480" r="10"/><text class="lbl b" data-d="1" x="460" y="490">2 · full throttle</text>
+        <circle class="pt b" data-d="1.4" cx="620" cy="343" r="10"/><text class="lbl b" data-d="1.4" x="660" y="370">3 · hold attitude</text><text class="lbl b" data-d="1.4" x="660" y="405">speed decays to 87</text>
+        <text class="lbl b" data-d="1.8" x="40" y="470" style="fill:#2ad8f0">cruise · ≈ 2,300 RPM</text>
+        <text class="lbl b" data-d="2.2" x="560" y="160" style="fill:#3fe08f">stabilized 87 KIAS</text>
+        <use href="#ac-side" class="fly acft" data-path="#ent" data-side data-dur="6" data-d="2.6" data-scale="1.8" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Climbs and Descents (IR) Task A steps 1–3, p. 203 · Paragon cruise ≈ 2,300 RPM (S-Turns step 4) · IFH pp. 7-14, 7-46 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Say it while you do it (AI.XI.B S1, CFII 3): “Attitude indicator, nose up to the climb picture. Full throttle. Heading on the bug. Now I hold this attitude and wait: the airspeed will come down to 87 by itself.”</p><p>AFH 3-19: as power is increased, slipstream over the tail can pitch the nose up more than desired, and torque and P-factor roll and yaw the airplane left: right rudder and aileron pressure.</p></aside>
+</section>
+
+<!-- 18 STEPS 4-5 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Task A · 4–5</span>Hold the airspeed with pitch · PA S2</div>
+  <h2 class="b">Airspeed low: lower the nose a little. Airspeed high: raise it a little</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <defs><clipPath id="tp"><rect x="40" y="40" width="170" height="460"/></clipPath><clipPath id="mi"><rect x="300" y="60" width="420" height="320" rx="10"/></clipPath></defs>
+        <rect x="40" y="40" width="170" height="460" fill="#11203a" stroke="#2a3a58" stroke-width="2"/>
+        <g clip-path="url(#tp)"><g>
+          <animateTransform attributeName="transform" type="translate" dur="14s" repeatCount="indefinite" keyTimes="0;.12;.25;.35;.45;.55;.65;.72;.8;.9;1" values="0 96;0 0;0 0;0 -60;0 -60;0 0;0 0;0 60;0 60;0 0;0 0"/>
+          <g fill="#eef2f8" font-size="30" font-family="B612 Mono">
+            <text x="70" y="70">105</text><text x="80" y="130">100</text><text x="95" y="190">95</text><text x="95" y="250">90</text><text x="95" y="310">85</text><text x="95" y="370">80</text><text x="95" y="430">75</text><text x="95" y="490">70</text><text x="95" y="550">65</text><text x="95" y="610">60</text><text x="70" y="10">110</text>
+          </g>
+          <g stroke="#eef2f8" stroke-width="3"><line x1="180" y1="60" x2="210" y2="60"/><line x1="180" y1="120" x2="210" y2="120"/><line x1="180" y1="180" x2="210" y2="180"/><line x1="180" y1="240" x2="210" y2="240"/><line x1="180" y1="300" x2="210" y2="300"/><line x1="180" y1="360" x2="210" y2="360"/><line x1="180" y1="420" x2="210" y2="420"/><line x1="180" y1="480" x2="210" y2="480"/></g>
+        </g></g>
+        <path d="M40 270h150l24 -20v40l-24-20" fill="none"/>
+        <rect x="36" y="244" width="150" height="52" fill="#03060c" stroke="#eef2f8" stroke-width="2"/>
+        <g fill="#eef2f8" font-size="34" font-family="B612 Mono" font-weight="700"><text x="111" y="282" text-anchor="middle" opacity="1">95<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.12;1" values="1;0;0"/></text><text x="111" y="282" text-anchor="middle" opacity="0">87<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.12;0.35;1" values="0;1;0;0"/></text><text x="111" y="282" text-anchor="middle" opacity="0">82<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.35;0.45;1" values="0;1;0;0"/></text><text x="111" y="282" text-anchor="middle" opacity="0">85<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.45;0.55;1" values="0;1;0;0"/></text><text x="111" y="282" text-anchor="middle" opacity="0">87<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.55;0.72;1" values="0;1;0;0"/></text><text x="111" y="282" text-anchor="middle" opacity="0">92<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.72;0.8;1" values="0;1;0;0"/></text><text x="111" y="282" text-anchor="middle" opacity="0">90<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.8;0.9;1" values="0;1;0;0"/></text><text x="111" y="282" text-anchor="middle" opacity="0">87<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;0.9;1" values="0;1;1"/></text></g>
+        <path d="M186 256l26 14-26 14z" fill="#ff4fd8"/>
+        <text x="40" y="540" class="lbl" style="fill:#ff4fd8">BUG 87 KIAS</text>
+        <rect x="300" y="60" width="420" height="320" rx="10" fill="#7a4a1f"/>
+        <g clip-path="url(#mi)"><g>
+          <animateTransform attributeName="transform" type="translate" dur="14s" repeatCount="indefinite" keyTimes="0;.12;.25;.3;.45;.55;.65;.68;.8;.9;1" values="0 80;0 80;0 80;0 92;0 72;0 80;0 80;0 68;0 88;0 80;0 80"/>
+          <rect x="250" y="-400" width="520" height="620" fill="#2b74c9"/><line x1="250" y1="220" x2="770" y2="220" stroke="#fff" stroke-width="3"/>
+          <g stroke="#fff" stroke-width="2.4"><line x1="480" x2="540" y1="170" y2="170"/><line x1="460" x2="560" y1="120" y2="120"/><line x1="480" x2="540" y1="70" y2="70"/><line x1="460" x2="560" y1="20" y2="20"/></g>
+          <g fill="#fff" font-size="20" font-family="B612 Mono"><text x="570" y="127">5</text><text x="570" y="27">10</text></g>
+        </g></g>
+        <path d="M510 222l-70 26h46l24-9 24 9h46z" fill="#ffd400"/>
+        <text x="300" y="410" class="lbl">attitude (pitch illustrative)</text>
+        <g class="lbl-lg">
+          <text x="300" y="480" style="fill:#2ad8f0">Hold attitude · speed settles to 87<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.25;1" values="1;0;0"/></text>
+          <text x="300" y="480" opacity="0" style="fill:#ffb21f">Slow · lower the nose slightly (4a)<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.25;.52;1" values="0;1;0;0"/></text>
+          <text x="300" y="480" opacity="0" style="fill:#3fe08f">On speed · trim hands-off (5)<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.52;.65;1" values="0;1;0;0"/></text>
+          <text x="300" y="480" opacity="0" style="fill:#ffb21f">Fast · raise the nose slightly (4b)<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.65;.88;1" values="0;1;0;0"/></text>
+          <text x="300" y="480" opacity="0" style="fill:#3fe08f">Stable · re-trim, keep scanning<animate attributeName="opacity" dur="14s" repeatCount="indefinite" calcMode="discrete" keyTimes="0;.88;1" values="0;1;1"/></text>
+        </g>
+      </svg>
+    </div>
+    <div class="proc col" style="counter-reset:p 3">
+      <div class="step"><b>Monitor the ASI</b> for the desired airspeed.<br>a. To <b>increase</b> airspeed, <b>reduce</b> the pitch-up attitude.<br>b. To <b>decrease</b> airspeed, <b>increase</b> the pitch-up attitude.<span class="co">PARAGON STEP 4 · ASI PRIMARY FOR PITCH</span></div>
+      <div class="step"><b>Set elevator trim</b> for “hands off” pressure after the desired airspeed is established.<span class="co">PARAGON STEP 5 · PA R8 TRIM</span></div>
+      <div class="call pf b"><span class="lbl">Paragon tip</span>“The more stable the attitude indicator, the more stable the airspeed will be. Small changes should be made using the attitude indicator as primary reference.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Task A steps 4–5 and tip, pp. 203–204 · IFH p. 7-47 (any change in airspeed requires a trim adjustment) · animated tape and attitude by Savary Lesson Plans</div>
+  <aside class="notes"><p>Teach the correction in attitude units: IFH 7-36 gives a rule of thumb of about 1° of pitch (one fifth of the chevron thickness) for small altitude corrections; the same small, deliberate changes apply to airspeed corrections. Make the change on the AI, then wait for the airspeed to respond before changing again (IFH climb error #1 and #3).</p></aside>
+</section>
+
+<!-- 19 SIGHT PICTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Sight picture</span>Attitude indicator · K1b</div>
+  <h2 class="b">Learn the P100i climb picture, then fly it with fingertip pressure</h2>
+  <div class="row c">
+    <div class="col w45" style="align-items:center">
+      <div class="ai b" data-seq="0,0;8,0;8,0;7,0;8,0;8,0;0,0" data-caps="LEVEL · CRUISE|RAISE NOSE · CLIMB ATTITUDE|HOLD · SPEED DECAYS TO 87|SLOW? LOWER 1°|ON SPEED · TRIM|STABILIZED CLIMB|LEVEL-OFF" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon Appendix F · P100i pitch pictures (VFR)</span>V<sub>Y</sub>: spinner on the horizon. Cruise climb: glare shield or top of cowling on the horizon. Use them in VMC to learn the matching attitude-indicator picture.</div>
+      <div class="call faa b"><span class="lbl">IFH 6-20 · glass PFD</span>The pitch scale is graduated in 5° increments; corrections can be made to about ½°. The yellow chevron's point is the nose of the airplane.</div>
+      <div class="call tip b"><span class="lbl">IFH 7-46</span>With a smooth pitch transition, the VSI tape shows an immediate trend upward and stabilizes on a rate equivalent to the pitch and power being used.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Appendix F, p. 265 · IFH pp. 6-20, 7-46 · animated attitude indicator by Savary Lesson Plans (pitch values illustrative; learn the real picture in the airplane)</div>
+  <aside class="notes"><p>The pitch degrees on the animated attitude indicator are illustrative only. Do not memorize a number from this slide; record the attitude the P100i actually needs at 87 and at 76 KIAS with full throttle on a given day, and teach the student to start from that picture.</p></aside>
+</section>
+
+<!-- 20 ENTRY ON THE G3X: FIGURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag wh">IFH 7-46</span>Constant airspeed climb from cruise · CFII 1a</div>
+  <h2 class="b sm">On a glass PFD: raise the chevron, hold the pressure, then set climb power</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/ifh-7-63.webp" alt="FAA illustration of a Garmin PFD before and during a constant airspeed climb from cruise airspeed: manifold pressure and RPM labeled primary power, altimeter area labeled primary pitch, heading indicator primary bank, VSI showing 500 fpm"></div>
+      <figcaption><b>Figure 7-63.</b> Constant airspeed climb from cruise airspeed. IFH p. 7-46</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">“Slowly and smoothly apply aft elevator pressure in order to raise the yellow chevron… until the tip points to the desired degree of pitch.”</li>
+        <li class="b"><b>Hold</b> the aft pressure and smoothly increase power; consult the POH for climb power if anything other than a <b>full-power</b> climb is desired.</li>
+        <li class="b">As airspeed decreases, <b>control forces increase</b>: use trim, which frees attention for the scan.</li>
+        <li class="b">Weight and atmosphere change the rate you get: know how they affect performance.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-46, 7-47, Figure 7-63</div>
+  <aside class="notes"><p>The FAA figure uses a constant-speed propeller airplane (manifold pressure and RPM). In the P100i, with a fixed-pitch propeller, the tachometer alone is the power instrument. The POH climb chart is drawn for full throttle.</p></aside>
+</section>
+
+<!-- 21 STABILIZED CLIMB -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Stabilized climb</span>CFII 1b · PA S2 · R7</div>
+  <h2 class="b">In the stabilized climb, power stays fixed and pitch controls the airspeed</h2>
+  <div class="grid g2">
+    <div class="card b"><h3 class="cy">Power: full throttle, watch the RPM</h3><p>In a normally aspirated engine with a fixed-pitch propeller, RPM decreases as altitude increases. Reference the engine instruments so climb power is maintained and temperatures and pressures stay within limits.</p></div>
+    <div class="card b"><h3 class="cy">Left-turning tendencies</h3><p>Torque and P-factor roll and yaw the airplane left at high power and high pitch: hold right rudder (and aileron) pressure. Keep the heading on the bug and the slip/skid indicator centered.</p></div>
+    <div class="card b"><h3 class="cy">Trim for the new speed</h3><p>As airspeed decreases, the pitch tends to lower unless elevator pressure increases. Trim nose-up so the attitude holds without pressure; any airspeed change requires a trim adjustment.</p></div>
+    <div class="card b"><h3 class="cy">Mixture and climb chart</h3><p>POH Figure 5-15 is drawn for full throttle at 76 KIAS, flaps up, with mixture full rich or leaned to 100 °F rich of peak EGT. Lean above 5,000 ft per the POH cruise guidance.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 3-19 · IFH pp. 7-14, 7-47 · POH VB-2960 Figure 5-15 (p. 5-18) and §4.5k (p. 4-18)</div>
+  <aside class="notes"><p>POH 4.5k: the mixture should be leaned during cruising operation above 5,000 ft and at the pilot's discretion at lower altitudes when 75% power or less is used; if in doubt, full rich below 5,000 ft. The climb chart shows separate curves for full rich and leaned 100 °F rich of peak. Teach the student to keep the scan going while managing the mixture: that is R4, task prioritization.</p></aside>
+</section>
+
+<!-- 22 CORRECTIONS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">IFH 7-16 / 7-48</span>Corrections · CFII 2b</div>
+  <h2 class="b sm">Before correcting, read both the airspeed and the vertical speed</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 600">
+        <text class="lbl" x="10" y="26" style="fill:#2ad8f0">CONSTANT AIRSPEED CLIMB (full throttle)</text>
+        <rect x="10" y="40" width="390" height="250" rx="10" fill="rgba(255,178,31,.10)" stroke="#2a3a58"/><rect x="420" y="40" width="390" height="250" rx="10" fill="rgba(63,224,143,.08)" stroke="#2a3a58"/>
+        <text class="lbl" x="10" y="336" style="fill:#ff4fd8">CONSTANT RATE CLIMB (power for rate)</text>
+        <rect x="10" y="350" width="390" height="240" rx="10" fill="rgba(42,216,240,.08)" stroke="#2a3a58"/><rect x="420" y="350" width="390" height="240" rx="10" fill="rgba(255,77,94,.08)" stroke="#2a3a58"/>
+        <g class="b" data-d=".4"><text class="lbl" x="30" y="80" style="fill:#ffb21f">AIRSPEED LOW · VSI HIGH</text><text class="lbl-lg" x="30" y="130">Lower the nose</text><text class="lbl" x="30" y="172">very slightly, then see</text><text class="lbl" x="30" y="204">if power is needed</text><text class="lbl" x="30" y="260" style="fill:#8592a8">IFH 7-16 / 7-48</text></g>
+        <g class="b" data-d=".8"><text class="lbl" x="440" y="80" style="fill:#3fe08f">AIRSPEED HIGH</text><text class="lbl-lg" x="440" y="130">Raise the nose</text><text class="lbl" x="440" y="172">slightly (low: lower</text><text class="lbl" x="440" y="204">it); accept the VSI</text><text class="lbl" x="440" y="260" style="fill:#8592a8">Paragon A 4a / 4b</text></g>
+        <g class="b" data-d="1.2"><text class="lbl" x="30" y="390" style="fill:#2ad8f0">VSI OK · AIRSPEED LOW</text><text class="lbl-lg" x="30" y="440">Add power</text><text class="lbl" x="30" y="482">lower the nose slightly</text><text class="lbl" x="30" y="514">to hold the VSI</text><text class="lbl" x="30" y="565" style="fill:#8592a8">IFH 7-16</text></g>
+        <g class="b" data-d="1.6"><text class="lbl" x="440" y="390" style="fill:#ff4d5e">VSI LOW · AIRSPEED OK</text><text class="lbl-lg" x="440" y="440">Add throttle</text><text class="lbl" x="440" y="482">then a pitch adjust-</text><text class="lbl" x="440" y="514">ment will be needed</text><text class="lbl" x="440" y="565" style="fill:#8592a8">Paragon E 5a</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 7-48</span>“If the airspeed is low and the pitch is high, a reduction in the pitch attitude alone may solve the problem. Lower the nose of the aircraft very slightly to see if a power reduction is necessary.”</div>
+      <div class="call faa b"><span class="lbl">IFH 7-16</span>If the vertical speed is correct but the airspeed is low, add power; as power increases, lower the miniature aircraft slightly to keep the vertical speed constant.</div>
+      <div class="call tip b"><span class="lbl">In a constant airspeed climb</span>Power is fixed at full throttle, so airspeed errors are corrected with <b>pitch</b> (Paragon 4a/4b). Power changes for rate are the <b>constant rate and airspeed</b> climb (Paragon Task E).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH pp. 7-16, 7-48, 7-50 (error #6) · Paragon P100i V1.6 Task A step 4 and Task E step 5, pp. 203, 211 · chart by Savary Lesson Plans</div>
+  <aside class="notes"><p>IFH climb error #6: failure to cross-check both airspeed and vertical speed before making pitch or power adjustments; a change in one may correct a deviation in the other. Use this grid when the student asks “do I fix it with pitch or power?”.</p></aside>
+</section>
+
+<!-- 23 CLIMBING TURNS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">PA S2 · IR S1</span>Climbing turns</div>
+  <h2 class="b">Climbing turns: combine the two techniques and scan faster</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="100 120 680 500">
+        <ellipse cx="430" cy="520" rx="300" ry="70" class="ghost"/>
+        <path id="hx" class="path draw" data-dur="3.2" d="M430 590L465 586L500 582L534 576L566 570L597 562L625 554L650 545L673 536L692 526L707 515L719 504L726 493L730 481L729 470L724 459L715 447L702 437L686 426L666 416L642 407L616 398L587 390L556 383L523 377L489 372L454 367L418 364L383 362L349 360L315 360L283 360L254 361L226 363L202 366L181 370L163 373L149 378L138 383L132 387L130 392L132 398L138 402L149 407L163 412L181 415L202 419L226 422L254 424L283 425L315 425L349 425L383 423L418 421L454 418L489 413L523 408L556 402L587 395L616 387L642 378L666 369L686 359L702 348L715 338L724 326L729 315L730 304L726 292L719 281L707 270L692 259L673 249L650 240L625 231L597 223L566 215L534 209L500 203L465 199L430 195L395 192L360 191L326 190L294 190L263 191L235 193L210 195L187 198L168 202L153 206L141 211L134 216L130 221L131 226L136 231L145 236L158 240L174 244L194 248L218 251L244 253L273 255L304 255L337 255L371 254L406 252L442 249L477 245L511 240L545 234L577 227L606 220L634 211L658 202L679 192L697 182L711 171L722 160L728 149L730 138"/>
+        <use href="#ac-top" class="fly acft" data-path="#hx" data-dur="9" data-d="3" data-scale="1.2" data-loop data-ease="none"/>
+        <text class="lbl b" data-d="1" x="440" y="615" style="fill:#ffb21f">roll in · bank on the AI</text>
+        <text class="lbl b" data-d="1.4" x="330" y="140" style="fill:#3fe08f">roll out on heading</text><text class="lbl b" data-d="1.4" x="330" y="172" style="fill:#3fe08f">keep 87 KIAS</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Same power, same bank: the airplane climbs at a <b>slightly shallower angle</b>; steep banks significantly <b>decrease the rate of climb</b>.</li>
+        <li class="b">Hold <b>constant airspeed</b> and <b>constant rate of turn</b>, coordinated, in both directions.</li>
+        <li class="b">Standard rate ≈ <b>15% of TAS</b>: at 87 KTAS ≈ <b class="cy">13°</b> of bank.</li>
+        <li class="b">Bank <b>±5°</b> (IR) · heading ±10° (IR, CFI).</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">IFH 7-24</span>Combine straight-climb and turn techniques; increase the rate of cross-check and interpretation to control bank as well as pitch.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 3-20 · IFH pp. 7-24, 7-51 (standard rate ≈ 15% of TAS; 87 ÷ 10 = 8.7 + 4.4 = 13°, calculated) · ACS IR.IV.A.S1 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The climb speed is indicated; true airspeed is higher at altitude, so the standard-rate bank angle will be a degree or two more than 13° as you climb. Use the turn rate trend indicator on the G3X to confirm standard rate rather than a fixed bank number.</p><p>AFH 18-21: an untrained pilot in inadvertent IMC should avoid combined maneuvers such as climbing turns. In training, practise them so they are not new in an emergency.</p></aside>
+</section>
+
+<!-- 24 PARTIAL PANEL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag rd">Partial panel</span>CFII 1a · IR.IV.A.K3</div>
+  <h2 class="b sm">Partial panel climb: enter from climb speed, small inputs, let the tapes settle</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3>Without the attitude indicator</h3><p>During a transition, the airspeed, altimeter and VSI show varying rates of change until the airplane settles at a constant airspeed and attitude. Control pressures, trim and the cross-check must be accurate to keep positive control.</p></div>
+      <div class="card b"><h3>Technique</h3><p>Slow to climb speed in level flight first (easier on partial panel). Then add full throttle and make a <b>small</b> pitch change; read the airspeed and VSI trend; adjust in small steps. Avoid abrupt control inputs.</p></div>
+    </div>
+    <div class="col">
+      <div class="card b"><h3>In the P100i</h3><p>AHRS or ADC failure on the G3X: the G3X reverts to G5 data, or you fly the G5 standby. Heading may be lost: use the magnetic compass. Then exit and avoid IFR conditions if the ADAHRS stays invalid.</p></div>
+      <div class="call warn b"><span class="lbl">Overcontrolling</span>IFH: rapid control movements only compound the deviation and can lead to oscillation, fixation and disorientation.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH pp. 7-14, 7-16, 7-36, 7-37 · POH VB-2960 §3.5e ADAHRS Failures (pp. 3-28, 3-29)</div>
+  <aside class="notes"><p>CFII 1a asks for the entry “using full panel and partial panel.” In the G3X airplane, simulate partial panel by covering the attitude display and flying the airspeed, altitude and VSI tapes, or by flying the G5 alone. Brief which instruments are “failed” before you cover them.</p></aside>
+</section>
+
+<!-- 25 LEVEL-OFF CRUISE -->
+<section data-part="procedure" data-tr="push">
+  <div class="kick b"><span class="tag">Paragon Task G</span>Level-off at cruise airspeed · PA S3 · CFII 1c</div>
+  <h2 class="b">Lead the level-off by 10 percent of the climb rate</h2>
+  <div class="row">
+    <div class="proc col w40">
+      <div class="step"><b>Smoothly lower the nose</b> to begin leveling off using the AI and the rule of thumb: lead ≈ <b class="am">10% of the rate of climb</b> (500 fpm → 50 ft).<span class="co">PARAGON G STEP 1</span></div>
+      <div class="step"><b>Decrease power</b> to the desired cruise flight setting.<span class="co">PARAGON G STEP 2</span></div>
+      <div class="step"><b>Set elevator trim</b> for “hands off” pressure after cruise altitude and airspeed are obtained.<span class="co">PARAGON G STEP 3</span></div>
+    </div>
+    <div class="draw-box">
+      <svg class="dw" viewBox="0 0 1000 600">
+        <g stroke="#1c2a44" stroke-width="2"><line x1="90" y1="160" x2="990" y2="160"/><line x1="90" y1="260" x2="990" y2="260"/><line x1="90" y1="360" x2="990" y2="360"/><line x1="90" y1="460" x2="990" y2="460"/></g>
+        <g class="lbl"><text x="0" y="168">5,100</text><text x="0" y="268">5,000</text><text x="0" y="368">4,900</text><text x="0" y="468">4,800</text></g>
+        <rect x="90" y="160" width="900" height="200" fill="rgba(63,224,143,.06)"/>
+        <path id="lv" class="path draw" data-dur="2.6" d="M100 560L440 310C500 268 540 260 620 260H990"/>
+        <circle class="pt b" data-d="1" cx="440" cy="310" r="10"/><text class="lbl b" data-d="1" x="130" y="290" style="fill:#ffb21f">4,950 · lower nose</text>
+        <text class="lbl b" data-d="1.4" x="640" y="240" style="fill:#3fe08f">5,000 · accelerate</text>
+        <text class="lbl b" data-d="1.8" x="660" y="320" style="fill:#2ad8f0">cruise power · trim</text>
+        <text class="lbl b" data-d="2.2" x="600" y="150" style="fill:#3fe08f">IR / CFI ±100 ft</text>
+        <text class="lbl b" data-d="2.4" x="120" y="590">500 fpm × 10% = 50 ft lead</text>
+        <use href="#ac-side" class="fly acft" data-path="#lv" data-side data-dur="6" data-d="2.6" data-scale="1.6" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Task G, p. 215 · IFH pp. 7-16, 7-48 · AFH p. 3-20 · ACS IR.IV.A.S1, AI.XI.B.S3 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>FAA technique beside the Paragon steps: IFH 7-48 and AFH 3-20 say maintain the climb power setting after lowering the nose until the airspeed approaches the desired cruise airspeed, then reduce power before reaching it to avoid overshooting. Paragon step 2 (decrease power to cruise) is consistent with that when done as the airspeed approaches cruise. Paragon normal cruise is about 2,300 RPM.</p><p>Complete the cruise checklist (POH 4.5k): power set per power table, mixture adjust.</p></aside>
+</section>
+
+<!-- 26 LEVEL-OFF CLIMB SPEED + TREND -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag wh">IFH 7-16 / 7-49</span>Level-off at climbing airspeed · trend vectors</div>
+  <h2 class="b sm">Level at climb speed: lower the nose and reduce power together</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/ifh-7-29.webp" alt="FAA six-pack panel during level-off at cruising speed: altimeter labeled primary pitch, airspeed indicator labeled primary power as airspeed approaches desired value, heading indicator primary bank"></div>
+      <figcaption><b>Figure 7-29.</b> Level off at cruising speed. IFH p. 7-17</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>At climbing airspeed:</b> lower the nose to the level attitude for that speed and <b>simultaneously reduce power</b>; proportionate changes keep the airspeed constant.</li>
+        <li class="b"><b>At cruise:</b> the altimeter becomes primary for pitch; the ASI becomes primary for power as it approaches the desired value.</li>
+        <li class="b"><b>Trend vectors</b> show where airspeed and altitude will be in a few seconds if the current rate continues: use them to time the power reduction.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">IFH error #11 (analog list)</span>Maintain an accelerated cross-check until positively established in straight-and-level flight.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH pp. 7-16, 7-17, 7-19, 7-48, 7-49, 6-26 (trend indicators)</div>
+  <aside class="notes"><p>IFH 6-26 gives the trend vector look-ahead for two specific airplanes (6 seconds for a Cirrus SR20, 10 seconds for a B-737). Check the G3X pilot's guide for the P100i display rather than assuming a number.</p><p>IFH 7-37: within about 10 percent of the climb rate from the target altitude, begin to slow the vertical speed so you capture the altitude without rapid control inputs or uncomfortable G.</p></aside>
+</section>
+
+<!-- 27 DESCENTS (CFII 1d-1f) -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">CFII VI.D 1d–1f</span>The other half of the PTS task: descents</div>
+  <h2 class="b sm">Constant airspeed descent: the mirror image, with power reduced</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 560">
+        <path id="ds" class="path draw" data-dur="2.4" d="M20 80H200C260 80 280 95 320 120L620 420C650 448 670 460 720 460H750"/>
+        <circle class="pt b" data-d=".6" cx="220" cy="82" r="9"/><text class="lbl b" data-d=".6" x="120" y="50">lower nose + reduce power</text>
+        <text class="lbl b" data-d="1.2" x="460" y="230" style="fill:#2ad8f0">ASI primary for pitch</text>
+        <circle class="pt b" data-d="1.6" cx="600" cy="400" r="9"/><text class="lbl b" data-d="1.6" x="200" y="420" style="fill:#ffb21f">lead 10% · raise nose</text><text class="lbl b" data-d="1.6" x="200" y="455" style="fill:#ffb21f">add power</text>
+        <use href="#ac-side" class="fly acft" data-path="#ds" data-side data-dur="6" data-d="2.4" data-scale="1.6" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b" style="font-size:23px">
+        <tr><th>PTS</th><th>Paragon / IFH</th></tr>
+        <tr><td class="k">1d Entry</td><td>Paragon B: lower the nose to the estimated pitch, simultaneously reduce power; IFH: from cruise or after slowing to descent speed in level flight; works with or without an AI</td></tr>
+        <tr><td class="k">1e Stabilized</td><td>ASI primary for pitch, heading for bank, RPM for power; airspeed high → raise the nose (Paragon 3a/3b)</td></tr>
+        <tr><td class="k">1f Level-off</td><td>Paragon H: raise the nose with a 10% lead, increase power to cruise, trim. IFH: to return to cruise, add power before raising the nose</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-8081-9E Area VI Task D 1d–1f · Paragon P100i V1.6 Task B and Task H, pp. 205, 216 · IFH pp. 7-17, 7-49, 7-50 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The full descent lesson is its own deck (Constant Airspeed Descents). This slide makes sure the CFII applicant can describe all six items of PTS objective 1 from this deck. IFH 7-17 also gives a 100–150 ft lead at 500 fpm for a level-off at an airspeed higher than the descent speed, and 50 ft when leveling at descent airspeed.</p></aside>
+</section>
+
+<!-- 28 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS / PTS</span>Tolerances · knowledge · risk · skills</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 29 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">PA S3 · IR S1 · AI S3</span>Completion standards</div>
+  <h2 class="b">Level off on the assigned altitude and hold it</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">±<span class="count" data-to="100">0</span><small>ft</small></div><div class="k">Altitude · IR / CFI</div><div class="s2">Private: ±200 ft</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>°</small></div><div class="k">Heading · IR / CFI</div><div class="s2">Private: ±20°</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>kt</small></div><div class="k">Airspeed · all</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="5">0</span><small>°</small></div><div class="k">Bank in turns · IR</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px;font-size:24px">
+    <tr><th>Test</th><th>Task</th><th>Altitude</th><th>Heading</th><th>Airspeed</th><th>Extra</th></tr>
+    <tr><td class="k">Private · ACS-6C</td><td class="mono">PA.VIII.B</td><td class="n">±200 ft</td><td class="n">±20°</td><td class="n">±10 kt</td><td>Level off at the assigned altitude</td></tr>
+    <tr><td class="k">Instrument · ACS-8C</td><td class="mono">IR.IV.A</td><td class="n">±100 ft</td><td class="n">±10°</td><td class="n">±10 kt</td><td>Bank ±5° during turns</td></tr>
+    <tr><td class="k">CFI · ACS-25</td><td class="mono">AI.XI.B</td><td class="n">±100 ft</td><td class="n">±10°</td><td class="n">±10 kt</td><td>Demonstrate and simultaneously explain; analyze and correct errors</td></tr>
+    <tr><td class="k">CFII · PTS 8081-9E</td><td class="mono">VI.D</td><td colspan="3">From an instructional standpoint</td><td>Describe, demonstrate and explain, analyze and correct simulated errors</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 47 · FAA-S-ACS-8C p. 10 · FAA-S-ACS-25 p. 76 · FAA-S-8081-9E p. 34 · Paragon Task H completion standards (±100 ft, ±10°, ±10 kt, ±5°), p. 216</div>
+  <aside class="notes"><p>The Private ACS tolerances are twice as wide for altitude and heading. The CFI ACS uses the instrument-rating numbers. The CFII PTS task itself states no numbers; it references FAA-S-ACS-8 and evaluates instructional knowledge and the demonstration.</p></aside>
+</section>
+
+<!-- 30 CFII PTS MAP -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag">CFII PTS</span>Area VI Task D objectives 1–4</div>
+  <h2 class="b sm">The CFII task, item by item</h2>
+  <div class="grid g2" style="gap:0 60px">
+    <div>
+      <div class="el b"><span class="c ck">1a</span><span class="x"><b>Entry into a straight climb or climbing turn, full and partial panel, from cruising or climbing airspeed</b><span class="why">Slides 7, 17, 20, 23, 24</span></span></div>
+      <div class="el b"><span class="c ck">1b</span><span class="x"><b>A stabilized straight climb or climbing turn</b><span class="why">Slides 18, 21–23</span></span></div>
+      <div class="el b"><span class="c ck">1c</span><span class="x"><b>Level-off at cruising or climbing airspeed</b><span class="why">Slides 25–26</span></span></div>
+      <div class="el b"><span class="c ck">1d–f</span><span class="x"><b>Descent entry, stabilized descent, level-off</b><span class="why">Slide 27</span></span></div>
+      <div class="el b"><span class="c cs">3</span><span class="x"><b>Demonstrates and simultaneously explains</b> a constant airspeed climb and descent<span class="why">Slide 17 (say it while you do it) · procedure slides 16–26</span></span></div>
+    </div>
+    <div>
+      <div class="el b"><span class="c cr">2a</span><span class="x"><b>Failure to use a proper power setting and pitch attitude</b><span class="why">Slides 18, 36 (IFH errors 1, 5)</span></span></div>
+      <div class="el b"><span class="c cr">2b</span><span class="x"><b>Improper correction of vertical rate, airspeed, heading, or rate-of-turn errors</b><span class="why">Slides 22, 36 (IFH error 6)</span></span></div>
+      <div class="el b"><span class="c cr">2c</span><span class="x"><b>Uncoordinated use of controls</b><span class="why">Slides 17, 21, 23 (rudder for torque and P-factor)</span></span></div>
+      <div class="el b"><span class="c cr">2d</span><span class="x"><b>Improper trim control</b><span class="why">Slides 18, 21, 36 (IFH error 4)</span></span></div>
+      <div class="el b"><span class="c cs">4</span><span class="x"><b>Analyzes and corrects simulated common errors</b><span class="why">Slides 22, 36</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-8081-9E p. 34, Area VI Task D</div>
+</section>
+
+<!-- 32 RISK 1 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>PA / AI R1–R4 · identify, assess, mitigate</div>
+  <h2 class="b sm">Risk elements, and how to manage each one (1 of 2)</h2>
+  <div class="grid g2" style="gap:0 50px">
+    <div>
+      <div class="el b"><span class="c cr">R1</span><span class="x"><b>Instrument flying hazards, including failure to maintain VFR, spatial disorientation, loss of control, fatigue, stress, and emergency off airport landings.</b><span class="why">Slides 33–34: AFH 18 emergency climb, illusions; IMSAFE before flight.</span></span></div>
+      <div class="el b"><span class="c cr">R2</span><span class="x"><b>When to seek assistance or declare an emergency in a deteriorating situation.</b><span class="why">AIM 6-1-2: urgency the moment you are doubtful; ask early.</span></span></div>
+    </div>
+    <div>
+      <div class="el b"><span class="c cr">R3</span><span class="x"><b>Collision hazards.</b><span class="why">Safety pilot lookout, good weather margin (AIM 4-3-16 c), brief exchange of controls.</span></span></div>
+      <div class="el b"><span class="c cr">R4</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Fly first; mixture, radios and checklists only between scans; minimal head movement (coriolis).</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>ACS PA.VIII.B / AI.XI.B R1–R4 · AFH pp. 18-17 to 18-21 · AIM 6-1-2, 4-3-16 c · PHAK p. 2-8 (IMSAFE) · IFH p. 3-6</div>
+  <aside class="notes"><p>PHAK 2-8 IMSAFE: Illness, Medication, Stress, Alcohol, Fatigue, Emotion. Fatigue “may not be apparent to a pilot until serious errors are made.” IFH 3-8: illness, medication, alcohol, fatigue, sleep loss and mild hypoxia increase susceptibility to spatial disorientation (IR.IV.A.R1).</p></aside>
+</section>
+
+<!-- 33 RISK 2 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>PA / AI R5–R8 · IR R1–R3</div>
+  <h2 class="b sm">Risk elements, and how to manage each one (2 of 2)</h2>
+  <div class="grid g2" style="gap:0 50px">
+    <div>
+      <div class="el b"><span class="c cr">R5</span><span class="x"><b>Fixation and omission.</b><span class="why">Radial scan back to the AI; include RPM, heading and trend vectors.</span></span></div>
+      <div class="el b"><span class="c cr">R6</span><span class="x"><b>Instrument interpretation.</b><span class="why">Know P100i pitch/power numbers; read ASI and VSI before correcting.</span></span></div>
+      <div class="el b"><span class="c cr">R7</span><span class="x"><b>Control application solely by reference to instruments.</b><span class="why">Small, smooth pressures on the AI; wait for the result.</span></span></div>
+      <div class="el b"><span class="c cr">R8</span><span class="x"><b>Trimming the aircraft.</b><span class="why">Hold the attitude, then trim off pressure; re-trim after every speed change.</span></span></div>
+    </div>
+    <div>
+      <div class="el b"><span class="c cr">IR R1</span><span class="x"><b>Situations that can affect physiology and degrade instrument cross-check.</b><span class="why">IMSAFE; mild hypoxia and fatigue raise disorientation risk.</span></span></div>
+      <div class="el b"><span class="c cr">IR R2</span><span class="x"><b>Spatial disorientation and optical illusions.</b><span class="why">Slide 34: somatogravic and inversion illusions at level-off.</span></span></div>
+      <div class="el b"><span class="c cr">IR R3</span><span class="x"><b>Flying unfamiliar aircraft or operating with unfamiliar flight display systems and avionics.</b><span class="why">Slide 8: new airplane, new numbers; learn G3X/G5 first in VMC.</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>ACS PA.VIII.B / AI.XI.B R5–R8 · ACS IR.IV.A R1–R3 · IFH pp. 3-5 to 3-9, 6-11 to 6-13, 7-50 · PHAK pp. 2-8, 2-26</div>
+  <aside class="notes"><p>PHAK 2-26 warns that reliance on automation erodes manual skills; IFH and PHAK both recommend hand-flying regularly. That ties R7 and IR R3 together: hand-fly climbs on the G3X until the picture is automatic.</p></aside>
+</section>
+
+<!-- 34 VFR INTO IMC -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag rd">PA R1 · R2</span>Inadvertent VFR into IMC</div>
+  <h2 class="b sm">An untrained pilot in IMC climbs differently: one bar width, accept the speed</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/afh-18-14.webp" alt="FAA illustration of a Garmin PFD in a climb with the yellow chevron one bar width above the horizon and the VSI showing 500 fpm"></div>
+      <figcaption><b>Figure 18-14.</b> Level climb. AFH p. 18-20</figcaption></figure>
+    <div class="col">
+      <ol class="b">
+        <li class="b"><b>Recognize</b> and accept the emergency.</li>
+        <li class="b"><b>Maintain control:</b> trust the instruments, wings level, fingertip control.</li>
+        <li class="b"><b>Get assistance</b> to get the airplane safely on the ground.</li>
+      </ol>
+      <div class="call faa b"><span class="lbl">AFH 18-20 · climbs</span>Raise the miniature airplane no more than one bar width and apply power; accept whatever speed results. Counter torque and P-factor. Add power in 100 RPM steps if the rate is inadequate.</div>
+      <div class="call warn b"><span class="lbl">AIM 6-1-2</span>“This is the time to ask for help, not after the situation has developed into a distress condition.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 18-17 to 18-21, Figure 18-14 · AIM 6-1-2</div>
+  <aside class="notes"><p>Contrast for the Private student: the ACS skill is a precise constant airspeed climb, but in a real inadvertent IMC encounter the AFH asks for the gentlest possible climb, accepting the speed, with no combined maneuvers. Practise the precise version in training so the gentle version is easy when it counts. Resume level flight by lowering the pitch to level, letting the airspeed increase to near cruise, then reducing power (AFH 18-20).</p></aside>
+</section>
+
+<!-- 35 SPATIAL DISORIENTATION -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag rd">IR.IV.A.R2</span>Spatial disorientation at the level-off</div>
+  <h2 class="b sm">Leveling off and accelerating can feel like pitching up or tumbling backward</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <path id="sd" class="path draw" data-dur="2" d="M40 480L380 250C430 218 460 210 520 210H880"/>
+        <g class="b" data-d="2"><g transform="translate(650 100) rotate(-28)"><use href="#ac-side" transform="scale(2.4)" style="color:#ff4d5e;opacity:.55"/></g>
+          <text class="lbl" x="250" y="60" style="fill:#ff4d5e">FEELS: nose up / tumbling back</text></g>
+        <g class="b" data-d="2.6"><g transform="translate(650 210)"><use href="#ac-side" class="acft" transform="scale(2.4)"/></g>
+          <text class="lbl" x="440" y="290" style="fill:#3fe08f">ACTUAL: level, accelerating</text></g>
+        <g class="b" data-d="3.2"><path d="M650 320C650 400 600 440 520 460" stroke="#ffb21f" stroke-width="5" fill="none" marker-end="url(#arw-am)"/>
+          <text class="lbl" x="230" y="500" style="fill:#ffb21f">disoriented reaction: push nose low</text></g>
+        <use href="#ac-side" class="fly acft" data-path="#sd" data-side data-dur="2" data-scale="1.6"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card b"><h3 class="rd">Somatogravic</h3><p>Rapid acceleration stimulates the otolith organs like tilting the head back: illusion of a nose-up attitude; the pilot may push into a nose-low or dive attitude.</p></div>
+      <div class="card b"><h3 class="rd">Inversion</h3><p>An abrupt change from climb to straight-and-level can create the illusion of tumbling backwards; the pilot may push abruptly nose-low.</p></div>
+      <div class="call tip b"><span class="lbl">Mitigate</span>Smooth level-off with the lead, minimal head movement, and trust the instruments over sensations.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 3-6 to 3-9 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>IFH 3-8 also describes a demonstration “climbing while turning”: in a well-coordinated turn of about 1.5 G (approximately 50° bank) with eyes closed, the usual illusion is that of a climb. Do this only with an instructor and at a safe altitude (IFH 3-8).</p></aside>
+</section>
+
+<!-- 36 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>PA S1–S3 · AI S1–S4 · IR S1–S2</div>
+  <h2 class="b sm">Skills the examiner will watch</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Transition to the climb pitch attitude and power setting on an assigned heading using proper instrument cross-check and interpretation, and coordinated flight control application.</b><span class="why">Paragon A steps 1–3 · slides 17, 20</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Climb at a constant airspeed to specific altitudes in straight flight and turns.</b><span class="why">Paragon A steps 4–5 · slides 18, 21–23</span></span></div>
+  <div class="el b"><span class="c cs">S3</span><span class="x"><b>Level off at the assigned altitude and maintain altitude ±200 ft (PA) / ±100 ft (AI), heading ±20° / ±10°, and airspeed ±10 knots.</b><span class="why">Paragon G · slides 25–26</span></span></div>
+  <div class="el b"><span class="c cs">AI S4</span><span class="x"><b>Analyze and correct common errors related to this Task.</b><span class="why">Slides 22, 36</span></span></div>
+  <div class="el b"><span class="c cs">IR S1–S2</span><span class="x"><b>Maintain altitude ±100 ft during level flight, selected headings ±10°, airspeed ±10 knots, bank ±5° during turns · use proper cross-check and interpretation, and apply the appropriate pitch, bank, power, and trim corrections.</b></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C PA.VIII.B S1–S3 · FAA-S-ACS-25 AI.XI.B S1–S4 (“demonstrates and simultaneously explains how to”) · FAA-S-ACS-8C IR.IV.A S1–S2</div>
+</section>
+
+<!-- 37 ERRORS 1 -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">AI.XI.B.K2 · CFII 2</span>Common errors related to this Task · IFH 7-50</div>
+  <h2 class="b sm">Common climb errors in the IFH list, and the IFH fix for each</h2>
+  <div class="errs">
+    <div class="er b"><h4>1 · Overcontrolling pitch on beginning the climb</h4><p><span class="lb fx">Fix</span>Small changes; be patient while the new speeds and vertical speed rates stabilize; don't rush into another change until the first one is validated. <i>IFH 7-50</i></p></div>
+    <div class="er b"><h4>2 · Failure to increase the rate of instrument cross-check</h4><p><span class="lb fx">Fix</span>Any time a pitch or power change is made, increase the rate you cross-check the instruments. <i>IFH 7-50</i></p></div>
+    <div class="er b"><h4>3 · Failure to maintain new pitch attitudes</h4><p><span class="lb fx">Fix</span>Hold the new pitch attitude until the change is validated; use trim to assist in maintaining it. <i>IFH 7-50</i></p></div>
+    <div class="er b"><h4>4 · Failure to utilize effective trim techniques</h4><p><span class="lb fx">Fix</span>Trim, so you fly without holding pressure on the control yoke. <i>IFH 7-50</i></p></div>
+    <div class="er b"><h4>5 · Failure to learn and utilize proper power settings</h4><p><span class="lb fx">Fix</span>Learn the airplane's pitch and power settings in order to expedite changing the flightpath. <i>IFH 7-50</i></p></div>
+    <div class="er b"><h4>6 · Failure to cross-check both airspeed and vertical speed prior to making adjustments to pitch and or power</h4><p><span class="lb fx">Fix</span>Cross-check both first: a change in one may correct a deviation in the other. <i>IFH 7-50</i></p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 7-50 (Common Errors in Straight Climbs and Descents, errors 1–6, EFD; list continues p. 7-51) · fixes: IFH p. 7-50</div>
+  <aside class="notes"><p>Errors and fixes are from the IFH list (p. 7-50, EFD section); errors 7–10 (level-off, supporting instruments, lead time, ballooning) continue on p. 7-51. No cause line is shown: each card gives the error in the IFH wording and the fix the IFH text gives for it (owner rule: a cause only where an FAA source states it). P100i pitch/power numbers for error 5 are on the Paragon procedure slides of this deck.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

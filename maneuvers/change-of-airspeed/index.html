@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Change of Airspeed · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Change of Airspeed","codes":["IR.IV.A","CFII.VI.C"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"IR.IV.A":["K1","K2","K3","R1","R2","R3","S1","S2"],
+"CFII.VI.C":["1a","1b","2a","2b","2c","2d","2e","3","4"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Attitude instrument flying</span>Instrument · CFII</div>
+  <h1 class="b" style="margin-top:26px">Change of<br>Airspeed</h1>
+  <div class="sub b">Straight-and-level and turning flight · full and partial panel</div>
+  <div class="codes b"><span><b>IR.IV.A</b> Instrument ACS-8C</span><span><b>CFII.VI.C</b> CFII PTS 8081-9E</span></div>
+  <div style="position:absolute;right:110px;top:170px;width:880px;height:700px">
+    <svg class="dw" viewBox="0 300 1000 400">
+      <line class="ghost" x1="20" y1="430" x2="980" y2="430"/>
+      <path id="hero" class="path draw" data-dur="2.4" d="M20 430H980"/>
+      <g class="b" data-d=".6"><g transform="translate(170 430) rotate(-1) scale(2.6)"><use href="#ac-side" class="acft" opacity=".55"/></g>
+        <text class="lbl" x="80" y="520" style="fill:#2ad8f0">CRUISE · ≈ 2,300 RPM</text><text class="lbl" x="80" y="550">nose lower</text></g>
+      <g class="b" data-d="1"><g transform="translate(500 430) rotate(-4) scale(2.6)"><use href="#ac-side" class="acft" opacity=".55"/></g>
+        <text class="lbl" x="420" y="520" style="fill:#ffb21f">POWER REDUCED</text><text class="lbl" x="420" y="550">nose rising, trim</text></g>
+      <g class="b" data-d="1.4"><g transform="translate(830 430) rotate(-8) scale(2.6)"><use href="#ac-side" class="acft" opacity=".55"/></g>
+        <text class="lbl" x="720" y="520" style="fill:#3fe08f">90 KIAS · ≈ 2,100–2,200 RPM</text><text class="lbl" x="720" y="550">nose higher, same altitude</text></g>
+      <text class="lbl-lg b" x="20" y="380" data-d="1.8">Altitude held: ±100 ft</text>
+      <text class="lbl b" x="20" y="620" data-d="2.1">Pitch angles exaggerated for clarity</text>
+      <use href="#ac-side" class="fly acft" data-path="#hero" data-dur="7" data-scale="1.4" data-side data-loop data-d="2.4"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers the instrument task Change of Airspeed in straight-and-level and turning flight. It meets the Instrument Rating ACS task IR.IV.A (Instrument Flight) and the CFII PTS Area VI Task C.</p><p>Flown in the Piper Pilot 100i (Garmin G3X Touch PFD, Garmin G5 standby, fixed-pitch propeller). Procedure from the Paragon Standards Manual P100i V1.6; airplane numbers from the PA-28-181 POH (VB-2960).</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from why it matters to the errors the examiner watches for</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="560">objective · where you use it</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="380" y="90">2 · Aerodynamics &amp; instruments</text><text class="lbl" x="380" y="60">AOA · bank vs TAS · scan · failures · illusions</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="800" y="490">3 · P100i procedure</text><text class="lbl" x="800" y="520">Paragon · level · turning · partial panel</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1190" y="70">4 · Standards</text><text class="lbl" x="1190" y="40">tolerances · CFII items · risks · skills</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1470" y="380">5 · Common errors</text><text class="lbl" x="1470" y="410">error → FAA fix</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS · PTS</span>Objective</div>
+  <h2 class="b">Change speed solely by instruments without losing altitude, heading or rate of turn</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3 class="cy">Instrument Rating · IR.IV.A Instrument Flight</h3><p>“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with performing basic flight maneuvers solely by reference to instruments.”</p></div>
+      <div class="card b"><h3 class="gr">CFII · Area VI Task C</h3><p>Change of airspeed in straight-and-level and turning flight: describe the full panel and partial panel procedure, coordination and trim, and the common errors; <b>demonstrate and simultaneously explain</b> it; <b>analyze and correct</b> simulated common errors.</p></div>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">IFH 7-11 · why we practice it</span>“Practice of airspeed changes in straight-and-level flight provides an excellent means of developing increased proficiency in all three basic instrument skills…”</div>
+      <div class="call faa b"><span class="lbl">IFH 7-24 · in turns</span>“Since the maneuver involves simultaneous changes in all components of control, proper execution requires rapid cross-check and interpretation as well as smooth control.”</div>
+      <div class="call tip b"><span class="lbl">Three basic instrument skills</span>Cross-check and interpretation, which together give positive aircraft control (IFH 6-10, 7-11).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 10 (IR.IV.A) · FAA-S-8081-9E pp. 32–33 (Area VI note, Task C) · IFH FAA-H-8083-15B pp. 6-10, 7-11, 7-24</div>
+  <aside class="notes"><p>The Instrument ACS does not have a separate “change of airspeed” task: it is part of IR.IV.A Instrument Flight, which covers all basic attitude instrument maneuvers. The CFII PTS lists it as its own task. The CFII PTS note for Area VI: the evaluator selects Task H and at least one other task, and the applicant chooses either the primary and supporting or the control and performance method for teaching the area. This deck teaches both.</p></aside>
+</section>
+
+<!-- 4 WHERE YOU USE IT -->
+<section data-part="why">
+  <div class="kick b"><span class="tag">Paragon P100i</span>Why it matters · IR.IV.A.K1</div>
+  <h2 class="b">Every hold and every approach in the P100i starts with a speed change</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 560">
+        <line x1="20" y1="500" x2="940" y2="500" stroke="#1c2a44" stroke-width="2"/>
+        <path id="appr" class="path draw" data-dur="2.6" d="M30 150H560L900 420"/>
+        <g class="b" data-d=".6"><circle class="pt" cx="120" cy="150" r="9"/><text class="lbl" x="40" y="120" style="fill:#2ad8f0">Cruise · ≈ 2,300 RPM</text></g>
+        <g class="b" data-d="1"><circle class="pt" cx="330" cy="150" r="9"/><text class="lbl" x="230" y="210" style="fill:#ffb21f">Slow to 90 KIAS</text><text class="lbl" x="230" y="240">≈ 2,100–2,200 RPM</text><text class="lbl" x="230" y="270">≥ 3 NM before the FAF</text></g>
+        <g class="b" data-d="1.4"><circle class="pt" cx="560" cy="150" r="9"/><text class="lbl" x="560" y="110" style="fill:#ff4fd8">½ dot below GS</text><text class="lbl" x="420" y="330">1,800 RPM · flaps 10°</text><text class="lbl" x="420" y="360">hold 90 KIAS</text></g>
+        <g class="b" data-d="1.8"><text class="lbl" x="700" y="460" style="fill:#3fe08f">glideslope to DA</text></g>
+        <use href="#ac-side" class="fly acft" data-path="#appr" data-dur="6" data-scale="1.2" data-side data-loop data-d="2.6"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon · Holding</span>When three minutes from the clearance limit with no further clearance: <b>reduce speed to 90 KIAS (approx. 2,200 RPM and 4–5° pitch)</b>.</div>
+      <div class="call pf b"><span class="lbl">Paragon · Approaches</span>Be at <b>90 KIAS (2,100–2,200 RPM)</b> at least 3 NM before the FAF (vectors) or before the intermediate segment (full approach).</div>
+      <div class="call faa b"><span class="lbl">IR.IV.A.K1</span>“Elements related to attitude instrument flying during straight-and-level flight, climbs, turns, and descents while conducting <b>various instrument flight procedures</b>.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 S-Turns p. 177 (normal cruise ≈ 2,300 RPM) · Holding p. 235 · Precision Approach pp. 242–243 · Non-Precision Approach p. 247 · FAA-S-ACS-8C IR.IV.A.K1 · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>Show the student why this “training maneuver” is real: in the P100i every ILS, RNAV and hold begins with slowing from cruise to 90 KIAS while holding altitude and heading, often in a turn on vectors. If the speed change is sloppy, the approach starts behind the airplane.</p></aside>
+</section>
+
+<!-- 5 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Aerodynamics &amp; instruments</span>IR.IV.A K1 · K2 · K3 · R2</div>
+  <h2 class="b" style="font-size:100px">Power sets the speed,<br>pitch keeps the altitude</h2>
+</section>
+
+<!-- 6 AOA AND SPEED -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">PHAK 5-3</span>Angle of attack and airspeed · K1</div>
+  <h2 class="b">For every level-flight airspeed there is one angle of attack</h2>
+  <div class="row">
+    <div class="col w55">
+      <figure class="fig b l"><div class="im"><img src="img/phak-5-3.webp" alt="FAA illustration of an airfoil at level high speed with about 3 degrees angle of attack, level cruise speed with about 6 degrees and level low speed with about 12 degrees"></div>
+        <figcaption><b>Figure 5-3.</b> Angle of attack at various speeds. PHAK p. 5-3</figcaption></figure>
+      <div class="call faa b"><span class="lbl">PHAK 5-4</span>“All other factors being constant, for every AOA there is a corresponding airspeed required to maintain altitude in steady, unaccelerated flight…”</div>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Power reduced:</b> thrust &lt; drag, the airplane decelerates. Lift drops, so the pilot <b>increases AOA</b> (raises the nose) to keep lift equal to weight.</li>
+        <li class="b"><b>Power added:</b> thrust &gt; drag, the airplane accelerates. Lift rises, so the pilot <b>decreases AOA</b> (lowers the nose) or it climbs.</li>
+        <li class="b">The speed stabilizes again when <b>thrust equals drag</b>.</li>
+        <li class="b">Slow far enough and the required AOA reaches the <b class="rd">critical AOA</b>: extra vigilance at low power and low speed.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 5-3, 5-4, Figure 5-3</div>
+  <aside class="notes"><p>Lift depends on AOA and airspeed together. To stay level while the speed changes, the pilot trades one for the other. That is the whole maneuver: power changes the speed, pitch (AOA) holds the altitude.</p><p>PHAK 5-3: “When the airspeed is low, the AOA must be relatively high if the balance between lift and weight is to be maintained.”</p></aside>
+</section>
+
+<!-- 7 TIMING OF PITCH -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PHAK 5-3</span>Coordinate pitch with the power · K1 · CFII 1a</div>
+  <h2 class="b">Lower the nose too fast you sink, too slow you climb</h2>
+  <div class="row">
+    <div class="draw-box w60">
+      <svg class="dw" viewBox="0 0 1000 600">
+        <g stroke="#1c2a44" stroke-width="1.5"><line x1="100" y1="540" x2="960" y2="540"/><line x1="100" y1="40" x2="100" y2="540"/></g>
+        <text class="lbl" x="20" y="30">ALTITUDE</text><text class="lbl" x="820" y="580">TIME →</text>
+        <line class="draw" x1="100" y1="300" x2="960" y2="300" stroke="#3fe08f" stroke-width="2" stroke-dasharray="10 8" data-keepdash/>
+        <text class="lbl" x="110" y="285" style="fill:#3fe08f">assigned altitude</text>
+        <g class="b" data-d=".4"><line x1="240" y1="60" x2="240" y2="540" stroke="#ff4fd8" stroke-width="2"/><text class="lbl" x="250" y="80" style="fill:#ff4fd8">POWER ADDED</text></g>
+        <path class="draw" data-d="1" data-dur="2" d="M100 300H240C420 300 520 150 940 110" stroke="#ffb21f" stroke-width="6" fill="none"/>
+        <text class="lbl b" x="420" y="80" data-d="2.4" style="fill:#ffb21f">pitch lowered too slowly → climbs</text>
+        <path class="draw" data-d="1.6" data-dur="2" d="M240 300C330 300 420 450 940 480" stroke="#ff4d5e" stroke-width="6" fill="none"/>
+        <text class="lbl b" x="420" y="525" data-d="3" style="fill:#ff4d5e">pitch lowered too fast → descends</text>
+        <path class="path draw" data-d="2.2" data-dur="2" d="M240 300C420 302 620 298 940 300"/>
+        <text class="lbl b" x="420" y="340" data-d="3.6" style="fill:#ff4fd8">pitch lowered with the speed → level</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 5-3</span>“The timing of this decrease in AOA needs to be coordinated with the increase in thrust and airspeed. Otherwise, if the AOA is decreased too fast, the aircraft will descend, and if the AOA is decreased too slowly, the aircraft will climb.”</div>
+      <div class="call faa b"><span class="lbl">IFH 7-9 · pitch, bank, power together</span>“For changes in airspeed in straight-and-level flight, pitch, bank, and power must be coordinated in order to maintain constant altitude and heading.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C p. 5-3 · IFH FAA-H-8083-15B p. 7-9 · drawing by Savary Lesson Plans (illustrative curves)</div>
+  <aside class="notes"><p>Draw this one on the whiteboard. The pitch change is not a single event: it follows the airspeed as it changes. The same is true in reverse when slowing: raise the nose progressively as the airspeed decays.</p><p>This answers CFII 1a: the procedure for maintaining altitude while changing airspeed.</p></aside>
+</section>
+
+<!-- 8 LEFT TURNING / COORDINATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">IFH 7-9 · 7-11</span>Coordination · CFII 1b · K1</div>
+  <h2 class="b">Every power change tries to yaw the nose: lead it with rudder</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <g transform="translate(230 250)">
+          <g><use href="#ac-top" class="acft" transform="scale(4)"/><animateTransform attributeName="transform" type="rotate" values="0;0;-7;-7;0;0" keyTimes="0;.2;.35;.6;.75;1" dur="6s" repeatCount="indefinite"/></g>
+        </g>
+        <path d="M230 90A160 160 0 0 0 120 140" stroke="#ff4fd8" stroke-width="5" fill="none" marker-end="url(#arw-mg)"/>
+        <text class="lbl-lg" x="130" y="440" style="fill:#ff4fd8">POWER UP</text>
+        <text class="lbl" x="80" y="480">nose yaws and rolls left</text><text class="lbl" x="80" y="510" style="fill:#3fe08f">→ right rudder + aileron</text>
+        <g transform="translate(670 250)">
+          <g><use href="#ac-top" class="acft" transform="scale(4)"/><animateTransform attributeName="transform" type="rotate" values="0;0;6;6;0;0" keyTimes="0;.2;.35;.6;.75;1" dur="6s" repeatCount="indefinite"/></g>
+        </g>
+        <path d="M670 90A160 160 0 0 1 780 140" stroke="#2ad8f0" stroke-width="5" fill="none" marker-end="url(#arw-cy)"/>
+        <text class="lbl-lg" x="560" y="440" style="fill:#2ad8f0">POWER DOWN</text>
+        <text class="lbl" x="520" y="480">thrust and torque decrease</text><text class="lbl" x="520" y="510" style="fill:#3fe08f">→ be ready with left rudder</text>
+        <text class="lbl" x="260" y="40">P100i · fixed-pitch propeller · yaw exaggerated</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 7-9 · power added</span>“With an increase in power, the airplane tends to yaw and roll to the left unless counteracting aileron and rudder pressures are applied.”</div>
+      <div class="call faa b"><span class="lbl">IFH 7-11 · power reduced</span>“As thrust decreases, increase the speed of the cross-check and be ready to apply left rudder, back-elevator, and aileron control pressure the instant the pitch-and-bank instruments show a deviation…”</div>
+      <div class="call pf b"><span class="lbl">Paragon · steps 1</span>Power and elevator pressure move together, <b>“coordinating with rudder.”</b></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-9, 7-11 · Paragon P100i V1.6 Straight and Level, pp. 218–219 · POH VB-2960 §7.5 (fixed-pitch propeller) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>IFH 7-9: a single-engine propeller airplane “tends to change attitude around all axes of movement” when power changes. The heading indicator and the slip/skid ball show it first. The amount of correction depends on how big and how fast the power change is, so smooth throttle movement makes the rudder job easy.</p></aside>
+</section>
+
+<!-- 9 BANK VS TAS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">IFH 7-24</span>Turning flight · K1 · CFII 1a</div>
+  <h2 class="b sm">Same standard rate, different speed: the bank angle must change with the airspeed</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 640">
+        <path id="c1" class="ghost" d="M400 80A240 240 0 1 1 399.9 80"/>
+        <path id="c2" class="ghost" d="M400 115A205 205 0 1 1 399.9 115"/>
+        <path class="draw" d="M400 80A240 240 0 1 1 399.9 80" stroke="#2ad8f0" stroke-width="4" fill="none"/>
+        <path class="draw" data-d=".4" d="M400 115A205 205 0 1 1 399.9 115" stroke="#3fe08f" stroke-width="4" fill="none"/>
+        <use href="#ac-top" class="fly acft" data-path="#c1" data-dur="8" data-scale="1.3" data-ease="none" data-loop/>
+        <use href="#ac-top" class="fly acft" data-path="#c2" data-dur="8" data-scale="1.1" data-ease="none" data-loop/>
+        <text class="lbl-lg" x="400" y="300" text-anchor="middle">Both: 3°/s</text>
+        <text class="lbl" x="400" y="335" text-anchor="middle">360° in 2 min</text>
+        <text class="lbl" x="400" y="380" text-anchor="middle" style="fill:#2ad8f0">105 KTAS · r ≈ 3,390 ft</text>
+        <text class="lbl" x="400" y="412" text-anchor="middle" style="fill:#3fe08f">90 KTAS · r ≈ 2,900 ft</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 7-24</span>“The angle of bank necessary for a given rate of turn is proportional to the true airspeed… During a reduction of airspeed, <b>decrease the angle of bank and increase the pitch attitude</b> to maintain altitude and a standard rate turn.”</div>
+      <table class="t b">
+        <tr><th>TAS</th><th>Paragon rule of thumb</th><th>Exact (calculated)</th></tr>
+        <tr><td class="k">105 kt</td><td class="n">10.5 + 5.25 ≈ 16°</td><td class="n">16.1°</td></tr>
+        <tr><td class="k">90 kt</td><td class="n">9 + 4.5 ≈ 13.5°</td><td class="n">13.9°</td></tr>
+      </table>
+      <div class="call pf b"><span class="lbl">Paragon · Turns (IR)</span>Bank for standard rate = airspeed ÷ 10, plus half the result; do not exceed 30°.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 7-24 · Paragon P100i V1.6 Turns (IR), p. 221 · PHAK FAA-H-8083-25C p. 5-39 (rate and radius formulas) · values calculated, rounded · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Math for the CFII: bank = arctan(ROT × TAS ÷ 1,091). At 90 KTAS: arctan(3 × 90 ÷ 1,091) = arctan(0.247) = 13.9°. At 105 KTAS: arctan(0.289) = 16.1°. Radius = TAS² ÷ (11.26 × tan bank): 8,100 ÷ (11.26 × 0.247) ≈ 2,900 ft; 11,025 ÷ (11.26 × 0.289) ≈ 3,390 ft.</p><p>105 KTAS is about what the POH cruise table gives at 4,000 ft with 55% power (≈ 2,300 RPM, 103–105 KTAS, POH Figure 5-21). In the animation both airplanes complete the circle in the same time: same rate, but the slower one needs less bank and flies a smaller circle.</p></aside>
+</section>
+
+<!-- 10 CONTROL AND PERFORMANCE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IFH 6-2 · 6-3</span>Method 1 · Control and performance · K2</div>
+  <h2 class="b">Set attitude and power on the control instruments, read the result on the others</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 600">
+        <rect class="b" x="40" y="60" width="330" height="200" rx="16" fill="rgba(42,216,240,.08)" stroke="#2ad8f0" stroke-width="3"/>
+        <text class="lbl-lg b" x="70" y="110" style="fill:#2ad8f0">CONTROL</text>
+        <text class="lbl b" x="70" y="160">Attitude indicator</text><text class="lbl b" x="70" y="200">Tachometer (RPM)</text>
+        <rect class="b" data-d=".5" x="450" y="60" width="330" height="200" rx="16" fill="rgba(63,224,143,.08)" stroke="#3fe08f" stroke-width="3"/>
+        <text class="lbl-lg b" data-d=".5" x="480" y="110" style="fill:#3fe08f">PERFORMANCE</text>
+        <text class="lbl b" data-d=".5" x="480" y="160">Altimeter · VSI</text><text class="lbl b" data-d=".5" x="480" y="200">Airspeed · heading</text>
+        <path class="draw" data-d=".9" d="M370 130H440" stroke="#f7f4ec" stroke-width="4" marker-end="url(#arw-wh)"/>
+        <path class="draw" data-d="1.3" d="M615 270V420H205V280" stroke="#ffb21f" stroke-width="4" fill="none" marker-end="url(#arw-am)"/>
+        <text class="lbl b" data-d="1.5" x="230" y="470" style="fill:#ffb21f">cross-check → adjust the controls</text>
+        <text class="lbl b" data-d="1.8" x="40" y="560">Example: reduce RPM, raise the chevron a little,</text>
+        <text class="lbl b" data-d="1.8" x="40" y="590">then read the altimeter, VSI and airspeed trend</text>
+      </svg>
+    </div>
+    <div class="proc col">
+      <div class="step"><b>Establish</b> an attitude and power setting on the control instruments that gives the desired performance. Known attitudes and power settings reduce workload.</div>
+      <div class="step"><b>Trim</b> until control pressures are neutralized.</div>
+      <div class="step"><b>Cross-check</b> the performance instruments: is it doing what you wanted? Note the size and direction of any deviation.</div>
+      <div class="step"><b>Adjust</b> attitude and/or power on the control instruments as necessary.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 6-2, 6-3 (procedural steps), 6-19, 6-20 · Paragon P100i V1.6 Appendix E, p. 264 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>IFH 6-2: control instruments display immediate attitude and power indications; performance instruments (altimeter, airspeed, VSI) show the airplane's actual performance. Paragon Appendix E: “Control instruments are always the attitude indicator and power setting (tachometer or manifold pressure); performance instruments are everything else.”</p><p>IFH 6-20: a common error in this process is making a larger change than necessary when a deviation is noted. Learn how much attitude change produces how much performance change in the P100i.</p></aside>
+</section>
+
+<!-- 11 PRIMARY & SUPPORTING S&L -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IFH 7-40 · 7-41</span>Method 2 · Primary and supporting · K2</div>
+  <h2 class="b sm">Level speed change: altimeter for pitch, heading for bank, the power instrument changes roles</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/ifh-7-58.webp" alt="FAA illustration of a Garmin PFD during an airspeed reduction: the altimeter is labeled primary pitch, the heading indicator primary bank, the power gauge primary power as the throttle is set, and the airspeed tape primary power as airspeed approaches the desired value"></div>
+      <figcaption><b>Figure 7-58.</b> Straight-and-level flight (airspeed decreasing). IFH p. 7-41</figcaption></figure>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Phase</th><th>Pitch</th><th>Bank</th><th>Power</th></tr>
+        <tr><td class="k">Level, steady</td><td>Altimeter</td><td>Heading</td><td>Airspeed</td></tr>
+        <tr><td class="k">Throttle moving</td><td>Altimeter</td><td>Heading</td><td><b class="am">Tachometer</b></td></tr>
+        <tr><td class="k">Near target speed</td><td>Altimeter</td><td>Heading</td><td><b class="gr">Airspeed</b></td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">IFH 7-40</span>As the power is reduced, the power gauge is momentarily primary for power; “as the airspeed approaches the desired airspeed… the ASI again becomes primary for power.”</div>
+      <div class="call tip b"><span class="lbl">P100i</span>Fixed-pitch propeller: the power instrument is the <b>tachometer (RPM)</b>. The IFH figure shows a manifold pressure gauge, which the P100i does not have.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 6-10, 7-40, 7-41 (Figures 7-57 to 7-59) · Paragon P100i V1.6 Appendix E, p. 264 · POH VB-2960 §7.5</div>
+  <aside class="notes"><p>Primary instrument = the one that gives the most pertinent information for that part of the maneuver (IFH 6-10). The attitude indicator is still the basic attitude reference and is always used when available; “primary and supporting” does not devalue it.</p><p>IFH 7-40 note: supporting power is the manifold pressure gauge, or the tachometer if the propeller is fixed pitch.</p></aside>
+</section>
+
+<!-- 12 PRIMARY & SUPPORTING TURN -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IFH 7-24</span>Speed change in a turn · K2 · CFII 1a</div>
+  <h2 class="b sm">In the turn: altimeter for pitch, turn rate for bank, RPM then airspeed for power</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/ifh-7-38.webp" alt="FAA illustration of an analog six-pack during a change of airspeed in a turn: altimeter primary pitch, attitude indicator supporting pitch and bank, turn coordinator primary bank, manifold pressure and tachometer primary power as throttle is set, airspeed primary power as airspeed approaches desired value"></div>
+      <figcaption><b>Figure 7-38.</b> Change of airspeed during turn. IFH p. 7-24</figcaption></figure>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Paragon App. E</th><th>Primary</th><th>Supporting</th></tr>
+        <tr><td class="k">Pitch</td><td>Altimeter</td><td>VSI, AI</td></tr>
+        <tr><td class="k">Bank</td><td>Turn rate (TC)</td><td>AI</td></tr>
+        <tr><td class="k">Power</td><td>Tach, then ASI</td><td>—</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">IFH 7-24</span>“The altimeter and turn coordinator indications should remain constant throughout the turn.”</div>
+      <div class="call tip b"><span class="lbl">P100i</span>The “turn coordinator” is the G3X <b>turn rate trend vector</b>: standard rate when it stops at the second tick mark (POH 7-9).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 7-24, Figure 7-38 · Paragon P100i V1.6 Appendix E “Changing Airspeed Turns,” p. 264 · POH VB-2960 §7.15, p. 7-9</div>
+  <aside class="notes"><p>IFH 7-24: the manifold pressure gauge (or tachometer) is primary for power while the airspeed is changing; as the airspeed approaches the new indication, the ASI becomes primary for power. IFH 7-25: until control technique is very smooth, frequent cross-check of the attitude indicator is essential to prevent overcontrolling and to give the approximate bank angles appropriate to the changing airspeeds.</p></aside>
+</section>
+
+<!-- 13 AIRSPEED TREND -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">G3X PFD</span>Interpreting the airspeed tape · K2 · S2</div>
+  <h2 class="b">The airspeed trend shows where the speed is going: use it to lead the power</h2>
+  <div class="row c">
+    <div class="draw-box w40" style="align-self:stretch">
+      <svg class="dw" viewBox="0 0 520 620">
+        <defs><clipPath id="tp"><rect x="140" y="40" width="200" height="540"/></clipPath></defs>
+        <rect x="140" y="40" width="200" height="540" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <g clip-path="url(#tp)">
+          <g>
+            <g fill="#eef2f8" font-size="30" font-family="B612 Mono">
+              <text x="210" y="-90">120</text><text x="210" y="10">110</text><text x="210" y="110">100</text><text x="210" y="210">90</text><text x="210" y="310">80</text><text x="210" y="410">70</text><text x="210" y="510">60</text>
+            </g>
+            <g stroke="#eef2f8" stroke-width="3"><path d="M300 -100h40M320 -50h20M300 0h40M320 50h20M300 100h40M320 150h20M300 200h40M320 250h20M300 300h40M320 350h20M300 400h40M320 450h20M300 500h40"/></g>
+            <animateTransform attributeName="transform" type="translate" values="0 160;0 160;0 285;0 310;0 310" keyTimes="0;.15;.6;.8;1" dur="8s" repeatCount="indefinite"/>
+          </g>
+        </g>
+        <rect x="140" y="280" width="200" height="60" fill="#000" fill-opacity=".2" stroke="#eef2f8" stroke-width="3"/>
+        <path d="M340 310l22-14v28z" fill="#eef2f8"/>
+        <rect x="340" y="310" width="14" height="0" fill="#ff4fd8"><animate attributeName="height" values="0;0;130;60;0;0" keyTimes="0;.15;.3;.6;.8;1" dur="8s" repeatCount="indefinite"/></rect>
+        <text class="lbl" x="372" y="300" style="fill:#ff4fd8">trend</text>
+        
+        <rect x="120" y="398" width="18" height="24" fill="#2ad8f0"/><text class="lbl" x="10" y="418" style="fill:#2ad8f0">target</text>
+        <text class="lbl" x="150" y="615">illustrative tape</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 7-37</span>“The airspeed trend indicator shows a trend as to where the airspeed will be in 6 seconds.”</div>
+      <div class="call faa b"><span class="lbl">IFH 7-48 · lead the power</span>“Prior to reaching the cruise airspeed, the power must be reduced to avoid overshooting the desired speed… Utilization of the airspeed trend indicator can assist by showing how quickly the aircraft will arrive at the desired speed.”</div>
+      <ul class="b">
+        <li class="b">Long trend vector = fast change. As it <b>touches the target</b>, start setting the new RPM.</li>
+        <li class="b">The trend shrinks to nothing when the speed is <b>stable</b>: then trim.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 6-26, 7-37, 7-48 · POH VB-2960 §7.15, p. 7-9 · animation by Savary Lesson Plans (simplified tape, not the exact G3X symbology)</div>
+  <aside class="notes"><p>The IFH describes airspeed trend indicators on the example PFDs (6 seconds). The P100i POH (7-9) describes the G3X PFD and its turn rate trend vector; check the G3X Pilot's Guide referenced by the POH for the exact airspeed tape symbology in your airplane.</p><p>Teaching point: on round dials the pilot must judge the rate of change from needle motion; the tape gives it directly. Do not stare at it (fixation) – glance, back to the attitude indicator.</p></aside>
+</section>
+
+<!-- 14 LIMITATIONS & ABNORMAL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · K3</span>Limitations, normal and abnormal indications</div>
+  <h2 class="b sm">Know what each instrument can get wrong while the speed is changing</h2>
+  <div class="grid g2">
+    <div class="card b"><h3 class="cy">Blocked pitot (ram and drain)</h3><p>The airspeed indicator “operates like an altimeter” as the airplane climbs and descends. A speed change will not show correctly on the tape.</p></div>
+    <div class="card b"><h3 class="cy">Blocked static</h3><p>The altimeter freezes at the altitude where the blockage occurred; above that altitude the airspeed reads <b>low</b>, below it reads <b>high</b>.</p></div>
+    <div class="card b"><h3 class="am">ADAHRS failure (P100i)</h3><p>Amber <b>AHRS FAIL / ADC FAIL</b>, red X. After a brief delay the G3X shows attitude, altitude and airspeed from the <b>G5</b>; heading is lost: use the magnetic compass.</p></div>
+    <div class="card b"><h3 class="am">Miscompare (P100i)</h3><p>Amber <b>ATT, IAS or ALT MISCOMP</b>: cross-check the affected indication with another source to find which is correct. Normal = every instrument agrees.</p></div>
+  </div>
+  <div class="call faa b" style="margin-top:22px"><span class="lbl">IR.IV.A.K2 · K3</span>K2 “Interpretation, operation, and limitations of pitch, bank, and power instruments.” K3 “Normal and abnormal instrument indications and operations.” Normal speed change: RPM moves first, the airspeed follows, the attitude changes a little, altitude and heading stay put. IFH 5-2: “Errors in the ASI and VSI almost always indicate a blockage of the pitot tube, the static port(s), or both.”</div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C IR.IV.A.K2, K3 · IFH FAA-H-8083-15B pp. 5-2, 5-3 · POH VB-2960 §3.5e ADAHRS Failures, pp. 3-28, 3-29 · §7.15, p. 7-11</div>
+  <aside class="notes"><p>K3 asks for normal and abnormal instrument indications. During a speed change the expected picture is: RPM changes first, airspeed trend appears, attitude changes slightly, altimeter and heading stay put. If the airspeed does not change after a clear power change, or the altimeter moves with the airspeed, suspect the instrument before the airplane.</p><p>IFH 5-2: errors in the ASI and VSI almost always indicate a blockage of the pitot tube, the static ports, or both.</p></aside>
+</section>
+
+<!-- 15 COMPASS ANDS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">IFH 5-13 · 5-14</span>Partial panel limitation · K2 · K3</div>
+  <h2 class="b">On the wet compass, a speed change looks like a turn: accelerate north, decelerate south</h2>
+  <div class="row c">
+    <div class="draw-box w45" style="align-self:stretch">
+      <svg class="dw" viewBox="-300 -300 600 600">
+        <circle r="250" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <g class="lbl-lg" text-anchor="middle"><text y="-205">N</text><text x="215" y="10">E</text><text y="225">S</text><text x="-215" y="10">W</text></g>
+        <line x1="0" y1="0" x2="250" y2="0" stroke="#3fe08f" stroke-width="3" stroke-dasharray="10 8"/>
+        <text class="lbl" x="30" y="70" style="fill:#3fe08f">true heading 090</text>
+        <g><line x1="0" y1="0" x2="190" y2="0" stroke="#ffb21f" stroke-width="8" stroke-linecap="round"/><circle r="12" fill="#ffb21f"/>
+          <animateTransform attributeName="transform" type="rotate" values="0;0;-14;-14;0;0;14;14;0" keyTimes="0;.08;.2;.38;.5;.58;.7;.88;1" dur="9s" repeatCount="indefinite"/></g>
+        <text class="lbl" x="-150" y="-120" style="fill:#ff4fd8">ACCELERATE → reads toward N</text>
+        <text class="lbl" x="-150" y="140" style="fill:#2ad8f0">DECELERATE → reads toward S</text>
+        <text class="lbl" x="-120" y="290">swing exaggerated</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 5-13 · 5-14</span>The magnetic dip and inertia cause compass errors when accelerating and decelerating on easterly and westerly headings. Accelerating: the error appears as a turn toward north. Decelerating: a turn toward south. <b>“ANDS”</b> (Acceleration-North / Deceleration-South).</div>
+      <div class="call pf b"><span class="lbl">Paragon · partial panel</span>With an ADC/AHRS failure the primary bank instrument for maintaining is the <b>magnetic compass</b>. Let it settle, then correct (Turns Task D step 5).</div>
+      <div class="call tip b"><span class="lbl">Fix</span>During the speed change hold the bank on the G5 attitude indicator wings level; read the compass only when the speed is stable.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 5-13, 5-14 (Figure 5-21) · Paragon P100i V1.6 Straight and Level Task B, p. 219 · Turns Task D, p. 224 · POH VB-2960 p. 3-29 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>In the P100i an ADAHRS failure removes heading from both the G3X and the G5 (POH 3-29), so the partial panel speed change is flown with the wet compass for heading. If the student “corrects” the ANDS swing with bank, a real heading error follows. Teach: wings level on the standby attitude indicator during the change, then read the compass.</p></aside>
+</section>
+
+<!-- 16 SOMATOGRAVIC -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag rd">R2</span>Spatial disorientation</div>
+  <h2 class="b">Accelerating feels like climbing; slowing down feels like a dive</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/ifh-3-6.webp" alt="FAA illustration of the otolith organ: with the head normal the hairs are upright, with the head tilted back or when accelerating forward the hairs bend the same way"></div>
+      <figcaption><b>Figure 3-6.</b> Linear acceleration. IFH p. 3-5</figcaption></figure>
+    <div class="col">
+      <div class="call warn b"><span class="lbl">IFH 3-6 · somatogravic illusion</span>A rapid acceleration “creates the somatogravic illusion of being in a nose-up attitude… The disoriented pilot may push the aircraft into a nose-low or dive attitude. A rapid deceleration by quick reduction of the throttle(s) can have the opposite effect with the disoriented pilot pulling the aircraft into a nose-up or stall attitude.”</div>
+      <div class="call faa b"><span class="lbl">IFH 3-8 · demonstration “Climbing while accelerating”</span>Eyes closed, the instructor accelerates while holding straight and level: “The usual illusion… is that the aircraft is climbing.”</div>
+      <div class="call tip b"><span class="lbl">Mitigate</span>Smooth throttle, small attitude changes on the attitude indicator, and “trust the instruments and disregard your sensory perceptions” (IFH 3-9).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 3-5, 3-6, 3-8, 3-9, Figure 3-6 · FAA-S-ACS-8C IR.IV.A.R2</div>
+  <aside class="notes"><p>This is the illusion that belongs to this maneuver. A power increase pushes the pilot into the seat, the otoliths read “head tilted back,” and the body says “climbing.” If the student follows the feeling and pushes, the airplane descends and accelerates even more. The cure is the cross-check: altimeter and VSI decide, not the inner ear.</p><p>IFH 3-8: do the demonstration only with an instructor or safety pilot and not at low altitude.</p></aside>
+</section>
+
+<!-- 17 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Standard procedure</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 18 NUMBERS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon · POH</span>Know the numbers first · K1 · CFII 2b</div>
+  <h2 class="b">Know the power for each speed before you change it</h2>
+  <div class="row">
+    <div class="col w55">
+      <table class="t b">
+        <tr><th>P100i level flight</th><th>Power</th><th>Speed</th><th>Source</th></tr>
+        <tr><td class="k">Approach / holding</td><td class="n">≈ 2,100–2,200</td><td class="n">90 KIAS</td><td>Paragon pp. 235, 242</td></tr>
+        <tr><td class="k">Maneuvering entry</td><td class="n">2,200–2,300</td><td class="n">95–100 KIAS</td><td>Paragon p. 167</td></tr>
+        <tr><td class="k">55% · 4,000 ft ISA</td><td class="n">2,300</td><td class="n">103–105 KTAS</td><td>POH Fig. 5-21</td></tr>
+        <tr><td class="k">65% · 4,000 ft ISA</td><td class="n">2,450</td><td class="n">112–115 KTAS</td><td>POH Fig. 5-23</td></tr>
+        <tr><td class="k">75% · 4,000 ft ISA</td><td class="n">2,575</td><td class="n">120–125 KTAS</td><td>POH Fig. 5-25</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="102">0</span><small>KIAS</small></div><div class="k">VFE · flaps</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="125">0</span><small>KIAS</small></div><div class="k">VNO</div></div>
+      </div>
+      <div class="call faa b"><span class="lbl">IFH 7-9 · power settings</span>“Power control and airspeed changes are much easier when approximate power settings necessary to maintain various airspeeds in straight-and-level flight are known in advance.”</div>
+      <div class="call poh b"><span class="lbl">POH 2.3</span>VO 113 KIAS at 2,550 lb, 98 KIAS at 1,917 lb.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 pp. 167, 235, 242 · POH VB-2960 §2.3 (pp. 2-1, 2-2), Figures 5-21, 5-23, 5-25 (TAS range = ISA −15 °C to ISA +30 °C at 2,550 lb) · IFH p. 7-9</div>
+  <aside class="notes"><p>The POH cruise tables give true airspeed, not indicated, for 2,550 lb, best economy mixture. At 4,000 ft the true airspeed is a few knots higher than indicated, so use these rows to brief the size of the change, then learn the exact RPM for each indicated speed in your airplane.</p><p>Paragon gives the indicated-speed power settings the P100i is flown with in training: 90 KIAS at about 2,100–2,200 RPM, and 95–100 KIAS at about 2,200–2,300 RPM.</p></aside>
+</section>
+
+<!-- 21 INCREASE AIRSPEED -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon p. 218</span>To increase airspeed · full panel · S1 · S2</div>
+  <h2 class="b">Speed up: power and forward pressure together, lead the target, trim</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Add power</b> and simultaneously apply <b>forward pressure</b> on the control wheel, coordinating with <b>rudder</b>.<span class="co">PARAGON STEP 1 · IFH: OVERPOWER FOR LARGE CHANGES</span></div>
+      <div class="step"><b>Lower the pitch attitude</b> to avoid climbing.<span class="co">PARAGON STEP 2</span></div>
+      <div class="step"><b>Adjust power</b> when the desired airspeed is achieved.<span class="co">PARAGON STEP 3 · LEAD WITH THE TREND VECTOR</span></div>
+      <div class="step">Set elevator <b>trim for “hands off”</b> pressure.<span class="co">PARAGON STEP 4 · RE-TRIM: TRIMMED FOR AIRSPEED</span></div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 620">
+        <g stroke="#1c2a44" stroke-width="1.5"><line x1="80" y1="250" x2="840" y2="250"/><line x1="80" y1="40" x2="80" y2="250"/><line x1="80" y1="570" x2="840" y2="570"/><line x1="80" y1="330" x2="80" y2="570"/></g>
+        <text class="lbl" x="90" y="30">RPM</text><text class="lbl" x="90" y="320">AIRSPEED</text><text class="lbl" x="720" y="605">TIME →</text>
+        <path class="draw" data-dur="2.4" d="M80 200H200V80H430C470 80 480 130 520 130H840" stroke="#ff4fd8" stroke-width="6" fill="none"/>
+        <text class="lbl b" x="210" y="70" data-d="1" style="fill:#ff4fd8">overpower</text>
+        <text class="lbl b" x="540" y="120" data-d="1.6" style="fill:#3fe08f">set target RPM</text>
+        <line x1="80" y1="390" x2="840" y2="390" stroke="#3fe08f" stroke-width="2" stroke-dasharray="10 8"/>
+        <text class="lbl" x="600" y="380" style="fill:#3fe08f">target speed</text>
+        <path class="draw" data-d=".6" data-dur="2.4" d="M80 520H200C330 520 380 430 450 405S560 390 840 390" stroke="#2ad8f0" stroke-width="6" fill="none"/>
+        <line class="draw" data-d="2.4" x1="440" y1="80" x2="440" y2="570" stroke="#ffb21f" stroke-width="2" stroke-dasharray="8 8" data-keepdash/>
+        <text class="lbl b" x="460" y="480" data-d="2.6" style="fill:#ffb21f">power set BEFORE</text><text class="lbl b" x="460" y="510" data-d="2.6" style="fill:#ffb21f">the target: lead</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Straight and Level, p. 218 (to increase airspeed) · IFH FAA-H-8083-15B pp. 7-9, 7-13 (power error 3), 7-43, 7-48 · graph by Savary Lesson Plans (illustrative shape, no scale)</div>
+  <aside class="notes"><p>IFH 7-13, power error 3: failure to lead the airspeed when making power changes. Adjust the throttle before the airspeed actually reaches the desired speed, otherwise the airplane overshoots and needs more power adjustments. The amount of lead depends on how fast the airplane responds.</p><p>IFH 7-43: an aircraft is trimmed for a specific airspeed, not a pitch attitude or altitude. Any time the airspeed changes, re-trim; prior to final trimming, the airspeed must be held constant.</p></aside>
+</section>
+
+<!-- 19 DECREASE AIRSPEED -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon p. 219</span>To decrease airspeed · S1 · S2</div>
+  <h2 class="b">Slow down: power back, back pressure with rudder, set the new power, trim</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Reduce power</b> and simultaneously apply <b>back pressure</b> on the control wheel, coordinating with <b>rudder</b>.<span class="co">PARAGON STEP 1 · IFH: UNDERPOWER FOR LARGE CHANGES</span></div>
+      <div class="step"><b>Increase the pitch attitude</b> to avoid descending.<span class="co">PARAGON STEP 2 · ALTIMETER PRIMARY FOR PITCH</span></div>
+      <div class="step"><b>Adjust power</b> when the desired airspeed is achieved (e.g. ≈ 2,100–2,200 RPM for 90 KIAS).<span class="co">PARAGON STEP 3 · ASI BECOMES PRIMARY FOR POWER</span></div>
+      <div class="step">Set elevator <b>trim for “hands off”</b> pressure.<span class="co">PARAGON STEP 4 · TRIM OFF PRESSURE AS IT DECELERATES (IFH)</span></div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 600">
+        <line x1="20" y1="330" x2="740" y2="330" stroke="#3fe08f" stroke-width="2" stroke-dasharray="10 8"/>
+        <text class="lbl" x="30" y="370" style="fill:#3fe08f">altitude held</text>
+        <g transform="translate(380 330)"><g><g transform="scale(5)"><use href="#ac-side" class="acft"/></g>
+          <animateTransform attributeName="transform" type="rotate" values="0;0;-7;-7;0" keyTimes="0;.15;.6;.9;1" dur="8s" repeatCount="indefinite"/></g></g>
+        <path d="M560 250h120" stroke="#ff4fd8" stroke-width="7" marker-end="url(#arw-mg)"><animate attributeName="d" values="M560 250h120;M560 250h120;M560 250h50;M560 250h50;M560 250h120" keyTimes="0;.1;.2;.9;1" dur="8s" repeatCount="indefinite"/></path>
+        <text class="lbl" x="560" y="225" style="fill:#ff4fd8">thrust</text>
+        <path d="M200 250h-110" stroke="#f7f4ec" stroke-width="7" marker-end="url(#arw-wh)"/>
+        <text class="lbl" x="90" y="225">drag</text>
+        <text class="lbl" x="230" y="500" style="fill:#ffb21f">nose rises as speed decays</text>
+        <text class="lbl" x="230" y="530">pitch exaggerated · illustrative</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Straight and Level p. 219 (decrease steps, printed once on the Task B page) · p. 242 (90 KIAS) · IFH FAA-H-8083-15B pp. 7-9 to 7-11, 7-40 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon prints the four decrease steps once, on p. 219 after the partial-panel increase steps; they are the mirror of the full-panel increase steps on p. 218.</p><p>IFH technique beside Paragon's steps: to change airspeed by an appreciable amount, underpower on the initial power change to speed up the deceleration, then set the predetermined power as the target speed approaches (for small changes, or airplanes that decelerate quickly, it is not necessary). IFH example: 23 → 15 → 18 inches; in the P100i the same idea is done with RPM.</p><p>As the airspeed decreases, “a proportionate increase in airplane pitch attitude is required to maintain altitude” (IFH 7-11). Control pressures “should be trimmed off as the airplane decelerates.”</p></aside>
+</section>
+
+<!-- 20 SIGHT PICTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">G3X attitude indicator</span>Sight picture · CFII 3</div>
+  <h2 class="b">Small, deliberate changes on the chevron: a couple of degrees, not a pull</h2>
+  <div class="row c">
+    <div class="col w45" style="align-items:center">
+      <div class="ai b" data-seq="2,0;3,0;4.5,0;4.5,0;3,0;2,0" data-caps="CRUISE · LEVEL|POWER REDUCED · NOSE UP|90 KIAS · ≈ 4–5°|TRIM · HANDS OFF|POWER ADDED · NOSE DOWN|BACK TO CRUISE" data-loop data-hold="1.6"></div>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon · 90 KIAS level</span>Approx. <b>2,200 RPM and 4–5° pitch</b> (holding speed reduction).</div>
+      <div class="call faa b"><span class="lbl">IFH 6-20 · EFD pitch</span>The pitch scale is graduated in 5° increments, allowing corrections “with precision to approximately ½ degree” using the point of the yellow chevron.</div>
+      <ul class="b">
+        <li class="b">Pitch follows the speed: raise it <b>progressively</b> as the speed decays.</li>
+        <li class="b">Hold the new attitude with pressure, <b>then</b> trim.</li>
+        <li class="b">Wings stay level: heading is primary for bank.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Holding p. 235, Appendix F p. 265 · IFH FAA-H-8083-15B pp. 6-20, 7-11 · animated attitude indicator by Savary Lesson Plans (cruise pitch illustrative; learn the real picture in the airplane)</div>
+  <aside class="notes"><p>Paragon Appendix F shows the P100i “standard pitch pictures” for VFR and IFR. The only cruise-to-90-KIAS number Paragon gives is the 4–5° pitch at 90 KIAS; the cruise value in the animation is illustrative.</p><p>CFII 3: demonstrate and simultaneously explain. Say what you see: “Power coming back to about 2,000… ball centered with a touch of left rudder… chevron up one degree… altimeter steady… trend vector reaching 90… set 2,150… trim.”</p></aside>
+</section>
+
+<!-- 22 TRIM -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag wh">IFH 6-10 · 7-12 · 7-43</span>Trim technique · CFII 1b</div>
+  <h2 class="b">Hold the attitude with pressure, then roll the trim to take the pressure away</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 560">
+        <g stroke="#1c2a44" stroke-width="1.5"><line x1="80" y1="460" x2="800" y2="460"/><line x1="80" y1="60" x2="80" y2="460"/></g>
+        <text class="lbl" x="90" y="50">BACK PRESSURE HELD</text><text class="lbl" x="660" y="500">TIME →</text>
+        <path class="draw" data-dur="2.6" d="M80 450H180C260 450 280 200 340 200H400L440 280L480 340L520 390L560 430L600 450H800" stroke="#ffb21f" stroke-width="6" fill="none"/>
+        <text class="lbl b" x="200" y="180" data-d="1" style="fill:#ffb21f">power reduced: pressure builds</text>
+        <g class="b" data-d="1.6"><path d="M420 240l20 -30M500 330l20 -30M580 420l20 -30" stroke="#3fe08f" stroke-width="4"/><text class="lbl" x="530" y="300" style="fill:#3fe08f">small, frequent trim</text></g>
+        <text class="lbl b" x="600" y="440" data-d="2.4" style="fill:#3fe08f">hands off</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 7-43</span>“An aircraft is trimmed for a specific airspeed, not pitch attitude or altitude. Any time an aircraft changes airspeed, there is a need to re-trim.”</div>
+      <div class="call poh b"><span class="lbl">P100i · POH 7.11</span>Stabilator trim tab, worked by a <b>trim wheel on the floor between the front seats</b>; a rudder trim adjustment on the right side of the pedestal.</div>
+      <div class="call pf b"><span class="lbl">Paragon · turns</span>“Do not use trim in a turn, since this is a transition maneuver (you may use trim for sustained turns).”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 6-10, 7-12, 7-43, 7-45 · POH VB-2960 §7.11, p. 7-5 · Paragon P100i V1.6 Turns (IR), p. 221 · graph by Savary Lesson Plans (illustrative)</div>
+  <aside class="notes"><p>IFH 6-10: “Use of trim alone to establish a change in aircraft attitude usually results in erratic aircraft control.”</p><p>IFH 7-12: the airplane is trimmed for coordinated flight by centering the ball, using rudder trim in the direction the ball is displaced. IFH 7-45 trim errors: confusion about the trim device, failure to understand that the aircraft is trimmed for airspeed, faulty sequence (trim relieves pressure already held, it is not a control), and excessive trim control (7-13: “Use trim frequently and in small amounts”). IFH 7-45: “Utilize the trim continuously, but in small amounts.”</p><p>FAA vs Paragon in a turn: the IFH says trim is important throughout the turning speed change; Paragon does not trim in a transition turn but allows it in a sustained turn. A change of airspeed in a turn is usually flown in a sustained turn, so trimming as the speed changes is consistent with both.</p></aside>
+</section>
+
+<!-- 23 IN A TURN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">IFH 7-24 · Paragon Turns</span>Change of airspeed in a turn · S1 · S2</div>
+  <h2 class="b sm">In a turn: hold the rate, shallow the bank and raise the nose as it slows</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Trim level, roll into a standard-rate turn</b> on the attitude indicator (bank by the rule of thumb).<span class="co">PARAGON TURNS STEPS 1–2 · METHOD 1: TURN FIRST</span></div>
+      <div class="step"><b>Reduce power</b>, rudder for the yaw; <b>increase cross-check speed</b>.<span class="co">IFH 7-24 · TACH PRIMARY FOR POWER</span></div>
+      <div class="step">As it decelerates: <b>altimeter/VSI</b> for pitch (nose up), <b>turn rate</b> for bank (shallower).<span class="co">PARAGON APP. E · ALT + TC PRIMARY</span></div>
+      <div class="step">Approaching the target: <b>set the new RPM</b>, ASI primary for power, <b>trim</b>.<span class="co">IFH 7-25</span></div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 620">
+        <path id="tsp" class="path draw" data-dur="3" d="M60 560 H470 L492.0 558.9 L513.9 555.8 L535.3 550.5 L556.2 543.3 L576.2 534.0 L595.3 522.9 L613.2 510.0 L629.8 495.4 L644.9 479.4 L658.4 461.9 L670.2 443.3 L680.1 423.5 L688.1 403.0 L694.1 381.7 L698.0 360.0 L699.9 338.0 L699.6 316.0 L697.2 294.0 L691.1 272.8 L683.0 252.5 L673.1 233.1 L661.4 215.0 L648.2 198.1 L633.5 182.8 L617.5 169.0 L600.4 157.0 L582.3 146.7 L563.5 138.3 L544.1 131.7 L524.4 127.2 L504.4 124.5 L484.4 123.8 L464.6 125.1 L445.2 128.2 L426.4 133.1 L408.2 139.8 L390.9 148.1 L374.7 158.0 L359.6 169.3 L345.7 181.9 L333.3 195.7 L322.3 210.4 L313.0 226.1 L305.2 242.4 L299.1 259.2 L294.7 276.4 L292.0 293.8 L291.0 311.2 L290.0 328.4 L290.7 345.7 L293.0 362.8 L297.0 379.6 L302.5 396.0 L309.6 411.7 L318.2 426.7 L328.2 440.8 L339.4 453.9 L351.9 465.8 L365.5 476.5 L380.0 485.9"/>
+        <circle class="pt b" cx="470" cy="560" r="9"/><text class="lbl b" x="300" y="600">1 · roll in ≈ 16°</text>
+        <circle class="pt b" cx="697" cy="294" r="9"/><text class="lbl b" x="680" y="290" text-anchor="end" style="fill:#ff4fd8">2 · power reduced</text>
+        <circle class="pt b" cx="465" cy="125" r="9"/><text class="lbl b" x="465" y="95" text-anchor="middle">3 · bank shallows, nose up</text>
+        <circle class="pt b" cx="291" cy="311" r="9"/><text class="lbl b" x="270" y="290" text-anchor="end" style="fill:#3fe08f">4 · ≈ 14°</text><text class="lbl b" x="270" y="320" text-anchor="end" style="fill:#3fe08f">set RPM</text><text class="lbl b" x="270" y="350" text-anchor="end" style="fill:#3fe08f">trim</text>
+        <text class="lbl" x="495" y="330" text-anchor="middle">smaller circle at</text><text class="lbl" x="495" y="360" text-anchor="middle">the same 3°/s</text>
+        <use href="#ac-top" class="fly acft" data-path="#tsp" data-dur="7" data-d="3" data-scale="1.2" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-24, 7-25 · Paragon P100i V1.6 Turns (IR) Task A, p. 221, Appendix E p. 264 · drawing by Savary Lesson Plans (banks calculated for ≈ 105 → 90 KTAS; path not to scale)</div>
+  <aside class="notes"><p>IFH: two methods. In the first, the airspeed is changed after the turn is established (easier). In the second, the airspeed change is started at the same time as the turn entry. Regardless of method, the rate of cross-check must increase as power is reduced. As the airplane decelerates, check the altimeter and VSI for pitch changes and the bank instruments for bank changes.</p><p>To speed up in a turn, reverse it: add power with right rudder, lower the nose a little, steepen the bank to keep standard rate as TAS rises, lead the power, trim. Roll out with a lead of about half the bank angle (Paragon Turns Task B).</p></aside>
+</section>
+
+<!-- 24 AI IN TURN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Attitude indicator</span>Turn sight picture · CFII 3</div>
+  <h2 class="b">Watch bank and pitch move in opposite directions as the speed decays</h2>
+  <div class="row c">
+    <div class="col w45" style="align-items:center">
+      <div class="ai b" data-seq="2,0;2,-16;3,-15;4.5,-14;4.5,-14;2,0" data-caps="LEVEL · CRUISE|LEFT STANDARD RATE ≈ 16°|POWER REDUCED|≈ 14° · NOSE HIGHER · TRIM|HOLD THE RATE|ROLL OUT · LEAD ½ BANK" data-loop data-hold="1.5"></div>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>As the speed decreases</th><th>Instrument</th><th>Action</th></tr>
+        <tr><td class="k">Turn rate drifts above standard</td><td>Turn rate</td><td>Shallow the bank</td></tr>
+        <tr><td class="k">Altimeter / VSI sinking</td><td>Altimeter · VSI</td><td>Raise the nose a little</td></tr>
+        <tr><td class="k">Ball out</td><td>Slip/skid</td><td>Rudder</td></tr>
+        <tr><td class="k">Trend reaches target</td><td>Airspeed</td><td>Set RPM, trim</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">IFH 7-25</span>“If the miniature aircraft of the turn coordinator indicates a deviation from the desired deflection, adjust the bank. Adjust pitch attitude to maintain altitude.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-24, 7-25 · Paragon P100i V1.6 Turns (IR) pp. 221–222 · animated attitude indicator by Savary Lesson Plans (bank calculated for ≈ 105 → 90 KTAS; pitch illustrative)</div>
+  <aside class="notes"><p>The two changes are small: about 2° of bank and a degree or two of pitch. That is why the IFH calls this maneuver a proficiency builder: the pilot must notice and correct small trends on several instruments at once.</p></aside>
+</section>
+
+<!-- 25 CONFIGURATION -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">IFH 7-11 · 7-42</span>With flaps · K1</div>
+  <h2 class="b">Once clean changes are smooth, add flaps, inside the POH limits</h2>
+  <div class="row">
+    <div class="col">
+      <div class="draw-box">
+        <svg class="dw" viewBox="0 0 900 380">
+          <path d="M120 200C160 140 300 120 470 140L610 170L470 205C320 220 170 225 120 200z" fill="#1c2a44" stroke="#8592a8" stroke-width="3"/>
+          <g><path d="M612 170L760 196L612 190z" fill="#2ad8f0"/><animateTransform attributeName="transform" type="rotate" values="0 612 172;0 612 172;18 612 172;18 612 172;0 612 172" keyTimes="0;.15;.4;.85;1" dur="8s" repeatCount="indefinite"/></g>
+          <path d="M360 110V20" stroke="#3fe08f" stroke-width="7" marker-end="url(#arw-gr)"><animate attributeName="d" values="M360 110V70;M360 110V70;M360 110V10;M360 110V70;M360 110V70" keyTimes="0;.15;.3;.5;1" dur="8s" repeatCount="indefinite"/></path>
+          <text class="lbl" x="390" y="40" style="fill:#3fe08f">lift: up momentarily</text>
+          <path d="M790 250H860" stroke="#ff4d5e" stroke-width="7" marker-end="url(#arw)" color="#ff4d5e"><animate attributeName="d" values="M790 250H820;M790 250H820;M790 250H840;M790 250H880;M790 250H880;M790 250H820" keyTimes="0;.15;.3;.45;.85;1" dur="8s" repeatCount="indefinite"/></path>
+          <text class="lbl" x="770" y="262" text-anchor="end" style="fill:#ff4d5e">then a marked increase in drag</text>
+          <text class="lbl" x="120" y="300">flap 10° · 25° · 40° (manual)</text>
+          <text class="lbl" x="120" y="350">drawing exaggerated, not to scale</text>
+        </svg>
+      </div>
+      <div class="call faa b"><span class="lbl">IFH 7-11 · what to expect</span>When flaps are lowered, “lift increases momentarily (at partial flap settings) followed by a marked increase in drag as the flaps near maximum extension.”</div>
+    </div>
+    <div class="col w45">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="102">0</span><small>KIAS</small></div><div class="k">VFE · P100i</div><div class="s2">White arc 45–102 KIAS</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="10">0</span><small>°</small></div><div class="k">First notch</div><div class="s2">Flaps 10 · 25 · 40, manual</div></div>
+      </div>
+      <div class="call faa b"><span class="lbl">IFH 7-11</span>“Having learned to control the airplane in a clean configuration… increase proficiency in cross-check and control by practicing speed changes while extending or retracting the flaps and landing gear… comply with the airspeed limitations specified in the POH/AFM…”</div>
+      <div class="call pf b"><span class="lbl">Paragon · precision approach</span>At 90 KIAS, ½ dot below the glideslope: <b>1,800 RPM</b>, mixture rich, <b>flaps 10°</b>, pitch for the glideslope (approx. 0°), hold 90 KIAS.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-11, 7-42 · POH VB-2960 §2.3, §2.5 (p. 2-2), §7.11 (p. 7-5) · Paragon P100i V1.6 Precision Approach Task B, p. 243 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The P100i has fixed landing gear, so only the flap part of the IFH exercise applies. IFH 7-11: knowledge of the power settings and trim changes for each combination of airspeed and flap configuration reduces cross-check and interpretation problems.</p></aside>
+</section>
+
+<!-- 26 PARTIAL PANEL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Task B</span>Partial panel · ADC/AHRS failure · CFII 1a</div>
+  <h2 class="b sm">Partial panel: same four steps on the G5 standby, wet compass for heading, gentler changes</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 600">
+        <rect x="40" y="40" width="380" height="380" rx="18" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <defs><clipPath id="g5"><rect x="60" y="60" width="340" height="300" rx="8"/></clipPath></defs>
+        <g clip-path="url(#g5)"><g><rect x="-200" y="-200" width="860" height="410" fill="#2b74c9"/><rect x="-200" y="210" width="860" height="400" fill="#7a4a1f"/><line x1="-200" y1="210" x2="660" y2="210" stroke="#fff" stroke-width="3"/>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 18;0 18;0 0" keyTimes="0;.15;.55;.85;1" dur="8s" repeatCount="indefinite"/></g></g>
+        <path d="M150 210h50l15 15M310 210h-50l-15 15" stroke="#ffb21f" stroke-width="7" fill="none"/><circle cx="230" cy="210" r="5" fill="#ffb21f"/>
+        <rect x="60" y="60" width="70" height="300" fill="rgba(0,0,0,.45)"/><text class="lbl" x="66" y="218" style="fill:#fff">ASI</text>
+        <rect x="330" y="60" width="70" height="300" fill="rgba(0,0,0,.45)"/><text class="lbl" x="336" y="218" style="fill:#fff">ALT</text>
+        <text class="lbl" x="150" y="400" style="fill:#2ad8f0">G5 STANDBY</text>
+        <circle cx="605" cy="130" r="90" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <text class="lbl-lg" x="605" y="142" text-anchor="middle">E</text><line x1="605" y1="45" x2="605" y2="85" stroke="#ffb21f" stroke-width="5"/>
+        <text class="lbl" x="530" y="250" style="fill:#2ad8f0">WET COMPASS</text>
+        <rect x="470" y="290" width="270" height="110" rx="14" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <text class="lbl" x="490" y="328" style="fill:#2ad8f0">RPM</text><text class="lbl-lg" x="490" y="375">set target RPM</text>
+        <text class="lbl" x="40" y="470">Establishing: standby AI pitch + bank, RPM power</text>
+        <text class="lbl" x="40" y="505">Maintaining: standby altimeter · compass · ASI</text>
+        <text class="lbl" x="40" y="560">simplified drawing, not the exact G5 display</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon Task B · partial panel</span>To increase airspeed: add power with forward pressure and rudder, lower the pitch to avoid climbing, adjust power at the desired airspeed, trim hands off. To decrease: the mirror image.</div>
+      <div class="call poh b"><span class="lbl">POH 3-28, 3-29 · ADAHRS failure</span>Aircraft control: use standby instrument. G3X and G5 heading inoperative: use the magnetic compass. TAS and OAT lost. Exit and avoid IFR conditions as soon as practical if data stays invalid.</div>
+      <div class="call warn b"><span class="lbl">POH 3-26, 3-27 · if the PFD fails</span>Use the standby instrument; airspeed <b>do not exceed 110 KIAS</b> to keep RPM within limits (engine indications lost).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Straight and Level Task B, p. 219 · Turns Task C, p. 223 · POH VB-2960 §3.5e, pp. 3-26 to 3-29, §7.17 p. 7-28 · drawing by Savary Lesson Plans (simplified)</div>
+  <aside class="notes"><p>CFII 1a asks for the procedure full panel and partial panel. In the P100i, “partial panel” per Paragon is an ADC/AHRS failure: the G5 standby provides attitude, airspeed and altitude; heading comes from the wet compass. Paragon Task B uses the RPM gauge as the power instrument. If the PFD itself fails, the engine indication system is lost (POH 3-27), which is why the POH limits airspeed to 110 KIAS.</p><p>In a partial panel turn the G5 also shows rate of turn (POH 7-28). Paragon Task C: to turn to a heading, preferred guidance is heading indicator, then stopwatch, then magnetic compass.</p></aside>
+</section>
+
+<!-- 27 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS · PTS</span>Tolerances · CFII items · risk · skills</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 28 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">IR.IV.A.S1</span>Completion standards</div>
+  <h2 class="b">Four numbers held while the speed changes</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">±<span class="count" data-to="100">0</span><small>ft</small></div><div class="k">Altitude · level flight</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>°</small></div><div class="k">Selected heading</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>kt</small></div><div class="k">Airspeed</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="5">0</span><small>°</small></div><div class="k">Bank · during turns</div></div>
+  </div>
+  <table class="t b" style="margin-top:34px">
+    <tr><th>Test</th><th>Task</th><th>What is graded</th></tr>
+    <tr><td class="k">Instrument · ACS-8C</td><td class="mono">IR.IV.A</td><td>S1 tolerances above · S2 cross-check, interpretation and pitch, bank, power and trim corrections</td></tr>
+    <tr><td class="k">CFII · PTS 8081-9E</td><td class="mono">CFII.VI.C</td><td>Instructional knowledge (1a, 1b), common errors (2a–2e), demonstrate and explain (3), analyze and correct simulated errors (4)</td></tr>
+    <tr><td class="k">Paragon standard</td><td class="mono">S&amp;L (IR)</td><td>“Establishes a proper power setting when changing airspeed.” Heading ±10°, altitude ±100 ft, airspeed ±10 kt</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 10 · FAA-S-8081-9E p. 33 · Paragon P100i V1.6 Straight and Level completion standards, p. 220 · Turns completion standards, p. 224</div>
+  <aside class="notes"><p>IR.IV.A.S1 applies throughout the maneuver: altitude, heading (or bank in the turn) and airspeed. Paragon Turns completion standards add: bank within 5°, altitude within 100 ft, airspeed within 10 kt.</p></aside>
+</section>
+
+<!-- 29 CFII ITEMS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">CFII.VI.C</span>The instructor task, item by item</div>
+  <h2 class="b sm">What the CFII evaluator checks, and where this deck teaches it</h2>
+  <div class="el b"><span class="c ck">1a</span><span class="x"><b>Procedure using full panel and partial panel for maintaining altitude and changing airspeed in straight-and-level and turning flight.</b><span class="why">Slides: AOA, pitch timing, bank vs TAS, primary/supporting, Paragon decrease / increase, in a turn, partial panel.</span></span></div>
+  <div class="el b"><span class="c ck">1b</span><span class="x"><b>Coordination of controls and trim technique.</b><span class="why">Slides: rudder with every power change, trim technique.</span></span></div>
+  <div class="el b"><span class="c cr">2a–e</span><span class="x"><b>Common errors: slow or improper cross-check during straight-and-level flight and turns · improper power control · failure to make smooth, precise corrections · uncoordinated use of controls · improper trim technique.</b><span class="why">Common errors slide: each IFH error with the FAA fix.</span></span></div>
+  <div class="el b"><span class="c cs">3</span><span class="x"><b>Demonstrates and simultaneously explains changes of airspeed in straight-and-level and turning flight from an instructional standpoint.</b><span class="why">Sight picture slides: say what you see, every input, as you make it.</span></span></div>
+  <div class="el b"><span class="c cs">4</span><span class="x"><b>Analyzes and corrects simulated common errors…</b><span class="why">The evaluator flies an error (e.g. no pitch change, no rudder, staring at RPM); the applicant names it and gives the fix from the errors slide.</span></span></div>
+  <div class="call tip b" style="margin-top:24px"><span class="lbl">PTS Area VI note</span>“The applicant shall select either the primary and supporting or the control and performance method for teaching this AREA OF OPERATION.” Both are taught in this deck.</div>
+  <div class="src"><b>SOURCE</b>FAA-S-8081-9E p. 33, Area VI Task C · Area VI note p. 32</div>
+  <aside class="notes"><p>Area VI note: the applicant selects either the primary and supporting or the control and performance method for teaching this area. Be ready to teach with the one you choose, and know the other.</p></aside>
+</section>
+
+<!-- 30 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>IR.IV.A R1–R3 · identify, assess, mitigate</div>
+  <h2 class="b sm">Three risks, and how to manage each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Situations that can affect physiology and degrade instrument cross-check.</b><span class="why">Illness, medication, stress, alcohol, fatigue, emotion (IMSAFE) slow the scan. Illness, medication, alcohol, fatigue, sleep loss and mild hypoxia increase susceptibility to spatial disorientation. Mitigate: IMSAFE before flight, rest, a deliberate radial scan, trim to reduce workload.</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Spatial disorientation and optical illusions.</b><span class="why">Speed changes trigger the somatogravic illusion (accelerating feels like climbing). Mitigate: smooth throttle, minimal head movement, believe the altimeter and VSI, not the inner ear.</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Flying unfamiliar aircraft or operating with unfamiliar flight display systems and avionics.</b><span class="why">Power settings, pitch pictures, trim wheel and the G3X / G5 tapes differ from airplane to airplane. Mitigate: learn the P100i numbers first, study the G3X and G5 Pilot's Guides (POH 7.17), practice partial panel with an instructor.</span></span></div>
+  <div class="grid g2" style="margin-top:24px">
+    <div class="call faa b"><span class="lbl">IFH 3-6 · R1 · R2</span>Develop “an instrument cross-check or scan that involves minimal head movement.”</div>
+    <div class="call faa b"><span class="lbl">PHAK 2-8 · PAVE · R3</span>“Am I familiar with and current in this aircraft?”</div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C IR.IV.A R1–R3 · PHAK FAA-H-8083-25C p. 2-8 (IMSAFE) · IFH FAA-H-8083-15B pp. 3-6, 3-8, 3-9, 6-11, 6-20, 7-45 · POH VB-2960 §7.17, p. 7-28</div>
+  <aside class="notes"><p>R3 in practice: the IFH figures show a G1000 with a manifold pressure gauge; the P100i has a G3X Touch with a tachometer only, a G5 standby, and a floor trim wheel. IFH 7-45 lists “failure to become familiar with the aircraft's specific power settings and pitch attitudes” as a power error. PHAK 2-8 (PAVE, Aircraft): “Am I familiar with and current in this aircraft?”</p></aside>
+</section>
+
+<!-- 31 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>IR.IV.A S1–S2 · CFII 3–4</div>
+  <h2 class="b sm">Skills the examiner will watch</h2>
+  <div class="row">
+  <div class="col">
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Maintain altitude ±100 feet during level flight, selected headings ±10°, airspeed ±10 knots, and bank angles ±5° during turns.</b><span class="why">Hold all of them during the transition, not just at the end.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Use proper instrument cross-check and interpretation, and apply the appropriate pitch, bank, power, and trim corrections when applicable.</b><span class="why">Radial scan through the attitude indicator; power to the RPM you know; pitch to hold altitude; bank for heading or standard rate; trim last.</span></span></div>
+  <div class="el b"><span class="c cs">CFII 3</span><span class="x"><b>Demonstrates and simultaneously explains changes of airspeed in straight-and-level and turning flight from an instructional standpoint.</b></span></div>
+  <div class="el b"><span class="c cs">CFII 4</span><span class="x"><b>Analyzes and corrects simulated common errors related to changes of airspeed in straight-and-level and turning flight.</b></span></div>
+  </div>
+  <div class="draw-box w40">
+    <svg class="dw" viewBox="0 0 640 560">
+      <g fill="#0b1424" stroke="#2a3a58" stroke-width="4">
+        <circle cx="110" cy="150" r="80"/><circle cx="320" cy="150" r="80"/><circle cx="530" cy="150" r="80"/>
+        <circle cx="110" cy="370" r="80"/><circle cx="320" cy="370" r="80"/><circle cx="530" cy="370" r="80"/></g>
+      <g class="lbl" text-anchor="middle"><text x="110" y="157">ASI</text><text x="320" y="157" style="fill:#2ad8f0">AI</text><text x="530" y="157">ALT</text>
+        <text x="110" y="377">TURN</text><text x="320" y="377">HDG</text><text x="530" y="377">VSI</text></g>
+      <g stroke="#ff4fd8" stroke-width="5" fill="none" stroke-linecap="round">
+        <path class="draw" data-d=".3" data-dur=".6" d="M240 150L130 150"/><path class="draw" data-d=".9" data-dur=".6" d="M400 150L510 150"/>
+        <path class="draw" data-d="1.5" data-dur=".6" d="M320 230L320 350"/><path class="draw" data-d="2.1" data-dur=".6" d="M265 208L130 350"/>
+        <path class="draw" data-d="2.7" data-dur=".6" d="M375 208L510 350"/></g>
+      <text class="lbl" x="320" y="500" text-anchor="middle">Radial scan: 80–90% on the attitude indicator,</text>
+      <text class="lbl" x="320" y="532" text-anchor="middle">every glance returns through it</text>
+    </svg>
+  </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 10 (IR.IV.A.S1–S2) · FAA-S-8081-9E p. 33 (Area VI Task C items 3–4) · IFH FAA-H-8083-15B p. 6-11 (Figure 6-17) · drawing by Savary Lesson Plans (generic six-instrument layout)</div>
+  <aside class="notes"><p>IFH 6-11: in the selected radial cross-check the pilot spends 80 to 90 percent of the time on the attitude indicator, with quick glances at the other flight instruments, always returning through the attitude indicator.</p></aside>
+</section>
+
+<!-- 32 ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">IFH 7-12 · 7-13</span>Common errors · CFII 2a–2e</div>
+  <h2 class="b sm">Common errors from the IFH list, and the fix the FAA gives for each</h2>
+  <div class="errs">
+    <div class="er b"><h4>Power 4 · Fixation on airspeed or manifold pressure instruments during airspeed changes (2a)</h4><p><span class="lb fx">Fix</span>“…monitor all instrumentation during the cross-check. Do not fixate on one instrument” (IFH 7-44). “The airplane will not decelerate any faster by staring” at the power gauge (IFH 7-13).</p></div>
+    <div class="er b"><h4>Power 1 · Failure to know the power settings and pitch attitudes appropriate to various airspeeds … (2b)</h4><p><span class="lb fx">Fix</span>Knowing the power settings and trim changes “reduces instrument cross-check and interpretation problems” (IFH 7-11). Paragon: 90 KIAS ≈ 2,100–2,200 RPM (p. 242).</p></div>
+    <div class="er b"><h4>Power 2 · Abrupt use of throttle · Power 3 · Failure to lead the airspeed when making power changes (2b)</h4><p><span class="lb fx">Fix</span>The IFH example says “increase power smoothly” (IFH 7-12). Adjust the throttle for the slower speed “before the airspeed actually reaches the desired speed” (IFH 7-13).</p></div>
+    <div class="er b"><h4>Pitch 4 · Failure to interpret the attitude indicator in terms of the existing airspeed (2a)</h4><p><span class="lb fx">Fix</span>“…as airspeed decreases, a proportionate increase in airplane pitch attitude is required to maintain altitude” (IFH 7-11).</p></div>
+    <div class="er b"><h4>Heading 1 · Failure to cross-check the heading indicator, especially during changes in power … · Heading 5 · Overcontrolling … during changes in power settings (2d)</h4><p><span class="lb fx">Fix</span>As thrust decreases, increase the speed of the cross-check; “counteracting yaw with rudder pressure” (IFH 7-11).</p></div>
+    <div class="er b"><h4>Trim 3 · Faulty sequence in trim technique · Trim 4 · Excessive trim control (2e)</h4><p><span class="lb fx">Fix</span>Trim “to relieve pressures already held to stabilize attitude.” “Use trim frequently and in small amounts” (IFH 7-13). Trim off pressures as the airplane decelerates (IFH 7-11).</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-12, 7-13, Common Errors in Straight-and-Level Flight (pitch 4; heading 1, 5; power 1–4; trim 3, 4) · fixes: IFH pp. 7-11, 7-12, 7-13, 7-44 · Paragon P100i V1.6 p. 242 (RPM) · FAA-S-8081-9E Area VI Task C 2a–2e</div>
+  <aside class="notes"><p>Each card is an item of the IFH list “Common Errors in Straight-and-Level Flight” (IFH 7-12 to 7-13), numbered as in that list. The IFH introduces each group with “errors usually result from the following faults,” so the listed item is itself the fault; no separate cause is added here.</p><p>Fixes, all FAA text unless labelled: Power 4 – IFH 7-44 (electronic flight display list, pitch item 6 corrective action) and IFH 7-13 pitch item 9 (“during an airspeed change, unnecessary gazing at the power instrument is common. A small error in power setting is of less consequence than large altitude and heading errors”). Power 1 – IFH 7-11; the RPM number is Paragon p. 242. Power 2 – IFH 7-12 airspeed-reduction example, step 5 (“increase power smoothly”). Power 3 – the fix is in the IFH item itself (7-13); “the amount of lead depends upon how fast the airplane responds to power changes.” Pitch 4 – IFH 7-11. Heading 1, 5 – IFH 7-11: “As thrust decreases, increase the speed of the cross-check and be ready to apply left rudder, back-elevator, and aileron control pressure the instant the pitch-and-bank instruments show a deviation from altitude and heading.” Trim 3, 4 – fixes are in the IFH items (7-13); IFH 7-11: “Control pressures should be trimmed off as the airplane decelerates.”</p><p>For CFII item 4, simulate each of these in flight and have the applicant identify and correct it.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

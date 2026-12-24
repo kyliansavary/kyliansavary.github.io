@@ -1,0 +1,860 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Engine Inoperative (OEI) Performance · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"One Engine Inoperative (OEI) Performance","codes":["AI.II.P"],"aircraft":"Piper Seminole · PA-44-180","back":"../../#maneuvers",
+"acs":{"AI.II.P":["K1","K2","K3","K4","K5","K5a","K5b","K5c","K5d","K6","K7","R1","R2","R3","R4","S1"]}}</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- original drawings for this deck: Seminole-style twin, T-tail -->
+  <!-- top view, nose up, span 132 -->
+  <g id="oei-tw" fill="currentColor">
+    <path d="M0-46c3.6 0 5.2 5 5.2 13V20L2.8 36h-5.6L-5.2 20V-33c0-8 1.6-13 5.2-13z"/>
+    <path d="M-66-9L66-9L64 1L-64 1z"/>
+    <rect x="-25" y="-27" width="10" height="36" rx="5"/><rect x="15" y="-27" width="10" height="36" rx="5"/>
+    <path d="M-20 31H20V36H-20z"/>
+    <path d="M-3.4-31h6.8v7h-6.8z" fill="#0b1424" opacity=".8"/>
+  </g>
+  <!-- front view, T-tail, span 140 -->
+  <g id="oei-twf" fill="currentColor">
+    <path d="M-70-1L-8-3H8L70-1v3L8 1H-8L-70 2z"/>
+    <circle r="9"/>
+    <circle cx="-22" cy="-1" r="6.5"/><circle cx="22" cy="-1" r="6.5"/>
+    <path d="M-1.6-38h3.2v30h-3.2z"/>
+    <path d="M-19-40h38v3h-38z"/>
+  </g>
+  <!-- side view, nose right, T-tail -->
+  <g id="oei-tws" fill="currentColor">
+    <path d="M-44-2h6l5-4h44c8 0 14 2 16 5c-2 3-8 4-16 4H-38z"/>
+    <path d="M-44-2l2-22h6l4 18z"/>
+    <path d="M-51-26h17v3h-17z"/>
+    <path d="M-2 2h22l-1 2.5H-2z" opacity=".8"/>
+    <path d="M6-5h20c3 0 4 2 4 3s-1 3-4 3H6z" opacity=".9"/>
+    <path d="M31-9v14" stroke="currentColor" stroke-width="1.4" opacity=".7"/>
+    <path d="M14-5l8-1v4h-8z" fill="#0b1424" opacity=".7"/>
+  </g>
+</defs></svg>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Technical subject area</span>Multiengine · CFI knowledge</div>
+  <h1 class="b" style="margin-top:26px;font-size:128px">One Engine<br>Inoperative<br>Performance</h1>
+  <div class="sub b" style="max-width:820px">Performance and control on one engine<br>Piper Seminole PA-44-180 · Garmin G1000</div>
+  <div class="codes b"><span><b>AI.II.P</b> CFI ACS-25 (AMEL)</span></div>
+  <div style="position:absolute;right:110px;top:150px;width:800px;height:760px">
+    <svg class="dw" viewBox="0 0 1000 950">
+      <path class="ghost" d="M500 940V40"/>
+      <g style="color:#f7f4ec"><use href="#oei-tw" transform="translate(500 500) scale(5.2)"/></g>
+      <!-- operating left prop: spinning -->
+      <g transform="translate(396 349)"><g><path d="M-62 0H62" stroke="#3fe08f" stroke-width="7" stroke-linecap="round"/>
+        <animateTransform attributeName="transform" type="scale" values="1 1;.08 1;1 1" dur=".28s" repeatCount="indefinite"/></g>
+        <ellipse rx="64" ry="7" fill="none" stroke="#3fe08f" stroke-width="2" opacity=".45"/></g>
+      <!-- inoperative right prop: stopped -->
+      <path d="M570 349H638" stroke="#ff4d5e" stroke-width="7" stroke-linecap="round"/>
+      <path class="draw" data-d=".4" d="M396 320V120" stroke="#3fe08f" stroke-width="9" fill="none" marker-end="url(#arw-gr)"/>
+      <text class="lbl-lg b" data-d=".7" x="230" y="110" style="fill:#3fe08f">THRUST</text>
+      <path class="draw" data-d="1" d="M604 190V320" stroke="#ff4d5e" stroke-width="9" fill="none" marker-end="url(#arw-rd)"/>
+      <text class="lbl-lg b" data-d="1.2" x="640" y="200" style="fill:#ff4d5e">DRAG</text>
+      <text class="lbl b" data-d="1.3" x="640" y="232" style="fill:#ff4d5e">windmilling until feathered</text>
+      <path class="draw" data-d="1.6" d="M430 175Q500 120 570 175" stroke="#ffb21f" stroke-width="6" fill="none" marker-end="url(#arw-am)"/>
+      <text class="lbl b" data-d="1.8" x="430" y="80" style="fill:#ffb21f">YAW toward the dead engine</text>
+      <path class="draw" data-d="2.2" d="M500 720H640" stroke="#2ad8f0" stroke-width="8" fill="none" marker-end="url(#arw-cy)"/>
+      <text class="lbl b" data-d="2.4" x="560" y="770" style="fill:#2ad8f0">RUDDER force</text>
+      <text class="lbl b" data-d="2.6" x="60" y="540">OPERATING</text>
+      <text class="lbl b" data-d="2.6" x="770" y="540">INOPERATIVE</text>
+      <text class="lbl b" data-d="2.9" x="60" y="900" style="fill:#f7f4ec">Climb performance −80 to 90 % · AFH 13-1</text>
+    </svg>
+  </div>
+  <aside class="notes"><p>This is a CFI Technical Subject Area lesson (FAA-S-ACS-25, Area II, Task P). It is knowledge only: no flight maneuver is graded here, but the CFI applicant must teach the performance and control problems of losing an engine and compute expected single-engine climb performance.</p><p>The airplane is the Piper Seminole PA-44-180 with the Garmin G1000. Numbers come from the Seminole POH (VB-2636), procedures from the Paragon PA-44 PTS REV 4.0, 08/2024 version, and principles from the Airplane Flying Handbook Chapter 13 and the PHAK.</p></aside>
+</section>
+
+<!-- 2 ROUTE -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Four legs: the numbers, the aerodynamics, the decision, the risks</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 600">
+      <path id="oei-route" class="path draw" data-dur="2.4" d="M80 470C300 470 300 170 520 170S760 430 960 430 1160 140 1360 140 1520 360 1640 330"/>
+      <g class="b" data-d=".4"><circle cx="80" cy="470" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="40" y="535">1 · Performance data</text><text class="lbl" x="40" y="568">charts · limits · atmosphere · S1 compute</text></g>
+      <g class="b" data-d=".8"><circle cx="520" cy="170" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="430" y="110">2 · OEI aerodynamics</text><text class="lbl" x="430" y="78">critical engine · bank · zero sideslip · VMC</text></g>
+      <g class="b" data-d="1.2"><circle cx="960" cy="430" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="860" y="500">3 · Best course of action</text><text class="lbl" x="860" y="533">takeoff · climb · cruise</text></g>
+      <g class="b" data-d="1.6"><circle cx="1360" cy="140" r="16" fill="#03060c" stroke="#ffb21f" stroke-width="4"/><text class="lbl-lg" x="1260" y="84">4 · Risk management</text><text class="lbl" x="1260" y="52">AOA · control · terrain · fuel</text></g>
+      <use href="#oei-tw" class="fly acft" data-path="#oei-route" data-dur="4.5" data-scale=".8"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>The lesson follows the ACS element order loosely: performance data and limits first (K1 to K4 and the skill S1), then the aerodynamics of one-engine flight (K5a to K5d and K6), then the decision after a failure (K7), then the four risk elements (R1 to R4).</p></aside>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">FAA-S-ACS-25</span>Area II · Task P · AMEL</div>
+  <h2 class="b">Task P: teach how a twin performs, and fails to perform, on one engine</h2>
+  <div class="row">
+    <div class="col w50">
+      <div class="call faa b"><span class="lbl">Objective · AI.II.P</span>“To determine the applicant understands elements related to multiengine performance, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.”</div>
+      <div class="call faa b"><span class="lbl">Task note</span>“Evaluator assesses the applicant's knowledge of at least two knowledge elements from this Task.”</div>
+      <div class="call faa b"><span class="lbl">Area II note</span>“The evaluator must also select Task P for multiengine applicants.”</div>
+    </div>
+    <div class="col">
+      <div class="card b"><h3>How the CFI applicant is tested</h3><p><b>Knowledge:</b> “describing and explaining.”<br><b>Risk management:</b> “explains and teaches how to identify and manage risk.”<br><b>Skill:</b> “demonstrates and simultaneously explains how to” compute the expected single-engine climb.</p></div>
+      <div class="card b"><h3>Adding a multiengine rating</h3><p>A CFI who already holds the airplane single-engine rating is tested in Area II on Tasks <b>C, K and P</b> (ACS-25 Appendix 1, p. 98).</p></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 pp. 9, 21–22 (Area II note, Task P) and p. 98 (Appendix 1 table)</div>
+  <aside class="notes"><p>Read the objective aloud. Because the evaluator may pick any two knowledge elements, the CFI applicant must be ready to teach every one of K1 to K7 at the board, plus explain each risk element and work the single-engine climb chart (S1).</p><p>The element wording appears on the slide where each element is taught.</p></aside>
+</section>
+
+<!-- 4 WHY: 80-90 % -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 13-1 · 13-3</span>Why it matters</div>
+  <h2 class="b">Half the power, but as little as a tenth of the climb</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 820 620">
+        <line x1="60" y1="560" x2="800" y2="560" stroke="#1c2a44" stroke-width="2"/>
+        <line class="draw" data-d=".2" data-dur="1" x1="230" y1="560" x2="230" y2="367.5" stroke="#4a5670" stroke-width="130"/>
+        <line class="draw" data-d="1.1" data-dur="1.2" x1="230" y1="367.5" x2="230" y2="120" stroke="#3fe08f" stroke-width="130"/>
+        <line class="draw" data-d="2.2" data-dur="1" x1="590" y1="560" x2="590" y2="367.5" stroke="#4a5670" stroke-width="130"/>
+        <line class="draw" data-d="3.1" data-dur=".6" x1="590" y1="367.5" x2="590" y2="340" stroke="#3fe08f" stroke-width="130"/>
+        <line x1="120" y1="367.5" x2="720" y2="367.5" stroke="#f7f4ec" stroke-width="2" stroke-dasharray="8 8"/>
+        <text class="lbl b" data-d=".5" x="410" y="400" text-anchor="middle" style="fill:#f7f4ec">175 needed</text>
+        <text class="lbl b" data-d=".5" x="410" y="428" text-anchor="middle" style="fill:#f7f4ec">for level flight</text>
+        <text class="lbl-lg b" data-d="1.8" x="230" y="250" text-anchor="middle" style="fill:#03060c">225</text>
+        <text class="lbl b" data-d="1.8" x="230" y="100" text-anchor="middle" style="fill:#3fe08f">400 total</text>
+        <text class="lbl-lg b" data-d="3.4" x="590" y="320" text-anchor="middle" style="fill:#3fe08f">25 left to climb</text>
+        <text class="lbl b" data-d="3.4" x="590" y="290" text-anchor="middle">200 total</text>
+        <text class="lbl-lg b" x="230" y="600" text-anchor="middle">Both engines</text>
+        <text class="lbl-lg b" x="590" y="600" text-anchor="middle">One engine</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 13-1</span>“The most obvious problem is the loss of 50 percent of power, which reduces climb performance 80 to 90 percent. In some cases after an engine failure, the ability to climb or maintain altitude in a light-twin may not exist.”</div>
+      <ul class="b">
+        <li class="b">Climb comes only from <b>thrust horsepower in excess</b> of what level flight needs.</li>
+        <li class="b">AFH example twin: 2 × 200 thp, 175 thp needed. Reserve <b class="gr">225</b> → after a failure <b class="am">25</b>.</li>
+        <li class="b">Asymmetric thrust adds a <b>control</b> problem on top of the performance problem.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 13-1, 13-3 (hypothetical twin) · Paragon PA-44 Supplement v4.0 p. 69 · bars drawn to scale from the AFH numbers</div>
+  <aside class="notes"><p>The math (calculated): 25 ÷ 225 = 0.11, so about 89 % of the climb reserve is gone while only 50 % of the power is gone. That is the AFH's 80 to 90 % figure.</p><p>Teach both problems from the AFH: performance (excess power) and control (asymmetric thrust). The rest of the lesson treats each.</p></aside>
+</section>
+
+<!-- 5 SECTION 01 -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">01</div>
+  <div class="kick b"><span class="tag">Performance data</span>K1 · K2 · K3 · K4 · S1</div>
+  <h2 class="b" style="font-size:100px">Charts, limits, the air<br>and the single-engine climb</h2>
+</section>
+
+<!-- 6 SPEEDS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1</span>Seminole V-speeds</div>
+  <h2 class="b sm">Red line and blue line: the two OEI speeds on every twin's airspeed indicator</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/afh-13-1.webp" alt="FAA airspeed indicator for a multiengine airplane with a red radial line near 80 knots and a blue radial line just above 100 knots"></div>
+      <figcaption><b>Figure 13-1.</b> Airspeed indicator markings for a multiengine airplane. AFH p. 13-2</figcaption></figure>
+    <div class="col">
+      <table class="t b" style="font-size:24px">
+        <tr><th>Seminole speed</th><th>KIAS</th><th>POH</th></tr>
+        <tr><td class="k"><span class="rd">VMCA</span> air minimum control · red line</td><td class="n">56</td><td>2.3 · 2.5</td></tr>
+        <tr><td class="k"><span class="cy">VYSE</span> OEI best rate of climb · blue line</td><td class="n">88</td><td>2.3 · 2.5</td></tr>
+        <tr><td class="k">VXSE OEI best angle of climb</td><td class="n">82</td><td>3.3</td></tr>
+        <tr><td class="k">VSSE intentional OEI speed</td><td class="n">82</td><td>4.5q</td></tr>
+        <tr><td class="k">VO 3,800 lb / 2,870 lb</td><td class="n">135 / 115</td><td>2.3</td></tr>
+        <tr><td class="k">VFE · VLE · VNE</td><td class="n">111 · 140 · 202</td><td>2.3</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">AFH 13-2</span>“Unless otherwise noted, when V-speeds are given in the AFM/POH, they apply to sea level, standard day conditions at maximum takeoff weight.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §2.3, §2.5, §3.3, §4.5q · AFH pp. 13-1, 13-2, Figure 13-1</div>
+  <aside class="notes"><p>POH 2.3 also gives KCAS: VMCA 56 KIAS = 63 KCAS; blue line 88 KIAS = 90 KCAS. The AFH says to operate from published indicated airspeeds whenever available.</p><p>POH 4.5q: “Vsse is not a limitation.” It is the minimum speed for intentionally making an engine inoperative in training. POH 4.3 lists the two-engine Vy 88 KIAS and Vx 82 KIAS; in the Seminole they are the same numbers as VYSE and VXSE.</p><p>Landing gear retraction speed VLO is 109 KIAS (extension 140 KIAS).</p></aside>
+</section>
+
+<!-- 7 CHARTS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1</span>Charts for every phase</div>
+  <h2 class="b sm">POH Section 5 has a chart for each phase of flight, and every chart has a worked example</h2>
+  <div class="el b"><span class="c ck">K1</span><span class="x"><b>Proficient use of appropriate performance charts, tables, graphs, or other data to determine airplane performance and limitations for all phases of flight.</b></span></div>
+  <div class="row" style="margin-top:14px">
+    <table class="t b col" style="font-size:23px;flex:0 0 58%">
+      <tr><th>Phase</th><th>Seminole POH Section 5 figure</th></tr>
+      <tr><td class="k">Takeoff</td><td>5-11 Accelerate and stop · 5-13 Ground roll · 5-15 Distance over 50 ft</td></tr>
+      <tr><td class="k">Climb</td><td>5-17 / 5-19 Both engines, gear down / up · <b class="cy">5-21 One engine operating, gear up</b> · 5-23 Fuel, time, distance</td></tr>
+      <tr><td class="k">Cruise</td><td>5-25 Fuel and power setting · 5-27 Speed power · 5-29 / 5-31 Range and endurance</td></tr>
+      <tr><td class="k">Descent · landing</td><td>5-33 Fuel, time, distance to descend · 5-35a Distance over 50 ft (scimitar blades) · 5-37 Ground roll</td></tr>
+      <tr><td class="k">Any phase</td><td>5-3 Airspeed calibration · 5-5 Stall speed vs. bank · 5-7 ISA · 5-9 Wind components</td></tr>
+    </table>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 5.3</span>“The performance charts are unfactored and do not make allowance for varying degrees of pilot proficiency or mechanical deterioration of the aircraft.”</div>
+      <div class="call poh b"><span class="lbl">POH 5.3 · warning</span>“Performance should not be extrapolated beyond the limits shown on the charts.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §5.3 and §5.7 list of figures (p. 5-9), Figure 5-35a scimitar blade propellers (p. 5-33) · AFH p. 13-11</div>
+  <aside class="notes"><p>AFH 13-11: “Most multiengine airplanes have AFM/POH performance charts and the pilot should be proficient in their use.” Have the applicant open the POH and find each chart while explaining it.</p><p>Notice the list has no accelerate-go chart and no single-engine ceiling chart. The AFH notes that not all multiengine airplanes publish accelerate-go distances. The single-engine ceiling is found from Figure 5-21 (slide 10).</p><p>POH 5.5 is a complete worked flight plan (3,430 lb takeoff weight) that uses these charts in order: loading, takeoff and landing, climb, descent, cruise, time and fuel.</p></aside>
+</section>
+
+<!-- 8 ACCELERATE-STOP / GO -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · K4</span>Takeoff distances</div>
+  <h2 class="b sm">Accelerate-stop keeps you on the runway; accelerate-go only reaches 50 feet</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 560">
+        <rect x="20" y="400" width="860" height="140" class="ground"/>
+        <path d="M40 420H860" stroke="#4a5568" stroke-width="22"/>
+        <path d="M60 420H860" stroke="#8592a8" stroke-width="2" stroke-dasharray="26 22"/>
+        <path id="oei-ag" class="path draw" data-d="1.6" data-dur="1.8" d="M380 410C520 410 640 330 850 250"/>
+        <path class="draw" data-d=".2" data-dur="1.2" d="M60 404H380" stroke="#2ad8f0" stroke-width="7" fill="none"/>
+        <path class="draw" data-d="1.4" data-dur="1.4" d="M380 436H720" stroke="#ff4d5e" stroke-width="7" fill="none" marker-end="url(#arw-rd)"/>
+        <line x1="380" y1="300" x2="380" y2="460" stroke="#ffb21f" stroke-width="4"/>
+        <text class="lbl b" data-d=".9" x="300" y="285" style="fill:#ffb21f">VR · engine fails</text>
+        <text class="lbl b" data-d=".4" x="60" y="380" style="fill:#2ad8f0">accelerate</text>
+        <text class="lbl b" data-d="2.4" x="430" y="500" style="fill:#ff4d5e">ACCELERATE-STOP</text>
+        <text class="lbl b" data-d="2.4" x="430" y="528" style="fill:#ff4d5e">full stop on the runway</text>
+        <line x1="850" y1="250" x2="850" y2="410" stroke="#f7f4ec" stroke-width="2" stroke-dasharray="6 6"/>
+        <text class="lbl b" data-d="3.2" x="560" y="200" style="fill:#ff4fd8">ACCELERATE-GO</text>
+        <text class="lbl b" data-d="3.2" x="560" y="228" style="fill:#ff4fd8">to 50 ft on one engine</text>
+        <use href="#oei-tws" class="fly acft" data-side data-path="#oei-ag" data-d="1.6" data-dur="3" data-scale="1.7"/>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b" style="font-size:27px;gap:14px">
+        <li class="b"><b>Accelerate-stop:</b> accelerate to VR or VLOF, engine fails, come to a complete stop.</li>
+        <li class="b"><b>Accelerate-go:</b> continue the takeoff and climb to 50 ft after an engine failure at VR or VLOF.</li>
+        <li class="b"><b>Climb gradient:</b> altitude gain per 100 ft of horizontal travel; unlike rate of climb, it is affected by wind.</li>
+      </ul>
+      <div class="call poh b"><span class="lbl">POH Figure 5-11 example</span>680 ft pressure altitude, 8 °C, 3,430 lb, 5 kt headwind: accelerate &amp; stop distance <b class="wh">1,750 ft</b> (paved, level, dry; maximum braking).</div>
+      <div class="call faa b"><span class="lbl">AFH 13-12</span>Experienced multiengine pilots “insist on runway lengths of at least accelerate-stop distance as a matter of safety and good operating practice.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-2, 13-10, 13-12 · Seminole POH VB-2636 Figure 5-11 (p. 5-16) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 13-12: the regulations do not require the runway to be at least the accelerate-stop distance; most POHs publish it as advisory only. It becomes a limitation only when it is in the Limitations section.</p><p>AFH illustration of how little accelerate-go buys: with a near 150 fpm rate of climb at a 90-knot VYSE it takes about 3 minutes to climb another 450 ft to 500 ft AGL, about 5 NM beyond the accelerate-go distance, a climb gradient of about 1.6 %. Any turn degrades that further.</p><p>The Seminole POH has no accelerate-go chart. Its Figure 5-11 conditions: both engines 2700 RPM and full throttle, mixture full rich, flaps 0°, abort at the scheduled rotation speed, cowl flaps open.</p></aside>
+</section>
+
+<!-- 9 CEILINGS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · R3</span>Ceilings</div>
+  <h2 class="b sm">The single-engine service ceiling is where the twin can no longer climb 50 fpm</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/phak-11-10.webp" alt="FAA graph of standard altitude against indicated airspeed: the best angle and best rate of climb speed lines meet at the absolute ceiling, with the service ceiling just below"></div>
+      <figcaption><b>Figure 11-10.</b> Absolute and service ceiling. PHAK p. 11-9</figcaption></figure>
+    <div class="col">
+      <table class="t b" style="font-size:22px">
+        <tr><th>Ceiling</th><th>Defined by</th></tr>
+        <tr><td class="k">All-engine service</td><td>highest altitude with a steady <b class="gr">100 fpm</b> climb, both engines</td></tr>
+        <tr><td class="k">All-engine absolute</td><td>climb no longer possible</td></tr>
+        <tr><td class="k">Single-engine service</td><td>can no longer maintain <b class="am">50 fpm</b> with OEI</td></tr>
+        <tr><td class="k">Single-engine absolute</td><td>climb no longer possible with OEI</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">AFH 13-2 · VYSE</span>“Above the single-engine absolute ceiling, VYSE yields the minimum rate of sink.”</div>
+      <div class="call pf b"><span class="lbl">Paragon p. 73</span>Both single-engine ceilings are <b>density altitudes</b>. Above the absolute one, the airplane “will drift down to this altitude.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-2, 13-11 · PHAK FAA-H-8083-25C p. 11-9, Figure 11-10 · Paragon PA-44 Supplement v4.0 p. 73</div>
+  <aside class="notes"><p>Because the ceilings are density altitudes, they move every day with weight and temperature. The Seminole POH does not print a single-engine ceiling number; the CFI teaches the student to find it from Figure 5-21 by reading the chart backward from 50 fpm (method shown on the next slide).</p><p>Paragon adds that VYSE and VXSE are equal at the single-engine absolute ceiling, the same way PHAK Figure 11-10 shows VX and VY meeting at the absolute ceiling.</p></aside>
+</section>
+
+<!-- 10 S1 COMPUTE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag gr">S1</span>Compute the single-engine climb</div>
+  <h2 class="b sm">Figure 5-21: OAT, pressure altitude, weight, then read the rate of climb</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Compute the expected single engine climb performance.</b><span class="why">The CFI applicant “demonstrates and simultaneously explains how to” do it.</span></span></div>
+  <div class="row" style="margin-top:6px">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 960 560">
+        <rect x="60" y="40" width="410" height="420" fill="none" stroke="#1c2a44" stroke-width="2"/>
+        <rect x="500" y="40" width="400" height="420" fill="none" stroke="#1c2a44" stroke-width="2"/>
+        <g stroke="#4a5670" stroke-width="2.5" fill="none">
+          <path d="M60 455Q250 420 470 330"/><path d="M60 420Q240 370 470 270"/><path d="M60 370Q230 320 470 200"/><path d="M60 300Q220 250 470 130"/><path d="M60 230Q200 180 420 50"/>
+        </g>
+        <path d="M60 440Q245 400 470 305" stroke="#2ad8f0" stroke-width="3" fill="none" stroke-dasharray="8 6"/>
+        <text class="lbl" x="80" y="78">pressure altitude lines</text>
+        <text class="lbl" x="80" y="104">sea level … 10,000 ft</text>
+        <g stroke="#4a5670" stroke-width="2.5"><line x1="530" y1="80" x2="705" y2="460"/><line x1="660" y1="80" x2="835" y2="460"/></g>
+        <line x1="594" y1="80" x2="769.5" y2="460" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="8 6"/>
+        <text class="lbl" x="520" y="70">3,800 lb</text><text class="lbl" x="690" y="70">2,800 lb</text>
+        <text class="lbl" x="120" y="505">OUTSIDE AIR TEMP °C →</text>
+        <text class="lbl" x="560" y="505">RATE OF CLIMB fpm →</text>
+        <path class="path draw" data-d=".4" data-dur="3" d="M302 460V399H741V460"/>
+        <g class="b" data-d=".5"><circle cx="302" cy="460" r="9" fill="#ffb21f"/><text class="lbl" x="250" y="540" style="fill:#ffb21f">1 · OAT 8 °C</text></g>
+        <g class="b" data-d="1.4"><text class="lbl" x="190" y="385" style="fill:#2ad8f0;paint-order:stroke;stroke:#03060c;stroke-width:8px">2 · 1,250 ft</text></g>
+        <g class="b" data-d="2.2"><text class="lbl" x="560" y="385" style="fill:#2ad8f0;paint-order:stroke;stroke:#03060c;stroke-width:8px">3 · 3,430 lb</text></g>
+        <g class="b" data-d="3.2"><circle cx="741" cy="460" r="10" fill="#3fe08f"/><text class="lbl-lg" x="690" y="545" style="fill:#3fe08f">4 · 285 fpm</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Enter at the OAT</b> and go up to the <b>pressure altitude</b> line.</div>
+        <div class="step"><b>Across</b> to the <b>weight</b> line (interpolate between lines).</div>
+        <div class="step"><b>Down</b> to the <b>rate of climb</b> scale.</div>
+        <div class="step"><b>Check the chart conditions</b> match what the airplane will really be doing.</div>
+      </div>
+      <div class="call poh b" style="font-size:22px"><span class="lbl">Figure 5-21 associated conditions</span>Flaps 0° · cowl flaps operating OPEN, inoperative CLOSED · gear UP · mixture FULL RICH · inoperative prop FEATHERED · 2700 RPM, FULL THROTTLE · 88 KIAS · NOTE “2° TO 3° BANK TOWARD OPERATING ENGINE”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 Figure 5-21 (p. 5-24), POH example values · schematic redrawn by Savary Lesson Plans, not to scale: read the real chart</div>
+  <aside class="notes"><p>Work the POH's own example with the applicant: OAT 8 °C, pressure altitude 1,250 ft, weight 3,430 lb gives a one-engine-inoperative climb of 285 fpm.</p><p>To find today's single-engine service ceiling, read the same chart backward: start at 50 fpm on the rate-of-climb scale, go up to today's weight line, across to today's temperature column, and read the pressure altitude line there. That is a use of the chart, not a published number; brief it with the student on the ground.</p><p>Every condition in the box matters: a windmilling propeller, gear down, flaps down or a wings-level sideslip all give less than the chart (next slide).</p></aside>
+</section>
+
+<!-- 11 S1 REALITY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag gr">S1 · K4</span>Expected vs. charted</div>
+  <h2 class="b sm">The chart assumes a clean, feathered, zero-sideslip airplane; drag takes it away fast</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 800 600">
+        <line x1="40" y1="330" x2="780" y2="330" stroke="#f7f4ec" stroke-width="2"/>
+        <text class="lbl" x="700" y="365">0 fpm</text>
+        <line class="draw" data-d=".2" x1="130" y1="330" x2="130" y2="45" stroke="#3fe08f" stroke-width="90"/>
+        <line class="draw" data-d=".8" x1="300" y1="330" x2="300" y2="245" stroke="#ffb21f" stroke-width="90"/>
+        <line class="draw" data-d="1.4" x1="470" y1="330" x2="470" y2="295" stroke="#ffb21f" stroke-width="90"/>
+        <line class="draw" data-d="2" x1="640" y1="330" x2="640" y2="535" stroke="#ff4d5e" stroke-width="90"/>
+        <text class="lbl-lg b" x="130" y="35" text-anchor="middle" style="fill:#3fe08f" data-d=".6">+285</text>
+        <text class="lbl-lg b" x="300" y="235" text-anchor="middle" style="fill:#ffb21f" data-d="1.2">+85</text>
+        <text class="lbl-lg b" x="470" y="285" text-anchor="middle" style="fill:#ffb21f" data-d="1.8">+35</text>
+        <text class="lbl-lg b" x="640" y="575" text-anchor="middle" style="fill:#ff4d5e" data-d="2.4">−205</text>
+        <g class="lbl" text-anchor="middle"><text x="130" y="370">chart</text><text x="130" y="396">example</text>
+          <text x="300" y="370">prop</text><text x="300" y="396">windmilling</text>
+          <text x="470" y="370">gear</text><text x="470" y="396">down</text>
+          <text x="640" y="290">gear down,</text><text x="640" y="316">flaps 25°</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b" style="font-size:23px">
+        <tr><th>POH “Summary of Factors” penalty</th><th>approx.</th></tr>
+        <tr><td class="k">Landing gear extended / flaps up</td><td class="n">−250 ft/min</td></tr>
+        <tr><td class="k">Flaps extended 25° / gear down</td><td class="n">−490 ft/min</td></tr>
+        <tr><td class="k">Flaps extended fully / gear down</td><td class="n">−525 ft/min</td></tr>
+        <tr><td class="k">Inoperative prop windmilling (gear and flaps up)</td><td class="n">−200 ft/min</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">AFH 13-12</span>“…the option of continuing the takeoff probably does not exist unless the published single-engine rate-of-climb performance is at least 100 to 200 fpm.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 p. 3-16 (penalties) and Figure 5-21 example · AFH p. 13-12 · bars calculated: 285 minus each POH penalty, illustration only</div>
+  <aside class="notes"><p>Calculated, for teaching only: 285 − 200 = 85 fpm with the dead propeller windmilling; 285 − 250 = 35 fpm with the gear down; 285 − 490 = −205 fpm with gear down and flaps 25°. The POH calls the penalties approximations.</p><p>AFH 13-12 continues: “Thermal turbulence, wind gusts, engine and propeller wear, or poor technique in airspeed, bank angle, and rudder control can easily negate even a 200 fpm rate of climb.”</p><p>AFH 13-36: training is usually done well below maximum weight, so single-engine performance at low density altitudes “may be deceptively good.” The instructor may limit manifold pressure on the operating engine to show realistic performance.</p></aside>
+</section>
+
+<!-- 12 K3 ATMOSPHERE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3</span>Atmospheric conditions</div>
+  <h2 class="b sm">Thin air takes power, thrust and lift, and the twin had little to spare on one engine</h2>
+  <div class="el b"><span class="c ck">K3</span><span class="x"><b>Effects of atmospheric conditions on performance.</b></span></div>
+  <div class="row" style="margin-top:8px">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 800 520">
+        <rect x="40" y="40" width="60" height="420" rx="30" fill="none" stroke="#2a3a58" stroke-width="3"/>
+        <rect x="52" y="60" width="36" height="380" rx="18" fill="#0b1424"/>
+        <rect x="52" y="380" width="36" height="60" rx="18" fill="#ffb21f"><animate attributeName="y" values="380;90;380" dur="6s" repeatCount="indefinite"/><animate attributeName="height" values="60;350;60" dur="6s" repeatCount="indefinite"/></rect>
+        <text class="lbl" x="20" y="500">DENSITY ALTITUDE</text>
+        <g class="lbl"><text x="180" y="95">POWER</text><text x="180" y="225">THRUST</text><text x="180" y="355">LIFT</text></g>
+        <g><rect x="180" y="110" height="44" rx="8" fill="#3fe08f" width="560"><animate attributeName="width" values="560;330;560" dur="6s" repeatCount="indefinite"/></rect>
+          <rect x="180" y="240" height="44" rx="8" fill="#2ad8f0" width="560"><animate attributeName="width" values="560;350;560" dur="6s" repeatCount="indefinite"/></rect>
+          <rect x="180" y="370" height="44" rx="8" fill="#ff4fd8" width="560"><animate attributeName="width" values="560;360;560" dur="6s" repeatCount="indefinite"/></rect></g>
+        <text class="lbl" x="180" y="470" style="fill:#8592a8">illustrative · not to scale</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 11-2</span>As air becomes less dense, it reduces: power, “because the engine takes in less air”; thrust, “because the propeller is less efficient in thin air”; lift, “because the thin air exerts less force on the airfoils.”</div>
+      <ul class="b" style="font-size:27px;gap:14px">
+        <li class="b"><b>Density altitude</b> is pressure altitude corrected for nonstandard temperature. Higher DA → lower performance.</li>
+        <li class="b"><b>Heat, altitude, low pressure and humidity</b> all raise density altitude.</li>
+        <li class="b">Figure 5-21: higher OAT or altitude → <b>lower single-engine climb</b> and a lower single-engine ceiling.</li>
+        <li class="b">Less power on the good engine also means <b>lower VMC</b> (AFH 13-24; Paragon p. 80), closing the gap to the stall (K6).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 11-2 to 11-5 · AFH p. 13-24 · Paragon PA-44 Supplement v4.0 p. 80 · Seminole POH Figure 5-21 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>PHAK 11-5 on humidity: water vapor is lighter than air, so moist air is lighter than dry air; humidity increases density altitude and decreases performance, though it is not an essential factor in computing density altitude.</p><p>AFH 13-24: with normally aspirated engines, VMC decreases with altitude, because the operating engine makes less power. Paragon p. 80: an increase in altitude or temperature reduces engine performance and propeller efficiency, “Thus VMC decreases as altitude increases.”</p><p>Wind: climb gradient improves with a headwind and is reduced with a tailwind (AFH 13-10); POH Figure 5-11 corrects accelerate-stop distance for the wind component.</p></aside>
+</section>
+
+<!-- 13 K2 EXCEEDING LIMITATIONS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2</span>Exceeding limitations</div>
+  <h2 class="b sm">Every limit you exceed turns the charted single-engine performance into fiction</h2>
+  <div class="el b"><span class="c ck">K2</span><span class="x"><b>Effects of exceeding limitations.</b></span></div>
+  <div class="grid g2 b" style="margin-top:10px">
+    <div class="card"><h3>Weight over 3,800 lb (POH 2.13)</h3><p>PHAK 10-2: higher takeoff speed, longer takeoff run, <b>reduced rate and angle of climb</b>, lower maximum altitude, higher stalling speed. “If an engine fails on takeoff … it is usually too late to reduce an aircraft's weight.”</p></div>
+    <div class="card"><h3>CG outside the envelope (POH 2.15)</h3><p>Envelope 84.0 to 93.0 in at 2,800 lb, 89.0 to 93.0 in at 3,800 lb. Aft CG shortens the rudder's moment arm, so <b>VMC increases</b> (AFH 13-24). PHAK 10-2: “the pilot could not control the aircraft if the CG location produced an unstable condition.”</p></div>
+    <div class="card"><h3>Below VMCA on one engine</h3><p>POH 4.5r: “Under no circumstances should an attempt be made to fly at a speed below Vmca with only one engine operating.” AFH 13-15: directional control is not possible with the remaining engine at takeoff power.</p></div>
+    <div class="card"><h3>Speed and load limits</h3><p>+3.8 G flaps up, +2.0 G flaps down, −1.5 G (POH 2.19). Above VO, “Do not make full or abrupt control inputs.” Beyond the charts: “should not be extrapolated” (POH 5.3).</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §2.3, §2.13, §2.15, §2.19, §4.5r, §5.3 · PHAK p. 10-2 · AFH pp. 13-15, 13-24</div>
+  <aside class="notes"><p>Tie each limit to one-engine flight: an overweight airplane has a worse single-engine climb than the chart (the chart's heaviest line is 3,800 lb); an aft CG raises VMC; flying below VMCA with one engine at high power is a loss of directional control.</p><p>POH 2.17: all intentional acrobatic maneuvers, including spins, are prohibited. POH 2.23: 108 gallons usable (54 per nacelle). POH 2.7: 2700 RPM maximum.</p></aside>
+</section>
+
+<!-- 14 K4 FACTORS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K4</span>Single- and multiengine capability</div>
+  <h2 class="b sm">Before takeoff, prove this runway, weight and weather also work on one engine</h2>
+  <div class="el b"><span class="c ck">K4</span><span class="x"><b>Factors to be considered to determine required performance is within the airplane's single and multiengine cababilities.</b><span class="why">Wording exactly as printed in FAA-S-ACS-25 (“cababilities”).</span></span></div>
+  <div class="row" style="margin-top:8px">
+    <div class="col w50">
+      <div class="call faa b"><span class="lbl">AFH 13-11 · takeoff planning factors</span>Weight and balance · airplane performance (both single and multiengine) · runway length, slope and contamination · terrain and obstacles in the area · weather conditions · pilot proficiency.</div>
+      <div class="call poh b"><span class="lbl">POH 3.5a</span>The pilot's decision must consider “obstacles, the type of terrain beyond the runway, altitude and temperature, weight and loading, weather, airplane condition, and the pilot's own proficiency and capability.”</div>
+    </div>
+    <div class="col">
+      <ul class="b" style="font-size:27px;gap:14px">
+        <li class="b">Runway at least the <b>accelerate-stop</b> distance (AFH 13-12).</li>
+        <li class="b">Takeoff distance to 50 ft plus the <b>stopping distance from 50 ft</b>: if the runway is shorter, a failure likely means an off-runway landing (AFH 13-15).</li>
+        <li class="b">If VX is less than 5 kt above VMC, consider <b>reducing useful load or another runway</b> (AFH 13-17).</li>
+        <li class="b">Review the takeoff decision as the <b>last item of the before-takeoff checklist</b> (AFH 13-11).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-11, 13-12, 13-15, 13-17 · Seminole POH VB-2636 p. 3-10 · FAA-S-ACS-25 p. 21</div>
+  <aside class="notes"><p>Multiengine capability: the both-engine charts (5-11 to 5-19) answer whether the takeoff and climb work normally. Single-engine capability: Figure 5-21 and the accelerate-stop chart answer what happens if one engine quits.</p><p>AFH 13-12: pick a decision point in the takeoff and climb sequence in advance. A pre-takeoff safety brief “clearly defines all pre-planned emergency actions,” even when flying alone.</p></aside>
+</section>
+
+<!-- 15 SECTION 02 -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Aerodynamics of OEI</span>K5 · K5a–K5d · K6</div>
+  <h2 class="b" style="font-size:100px">Yaw, roll, sideslip<br>and the red line</h2>
+</section>
+
+<!-- 16 FORCES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5 · Paragon pp. 66–68</span>What the airplane does</div>
+  <h2 class="b sm">An engine quits: the twin yaws and rolls toward the dead engine and pitches down</h2>
+  <div class="el b"><span class="c ck">K5</span><span class="x"><b>Aerodynamics of OEI operation including:</b> a. critical engine · b. effects of bank angle on VMC · c. zero side slip · d. reasons for loss of directional control</span></div>
+  <div class="row" style="margin-top:4px">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 560">
+        <g transform="translate(230 300)"><g>
+          <g style="color:#f7f4ec"><use href="#oei-tw" transform="scale(3.1)"/></g>
+          <path d="M-96-90H-28" stroke="#3fe08f" stroke-width="5"/><path d="M28-90H96" stroke="#ff4d5e" stroke-width="5"/>
+          <animateTransform attributeName="transform" type="rotate" values="0;0;9;9;0" keyTimes="0;.2;.5;.8;1" dur="5s" repeatCount="indefinite"/></g></g>
+        <path class="draw" d="M180 120Q230 85 280 120" stroke="#ffb21f" stroke-width="5" fill="none" marker-end="url(#arw-am)"/>
+        <text class="lbl-lg b" x="150" y="70" style="fill:#ffb21f">YAW</text>
+        <text class="lbl b" x="60" y="520">thrust lost + windmill drag</text>
+        <g transform="translate(680 190)"><g>
+          <g style="color:#f7f4ec"><use href="#oei-twf" transform="scale(2.9)"/></g>
+          <animateTransform attributeName="transform" type="rotate" values="0;0;8;8;0" keyTimes="0;.2;.5;.8;1" dur="5s" repeatCount="indefinite"/></g></g>
+        <path class="draw" data-d=".6" d="M870 160Q900 210 870 260" stroke="#ffb21f" stroke-width="5" fill="none" marker-end="url(#arw-am)"/>
+        <text class="lbl-lg b" data-d=".6" x="540" y="60" style="fill:#ffb21f">ROLL</text>
+        <text class="lbl b" data-d=".6" x="480" y="300">less lift behind the dead engine</text>
+        <text class="lbl b" data-d=".6" x="480" y="330" style="fill:#8592a8">(viewed from behind)</text>
+        <g transform="translate(770 460)"><g>
+          <g style="color:#f7f4ec"><use href="#oei-tws" transform="scale(2.6)"/></g>
+          <animateTransform attributeName="transform" type="rotate" values="0;0;4;4;0" keyTimes="0;.2;.5;.8;1" dur="5s" repeatCount="indefinite"/></g></g>
+        <text class="lbl-lg b" data-d="1" x="480" y="400" style="fill:#ffb21f">PITCH DOWN</text>
+        <text class="lbl b" data-d="1" x="480" y="530">less slipstream over the tail</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call warn b"><span class="lbl">Paragon p. 67 · important</span>“Attempting to correct the roll with aileron without first applying rudder increases drag and adverse yaw and further degrades directional control.”</div>
+      <ul class="b" style="font-size:26px;gap:12px">
+        <li class="b"><b>Yaw:</b> loss of thrust plus the windmilling propeller's drag.</li>
+        <li class="b"><b>Roll:</b> the dead engine's wing loses accelerated slipstream and lift.</li>
+        <li class="b"><b>Pitch:</b> less slipstream over the tail. The Seminole's T-tail sits out of the slipstream, so it pitches down less than most light twins (Paragon p. 68 note).</li>
+      </ul>
+      <div class="call tip b"><span class="lbl">Memory aid · Paragon p. 67</span>“Dead foot, dead engine.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 Supplement v4.0 pp. 66–68 · AFH p. 13-31 · animated drawing by Savary Lesson Plans (right engine shown failed)</div>
+  <aside class="notes"><p>Paragon p. 66: it is the pilot's job to minimize the effects of the failure “by quickly maintaining control of the plane, entering a zero sideslip condition and accomplishing the memory items quickly and accurately.” If the yaw cannot be controlled with full rudder, the minimum controllable speed for that configuration has been reached and power on the operating engine should be reduced.</p><p>AFH 13-31 says the same about aileron without rudder, and adds: after rudder stops the yaw, a slight amount of aileron banks the airplane toward the operating engine.</p></aside>
+</section>
+
+<!-- 17 K5a CRITICAL ENGINE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5a</span>Critical engine</div>
+  <h2 class="b sm">On a conventional twin the left engine is critical: losing it leaves the longest thrust arm</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/afh-13-12.webp" alt="FAA top view of two twins: with the right engine inoperative the left engine's thrust line has a short arm from the centerline; with the left engine inoperative the right engine's thrust line has a longer arm, making the left the critical engine"></div>
+      <figcaption><b>Figure 13-12.</b> Forces created during single-engine operation. AFH p. 13-24</figcaption></figure>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 13-23</span>“The critical engine is the engine whose failure had the most adverse effect on directional control.”</div>
+      <p class="b" style="font-size:25px;line-height:1.4;color:#c6cfdd">With both props turning clockwise (seen from the seat), each descending blade makes more thrust. The right engine's descending blade is farther from the CG, so losing the <b class="wh">left</b> engine leaves the most asymmetric thrust.</p>
+      <div class="call tip b"><span class="lbl">Memory aid · Paragon p. 74 · PAST</span><b>P</b>-factor (yaw) · <b>A</b>ccelerated slipstream (roll, pitch) · <b>S</b>piraling slipstream (yaw) · <b>T</b>orque (roll)</div>
+    </div>
+  </div>
+  <div class="el b" style="padding-bottom:0"><span class="c ck">K5a</span><span class="x"><b>a. Critical engine</b></span></div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-23, 13-24, Figure 13-12 · Paragon PA-44 Supplement v4.0 pp. 74–78</div>
+  <aside class="notes"><p>Paragon's four factors for a conventional twin (both props clockwise): P-factor gives the right engine the longer yaw arm; accelerated slipstream: the right engine's center of lift is farther out, so losing the left engine gives more roll; spiraling slipstream from the left engine hits the vertical stabilizer from the left and helps against yaw, but the right engine's slipstream spirals away from the tail; torque from the right engine adds to the left roll after a left engine failure.</p><p>Paragon defines the critical engine as the one whose failure “most adversely affects the performance and handling qualities.” Use the AFH wording on the test.</p></aside>
+</section>
+
+<!-- 18 SEMINOLE COUNTER-ROTATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5a · POH 7.5</span>Seminole</div>
+  <h2 class="b sm">The Seminole's counter-rotating props give equal arms: no critical engine, but still a large yaw</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 560">
+        <g style="color:#c6cfdd"><use href="#oei-tw" transform="translate(240 300) scale(3)"/><use href="#oei-tw" transform="translate(720 300) scale(3)"/></g>
+        <line x1="240" y1="100" x2="240" y2="460" stroke="#ffb21f" stroke-width="2" stroke-dasharray="6 6"/>
+        <line x1="720" y1="100" x2="720" y2="460" stroke="#ffb21f" stroke-width="2" stroke-dasharray="6 6"/>
+        <!-- rotation arrows -->
+        <path d="M160 175a20 20 0 1 1 20 20" stroke="#f7f4ec" stroke-width="3" fill="none" marker-end="url(#arw-wh)"/>
+        <path d="M280 175a20 20 0 1 1 20 20" stroke="#f7f4ec" stroke-width="3" fill="none" marker-end="url(#arw-wh)"/>
+        <path d="M640 175a20 20 0 1 1 20 20" stroke="#f7f4ec" stroke-width="3" fill="none" marker-end="url(#arw-wh)"/>
+        <path d="M800 175a20 20 0 1 0 -20 20" stroke="#2ad8f0" stroke-width="3" fill="none" marker-end="url(#arw-cy)"/>
+        <!-- thrust lines at descending blade -->
+        <path class="draw" data-d=".3" d="M192 240V120" stroke="#3fe08f" stroke-width="7" fill="none" marker-end="url(#arw-gr)"/>
+        <path class="draw" data-d=".6" d="M312 240V120" stroke="#3fe08f" stroke-width="7" fill="none" marker-end="url(#arw-gr)"/>
+        <path class="draw" data-d="1.2" d="M672 240V120" stroke="#3fe08f" stroke-width="7" fill="none" marker-end="url(#arw-gr)"/>
+        <path class="draw" data-d="1.5" d="M768 240V120" stroke="#3fe08f" stroke-width="7" fill="none" marker-end="url(#arw-gr)"/>
+        <g class="b" data-d="2"><path d="M240 400H192M240 400H312" stroke="#ffb21f" stroke-width="3"/><text class="lbl" x="150" y="435" style="fill:#ffb21f">short</text><text class="lbl" x="270" y="435" style="fill:#ff4d5e">long arm</text></g>
+        <g class="b" data-d="2.3"><path d="M672 400H768" stroke="#ffb21f" stroke-width="3"/><text class="lbl" x="640" y="435" style="fill:#3fe08f">equal arms</text></g>
+        <text class="lbl-lg" x="100" y="40">Conventional twin</text><text class="lbl" x="100" y="70">both props clockwise</text>
+        <text class="lbl-lg" x="610" y="40">Seminole PA-44</text><text class="lbl" x="610" y="70">left CW · right CCW</text>
+        <text class="lbl b" data-d="2.6" x="90" y="520" style="fill:#ff4d5e">left engine is critical</text>
+        <text class="lbl b" data-d="2.6" x="580" y="520" style="fill:#3fe08f">no critical engine</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 7.5 · engines</span>“Asymmetric thrust during takeoff and climb is eliminated by the counter-rotation of the engines: the left engine rotates in a clockwise direction when viewed from the cockpit, and the right engine rotates counterclockwise.”</div>
+      <div class="call poh b"><span class="lbl">POH 7.5 · propellers</span>“Counter-rotating propellers provide balanced thrust during takeoff and climb which eliminates the critical engine factor in single-engine flight.”</div>
+      <div class="call faa b"><span class="lbl">AFH 13-24</span>“…the degree of asymmetrical thrust is the same with either engine inoperative. No engine is more critical than the other…”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §7.5 (pp. 7-2, 7-3) · AFH pp. 13-23, 13-24 · Paragon p. 74 · drawing by Savary Lesson Plans: thrust lines at the descending blade (AFH P-factor), arms not to scale</div>
+  <aside class="notes"><p>Teach the contrast: on a conventional twin the right engine's descending blade is outboard, the left engine's is inboard. On the Seminole both descending blades are inboard (left engine clockwise, right engine counterclockwise, seen from the cockpit), so either failure gives the same, shorter arm.</p><p>“No critical engine” does not mean “no yaw”: losing either engine still produces strong yaw, roll and a large performance loss. Paragon p. 74: an engine failure on either engine “will have the same effects on performance.”</p></aside>
+</section>
+
+<!-- 19 VMC CONDITIONS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5 · K6</span>VMC is not one fixed number</div>
+  <h2 class="b sm">Published VMC holds only under the certification conditions; change one and VMC moves</h2>
+  <div class="row">
+    <table class="t b col" style="font-size:21px;flex:0 0 62%">
+      <tr><th>Certification condition (historical 14 CFR 23.149)</th><th>Effect on VMC · AFH 13-24, 13-25</th></tr>
+      <tr><td class="k">Maximum available takeoff power</td><td>↑ with more power on the operating engine; normally aspirated: highest at sea level, ↓ with altitude</td></tr>
+      <tr><td class="k">Propeller controls in takeoff position</td><td>↑ with drag on the dead engine; highest when windmilling at low pitch, high rpm</td></tr>
+      <tr><td class="k">Most unfavorable weight and CG</td><td>↑ as CG moves aft · ↑ as weight is reduced</td></tr>
+      <tr><td class="k">Landing gear retracted</td><td>↑ when retracted; extended gear aids directional stability</td></tr>
+      <tr><td class="k">Flaps takeoff · trimmed for takeoff · out of ground effect</td><td>conditions of the test (most twins: 0° flaps)</td></tr>
+      <tr><td class="k">Maximum of 5° bank</td><td>↑ as bank decreases (next slide)</td></tr>
+    </table>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 13-2</span>VMC “only addresses directional control.” There is no requirement “that the airplane be capable of climbing at this airspeed.”</div>
+      <div class="call poh b"><span class="lbl">POH 2.3 · VMCA 56 KIAS</span>“Lowest airspeed at which airplane is controllable with one engine operating and no flaps.”</div>
+      <div class="call tip b"><span class="lbl">Memory aid · Paragon p. 79</span>S-T-R-A-W-F-L-O-P: Standard day · Takeoff power · Roll up to 5° · Aft CG · Weight · Flaps · Landing gear up · Out of ground effect · Prop windmilling</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-2, 13-23 to 13-25 · Seminole POH VB-2636 §2.3 · Paragon PA-44 Supplement v4.0 pp. 79–82</div>
+  <aside class="notes"><p>AFH 13-2: VMC is currently defined in 14 CFR 23.2135(c) as the calibrated airspeed at which, following the sudden critical loss of thrust, it is possible to maintain control of the airplane. The older 23.149 definition (control, then straight flight at the same speed with not more than 5° of bank) still applies to airplanes certified under it.</p><p>AFH 13-23: “VMC is a fixed airspeed only for the very specific set of circumstances under which it was determined.” In dynamic testing, VMC was the minimum speed at which heading could be held within 20° after a cut of the critical engine (AFH 13-25).</p><p>Paragon p. 81 adds Seminole notes: flaps 0° is the takeoff position; Piper never tested the gear-down keel effect on the Seminole; Paragon says added flap drag has a stabilizing effect that reduces VMC.</p></aside>
+</section>
+
+<!-- 20 K5b BANK -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5b</span>Bank angle and VMC</div>
+  <h2 class="b sm">Bank toward the good engine and lift helps the rudder; hold the wings level and VMC climbs</h2>
+  <div class="el b"><span class="c ck">K5b</span><span class="x"><b>b. Effects of bank angle on VMC</b></span></div>
+  <div class="row" style="margin-top:4px">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 520">
+        <g transform="translate(230 300) rotate(-12)">
+          <g style="color:#f7f4ec"><use href="#oei-twf" transform="scale(2.6)"/></g>
+          <path class="draw" data-d=".3" d="M0 0V-200" stroke="#3fe08f" stroke-width="6" fill="none" marker-end="url(#arw-gr)"/>
+        </g>
+        <path class="draw" data-d="1.1" d="M230 300L188 300" stroke="#2ad8f0" stroke-width="6" fill="none" marker-end="url(#arw-cy)"/>
+        <path d="M188 104V300" class="ghost"/>
+        <text class="lbl b" data-d=".7" x="150" y="70" style="fill:#3fe08f">lift (tilted)</text>
+        <text class="lbl b" data-d="1.3" x="20" y="360" style="fill:#2ad8f0">horizontal component</text>
+        <text class="lbl b" data-d="1.3" x="20" y="388" style="fill:#2ad8f0">helps the rudder</text>
+        <text class="lbl" x="40" y="440">bank toward the operating</text><text class="lbl" x="40" y="466">engine (exaggerated)</text>
+        <!-- graph -->
+        <line x1="520" y1="460" x2="920" y2="460" stroke="#1c2a44" stroke-width="2"/><line x1="520" y1="60" x2="520" y2="460" stroke="#1c2a44" stroke-width="2"/>
+        <g class="lbl" text-anchor="middle"><text x="540" y="492">5°</text><text x="620" y="492">4°</text><text x="700" y="492">3°</text><text x="780" y="492">2°</text><text x="860" y="492">1°</text><text x="910" y="492">0°</text></g>
+        <text class="lbl" x="600" y="40">VMC ABOVE PUBLISHED</text>
+        <path id="oei-vb" class="path draw" data-d="1.6" data-dur="2" d="M540 450L910 110"/>
+        <circle cx="540" cy="450" r="10" fill="#3fe08f"/>
+        <text class="lbl b" data-d="1.8" x="600" y="445" style="fill:#3fe08f">published VMC (≤ 5°)</text>
+        <text class="lbl b" data-d="2.6" x="700" y="360" style="fill:#ff4fd8">&gt; 3 kt per degree</text>
+        <circle cx="910" cy="110" r="10" fill="#ff4d5e" class="b" data-d="3.4"/>
+        <text class="lbl b" data-d="3.6" x="560" y="100" style="fill:#ff4d5e">wings level: up to</text>
+        <text class="lbl b" data-d="3.6" x="560" y="128" style="fill:#ff4d5e">almost 20 kt higher</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 13-25</span>“VMC increases as bank angle decreases. In fact, VMC may increase more than 3 knots for each degree of bank reduction between 5° and wings-level. Since VMC was determined with up to 5° of bank, loss of directional control may be experienced at speeds almost 20 knots above published VMC when the wings are held level.”</div>
+      <div class="call poh b" style="font-size:24px"><span class="lbl">POH 3.5a · item 5</span>“To maximize controllability during recovery following an engine loss near or below VMC, the airplane should be banked approximately 5° into the operating engine…”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 13-25 · Seminole POH VB-2636 p. 3-17 · drawing by Savary Lesson Plans: line shows the AFH rule of thumb, not flight-test data</div>
+  <aside class="notes"><p>Why bank lowers VMC (AFH 13-25): the horizontal component of lift from a bank toward the operating engine balances the side force from the rudder, instead of using sideslip; sideslip needs more rudder, which raises VMC. The AFH warns the high-bank method can be unsafe from the large sideslip and the higher angle of attack needed to keep the vertical lift.</p><p>The 5° maximum is a certification limit: it does not establish zero sideslip or best climb (AFH 13-25). For climb, the POH uses 2° to 3° (slide 22).</p></aside>
+</section>
+
+<!-- 21 K5c THREE CASES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5c</span>Zero sideslip</div>
+  <h2 class="b sm">Rudder alone or aileron alone leaves a sideslip; together they point the fuselage into the wind</h2>
+  <div class="el b"><span class="c ck">K5c</span><span class="x"><b>c. Zero side slip</b></span></div>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <g class="lbl" text-anchor="middle"><text x="283" y="30">1 · WINGS LEVEL</text><text x="283" y="56" style="fill:#8592a8">ball centered</text><text x="850" y="30">2 · AILERON ONLY</text><text x="850" y="56" style="fill:#8592a8">8–10° bank</text><text x="1417" y="30" style="fill:#3fe08f">3 · RUDDER + BANK</text><text x="1417" y="56" style="fill:#8592a8">about 2° bank</text></g>
+      <path class="draw" d="M283 70V135" stroke="#f7f4ec" stroke-width="5" fill="none" marker-end="url(#arw-wh)"/>
+      <path class="draw" d="M850 70V135" stroke="#f7f4ec" stroke-width="5" fill="none" marker-end="url(#arw-wh)"/>
+      <path class="draw" d="M1417 70V135" stroke="#f7f4ec" stroke-width="5" fill="none" marker-end="url(#arw-wh)"/>
+      <g transform="translate(283 280) rotate(-8)"><g style="color:#f7f4ec"><use href="#oei-tw" transform="scale(2.2)"/></g><path d="M26-64H70" stroke="#ff4d5e" stroke-width="4"/><path d="M0-102V-136" stroke="#ff4d5e" stroke-width="3"/></g>
+      <g transform="translate(850 280) rotate(13)"><g style="color:#f7f4ec"><use href="#oei-tw" transform="scale(2.2)"/></g><path d="M26-64H70" stroke="#ff4d5e" stroke-width="4"/><path d="M0-102V-136" stroke="#ff4d5e" stroke-width="3"/></g>
+      <g transform="translate(1417 280)"><g style="color:#f7f4ec"><use href="#oei-tw" transform="scale(2.2)"/></g><path d="M26-64H70" stroke="#ff4d5e" stroke-width="4"/><path d="M0-102V-136" stroke="#3fe08f" stroke-width="3"/></g>
+      <g transform="translate(283 420)"><rect x="-80" y="-18" width="160" height="36" rx="18" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/><circle r="13" fill="#f7f4ec"/></g>
+      <g transform="translate(850 420)"><rect x="-80" y="-18" width="160" height="36" rx="18" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/><circle r="13" fill="#f7f4ec" cx="0"><animate attributeName="cx" values="0;-58;-58" keyTimes="0;.4;1" dur="4s" fill="freeze"/></circle></g>
+      <g transform="translate(1417 420)"><rect x="-80" y="-18" width="160" height="36" rx="18" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/><circle r="13" fill="#3fe08f" cx="0"><animate attributeName="cx" values="0;-28;-28" keyTimes="0;.4;1" dur="4s" fill="freeze"/></circle></g>
+      <g class="lbl" text-anchor="middle"><text x="283" y="474" style="fill:#ffb21f">moderate sideslip</text><text x="283" y="500" style="fill:#ffb21f">toward dead engine</text>
+        <text x="850" y="474" style="fill:#ff4d5e">large sideslip toward</text><text x="850" y="500" style="fill:#ff4d5e">operating engine</text>
+        <text x="1417" y="474" style="fill:#3fe08f">zero sideslip · ball</text><text x="1417" y="500" style="fill:#3fe08f">⅓ to ½ toward operating</text></g>
+      <text class="lbl" x="850" y="548" text-anchor="middle" style="fill:#8592a8">right engine failed (red) · white arrow = relative wind · short line ahead of the nose = where the fuselage points</text>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-27 to 13-29 (three control-input scenarios, Figures 13-15 to 13-17) · drawing by Savary Lesson Plans, angles exaggerated</div>
+  <aside class="notes"><p>AFH 13-28, 13-29: (1) Wings level and ball centered needs large rudder toward the operative engine; the result is a moderate sideslip toward the inoperative engine, reduced climb, and VMC significantly higher than published because no horizontal lift component helps the rudder. (2) Ailerons alone need an 8 to 10° bank toward the operative engine with the ball well toward the operative engine; the large sideslip greatly reduces climb, and instructors should not normally demonstrate it. (3) Rudder and ailerons together give about 2° of bank toward the operative engine and the ball about one-third to one-half toward the operative engine: zero sideslip and maximum climb performance. VMC is then higher than published, because less than 5° of bank is used.</p><p>A yaw string (18 to 36 inches of yarn on the windshield centerline) shows zero sideslip when it points straight up the windshield.</p></aside>
+</section>
+
+<!-- 22 K5c SEMINOLE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5c · POH 3.5a</span>Zero sideslip in the Seminole</div>
+  <h2 class="b sm">No instrument shows zero sideslip: fly the POH bank and trapezoid, then hold them</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/afh-13-17.webp" alt="FAA illustration: twin in zero sideslip with relative wind along the fuselage and a G1000 primary flight display showing a slight bank toward the operating engine and the slip indicator displaced"></div>
+      <figcaption><b>Figure 13-17.</b> Zero sideslip engine-out flight. AFH p. 13-29</figcaption></figure>
+    <div class="col">
+      <div class="call poh b" style="font-size:24px"><span class="lbl">POH 3.5a · item 6</span>“To maximize climb performance after airplane is under control of the pilot and failed engine is secured, maintain a 2° to 3° bank towards the operating engine and trim the rudder as needed for straight flight. This will result in approximately 1/2 trapazoid displacement towards the operating engine.”</div>
+      <div class="draw-box" style="flex:0 0 190px">
+        <svg class="dw" viewBox="0 0 600 200">
+          <path d="M140 150A190 190 0 0 1 460 150" fill="none" stroke="#f7f4ec" stroke-width="3"/>
+          <g stroke="#f7f4ec" stroke-width="3"><line x1="300" y1="40" x2="300" y2="62"/><line x1="241" y1="49" x2="245" y2="68"/><line x1="359" y1="49" x2="355" y2="68"/></g>
+          <path d="M300 66l-18 30h36z" fill="#f7f4ec"/>
+          <path d="M282 104h36l8 18h-52z" fill="#3fe08f"><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-22 0;-22 0;0 0" keyTimes="0;.15;.4;.85;1" dur="5s" repeatCount="indefinite"/></path>
+          <text class="lbl" x="20" y="190" style="fill:#3fe08f">≈ ½ trapezoid toward the operating engine</text>
+          <text class="lbl" x="470" y="110">roll pointer</text>
+        </svg>
+      </div>
+      <div class="call tip b"><span class="lbl">Memory aid · AFH 13-33</span>“Raise the dead”: bank about 2° toward the operating engine.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-27 to 13-29, 13-33, Figure 13-17 · Seminole POH VB-2636 p. 3-17 and Figure 5-21 note · Paragon p. 72 · slip indicator drawing by Savary Lesson Plans (schematic, left = operating engine)</div>
+  <aside class="notes"><p>AFH 13-27: “there is no flight deck instrument that directly indicates conditions for zero sideslip.” Because the POH one-engine charts were determined at zero sideslip, the pilot flies a predetermined bank and ball position to get the charted performance. The zero-sideslip ball position for straight flight is also the zero-sideslip position for turning flight (AFH 13-29).</p><p>Practice in the airplane (AFH 13-29, POH 4.5s): set zero thrust on one engine, slow to VYSE and climb with maximum power on the other to see the exact bank and slip-indicator position. POH zero-thrust RPM: 1850 at 82 KIAS, 2180 at 88 KIAS, 2510 at 100 KIAS, 2690 at 110 KIAS. Paragon p. 93 note: the instructor or examiner sets zero thrust on the simulated inoperative engine at “2180 RPM approximately 12'' MP at 88 KIAS”, propeller control full forward (Paragon refers to POH 4.5s for the other speeds).</p><p>Paragon p. 71 says the pilot wants to see the slip bar split toward the operating engine; p. 72 gives the same “raise the dead” memory aid.</p></aside>
+</section>
+
+<!-- 23 K5d REASONS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5d</span>Loss of directional control</div>
+  <h2 class="b sm">Directional control is lost when rudder can no longer balance the yaw: here is what tips it</h2>
+  <div class="el b"><span class="c ck">K5d</span><span class="x"><b>d. Reasons for loss of directional control</b></span></div>
+  <div class="row" style="margin-top:6px">
+    <div class="grid g2 col b" style="flex:0 0 60%;gap:14px;align-content:start">
+      <div class="card" style="padding:16px 20px"><p><b class="wh">Airspeed below VMC</b> with high power on the operating engine (AFH 13-15).</p></div>
+      <div class="card" style="padding:16px 20px"><p><b class="wh">Wings level</b>: VMC up to almost 20 kt above published (AFH 13-25).</p></div>
+      <div class="card" style="padding:16px 20px"><p><b class="wh">Windmilling propeller</b> on the dead engine: more drag, more yaw (AFH 13-24).</p></div>
+      <div class="card" style="padding:16px 20px"><p><b class="wh">Aft CG and light weight</b>: both raise VMC (AFH 13-24).</p></div>
+      <div class="card" style="padding:16px 20px"><p><b class="wh">Aileron before rudder</b>: more drag and adverse yaw (AFH 13-31).</p></div>
+      <div class="card" style="padding:16px 20px"><p><b class="wh">Sudden power</b> during OEI operation (POH p. 3-14).</p></div>
+      <div class="card" style="padding:16px 20px"><p><b class="wh">Engine cut at high pitch</b> or below VSSE (AFH 13-25, 13-27).</p></div>
+      <div class="card" style="padding:16px 20px"><p><b class="wh">Stall</b> with asymmetric thrust: departure toward the idle engine (AFH 13-26).</p></div>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 13-31</span>“If the yaw cannot be controlled with full rudder applied, reducing thrust on the operative engine is the only alternative.”</div>
+      <div class="call poh b" style="font-size:23px"><span class="lbl">POH · Engine failure during flight (speed below Vmca)</span>Rudder … APPLY AGAINST YAW<br>THROTTLES (Both Engines) … RETARD TO ARREST TURN/YAW<br>Pitch Attitude … LOWER NOSE TO ACCELERATE ABOVE Vmca (56 KIAS)</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-15, 13-24 to 13-27, 13-31 · Seminole POH VB-2636 pp. 3-12, 3-14</div>
+  <aside class="notes"><p>POH warning, p. 3-14: “Sudden application of power during one engine inoperative operation can make control of the airplane more difficult.”</p><p>AFH 13-25: attempting to demonstrate VMC with an engine cut from high power, or intentionally failing an engine below VSSE, “creates a high likelihood for loss of control and an accident.” AFH 13-27: avoid any VMC demonstration from a high pitch attitude with both engines operating and then reducing power on one engine.</p><p>POH below-Vmca checklist continues: operating engine power increased as airspeed increases above Vmca; restart if altitude permits; otherwise identify, verify, feather, 2° to 3° bank, at least 88 KIAS. POH p. 3-12: bank up to 5° toward the operating engine during the recovery.</p></aside>
+</section>
+
+<!-- 24 K6 VMC VS STALL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K6</span>VMC and stall speed</div>
+  <h2 class="b sm">Climb high enough and VMC falls to the stall speed: then the stall comes first</h2>
+  <div class="el b"><span class="c ck">K6</span><span class="x"><b>The relationship between minimum control speed (VMC) and stall speed and the effect of density altitude on that relationship.</b></span></div>
+  <div class="row" style="margin-top:6px">
+    <figure class="fig b l w45"><div class="im"><img src="img/afh-13-14.webp" alt="FAA graph of density altitude against indicated airspeed: VMC curve decreases with altitude and crosses the vertical engine-out power-on stall speed line; below the crossing yaw occurs first, above it stall occurs first"></div>
+      <figcaption><b>Figure 13-14.</b> Graph depicting relationship of VMC to VS. AFH p. 13-27</figcaption></figure>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 13-26</span>“…with normally aspirated engines, VMC decreases with altitude. Stalling speed (VS), however, remains the same. … at some altitude, VMC and VS are the same.”</div>
+      <div class="call warn b"><span class="lbl">AFH 13-26</span>A stall under asymmetrical power makes a spin entry likely; the airplane departs “in the direction of the idle engine.” Twins “are not required to demonstrate recoveries from spins.”</div>
+      <div class="call poh b"><span class="lbl">POH 2.3 · NOTE</span>“Vmca for this airplane is defined by aerodynamic stall.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-26, 13-27, Figure 13-14 · Seminole POH VB-2636 §2.3, §2.5 and Figure 5-5</div>
+  <aside class="notes"><p>In the Seminole the POH says VMCA (56 KIAS) is defined by aerodynamic stall. Compare the POH markings: white band (flaps down) begins at 55 KIAS, green band at 57 KIAS. Stall speed also rises with bank: POH Figure 5-5 example, 30° of bank at 3,430 lb with flaps up, stall speed 58.5 KIAS.</p><p>AFH 13-26: where VS is met before VMC, the departure “might be quite sudden, with strong yawing and rolling tendencies to the inverted orientation and a spin entry.” Noise in the flight deck may mask the stall horn.</p></aside>
+</section>
+
+<!-- 25 K6 DA CLOSES THE GAP -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K6</span>Density altitude</div>
+  <h2 class="b sm">Higher density altitude lowers VMC toward VS: the margin that warned you first is gone</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 580">
+        <rect x="420" y="40" width="200" height="500" rx="10" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <text class="lbl" x="420" y="570">IAS ↑</text>
+        <line x1="400" y1="330" x2="640" y2="330" stroke="#f7f4ec" stroke-width="6"/>
+        <text class="lbl-lg" x="400" y="320" text-anchor="end">VS</text><text class="lbl" x="400" y="358" text-anchor="end">stays the same</text>
+        <g><line x1="400" y1="0" x2="640" y2="0" stroke="#ff4d5e" stroke-width="6"/><text class="lbl-lg" x="650" y="10" style="fill:#ff4d5e">VMC</text>
+          <animateTransform attributeName="transform" type="translate" values="0 170;0 170;0 330;0 420;0 420;0 170" keyTimes="0;.1;.5;.75;.9;1" dur="8s" repeatCount="indefinite"/></g>
+        <rect x="80" y="40" width="60" height="500" rx="10" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <rect x="90" y="470" width="40" height="60" rx="6" fill="#ffb21f"><animate attributeName="y" values="470;470;290;170;170;470" keyTimes="0;.1;.5;.75;.9;1" dur="8s" repeatCount="indefinite"/><animate attributeName="height" values="60;60;240;360;360;60" keyTimes="0;.1;.5;.75;.9;1" dur="8s" repeatCount="indefinite"/></rect>
+        <text class="lbl" x="40" y="570">DENSITY ALT ↑</text>
+        <text class="lbl" x="170" y="200" style="fill:#ffb21f">yaw first</text><text class="lbl" x="170" y="228" style="fill:#ffb21f">(low DA)</text>
+        <text class="lbl" x="170" y="440" style="fill:#ff4d5e">stall first</text><text class="lbl" x="170" y="468" style="fill:#ff4d5e">(high DA)</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b" style="font-size:27px;gap:14px">
+        <li class="b">At sea level there is usually a <b>margin of several knots</b> between VMC and VS; it shrinks with altitude.</li>
+        <li class="b">Where VMC is at or below VS, an actual VMC demonstration <b>may not be possible</b>.</li>
+        <li class="b">Training technique: <b>limit rudder travel</b> to simulate full rudder, at a speed well above VS (about <b>20 kt</b>).</li>
+      </ul>
+      <div class="call poh b" style="font-size:23px"><span class="lbl">POH 4.5r · Vmca demonstration</span>Altitude “at or above 4000 ft. AGL” · reduce airspeed “approximately 1 knot per second until either STALL WARNING, FULL CONTROL TRAVEL or Vmca is obtained.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-26, 13-27 · Seminole POH VB-2636 §4.5r (p. 4-28) · animated drawing by Savary Lesson Plans (schematic speed tape, not to scale)</div>
+  <aside class="notes"><p>The drawing shows the AFH idea: as density altitude rises, VMC (red) slides down the tape while VS (white) stays put. Below the crossing the airplane yaws first; above it, the stall comes first, which is the dangerous case under asymmetric power.</p><p>POH 4.5r caution: at the first sign of either Vmca or stall warning, immediately recover: reduce power to idle on the operative engine and lower the nose to regain Vmca, then accelerate to Vsse. “One engine inoperative stalls are not recommended.”</p></aside>
+</section>
+
+<!-- 26 SECTION 03 -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag am">Decision and risk</span>K7 · R1 · R2 · R3 · R4</div>
+  <h2 class="b" style="font-size:100px">Land, continue,<br>or fly the airplane first</h2>
+</section>
+
+<!-- 27 K7 TAKEOFF -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">K7</span>Best course of action · takeoff and climb</div>
+  <h2 class="b sm">After liftoff the landing gear handle and the climb chart make the decision</h2>
+  <div class="el b"><span class="c ck">K7</span><span class="x"><b>How to determine the best course of action after an engine failure.</b></span></div>
+  <figure class="fig b" style="flex:0 0 360px;margin:6px 0 10px"><div class="im" style="padding:8px"><img src="img/afh-13-6.webp" alt="FAA illustration of a twin taking off: a green decision area between rotation speed and best angle of climb speed, gear up and loss of one engine, then climb at best rate of climb speed over trees and a hill"></div>
+    <figcaption><b>Figure 13-6.</b> Area of decision for engine failure after lift-off. AFH p. 13-11</figcaption></figure>
+  <div class="grid g3 b">
+    <div class="card" style="padding:18px 22px"><h3 style="font-size:28px">Gear down</h3><p style="font-size:22px">Close both throttles, land on the remaining runway or overrun (AFH 13-30). POH: failure after liftoff before 75 KIAS or before gear retraction → abort.</p></div>
+    <div class="card" style="padding:18px 22px"><h3 style="font-size:28px" class="am">Gear up, climb inadequate</h3><p style="font-size:22px">Land on whatever lies ahead, under control. “Landing under control is paramount.” (AFH 13-30)</p></div>
+    <div class="card" style="padding:18px 22px"><h3 style="font-size:28px" class="gr">Gear up, climb adequate</h3><p style="font-size:22px">Control · configuration · climb · checklist. Straight-ahead climb to at least 1,000 ft AGL, then the one-engine landing (POH 3-11).</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-11, 13-12, 13-30 to 13-32, Figure 13-6 · Seminole POH VB-2636 pp. 3-8 to 3-11</div>
+  <aside class="notes"><p>AFH 13-11: “To be avoided above all is attempting to continue flight when it is not within the airplane's performance capability to do so.” AFH 13-12: pick a decision point in advance; as a general recommendation, if the landing gear has not been selected up, reject the takeoff even if airborne.</p><p>POH 3-8: “If engine failure occurs during the takeoff roll, the takeoff MUST be aborted. If failure occurs after liftoff but before 75 KIAS is achieved or before the landing gear is retracted, the takeoff should also be aborted.” POH 3-10: with the gear still down after 75 KIAS, the best course depends on runway remaining, configuration, obstacles, terrain, altitude and temperature, weight and loading, weather, airplane condition and proficiency.</p><p>Taught here: the POH. POH 3-11 (Engine Failure During Climb): after the engine securing procedure, “Continue a straight ahead climb until sufficient altitude (minimum of 1000 feet above ground elevation) is reached to execute the normal One Engine Inoperative Landing.” FAA technique for comparison: AFH 13-31 says the climb after takeoff is made straight ahead or with shallow turns to at least 400 ft AGL before attempting a return to the airport; the POH minimum is higher.</p></aside>
+</section>
+
+<!-- 28 K7 IN FLIGHT -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">K7</span>Best course of action · any phase</div>
+  <h2 class="b sm">Fly first, then let altitude, airspeed and performance choose the branch</h2>
+  <div class="row">
+    <div class="draw-box w60">
+      <svg class="dw" viewBox="0 0 1040 640">
+        <g class="b"><rect x="370" y="10" width="300" height="60" rx="12" fill="#1b0f16" stroke="#ff4d5e" stroke-width="3"/><text class="lbl-lg" x="520" y="51" text-anchor="middle" style="fill:#ff4d5e">ENGINE FAILS</text></g>
+        <path class="draw" data-d=".3" data-dur=".5" d="M520 70V105" stroke="#8592a8" stroke-width="3" fill="none" marker-end="url(#arw)"/>
+        <g class="b" data-d=".5"><rect x="190" y="110" width="660" height="96" rx="12" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/>
+          <text class="lbl-lg" x="520" y="148" text-anchor="middle" style="fill:#2ad8f0">1 · FLY THE AIRPLANE</text>
+          <text class="lbl" x="520" y="184" text-anchor="middle">rudder · bank to good engine · above VMC</text></g>
+        <path class="draw" data-d="1" data-dur=".8" d="M520 206V240H135V280M520 240H390V280M520 240H645V280M520 240H900V280" stroke="#8592a8" stroke-width="3" fill="none"/>
+<g class="b" data-d="1.6"><rect x="18" y="285" width="235" height="330" rx="12" fill="#0b1424" stroke="#ffb21f" stroke-width="3"/><g class="lbl" style="font-size:21px"><text x="36" y="322" style="fill:#ffb21f">TAKEOFF ROLL</text><text x="36" y="350" style="fill:#ffb21f">or GEAR DOWN</text><text x="36" y="394">close both</text><text x="36" y="422">throttles,</text><text x="36" y="450">land ahead</text><text x="36" y="560" style="fill:#8592a8">POH 3-8</text><text x="36" y="586" style="fill:#8592a8">AFH 13-30</text></g></g><g class="b" data-d="1.9"><rect x="273" y="285" width="235" height="330" rx="12" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><g class="lbl" style="font-size:21px"><text x="291" y="322" style="fill:#3fe08f">GEAR UP,</text><text x="291" y="350" style="fill:#3fe08f">CAN CLIMB</text><text x="291" y="394">88 KIAS</text><text x="291" y="422">max power</text><text x="291" y="450">identify,</text><text x="291" y="478">verify,</text><text x="291" y="506">feather</text><text x="291" y="534">2°–3° bank</text><text x="291" y="560" style="fill:#8592a8">POH 3-9</text></g></g><g class="b" data-d="2.2"><rect x="528" y="285" width="235" height="330" rx="12" fill="#0b1424" stroke="#ff4d5e" stroke-width="3"/><g class="lbl" style="font-size:21px"><text x="546" y="322" style="fill:#ff4d5e">GEAR UP,</text><text x="546" y="350" style="fill:#ff4d5e">CAN&#8217;T CLIMB</text><text x="546" y="394">land under</text><text x="546" y="422">control on</text><text x="546" y="450">what lies</text><text x="546" y="478">ahead</text><text x="546" y="560" style="fill:#8592a8">AFH 13-30</text></g></g><g class="b" data-d="2.5"><rect x="783" y="285" width="235" height="330" rx="12" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><g class="lbl" style="font-size:21px"><text x="801" y="322" style="fill:#2ad8f0">CRUISE,</text><text x="801" y="350" style="fill:#2ad8f0">TIME TO THINK</text><text x="801" y="394">fuel, alt air,</text><text x="801" y="422">mags: restart</text><text x="801" y="450">or secure;</text><text x="801" y="478">land soon</text><text x="801" y="560" style="fill:#8592a8">POH 3-13</text><text x="801" y="586" style="fill:#8592a8">AFH 13-34</text></g></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b" style="font-size:24px"><span class="lbl">AFH 13-34</span>“Airplanes have been lost at altitude due to apparent fixation on the engine problem to the detriment of flying the airplane.” Leave the engine running “if there is any doubt as to needing it for further safe flight.”</div>
+      <div class="call pf b" style="font-size:24px"><span class="lbl">Paragon p. 124 · step 2</span>“Maintain altitude as able or 88 KIAS.” If you cannot maintain altitude, pitch for 88 KIAS or VYSE.</div>
+      <div class="call pf b" style="font-size:24px"><span class="lbl">Paragon p. 125 · step 8 note</span>“If you are unable to maintain altitude or directional control proceed directly to feather.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-30, 13-34 · Seminole POH VB-2636 pp. 3-8 to 3-13, 7-2 · Paragon PA-44 Supplement v4.0 pp. 124–125 · flow drawn by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 13-34 in cruise: many power losses are fuel starvation, fixed by selecting another tank; check gauges and switches; alternate air (the Seminole is fuel injected, POH 7-2); one magneto; mixture; boost pump for vapor. Catastrophic failure (heavy vibration, smoke, blistering paint, large oil trails): feather, secure, divert to the nearest suitable airport and declare an emergency.</p><p>AFH 13-34: a failure in a descent or at low power can be hard to notice. Advance both mixtures, propellers and throttles, to takeoff settings if necessary, to identify the failed engine; power can be reduced later.</p><p>Partial power (AFH 13-33): if retarding the throttle of the affected engine reduces performance, some power is still available; it may be kept running until reaching a safe altitude and airspeed.</p></aside>
+</section>
+
+<!-- 29 R1 AOA -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">R1</span>Risk management</div>
+  <h2 class="b sm">Exceeding the critical AOA with one engine at high power is the setup for a spin</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Exceeding the critical angle of attack.</b></span></div>
+  <div class="grid g3 b" style="margin-top:10px">
+    <div class="card"><h3 class="am">Identify</h3><p>VMC demonstrations, stall practice, slow flight, any high asymmetric thrust at low speed and high AOA (AFH 13-18). Holding altitude on one engine above the ceiling by bleeding airspeed (AFH 13-30).</p></div>
+    <div class="card"><h3 class="am">Assess</h3><p>A stall under asymmetric thrust makes a spin entry likely. Twins are not required to be spin-tested and their spin recovery is generally very poor (AFH 13-18, 13-26).</p></div>
+    <div class="card"><h3 class="gr">Mitigate</h3><p>Never below <b>VXSE 82 KIAS</b> in an OEI climb (POH 3-17). No engine failure below <b>VSSE 82 KIAS</b> (AFH 13-18, POH 4.5q). First sign of a stall: <b>reduce AOA</b> and power on the good engine. Practice stalls so the recovery is complete no lower than 3,000 ft AGL (AFH 13-18).</p></div>
+  </div>
+  <div class="row" style="margin-top:18px;flex:0 0 auto">
+    <div class="call poh b col"><span class="lbl">POH 4.5r · caution</span>“One engine inoperative stalls are not recommended.”</div>
+    <div class="call faa b col"><span class="lbl">AFH 13-30</span>“Remaining airborne and bleeding off airspeed in a futile attempt to maintain altitude is almost invariably fatal.”</div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-18, 13-19, 13-26, 13-30 · Seminole POH VB-2636 pp. 3-17, 4-27, 4-28</div>
+  <aside class="notes"><p>POH 3-17 item 3: “Airspeed should not be allowed to fall below VXSE (82 KIAS) any lesser speed will result in significantly reduced climb performance.”</p><p>AFH 13-19: the most important stall recovery step in any airplane is to reduce the angle of attack; immediate full power in a stall risks asymmetric thrust. Single-engine stalls should not be attempted. AFH 13-18: flying with a CG closer to the forward limit gives better stall and spin avoidance characteristics but does not eliminate the hazard.</p><p>If a spin is entered, AFH 13-18: most manufacturers recommend both throttles idle, full opposite rudder, full forward elevator/stabilator with ailerons neutral, nearly simultaneously.</p></aside>
+</section>
+
+<!-- 30 R2 DIRECTIONAL CONTROL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">R2</span>Risk management</div>
+  <h2 class="b sm">Loss of directional control: rudder first, bank second, and power off if the yaw wins</h2>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Loss of directional control.</b></span></div>
+  <div class="grid g3 b" style="margin-top:10px">
+    <div class="card"><h3 class="am">Identify</h3><p>Airspeed near or below VMC with high power, wings level, a windmilling prop, aft CG, light weight. Simulated failures below VSSE or from high power (AFH 13-25).</p></div>
+    <div class="card"><h3 class="am">Assess</h3><p>Below VMC airborne, directional control is not possible at takeoff power (AFH 13-15). Wings level, control may be lost almost 20 kt above published VMC (AFH 13-25).</p></div>
+    <div class="card"><h3 class="gr">Mitigate</h3><p>Prompt, aggressive rudder to stop the yaw; bank up to 5° near VMC (POH pp. 3-12, 3-17); if full rudder cannot hold it, reduce power on the operating engine (AFH 13-31). Feather promptly; keep at least 88 KIAS.</p></div>
+  </div>
+  <div class="row" style="margin-top:18px;flex:0 0 auto">
+    <div class="call pf b col" style="font-size:24px"><span class="lbl">Training · Paragon p. 93 · AFH 13-35</span>Brief how simulated emergencies will be introduced (AFH). Below 3,000 ft AGL: throttle reduction only; never below 500 ft AGL (Paragon). Takeoff roll: before 28 KIAS (50 % of 56 KIAS, calculated).</div>
+    <div class="call faa b col" style="font-size:24px"><span class="lbl">ACS-25 Appendix 2</span>“Engine failure (simulated) during takeoff should be accomplished prior to reaching 50 percent of the calculated VMC.”</div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-15, 13-25, 13-31, 13-35 · Seminole POH VB-2636 pp. 2-2, 3-17 · Paragon PA-44 PTS REV 4.0, 08/2024 version p. 93 (caution) · FAA-S-ACS-25 p. 101 (Multiengine Considerations) · 28 KIAS = 50 % × VMCA 56 KIAS, calculated</div>
+  <aside class="notes"><p>What the school teaches, and why. Paragon p. 93 caution: “During instruction, this maneuver should never be simulated below 500’ AGL. Engine failures below 3000’ AGL should only be simulated by retarding the throttle.” So a simulated failure on the takeoff roll is a throttle reduction, not a mixture cut. AFH 13-35 also allows the mixture control on the ground roll at no more than 50 % of VMC; that technique is noted here but not taught. The takeoff-roll cue is 50 % of VMCA 56 KIAS (POH 2.3) = 28 KIAS (calculated).</p><p>AFH 13-36: initiate simulated low-altitude engine failures at a minimum of 400 ft AGL, and only after the learner has mastered them at altitude; the school uses Paragon's stricter 500 ft AGL floor. ACS-25 Appendix 2: the evaluator must not simulate an engine failure until at least 400 ft AGL and at least VSSE, VXSE or VYSE; single-engine demonstration tasks are completed no lower than 3,000 ft AGL or the manufacturer's recommended altitude, whichever is higher.</p><p>Instructor words from AFH 13-36 when setting zero thrust: “I have the right engine; you have the left. I have set zero thrust and the right engine is simulated feathered.” Any ambiguity about who has which engine increases risk.</p></aside>
+</section>
+
+<!-- 31 R3 TERRAIN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">R3</span>Risk management</div>
+  <h2 class="b sm">Terrain above the single-engine ceiling: after a failure the twin cannot stay above it</h2>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Flying over terrain that exceeds the single engine service ceiling.</b></span></div>
+  <div class="row" style="margin-top:6px">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 1000 520">
+        <path d="M0 480L120 430L220 455L330 400L420 440L540 300L600 230L660 290L760 330L860 420L1000 440V520H0z" class="ground"/>
+        <line x1="0" y1="110" x2="1000" y2="110" stroke="#2ad8f0" stroke-width="2" stroke-dasharray="10 8"/>
+        <text class="lbl" x="20" y="98" style="fill:#2ad8f0">cruise altitude</text>
+        <line x1="0" y1="270" x2="1000" y2="270" stroke="#ffb21f" stroke-width="3" stroke-dasharray="12 8"/>
+        <text class="lbl" x="20" y="306" style="fill:#ffb21f">single-engine ceiling (today)</text>
+        <path id="oei-dd" class="path draw" data-d=".4" data-dur="2.6" d="M40 110H250C380 110 450 220 560 250S760 268 990 270"/>
+        <g class="b" data-d=".8"><circle cx="250" cy="110" r="10" fill="#ff4d5e"/><text class="lbl" x="200" y="70" style="fill:#ff4d5e">engine fails</text></g>
+        <text class="lbl b" data-d="1.6" x="90" y="200" style="fill:#ff4fd8">drift down at VYSE</text>
+        <g class="b" data-d="2.8"><path d="M585 230l30 30M615 230l-30 30" stroke="#ff4d5e" stroke-width="6"/><text class="lbl" x="560" y="330" style="fill:#ff4d5e">ridge above the</text><text class="lbl" x="560" y="356" style="fill:#ff4d5e">ceiling</text></g>
+        <use href="#oei-tws" class="fly acft" data-side data-path="#oei-dd" data-d=".4" data-dur="5" data-scale="1.4"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b" style="font-size:24px"><span class="lbl">AFH 13-34</span>Above the single-engine absolute ceiling the airplane “slowly loses altitude. The pilot should maintain VYSE to minimize the rate of altitude loss.” The drift-down rate “is greatest immediately following the failure.”</div>
+      <ul class="b" style="font-size:25px;gap:12px">
+        <li class="b">Compute the single-engine ceiling from <b>Figure 5-21</b> for the planned weight and temperature.</li>
+        <li class="b">Choose routes and altitudes where terrain stays <b>below it</b>, with a suitable airport within reach.</li>
+        <li class="b">The airplane may not hold altitude even at its published ceiling (wear, turbulence, technique).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-11, 13-34, 13-36 · Seminole POH VB-2636 Figure 5-21 · drawing by Savary Lesson Plans (schematic profile)</div>
+  <aside class="notes"><p>AFH 13-34: due to engine and propeller wear, turbulence and pilot technique, the airplane may not maintain altitude even at its published single-engine ceiling, “Any further rate of sink, however, would likely be modest.”</p><p>AFH 13-36: plan feathering practice so unfeathering and restart are complete no lower than 3,000 ft AGL; at some elevations that may already be above the single-engine service ceiling, and level flight will not be possible.</p><p>AFH 13-30: when operating near or above the single-engine ceiling, an engine failure shortly after liftoff means landing on whatever essentially lies ahead.</p></aside>
+</section>
+
+<!-- 32 R4 FUEL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">R4</span>Risk management</div>
+  <h2 class="b sm">Fuel management: one tank per engine; after a failure, crossfeed only when no suitable airport is close at hand</h2>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Fuel management.</b></span></div>
+  <div class="row" style="margin-top:6px">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 860 520">
+        <path d="M40 250L820 250L812 290L48 290z" fill="#1c2a44"/>
+        <rect x="210" y="160" width="80" height="220" rx="36" fill="#11203a" stroke="#4a5670" stroke-width="3"/>
+        <rect x="570" y="160" width="80" height="220" rx="36" fill="#11203a" stroke="#4a5670" stroke-width="3"/>
+        <rect x="222" y="300" width="56" height="70" rx="8" fill="#ffb21f" opacity=".8"/><rect x="582" y="300" width="56" height="70" rx="8" fill="#ffb21f" opacity=".8"/>
+        <text class="lbl" x="30" y="330">54 gal usable</text><text class="lbl" x="670" y="330">54 gal usable</text>
+        <path d="M200 150H300" stroke="#ff4d5e" stroke-width="6"/><path d="M560 150H660" stroke="#3fe08f" stroke-width="6"/>
+        <text class="lbl" x="150" y="120" style="fill:#ff4d5e">L engine · inoperative</text><text class="lbl" x="520" y="120" style="fill:#3fe08f">R engine · operating</text>
+        <rect x="370" y="420" width="120" height="66" rx="10" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/>
+        <text class="lbl" x="382" y="448" style="font-size:18px">L: OFF</text><text class="lbl" x="382" y="474" style="font-size:18px;fill:#2ad8f0">R: XFEED</text>
+        <path d="M250 370V450H370M490 450H610V200" fill="none" stroke="#2ad8f0" stroke-width="6" stroke-dasharray="14 10"><animate attributeName="stroke-dashoffset" values="48;0" dur=".8s" repeatCount="indefinite"/></path>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b" style="font-size:22px"><span class="lbl">POH 7 · fuel controls NOTE</span>“When one engine is inoperative and the fuel selector for the operating engine is on XFEED the selector for the inoperative engine must be in the OFF position. Do not operate with both fuel selectors on XFEED except as required in the BEFORE TAXIING checklist. Do not take off with a selector on XFEED.”</div>
+      <div class="call faa b" style="font-size:22px"><span class="lbl">AFH 13-34</span>“If a suitable airport is close at hand, there is no need to consider crossfeed.” Prior to landing, terminate crossfeed and return the operating engine to its main tank.</div>
+      <div class="call poh b" style="font-size:22px"><span class="lbl">POH 3.5a · caution</span>“If engine failure is due to fuel starvation and a fuel leak is suspected, carefully monitor remaining fuel quantity if XFEED is used.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §2.23, §3.5a (pp. 3-13, 3-14), §4.5j (p. 4-21), §7 Fuel Controls (p. 7-58) · AFH pp. 13-7, 13-34 · Paragon p. 40 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Seminole fuel (POH 2.23): 110 gallons total, 108 usable, 54 usable in each nacelle. POH p. 7-58: with XFEED selected, that engine draws fuel from the tank on the opposite side “in order to extend range, keep fuel weight balanced or during single-engine operation.” POH 4.5j: with one tank per engine, feed the engines symmetrically in cruise; crossfeed can balance fuel quantity if necessary. POH 2.29: maximum fuel imbalance during autopilot operation 10 gallons.</p><p>POH p. 3-14: if a failure is caused by fuel starvation, both engines may be operated from one tank using XFEED; if a leak is suspected, select XFEED OFF and secure the engine.</p><p>Paragon p. 40: XFEED should only be selected in straight and level flight; do not take off or land with a selector on XFEED; pilots do not exercise XFEED on the ground (an intentional deviation from POH 4.5d). AFH 13-34: many power losses are fuel starvation that a different tank can fix, so a fuel check comes before any shutdown.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

@@ -1,0 +1,285 @@
+/* Savary maneuver lessons: shared deck style.
+   Night glass-cockpit look to match the CFII Flight Instruments deck.
+   Colours: cyan selected, magenta flight path, green good, amber caution, red warning. */
+:root{color-scheme:dark;--bg:#04060a;--pn:#0a0e14;--pn2:#0f141c;--ln:#212b38;--ink:#eef3f7;--dim:#8d9aab;--cy:#26dcf2;--mg:#ff4fd8;--gn:#3dff8f;--am:#ffb21e;--rd:#ff4545;--sky:#2b7de0;--gnd:#8c5a2c;--wh:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:B612,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+#vp{position:fixed;inset:0;overflow:hidden;background:#020305}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bg)}
+#sky{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55;transition:opacity 1.2s}
+#veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#04060af0 0,#04060ac8 40%,#04060a70 100%)}
+#hud{position:absolute;inset:26px;z-index:2;pointer-events:none}
+#hud i{position:absolute;width:46px;height:46px;border:0 solid #26dcf255}
+#hud i:nth-child(1){left:0;top:0;border-width:2px 0 0 2px}#hud i:nth-child(2){right:0;top:0;border-width:2px 2px 0 0}
+#hud i:nth-child(3){left:0;bottom:0;border-width:0 0 2px 2px}#hud i:nth-child(4){right:0;bottom:0;border-width:0 2px 2px 0}
+#hud b{position:absolute;left:70px;top:-6px;font:700 15px "B612 Mono",monospace;color:#26dcf2aa;letter-spacing:.18em}
+/* slides */
+.s{position:absolute;inset:0;z-index:3;padding:84px 110px 118px;display:none;flex-direction:column}
+.s.on{display:flex}
+.s>*{position:relative}
+.s.leave{display:flex;pointer-events:none}
+.s.measure{visibility:hidden}.s.measure,.s.measure *{animation:none!important;transition:none!important}
+.t{font-family:"Chakra Petch",B612,sans-serif;font-weight:700;font-size:72px;line-height:1.02;letter-spacing:-.015em;margin:22px 0 26px;text-wrap:balance;max-width:1600px}
+.t.sm{font-size:60px}.t.xl{font-size:118px;line-height:.95}
+.lead{font-size:31px;line-height:1.4;color:#d5dde6;max-width:1150px;margin:0}
+.dim{color:var(--dim)}.c{color:var(--cy)}.m{color:var(--mg)}.g{color:var(--gn)}.a{color:var(--am)}.r{color:var(--rd)}.w{color:#fff}
+.mono{font-family:"B612 Mono",ui-monospace,monospace}
+.row{display:flex;gap:56px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:20px;min-height:0}
+.grow{flex:1}.w40{width:40%;flex:none}.w45{width:45%;flex:none}.w50{width:50%;flex:none}.w55{width:55%;flex:none}.w60{width:60%;flex:none}
+.pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+.pts li{font-size:28px;line-height:1.34;padding-left:44px;position:relative;color:#dfe6ee}
+.pts li::before{content:"";position:absolute;left:0;top:.42em;width:18px;height:18px;border:3px solid var(--cy);transform:rotate(45deg) scale(.72);box-shadow:0 0 10px #26dcf266}
+.pts.sm li{font-size:24px}.pts.xs li{font-size:21px}
+.pts b{color:#fff}
+.src{position:absolute;left:110px;bottom:44px;font-size:18px;color:#7d8898;z-index:4;max-width:1450px;margin:0}
+.src::before{content:"SOURCE  ";font-family:"B612 Mono",monospace;color:#26dcf2aa;letter-spacing:.1em}
+.notes{display:none}
+.kick{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.kick .tx{font-size:21px;color:#9fb0c2;margin-left:8px}
+.el{font-family:"B612 Mono",monospace;font-weight:700;font-size:20px;color:var(--cy);background:#000;border:1.5px solid #26dcf288;border-radius:5px;padding:4px 10px 3px;box-shadow:inset 0 0 10px #26dcf222;white-space:nowrap}
+.el.pt{color:#fff;border-color:#5b6878}.el.mg{color:var(--mg);border-color:#ff4fd888}.el.gn{color:var(--gn);border-color:#3dff8f88}.el.am{color:var(--am);border-color:#ffb21e88}
+.card{background:#0b1017e8;border:1px solid var(--ln);border-radius:14px;padding:22px 26px}
+.card h3{margin:0 0 8px;font-size:27px;font-family:"Chakra Petch",sans-serif;font-weight:700}
+.card p{margin:0;font-size:22px;line-height:1.4;color:#c4cfdb}
+.card.cy{border-color:#26dcf266}.card.mg{border-color:#ff4fd866}.card.am{border-color:#ffb21e66}.card.rd{border-color:#ff454566}.card.gn{border-color:#3dff8f66}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.big{font-family:"B612 Mono",monospace;font-weight:700;font-size:64px;line-height:1;color:#fff}
+.big small{font-size:26px;color:var(--dim);margin-left:6px}
+/* standards table */
+table.tb{border-collapse:collapse;width:100%;font-size:22px}
+.tb th{font-family:"Chakra Petch",sans-serif;text-align:left;color:#9fb0c2;font-weight:600;padding:10px 14px;border-bottom:2px solid #2a3646;font-size:21px}
+.tb td{padding:12px 14px;border-bottom:1px solid #1b2430;color:#dde5ee;vertical-align:top;line-height:1.3}
+.tb td:first-child{color:#fff;font-weight:700}
+.tb td.v{font-family:"B612 Mono",monospace;font-weight:700;color:var(--gn);white-space:nowrap}
+.tb td.na{color:#566273}
+.tb tr.hl td{background:#26dcf214}
+.tb.sm{font-size:19px}.tb.sm td{padding:9px 12px}
+/* step list synced to the flight path */
+ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;counter-reset:st}
+ol.steps li{counter-increment:st;position:relative;padding:12px 16px 12px 66px;border-radius:12px;border:1px solid transparent;font-size:23px;line-height:1.32;color:#9fb0c2;transition:all .35s}
+ol.steps li::before{content:counter(st,decimal-leading-zero);position:absolute;left:14px;top:11px;font:700 22px "B612 Mono",monospace;color:#3c4a5c;transition:color .35s}
+ol.steps li b{color:#c7d2de}
+ol.steps li.now{background:#26dcf212;border-color:#26dcf266;color:#fff;transform:translateX(8px)}
+ol.steps li.now::before{color:var(--cy);text-shadow:0 0 10px #26dcf2}
+ol.steps li.done{color:#d0d9e3}ol.steps li.done::before{color:var(--gn)}
+ol.steps.sm li{font-size:20px;padding:9px 14px 9px 60px}ol.steps.sm li::before{font-size:19px;top:9px}
+/* common errors */
+.errs{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px}
+.errs.one{grid-template-columns:1fr}
+.err{display:block;position:relative;background:#120b0d;border:1px solid #ff454533;border-left:4px solid var(--rd);border-radius:10px;padding:14px 18px 14px 64px;font-size:22px;line-height:1.34;color:#e7d9dc}
+.err::before{content:"!";position:absolute;left:18px;top:14px;width:30px;height:30px;border-radius:50%;background:var(--rd);color:#fff;font:700 20px/30px "B612 Mono",monospace;text-align:center;box-shadow:0 0 12px #ff454588}
+.err.am{border-color:#ffb21e33;border-left-color:var(--am);background:#141006}
+.err.am::before{background:var(--am);color:#1a1000}
+.errs.sm .err{font-size:19px;padding:11px 14px 11px 58px}.errs.sm .err::before{left:14px;top:11px;width:28px;height:28px;line-height:28px}
+/* callouts and annunciators */
+.ann{display:inline-flex;align-items:center;justify-content:center;font-family:"B612 Mono",monospace;font-weight:700;font-size:20px;padding:6px 12px;border-radius:4px;background:#111;color:#566}
+.ann.am{background:var(--am);color:#1a1000}.ann.rd{background:var(--rd);color:#fff}.ann.gn{background:#0a2a17;color:var(--gn);border:1px solid #3dff8f66}.ann.cy{background:#04262c;color:var(--cy);border:1px solid #26dcf266}
+.quote{border-left:4px solid var(--mg);padding:8px 0 8px 22px;font-size:26px;line-height:1.45;color:#e9dff0;font-style:italic;max-width:1300px}
+.quote cite{display:block;font-style:normal;font-size:18px;color:var(--dim);margin-top:8px}
+/* figures */
+.fig{position:relative;flex:1;min-height:0}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.fp .route{fill:none;stroke:#ff4fd833;stroke-width:3;stroke-dasharray:10 12}
+.fp .trail{fill:none;stroke:var(--mg);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;filter:url(#glowmg)}
+.fp .ac use,.fp .ac path{transition:none}
+.fp .cue{opacity:0;transition:opacity .5s,transform .5s;transform:translateY(8px)}
+.fp .cue.on{opacity:1;transform:none}
+.fp text{font-family:B612,sans-serif}
+.fp .lbl{fill:#cfd8e2;font-size:22px}.fp .lbl.c{fill:var(--cy)}.fp .lbl.m{fill:var(--mg)}.fp .lbl.g{fill:var(--gn)}.fp .lbl.a{fill:var(--am)}.fp .lbl.r{fill:var(--rd)}
+.fp .ground{fill:#0d1a10}.fp .road{stroke:#5b6878;stroke-width:6;fill:none}
+.fp .rwy{fill:#1a2029;stroke:#5b6878;stroke-width:2}.fp .cl{stroke:#fff;stroke-width:3;stroke-dasharray:22 18;fill:none}
+.fp .wind{stroke:var(--cy);stroke-width:4;fill:none;marker-end:url(#arw)}
+.fp .ref{stroke:#3a4656;stroke-width:2;fill:none;stroke-dasharray:6 8}
+.fp .pyl{fill:var(--am)}
+.fp .obst{fill:#2b3542;stroke:#5b6878}
+.figcap{font-size:19px;color:var(--dim);margin-top:8px}
+.ctl{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{min-height:54px;padding:8px 22px;border-radius:10px;border:2px solid #334052;background:#0d131b;font-size:22px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,transform .1s;color:#dce5ee}
+.btn:hover{border-color:#6f8399;background:#131b25}.btn:active{transform:translateY(2px)}
+.btn.on{background:var(--cy);color:#001014;border-color:var(--cy)}
+.btn:focus-visible,.nv:focus-visible,input:focus-visible{outline:3px solid var(--mg);outline-offset:3px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:48px;background:transparent;cursor:pointer;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#1b2633,#34465a)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-13px;border-radius:50%;background:#000;border:4px solid var(--cy);box-shadow:0 0 16px #26dcf288}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#2a3949}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border-radius:50%;background:#000;border:4px solid var(--cy)}
+.lbl2{font-size:20px;color:#9fb0c2;display:flex;justify-content:space-between;gap:12px}
+.lbl2 b{color:var(--cy);font-family:"B612 Mono",monospace}
+/* PFD */
+.pfd{position:relative;flex:none}
+.pfd svg{display:block;width:100%;height:100%}
+.pfd text{font-family:"B612 Mono",monospace}
+/* title slide */
+.hero{position:absolute;right:60px;top:110px;width:980px;height:820px;z-index:0}
+.certs{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.cert{border:1px solid #2a3646;border-radius:12px;padding:12px 18px;background:#0b1017cc}
+.cert small{display:block;font-size:15px;color:var(--dim);letter-spacing:.12em;text-transform:uppercase}
+.cert b{font:700 24px "B612 Mono",monospace;color:var(--cy)}
+.tag{font:700 18px "B612 Mono",monospace;letter-spacing:.32em;color:var(--mg);text-transform:uppercase}
+/* fragments */
+.f{opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s}
+.f.vis{opacity:1;transform:none}
+/* entrance choreography */
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@keyframes slideL{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
+@keyframes zoomIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.15}}
+@keyframes pulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.s.on .in{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.s.on .inL{animation:slideL .8s cubic-bezier(.2,.7,.2,1) both}
+.s.on .inZ{animation:zoomIn .9s cubic-bezier(.2,.7,.2,1) both}
+.s.on .inW{animation:wipe 1.1s cubic-bezier(.6,0,.2,1) both}
+.d1{animation-delay:.12s!important}.d2{animation-delay:.24s!important}.d3{animation-delay:.36s!important}.d4{animation-delay:.48s!important}.d5{animation-delay:.6s!important}.d6{animation-delay:.72s!important}.d7{animation-delay:.84s!important}.d8{animation-delay:.96s!important}
+.blink{animation:blink 1s steps(1) infinite}.pulse{animation:pulse 2s ease-in-out infinite}
+/* slide transitions (set per slide with data-tr) */
+.s.enter{animation:trFade .7s cubic-bezier(.2,.7,.2,1) both}
+.s.leave{animation:trOut .45s ease both}
+.s.enter[data-tr=sweep]{animation:trSweep .8s cubic-bezier(.7,0,.2,1) both}
+.s.enter[data-tr=zoom]{animation:trZoom .8s cubic-bezier(.2,.7,.2,1) both}
+.s.enter[data-tr=iris]{animation:trIris 1s cubic-bezier(.6,0,.2,1) both}
+.s.enter[data-tr=bank]{animation:trBank .9s cubic-bezier(.2,.7,.2,1) both}
+.s.enter.back{animation-direction:normal}
+@keyframes trFade{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes trOut{from{opacity:1}to{opacity:0;transform:scale(.98)}}
+@keyframes trSweep{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes trZoom{from{opacity:0;transform:scale(1.12);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes trIris{from{clip-path:circle(0 at 50% 50%)}to{clip-path:circle(150% at 50% 50%)}}
+@keyframes trBank{from{opacity:0;transform:rotate(-6deg) scale(1.06)}to{opacity:1;transform:none}}
+/* chrome */
+.pg{position:absolute;right:84px;top:24px;z-index:4;display:flex;align-items:center;gap:10px;font-family:"B612 Mono",monospace}
+.pg span{font-size:15px;color:#7d8898}.pg b{font-size:28px;color:var(--gn);background:#000;border:1px solid #2a3340;border-radius:6px;padding:4px 12px;letter-spacing:.06em;text-shadow:0 0 8px #3dff8f88}
+#bar{position:fixed;left:0;right:0;bottom:0;height:4px;z-index:20;background:#ffffff0d}
+#barf{height:100%;width:0;background:linear-gradient(90deg,#ff4fd8,#26dcf2);box-shadow:0 0 10px var(--cy);transition:width .5s}
+#nav{position:fixed;right:14px;bottom:14px;z-index:21;display:flex;gap:8px;opacity:.3;transition:opacity .3s}
+#nav:hover,#nav:focus-within{opacity:1}
+.nv{min-width:46px;height:46px;padding:0 10px;border-radius:10px;border:1px solid #3a4656;background:#0b1017dd;font-size:17px;cursor:pointer;display:grid;place-items:center;color:#dce5ee;text-decoration:none;font-family:B612,system-ui,sans-serif}
+#notesp{position:fixed;left:0;right:0;bottom:0;max-height:44%;overflow:auto;z-index:19;background:#070a0ff4;border-top:2px solid var(--cy);padding:22px max(4vw,18px) 34px;font-size:17px;line-height:1.6;color:#d6dde6;transform:translateY(105%);transition:transform .35s}
+#notesp.on{transform:none}
+#notesp h4{margin:0 0 8px;font-size:15px;color:var(--cy);font-weight:700;letter-spacing:.08em}
+#notesp p{margin:0 0 10px;max-width:110ch}
+#ov{position:fixed;inset:0;z-index:30;background:#05070bf6;overflow:auto;padding:40px max(4vw,16px);display:none}
+#ov.on{display:block}
+#ov h2{margin:0 0 20px;font-size:26px;font-family:"Chakra Petch",sans-serif}
+#ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+#ovg button{text-align:left;min-height:96px;padding:14px 16px;border-radius:12px;border:1px solid #233040;background:#0b1017;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+#ovg button:hover,#ovg button.cur{border-color:var(--cy)}
+#ovg .n{font-size:13px;color:#8d9aab}#ovg .h{font-size:16px;font-weight:700;line-height:1.25}
+#help{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:25;background:#0b1017ee;border:1px solid #2a3646;border-radius:12px;padding:12px 18px;font-size:15px;color:#cfd8e2;transition:opacity .8s;pointer-events:none;max-width:92vw;text-align:center}
+#help.off{opacity:0}
+/* "All lessons" link: compact, opaque, and kept clear of the slide (deck.js reserves a strip above the stage for it) */
+#lib-back{top:8px!important;left:8px!important;font:600 13px/1 system-ui,sans-serif!important;padding:8px 12px!important;background:#04060af2!important;border:1px solid #3a4656!important;color:#e6eef6!important;box-shadow:0 2px 10px #0008}
+#lib-back:hover{border-color:var(--cy)!important}
+#lib-back:focus-visible{outline:3px solid var(--mg);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+@media print{html,body{overflow:visible;height:auto}#vp{position:static}#stage{position:relative;transform:none!important}.s{display:flex!important;position:relative;height:1080px;page-break-after:always}#nav,#bar,#help,#sky,#lib-back{display:none!important}}
+/* ======================================================================
+   LEARNING BLOCKS.
+   New classes only: .check .recap .wx .chartpath .ce .lrn-defs .acg, text helpers .lift .drag .weight .thrust .path, and colour tokens.
+   Nothing above this line was changed.
+   ====================================================================== */
+/* force colours: lift cyan, drag magenta, weight amber, thrust green; flight path light blue on any slide that shows forces */
+:root{--lift:#26dcf2;--drag:#ff4fd8;--weight:#ffb21e;--thrust:#3dff8f;--path:#9fd3ff}
+.lift{color:var(--lift)}.drag{color:var(--drag)}.weight{color:var(--weight)}.thrust{color:var(--thrust)}.path{color:var(--path)}
+/* shared SVG sprite (markers + airplane symbols), placed once per page; must not be display:none or markers vanish */
+svg.lrn-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+/* inline airplane icon: <svg class="acg" viewBox="-32 -32 64 64"><use href="#ac-top" x="-32" y="-32" width="64" height="64"/></svg> */
+svg.acg{display:inline-block;width:1.4em;height:1.4em;vertical-align:-.3em;overflow:visible;margin:0 .15em}
+
+/* ---------- .check: check-yourself card (native details/summary; works without JS and in print) ---------- */
+details.check{display:block;background:#04121acc;border:1.5px dashed #26dcf288;border-radius:14px;padding:16px 24px 18px;max-width:1400px;transition:border-color .3s,background .3s}
+details.check[open]{border-style:solid;border-color:#3dff8f88;background:#04140ccc}
+details.check>summary{display:block;list-style:none;cursor:pointer;position:relative;padding:26px 0 0 62px;min-height:44px;font-size:27px;line-height:1.35;color:#eef3f7}
+details.check>summary::-webkit-details-marker{display:none}
+details.check>summary::before{content:"?";position:absolute;left:0;top:4px;width:42px;height:42px;border-radius:50%;border:2px solid var(--cy);color:var(--cy);background:#000;font:700 24px/38px "B612 Mono",monospace;text-align:center;box-shadow:0 0 12px #26dcf244}
+details.check>summary::after{content:"CHECK YOURSELF \00B7  CLICK OR ENTER TO REVEAL";position:absolute;left:62px;top:0;font:700 14px "B612 Mono",monospace;letter-spacing:.18em;color:#26dcf2aa;white-space:nowrap}
+details.check[open]>summary::before{content:"\2713";border-color:var(--gn);color:#001a0a;background:var(--gn);box-shadow:0 0 12px #3dff8f66}
+details.check[open]>summary::after{content:"CHECK YOURSELF \00B7  ANSWER";color:#3dff8faa}
+details.check>summary:hover::before{box-shadow:0 0 18px #26dcf2aa}
+details.check>summary:focus-visible{outline:3px solid var(--mg);outline-offset:6px;border-radius:6px}
+details.check>summary b{color:#fff}
+details.check>:not(summary){margin:12px 0 0 62px;font-size:24px;line-height:1.4;color:var(--gn);max-width:1250px}
+details.check>:not(summary) b{color:#fff}
+/* the answer keeps its space while closed, so opening it never moves the slide and the fit engine measures it */
+details.check::details-content{content-visibility:visible}
+details.check:not([open])>:not(summary){visibility:hidden}
+details.check.sm{padding:12px 18px 14px}
+details.check.sm>summary{font-size:22px;padding-left:54px;padding-top:24px}details.check.sm>summary::before{width:36px;height:36px;font-size:20px;line-height:32px}
+details.check.sm>summary::after{left:54px;font-size:13px}
+details.check.sm>:not(summary){margin-left:54px;font-size:21px}
+
+/* ---------- .recap: "What you now know" ---------- */
+.recap{display:flex;flex-direction:column;gap:28px;max-width:1500px}
+.recap>ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px;counter-reset:rc}
+.recap>ol>li{counter-increment:rc;position:relative;padding:15px 24px 15px 88px;background:#0b1017e8;border:1px solid var(--ln);border-left:4px solid var(--gn);border-radius:12px;font-size:29px;line-height:1.3;color:#e3eaf1}
+.recap>ol>li::before{content:counter(rc,decimal-leading-zero);position:absolute;left:24px;top:15px;font:700 28px/1.3 "B612 Mono",monospace;color:var(--gn);text-shadow:0 0 10px #3dff8f66}
+.recap>ol>li b{color:#fff}
+.recap.two{display:grid;grid-template-columns:1.25fr 1fr;gap:40px;align-items:start;max-width:none}
+.recap.sm>ol>li{font-size:24px;padding:11px 20px 11px 76px}.recap.sm>ol>li::before{font-size:23px;left:20px;top:11px}
+
+/* ---------- .wx: worked example, numbered steps (operation | result), final row highlighted, source line ---------- */
+figure.wx{margin:0;max-width:1500px}
+.wx table{border-collapse:separate;border-spacing:0;width:100%;font-size:25px;counter-reset:wx;background:#0b1017e8;border:1px solid var(--ln);border-radius:14px;overflow:hidden}
+.wx thead th{font-family:"Chakra Petch",sans-serif;font-weight:600;text-align:left;color:#9fb0c2;font-size:20px;letter-spacing:.04em;padding:11px 18px;border-bottom:2px solid #2a3646;background:#0f141c}
+.wx tbody th,.wx tbody td{padding:13px 18px;border-bottom:1px solid #1b2430;vertical-align:middle;line-height:1.3;text-align:left}
+.wx tbody th{counter-increment:wx;position:relative;padding-left:70px;font-weight:700;color:#fff;width:28%}
+.wx tbody th::before{content:counter(wx);position:absolute;left:18px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:2px solid #3c4a5c;color:#9fb0c2;font:700 18px/30px "B612 Mono",monospace;text-align:center}
+.wx td.op{font-family:"B612 Mono",monospace;color:#cfd8e2;font-size:23px}
+.wx td.res{font-family:"B612 Mono",monospace;font-weight:700;color:var(--cy);text-align:right;white-space:nowrap;width:1%}
+.wx tbody tr:last-child>*{background:#3dff8f14;border-bottom:0}
+.wx tbody tr:last-child th{color:var(--gn)}
+.wx tbody tr:last-child th::before{border-color:var(--gn);background:var(--gn);color:#001a0a}
+.wx tbody tr:last-child td.res{color:var(--gn);font-size:30px;text-shadow:0 0 12px #3dff8f55}
+.wx figcaption{margin-top:10px;font-size:18px;color:#7d8898;line-height:1.35}
+.wx figcaption::before{content:"SOURCE  ";font-family:"B612 Mono",monospace;color:#26dcf2aa;letter-spacing:.1em}
+.wx.sm table{font-size:21px}.wx.sm tbody th,.wx.sm tbody td{padding:9px 14px}.wx.sm tbody th{padding-left:60px}.wx.sm tbody th::before{left:14px;width:30px;height:30px;font-size:16px;line-height:26px}.wx.sm td.op{font-size:20px}.wx.sm tbody tr:last-child td.res{font-size:25px}
+
+/* ---------- .chartpath: annotated POH chart redraw (SVG) ---------- */
+svg.chartpath{display:block;width:100%;height:auto;overflow:visible}
+svg.chartpath text{font-family:B612,sans-serif}
+.chartpath .panel{fill:#070b11;stroke:#2a3646;stroke-width:1.5}
+.chartpath .grid{stroke:#1a2330;stroke-width:1;fill:none}
+.chartpath .grid.maj{stroke:#263142}
+.chartpath .axis{stroke:#5b6878;stroke-width:2;fill:none}
+.chartpath .curve{stroke:#5f7186;stroke-width:1.6;fill:none}
+.chartpath .curve.ref{stroke:#8d9aab;stroke-dasharray:7 6}
+.chartpath .tk{fill:#8d9aab;font:500 15px "B612 Mono",monospace}
+.chartpath .ttl{fill:#cfd8e2;font-size:17px;font-weight:700}
+.chartpath .rd{fill:none;stroke:var(--weight);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;marker-end:url(#lrn-arw-am);filter:drop-shadow(0 0 4px #ffb21e88)}
+.chartpath .dot{fill:var(--weight)}
+.chartpath .pill circle{fill:var(--weight)}
+.chartpath .pill .n{fill:#1a1000;font:700 17px "B612 Mono",monospace;text-anchor:middle;dominant-baseline:central}
+.chartpath .pill rect{fill:#000;stroke:var(--weight);stroke-width:1.5}
+.chartpath .pill .v{fill:#fff;font:700 17px "B612 Mono",monospace;text-anchor:middle;dominant-baseline:central}
+.chartpath .pill.fin circle{fill:var(--gn)}.chartpath .pill.fin rect{stroke:var(--gn)}.chartpath .pill.fin .v{fill:var(--gn)}
+/* optional: legs draw in order when the slide opens; give each .rd pathLength="1" and style="--i:0", "--i:1", ... */
+@keyframes lrnDraw{from{stroke-dashoffset:1;opacity:0}8%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+.s.on .chartpath .rd[pathLength]{stroke-dasharray:1 1;animation:lrnDraw .7s cubic-bezier(.4,0,.2,1) both;animation-delay:calc(var(--i,0)*.55s + .3s)}
+@keyframes lrnFade{from{opacity:0}to{opacity:1}}
+.s.on .chartpath .pill[style*="--i"]{animation:lrnFade .45s ease both;animation-delay:calc(var(--i,0)*.55s + .7s)}
+
+/* ---------- .ce: cause-and-effect diagram (SVG) ---------- */
+svg.ce{display:block;width:100%;height:auto;overflow:visible}
+svg.ce text{font-family:B612,sans-serif}
+.ce .nd rect{fill:#0b1017;stroke:#3a4656;stroke-width:1.5}
+.ce .nd text{fill:#eef3f7;font-size:22px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.ce .nd .sub{fill:#8d9aab;font-size:16px;font-weight:400}
+.ce .nd.lift rect{stroke:var(--lift)}.ce .nd.drag rect{stroke:var(--drag)}.ce .nd.weight rect{stroke:var(--weight)}.ce .nd.thrust rect{stroke:var(--thrust)}.ce .nd.path rect{stroke:var(--path)}.ce .nd.rd rect{stroke:var(--rd);fill:#1a0809}
+.ce .ar{fill:none;stroke:#cfd8e2;stroke-width:2;stroke-linecap:round;marker-end:url(#lrn-arw)}
+.ce .ar.lift{stroke:var(--lift);marker-end:url(#lrn-arw-lift)}
+.ce .ar.drag{stroke:var(--drag);marker-end:url(#lrn-arw-drag)}
+.ce .ar.weight{stroke:var(--weight);marker-end:url(#lrn-arw-weight)}
+.ce .ar.thrust{stroke:var(--thrust);marker-end:url(#lrn-arw-thrust)}
+.ce .ar.path{stroke:var(--path);marker-end:url(#lrn-arw-path)}
+.ce .ar.rd{stroke:var(--rd);marker-end:url(#lrn-arw-rd)}
+.ce .ar.dash{stroke-dasharray:8 7}
+.ce .ar.force{stroke-width:5}
+.ce .lb rect{fill:#04060a;stroke:#3a4656;stroke-width:1.2}
+.ce .lb text{fill:#cfd8e2;font:700 15px "B612 Mono",monospace;text-anchor:middle;dominant-baseline:central;letter-spacing:.04em}
+.ce .lb.lift text{fill:var(--lift)}.ce .lb.drag text{fill:var(--drag)}.ce .lb.weight text{fill:var(--weight)}.ce .lb.thrust text{fill:var(--thrust)}.ce .lb.path text{fill:var(--path)}.ce .lb.rd text{fill:var(--rd)}
+.ce .lb.lift rect{stroke:#26dcf266}.ce .lb.drag rect{stroke:#ff4fd866}.ce .lb.weight rect{stroke:#ffb21e66}.ce .lb.thrust rect{stroke:#3dff8f66}.ce .lb.rd rect{stroke:#ff454566}
+.ce .note{fill:#8d9aab;font-size:16px}
+@media print{details.check:not([open])>:not(summary){visibility:visible}}

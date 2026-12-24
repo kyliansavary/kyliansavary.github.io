@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engine Starting · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+<style>.proc.tight>div{padding:6px 0 12px 78px;font-size:25px}.stat .v.md{font-size:60px}</style>
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Engine Starting","codes":["PA.II.C","CA.II.C","AI.V.C"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"PA.II.C":["K1","K2","K3","K4","R1","S1","S2"],
+"CA.II.C":["K1","K2","K3","R1","S1","S2"],
+"AI.V.C":["K1","K2","K3","R1","R2","R3","S1","S2"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Preflight procedures</span>Private · Commercial · CFI</div>
+  <h1 class="b" style="margin-top:26px">Engine<br>Starting</h1>
+  <div class="sub b" style="max-width:820px">Clear the propeller · start by checklist<br>Oil pressure in 30 seconds, or shut down</div>
+  <div class="codes b"><span><b>PA.II.C</b> Private ACS-6C</span><span><b>CA.II.C</b> Commercial ACS-7B</span><span><b>AI.V.C</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:110px;top:130px;width:820px;height:760px">
+    <svg class="dw" viewBox="0 0 1000 920">
+      <!-- prop blast cone behind -->
+      <path class="draw" data-d="1.6" data-dur="1.4" d="M430 560L250 900M570 560L750 900" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="12 10" fill="none" data-keepdash/>
+      <path class="b" data-d="1.8" d="M430 560L250 900H750L570 560z" fill="rgba(255,77,94,.07)"/>
+      <text class="lbl b" data-d="2" x="500" y="880" text-anchor="middle" style="fill:#ff4d5e">PROPELLER BLAST · DEBRIS</text>
+      <!-- airplane top view -->
+      <g transform="translate(500 470) scale(6)"><use href="#ac-top" class="acft"/></g>
+      <!-- spinning prop -->
+      <g transform="translate(500 280)">
+        <circle r="92" fill="none" stroke="rgba(42,216,240,.35)" stroke-width="2" stroke-dasharray="6 8"/>
+        <g><line x1="-88" y1="0" x2="88" y2="0" stroke="#f7f4ec" stroke-width="9" stroke-linecap="round"/>
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur=".35s" repeatCount="indefinite"/></g>
+        <circle r="12" fill="#ffb21f"/>
+      </g>
+      <!-- CLEAR call rings -->
+      <g transform="translate(330 400)">
+        <circle r="30" fill="none" stroke="#3fe08f" stroke-width="4"><animate attributeName="r" values="20;150" dur="2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2s" repeatCount="indefinite"/></circle>
+        <circle r="30" fill="none" stroke="#3fe08f" stroke-width="4"><animate attributeName="r" values="20;150" dur="2s" begin="1s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="2s" begin="1s" repeatCount="indefinite"/></circle>
+      </g>
+      <text class="lbl-lg b" data-d=".8" x="40" y="330" style="fill:#3fe08f;font-size:56px">“CLEAR!”</text>
+      <g class="b" data-d="1.2"><circle cx="820" cy="250" r="64" fill="#111a2b" stroke="#2a3a58" stroke-width="4"/>
+        <path d="M772 282A64 64 0 0 1 868 282" stroke="#3fe08f" stroke-width="8" fill="none" opacity=".0"/>
+        <line x1="820" y1="250" x2="770" y2="270" stroke="#f7f4ec" stroke-width="5" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 820 250;120 820 250;120 820 250" keyTimes="0;.5;1" dur="4s" repeatCount="indefinite"/></line>
+        <text class="lbl" x="820" y="350" text-anchor="middle">OIL PRESS</text><text class="lbl" x="820" y="378" text-anchor="middle" style="fill:#ffb21f">≤ 30 s</text></g>
+    </svg>
+  </div>
+  <aside class="notes"><p>One task, three tests: Private (PA.II.C), Commercial (CA.II.C) and Flight Instructor (AI.V.C). The skills (S1, S2) are identical. Differences: only the Private ACS lists K4 (aborted starts); Private K3 reads “Limitations associated with starting,” Commercial and CFI K3 read “Engine limitations as they relate to starting”; the CFI ACS adds R2 (use of external power unit) and R3 (limitations during starting).</p><p>Airplane: Piper Pilot 100i, Lycoming IO-360-B4A, fuel injected. Every number in this deck comes from the PA-28-181 POH (VB-2960) or the Paragon Standards Manual P100i V1.6. Confirm against the POH in the airplane you fly.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Six legs: from why it matters to what the examiner will watch</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 600">
+      <path id="route" class="path draw" data-dur="2.6" d="M60 470C200 470 210 160 360 160S520 440 690 440 860 150 1010 150 1170 430 1320 430 1500 200 1640 230"/>
+      <g class="b" data-d=".3"><circle cx="60" cy="470" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="540">1 · Why</text><text class="lbl" x="20" y="572">objective · three tests</text></g>
+      <g class="b" data-d=".7"><circle cx="360" cy="160" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="270" y="100">2 · Systems</text><text class="lbl" x="270" y="66">starter · fuel injection · oil</text></g>
+      <g class="b" data-d="1.1"><circle cx="690" cy="440" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="560" y="510">3 · Conditions &amp; limits</text><text class="lbl" x="560" y="542">cold · hot · flooded · GPU · abort</text></g>
+      <g class="b" data-d="1.5"><circle cx="1010" cy="150" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="920" y="90">4 · Propeller safety</text><text class="lbl" x="920" y="58">clear · live magneto · hand propping</text></g>
+      <g class="b" data-d="1.9"><circle cx="1320" cy="430" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1190" y="500">5 · P100i procedure</text><text class="lbl" x="1190" y="532">position · checklist · after start</text></g>
+      <g class="b" data-d="2.3"><circle cx="1640" cy="230" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1340" y="160">6 · ACS standards</text><text class="lbl" x="1340" y="130">risks · skills</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS objective</span>PA.II.C · CA.II.C · AI.V.C</div>
+  <h2 class="b">Start it by the book, every time, without hurting anyone or the engine</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">Private &amp; Commercial ACS</span>“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with recommended engine starting procedures.”</div>
+      <div class="call faa b"><span class="lbl">CFI ACS-25</span>“…understands engine starting, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.”</div>
+      <div class="call faa b"><span class="lbl">AFH 2-16</span>“Specific procedures for engine starting should be accomplished in reference to the approved engine start checklist as detailed in the airplane's AFM/POH.”</div>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/afh-1-16.webp" alt="FAA photo of a pilot in a flight deck reading a printed normal checklist"></div>
+      <figcaption><b>Figure 1-16.</b> Checklists have been the foundation of pilot standardization and flight safety for many years. AFH p. 1-15</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 12 · FAA-S-ACS-7B p. 12 · FAA-S-ACS-25 p. 28 · AFH FAA-H-8083-3C pp. 1-15, 2-16</div>
+  <aside class="notes"><p>The AFH lists “before engine start” and “engine starting” among the phases where a prepared checklist should always be used (p. 1-15). The ACS skill S2 is simply “Complete the appropriate checklist(s).” The plural matters: Before Starting Engine, then the start checklist for today's condition.</p></aside>
+</section>
+
+<!-- 5 SECTION SYSTEMS -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K1 · K2 · K3 foundations</div>
+  <h2 class="b" style="font-size:100px">What actually happens<br>when you press START</h2>
+</section>
+
+<!-- 6 STARTER CIRCUIT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">PHAK 7-18</span>Starting system · K2 · K3</div>
+  <h2 class="b">The battery or a ground power unit spins the starter through a contactor</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/phak-7-20.webp" alt="FAA schematic of a typical starting circuit: external power plug and relay, battery and battery contactor, main bus, starter contactor, starter motor and ignition switch"></div>
+      <figcaption><b>Figure 7-20.</b> Typical starting circuit. PHAK p. 7-19</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Master ON: battery power reaches the <b>main bus</b> through the battery solenoid.</li>
+        <li class="b">The starter <b>will not turn</b> until its solenoid is energized by the start switch. Release the switch and power is removed.</li>
+        <li class="b">A <b>clutch</b> in the starter drive lets the engine run faster than the starter.</li>
+        <li class="b">Starting power can also come from <b>external power</b> through a receptacle.</li>
+      </ul>
+      <div class="call poh b"><span class="lbl">P100i · POH 7.21 / Paragon p. 36</span>28-volt system: <b class="wh">24 V primary battery</b>, <b class="wh">70 A, 28 V alternator</b>, one external power connector. The battery supplies the starter and the Essential Bus when the engine is not running. The start control is the <b class="wh">ENGINE START</b> switch.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 7-18, 7-19 · POH VB-2960 §7.21 (p. 7-33), §4.5d · Paragon P100i V1.6 p. 36</div>
+  <aside class="notes"><p>PHAK figure shows a key-type ignition switch with an S position. The Pilot 100i uses separate LEFT/RIGHT MAG switches and a separate ENGINE START switch (POH checklists, §4.5d). The principle is the same: the start control energizes the starter contactor; letting go removes power.</p><p>A contactor that sticks closed keeps the starter engaged: that is the START ENGAGE case later in the deck.</p></aside>
+</section>
+
+<!-- 7 FUEL INJECTION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">PHAK 7-11</span>Fuel injection · K1</div>
+  <h2 class="b">A fuel-injected engine starts easier cold and harder hot</h2>
+  <div class="row">
+    <figure class="fig b w55"><div class="im"><img src="img/phak-7-13.webp" alt="FAA illustration of a fuel injection system: fuel tank, auxiliary fuel pump, engine-driven fuel pump, fuel-air control unit, fuel manifold valve and fuel lines to each cylinder"></div>
+      <figcaption><b>Figure 7-13.</b> Fuel injection system. PHAK p. 7-11</figcaption></figure>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 7-11</span>The <b>auxiliary fuel pump</b> provides fuel under pressure to the fuel-air control unit for engine starting. After starting, the engine-driven pump takes over.</div>
+      <div class="grid g2">
+        <div class="card b"><h3 class="gr">Advantage</h3><p>Easier cold weather starts.</p></div>
+        <div class="card b"><h3 class="rd">Disadvantages</h3><p>Difficulty starting a hot engine. Vapor lock on the ground on hot days.</p></div>
+      </div>
+      <div class="call poh b"><span class="lbl">P100i</span>IO-360-B4A, 180 hp. Cold start: <b class="wh">FUEL PUMP ON, then MIXTURE PRIME 3–5 s, then IDLE CUT-OFF</b>. The injector servo design “checks vapor lock and associated starting problems.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK pp. 7-11, 7-12 · POH VB-2960 §2.7, §4.5d (p. 4-9), §7.5, §7.7 · Paragon P100i V1.6 pp. 16–17</div>
+  <aside class="notes"><p>The P100i has no separate primer knob: the POH cold-start line reads “MIXTURE … PRIME 3-5 seconds then IDLE CUT-OFF”, with the fuel pump already ON.</p><p>PHAK p. 7-25 warns to avoid overpriming. In the P100i, overpriming means too long on the mixture prime. The POH says engine fires during start are usually the result of overpriming.</p></aside>
+</section>
+
+<!-- 8 OIL SYSTEM -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">PHAK 7-16</span>Oil system · K3</div>
+  <h2 class="b">The first seconds after start are the engine's least lubricated</h2>
+  <div class="row">
+    <figure class="fig b w50"><div class="im"><img src="img/phak-7-17.webp" alt="FAA illustration of a wet-sump oil system with oil pump, screens, cooler and filter, relief valve, and an oil temperature and pressure gauge"></div>
+      <figcaption><b>Figure 7-17.</b> Wet-sump oil system. PHAK p. 7-16</figcaption></figure>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 7-16</span>“There should be an indication of oil pressure during engine start. Refer to the AFM/POH for manufacturer limitations.”</div>
+      <div class="call faa b"><span class="lbl">AFH 2-16</span>About <b>1,000 rpm</b> is generally recommended after start “to allow oil pressure to rise and to minimize undue engine wear due to insufficient lubrication at high rpm.”</div>
+      <div class="call warn b"><span class="lbl">If it does not rise</span>“If the limits are not reached and maintained, serious internal engine damage is likely.” (AFH 2-16)</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK pp. 7-16, 7-17 · AFH p. 2-16</div>
+  <aside class="notes"><p>PHAK p. 7-17: oil temperature changes slowly; after starting a cold engine it may take several minutes or longer for the gauge to show any increase. Oil pressure, by contrast, should respond right away. That is why pressure, not temperature, is the after-start check.</p></aside>
+</section>
+
+<!-- 9 SECTION CONDITIONS -->
+<section class="section" data-tr="zoom" data-part="aero">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">K1 · K2 · K3 · K4</span>Various conditions · external power · limits · aborted starts</div>
+  <h2 class="b" style="font-size:100px">Same engine,<br>four different starts</h2>
+</section>
+
+<!-- 10 COLD HOT FLOODED -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">PA · CA · AI K1</span>Starting under various conditions · POH §4.5d</div>
+  <h2 class="b sm">Cold, hot or flooded: only four settings change</h2>
+  <div class="row">
+    <div class="col w60">
+      <table class="t b">
+        <tr><th>Item</th><th>Cold engine<br>oil &lt; 140°F</th><th>Hot engine<br>oil ≥ 140°F</th><th>Flooded</th></tr>
+        <tr><td class="k">Throttle</td><td>½ in. open</td><td>½ in. open</td><td class="am"><b>Open full</b></td></tr>
+        <tr><td class="k">Fuel pump</td><td>ON</td><td>ON</td><td class="am"><b>OFF</b></td></tr>
+        <tr><td class="k">Mixture</td><td class="gr"><b>Prime 3–5 s</b>, then idle cut-off</td><td class="am"><b>Idle cut-off</b> (no prime)</td><td>Idle cut-off</td></tr>
+        <tr><td class="k">When it starts</td><td>Mixture advance · throttle adjust</td><td>Mixture advance · throttle adjust</td><td>Mixture advance · <b class="am">throttle retard</b></td></tr>
+      </table>
+      <div class="call tip b" style="margin-top:22px"><span class="lbl">Same in all three</span>Battery master ON · ALTR ON · L/R mags ON · strobes ON · PFD annunciations consider · propeller CLEAR · start · oil pressure CHECK.</div>
+    </div>
+    <div class="draw-box">
+      <svg class="dw" viewBox="0 0 560 640">
+        <g class="lbl" text-anchor="middle"><text x="110" y="34">THROTTLE</text><text x="280" y="34">MIXTURE</text><text x="450" y="34">FUEL PUMP</text></g>
+        <g stroke="#2a3a58" stroke-width="18" stroke-linecap="round"><line x1="110" y1="80" x2="110" y2="520"/><line x1="280" y1="80" x2="280" y2="520"/></g>
+        <g class="lbl" style="font-size:18px"><text x="140" y="92">FULL</text><text x="140" y="520">IDLE</text><text x="310" y="92">RICH</text><text x="310" y="520">CUT-OFF</text></g>
+        <!-- throttle knob: cold .5in (y 480) hot 480 flooded 80 -->
+        <rect x="80" y="460" width="60" height="40" rx="8" fill="#f7f4ec"><animate attributeName="y" values="460;460;460;460;60;60" keyTimes="0;.32;.34;.66;.7;1" dur="9s" repeatCount="indefinite"/></rect>
+        <rect x="250" y="60" width="60" height="40" rx="20" fill="#ff4d5e"><animate attributeName="y" values="60;60;500;500;500;500" keyTimes="0;.15;.2;.66;.7;1" dur="9s" repeatCount="indefinite"/></rect>
+        <rect x="405" y="250" width="90" height="120" rx="12" fill="#111a2b" stroke="#2a3a58" stroke-width="3"/>
+        <rect x="420" y="265" width="60" height="44" rx="6" fill="#3fe08f"><animate attributeName="y" values="265;265;265;265;316;316" keyTimes="0;.32;.34;.66;.7;1" dur="9s" repeatCount="indefinite"/><animate attributeName="fill" values="#3fe08f;#3fe08f;#3fe08f;#3fe08f;#4a5568;#4a5568" keyTimes="0;.32;.34;.66;.7;1" dur="9s" repeatCount="indefinite"/></rect>
+        <text class="lbl" x="450" y="400" text-anchor="middle">ON / OFF</text>
+        <text class="lbl-lg" x="280" y="600" text-anchor="middle" style="fill:#2ad8f0">COLD: prime 3–5 s → cut-off<animate attributeName="opacity" values="1;1;0;0;0;0;0" keyTimes="0;.32;.33;.5;.66;.99;1" dur="9s" repeatCount="indefinite"/></text>
+        <text class="lbl-lg" x="280" y="600" text-anchor="middle" style="fill:#ffb21f" opacity="0">HOT: no prime<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.33;.34;.66;.67;1" dur="9s" repeatCount="indefinite"/></text>
+        <text class="lbl-lg" x="280" y="600" text-anchor="middle" style="fill:#ff4d5e" opacity="0">FLOODED: full open · pump off<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.67;.68;1" dur="9s" repeatCount="indefinite"/></text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PA-28-181 POH VB-2960 §4.5d, pp. 4-9 and 4-10 (Normal Start Cold Engine, Normal Start Hot Engine, Engine Start Flooded) · animated drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Teach it as “what is different” rather than three separate lists. Cold: prime with the mixture, then cut-off. Hot: skip the prime; the engine is already wet and hot fuel vaporizes (PHAK: hot engines are hard to start with fuel injection). Flooded: take fuel away (pump OFF, mixture cut-off), open the throttle fully, and retard it as soon as it fires.</p><p>Note the POH word for the hot and flooded start is “MIXTURE (when engine starts) … ADVANCE”: the mixture stays in cut-off until the engine fires.</p></aside>
+</section>
+
+<!-- 11 COLD / HOT WEATHER -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">K1 · K3</span>Starting under various conditions: cold and hot weather</div>
+  <h2 class="b">Winter slows oil pressure; summer makes vapor</h2>
+  <div class="row">
+    <div class="col w55">
+      <div class="card b"><h3 class="cy">Cold</h3>
+        <ul class="b" style="font-size:25px;gap:10px">
+          <li>Proper grade of oil for the season; <b>preheat</b> when temperatures approach and go below freezing (AFH).</li>
+          <li>Oil pressure takes <b>a few seconds longer</b> to show (POH). Paragon: within <b>30 s summer, 60 s winter</b>.</li>
+          <li>A ground power unit is very useful for <b>cold weather starting</b> (PHAK).</li>
+          <li>P100i oil viscosity for starting: per <b>Lycoming Service Instruction 1014</b> (POH §1.11 / Paragon p. 10).</li>
+        </ul></div>
+      <div class="card b"><h3 class="am">Hot</h3>
+        <ul class="b" style="font-size:25px;gap:10px">
+          <li>Fuel injection: <b>difficulty starting a hot engine</b> and <b>vapor locks</b> on the ground on hot days (PHAK).</li>
+          <li>Oil 140°F or above → <b>Hot Engine</b> checklist: no prime (POH).</li>
+          <li>Air cooling is less effective during ground operations (PHAK 7-17).</li>
+        </ul></div>
+    </div>
+    <div class="col">
+      <div class="draw-box">
+        <svg class="dw" viewBox="0 0 760 560">
+          <line x1="90" y1="460" x2="730" y2="460" stroke="#2a3a58" stroke-width="2"/><line x1="90" y1="40" x2="90" y2="460" stroke="#2a3a58" stroke-width="2"/>
+          <g class="lbl" style="font-size:20px"><text x="84" y="496">0</text><text x="282" y="496">30 s</text><text x="490" y="496">60 s</text><text x="560" y="530">TIME AFTER START</text><text x="10" y="30">OIL PRESSURE</text></g>
+          <line class="draw" data-d=".2" x1="300" y1="40" x2="300" y2="460" stroke="#ffb21f" stroke-width="3" stroke-dasharray="10 8" data-keepdash/>
+          <line class="draw" data-d=".4" x1="510" y1="40" x2="510" y2="460" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="10 8" data-keepdash/>
+          <text class="lbl b" data-d=".6" x="310" y="70" style="fill:#ffb21f">summer limit</text><text class="lbl b" data-d=".8" x="520" y="70" style="fill:#2ad8f0">winter limit</text>
+          <path class="draw" data-d="1" data-dur="1.6" d="M90 460C130 460 150 200 230 170S400 160 720 160" stroke="#ffb21f" stroke-width="6" fill="none"/>
+          <path class="draw" data-d="1.8" data-dur="2" d="M90 460C200 460 260 330 360 250S520 200 720 195" stroke="#2ad8f0" stroke-width="6" fill="none"/>
+          <text class="lbl b" data-d="2.6" x="560" y="145" style="fill:#ffb21f">warm day</text><text class="lbl b" data-d="3" x="560" y="235" style="fill:#2ad8f0">cold day</text>
+        </svg>
+      </div>
+      <div class="call tip b"><span class="lbl">Teaching point</span>Pick the checklist from the oil temperature on the engine page, not from how long the airplane has been parked.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 2-16 · PHAK pp. 7-12, 7-17, 7-30 · POH VB-2960 p. 1-6 (§1.11), pp. 4-8, 4-10 · Paragon P100i V1.6 pp. 10, 100 · curves illustrative, limits from Paragon Task D step 4</div>
+  <aside class="notes"><p>The Paragon 30/60-second rule is from Task D step 4: “If it does not rise to the manufacturer's specifications within 30 seconds in summer or 60 seconds in winter, the engine is not receiving proper lubrication and should be shut down immediately.” The POH caution says 30 seconds and adds that cold weather takes a few seconds longer.</p></aside>
+</section>
+
+<!-- 12 NIGHT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">K1</span>Starting under various conditions: night</div>
+  <h2 class="b">At night: same checklist, plus position lights and an extra look</h2>
+  <div class="row">
+    <div class="col">
+    <div class="proc">
+      <div class="step">Organize the cockpit for quick access to all required material.<span class="co">PARAGON NIGHT TASK B · 1</span></div>
+      <div class="step">Check the interior lights before engine start.<span class="co">PARAGON NIGHT TASK B · 2</span></div>
+      <div class="step">Same starting checklist as the day, <b>plus position lights ON</b>.<span class="co">PARAGON NIGHT TASK B · 3 · AFH 2-16</span></div>
+      <div class="step"><b>Extra caution</b> that the propeller area is clear.<span class="co">PARAGON NIGHT TASK B · 4 · ACS R1</span></div>
+    </div>
+      <div class="draw-box" style="margin-left:24px">
+        <svg class="dw" viewBox="0 0 800 300">
+          <rect x="0" y="0" width="800" height="300" rx="14" fill="#050a14"/>
+          <g transform="translate(400 160) scale(3.6)"><use href="#ac-top" style="color:#2a3a58"/></g>
+          <circle cx="290" cy="165" r="9" fill="#ff4d5e"><animate attributeName="opacity" values=".4;1;.4" dur="2s" repeatCount="indefinite"/></circle>
+          <circle cx="510" cy="165" r="9" fill="#3fe08f"><animate attributeName="opacity" values=".4;1;.4" dur="2s" repeatCount="indefinite"/></circle>
+          <circle cx="400" cy="248" r="8" fill="#f7f4ec"/>
+          <circle cx="290" cy="165" r="22" fill="none" stroke="#f7f4ec" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.05;.12;1" dur="1.4s" repeatCount="indefinite"/></circle>
+          <circle cx="510" cy="165" r="22" fill="none" stroke="#f7f4ec" stroke-width="3" opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.05;.12;1" dur="1.4s" repeatCount="indefinite"/></circle>
+          <text class="lbl" x="40" y="60" style="fill:#ff4d5e">POSITION LIGHTS</text><text class="lbl" x="560" y="60" style="fill:#f7f4ec">STROBES</text>
+          <text class="lbl" x="40" y="280" style="fill:#7f8ba3">illustrative</text>
+        </svg>
+      </div>
+    </div>
+    <div class="col w45">
+      <div class="call pf b"><span class="lbl">Paragon Task D · 3</span>Strobe (anti-collision) lights ON before engine start, even in daytime. At night, position (navigation) lights also ON.</div>
+      <div class="call faa b"><span class="lbl">AIM 4-3-24</span>Supplementary strobe lights should be turned off on the ground when they adversely affect ground personnel or other pilots.</div>
+      <div class="call poh b"><span class="lbl">Note · POH 7-37 warning · Paragon p. 43</span>“Strobe lights should not be used in close proximity to the ground such as during taxi, takeoff or landing.” The checklist still turns them ON before start.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 pp. 43, 100, 191 · AFH p. 2-16 · AIM 4-3-24 (p. 4-3-30) · POH VB-2960 pp. 7-37, 10-2</div>
+  <aside class="notes"><p>The strobe is the start signal to people on the ramp (Paragon, AFH and the POH start checklist all say ON before start). The AIM and POH cautions apply when the flashing would blind someone nearby: use judgment and consider turning them off once running if they bother ground crew or other pilots.</p></aside>
+</section>
+
+<!-- 13 EXTERNAL POWER -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PA · CA · AI K2</span>Starting the engine(s) by use of external power · POH p. 4-11</div>
+  <h2 class="b sm">External power: battery and alternator stay OFF until the cart is unplugged</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 760">
+        <!-- bus -->
+        <rect x="330" y="140" width="70" height="420" rx="8" fill="rgba(255,178,31,.18)" stroke="#ffb21f" stroke-width="3"/>
+        <text class="lbl-lg" x="365" y="360" text-anchor="middle" transform="rotate(-90 365 360)" style="fill:#ffb21f">BUS</text>
+        <!-- GPU -->
+        <rect x="20" y="60" width="200" height="110" rx="10" fill="#111a2b" stroke="#2ad8f0" stroke-width="3"/>
+        <text class="lbl-lg" x="120" y="108" text-anchor="middle" style="fill:#2ad8f0">GPU</text><text class="lbl" x="120" y="142" text-anchor="middle">24–28 VDC</text>
+        <path class="draw" data-d=".4" d="M220 115H330" stroke="#2ad8f0" stroke-width="6" fill="none"/>
+        <text class="lbl b" data-d=".6" x="20" y="40" style="font-size:19px">RECEPTACLE: right side, aft of wing</text>
+        <!-- battery -->
+        <rect x="20" y="300" width="200" height="110" rx="10" fill="#111a2b" stroke="#4a5568" stroke-width="3"/>
+        <text class="lbl-lg" x="120" y="348" text-anchor="middle">BATTERY</text><text class="lbl" x="120" y="382" text-anchor="middle" style="fill:#ff4d5e">MASTER OFF</text>
+        <path d="M220 355H290" stroke="#4a5568" stroke-width="6"/><path d="M290 355L322 330" stroke="#ff4d5e" stroke-width="6"/>
+        <!-- alternator -->
+        <rect x="20" y="520" width="200" height="110" rx="10" fill="#111a2b" stroke="#4a5568" stroke-width="3"/>
+        <text class="lbl-lg" x="120" y="568" text-anchor="middle">ALTERNATOR</text><text class="lbl" x="120" y="602" text-anchor="middle" style="fill:#ff4d5e">ALTR OFF</text>
+        <path d="M220 575H290" stroke="#4a5568" stroke-width="6"/><path d="M290 575L322 550" stroke="#ff4d5e" stroke-width="6"/>
+        <!-- starter -->
+        <path class="draw" data-d="1" d="M400 250H520" stroke="#2ad8f0" stroke-width="6" fill="none"/>
+        <rect x="520" y="200" width="200" height="100" rx="10" fill="#111a2b" stroke="#2ad8f0" stroke-width="3"/>
+        <text class="lbl-lg" x="620" y="244" text-anchor="middle">STARTER</text><text class="lbl" x="620" y="278" text-anchor="middle">ENGINE START</text>
+        <!-- current flow -->
+        <path d="M220 115H365V250H520" stroke="#3fe08f" stroke-width="4" fill="none" stroke-dasharray="10 22"><animate attributeName="stroke-dashoffset" values="64;0" dur=".6s" repeatCount="indefinite"/></path>
+        <!-- prop -->
+        <g transform="translate(620 470)"><circle r="110" fill="none" stroke="rgba(255,77,94,.5)" stroke-width="3" stroke-dasharray="8 8"/>
+          <g><line x1="-100" x2="100" stroke="#f7f4ec" stroke-width="10" stroke-linecap="round"/><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur=".5s" begin="1.6s" repeatCount="indefinite"/></g>
+          <circle r="12" fill="#ffb21f"/></g>
+        <text class="lbl b" data-d="1.8" x="620" y="620" text-anchor="middle" style="fill:#ff4d5e">PROPELLER TURNING</text>
+        <text class="lbl b" data-d="2" x="620" y="650" text-anchor="middle" style="fill:#ff4d5e">while the cart is still plugged in</text>
+        <text class="lbl b" data-d="2.2" x="20" y="720" style="fill:#7f8ba3">Simplified diagram, not the P100i wiring schematic</text>
+      </svg>
+    </div>
+    <div class="proc col">
+      <div class="step"><b>Battery master OFF · ALTR OFF</b> · L/R mags ON · all electrical equipment OFF.</div>
+      <div class="step"><b>External power APPLY.</b> Then the normal cold-start setup: throttle ½ in., fuel pump ON, strobes ON, prime 3–5 s, cut-off.</div>
+      <div class="step">Propeller <b>CLEAR</b> · ENGINE START press · mixture ADVANCE when it starts · throttle adjust · <b>oil pressure CHECK</b>.</div>
+      <div class="step"><b>Battery master ON</b> · throttle <b class="am">LOWEST POSSIBLE RPM</b> · external power <b>DISCONNECT</b>.</div>
+      <div class="step"><b>ALTR ON</b>, check ammeter. <span class="rd">Do not attempt flight if there is no indication of alternator output.</span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §4.5d p. 4-11, §7.35 p. 7-46 · Paragon P100i V1.6 p. 34 · PHAK pp. 7-18, 7-30 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>PHAK p. 7-30: some aircraft have receptacles for a ground power unit, very useful in cold weather; follow the manufacturer's recommendations for engine starting using a GPU. In the P100i that is the POH checklist above, 24–28 VDC, receptacle on the right side of the fuselage aft of the wing.</p><p>CFI R2 (use of external power unit): the dangerous moment is the disconnect, with the engine running. That is why the POH brings the throttle to the lowest possible rpm first. Brief the ground person: approach only from the rear of the propeller, never from the front or the side (AFH 2-17 rule for chocks). Then confirm alternator output before taxi.</p></aside>
+</section>
+
+<!-- 14 EXTERNAL POWER RISKS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">AI.V.C.R2</span>Use of external power unit</div>
+  <h2 class="b">A GPU start fixes a weak battery, it does not fix a dead one</h2>
+  <div class="row">
+    <div class="col">
+      <div class="el b"><span class="c cr">Hazard</span><span class="x"><b>Ground person near a running engine</b><span class="why">Mitigate: lowest possible rpm before disconnect (POH); approach only from the rear of the propeller (AFH 2-17 chock rule); agreed hand signals (AFH Figure 2-13).</span></span></div>
+      <div class="el b"><span class="c cr">Hazard</span><span class="x"><b>Wrong voltage or wrong order</b><span class="why">Mitigate: 24–28 VDC only (POH 7.35); battery master and ALTR OFF and all electrical equipment OFF before power is applied.</span></span></div>
+      <div class="el b"><span class="c cr">Hazard</span><span class="x"><b>Flying on a battery that could not start the engine</b><span class="why">Mitigate: ALTR ON and check ammeter; no flight without alternator output (POH). Charging the battery from an external source: remove it from the airplane first (POH 7.21).</span></span></div>
+    </div>
+    <figure class="fig b w45"><div class="im"><img src="img/afh-2-13.webp" alt="FAA illustration of standard ramp hand signals: stop, come ahead, emergency stop, cut engines, start engines, pull chocks, insert chocks, slow down"></div>
+      <figcaption><b>Figure 2-13.</b> Standard hand signals used to assist pilots in managing a safe departure from the ramp to the taxiway or runway (excerpt). AFH p. 2-15</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 pp. 4-8, 4-11, 7-33, 7-46 · AFH pp. 2-15, 2-17 · CFI ACS FAA-S-ACS-25 AI.V.C.R2</div>
+  <aside class="notes"><p>Identify, assess, mitigate. If ground power was needed because the battery could not crank the engine, the alternator now has to carry the whole load and recharge the battery. The POH says do not fly without alternator output.</p><p>AFH 2-15: whichever set of signals is used, what matters is that everyone on that ramp agrees on them.</p></aside>
+</section>
+
+<!-- 15 STARTER LIMITS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · AI R3</span>PA: Limitations associated with starting · CA/AI: Engine limitations as they relate to starting</div>
+  <h2 class="b">10 seconds of cranking, then 2 minutes of rest</h2>
+  <div class="row">
+    <div class="draw-box w60">
+      <svg class="dw" viewBox="20 150 1020 360">
+        <line x1="40" y1="300" x2="1020" y2="300" stroke="#2a3a58" stroke-width="2"/>
+        <g class="lbl" style="font-size:19px"><text x="40" y="340">0</text><text x="190" y="340">2:10</text><text x="340" y="340">4:20</text><text x="490" y="340">6:30</text><text x="640" y="340">8:40</text><text x="800" y="340">+30 min</text></g>
+        <g>
+          <rect class="b" data-d=".2" x="40" y="200" width="20" height="100" fill="#2ad8f0"/><rect class="b" data-d=".35" x="60" y="260" width="130" height="40" fill="rgba(63,224,143,.25)"/>
+          <rect class="b" data-d=".5" x="190" y="200" width="20" height="100" fill="#2ad8f0"/><rect class="b" data-d=".65" x="210" y="260" width="130" height="40" fill="rgba(63,224,143,.25)"/>
+          <rect class="b" data-d=".8" x="340" y="200" width="20" height="100" fill="#2ad8f0"/><rect class="b" data-d=".95" x="360" y="260" width="130" height="40" fill="rgba(63,224,143,.25)"/>
+          <rect class="b" data-d="1.1" x="490" y="200" width="20" height="100" fill="#2ad8f0"/><rect class="b" data-d="1.25" x="510" y="260" width="130" height="40" fill="rgba(63,224,143,.25)"/>
+          <rect class="b" data-d="1.4" x="640" y="200" width="20" height="100" fill="#ffb21f"/>
+          <rect class="b" data-d="1.8" x="660" y="260" width="360" height="40" fill="rgba(255,77,94,.22)"/>
+        </g>
+        <g class="lbl b" data-d="2"><text x="40" y="180" style="fill:#2ad8f0">1</text><text x="190" y="180" style="fill:#2ad8f0">2</text><text x="340" y="180" style="fill:#2ad8f0">3</text><text x="490" y="180" style="fill:#2ad8f0">4</text><text x="640" y="180" style="fill:#ffb21f">5 · last</text></g>
+        <text class="lbl b" data-d="2.1" x="700" y="245" style="fill:#ff4d5e">starter cools 30 min</text>
+        <g class="b" data-d="2.3"><rect x="40" y="400" width="26" height="26" fill="#2ad8f0"/><text class="lbl" x="78" y="421">crank ≤ 10 s</text>
+          <rect x="300" y="400" width="26" height="26" fill="rgba(63,224,143,.4)"/><text class="lbl" x="338" y="421">2 min rest</text>
+          <rect x="540" y="400" width="26" height="26" fill="rgba(255,77,94,.4)"/><text class="lbl" x="578" y="421">after 5th failed start</text></g>
+        <text class="lbl b" data-d="2.5" x="40" y="490" style="fill:#7f8ba3">Not to scale</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 4.5b note</span>“If engine does not start within 10 seconds, prime and repeat starting procedure.” Cranking limited to <b class="wh">10 s</b> with a <b class="wh">2 min rest</b>; <b class="wh">maximum 5 start periods</b>; then let the starter <b class="wh">cool 30 min</b>.</div>
+      <div class="call faa b"><span class="lbl">AFH 2-16 · general</span>Starters are not designed for continuous duty. Avoid continuous operation longer than 30 s without a 30 s–1 min cool down; “some AFM/POH specify longer cool down routines.” The P100i does.</div>
+      <div class="call err b"><span class="lbl">Warning sign</span>The smell of burning insulation may mean the cranking time has been exceeded. After repeated failures, get a qualified person to find the cause.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §4.5b p. 4-8 · AFH p. 2-16 · times on the timeline calculated: 10 s + 2 min = 2:10 per cycle</div>
+  <aside class="notes"><p>Math: each cycle is 10 s cranking + 120 s rest = 130 s. Four cycles = 8 min 40 s, then the fifth crank. If that fails, 30 minutes of cooling.</p><p>When the AFH general guidance and the POH differ, the POH governs for the airplane. The CFI risk element R3 “limitations during starting” is exactly this: overheating the starter on a hard start.</p></aside>
+</section>
+
+<!-- 16 OIL PRESSURE LIMITS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · AI R3</span>Engine limitations after start</div>
+  <h2 class="b">Oil pressure into the markings within 30 seconds, or shut it down</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="-300 -290 600 600">
+        <circle r="250" fill="#111a2b" stroke="#2a3a58" stroke-width="6"/>
+        <path d="M-152 152A215 215 0 0 1 -210.9 -41.9" stroke="#2a3a58" stroke-width="26" fill="none"/>
+        <path class="draw" data-d=".2" d="M-210.9 -41.9A215 215 0 0 1 -41.9 -210.9" stroke="#ffb21f" stroke-width="26" fill="none"/>
+        <path class="draw" data-d=".6" d="M-41.9 -210.9A215 215 0 0 1 210.9 -41.9" stroke="#3fe08f" stroke-width="26" fill="none"/>
+        <path class="draw" data-d="1" d="M210.9 -41.9A215 215 0 0 1 178.8 119.4" stroke="#ffb21f" stroke-width="26" fill="none"/>
+        <line x1="-186.3" y1="-37.1" x2="-240.3" y2="-47.8" stroke="#ff4d5e" stroke-width="9"/>
+        <line x1="158" y1="105.6" x2="203.7" y2="136.1" stroke="#ff4d5e" stroke-width="9"/>
+        <g class="lbl" style="font-size:24px"><text x="-150" y="-24">25</text><text x="-30" y="-145" text-anchor="middle">55</text><text x="150" y="-24" text-anchor="end">95</text><text x="128" y="92" text-anchor="end">115</text></g>
+        <text class="lbl" x="0" y="80" text-anchor="middle">OIL PSI</text>
+        <line x1="0" y1="0" x2="0" y2="-185" stroke="#f7f4ec" stroke-width="7" stroke-linecap="round" transform="rotate(-135)"><animateTransform attributeName="transform" type="rotate" values="-135;-135;10;22.5;22.5" keyTimes="0;.15;.45;.6;1" dur="6s" repeatCount="indefinite"/></line>
+        <circle r="16" fill="#ffb21f"/>
+        <text class="lbl-lg" x="0" y="175" text-anchor="middle" style="fill:#3fe08f">≤ 30 s</text>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>P100i oil pressure</th><th>PSI</th></tr>
+        <tr><td class="k">Red line minimum</td><td class="n">25</td></tr>
+        <tr><td class="k">Yellow · caution (idle)</td><td class="n">25–55</td></tr>
+        <tr><td class="k">Green · normal</td><td class="n">55–95</td></tr>
+        <tr><td class="k">Yellow · ground warm-up</td><td class="n">95–115</td></tr>
+        <tr><td class="k">Red line maximum</td><td class="n">115</td></tr>
+      </table>
+      <div class="call poh b"><span class="lbl">POH 4.5b caution</span>“If a positive oil pressure is not indicated within 30 seconds following an engine start, stop the engine and determine the trouble.” Warm-up: <b class="wh">800–1,200 RPM</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.7 p. 2-3, §2.9 p. 2-4, §4.5b p. 4-8, §4.5e p. 4-12 · AFH p. 2-16 · gauge drawn by Savary Lesson Plans (illustrative, not the G3X display)</div>
+  <aside class="notes"><p>Other P100i limits to know: max oil temperature 245°F, CHT red line 500°F, max 2,700 RPM. The G3X shows OIL PRESS as a CAS message when oil pressure is below 25 PSI or above 115 PSI (POH 3-2).</p><p>POH 4.5e: avoid prolonged idling at low RPM, which may foul the spark plugs. AFH: in general about 1,000 rpm after start. Both fit inside 800–1,200.</p><p>Gauge arcs are plotted at 2.25° per PSI from 0 to 120 PSI.</p></aside>
+</section>
+
+<!-- 17 START ENGAGE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag rd">K3 · K4</span>Starter stays engaged</div>
+  <h2 class="b">START ENGAGE still on after release: throttle back, pull the breaker, shut down</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">AFH 2-16</span>Although quite rare, the starter may remain engaged after start. It shows as a <b>continuous, very high current draw</b> on the ammeter; some airplanes have a starter-engaged warning light. Shut the engine down immediately.</div>
+      <div class="call poh b"><span class="lbl">POH 4.5b warning</span>“If the START ENGAGE CAS message remains illuminated after the ENGINE START button is released and the engine is running, stop the engine and determine the cause.”</div>
+      <div class="draw-box">
+        <svg class="dw" viewBox="0 0 760 300">
+          <line x1="60" y1="250" x2="740" y2="250" stroke="#2a3a58" stroke-width="2"/><text class="lbl" x="0" y="40">AMPS</text>
+          <text class="lbl" x="600" y="290">TIME</text>
+          <line x1="200" y1="40" x2="200" y2="250" stroke="#2a3a58" stroke-width="2" stroke-dasharray="6 6"/><text class="lbl" x="150" y="290" style="font-size:18px">START released</text>
+          <path class="draw" data-d=".3" data-dur="1.6" d="M60 250V70H200C220 70 230 200 260 205H740" stroke="#3fe08f" stroke-width="5" fill="none"/>
+          <text class="lbl b" data-d="1.6" x="500" y="195" style="fill:#3fe08f">normal: drops, charges</text>
+          <path class="draw" data-d="2" data-dur="1.6" d="M200 70H740" stroke="#ff4d5e" stroke-width="5" fill="none" stroke-dasharray="14 8" data-keepdash/>
+          <text class="lbl b" data-d="3.2" x="440" y="58" style="fill:#ff4d5e">stuck starter: stays high</text>
+        </svg>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card b" style="border-color:#ff4d5e"><h3 class="rd">POH 3.5g · Starter Engaged</h3>
+        <p class="mono" style="font-size:22px;color:#eef2f8">Indication: single chime, <b class="rd">START ENGAGE</b> red warning CAS</p>
+        <div class="proc" style="margin-top:14px">
+          <div class="step"><b>THROTTLE</b> — REDUCE</div>
+          <div class="step"><b>ENGINE START circuit breaker</b> (Row 1, Col. 11) — PULL</div>
+          <div class="step"><b>ENGINE</b> — SHUTDOWN (on the ground)</div>
+        </div></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 2-16 · POH VB-2960 §4.5b p. 4-8, §3.5g p. 3-48, CAS table p. 3-2</div>
+  <aside class="notes"><p>Why it matters: the starter is not built for continuous duty and is now being driven by the engine. The ammeter / CAS check right after start is part of the oil pressure look: oil pressure, START ENGAGE out, alternator output.</p></aside>
+</section>
+
+<!-- 18 ABORTED START -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag rd">PA.II.C.K4</span>Conditions leading to and procedures for an aborted start</div>
+  <h2 class="b sm">Five signs that end the start, and what to do for each</h2>
+  <table class="t b">
+    <tr><th>Condition</th><th>Procedure</th><th>Source</th></tr>
+    <tr><td class="k">No start within 10 s of cranking</td><td>Release the starter. Prime and repeat; respect 10 s / 2 min / 5 attempts, then 30 min cooling. Flooding suspected: use the Flooded checklist.</td><td class="mono">POH 4-8, 4-10</td></tr>
+    <tr><td class="k">No positive oil pressure in 30 s</td><td>Stop the engine (mixture idle cut-off) and determine the trouble. Paragon: 30 s summer, 60 s winter.</td><td class="mono">POH 4-8 · Paragon 100</td></tr>
+    <tr><td class="k">START ENGAGE stays on</td><td>Throttle reduce · ENGINE START breaker pull · engine shutdown.</td><td class="mono">POH 3-48</td></tr>
+    <tr><td class="k">Fire during start</td><td>Keep cranking · mixture cut-off · throttle open · pump off · fuel selector off · abandon if fire continues.</td><td class="mono">POH 3-11</td></tr>
+    <tr><td class="k">Abnormal sounds, vibration, smells or smoke</td><td>Shut down and investigate.</td><td class="mono">AFH 2-16</td></tr>
+  </table>
+  <div class="call warn b" style="margin-top:18px"><span class="lbl">And then</span>No alternator output after start: <b>do not attempt flight</b> (POH 4-8). After repeated unsuccessful starts, seek advice from a qualified person (AFH 2-16).</div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 pp. 3-11, 3-48, 4-8, 4-10 · AFH p. 2-16 · Paragon P100i V1.6 p. 100 (Task D step 4)</div>
+  <aside class="notes"><p>The shutdown itself in the P100i is the normal one: mixture to idle cut-off. Then magnetos and master off per the shutdown checklist.</p><p>The conditions that end a start: no start in 10 seconds, no oil pressure in 30, START ENGAGE stays on, fire, anything that sounds, feels or smells wrong.</p></aside>
+</section>
+
+<!-- 19 ENGINE FIRE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag rd">K4</span>POH 3.5a · Engine fire during start</div>
+  <h2 class="b">Overpriming starts most fires: keep cranking to pull it inside</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="30 70 640 560">
+        <!-- engine block side -->
+        <rect x="260" y="180" width="320" height="220" rx="24" fill="#16233a" stroke="#2a3a58" stroke-width="4"/>
+        <text class="lbl-lg" x="420" y="300" text-anchor="middle">ENGINE</text>
+        <rect x="580" y="250" width="40" height="80" fill="#2a3a58"/><line x1="620" y1="140" x2="620" y2="440" stroke="#f7f4ec" stroke-width="10" stroke-linecap="round"/>
+        <!-- intake below -->
+        <path d="M330 400V500H200" stroke="#4a5568" stroke-width="22" fill="none"/>
+        <text class="lbl" x="60" y="550">INDUCTION</text>
+        <!-- fire -->
+        <g transform="translate(170 500)">
+          <path d="M0 0C-40 -30 -20 -80 0 -110C10 -70 50 -60 30 -10C50 -40 60 -10 40 10Z" fill="#ff4d5e"><animate attributeName="opacity" values="1;1;.2;0;0" keyTimes="0;.4;.7;.8;1" dur="5s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="scale" values="1;1.15;1;.4;.4" keyTimes="0;.2;.4;.8;1" dur="5s" repeatCount="indefinite"/></path>
+          <path d="M5 -10C-15 -30 -5 -60 5 -75C10 -50 30 -40 20 -10Z" fill="#ffb21f"><animate attributeName="opacity" values="1;1;.2;0;0" keyTimes="0;.4;.7;.8;1" dur="5s" repeatCount="indefinite"/></path>
+        </g>
+        <!-- arrow drawn in -->
+        <path d="M200 470H300V410" stroke="#3fe08f" stroke-width="5" fill="none" marker-end="url(#arw-gr)" stroke-dasharray="14 10"><animate attributeName="stroke-dashoffset" values="48;0" dur=".7s" repeatCount="indefinite"/></path>
+        <text class="lbl b" data-d=".6" x="320" y="470" style="fill:#3fe08f">cranking draws it in</text>
+        <g class="b" data-d="1"><text class="lbl" x="260" y="130" style="fill:#ffb21f">MIXTURE → IDLE CUT-OFF</text><text class="lbl" x="260" y="100" style="fill:#ffb21f">THROTTLE → OPEN</text></g>
+        <text class="lbl b" data-d="1.4" x="40" y="610" style="fill:#7f8ba3">Simplified drawing</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card b" style="border-color:#ff4d5e"><h3 class="rd">Engine Fire During Start</h3>
+        <div class="proc">
+          <div class="step"><b>ENGINE START switch</b> — CONTINUE to CRANK ENGINE</div>
+          <div class="step"><b>MIXTURE</b> — IDLE CUT-OFF</div>
+          <div class="step"><b>THROTTLE</b> — OPEN</div>
+          <div class="step"><b>FUEL PUMP</b> — OFF · <b>FUEL selector</b> — OFF</div>
+          <div class="step"><b class="rd">Abandon aircraft if fire continues.</b></div>
+        </div></div>
+      <div class="call poh b"><span class="lbl">POH amplified</span>If the engine has already started, keep it running to pull the fire in. If fire continues more than a few seconds: fuel selector OFF, mixture cut-off, abandon the aircraft.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PA-28-181 POH VB-2960 §3.5a p. 3-11 · PHAK p. 7-25 (avoid overpriming) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>POH: “Engine fires during start are usually the result of overpriming.” In the P100i, priming is done with the mixture for 3–5 seconds. Count it. On a hot engine there is no prime at all.</p><p>This is a memory item to teach and rehearse on the ground: crank, cut-off, open, pump off, selector off, get out.</p></aside>
+</section>
+
+<!-- 20 SECTION PROPELLER -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag am">Risk R1</span>Propeller safety</div>
+  <h2 class="b" style="font-size:100px">Treat every propeller<br>as if it will start</h2>
+</section>
+
+<!-- 21 LIVE MAGNETO -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">R1</span>Why the propeller is never “safe”</div>
+  <h2 class="b">A magneto needs no battery: one broken wire makes the propeller live</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="40 120 760 520">
+        <rect x="60" y="200" width="200" height="160" rx="16" fill="#111a2b" stroke="#2ad8f0" stroke-width="3"/>
+        <text class="lbl-lg" x="160" y="276" text-anchor="middle">MAGNETO</text><text class="lbl" x="160" y="312" text-anchor="middle">self-powered</text>
+        <path class="draw" d="M260 240H400" stroke="#f7f4ec" stroke-width="5" fill="none"/>
+        <path class="draw" data-d=".5" d="M440 240H580" stroke="#f7f4ec" stroke-width="5" fill="none"/>
+        <g class="b" data-d=".8"><path d="M400 240l12 -16l10 30l10 -24l8 10" stroke="#ff4d5e" stroke-width="5" fill="none"/>
+          <text class="lbl" x="300" y="170" style="fill:#ff4d5e">BROKEN GROUND WIRE</text></g>
+        <rect x="580" y="200" width="200" height="90" rx="12" fill="#111a2b" stroke="#4a5568" stroke-width="3"/>
+        <text class="lbl-lg" x="680" y="240" text-anchor="middle">MAG SWITCH</text><text class="lbl" x="680" y="272" text-anchor="middle" style="fill:#3fe08f">“OFF”</text>
+        <path class="draw" data-d="1" d="M160 360V470H300" stroke="#ffb21f" stroke-width="5" fill="none"/>
+        <g transform="translate(330 470)"><circle r="26" fill="#111a2b" stroke="#ffb21f" stroke-width="3"/>
+          <path d="M-10 -8l10 6l-6 4l12 8" stroke="#ffb21f" stroke-width="4" fill="none"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.1;.2;1" dur="1.4s" repeatCount="indefinite"/></path></g>
+        <text class="lbl" x="250" y="540">SPARK PLUGS</text><text class="lbl" x="250" y="568">STILL FIRE</text>
+        <g transform="translate(660 470)"><circle r="100" fill="none" stroke="rgba(255,77,94,.5)" stroke-width="3" stroke-dasharray="8 8"/><g><line x1="-90" x2="90" stroke="#f7f4ec" stroke-width="10" stroke-linecap="round"/>
+          <animateTransform attributeName="transform" type="rotate" values="0;0;40;0;0" keyTimes="0;.6;.75;.9;1" dur="4s" repeatCount="indefinite"/></g><circle r="10" fill="#ffb21f"/></g>
+        <text class="lbl b" data-d="1.4" x="660" y="625" text-anchor="middle" style="fill:#ff4d5e">moving the propeller can start it</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 2-16</span>“While touching a propeller, always assume that the ignition is on.” Magneto switches turn ignition off by <b>short-circuiting</b> the current; a faulty switch can be “off” and still allow the engine to start.</div>
+      <div class="call faa b"><span class="lbl">PHAK 7-16</span>Even with the battery and master OFF, the engine can fire if the ignition is left ON and the propeller is moved. If the ground wire is broken, it can start with the switch OFF; the only way to stop it is <b>mixture to idle cut-off</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 2-16 · PHAK FAA-H-8083-25C p. 7-16 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>This is the root of R1 propeller safety: never stand in, reach through, or let a passenger walk through the propeller arc, whether the engine is running or not.</p><p>Preflight habit: the P100i walk-around takes you past the propeller; handle it as if it were live.</p></aside>
+</section>
+
+<!-- 22 CLEAR THE AREA -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">R1 · S1</span>Before the starter</div>
+  <h2 class="b">Look all around, check behind, call “CLEAR,” wait for an answer</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 640">
+        <rect x="0" y="0" width="820" height="640" fill="rgba(255,255,255,.015)"/>
+        <!-- airplane -->
+        <g transform="translate(410 330) scale(5)"><use href="#ac-top" class="acft"/></g>
+        <circle cx="410" cy="170" r="60" fill="none" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="8 8"/>
+        <!-- scan sweep -->
+        <g transform="translate(410 300)">
+          <path d="M0 0L0 -300A300 300 0 0 1 150 -260Z" fill="rgba(63,224,143,.16)"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/></path>
+        </g>
+        <!-- blast behind -->
+        <path d="M370 470L250 630H570L450 470Z" fill="rgba(255,77,94,.08)" stroke="#ff4d5e" stroke-width="2" stroke-dasharray="10 8"/>
+        <text class="lbl" x="410" y="615" text-anchor="middle" style="fill:#ff4d5e">BEHIND: BLAST · DEBRIS</text>
+        <!-- person, cart -->
+        <g class="b" data-d=".6"><circle cx="140" cy="140" r="16" fill="#ffb21f"/><rect x="128" y="160" width="24" height="40" rx="6" fill="#ffb21f"/><text class="lbl" x="60" y="240">PERSON</text></g>
+        <g class="b" data-d=".9"><rect x="620" y="100" width="120" height="60" rx="8" fill="#2a3a58"/><text class="lbl" x="620" y="190">CART / FUEL TRUCK</text></g>
+        <g class="b" data-d="1.2"><rect x="640" y="430" width="90" height="70" rx="6" fill="#2a3a58"/><text class="lbl" x="600" y="530">BAGS · CHOCKS</text></g>
+        <text class="lbl-lg b" data-d="1.6" x="30" y="420" style="fill:#3fe08f">“CLEAR!”</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 2-16</span>Make sure the ramp is clear of persons, equipment, and other hazards; <b>check what is behind</b>; strobes ON; call <b>“CLEAR”</b> out of the side window and <b>wait for a response</b>.</div>
+      <div class="call pf b"><span class="lbl">Paragon Task D · 2</span>Look in all directions: nothing is or will be near the propeller, including persons and aircraft that could be struck by propeller blast or debris picked up from the ground.</div>
+      <div class="call faa b"><span class="lbl">AFH 2-16 · at the moment of start</span>Brakes held and <b>one hand on the throttle</b>, so the airplane cannot lunge forward.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 2-16 · Paragon P100i V1.6 p. 100, Task D steps 2–3 · PHAK p. 7-18 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>PHAK 7-18 adds: wheels chocked and brakes set to prevent unintentional movement, and position the airplane where the propeller will not stir up gravel or dust.</p><p>“Wait for a response” is the part students skip. Teach it as a two-way call: shout, pause, look again, then start.</p></aside>
+</section>
+
+<!-- 23 HAND PROPPING -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">R1</span>Hand propping</div>
+  <h2 class="b">Hand propping the P100i: not recommended, and only by experienced people</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 10.3(j)</span>Hand starting is <b>not recommended</b>. If required, only experienced personnel; <b>left magneto ON, right magneto OFF</b> during the start to reduce “kick back”; right magneto ON after the engine starts.</div>
+      <div class="call faa b"><span class="lbl">AFH 2-16</span>“Today, most airplanes are equipped with electric starters, and the starter should be working if the airplane is airworthy. If not, a certificated Aviation Maintenance Technician should be called to make a repair.”</div>
+      <div class="draw-box">
+        <svg class="dw" viewBox="60 40 620 290">
+          <line x1="20" y1="310" x2="740" y2="310" stroke="#2a4a33" stroke-width="3"/>
+          <circle cx="220" cy="150" r="14" fill="#ffb21f"/>
+          <g><line x1="220" y1="150" x2="220" y2="20" stroke="#f7f4ec" stroke-width="12" stroke-linecap="round" transform="rotate(80 220 150)"><animateTransform attributeName="transform" type="rotate" values="80 220 150;80 220 150;170 220 150;170 220 150" keyTimes="0;.3;.45;1" dur="4s" repeatCount="indefinite"/></line></g>
+          <text class="lbl" x="40" y="60" style="fill:#7f8ba3">blade slightly above horizontal</text>
+          <g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 0;90 0;90 0" keyTimes="0;.3;.45;.7;1" dur="4s" repeatCount="indefinite"/>
+            <circle cx="420" cy="150" r="20" fill="#2ad8f0"/><rect x="405" y="175" width="30" height="80" rx="10" fill="#2ad8f0"/><line x1="420" y1="260" x2="405" y2="305" stroke="#2ad8f0" stroke-width="10"/><line x1="420" y1="260" x2="440" y2="305" stroke="#2ad8f0" stroke-width="10"/>
+            <line x1="410" y1="195" x2="350" y2="170" stroke="#2ad8f0" stroke-width="9" stroke-linecap="round"/></g>
+          <text class="lbl b" data-d=".6" x="470" y="110" style="fill:#3fe08f">palms push down, step back</text>
+        </svg>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card b"><h3>AFH technique, two trained people</h3>
+        <ul class="b" style="font-size:25px;gap:10px">
+          <li>Firm footing, no gravel, wet grass, oil, ice or snow.</li>
+          <li>Stand slightly less than an arm's length; push down with the <b>palms</b>, step back.</li>
+          <li>Calls: “FUEL ON, SWITCH OFF, THROTTLE CLOSED, BRAKES SET” then “BRAKES AND CONTACT.”</li>
+          <li>Never reposition the blade until the switch is verified OFF.</li>
+          <li>Remove chocks only with the throttle at idle, approaching <b>from the rear of the propeller</b>.</li>
+        </ul></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §10.3(j) p. 10-2 · AFH FAA-H-8083-3C pp. 2-16, 2-17</div>
+  <aside class="notes"><p>AFH 2-17: “The words CONTACT (magnetos ON) and SWITCH OFF (magnetos OFF) are used because they are significantly different from each other.” Excessive throttle after the engine fires is the principal cause of backfiring during starting.</p><p>For a Paragon P100i with an inoperative starter, the answer is maintenance, not hand propping.</p></aside>
+</section>
+
+<!-- 24 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">05</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6 · Task D</span>Standard procedure</div>
+  <h2 class="b" style="font-size:100px">Starting the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 25 POSITION -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag gr">S1</span>Position the airplane</div>
+  <h2 class="b sm">Point the blast at nothing, face the wind, keep people out of the arc</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 660">
+        <!-- hangar -->
+        <rect x="20" y="20" width="300" height="150" fill="#16233a" stroke="#2a3a58" stroke-width="3"/><text class="lbl" x="110" y="102">HANGAR</text>
+        <!-- parked aircraft -->
+        <g transform="translate(780 120) rotate(180) scale(2.2)"><use href="#ac-top" style="color:#4a5568"/></g><text class="lbl" x="700" y="220">PARKED AIRPLANE</text>
+        <!-- gravel -->
+        <g fill="#4a5568"><circle cx="120" cy="560" r="4"/><circle cx="150" cy="580" r="3"/><circle cx="100" cy="600" r="5"/><circle cx="170" cy="610" r="4"/><circle cx="135" cy="625" r="3"/></g>
+        <text class="lbl" x="40" y="650">GRAVEL / DEBRIS</text>
+        <!-- wind -->
+        <g class="b" data-d=".3"><path d="M900 420H760" stroke="#2ad8f0" stroke-width="6" marker-end="url(#arw-cy)"/><path d="M900 470H760" stroke="#2ad8f0" stroke-width="6" marker-end="url(#arw-cy)"/><text class="lbl" x="780" y="520" style="fill:#2ad8f0">WIND</text></g>
+        <!-- taxi in path -->
+        <path id="pos" class="ghost" d="M420 650C420 560 470 470 560 445"/>
+        <use href="#ac-top" class="fly acft" data-path="#pos" data-dur="3.5" data-d=".5" data-scale="2.4"/>
+        <!-- blast cone, appears -->
+        <path class="b" data-d="4" d="M500 440L300 330L300 560Z" fill="rgba(255,77,94,.09)" stroke="#ff4d5e" stroke-width="2" stroke-dasharray="10 8"/>
+        <text class="lbl b" data-d="4.2" x="260" y="300" style="fill:#ff4d5e">BLAST: open ramp</text>
+        <circle class="b" data-d="4.2" cx="620" cy="445" r="44" fill="none" stroke="#ffb21f" stroke-width="3" stroke-dasharray="6 6"/>
+        <text class="lbl b" data-d="4.4" x="590" y="390" style="fill:#ffb21f">ARC</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="el b"><span class="c cs">Structures</span><span class="x"><b>Blast away from hangars and open doors</b><span class="why">A propeller can accelerate objects to substantial velocities (AFH 2-16).</span></span></div>
+      <div class="el b"><span class="c cs">Aircraft</span><span class="x"><b>Not behind or into other airplanes</b><span class="why">Avoid other airplanes' blast striking yours; powerful aircraft can make a light airplane uncontrollable (AFH 2-15, 2-23).</span></span></div>
+      <div class="el b"><span class="c cs">Wind</span><span class="x"><b>Headed into the wind when possible</b><span class="why">Best engine cooling during ground running (AFH 2-17); parking headed into the wind (AFH 2-23).</span></span></div>
+      <div class="el b"><span class="c cs">Persons</span><span class="x"><b>Nobody near the arc, nothing loose behind</b><span class="why">Ramp clear of persons and equipment, debris not blown into people or property (AFH 2-16); surface free of gravel and dust (PHAK 7-18).</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>ACS PA.II.C.S1 · AFH pp. 2-15, 2-16, 2-17, 2-23 · PHAK p. 7-18 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>S1 lists four things: structures, other aircraft, wind, and the safety of nearby persons and property. Use them as a spoken check before the start: “Blast clear of the hangar, nobody behind, nose into the wind, ramp clear.”</p><p>On a tie-down line you often cannot choose the heading. Then the look behind and the “CLEAR” call carry more weight.</p></aside>
+</section>
+
+<!-- 26 BEFORE STARTING -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag gr">S2</span>POH 4.5c · Before Starting Engine</div>
+  <h2 class="b sm">Before starting: set up the cockpit, then everything electrical OFF</h2>
+  <div class="row">
+    <div class="col w50">
+      <table class="t b" style="font-size:23px">
+        <tr><th>Item</th><th>Action</th></tr>
+        <tr><td class="k">Flaps</td><td>RETRACT</td></tr>
+        <tr><td class="k">Door</td><td>CLOSED and SECURE</td></tr>
+        <tr><td class="k">Seats</td><td>ADJUSTED and LOCKED</td></tr>
+        <tr><td class="k">Belts and harness</td><td>FASTEN / ADJUST · inertia reel</td></tr>
+        <tr><td class="k">Fuel selector</td><td>DESIRED TANK</td></tr>
+        <tr><td class="k">Park brake</td><td>SET</td></tr>
+        <tr><td class="k">Circuit breakers</td><td>CHECK IN</td></tr>
+        <tr><td class="k">Alt. air · alternate static</td><td>CLOSE · OFF</td></tr>
+        <tr><td class="k">Electrical switches · master</td><td>ALL OFF · OFF</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 10.3(e)</span>Before starting, check non-required items (lights, vent fan, pitot heat) OFF “so as not to create an overloaded condition when the starter is engaged.”</div>
+      <div class="call pf b"><span class="lbl">Paragon Task D · 1</span>“Engine Starting is accomplished using the appropriate aircraft checklist.”</div>
+      <div class="call faa b"><span class="lbl">AFH 1-15</span>Checklists need not be “do lists”: the actions can be done, then the checklist used to verify, with emphasis on the “check.” They are of no value if the pilot is not committed to using them.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PA-28-181 POH VB-2960 §4.5c p. 4-9, §10.3(e) p. 10-1 · Paragon P100i V1.6 p. 100 · AFH p. 1-15</div>
+  <aside class="notes"><p>Passenger briefing (including propeller blade avoidance) belongs to Flight Deck Management, PA.II.B.S2, and is done before this checklist.</p><p>Paragon flight planning budgets 1.4 gallons for start, taxi and run-up (p. 97).</p></aside>
+</section>
+
+<!-- 27 START -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag gr">S2 · Paragon 1–4</span>POH Normal Start · Cold Engine</div>
+  <h2 class="b sm">Set up, prime, clear, crank with brakes held, check oil pressure</h2>
+  <div class="row">
+    <div class="proc tight col" style="gap:0">
+      <div class="step"><b>Throttle ½ in.</b> · master ON · ALTR ON · L/R mags ON.<span class="co">POH 4.5d</span></div>
+      <div class="step"><b>Fuel pump ON</b> · <b>strobe lights ON</b> (position lights at night).<span class="co">PARAGON STEP 3</span></div>
+      <div class="step"><b>Mixture: prime 3–5 s</b>, then idle cut-off · PFD annunciations.<span class="co">POH 4.5d · ACS K1</span></div>
+      <div class="step">Look all around, <b>“CLEAR!”</b>, wait · brakes held, hand on throttle.<span class="co">PARAGON STEP 2 · AFH 2-16 · ACS R1</span></div>
+      <div class="step"><b>ENGINE START</b> (≤ 10 s) · mixture ADVANCE · throttle ADJUST.<span class="co">POH 4.5b · ACS K3</span></div>
+      <div class="step"><b>Oil pressure</b> positive in 30 s (60 s winter) or shut down.<span class="co">PARAGON STEP 4 · ACS K4</span></div>
+    </div>
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 640 700">
+        <!-- simplified engine page strip -->
+        <rect x="40" y="30" width="560" height="640" rx="18" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <text class="lbl" x="70" y="80" style="fill:#7f8ba3">ENGINE (illustrative)</text>
+        <text class="lbl-lg" x="70" y="160">RPM</text>
+        <text class="lbl-lg" x="560" y="160" text-anchor="end" style="fill:#3fe08f">0<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.3;.31;1" dur="8s" repeatCount="indefinite"/></text>
+        <text class="lbl-lg" x="560" y="160" text-anchor="end" style="fill:#3fe08f" opacity="0">1000<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.3;.31;1" dur="8s" repeatCount="indefinite"/></text>
+        <text class="lbl-lg" x="70" y="260">OIL PRESS</text>
+        <rect x="70" y="285" width="490" height="24" rx="6" fill="#16233a"/>
+        <rect x="70" y="285" width="0" height="24" rx="6" fill="#3fe08f"><animate attributeName="width" values="0;0;300;300" keyTimes="0;.32;.55;1" dur="8s" repeatCount="indefinite"/></rect>
+        <text class="lbl-lg" x="70" y="380">START ENGAGE</text>
+        <rect x="380" y="352" width="180" height="40" rx="6" fill="#ff4d5e"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.12;.13;.3;.31;1" dur="8s" repeatCount="indefinite"/></rect>
+        <text class="lbl-lg" x="70" y="480">ALTR / AMPS</text>
+        <text class="lbl-lg" x="560" y="480" text-anchor="end" style="fill:#3fe08f" opacity="0">+ CHG<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.6;.61;1" dur="8s" repeatCount="indefinite"/></text>
+        <text class="lbl" x="70" y="580">clock</text>
+        <text class="lbl-lg" x="560" y="590" text-anchor="end" style="fill:#ffb21f">≤ 30 s</text>
+        <line x1="70" y1="620" x2="560" y2="620" stroke="#16233a" stroke-width="10"/>
+        <line x1="70" y1="620" x2="70" y2="620" stroke="#ffb21f" stroke-width="10"><animate attributeName="x2" values="70;70;560;560" keyTimes="0;.31;.75;1" dur="8s" repeatCount="indefinite"/></line>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §4.5b–d pp. 4-8, 4-9 · Paragon P100i V1.6 Task D steps 1–4, p. 100 · AFH p. 2-16 · display drawing is illustrative, not the G3X screen</div>
+  <aside class="notes"><p>Paragon's Task D does not repeat the checklist; it adds four rules around it: use the checklist (1), look in all directions (2), strobes on even in daytime, plus position lights at night (3), and oil pressure within 30 s summer / 60 s winter or shut down (4).</p><p>Hot engine: same flow, skip the prime. Flooded: throttle full open, fuel pump OFF, mixture cut-off, retard the throttle when it fires.</p></aside>
+</section>
+
+<!-- 28 AFTER START -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag gr">S2</span>Right after it fires</div>
+  <h2 class="b">After start: three looks before you think about taxi</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v md">≤<span class="count" data-to="30">0</span><small>s</small></div><div class="k">Positive oil pressure</div><div class="s2">POH caution · Paragon 60 s in winter</div></div>
+    <div class="stat b"><div class="v md">800–1,200<small>rpm</small></div><div class="k">Warm-up</div><div class="s2">Avoid prolonged idling at low RPM: fouled plugs</div></div>
+    <div class="stat b"><div class="v md" style="color:#ff4d5e">OFF</div><div class="k">START ENGAGE CAS</div><div class="s2">Still on → throttle reduce, breaker, shutdown</div></div>
+    <div class="stat b"><div class="v md">+<small>amps</small></div><div class="k">Alternator output</div><div class="s2">None → do not attempt flight</div></div>
+  </div>
+  <div class="draw-box" style="margin:18px 0">
+    <svg class="dw" viewBox="0 0 1700 200">
+      <path id="aft" class="path draw" data-dur="2.4" d="M60 110H1640"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="110" r="14" fill="#ffb21f"/><text class="lbl" x="20" y="70">ENGINE FIRES</text></g>
+      <g class="b" data-d=".8"><circle cx="420" cy="110" r="14" fill="#3fe08f"/><text class="lbl" x="330" y="70">OIL PRESSURE ✓</text><text class="lbl" x="350" y="165" style="fill:#7f8ba3">≤ 30 s</text></g>
+      <g class="b" data-d="1.2"><circle cx="760" cy="110" r="14" fill="#3fe08f"/><text class="lbl" x="660" y="70">START ENGAGE OUT</text></g>
+      <g class="b" data-d="1.6"><circle cx="1100" cy="110" r="14" fill="#3fe08f"/><text class="lbl" x="1000" y="70">ALTERNATOR +</text><text class="lbl" x="990" y="165" style="fill:#7f8ba3">800–1,200 rpm</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="110" r="14" fill="#2ad8f0"/><text class="lbl" x="1360" y="70">BEFORE TAXIING CHECKLIST</text></g>
+    </svg>
+  </div>
+  <div class="row" style="flex:0 0 auto">
+    <div class="call faa b col"><span class="lbl">AFH 2-16</span>Be attentive for sounds, vibrations, smells, or smoke not consistent with normal after-start experience. “Any concerns should lead to a shutdown and further investigation.”</div>
+    <div class="call pf b col"><span class="lbl">Paragon completion standard</span>“The pilot utilized appropriate checklists to correctly starting the engine under current operating conditions.”</div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §4.5b p. 4-8, §4.5e p. 4-12, §3.5g p. 3-48 · Paragon P100i V1.6 p. 100 · AFH p. 2-16</div>
+  <aside class="notes"><p>The Paragon completion standard is quoted as printed. Next comes the POH Before Taxiing checklist: databases, CAS, fuel quantity on the Fuel Calc tab, weight and balance entry, radios and avionics (POH 4.5e).</p></aside>
+</section>
+
+<!-- 29 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">06</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Risks · skills</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 30 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>PA/CA R1 · AI R1–R3 · identify, assess, mitigate</div>
+  <h2 class="b sm">Three risks, and how to manage each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Propeller safety.</b><span class="why">Identify: people, equipment, debris, other aircraft near the arc or behind. Assess: a magneto needs no battery, the propeller is nearly invisible when turning. Mitigate: look all around and behind, strobes on, “CLEAR” and wait, brakes held, never approach chocks from the front or side.</span></span></div>
+  <div class="el b"><span class="c cr">AI R2</span><span class="x"><b>Use of external power unit.</b><span class="why">Identify: ground crew at a running engine, wrong voltage, a battery too weak to start. Assess: the disconnect happens with the engine running. Mitigate: POH checklist order, 24–28 VDC, lowest possible rpm to disconnect, approach from behind, alternator output before flight.</span></span></div>
+  <div class="el b"><span class="c cr">AI R3</span><span class="x"><b>Limitations during starting.</b><span class="why">Identify: starter overheating, oil starvation, a stuck starter, overpriming. Assess: each can destroy the starter or the engine within minutes. Mitigate: 10 s crank / 2 min rest / 5 tries / 30 min cool; oil pressure in 30 s; START ENGAGE out; count the prime.</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS PA.II.C.R1 · CA.II.C.R1 · AI.V.C.R1–R3 · AFH pp. 2-16, 2-17 · PHAK p. 7-16 · POH VB-2960 pp. 3-11, 3-48, 4-8, 4-11</div>
+  <aside class="notes"><p>CFI applicants “explain and teach how to identify and manage risk.” Use the identify / assess / mitigate structure out loud for each element.</p></aside>
+</section>
+
+<!-- 31 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S2 · same in all three ACS</div>
+  <h2 class="b sm">Two skills the examiner will watch</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Position the airplane properly considering structures, other aircraft, wind, and the safety of nearby persons and property.</b><span class="why">Blast clear of hangars and airplanes, nose into the wind when possible, no gravel, nobody in the arc or behind.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Complete the appropriate checklist(s).</b><span class="why">Before Starting Engine, then the start checklist that matches the condition: cold, hot, flooded or external power. Paragon: strobes on before start, oil pressure within 30 s (60 s winter).</span></span></div>
+  <div class="call b" style="margin-top:20px"><span class="lbl">CFI · AI.V.C</span>The CFI applicant “demonstrates and simultaneously explains how to” do each skill, and describes and explains K1–K3 as instructional knowledge.</div>
+  <div class="call pf b"><span class="lbl">Paragon completion standard</span>Appropriate checklists used to start the engine correctly under current operating conditions. The ACS sets no numeric tolerance for this task.</div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 12 · FAA-S-ACS-7B p. 12 · FAA-S-ACS-25 pp. 28–29 · Paragon P100i V1.6 p. 100</div>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

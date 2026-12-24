@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Loss of Communications · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Loss of Communications","codes":["IR.VII.A","CFII.IX.A"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"IR.VII.A":["K1","R1","R2","S1","S2","S3","S4","S5"],
+"CFII.IX.A":["1","2","3"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Emergency operations</span>Instrument · CFII</div>
+  <h1 class="b" style="margin-top:26px">Loss of<br>Communications</h1>
+  <div class="sub b">Troubleshoot · squawk 7600 · route · altitude · time</div>
+  <div class="codes b"><span><b>IR.VII.A</b> Instrument ACS-8C</span><span><b>CFII.IX.A</b> CFII PTS 8081-9E</span></div>
+  <div style="position:absolute;right:110px;top:150px;width:820px;height:760px">
+    <svg class="dw" viewBox="0 0 1000 900">
+      <path class="ghost" d="M70 800L300 620L560 600L760 380L900 150"/>
+      <path id="hero" class="path draw" data-dur="3.2" d="M70 800L300 620L560 600L760 380L900 150"/>
+      <g class="b" data-d=".6"><path d="M300 620l14 24h-28z" fill="none" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="250" y="690">FIX A</text></g>
+      <g class="b" data-d=".9"><path d="M560 600l14 24h-28z" fill="none" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="520" y="670">FIX B</text></g>
+      <g class="b" data-d="1.2"><path d="M760 380l14 24h-28z" fill="none" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="790" y="410">IAF</text></g>
+      <g class="b" data-d="1.5"><circle cx="900" cy="150" r="14" fill="none" stroke="#3fe08f" stroke-width="4"/><text class="lbl" x="800" y="120" style="fill:#3fe08f">DESTINATION</text></g>
+      <g class="b" data-d="1.8">
+        <path d="M120 300a60 60 0 0 1 0 -84M150 320a100 100 0 0 1 0 -124M180 340a140 140 0 0 1 0 -164" fill="none" stroke="#2ad8f0" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+        <line x1="90" y1="160" x2="230" y2="360" stroke="#ff4d5e" stroke-width="8" stroke-linecap="round"/>
+        <text class="lbl-lg" x="60" y="420" style="fill:#ff4d5e">NO TWO-WAY RADIO</text>
+      </g>
+      <g class="b" data-d="2.4"><rect x="420" y="250" width="230" height="80" rx="10" fill="#0b1424" stroke="#ffb21f" stroke-width="3"/>
+        <text x="535" y="303" text-anchor="middle" style="font:700 40px 'B612 Mono',monospace;fill:#ffb21f">7600</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#hero" data-dur="9" data-scale="1.5" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers one instrument task for two tests: the Instrument Rating practical test (IR.VII.A, Loss of Communications) and the CFII practical test (CFII.IX.A), where the applicant describes the same material as an instructor.</p><p>The rule is 14 CFR 91.185, which the AIM quotes in full in paragraph 6-4-1. The airplane checklist is the Pilot 100i POH “COM Failure” procedure (section 3.5e). The Paragon Standards Manual P100i V1.6 has no separate lost-communications procedure; it is used here for the radios and transponder of the airplane.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Four legs, from the silent radio to the examiner's checklist</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C300 460 300 140 560 140S860 420 1100 420 1400 140 1640 140"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="560">objective · ATC's side</text></g>
+      <g class="b" data-d=".8"><circle cx="560" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="480" y="90">2 · Recognize &amp; fix it</text><text class="lbl" x="480" y="60">causes · POH COM failure · 7600</text></g>
+      <g class="b" data-d="1.2"><circle cx="1100" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1020" y="490">3 · The rule, 91.185</text><text class="lbl" x="1020" y="520">VFR? · route · altitude · time</text></g>
+      <g class="b" data-d="1.6"><circle cx="1640" cy="140" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1330" y="90">4 · ACS / PTS standards</text><text class="lbl" x="1330" y="60">SRM · risks · skills</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>Leg 2 is what the pilot does in the airplane (recognize, troubleshoot, 7600). Leg 3 is the regulation the pilot then flies. Leg 4 is how the examiner judges it. There is no FAA common-errors list for this task, so the deck ends on the skills slide.</p></aside>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS · PTS</span>Objective</div>
+  <h2 class="b sm">At any moment of an IFR flight, know the route, the altitude and when to leave the clearance limit</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">Instrument ACS · IR.VII.A</span>“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with loss of communications while operating solely by reference to instruments.”</div>
+      <div class="call faa b"><span class="lbl">CFII PTS · CFII.IX.A</span>Instructional knowledge of loss of communications by describing: <b class="wh">1.</b> recognition of loss of communications; <b class="wh">2.</b> when to continue with flight plan as filed or when to deviate; <b class="wh">3.</b> how to determine the time to begin an approach at destination.</div>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">IFH 11-8</span>“Avionics equipment has become very reliable, and the likelihood of a complete communications failure is remote. However, each IFR flight should be planned and executed in anticipation of a two-way radio failure. At any given point during a flight, the pilot must know exactly <b class="wh">what route to fly, what altitude to fly, and when to continue beyond a clearance limit</b>.”</div>
+      <div class="call tip b"><span class="lbl">Three questions</span>Route? Altitude? Time? Every slide in leg 3 answers one of them.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 20 (IR.VII.A) · FAA-S-8081-9E p. 45 (Area IX, Task A) · IFH FAA-H-8083-15B p. 11-8</div>
+  <aside class="notes"><p>Read both objectives aloud. The instrument applicant must do it (recognize, troubleshoot, decide, time the approach). The CFII applicant must describe it well enough to teach it: recognition, continue or deviate, and the approach time.</p><p>The IFH sentence is the whole lesson: plan every IFR flight as if the radios will fail.</p></aside>
+</section>
+
+<!-- 4 ATC SIDE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AIM 6-4-1</span>Why the rule exists · K1</div>
+  <h2 class="b sm">ATC keeps protecting you, on the assumption that you fly 91.185</h2>
+  <div class="row">
+    <div class="col">
+      <ul class="b">
+        <li class="b">“ATC service will be provided on the basis that the pilot is operating in accordance with <b>14 CFR section 91.185</b>.”</li>
+        <li class="b">The primary objective is to <b>preclude extended IFR no-radio operations</b> in the ATC system, because they may adversely affect other users of the airspace.</li>
+        <li class="b">Whether the failure is an <b>emergency</b> “is a determination made by the pilot.” 14 CFR 91.3(b) lets the pilot deviate from any rule of Subparts A and B to the extent required to meet an emergency.</li>
+        <li class="b">For situations the regulation does not cover, pilots are expected to exercise <b>good judgment</b>.</li>
+      </ul>
+    </div>
+    <div class="col w40">
+      <div class="call faa b"><span class="lbl">AIM 6-4-1 c.1 (quoting 91.185)</span>“Unless otherwise authorized by ATC, each pilot who has two-way radio communications failure when operating under IFR must comply with the rules of this section.”</div>
+      <div class="call warn b"><span class="lbl">Risk · IR.VII.A.R2</span>Deviating from the lost-comm procedure removes the one thing ATC can count on: where you will be, at what altitude, at what time.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-4-1 a, b, c · IPPH FAA-H-8083-16B p. 2-47 · ACS IR.VII.A.K1 (when it is acceptable to deviate), R2</div>
+  <aside class="notes"><p>The two legal doors out of 91.185 are: ATC authorizes something else (for example, a lost-comm procedure printed on a radar SID), or the pilot uses emergency authority under 91.3(b). Everything else: fly the rule, because the controller is clearing other traffic around the airplane based on it.</p></aside>
+</section>
+
+<!-- 5 SECTION RECOGNIZE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">R1 · S1 · S2</span>Recognize · troubleshoot · re-establish</div>
+  <h2 class="b" style="font-size:100px">Is it really lost?<br>Fix it in the Pilot 100i</h2>
+</section>
+
+<!-- 6 RECOGNIZE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S1 · CFII 1</span>Recognition</div>
+  <h2 class="b sm">Silence is the first symptom: check the frequency change and wait a minute before you call it lost</h2>
+  <div class="row">
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="cy">After a frequency change</h3><p>No answer on the new frequency: <b>re-contact the transferring controller</b> for another frequency or instructions.</p></div>
+        <div class="card b"><h3 class="cy">After contact was made</h3><p>Try <b>any other known ARTCC frequency</b>, preferably the next sector's, and ask for instructions.</p></div>
+        <div class="card b"><h3 class="am">ATC may be the problem</h3><p>An ARTCC switch to backup radios “seldom takes more than 60 seconds.” <b>Wait at least one minute</b> before deciding the frequency failed.</p></div>
+        <div class="card b"><h3 class="am">Only the transmitter?</h3><p>If only the transmitter is inoperative, <b>listen for ATC instructions</b> on any operational receiver, including the navigation receivers.</p></div>
+      </div>
+    </div>
+    <div class="col w40">
+      <div class="call faa b"><span class="lbl">IPPH 2-48</span>If communications cannot be reestablished by either method, the pilot is expected to request communication instructions from the FSS appropriate to the route of flight.</div>
+      <div class="call tip b"><span class="lbl">Say it out loud · SRM</span>“Quiet for a while. Last frequency? Volume? Squelch? Mic?” Then work the POH checklist on the next slides.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IPPH FAA-H-8083-16B pp. 2-47, 2-48 (ARTCC radio frequency outage) · ACS IR.VII.A.S1 · CFII PTS IX.A objective 1</div>
+  <aside class="notes"><p>On a checkride the evaluator simulates the failure, often by saying “you have lost two-way radio communications.” In real life the clue is a long silence on a frequency that was busy, or no answer after a hand-off.</p><p>The IPPH warns that ARTCC frequencies sometimes go down for under a minute while the backup is switched on. Do not squawk 7600 in the first ten seconds of silence.</p></aside>
+</section>
+
+<!-- 7 REASONS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">R1</span>Possible reasons for loss of communication</div>
+  <h2 class="b sm">Most “lost comm” starts in the cockpit: headset, selector, frequency or a stuck mic</h2>
+  <table class="t b">
+    <tr><th>Where</th><th>Possible reason</th><th>What the FAA / POH / Paragon says</th></tr>
+    <tr><td class="k">Pilot set-up</td><td>Wrong or mistyped frequency, volume, squelch</td><td>GNC 255A keeps the last 20 COM frequencies; squelch override helps “listening to a distant station” (Paragon p. 89)</td></tr>
+    <tr><td class="k">Microphone</td><td>Stuck mic, frequency congestion</td><td>GNC 255A returns to receive after 35 s keyed and shows “Stuck Mic” (Paragon p. 89) · AIM 5-3-8 c</td></tr>
+    <tr><td class="k">Headset / audio</td><td>Headset, jack, audio panel (GMA 245R)</td><td>POH COM Failure: another headset, AUDIO CONTROL breaker, copilot jacks (POH 3-32)</td></tr>
+    <tr><td class="k">Electrical</td><td>Alternator failure, complete electrical failure</td><td>Alternator failure: 30 min of battery life only with COM transmit limited to 3 min; turn off strobe and nav lights to extend it; complete failure: Com 1, Com 2 and transponder inoperative (POH 3-22 to 3-24)</td></tr>
+    <tr><td class="k">Range</td><td>VHF line of sight</td><td>Higher aircraft transmit and receive at greater distances (PHAK 14-22)</td></tr>
+    <tr><td class="k">ATC</td><td>ARTCC frequency outage</td><td>Usually back within 60 s (IPPH 2-48)</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>POH VB-2960 pp. 3-22 to 3-24, 3-32 · Paragon P100i V1.6 p. 89 · AIM 5-3-8 c · PHAK FAA-H-8083-25C p. 14-22 · IPPH p. 2-48</div>
+  <aside class="notes"><p>IR.VII.A.R1 asks the applicant to identify, assess and mitigate the reasons. Assess: an electrical failure is the most serious, because it also takes the transponder and the navigators (POH complete electrical failure: exit and avoid IFR conditions, land as soon as practical). Mitigate: a pre-flight headset and radio check, a backup headset, knowing the breaker panel, and flying the lost-comm plan if nothing works.</p></aside>
+</section>
+
+<!-- 8 COM CHAIN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Pilot 100i</span>The communication chain</div>
+  <h2 class="b sm">Follow the signal from your ears to the antenna, and know the bypass around the audio panel</h2>
+  <div class="row c">
+    <div class="draw-box w60" style="height:700px;flex:0 0 58%">
+      <svg class="dw" viewBox="0 0 1000 640">
+        <g class="b" data-d=".2"><rect x="10" y="250" width="210" height="120" rx="14" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl-lg" x="115" y="305" text-anchor="middle">Pilot headset</text><text class="lbl" x="115" y="340" text-anchor="middle">mic · PTT</text></g>
+        <g class="b" data-d=".6"><rect x="300" y="250" width="220" height="120" rx="14" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl-lg" x="410" y="305" text-anchor="middle">GMA 245R</text><text class="lbl" x="410" y="340" text-anchor="middle">audio panel</text></g>
+        <g class="b" data-d="1"><rect x="610" y="110" width="380" height="120" rx="14" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="800" y="165" text-anchor="middle">COM1 · GNC 255A</text><text class="lbl" x="800" y="200" text-anchor="middle">CB COM 1 · Row 1, Col. 6</text></g>
+        <g class="b" data-d="1.2"><rect x="610" y="390" width="380" height="120" rx="14" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl-lg" x="800" y="445" text-anchor="middle">GTR 20 COM</text><text class="lbl" x="800" y="480" text-anchor="middle">remote · via G3X Touch</text></g>
+        <path class="draw" data-d=".5" d="M220 310H300" stroke="#2ad8f0" stroke-width="5" fill="none" marker-end="url(#arw-cy)"/>
+        <path class="draw" data-d=".9" d="M520 290L610 190" stroke="#2ad8f0" stroke-width="5" fill="none" marker-end="url(#arw-cy)"/>
+        <path class="draw" data-d="1.1" d="M520 330L610 430" stroke="#2ad8f0" stroke-width="5" fill="none" marker-end="url(#arw-cy)"/>
+        <g class="b" data-d="1.8"><rect x="10" y="500" width="210" height="100" rx="14" fill="#0b1424" stroke="#ffb21f" stroke-width="3"/><text class="lbl" x="115" y="543" text-anchor="middle" style="fill:#ffb21f">Copilot jacks</text><text class="lbl" x="115" y="575" text-anchor="middle" style="fill:#ffb21f">+ copilot PTT</text></g>
+        <path class="draw" data-d="2.2" data-dur="1.8" d="M115 250V60H800V110" stroke="#3fe08f" stroke-width="5" fill="none" stroke-dasharray="14 10" data-keepdash marker-end="url(#arw-gr)"/>
+        <text class="lbl b" x="140" y="45" data-d="3" style="fill:#3fe08f">Fail-safe: audio panel unpowered → headset to COM1</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 3-32 · note</span>“If power is lost to the audio panel, a fail-safe communications path becomes available between the pilot's headset/microphone and COM1.”</div>
+      <ul class="b">
+        <li class="b">The GTR 20 is a remote-mounted COM, “fully controlled by G3X Touch displays.”</li>
+        <li class="b">With a PFD failure the POH lists <b>Com 2 as inoperative</b> and says <b>COM1 (external com): tune as necessary</b>.</li>
+      </ul>
+      <div class="call pf b"><span class="lbl">Paragon p. 251</span>If using COM 2 when the PFD fails, COM 1 cannot be selected. “For this reason, <b class="wh">COM 1 should be used at all times in flight</b>.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 pp. 3-26, 3-27, 3-32, 7-25, 7-26 · Paragon P100i V1.6 pp. 73, 74, 87, 251 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Draw this chain on the whiteboard. The POH troubleshooting steps on the next slide simply walk down it: replace the headset, take the audio panel out of the loop, use the other set of jacks, and only then call it a radio failure.</p></aside>
+</section>
+
+<!-- 9 POH COM FAILURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">POH 3.5e</span>COM Failure checklist · S2</div>
+  <h2 class="b sm">The POH checklist: headset, audio breaker, copilot jacks, then 7600</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Indication:</b> inability to communicate/receive on COM1 and COM2. <b>Try using another headset.</b><span class="co">POH COM FAILURE · ACS S2</span></div>
+      <div class="step">If that fails: <b>AUDIO CONTROL circuit breaker (Row 1, Col. 8) — PULL</b>. The fail-safe path connects your headset to COM1.<span class="co">POH COM FAILURE · NOTE</span></div>
+      <div class="step">If that fails: <b>plug the headset into the copilot mike/phone jacks</b> and use the <b>copilot side push to talk</b>.</div>
+      <div class="step">If still unable to make radio contact: <b class="am">TRANSPONDER — SQUAWK 7600</b>.<span class="co">AIM 6-4-2</span></div>
+      <div class="step"><b>Exit and avoid IFR conditions</b> as soon as practical.<span class="co">THEN FLY 91.185 UNTIL YOU CAN</span></div>
+    </div>
+    <div class="col w40">
+      <div class="call pf b"><span class="lbl">Paragon P100i V1.6</span>The Standards Manual has no separate lost-communications procedure. Use the POH checklist and the 91.185 rule; Paragon describes the radios and transponder you use to do it.</div>
+      <div class="call warn b"><span class="lbl">POH 3-22 · breakers</span>Reset a tripped breaker only if the system is essential for safety of flight: wait at least one minute, verify no smoke or burning smell. If it opens a second time, leave it out.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PA-28-181 POH VB-2960 §3.5e COM Failure p. 3-32 and §3.5d note p. 3-22 · Paragon P100i V1.6 table of contents pp. 94–95 (no lost-comm procedure) · AIM 6-4-2</div>
+  <aside class="notes"><p>In the airplane, touch each item: headset plug, AUDIO CONTROL breaker in row 1, the copilot jacks. Under IFR the POH's “exit and avoid IFR conditions” is done by flying the 91.185 route, altitude and time, unless VFR conditions are found, then the VFR rule applies.</p></aside>
+</section>
+
+<!-- 10 RE-ESTABLISH -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">AIM 6-4-3</span>Re-establish contact · S2 · K1</div>
+  <h2 class="b sm">Call everyone at once: last frequency, FSS, 121.5, other aircraft, and listen on the NAVAIDs</h2>
+  <div class="row">
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Monitor the NAVAID voice feature</b>: ATC may try to reach you on a VOR, VORTAC, NDB or localizer frequency.</li>
+        <li class="b">Call on the <b>previously assigned frequency</b>.</li>
+        <li class="b">Call an <b>FSS</b>, or <b>New York Radio / San Francisco Radio</b>; 121.5 MHz is not precluded.</li>
+        <li class="b">Try <b>other aircraft</b> (IFH 11-9).</li>
+        <li class="b">Once in contact: give <b>position, altitude, last assigned frequency</b>, and request further clearance.</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">AIM 6-4-3 b</span>“There is no priority on which action should be attempted first. If the capability exists, do all at the same time.”</div>
+    </div>
+    <div class="col w40">
+      <div class="card b"><h3 class="cy">GNC 255A tools (COM1)</h3>
+        <p><b>Hold FLIP/FLOP ≈ 2 s</b>: 121.500 MHz goes active, the old active frequency moves to standby.</p>
+        <p style="margin-top:10px"><b>FUNC → RECENT FREQS</b>: the last 20 COM frequencies.</p>
+        <p style="margin-top:10px"><b>MON</b>: monitor the standby while listening to the active.</p>
+        <p style="margin-top:10px"><b>Nav Volume/ID</b>: hear the NAVAID audio.</p></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-4-3 a, b · IFH p. 11-9 · IPPH p. 2-47 · POH VB-2960 pp. 7-27, 7-28 · Paragon P100i V1.6 pp. 87–89</div>
+  <aside class="notes"><p>The recent-frequency list is the quickest way back to the last controller if the frequency was mistyped during a hand-off.</p><p>New York Radio and San Francisco Radio are operated under FAA contract and can relay to ATC facilities throughout the country (AIM 6-4-3 note).</p></aside>
+</section>
+
+<!-- 11 7600 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">AIM 6-4-2</span>Squawk 7600 · S2</div>
+  <h2 class="b sm">Squawk 7600: the controller's screen flashes RDOF</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/ipph-2-69.webp" alt="FAA illustration of a radar screen data block showing 7600 and RDOF next to an aircraft target"></div>
+      <figcaption><b>Figure 2-69.</b> Two-way radio communications failure transponder code. IPPH p. 2-47</figcaption></figure>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 6-4-2</span>The pilot should adjust the transponder to reply on Mode A/3, <b class="wh">Code 7600</b>, and should understand that the aircraft <b class="wh">may not be in an area of radar coverage</b>.</div>
+      <div class="proc">
+        <div class="step"><b>Touch the transponder data box</b> on the PFD (or Main Menu → XPDR).<span class="co">PARAGON P. 69</span></div>
+        <div class="step"><b>Key in 7600</b> on the keypad and touch <b>Enter</b>.</div>
+      </div>
+      <div class="call poh b"><span class="lbl">POH 3-29</span>A red X over the G3X XPDR window means G3X control of the GNX 375 failed: operate the transponder <b>directly on the GNX 375</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-4-2 · IPPH FAA-H-8083-16B p. 2-47, Figure 2-69 · Paragon P100i V1.6 pp. 68–69 · POH VB-2960 p. 3-29</div>
+  <aside class="notes"><p>7600 tells every controller watching the target that the airplane is NORDO and will fly 91.185. It does not replace the attempts to talk to someone; do both.</p></aside>
+</section>
+
+<!-- 12 SECTION RULE -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">14 CFR 91.185 · AIM 6-4-1</span>K1 · S3 · S4 · CFII 2 · 3</div>
+  <h2 class="b" style="font-size:100px">Still silent: fly the rule<br>VFR? Route. Altitude. Time.</h2>
+</section>
+
+<!-- 13 DECISION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">S3 · CFII 2</span>Continue or deviate</div>
+  <h2 class="b sm">First question: can you see out? VFR conditions change the whole answer</h2>
+  <div class="row c">
+    <div class="draw-box w55" style="height:700px">
+      <svg class="dw" viewBox="0 0 900 640">
+        <g class="b" data-d=".1"><rect x="280" y="20" width="340" height="80" rx="12" fill="#0b1424" stroke="#ff4d5e" stroke-width="3"/><text class="lbl-lg" x="450" y="70" text-anchor="middle">Two-way radio failure</text></g>
+        <g class="b" data-d=".6"><path d="M450 170l130 60l-130 60l-130 -60z" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl-lg" x="450" y="240" text-anchor="middle">VFR conditions?</text></g>
+        <path id="dt1" class="draw" data-d=".3" d="M450 100V170" stroke="#2ad8f0" stroke-width="4" fill="none" marker-end="url(#arw-cy)"/>
+        <path id="dtyes" class="draw" data-d="1" d="M320 230H170V360" stroke="#3fe08f" stroke-width="4" fill="none" marker-end="url(#arw-gr)"/>
+        <path id="dtno" class="draw" data-d="1.4" d="M580 230H730V360" stroke="#ffb21f" stroke-width="4" fill="none" marker-end="url(#arw-am)"/>
+        <text class="lbl b" x="185" y="330" data-d="1.2" style="fill:#3fe08f">YES · or found later</text>
+        <text class="lbl b" x="745" y="300" data-d="1.6" style="fill:#ffb21f">NO · IMC</text>
+        <g class="b" data-d="1.8"><rect x="20" y="370" width="300" height="150" rx="12" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="170" y="420" text-anchor="middle" style="fill:#3fe08f">Continue VFR</text><text class="lbl" x="170" y="458" text-anchor="middle">land as soon as</text><text class="lbl" x="170" y="488" text-anchor="middle">practicable</text></g>
+        <g class="b" data-d="2.2"><rect x="560" y="370" width="320" height="150" rx="12" fill="#0b1424" stroke="#ffb21f" stroke-width="3"/><text class="lbl-lg" x="720" y="420" text-anchor="middle" style="fill:#ffb21f">Continue IFR</text><text class="lbl" x="720" y="458" text-anchor="middle">route · altitude ·</text><text class="lbl" x="720" y="488" text-anchor="middle">leave clearance limit</text></g>
+        <text class="lbl b" x="450" y="600" data-d="2.6" text-anchor="middle">Either way: 7600 and keep trying to talk</text>
+        <path id="dtfly" fill="none" stroke="none" d="M450 60V170L580 230H730V445"/>
+        <use href="#ac-top" class="fly acft" data-path="#dtfly" data-d="2.4" data-dur="4" data-scale="1.1" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 6-4-1 c.2 · VFR conditions</span>“If the failure occurs in VFR conditions, or if VFR conditions are encountered after the failure, each pilot must continue the flight under VFR and land as soon as practicable.” Also applies in Class A airspace.</div>
+      <div class="call faa b"><span class="lbl">AIM note · practicable ≠ possible</span>Pilots are not required to land at an unauthorized airport, at an airport unsuitable for the type of aircraft, or only minutes short of their intended destination.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-4-1 c.2, c.3 and note · IFH p. 11-8 · IPPH p. 2-47 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>CFII element 2 (continue as filed or deviate) is answered here. VFR conditions: leave the IFR system, stay VFR, land as soon as practicable. IMC: continue on the 91.185 route, altitude and time. Emergency authority (91.3(b)) remains available if the situation requires it.</p></aside>
+</section>
+
+<!-- 14 VFR ARRIVAL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">AIM 4-2-13</span>Landing NORDO in VFR conditions · K1</div>
+  <h2 class="b sm">At a towered airport: stay outside or above the Class D, find the flow, then watch the tower</h2>
+  <div class="row c">
+    <div class="draw-box w45" style="height:720px">
+      <svg class="dw" viewBox="0 0 900 680">
+        <circle cx="360" cy="330" r="230" class="ghost"/>
+        <text class="lbl b" x="360" y="610" text-anchor="middle" data-d=".3">CLASS D SURFACE AREA</text>
+        <rect x="340" y="250" width="40" height="180" rx="4" fill="#1c2a44" stroke="#4a5568" stroke-width="2"/>
+        <path d="M220 290h26v44h-26z" fill="#0b1424" stroke="#8592a8" stroke-width="2"/>
+        <circle cx="233" cy="280" r="10" fill="#3fe08f"><animate attributeName="opacity" values="1;.15;1" dur="1.2s" repeatCount="indefinite"/></circle>
+        <text class="lbl b" x="140" y="370" data-d=".6" style="fill:#3fe08f">TOWER</text>
+        <path id="vfrarr" class="path draw" data-dur="3" d="M30 660L162 528A280 280 0 0 1 360 50A280 280 0 0 1 558 132L500 230V470Q500 510 460 510H400Q360 510 360 470V300"/>
+        <circle class="pt b" cx="80" cy="330" r="9" data-d="1"/><text class="lbl b" x="20" y="30" data-d="1">1 · stay outside / above the Class D</text>
+        <circle class="pt b" cx="558" cy="132" r="9" data-d="1.6"/><text class="lbl b" x="585" y="140" data-d="1.6">2 · flow known: enter</text>
+        <text class="lbl b" x="520" y="360" data-d="2">3 · pattern · watch</text><text class="lbl b" x="520" y="390" data-d="2">the tower light</text>
+        <use href="#ac-top" class="fly acft" data-path="#vfrarr" data-d="3" data-dur="9" data-scale="1.1" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="el b"><span class="c ck">RX out</span><span class="x"><b>Receiver inoperative:</b> remain outside or above the Class D surface area until direction and flow are determined; advise the tower of type, position, altitude, intention to land and request light signals. At 3–5 miles report position and join the pattern.</span></div>
+      <div class="el b"><span class="c ck">TX out</span><span class="x"><b>Transmitter inoperative:</b> remain outside or above, then join the pattern; monitor the tower frequency and watch for light signals.</span></div>
+      <div class="el b"><span class="c ck">Both</span><span class="x"><b>Both inoperative:</b> remain outside or above until the flow is determined, then join the pattern and keep visual contact with the tower for light signals.</span></div>
+      <div class="call tip b"><span class="lbl">PHAK 14-24</span>It may be a prudent decision to land at a non-towered airport with lower traffic volume, if practical.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-2-13 a · PHAK FAA-H-8083-25C pp. 14-23, 14-24 · drawing by Savary Lesson Plans (pattern illustrative)</div>
+  <aside class="notes"><p>This applies after a failure in VFR conditions: “continue VFR and land as soon as practicable.” With a working receiver, the pilot can still hear the tower and follow its instructions; with a working transmitter, the pilot can still report position.</p></aside>
+</section>
+
+<!-- 15 LIGHT GUN -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">PHAK 14-25</span>Light gun signals</div>
+  <h2 class="b sm">Know the light signals cold: in the air, steady green means cleared to land</h2>
+  <figure class="fig b z" style="flex:0 1 auto"><div class="im" style="max-height:460px"><img src="img/phak-14-42.webp" alt="FAA table of light gun signals: steady green, flashing green, steady red, flashing red, flashing white and alternating red and green, with meanings for vehicles, aircraft on the ground and aircraft in flight"></div>
+    <figcaption><b>Figure 14-42.</b> Light gun signals. PHAK FAA-H-8083-25C p. 14-25</figcaption></figure>
+  <div class="grid g2" style="margin-top:24px">
+    <div class="call faa b"><span class="lbl">AIM 4-2-13 · acknowledge, day</span>Rock your wings.</div>
+    <div class="call faa b"><span class="lbl">AIM 4-2-13 · acknowledge, night</span>Blink the landing or navigation lights.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C Figure 14-42 p. 14-25, p. 14-23 · AIM 4-2-13 a.2 (light signals: AIM 4-3-13)</div>
+  <aside class="notes"><p>In flight: flashing green, return for landing (to be followed by steady green at the proper time); steady red, give way to other aircraft and continue circling; flashing red, airport unsafe, do not land; alternating red and green, exercise extreme caution.</p></aside>
+</section>
+
+<!-- 16 ROUTE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">AIM 6-4-1 c.3(a)</span>Route · S3 · K1</div>
+  <h2 class="b sm">Route: take the first one that applies, in this order</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b class="mg">Assigned:</b> the route assigned in the <b>last ATC clearance received</b>.</div>
+      <div class="step"><b class="mg">Vectored:</b> if being radar vectored, <b>direct from the point of radio failure</b> to the fix, route or airway specified in the vector clearance.</div>
+      <div class="step"><b class="mg">Expected:</b> with no assigned route, the route ATC has advised <b>may be expected</b> in a further clearance.</div>
+      <div class="step"><b class="mg">Filed:</b> with neither, the route <b>filed in the flight plan</b>.</div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 600">
+        <path class="ref" d="M40 470L420 470L820 170" stroke-dasharray="10 8"/>
+        <text class="lbl" x="60" y="510" style="fill:#2ad8f0">V-AIRWAY (assigned after the vectors)</text>
+        <path d="M680 275l14 24h-28z" fill="none" stroke="#2ad8f0" stroke-width="3"/>
+        <text class="lbl" x="700" y="320" style="fill:#2ad8f0">JOIN FIX</text>
+        <path id="vec" class="path draw" data-dur="3" d="M60 120L330 230L680 275"/>
+        <g class="b" data-d="1"><path d="M330 230m-14 -14l28 28m0 -28l-28 28" stroke="#ff4d5e" stroke-width="6"/><text class="lbl" x="250" y="290" style="fill:#ff4d5e">RADIO FAILS</text></g>
+        <path class="ghost b" data-d="1.2" d="M330 230L520 307"/>
+        <text class="lbl b" x="300" y="345" data-d="1.4" style="fill:#8592a8">old vector heading</text>
+        <text class="lbl b" x="420" y="205" data-d="1.8" style="fill:#ff4fd8">DIRECT to the fix</text>
+        <text class="lbl b" x="60" y="95" data-d=".4">“Fly heading 100, vectors to join V-airway at the fix”</text>
+        <use href="#ac-top" class="fly acft" data-path="#vec" data-dur="6" data-scale="1.3" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-4-1 c.3(a)(1)–(4) quoting 14 CFR 91.185(c)(1) · IFH p. 11-8 · IPPH p. 2-47 · drawing by Savary Lesson Plans (vector example illustrative)</div>
+  <aside class="notes"><p>A memory aid: A-V-E-F (Assigned, Vectored, Expected, Filed). It is not FAA wording, so teach the order with the regulation's words.</p><p>The vectored case is the one students miss: they keep flying the vector heading. The rule says go direct from the point of failure to the fix, route or airway in the vector clearance.</p></aside>
+</section>
+
+<!-- 17 DEPARTURE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IPPH 1-26 · IFH 10-5</span>Departure phase · K1</div>
+  <h2 class="b sm">On a radar departure, the chart's lost-comm procedure and the initial heading are your clearance</h2>
+  <figure class="fig b" style="flex:0 1 auto"><div class="im"><img src="img/ipph-1-25.webp" alt="FAA example of a radar SID, the Rockies Seven Departure, with the initial departure instructions and a lost communications procedure specific to the departure highlighted"></div>
+    <figcaption><b>Figure 1-25.</b> Example of a radar SID at Denver, Colorado (detail). IPPH p. 1-28</figcaption></figure>
+  <div class="row" style="margin-top:26px;flex:0 0 auto">
+    <div class="col"><div class="call faa b"><span class="lbl">IPPH 1-26</span>Radar SIDs often include nonstandard lost communication procedures. Lose radio contact while being vectored and you are expected to comply with the procedure on the chart, <b class="wh">not necessarily those outlined in the AIM</b>.</div></div>
+    <div class="col"><div class="call faa b"><span class="lbl">IFH 10-5</span>When a departure is to be vectored immediately after takeoff, the pilot is told the initial heading before takeoff. “This information is vital in the event of a loss of two-way radio communications during departure.”</div></div>
+  </div>
+  <div class="src"><b>SOURCE</b>IPPH FAA-H-8083-16B pp. 1-26, 1-28 (Figure 1-25) · IFH FAA-H-8083-15B p. 10-5</div>
+  <aside class="notes"><p>Brief it before takeoff: “If we lose comms after departure: heading, altitude, then …” as the departure procedure says. This is one way ATC “otherwise authorizes” a procedure different from 91.185.</p></aside>
+</section>
+
+<!-- 18 ALTITUDE RULE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">AIM 6-4-1 c.3(b)</span>Altitude · S3 · K1</div>
+  <h2 class="b sm">Altitude: the highest of three, segment by segment</h2>
+  <div class="row">
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v" style="font-size:60px">Assigned</div><div class="k">last ATC clearance received</div></div>
+        <div class="stat b"><div class="v" style="font-size:60px">Minimum</div><div class="k">minimum altitude for IFR operations</div></div>
+        <div class="stat b"><div class="v" style="font-size:60px">Expected</div><div class="k">ATC advised may be expected</div></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AIM 6-4-1 note</span>Select the appropriate altitude “for the particular route segment being flown and make the necessary altitude adjustments for subsequent route segments.”</div>
+      <div class="call tip b"><span class="lbl">IPPH 2-48 · MEA changes</span>Climb to a higher MEA at the fix where it rises (be at or above an MCA at the fix). Descend when reaching the fix where the MEA decreases, to the last assigned or expected altitude.</div>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">“Expect” a higher altitude</span>Hold the highest of assigned or minimum until the time/fix given, then climb to the expected altitude. If the failure happens after that time/fix, the expected altitude no longer applies.</div>
+      <div class="call faa b"><span class="lbl">“Expect” a lower altitude</span>Maintain the highest of assigned or minimum until the time/fix to leave the clearance limit.</div>
+      <div class="call warn b"><span class="lbl">AIM 5-4-1 · STAR</span>“Expect” altitudes/speeds printed on a STAR must not be used in lost communications unless ATC specifically advised you to expect them.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-4-1 c.3(b) and note quoting 14 CFR 91.185(c)(2) · AIM 5-4-1 a.1 note · IPPH pp. 2-48, 3-16 · IFH p. 11-8</div>
+  <aside class="notes"><p>“For the route segment being flown” is the key phrase: the answer changes at each fix. The minimum altitude for IFR operations is the MEA or other minimum altitude for the segment (the AIM's examples use MEA, MOCA and MIA).</p><p>IPPH 3-16: a STAR is a published routing, not a clearance until ATC issues it; MEAs printed on STARs are valid in a clearance or in lost communication.</p></aside>
+</section>
+
+<!-- 19 ALTITUDE PROFILE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">AIM 6-4-1 example 3</span>Altitude in action</div>
+  <h2 class="b sm">AIM example: 6,000 to b, climb to 8,000, 11,000 for the high MEA, then back to 8,000</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 640">
+      <g stroke="#1c2a44" stroke-width="1.5"><line x1="120" y1="560" x2="1660" y2="560"/>
+        <line x1="120" y1="500" x2="1660" y2="500"/><line x1="120" y1="440" x2="1660" y2="440"/><line x1="120" y1="380" x2="1660" y2="380"/><line x1="120" y1="320" x2="1660" y2="320"/><line x1="120" y1="140" x2="1660" y2="140"/></g>
+      <g class="lbl"><text x="20" y="507">5,000</text><text x="20" y="447">6,000</text><text x="20" y="387">7,000</text><text x="20" y="327">8,000</text><text x="10" y="147">11,000</text></g>
+      <g class="lbl-lg"><text x="140" y="610">a</text><text x="520" y="610">b</text><text x="920" y="610">c</text><text x="1320" y="610">d</text><text x="1640" y="610">e</text></g>
+      <g stroke="#ffb21f" stroke-width="5" fill="none" class="draw" data-d=".2" data-dur="1.4"><path d="M140 500H920V140H1320V380H1650"/></g>
+      <text class="lbl b" x="680" y="535" data-d="1" style="fill:#ffb21f">MEA 5,000</text>
+      <text class="lbl b" x="1040" y="125" data-d="1.2" style="fill:#ffb21f">MEA 11,000</text>
+      <text class="lbl b" x="1450" y="415" data-d="1.4" style="fill:#ffb21f">MEA 7,000</text>
+      <path id="prof" class="path draw" data-d="1.6" data-dur="3" d="M140 440H520L590 320H920L990 140H1320L1390 320H1650"/>
+      <g class="b" data-d="2.2"><text class="lbl" x="170" y="420" style="fill:#ff4fd8">6,000 assigned · fails</text></g>
+      <g class="b" data-d="2.6"><text class="lbl" x="610" y="300" style="fill:#ff4fd8">8,000 expected at b</text></g>
+      <g class="b" data-d="3"><text class="lbl" x="1010" y="190" style="fill:#ff4fd8">11,000: MEA is highest</text></g>
+      <g class="b" data-d="3.4"><text class="lbl" x="1400" y="300" style="fill:#ff4fd8">8,000, not 7,000</text></g>
+      <use href="#ac-side" class="fly acft" data-path="#prof" data-d="2" data-dur="8" data-scale="1.5" data-side data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-4-1, example 3 (altitudes, MEAs and fixes from the AIM) · 14 CFR 91.177(b) cited there · profile drawn by Savary Lesson Plans, horizontal distances not to scale</div>
+  <aside class="notes"><p>The AIM story: cleared a-b-c-d-e; assigned 6,000 between a and b, told to expect 8,000 at b; the radio fails before the higher altitude is assigned. Maintain 6,000 to b, then climb to 8,000 (the expected altitude). Maintain 8,000, then climb to 11,000 at c (or before c if an MCA at c requires it). At d, descend to 8,000, even though the MEA is 7,000, because 8,000 is the highest of the altitudes in the rule.</p></aside>
+</section>
+
+<!-- 20 AIM EXAMPLES 1 AND 2 -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">AIM 6-4-1 examples 1 · 2</span>Minimum IFR altitude</div>
+  <h2 class="b sm">The minimum IFR altitude can push you up, and it can hold you down</h2>
+  <div class="row">
+    <div class="col">
+      <div class="draw-box" style="flex:0 0 400px">
+        <svg class="dw" viewBox="0 0 800 330">
+          <g stroke="#1c2a44" stroke-width="1.5"><line x1="80" y1="250" x2="780" y2="250"/><line x1="80" y1="190" x2="780" y2="190"/><line x1="80" y1="70" x2="780" y2="70"/></g>
+          <g class="lbl"><text x="0" y="257">5,000</text><text x="0" y="197">7,000</text><text x="0" y="77">9,000</text></g>
+          <path class="draw" data-dur="1.2" d="M90 70H430V250H780" stroke="#ffb21f" stroke-width="4" fill="none"/>
+          <text class="lbl b" x="140" y="58" data-d=".8" style="fill:#ffb21f">MIA 9,000 (direct)</text><text class="lbl b" x="560" y="280" data-d=".8" style="fill:#ffb21f">MEA 5,000 (airway)</text>
+          <path id="ex1" class="path draw" data-d="1" data-dur="2.4" d="M90 190H150L230 70H430L500 190H780"/>
+          <text class="lbl b" x="520" y="228" data-d="2.2" style="fill:#ff4fd8">back to 7,000 assigned</text>
+          <use href="#ac-side" class="fly acft" data-path="#ex1" data-d="3.4" data-dur="6" data-scale="1.2" data-side data-loop data-ease="none"/>
+        </svg>
+      </div>
+      <p class="b" style="font-size:25px;line-height:1.38;color:var(--ink2)"><b class="wh">Example 1:</b> fails at 7,000 assigned, direct route needs a minimum IFR altitude of 9,000: climb to reach 9,000 where necessary; later, on an airway with a 5,000 MEA, descend to 7,000 (the last assigned altitude).</p>
+    </div>
+    <div class="col">
+      <div class="card b"><h3 class="cy">Example 2 · being descended for the approach</h3>
+        <p>Assigned <b class="wh">2,700 until crossing the VOR</b> and then cleared for the approach. On the airway the MOCA is 2,700 and the MEA is 4,000; the airplane is within 22 NM of the VOR.</p>
+        <p style="margin-top:12px">Result: <b class="gr">remain at 2,700 until crossing the VOR</b>, because that is the minimum IFR altitude for the segment being flown.</p></div>
+      <div class="call tip b"><span class="lbl">Teaching point</span>“Highest” always means highest for the segment being flown. Every number comes from the clearance or the chart, never from guesswork.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-4-1, examples 1 and 2 (14 CFR 91.177(b) cited there) · drawing by Savary Lesson Plans, distances not to scale</div>
+  <aside class="notes"><p>Example 1 shows the minimum altitude winning (9,000 over the 7,000 assigned), then the assigned altitude winning (7,000 over a 5,000 MEA). Example 2 shows why a pilot does not climb back to the 4,000 MEA when already on a segment where the MOCA is the minimum IFR altitude.</p></aside>
+</section>
+
+<!-- 21 TIME -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">AIM 6-4-1 c.3(c)</span>Leave the clearance limit · S4 · CFII 3</div>
+  <h2 class="b sm">Time: EFC if you have one, otherwise your ETA, and where the clearance limit is decides the rest</h2>
+  <div class="draw-box" style="flex:0 0 440px">
+    <svg class="dw" viewBox="0 0 1700 400">
+      <text class="lbl-lg b" x="40" y="40">1 · Clearance limit IS an approach fix (IAF)</text>
+      <path d="M380 260l14 24h-28z" fill="none" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="350" y="320" style="fill:#2ad8f0">IAF</text>
+      <path class="ghost" d="M380 270H560A40 40 0 0 0 560 190H380A40 40 0 0 0 380 270"/>
+      <path id="t1" class="path draw" data-dur="2.4" d="M60 270H380H560A40 40 0 0 0 560 190H380A40 40 0 0 0 380 270H560A40 40 0 0 0 560 190H380A40 40 0 0 0 380 270L520 360H760"/>
+      <text class="lbl b" x="560" y="395" data-d="1.4" style="fill:#3fe08f">APPROACH at EFC / ETA</text>
+      <text class="lbl-lg b" x="900" y="40" data-d=".4">2 · Clearance limit is NOT an approach fix</text>
+      <path d="M1100 260l14 24h-28z" fill="none" stroke="#ffb21f" stroke-width="3"/><text class="lbl" x="1020" y="320" style="fill:#ffb21f">LIMIT FIX</text>
+      <path d="M1500 140l14 24h-28z" fill="none" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="1530" y="160" style="fill:#2ad8f0">IAF</text>
+      <path class="ghost" d="M1100 270H1260A40 40 0 0 0 1260 190H1100A40 40 0 0 0 1100 270"/>
+      <path id="t2" class="path draw" data-d=".6" data-dur="2.4" d="M920 270H1100H1260A40 40 0 0 0 1260 190H1100A40 40 0 0 0 1100 270L1500 150L1650 250"/>
+      <text class="lbl b" x="1160" y="110" data-d="1.8" style="fill:#ffb21f">leave at EFC, or on arrival if no EFC</text>
+      <text class="lbl b" x="1450" y="300" data-d="2.2" style="fill:#3fe08f">APPROACH at ETA</text>
+      <use href="#ac-top" class="fly acft" data-path="#t1" data-d="2.4" data-dur="9" data-scale="1.1" data-loop data-ease="none"/>
+      <use href="#ac-top" class="fly acft" data-path="#t2" data-d="2.4" data-dur="9" data-scale="1.1" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <div class="row" style="flex:0 0 auto;margin-top:18px">
+    <div class="col"><div class="call faa b"><span class="lbl">c.3(c)(1)</span>Approach fix: commence descent or descent and approach <b class="wh">as close as possible to the EFC time</b>; with no EFC, as close as possible to the <b class="wh">ETA</b> calculated from the filed or amended (with ATC) ETE.</div></div>
+    <div class="col"><div class="call faa b"><span class="lbl">c.3(c)(2)</span>Not an approach fix: <b class="wh">leave at the EFC time</b>, or with no EFC <b class="wh">upon arrival</b>; proceed to a fix from which an approach begins and start <b class="wh">as close as possible to the ETA</b>.</div></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-4-1 c.3(c)(1), (2) quoting 14 CFR 91.185(c)(3) · IFH p. 11-9 · IPPH p. 2-51 · drawing by Savary Lesson Plans (holding shown where the airplane arrives early)</div>
+  <aside class="notes"><p>CFII element 3, how to determine the time to begin an approach at destination, is this slide. The EFC wins if one was issued. Otherwise the ETA comes from the filed ETE, or the amended ETE if ATC accepted an amendment.</p><p>The drawing shows holding at the fix because the airplane arrived before its time: the rule says “as close as possible” to the time, and the IPPH says to plan the last lap so the airplane leaves the fix as close as possible to the exact time.</p></aside>
+</section>
+
+<!-- 22 EFC -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IPPH 2-50 · 2-51</span>Expect further clearance</div>
+  <h2 class="b sm">Every holding clearance should include an EFC: it is your exit time if the radio quits</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/ipph-2-71.webp" alt="FAA illustration of ATC holding instructions: a charted hold at PINNE intersection with expect further clearance at 1645, and an uncharted hold west of Horst intersection on Victor 8 with expect further clearance at 1430"></div>
+      <figcaption><b>Figure 2-71.</b> ATC holding instructions. IPPH p. 2-50</figcaption></figure>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IPPH 2-51</span>“In the event that two-way radio communication is lost, the EFC allows the pilot to depart the holding fix at a definite time. Pilots should plan the last lap of the holding pattern to leave the fix as close as possible to the exact time.”</div>
+      <div class="call faa b"><span class="lbl">AIM 5-3-8 a</span>When delay is expected at a fix other than the destination airport, ATC issues complete holding instructions, an <b class="wh">EFC time</b>, and a best estimate of any additional delay.</div>
+      <div class="call tip b"><span class="lbl">Habit</span>Write every EFC on the kneeboard with the clearance. If a hold has no EFC, ask for one.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IPPH FAA-H-8083-16B p. 2-50 (Figure 2-71), p. 2-51 · AIM 5-3-8 a, i.6 · IFH p. 10-13 (leave the holding fix as prescribed in 14 CFR part 91)</div>
+  <aside class="notes"><p>AIM 5-3-8 f note: in the event of two-way communications failure, pilots are required to comply with 91.185. The EFC is the bridge between the hold and that rule.</p></aside>
+</section>
+
+<!-- 23 ETA MATH -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">S4</span>Worked time example (calculated)</div>
+  <h2 class="b sm">No EFC: off at 1400 with a filed ETE of 1:10, so start the approach as close to 1510 as possible</h2>
+  <div class="draw-box" style="flex:0 0 340px">
+    <svg class="dw" viewBox="0 0 1700 340">
+      <line x1="80" y1="200" x2="1670" y2="200" stroke="#1c2a44" stroke-width="4"/>
+      <g class="lbl"><text x="60" y="250">1400</text><text x="500" y="250">1420</text><text x="940" y="250">1440</text><text x="1380" y="250">1500</text><text x="1610" y="250">1510</text></g>
+      <g stroke="#2a3a58" stroke-width="3"><line x1="100" y1="185" x2="100" y2="215"/><line x1="540" y1="185" x2="540" y2="215"/><line x1="980" y1="185" x2="980" y2="215"/><line x1="1420" y1="185" x2="1420" y2="215"/><line x1="1640" y1="185" x2="1640" y2="215"/></g>
+      <path id="eta" class="path draw" data-dur="3" d="M100 200H1640"/>
+      <g class="b" data-d=".3"><circle cx="100" cy="200" r="12" fill="#2ad8f0"/><text class="lbl" x="60" y="150" style="fill:#2ad8f0">TAKEOFF 1400</text></g>
+      <g class="b" data-d="1.2"><path d="M650 185m-12 -12l24 24m0 -24l-24 24" stroke="#ff4d5e" stroke-width="5"/><text class="lbl" x="560" y="150" style="fill:#ff4d5e">RADIO FAILS 1425</text></g>
+      <g class="b" data-d="2"><circle cx="1552" cy="200" r="12" fill="#ffb21f"/><text class="lbl" x="1300" y="150" style="fill:#ffb21f">AT IAF 1506 → hold</text></g>
+      <g class="b" data-d="2.6"><circle cx="1640" cy="200" r="14" fill="#3fe08f"/><text class="lbl" x="1290" y="300" style="fill:#3fe08f">ETA 1510 · begin approach</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#eta" data-d=".4" data-dur="5" data-scale="1.2" data-loop/>
+    </svg>
+  </div>
+  <div class="row" style="flex:0 0 auto;margin-top:10px">
+    <table class="t b" style="flex:1">
+      <tr><th>Step</th><th>Value</th></tr>
+      <tr><td class="k">Filed ETE (no amendment with ATC)</td><td class="n">1:10</td></tr>
+      <tr><td class="k">ETA = takeoff + ETE</td><td class="n">1400 + 1:10 = 1510</td></tr>
+      <tr><td class="k">Clearance limit = destination IAF, no EFC</td><td>Descent / approach as close as possible to 1510</td></tr>
+    </table>
+    <div class="col w40"><div class="call tip b"><span class="lbl">Keep it current</span>Log the takeoff time in every IFR flight. If ATC amended the ETE, use the amended one.</div></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-4-1 c.3(c)(1) · IPPH p. 2-51 (plan the last lap) · times are a hypothetical example, ETA calculated as takeoff time + filed ETE</div>
+  <aside class="notes"><p>Math: 1400 plus 1 hour 10 minutes = 1510. (Timeline drawn to scale: 20 minutes per tick.) The airplane reaches the IAF at 1506, four minutes early, so it holds and plans to leave the fix as close to 1510 as possible.</p><p>Compute the ETA in the air during every IFR training flight: it becomes a habit and a quick check of the flight log.</p></aside>
+</section>
+
+<!-- 24 PHASES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1</span>Various phases of flight</div>
+  <h2 class="b sm">One rule, applied differently in each phase of the flight</h2>
+  <table class="t b">
+    <tr><th>Phase</th><th>What applies</th><th>Source</th></tr>
+    <tr><td class="k">Departure</td><td>Radar SID lost-comm procedure on the chart; initial heading given before takeoff</td><td>IPPH 1-26 · IFH 10-5</td></tr>
+    <tr><td class="k">En route</td><td>Route in the order assigned, vectored, expected, filed; highest altitude per segment</td><td>AIM 6-4-1 · IPPH 2-48</td></tr>
+    <tr><td class="k">Holding / clearance limit</td><td>Leave at the EFC; plan the last lap</td><td>AIM 6-4-1 c.3(c) · IPPH 2-51</td></tr>
+    <tr><td class="k">Arrival (STAR, TAA)</td><td>STAR “expect” altitudes not used unless ATC advised; in a TAA keep the 91.185 altitude until the IAF</td><td>AIM 5-4-1 · IPPH 4-60</td></tr>
+    <tr><td class="k">Radar approach</td><td>Brief the lost-communications procedures before the approach</td><td>IPPH 4-72</td></tr>
+    <tr><td class="k">Any phase, VFR conditions</td><td>Continue VFR, land as soon as practicable</td><td>AIM 6-4-1 c.2</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>IPPH FAA-H-8083-16B pp. 1-26, 2-48, 2-51, 4-60, 4-72 · IFH p. 10-5 · AIM 5-4-1, 6-4-1 · ACS IR.VII.A.K1</div>
+  <aside class="notes"><p>IPPH 4-60: pilots entering the TAA with two-way radio communications failure must maintain the highest altitude prescribed by 91.185(c)(2) until arriving at the appropriate IAF.</p></aside>
+</section>
+
+<!-- 25 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS · PTS</span>SRM · risks · skills</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 26 SRM -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S5</span>Single-pilot resource management</div>
+  <h2 class="b sm">SRM: use every resource and re-check the plan at each decision point</h2>
+  <div class="grid g2">
+    <div class="call faa b"><span class="lbl">IFH glossary · SRM</span>“The ability for crew or pilot to manage all resources effectively to ensure the outcome of the flight is successful.”</div>
+    <div class="call faa b"><span class="lbl">PHAK 2-13 · the 5 Ps</span>The Plan, the Plane, the Pilot, the Passengers and the Programming, reviewed at key decision points (drawn below) or when an emergency arises.</div>
+  </div>
+  <div class="grid g4" style="margin-top:22px">
+    <div class="card b"><h3 class="cy">Plane</h3><p>POH COM Failure checklist; COM1 fail-safe; GNX 375 direct if the G3X XPDR shows a red X.</p></div>
+    <div class="card b"><h3 class="cy">Plan</h3><p>Route, altitude, EFC/ETA written down before they are needed.</p></div>
+    <div class="card b"><h3 class="cy">Programming</h3><p>121.5 on COM1, recent frequencies, 7600; flight plan in the GNX 375.</p></div>
+    <div class="card b"><h3 class="cy">People outside</h3><p>FSS, New York / San Francisco Radio, other aircraft, NAVAID voice.</p></div>
+  </div>
+  <div class="draw-box b" style="flex:1;min-height:200px;margin-top:10px">
+    <svg class="dw" viewBox="0 0 1700 290">
+      <line x1="20" y1="250" x2="1680" y2="250" stroke="#2a4a33" stroke-width="3"/>
+      <path id="fp5" class="path draw" data-dur="2.6" d="M60 250H260L520 70H1150L1480 190L1640 250"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="250" r="11" fill="#ffb21f"/><text class="lbl" x="20" y="285">PREFLIGHT</text></g>
+      <g class="b" data-d=".7"><circle cx="260" cy="250" r="11" fill="#ffb21f"/><text class="lbl" x="200" y="285">PRETAKEOFF</text></g>
+      <g class="b" data-d="1"><circle cx="830" cy="70" r="11" fill="#ffb21f"/><text class="lbl" x="660" y="40">HOURLY / MIDPOINT</text></g>
+      <g class="b" data-d="1.3"><circle cx="1150" cy="70" r="11" fill="#ffb21f"/><text class="lbl" x="1100" y="40">PRE-DESCENT</text></g>
+      <g class="b" data-d="1.6"><circle cx="1480" cy="190" r="11" fill="#ffb21f"/><text class="lbl" x="1370" y="150">BEFORE THE FAF</text></g>
+      <text class="lbl b" x="560" y="150" data-d="1.9" style="fill:#2ad8f0">5 P check: is the lost-comm plan still current?</text>
+      <use href="#ac-side" class="fly acft" data-path="#fp5" data-d="2.2" data-dur="7" data-scale="1.3" data-side data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B glossary p. G-17 · PHAK FAA-H-8083-25C p. 2-13 (Figure 2-9) · POH VB-2960 pp. 3-29, 3-32, 7-28 · AIM 6-4-3 · ACS IR.VII.A.S5</div>
+  <aside class="notes"><p>IR.VII.A.S5 says SRM or CRM as appropriate: in the Pilot 100i on a checkride, SRM. Show the evaluator the decision: “VFR conditions? No. Route assigned, altitude 6,000 until the MEA rises, EFC 1645.” Then fly it.</p></aside>
+</section>
+
+<!-- 27 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R2 · identify, assess, mitigate · K1</div>
+  <h2 class="b sm">Two risks, and how to manage each one</h2>
+  <div class="el b"><span class="c ck">K1</span><span class="x"><b>Procedures to follow in the event of lost communication during various phases of flight, including techniques for reestablishing communications, when it is acceptable to deviate from an instrument flight rules (IFR) clearance, and when to begin an approach at the destination.</b><span class="why">Slides 6–24: POH checklist, AIM 6-4-3, VFR rule, 91.3(b), route / altitude / time, phases table.</span></span></div>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Possible reasons for loss of communication.</b><span class="why">Identify: set-up, mic, headset/audio, electrical, range, ATC. Assess: electrical failure also removes the transponder and navigators. Mitigate: radio check before IFR, spare headset, know the breakers, work the POH checklist.</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Deviation from procedures for lost communications.</b><span class="why">Identify: flying the wrong route line, a STAR “expect” altitude, or leaving the limit early. Assess: ATC separates traffic on the assumption you fly 91.185. Mitigate: keep route, altitude and EFC/ETA current all flight.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 20, IR.VII.A K1, R1, R2 · AIM 6-4-1, 6-4-3 · IPPH p. 2-47 · POH VB-2960 pp. 3-24, 3-32</div>
+</section>
+
+<!-- 28 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>IR S1–S5 · CFII 1–3</div>
+  <h2 class="b sm">Skills the examiner will watch, and what the CFII applicant must describe</h2>
+  <div class="row">
+    <div class="col">
+      <div class="el b"><span class="c cs">S1</span><span class="x"><b>Recognize a simulated loss of communication.</b></span></div>
+      <div class="el b"><span class="c cs">S2</span><span class="x"><b>Simulate actions to re-establish communication.</b><span class="why">POH checklist, AIM 6-4-3 calls, 7600.</span></span></div>
+      <div class="el b"><span class="c cs">S3</span><span class="x"><b>Determine whether to continue to flight plan destination or deviate.</b></span></div>
+      <div class="el b"><span class="c cs">S4</span><span class="x"><b>Determine appropriate time to begin an approach.</b></span></div>
+      <div class="el b"><span class="c cs">S5</span><span class="x"><b>Use single-pilot resource management (SRM) or crew resource management (CRM), as appropriate.</b></span></div>
+    </div>
+    <div class="col w40">
+      <div class="el b"><span class="c ck">CFII 1</span><span class="x"><b>Recognition of loss of communications.</b><span class="why">Slides 6–7</span></span></div>
+      <div class="el b"><span class="c ck">CFII 2</span><span class="x"><b>When to continue with flight plan as filed or when to deviate.</b><span class="why">Slides 13–20</span></span></div>
+      <div class="el b"><span class="c ck">CFII 3</span><span class="x"><b>How to determine the time to begin an approach at destination.</b><span class="why">Slides 21–23</span></span></div>
+      <div class="call b"><span class="lbl">CFII · instructional knowledge</span>The CFII objective is “by describing”: explain it so a student could fly it.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 20, IR.VII.A S1–S5 · FAA-S-8081-9E p. 45, Area IX Task A objective 1–3</div>
+  <aside class="notes"><p>The ACS sets no numeric tolerances for this task: the standard is a correct decision and the correct actions, based on 91.185 and the POH.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Straight Climbs and Climbing Turns · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+<style>.errs.faa .er{padding:10px 18px 11px}.errs.faa .er h4{font-size:23px;line-height:1.12;margin-bottom:5px}.errs.faa .er p{font-size:19px;line-height:1.3}.errs.faa .er p+p{margin-top:3px}.errs.faa .pg{font:600 14px/1 "B612 Mono",monospace;letter-spacing:.06em;color:var(--dim);margin-left:6px;white-space:nowrap}</style></head><body>
+<script type="application/json" id="deck-meta">{"title":"Straight Climbs and Climbing Turns","codes":["AI.VIII.C"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"AI.VIII.C":["K1","K2","K3","K4","K5","R1","R2","S1","S2"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Fundamentals of flight</span>Flight Instructor · Area VIII Task C</div>
+  <h1 class="b" style="margin-top:26px">Straight Climbs<br>&amp; Climbing Turns</h1>
+  <div class="sub b">Pitch + power together · fly the picture<br>trim · lead the level-off</div>
+  <div class="codes b"><span><b>AI.VIII.C</b> CFI ACS-25</span><span><b>P100i</b> VX 64 · VY 76 · cruise climb 87 KIAS</span></div>
+  <div style="position:absolute;right:110px;top:140px;width:700px;height:860px">
+    <svg class="dw" viewBox="0 0 700 900">
+      <line x1="10" y1="830" x2="690" y2="830" stroke="#1c2a44" stroke-width="2"/>
+      <line class="draw" data-d="1.2" x1="400" y1="320" x2="695" y2="320" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="12 9" data-keepdash/>
+      <path class="ghost" d="M20 760H160C210 760 240 735 280 700L520 380C560 335 590 320 640 320H690"/>
+      <path id="hero" class="path draw" data-dur="3" d="M20 760H160C210 760 240 735 280 700L520 380C560 335 590 320 640 320H690"/>
+      <circle class="pt" cx="160" cy="760" r="9"/><circle class="pt" cx="520" cy="380" r="9"/>
+      <text class="lbl b" x="20" y="720" data-d="1">CRUISE · TRIMMED</text>
+      <text class="lbl b" x="150" y="805" data-d="1.3">PITCH + FULL THROTTLE</text>
+      <text class="lbl b" x="400" y="610" data-d="1.6" style="fill:#ff4fd8">CLIMB · VY 76 KIAS</text>
+      <text class="lbl b" x="545" y="425" data-d="1.9" style="fill:#ffb21f">LEAD ≈ 10% OF VSI</text>
+      <text class="lbl b" x="440" y="295" data-d="2.2" style="fill:#2ad8f0">TARGET ALTITUDE</text>
+      <use href="#ac-side" class="fly acft" data-side data-path="#hero" data-dur="8" data-scale="2.2" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers the Flight Instructor task AI.VIII.C, Straight Climbs and Climbing Turns (FAA-S-ACS-25, Area of Operation VIII, Fundamentals of Flight). The evaluator must select at least one Task from Area VIII.</p><p>Airplane: Piper Pilot 100i (PA-28-181). Speeds come from the POH VB-2960 and the Paragon Standards Manual P100i V1.6. Paragon has no VFR climbs page, so the deck teaches the AFH technique inside Paragon's checklist, speeds, pitch pictures and instrument climb steps.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from why we climb to how we teach it</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 470C260 470 260 330 470 300S700 360 880 330 1080 170 1280 150 1460 120 1640 90"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="470" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="560">objective · three kinds of climb</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="300" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="380" y="240">2 · Aerodynamics</text><text class="lbl" x="380" y="210">forces · VX/VY · propeller · banking</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="330" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="780" y="400">3 · P100i procedure</text><text class="lbl" x="780" y="430">entry · picture · trim · turn · level-off</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="150" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1060" y="230">4 · Teach &amp; evaluate</text><text class="lbl" x="1060" y="260">integrated · risks · skills</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="90" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1430" y="40">5 · Common errors</text><text class="lbl" x="1430" y="150">AFH list → fix</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS-25 · AFH 3-1</span>K1 · Purpose of and procedures for straight climbs and climbing turns</div>
+  <h2 class="b">Climbs are one of the four fundamentals every flight is built from</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">ACS-25 · AI.VIII.C objective</span>“To determine the applicant understands straight climbs and climbing turns, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.”</div>
+      <ul class="b">
+        <li class="b">The four fundamentals: <b>straight-and-level, turns, climbs, descents</b>. All flying tasks are based on them.</li>
+        <li class="b">A takeoff is a ground roll plus a <b>climb</b>; a departure is a climb plus turns.</li>
+        <li class="b">Weak fundamentals become <b>barriers</b> to learning the advanced maneuvers.</li>
+      </ul>
+    </div>
+    <div class="draw-box">
+      <svg class="dw" viewBox="0 0 900 520">
+        <rect x="20" y="455" width="230" height="14" rx="3" fill="#2a3a58"/><rect x="700" y="455" width="180" height="14" rx="3" fill="#2a3a58"/>
+        <path id="prof" class="ghost" d="M30 455H150L380 170H620L840 455"/>
+        <path class="path draw" data-dur="1.8" d="M150 455L380 170"/>
+        <text class="lbl b" x="40" y="500" data-d=".4">TAKEOFF</text>
+        <text class="lbl-lg b" x="150" y="260" data-d=".8" style="fill:#ff4fd8">CLIMB</text>
+        <text class="lbl b" x="400" y="140" data-d="1.1">STRAIGHT-AND-LEVEL</text>
+        <text class="lbl b" x="700" y="260" data-d="1.4">DESCENT</text>
+        <text class="lbl b" x="700" y="500" data-d="1.6">LANDING</text>
+        <use href="#ac-side" class="fly acft" data-side data-path="#prof" data-dur="7" data-scale="1.6" data-loop data-ease="none"/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 Area VIII Task C, p. 56 · AFH FAA-H-8083-3C p. 3-1 · Paragon P100i V1.6 Introduction p. 96 · profile drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>AFH 3-1: “To master any subject, one should first master the fundamentals.” Paragon's maneuvers introduction says the same: the first maneuvers are basic and simple, straight-and-level, turns, climbs and descents.</p><p>K1 asks for the purpose of and procedures for straight climbs and climbing turns. Purpose: gaining altitude in every departure, clearing obstacles, and controlling pitch and power together. The procedures follow in section 3.</p></aside>
+</section>
+
+<!-- 4 THREE CLIMBS -->
+<section data-part="why">
+  <div class="kick b"><span class="tag">K1</span>Three kinds of climb</div>
+  <h2 class="b">VX for obstacles, VY for altitude fast, cruise climb to see and cool</h2>
+  <div class="row">
+    <div class="col w50">
+      <figure class="fig b l"><div class="im"><img src="img/afh-3-19.webp" alt="FAA illustration: two airplanes climbing from a runway; the steeper yellow path is best angle of climb VX, greatest altitude in the shortest horizontal distance; the shallower red path is best rate of climb VY, greatest altitude in the shortest time"></div>
+        <figcaption><b>Figure 3-19.</b> Best angle of climb versus best rate of climb. AFH p. 3-18</figcaption></figure>
+      <div class="call pf b"><span class="lbl">Paragon p. 11 · cruise climb</span>87 KIAS for climbs above 1,000 ft AGL.</div>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Climb</th><th>P100i</th><th>What it gives</th></tr>
+        <tr><td class="k">Best angle · VX</td><td class="n">64 KIAS</td><td>Most altitude for the <b>distance</b> flown: clear obstacles</td></tr>
+        <tr><td class="k">Best rate · VY</td><td class="n">76 KIAS</td><td>Most altitude for the <b>time</b> flown</td></tr>
+        <tr><td class="k">Cruise climb</td><td class="n">87 KIAS</td><td>Better forward speed and <b>visibility over the nose</b></td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">AFH 3-17 · normal climb</span>Normal climb speed is generally higher than VY. The additional airspeed provides better engine cooling, greater control authority, and better visibility over the nose.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-17, 3-18 · POH VB-2960 §4.3 and §4.5j Climb Checklist (76 / 64 / 87 KIAS, flaps up) · Paragon P100i V1.6 V-Speeds Study Table p. 11</div>
+  <aside class="notes"><p>POH 4.5j: “For climbing enroute, a speed of 87 KIAS is recommended. This will produce better forward speed and increased visibility over the nose during the climb.” Paragon's normal takeoff: climb at VY 76, then establish cruise climb above a minimum safe altitude (1,000 ft AGL).</p><p>AFH 3-17: as altitude increases, VX increases and VY decreases; the POH speeds are for gross weight, standard conditions at sea level (POH 4.3).</p></aside>
+</section>
+
+<!-- 5 SECTION AERO -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Aerodynamics</span>K1 · K2</div>
+  <h2 class="b" style="font-size:100px">What it takes<br>to go up</h2>
+</section>
+
+<!-- 6 CLIMB ENTRY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PHAK 5-23 / 5-24</span>Climb entry</div>
+  <h2 class="b sm">On entry lift rises for a moment; in the steady climb the extra work comes from power</h2>
+  <div class="row">
+    <figure class="fig b l"><div class="im"><img src="img/phak-5-36.webp" alt="FAA illustration: an airplane in level flight with normal lift, then at climb entry with increased lift, then in a steady climb with normal lift again"></div>
+      <figcaption><b>Figure 5-36.</b> Changes in lift during climb entry. PHAK p. 5-24</figcaption></figure>
+    <figure class="fig b r"><div class="im"><img src="img/phak-5-37.webp" alt="FAA illustration: level flight with forces balanced; at climb entry drag is greater than thrust and speed slows; in the steady climb forces are balanced again at a constant, lower speed"></div>
+      <figcaption><b>Figure 5-37.</b> Changes in speed during climb entry. PHAK p. 5-24</figcaption></figure>
+  </div>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card b"><h3 class="cy">1 · Back pressure</h3><p>AOA and lift increase momentarily; lift exceeds weight and the flight path bends upward.</p></div>
+    <div class="card b"><h3 class="am">2 · Path inclined</h3><p>Part of the weight now acts rearward with drag. With no power change, airspeed bleeds off.</p></div>
+    <div class="card b"><h3 class="gr">3 · Steady climb</h3><p>AOA and lift return to about level values. Forces balance again at a lower speed, unless power is added.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 5-23, 5-24, Figures 5-36 and 5-37 · AFH p. 3-19</div>
+  <aside class="notes"><p>PHAK: “For all practical purposes, the wing's lift in a steady state normal climb is the same as it is in a steady level flight at the same airspeed.” The AFH describes the same entry in simpler words: excess lift is needed to start the climb, more lift means more induced drag, which is why more power is needed and a sustained climb requires an excess of thrust (AFH 3-19).</p><p>Teach the sequence: the pitch change starts the climb, the power sustains it.</p></aside>
+</section>
+
+<!-- 7 FORCES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PHAK 5-24 · AFH 3-17</span>Forces in a steady climb</div>
+  <h2 class="b">Thrust must pay for drag and for a slice of the weight</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 620">
+        <path class="ghost" d="M60 545L760 290"/>
+        <g transform="translate(420 330) rotate(-20)"><use href="#ac-side" class="acft" transform="scale(4)"/></g>
+        <path class="draw" data-d=".3" d="M420 330L617 258" stroke="#3fe08f" stroke-width="7" marker-end="url(#arw-gr)" fill="none"/>
+        <text class="lbl-lg b" x="600" y="230" data-d=".5" style="fill:#3fe08f">Thrust</text>
+        <path class="draw" data-d=".8" d="M420 330L345 123" stroke="#2ad8f0" stroke-width="6" marker-end="url(#arw-cy)" fill="none"/>
+        <text class="lbl b" x="250" y="110" data-d="1" style="fill:#2ad8f0">Lift (⟂ flight path)</text>
+        <path class="draw" data-d="1.3" d="M420 330V560" stroke="#f7f4ec" stroke-width="6" marker-end="url(#arw-wh)" fill="none"/>
+        <text class="lbl b" x="435" y="590" data-d="1.5">Weight</text>
+        <path class="draw" data-d="1.8" d="M288 378L213 405" stroke="#ff4fd8" stroke-width="6" marker-end="url(#arw-mg)" fill="none"/>
+        <text class="lbl b" x="200" y="370" data-d="2" style="fill:#ff4fd8">Drag</text>
+        <path class="draw" data-d="2.4" d="M213 405L138 433" stroke="#ffb21f" stroke-width="6" marker-end="url(#arw-am)" fill="none"/>
+        <text class="lbl b" x="40" y="480" data-d="2.6" style="fill:#ffb21f">+ weight component</text>
+        <text class="lbl b" x="40" y="508" data-d="2.6" style="fill:#ffb21f">along the path</text>
+        <path class="ghost" d="M420 560L494 533"/><path class="ghost" d="M420 560L346 357"/>
+        <text class="lbl b" x="560" y="380" data-d="2.8" style="fill:#ffb21f">20° path (exaggerated)</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">In a climb, weight acts <b>down and rearward</b>: part of it adds to drag.</li>
+        <li class="b">Thrust required = <b>drag + a percentage of weight</b> that depends on the climb angle.</li>
+        <li class="b">PHAK example: a <b class="am">10° climb</b> needs thrust equal to drag plus <b class="am">17% of weight</b>.</li>
+        <li class="b">When the excess thrust is gone, the airplane can no longer climb: the <b>absolute ceiling</b>.</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">AFH 3-17</span>“An airplane can only sustain a climb when there is sufficient thrust to offset increased drag; therefore, climb rate is limited by the excess thrust available.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK pp. 5-24 (forces in climbs, 10° example) · AFH pp. 3-17, 3-19 · vector drawing by Savary Lesson Plans (20° path angle exaggerated for clarity)</div>
+  <aside class="notes"><p>The 17% in the PHAK example is the sine of 10° (0.17): the share of weight acting along the flight path. Our drawing uses 20° so the amber arrow is visible; real P100i climb angles are much smaller.</p><p>Point to the lift arrow: it is perpendicular to the flight path, tilted back, so it no longer opposes the full weight. That is why the AFH says the vertical component of lift is no longer perpendicular to the wings and adds to drag, and the power provides a vertical component of thrust.</p></aside>
+</section>
+
+<!-- 8 VX VY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PHAK 11-7 / 11-8</span>Angle versus rate</div>
+  <h2 class="b">Excess thrust sets the climb angle; excess power sets the climb rate</h2>
+  <div class="row">
+    <div class="draw-box w60">
+      <svg class="dw" viewBox="0 0 1000 620">
+        <g stroke="#1c2a44" stroke-width="1.5"><line x1="120" y1="520" x2="940" y2="520"/><line x1="120" y1="90" x2="120" y2="520"/>
+          <line x1="120" y1="387" x2="940" y2="387"/><line x1="120" y1="253" x2="940" y2="253"/><line x1="120" y1="120" x2="940" y2="120"/></g>
+        <g class="lbl"><text x="40" y="394">500</text><text x="20" y="260">1,000</text><text x="20" y="127">1,500</text><text x="20" y="35">ALTITUDE (FT)</text>
+          <text x="110" y="560">0</text><text x="490" y="560">3,000</text><text x="890" y="560">6,000</text><text x="600" y="605">DISTANCE OVER THE GROUND (FT)</text></g>
+        <path d="M372 520L387 365L402 520Z" fill="#1d3a2a" stroke="#3fe08f" stroke-width="2"/><text class="lbl" x="362" y="505" text-anchor="end" style="fill:#3fe08f">obstacle</text>
+        <path id="vx" class="draw" data-dur="1.4" d="M120 520L520 253" stroke="#ffb21f" stroke-width="6" fill="none"/>
+        <path id="vy" class="path draw" data-dur="1.4" d="M120 520L920 120"/>
+        <g class="b" data-d="1.4"><circle cx="520" cy="253" r="9" fill="#ffb21f"/><text class="lbl" x="250" y="215" style="fill:#ffb21f">MAX ANGLE (VX): 1,000 ft in 30 s,</text><text class="lbl" x="250" y="243" style="fill:#ffb21f">only 3,000 ft over the ground</text></g>
+        <g class="b" data-d="1.8"><circle cx="920" cy="120" r="9" fill="#ff4fd8"/><text class="lbl" x="920" y="92" text-anchor="end" style="fill:#ff4fd8">MAX RATE (VY): 1,500 ft in 30 s, 6,000 ft over the ground</text></g>
+        <use href="#ac-side" class="fly acft" data-side data-path="#vx" data-dur="5" data-d="1.4" data-scale="1.4" data-loop data-ease="none"/>
+        <use href="#ac-side" class="fly acft" data-side data-path="#vy" data-dur="5" data-d="1.4" data-scale="1.4" data-loop data-ease="none"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card b"><h3 class="am">Angle of climb · VX 64</h3><p>Altitude gained per distance. Occurs at the AOA and speed with the <b>maximum excess thrust</b>; in a propeller airplane, below L/D<sub>MAX</sub> and often just above stall speed.</p></div>
+      <div class="card b"><h3 class="mg">Rate of climb · VY 76</h3><p>Altitude gained per time. Occurs where <b>excess power</b> is greatest; for a propeller airplane, closer to L/D<sub>MAX</sub>.</p></div>
+      <div class="call faa b"><span class="lbl">PHAK 11-8</span>Both maximum profiles use the maximum throttle setting; the difference is the airspeed and AOA the manual specifies.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK pp. 11-6 to 11-8 (example aircraft, Figure 11-7) · POH VB-2960 §4.3 (VX 64, VY 76 KIAS) · drawing to scale by Savary Lesson Plans from the PHAK example (obstacle added for illustration)</div>
+  <aside class="notes"><p>Both airplanes in the drawing fly for the same 30 seconds. The VY airplane ends higher, but at the obstacle's distance the VX airplane is higher. PHAK 11-7: “Maximum ROC may not be sufficient to avoid obstacles in some situations, while maximum AOC may be sufficient to avoid the same obstacles.”</p><p>The numbers are the PHAK's generic example, not P100i performance.</p></aside>
+</section>
+
+<!-- 9 ALTITUDE AND WEIGHT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PHAK 11-8 · POH 5-18</span>Climb performance</div>
+  <h2 class="b sm">Altitude, heat and weight all shrink the excess: know the P100i chart</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/afh-3-20.webp" alt="FAA chart: standard altitude versus indicated airspeed; the best angle of climb speed line rises and the best rate of climb speed line falls until they meet at the absolute ceiling, with the service ceiling just below"></div>
+      <figcaption><b>Figure 3-20.</b> Absolute ceiling (example airplane). AFH p. 3-18</figcaption></figure>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="487">0</span><small>fpm</small></div><div class="k">POH example</div><div class="s2">4,000 ft PA, 19 °C, 2,550 lb, full throttle, 76 KIAS, flaps up</div></div>
+        <div class="stat b"><div class="v">14,085<small>ft</small></div><div class="k">Service ceiling</div><div class="s2">Absolute ceiling 16,400 ft</div></div>
+      </div>
+      <ul class="b">
+        <li class="b">Higher altitude: power required <b>up</b>, power available <b>down</b>. Fixed-pitch propeller: expect <b>RPM to fall</b> as you climb.</li>
+        <li class="b">More weight: more drag, less reserve power, a <b>lower maximum rate</b> at a higher climb speed.</li>
+        <li class="b">Service ceiling: the altitude where the airplane cannot climb faster than <b>100 fpm</b>. Absolute ceiling: <b>zero</b> rate of climb.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-18, 3-19 · PHAK p. 11-8 · POH VB-2960 Figure 5-15 Climb Performance, p. 5-18</div>
+  <aside class="notes"><p>Have the learner trace POH Figure 5-15 on the ground: enter at the temperature, go up to the pressure altitude line, read the rate of climb. The chart's associated conditions are 2,550 lb, full throttle, 76 KIAS, flaps up.</p><p>AFH 3-19: normally aspirated engines lose power as altitude is gained; fixed-pitch airplanes show a reduction in RPM. Monitor engine instruments to ensure climb power and temperatures stay within limits.</p></aside>
+</section>
+
+<!-- 10 PROPELLER EFFECTS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · AFH 3-19</span>Propeller effects</div>
+  <h2 class="b">High power and a nose-high attitude: the airplane rolls and yaws left</h2>
+  <div class="row c">
+    <div class="draw-box w40" style="max-height:580px;align-self:flex-start">
+      <svg class="dw" viewBox="0 0 760 640">
+        <path d="M330 130A200 200 0 0 1 330 530Z" fill="rgba(63,224,143,.14)"/>
+        <path d="M330 130A200 200 0 0 0 330 530Z" fill="rgba(255,178,31,.10)"/>
+        <circle cx="330" cy="330" r="200" fill="none" stroke="#2a3a58" stroke-width="3"/>
+        <g><rect x="320" y="140" width="20" height="380" rx="10" fill="#c9d2e3"/>
+          <animateTransform attributeName="transform" type="rotate" from="0 330 330" to="360 330 330" dur="1.4s" repeatCount="indefinite"/></g>
+        <circle cx="330" cy="330" r="30" fill="#eef2f8"/>
+        <text class="lbl b" x="400" y="585" data-d=".4" style="fill:#3fe08f">descending blade</text>
+        <text class="lbl b" x="400" y="615" data-d=".4" style="fill:#3fe08f">more AOA · more thrust</text>
+        <text class="lbl b" x="20" y="585" data-d=".6" style="fill:#ffb21f">ascending blade</text>
+        <text class="lbl b" x="20" y="615" data-d=".6" style="fill:#ffb21f">less thrust</text>
+        <circle class="b" data-d="1" cx="420" cy="330" r="13" fill="#3fe08f"/>
+        <text class="lbl b" x="395" y="395" data-d="1.1" style="fill:#3fe08f">thrust center</text>
+        <text class="lbl b" x="395" y="423" data-d="1.1" style="fill:#3fe08f">moves right</text>
+        <path class="draw" data-d="1.4" d="M440 80Q330 30 220 80" stroke="#ff4fd8" stroke-width="5" fill="none" marker-end="url(#arw-mg)"/>
+        <text class="lbl b" x="200" y="60" data-d="1.6" style="fill:#ff4fd8" text-anchor="end">NOSE YAWS LEFT</text>
+        <path class="draw" data-d="1.9" d="M565 210A250 250 0 0 1 565 450" stroke="#2ad8f0" stroke-width="5" fill="none" marker-end="url(#arw-cy)"/>
+        <text class="lbl b" x="600" y="340" data-d="2.1" style="fill:#2ad8f0">rotation</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Propeller turns <b>clockwise</b> seen from the pilot's seat.</li>
+        <li class="b"><b>P-factor:</b> nose-high, the descending right blade has more AOA and thrust; the nose <b>yaws left</b>.</li>
+        <li class="b"><b>Torque</b> acts opposite the rotation: the airplane <b>rolls left</b>.</li>
+        <li class="b">Fix: <b class="gr">right rudder</b> and aileron pressure; it becomes instinctive.</li>
+        <li class="b"><b>Slipstream:</b> adding power raises the nose more than desired.</li>
+      </ul>
+      <div class="call tip b"><span class="lbl">Teaching point</span>Have the learner feel the yaw: add full power with the feet still, watch the nose move left, then fix it with the ball centered.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 3-19 · PHAK p. 5-33, Figure 5-51 (P-factor) · animated propeller drawing by Savary Lesson Plans (viewed from the pilot's seat)</div>
+  <aside class="notes"><p>AFH 3-19: “Under these conditions, torque and P-factor cause the airplane to roll and yaw to the left. To counteract this, right rudder and aileron flight control pressures should be used.”</p><p>The AFH note on attitude control: yaw control is used to cancel yaw-induced changes such as adverse yaw and propeller effects (AFH 3-5).</p></aside>
+</section>
+
+<!-- 11 CLIMBING TURN AERO -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · K2 · AFH 3-20</span>Climbing turns</div>
+  <h2 class="b">Bank in a climb and some of the lift goes to turning, not climbing</h2>
+  <div class="row c">
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 640 600">
+        <line x1="30" y1="520" x2="610" y2="520" stroke="#1c2a44" stroke-width="2"/>
+        <g transform="translate(300 340) rotate(20)"><use href="#ac-front" class="acft" transform="scale(4)"/></g>
+        <path class="draw" data-d=".3" d="M300 340L389 96" stroke="#3fe08f" stroke-width="7" marker-end="url(#arw-gr)" fill="none"/>
+        <text class="lbl-lg b" x="410" y="120" data-d=".5" style="fill:#3fe08f">Total lift</text>
+        <path class="draw" data-d="1" d="M300 340V105" stroke="#2ad8f0" stroke-width="6" marker-end="url(#arw-cy)" fill="none"/>
+        <text class="lbl b" x="20" y="150" data-d="1.2" style="fill:#2ad8f0">Vertical</text><text class="lbl b" x="20" y="178" data-d="1.2" style="fill:#2ad8f0">(holds up weight)</text>
+        <path class="draw" data-d="1.6" d="M300 96H380" stroke="#ff4fd8" stroke-width="6" marker-end="url(#arw-mg)" fill="none"/>
+        <text class="lbl b" x="250" y="60" data-d="1.8" style="fill:#ff4fd8">Horizontal (turns)</text>
+        <path class="draw" data-d="2.2" d="M300 340V500" stroke="#f7f4ec" stroke-width="6" marker-end="url(#arw-wh)" fill="none"/>
+        <text class="lbl b" x="320" y="500" data-d="2.4">Weight</text>
+        <text class="lbl b" x="30" y="470" data-d="2.6" style="fill:#ffb21f">shallow bank</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Same power: the airplane cannot keep the same pitch and airspeed as in the straight climb. It climbs at a <b>slightly shallower angle</b>.</li>
+        <li class="b"><b>Steep bank significantly decreases</b> the rate of climb. Medium or steep bank: climb performance degraded or <b>non-existent</b>.</li>
+        <li class="b">Compensate the lost vertical lift with <b>more pitch</b> (additional back pressure).</li>
+        <li class="b">Everything from level turns still applies: stability, <b>overbanking, adverse yaw, propeller effects</b>, more drag.</li>
+        <li class="b"><b>Rudder:</b> rolling right at high power and low speed needs substantial right rudder; to the left, P-factor partly cancels adverse yaw, so less.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 3-20 (climbing turns), p. 10-7 (rudder in climbing turns) · AFH p. 3-12 (lift components) · drawing by Savary Lesson Plans (bank illustrative)</div>
+  <aside class="notes"><p>AFH 3-20: “When turns are simultaneous with a climb, it is most effective to limit the turns to shallow bank angles. This provides for an efficient rate of climb.”</p><p>The rudder point comes from the AFH lazy-eight discussion (p. 10-7): in left climbing turns the left-yawing P-factor tends to cancel adverse yaw to the right, so less right rudder is needed; rolling right at low airspeed and high power requires substantial right rudder.</p></aside>
+</section>
+
+<!-- 12 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6 · AFH</span>K1 · K2 · K3 · S1</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 13 FRAMEWORK -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon pp. 137–138 · AIM 4-4-15</span>Before the climb · R2</div>
+  <h2 class="b sm">Paragon has no VFR climb page: wrap the AFH climb in CHEAPS and clearing</h2>
+  <div class="row">
+    <div class="col w40">
+      <div class="card b"><h3 class="cy">Pre-maneuver checklist · CHEAPS</h3>
+        <p class="mono" style="font-size:24px;line-height:1.6;color:#eef2f8">C · Clearing turns<br>H · Heading bug<br>E · ESP (in)active<br>A · Altitude bug<br>P · Power setting(s)<br>S · Systems / switches</p>
+        <p style="font-size:22px;margin-top:10px">Fuel pump ON for full-power and low-altitude (&lt;1,500 ft AGL) maneuvers · mixture RICH · landing light ON · strobe ON.</p></div>
+    </div>
+    <div class="col">
+      <div class="draw-box">
+        <svg class="dw" viewBox="0 0 900 420">
+          <path id="weave" class="path draw" data-dur="2.4" d="M40 220C140 160 220 160 320 220S500 280 600 220S780 160 870 220"/>
+          <g class="b" data-d=".6"><text class="lbl" x="150" y="130">gentle bank left · look</text></g>
+          <g class="b" data-d="1"><text class="lbl" x="420" y="320">gentle bank right · look</text></g>
+          <g class="b" data-d="1.4"><text class="lbl" x="40" y="400" style="fill:#2ad8f0">“Clear left, right, above, below”</text></g>
+          <use href="#ac-top" class="fly acft" data-path="#weave" data-dur="6" data-d="2.4" data-scale="1.3" data-loop/>
+        </svg>
+      </div>
+      <div class="call faa b"><span class="lbl">AIM 4-4-15b · climbs</span>During climbs in conditions that permit visual detection of other traffic, execute gentle banks, left and right, at a frequency which permits continuous visual scanning of the airspace.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Pre-Maneuver Checklist p. 137, Clearing Turns p. 138 · AIM 4-4-15 b, f · AFH p. 1-12 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon's maneuver section has no VFR “Straight Climbs and Climbing Turns” page. Its closest material: the pre-maneuver checklist, clearing turns, the V-speeds study table, Appendix F pitch pictures, and Climbs and Descents (IR) Tasks A and G. This deck teaches the AFH technique inside that framework.</p><p>Clearing turns (Paragon p. 138): scan left and right, medium-bank turn, scan above, below and ahead, roll level after 90°, repeat, then immediately begin the maneuver. AIM 4-4-15f: learners should verbalize clearing procedures; in a low-wing airplane, momentarily lower the wing in the direction of the intended turn and look.</p></aside>
+</section>
+
+<!-- 14 STRAIGHT CLIMB ENTRY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon IR Task A · AFH 3-19</span>Straight climb entry · S1</div>
+  <h2 class="b">Pitch and power together, then let the speed settle and trim</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Raise the nose</b> smoothly to the climb pitch attitude: picture outside, attitude indicator inside.<span class="co">PARAGON STEP 1 · AFH: GENTLE BACK PRESSURE</span></div>
+      <div class="step"><b>Throttle full</b> at the same time; <b>right rudder</b> as power comes in.<span class="co">PARAGON STEP 2 · AFH: SIMULTANEOUSLY</span></div>
+      <div class="step"><b>Hold the attitude</b> as the airspeed decreases to climb speed (VY 76 or 87 cruise climb).<span class="co">PARAGON STEP 3</span></div>
+      <div class="step"><b>Fly the airspeed with pitch:</b> too fast, raise the nose a little; too slow, lower it.<span class="co">PARAGON STEP 4 a–b · AFH: POWER FIXED</span></div>
+      <div class="step"><b>Trim</b> nose-up for hands-off once the airspeed is established.<span class="co">PARAGON STEP 5 · ACS K2</span></div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 900 560">
+        <path id="entry" class="path draw" data-dur="2.4" d="M40 440H300C360 440 380 420 430 390L860 140"/>
+        <circle class="pt b" cx="300" cy="440" r="9"/><text class="lbl b" x="180" y="490">1–2 · pitch + full throttle</text>
+        <circle class="pt b" cx="430" cy="390" r="9"/><text class="lbl b" x="470" y="420">3 · hold it, speed settles</text>
+        <circle class="pt b" cx="640" cy="268" r="9"/><text class="lbl b" x="660" y="320">4 · pitch for airspeed</text>
+        <circle class="pt b" cx="800" cy="175" r="9"/><text class="lbl b" x="560" y="140">5 · trim hands-off</text>
+        <text class="lbl b" x="40" y="400">CRUISE</text>
+        <use href="#ac-side" class="fly acft" data-side data-path="#entry" data-dur="6" data-d="2.4" data-scale="1.8" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Climbs and Descents (IR) Task A steps 1–5, p. 203 · AFH p. 3-19 · POH VB-2960 §4.5j · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon's written climb steps are its instrument (IR) constant airspeed climb. The same control sequence applies visually; only the attitude reference changes from the attitude indicator to the natural horizon (with the AI as crosscheck).</p><p>AFH 3-19: “A straight climb is entered by gently increasing back pressure on the elevator flight control to the pitch attitude referencing the airplane's nose to the natural horizon while simultaneously increasing engine power to the climb power setting.” Throughout the climb, with power fixed at climb power, airspeed is controlled with elevator.</p></aside>
+</section>
+
+<!-- 15 SIGHT PICTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">K3 · Paragon Appendix F</span>The pilot's visual references when performing the maneuver</div>
+  <h2 class="b">Each climb speed has its own place for the horizon</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <defs><clipPath id="wsclip"><rect x="0" y="0" width="900" height="600" rx="24"/></clipPath></defs>
+        <g clip-path="url(#wsclip)">
+          <rect x="0" y="0" width="900" height="600" fill="#0d2440"/>
+          <g><rect x="0" y="0" width="900" height="700" fill="#173523"/><line x1="0" y1="0" x2="900" y2="0" stroke="#ff4d5e" stroke-width="4"/>
+            <animateTransform attributeName="transform" type="translate" values="0 200;0 200;0 300;0 300;0 355;0 355;0 410;0 410;0 200" keyTimes="0;.2;.25;.45;.5;.7;.75;.95;1" dur="12s" repeatCount="indefinite"/></g>
+          <path d="M0 0H90L210 600H0Z" fill="#1a2436"/><path d="M900 0H810L690 600H900Z" fill="#1a2436"/>
+          <path d="M20 600L40 410Q70 300 220 300H680Q830 300 860 410L880 600Z" fill="#111a2a" stroke="#2a3a58" stroke-width="3"/>
+          <rect x="420" y="175" width="60" height="50" rx="8" fill="#2a3a58" stroke="#c9d2e3" stroke-width="2"/><line x1="420" y1="200" x2="480" y2="200" stroke="#c9d2e3" stroke-width="2"/>
+          <rect x="250" y="360" width="400" height="200" rx="10" fill="#0b1424" stroke="#2a3a58" stroke-width="2"/>
+          <g><line x1="0" y1="0" x2="900" y2="0" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="10 10" opacity=".8"/>
+            <animateTransform attributeName="transform" type="translate" values="0 200;0 200;0 300;0 300;0 355;0 355;0 410;0 410;0 200" keyTimes="0;.2;.25;.45;.5;.7;.75;.95;1" dur="12s" repeatCount="indefinite"/></g>
+        </g>
+        <text class="lbl" x="495" y="190" style="fill:#c9d2e3">wet compass</text>
+        <text class="lbl" x="250" y="292" style="fill:#c9d2e3">glare shield / cowling top</text>
+        <text class="lbl" x="48" y="440" style="fill:#c9d2e3">bottom corner</text>
+        <g class="lbl-lg" text-anchor="middle">
+          <text x="450" y="80" style="fill:#3fe08f">LEVEL · center of compass<animate attributeName="opacity" values="1;0;1" keyTimes="0;.225;.975" calcMode="discrete" dur="12s" repeatCount="indefinite"/></text>
+          <text x="450" y="80" opacity="0" style="fill:#2ad8f0">CRUISE CLIMB 87 · glare shield<animate attributeName="opacity" values="0;1;0" keyTimes="0;.225;.475" calcMode="discrete" dur="12s" repeatCount="indefinite"/></text>
+          <text x="450" y="80" opacity="0" style="fill:#ff4fd8">VY 76 · spinner on horizon<animate attributeName="opacity" values="0;1;0" keyTimes="0;.475;.725" calcMode="discrete" dur="12s" repeatCount="indefinite"/></text>
+          <text x="450" y="80" opacity="0" style="fill:#ffb21f">VX 64 · glare shield corner<animate attributeName="opacity" values="0;1;0" keyTimes="0;.725;.975" calcMode="discrete" dur="12s" repeatCount="indefinite"/></text>
+        </g>
+        <text class="lbl" x="450" y="125" text-anchor="middle" style="fill:#c9d2e3">red line = natural horizon · dashed where hidden</text>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Paragon pitch picture</th><th>Horizon sits at</th></tr>
+        <tr><td class="k">Level flight / VG</td><td>Center of the wet compass</td></tr>
+        <tr><td class="k">Cruise climb 87</td><td>Glare shield or top of the cowling</td></tr>
+        <tr><td class="k">VY 76</td><td>Spinner on the horizon</td></tr>
+        <tr><td class="k">VX 64</td><td>Bottom corner of the glare shield</td></tr>
+      </table>
+      <ul class="b">
+        <li class="b">The nose sets <b>pitch</b>; the <b>wingtips</b> confirm the wings are level.</li>
+        <li class="b">The picture depends on <b>seat position</b>: set it on the ground and sit the same way every flight.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Appendix F, P100i Pitch Pictures, p. 265 (photos not reproduced; schematic redrawn, positions illustrative) · AFH pp. 3-6, 3-19</div>
+  <aside class="notes"><p>Paragon Appendix F shows VFR and IFR (G3X) pictures for each speed. Bring the manual to the airplane and compare. Learn each picture exactly as Paragon describes it: center of the wet compass (level / VG), glare shield or top of the cowling (cruise climb), spinner on the horizon (VY), bottom corner of the glare shield (VX). The drawing only shows that the horizon moves lower in the windshield as the nose rises; it is not a substitute for the Appendix F photos.</p><p>AFH 3-6: reference points depend on the pilot's seating position, height and posture; the instructor may use removable tape or a dry-erase marker for reference lines early in training.</p></aside>
+</section>
+
+<!-- 16 TRIM -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">K2 · AFH 3-10 / 3-19</span>Flight control and trim use</div>
+  <h2 class="b">Hold the attitude with pressure first, then trim the pressure away</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <g stroke="#1c2a44" stroke-width="1.5"><line x1="100" y1="440" x2="870" y2="440"/><line x1="100" y1="80" x2="100" y2="440"/></g>
+        <g class="lbl"><text x="20" y="60">BACK PRESSURE YOU HOLD</text><text x="720" y="480">TIME</text><text x="60" y="446">0</text></g>
+        <path class="path draw" data-dur="2.6" d="M100 440H200C240 440 250 300 290 280S380 190 470 180H560C600 180 610 440 650 440H870"/>
+        <g class="b" data-d=".6"><circle class="pt" cx="200" cy="440" r="8"/><text class="lbl" x="120" y="500">raise nose + full throttle</text></g>
+        <g class="b" data-d="1.2"><text class="lbl" x="250" y="118" style="fill:#ffb21f">speed decays toward 76:</text><text class="lbl" x="250" y="146" style="fill:#ffb21f">nose wants to drop, hold more</text></g>
+        <g class="b" data-d="1.8"><circle class="pt" cx="600" cy="300" r="8"/><text class="lbl" x="620" y="290" style="fill:#3fe08f">trim nose-up</text><text class="lbl" x="620" y="318" style="fill:#3fe08f">pressure → zero</text></g>
+        <g class="b" data-d="2.2"><text class="lbl" x="660" y="420" style="fill:#2ad8f0">hands-off climb</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">As airspeed decreases during the entry, the <b>pitch attitude tends to lower</b> unless elevator pressure increases.</li>
+        <li class="b"><b>Nose-up trim</b> lets the pilot hold the climb attitude without holding back pressure.</li>
+        <li class="b">Trimmed, the pilot can <b>divert attention</b> to scanning and checklists.</li>
+        <li class="b">Hold the controls <b>with the fingers</b>, feel the pressures; rudder with the ball of the foot.</li>
+      </ul>
+      <div class="call err b"><span class="lbl">AFH 3-10 · common trim error</span>Overcontrolling with trim, or trying to fly the airplane with the trim. Set the attitude first, hold it, then trim out the pressure.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-3, 3-10, 3-19 · Paragon P100i V1.6 Climbs and Descents (IR) step 5, p. 203 · graph by Savary Lesson Plans (shape illustrative, no scale)</div>
+  <aside class="notes"><p>AFH 3-10: “A properly trimmed airplane is an indication of good piloting skills. Any control forces that the pilot feels should be a result of deliberate flight control pressure inputs during a planned change in airplane attitude.”</p><p>AFH 3-10: where several trim axes exist, trim rudder, then elevator, then aileron, once airspeed and pitch attitude are constant.</p></aside>
+</section>
+
+<!-- 17 MAINTAIN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S1 · AFH 3-19</span>Maintaining the climb</div>
+  <h2 class="b">Fly the picture, crosscheck the instruments, keep the ball centered</h2>
+  <div class="row">
+    <div class="col w55">
+      <figure class="fig b l"><div class="im"><img src="img/afh-3-21.webp" alt="FAA illustration: an airplane in a climb above two instrument panels, one analog and one glass, both showing a nose-up attitude, decreased airspeed and a positive vertical speed"></div>
+        <figcaption><b>Figure 3-21.</b> Climb indications. AFH p. 3-19</figcaption></figure>
+      <div class="call pf b"><span class="lbl">Paragon tip · Climbs (IR)</span>“The more stable the attitude indicator, the more stable the airspeed will be.” Make small changes with the attitude as the primary reference.</div>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Airspeed</b> with elevator; power stays at climb power.</li>
+        <li class="b"><b>Heading</b>: wingtips level to the horizon; heading bug on the G3X as crosscheck.</li>
+        <li class="b"><b>Coordination</b>: right rudder holds the ball centered as speed decays.</li>
+        <li class="b"><b>Engine</b>: RPM falls with altitude at full throttle; check pressures and temperatures stay in limits.</li>
+        <li class="b"><b>Traffic</b>: gentle banks left and right to see under and past the nose.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-5, 3-6, 3-19 · Paragon P100i V1.6 Climbs and Descents (IR) Task A tip, p. 204 · AIM 4-4-15b</div>
+  <aside class="notes"><p>AFH 3-19: “The pitch attitude to the natural horizon determines if the pitch attitude is correct and should be cross-checked to the flight instruments to verify climb performance.”</p><p>Have the learner call out the scan: “Picture, wingtips, outside... airspeed 76, ball centered, RPM and temperatures good, clear left.”</p></aside>
+</section>
+
+<!-- 18 CLIMBING TURN PROCEDURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S1 · AFH 3-20</span>Climbing turns</div>
+  <h2 class="b">Shallow bank, a little more back pressure, same airspeed</h2>
+  <div class="row c">
+    <div class="proc col">
+      <div class="step"><b>Clear</b> in the direction of the turn (lower the wing and look).<span class="co">AIM 4-4-15F · ACS R2</span></div>
+      <div class="step">Either <b>establish the climb first, then bank</b>, or <b>climb and turn together</b>.<span class="co">AFH 3-20 · BOTH ACCEPTED</span></div>
+      <div class="step"><b>Coordinated</b> aileron and rudder to a <b>shallow bank</b>; right turns need more right rudder.<span class="co">AFH 3-20, 10-7 · ACS K2</span></div>
+      <div class="step"><b>Add back pressure</b> for the lost vertical lift; hold the climb <b>airspeed</b> and a constant bank and rate of turn.<span class="co">AFH 3-20</span></div>
+      <div class="step"><b>Roll out</b> coordinated, leading the heading by about <b>half the bank angle</b>; relax the extra back pressure.<span class="co">AFH 3-16 RULE OF THUMB</span></div>
+    </div>
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="0,0;7,0;8,-15;8,-15;7,0;8,15;8,15;7,0" data-caps="LEVEL CRUISE|STRAIGHT CLIMB|ROLL IN LEFT · SHALLOW|HOLD PITCH + BANK|ROLL OUT · CLIMB|ROLL IN RIGHT · MORE RUDDER|HOLD PITCH + BANK|ROLL OUT · CLIMB" data-loop data-hold="1.4"></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-16, 3-20, 10-7 · AIM 4-4-15f · animated attitude indicator by Savary Lesson Plans (pitch and bank shown are illustrative; learn the real picture in the airplane)</div>
+  <aside class="notes"><p>AFH 3-20: “During climbing turns, as in any turn, the loss of vertical lift should be compensated by an increase in pitch attitude... If a medium or steep banked turn is used, climb performance is degraded or possibly non-existent.” Maintain a constant airspeed and constant rate of turn in both right and left turns; coordination of all flight controls is a primary factor.</p><p>Practice both directions: the rudder work is different left and right.</p></aside>
+</section>
+
+<!-- 19 LEVEL OFF -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon IR Task G · AFH 3-20</span>Level-off · S1</div>
+  <h2 class="b">Lead by 10% of the climb rate, lower the nose, then power and trim</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Smoothly lower the nose</b> starting about <b class="am">10% of the rate of climb</b> before the altitude: 500 fpm → 50 ft.<span class="co">PARAGON STEP 1 · AFH 3-20</span></div>
+      <div class="step"><b>Decrease power</b> to the cruise setting. AFH technique: keep climb power briefly until the airplane <b>accelerates to cruise speed</b>, then set cruise power.<span class="co">PARAGON STEP 2 · AFH 3-20</span></div>
+      <div class="step"><b>Trim</b> for hands-off once cruise altitude and airspeed are reached; fuel pump OFF.<span class="co">PARAGON STEP 3 · POH 4.5J</span></div>
+    </div>
+    <div class="col w55">
+    <div class="draw-box">
+      <svg class="dw" viewBox="0 95 900 440">
+        <line class="draw" x1="380" y1="150" x2="890" y2="150" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="12 9" data-keepdash/>
+        <text class="lbl b" x="700" y="130" style="fill:#2ad8f0">TARGET ALTITUDE</text>
+        <path id="lvl" class="path draw" data-dur="2.4" d="M30 500L520 190C560 166 600 150 680 150H890"/>
+        <line class="b" x1="520" y1="150" x2="520" y2="190" stroke="#ffb21f" stroke-width="4"/>
+        <circle class="pt b" cx="520" cy="190" r="9"/><text class="lbl b" x="505" y="128" text-anchor="end" style="fill:#ffb21f">lead ≈ 10% of VSI</text>
+        <text class="lbl b" x="230" y="460">CLIMB · VY 76</text>
+        <text class="lbl b" x="600" y="210">accelerating</text>
+        <text class="lbl b" x="890" y="250" text-anchor="end" style="fill:#3fe08f">cruise speed → power, trim</text>
+        <use href="#ac-side" class="fly acft" data-side data-path="#lvl" data-dur="6" data-d="2.4" data-scale="1.8" data-loop/>
+      </svg>
+    </div>
+    <div class="stats">
+    <div class="stat b"><div class="v"><span class="count" data-to="50">0</span><small>ft</small></div><div class="k">Lead at 500 fpm</div><div class="s2">AFH and Paragon example</div></div>
+    <div class="stat b"><div class="v">≈<span class="count" data-to="49">0</span><small>ft</small></div><div class="k">Lead at 487 fpm</div><div class="s2">POH Figure 5-15 example, calculated</div></div>
+  </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Climbs and Descents (IR) Task G, p. 215 · AFH p. 3-20 · POH VB-2960 §4.5j (fuel pump OFF at desired altitude), Figure 5-15 · 49 ft = 10% × 487 fpm, calculated</div>
+  <aside class="notes"><p>AFH 3-20: “The pitch attitude should be decreased smoothly and slowly to allow for the airspeed to increase. A loss of altitude may result if the pitch attitude is changed too rapidly without allowing the airspeed to increase proportionately.” Then: “climb power should be retained temporarily so that the airplane accelerates to the cruise airspeed.”</p><p>Paragon's written step 2 simply says decrease power to the cruise setting; teach Paragon's order and point out the AFH note about letting the airplane accelerate first.</p><p>The fuel pump was turned ON for the full-power maneuver (CHEAPS); the POH climb checklist turns it OFF at the desired altitude.</p></aside>
+</section>
+
+<!-- 20 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS-25</span>K4 · R1 · R2 · S1 · S2</div>
+  <h2 class="b" style="font-size:100px">Teach it, and what<br>the evaluator looks for</h2>
+</section>
+
+<!-- 21 INTEGRATED -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag">K4 · AFH 3-5</span>Integrated flight instruction</div>
+  <h2 class="b sm">About 90% of attention outside, no more than about 10% inside</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/afh-3-5.webp" alt="FAA illustration: view from a flight deck with a pie chart showing 90 percent of the pilot's attention outside and no more than 10 percent inside on the instruments"></div>
+      <figcaption><b>Figure 3-5.</b> Integrated flight instruction teaches pilots to use both external and instrument attitude references. AFH p. 3-5</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Control the attitude <b>outside</b>; <b>validate</b> it with quick instrument checks; correct outside.</li>
+        <li class="b">Learners often correct <b>while still looking inside</b>, or fixate on instruments.</li>
+      </ul>
+      <table class="t b">
+        <tr><th>Paragon crosscheck</th><th>Pitch</th><th>Bank</th><th>Power</th></tr>
+        <tr><td class="k">Climb entry (CS)</td><td>AI</td><td>HI/HSI bug</td><td>Tach</td></tr>
+        <tr><td class="k">Constant-speed climb</td><td>ASI</td><td>HI/HSI bug</td><td>Tach</td></tr>
+      </table>
+      <div class="call tip b"><span class="lbl">Teaching point</span>Integrated instruction does not prepare a pilot for flight in IMC. Losing the natural horizon is an emergency.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-5, 3-6, Figure 3-5 · Paragon P100i V1.6 Appendix E, Instrument Crosscheck, p. 264 (primary instruments)</div>
+  <aside class="notes"><p>Paragon Appendix E supporting instruments: climb entry, pitch VSI, bank TC and AI, power ASI; constant-speed climb, pitch VSI, bank TC and AI, power ASI.</p><p>AFH 3-6: a pitch change of several inches against the horizon may be a barely visible movement of the attitude indicator's reference bar. The instructor may use instrument covers early to break instrument fixation.</p></aside>
+</section>
+
+<!-- 22 TEACH -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag">S1 · ACS-25 Appendix 1</span>Demonstrate and explain</div>
+  <h2 class="b sm">Fly it and talk it at the same time, then hand it over</h2>
+  <div class="row">
+    <div class="col">
+      <ol class="b">
+        <li class="step">Learner <b>studies</b> the maneuver in the standards manual and online CBT.</li>
+        <li class="step">CFI <b>introduces and demonstrates</b> it.</li>
+        <li class="step">CFI <b>talks the learner through</b> it.</li>
+        <li class="step">Learner <b>practices</b> under supervision and memorizes the procedure.</li>
+        <li class="step">CFI <b>authorizes solo practice</b>.</li>
+      </ol>
+      <div class="call pf b"><span class="lbl">Paragon · positive exchange of controls</span>“I have the flight controls.” · “You have the flight controls.” · “I have the flight controls.”</div>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">ACS-25 · skills wording</span>The applicant “demonstrates and simultaneously explains how to” establish, maintain, and level off from climbs and climbing turns.</div>
+      <div class="call faa b"><span class="lbl">ACS-25 Appendix 1</span>The evaluator may act as a student during selected maneuvers to evaluate the applicant's ability to analyze and correct simulated common errors.</div>
+      <div class="call tip b"><span class="lbl">Suggested building blocks</span>Straight climb first, then level-off, then climbing turns in each direction, then climbing turns to an assigned heading and altitude.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Introduction p. 96, Positive Exchange of Controls p. 139 · FAA-S-ACS-25 AI.VIII.C, p. 56, Appendix 1 p. 95</div>
+  <aside class="notes"><p>Paragon (p. 96) recommends segmenting training into building blocks with enough repetition. The block order on the slide is a suggested sequence that follows the AFH chapter order (climb, level-off, climbing turns).</p></aside>
+</section>
+
+<!-- 23 STANDARD -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">ACS-25 · Paragon</span>Performance standard</div>
+  <h2 class="b sm">No numbers in the task: fly to a commercial standard while you teach</h2>
+  <div class="row">
+    <div class="col">
+      <table class="t b">
+        <tr><th>The evaluator confirms the applicant's…</th></tr>
+        <tr><td class="k">Ability to apply the fundamentals of instructing</td></tr>
+        <tr><td class="k">Knowledge of and ability to teach the subject matter, procedures, and maneuvers</td></tr>
+        <tr><td class="k">Ability to perform the Tasks at the level of a commercial pilot while giving effective flight instruction</td></tr>
+        <tr><td class="k">Ability to analyze and correct common errors</td></tr>
+      </table>
+    </div>
+    <div class="col w45">
+      <div class="call pf b"><span class="lbl">Paragon · Climbs and Descents (IR) completion standards</span>Altitude ±100 ft in level flight, headings ±10°, airspeed ±10 kt, bank ±5° in turns.</div>
+      <div class="stats">
+        <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>kt</small></div><div class="k">Airspeed</div></div>
+        <div class="stat b"><div class="v">±<span class="count" data-to="100">0</span><small>ft</small></div><div class="k">Altitude, level flight</div></div>
+      </div>
+      <div class="stats">
+        <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>°</small></div><div class="k">Heading</div></div>
+        <div class="stat b"><div class="v">±<span class="count" data-to="5">0</span><small>°</small></div><div class="k">Bank</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 AI.VIII.C p. 56 and Appendix 1 p. 95 · Paragon P100i V1.6 Climbs and Descents (IR) completion standards, p. 216</div>
+  <aside class="notes"><p>AI.VIII.C.S1 has no tolerances. The Paragon numbers are its completion standard for the instrument climbs and descents, used here as a training target, not as an ACS requirement.</p></aside>
+</section>
+
+<!-- 24 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1 · R2 · identify, assess, mitigate</div>
+  <h2 class="b sm">Two risks: losing the big picture, and missing the traffic you climb into</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b></span></div>
+  <div class="grid g3">
+    <div class="card b"><h3 class="am">Identify</h3><p>Chasing the airspeed needle; heads-down on the G3X, checklists or radios while the speed decays.</p></div>
+    <div class="card b"><h3 class="am">Assess</h3><p>Fixation on one item reduces overall awareness; workload can saturate the learner (PHAK 2-24).</p></div>
+    <div class="card b"><h3 class="gr">Mitigate</h3><p>90/10 integrated scan, trim to free attention, CHEAPS before the climb; plan, prioritize, sequence. Overloaded: stop, think, slow down.</p></div>
+  </div>
+  <div class="el b" style="margin-top:10px"><span class="c cr">R2</span><span class="x"><b>Collision hazards.</b></span></div>
+  <div class="grid g3">
+    <div class="card b"><h3 class="am">Identify</h3><p>The nose-high attitude creates blind spots; a low wing limits visibility below.</p></div>
+    <div class="card b"><h3 class="am">Assess</h3><p>Climbs and departures happen near airports: most midair collisions occur within 5 miles of an airport, in good VFR weather.</p></div>
+    <div class="card b"><h3 class="gr">Mitigate</h3><p>Clearing turns, gentle banks left and right, call “clear,” lower the wing before turning, cruise climb 87 for visibility over the nose.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>ACS-25 AI.VIII.C R1, R2 · PHAK p. 2-24 · AFH pp. 1-10, 1-11, 3-5, 3-10, 8-5 · AIM 4-4-15 b, f, g · POH VB-2960 §4.5j · Paragon P100i V1.6 p. 137</div>
+  <aside class="notes"><p>AIM 4-4-15g lists the limits of visual scanning, including that the attitude of the aircraft creates additional blind spots. AFH 8-5: high-wing airplanes have restricted visibility above, low-wing airplanes below; banking from time to time uncovers blind spots.</p><p>AFH 3-10: trim “provides an opportunity for the pilot to divert attention to other tasks.” A learner who never trims has less attention left for traffic.</p></aside>
+</section>
+
+<!-- 25 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1 · S2</div>
+  <h2 class="b sm">Skills the evaluator will watch you fly and teach</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Establish, maintain, and level off from climbs and climbing turns.</b><span class="why">Pitch and full power together, trim, VY 76 or cruise climb 87 on the picture, shallow coordinated climbing turns both ways, lead the level-off by 10% of the VSI, accelerate, set cruise power, trim.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Analyze and correct common errors related to this Task.</b><span class="why">The evaluator may play the student: name the error, explain its cause, give the correction, and have the learner fly it again.</span></span></div>
+  <div class="draw-box" style="margin-top:10px">
+    <svg class="dw" viewBox="0 0 1700 300">
+      <line x1="40" y1="215" x2="1660" y2="215" stroke="#1c2a44" stroke-width="2"/>
+      <line class="draw" data-d="1" x1="980" y1="70" x2="1660" y2="70" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="12 9" data-keepdash/>
+      <path id="sk" class="path draw" data-dur="2.6" d="M40 215H260C300 215 320 205 350 195L1000 75C1040 68 1070 70 1110 70H1660"/>
+      <g class="b" data-d=".6"><circle class="pt" cx="300" cy="212" r="9"/><text class="lbl-lg" x="140" y="270" style="fill:#3fe08f">ESTABLISH</text><text class="lbl" x="140" y="298">pitch + power · trim</text></g>
+      <g class="b" data-d="1.2"><text class="lbl-lg" x="560" y="230" style="fill:#3fe08f">MAINTAIN</text><text class="lbl" x="560" y="262">picture · airspeed · ball · climbing turns L and R</text></g>
+      <g class="b" data-d="1.8"><circle class="pt" cx="980" cy="79" r="9"/><text class="lbl-lg" x="1040" y="140" style="fill:#3fe08f">LEVEL OFF</text><text class="lbl" x="1040" y="172">10% lead · accelerate · cruise power · trim</text></g>
+      <g class="b" data-d="2.2"><text class="lbl" x="1300" y="45" style="fill:#2ad8f0">TARGET ALTITUDE</text></g>
+      <use href="#ac-side" class="fly acft" data-side data-path="#sk" data-dur="7" data-d="2.6" data-scale="1.6" data-loop/>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 AI.VIII.C S1, S2, p. 56 · Appendix 1 p. 95</div>
+</section>
+
+<!-- 26 ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">AFH 3-20 · AI.VIII.C K5 · S2</span>Common errors related to this Task</div>
+  <h2 class="b sm">The AFH lists ten climb and climbing-turn errors; each has a fix in the AFH text</h2>
+  <div class="errs faa" style="grid-template-columns:1fr 1fr;gap:10px 16px">
+    <div class="er b"><h4>1 · Attempting to establish climb pitch attitude by primarily referencing the airspeed indicator and chasing the airspeed.</h4><p><span class="lb fx">Fix</span>Set pitch to the natural horizon, cross-check the instruments; with climb power fixed, control airspeed with elevator.<span class="pg">AFH 3-19</span></p></div>
+    <div class="er b"><h4>2 · Applying elevator pressure too aggressively resulting in an excessive climb angle.</h4><p><span class="lb fx">Fix</span>Enter by gently increasing back pressure to the pitch attitude on the horizon; be prepared for slipstream effects.<span class="pg">AFH 3-19</span></p></div>
+    <div class="er b"><h4>3 · Inadequate or inappropriate rudder pressure during climbing turns.</h4><p><span class="lb fx">Fix</span>Coordination of all flight controls is a primary factor; manage adverse yaw and propeller effects with the controls.<span class="pg">AFH 3-20</span></p></div>
+    <div class="er b"><h4>4 · Allowing the airplane to yaw during climbs usually due to inadequate right rudder pressure.</h4><p><span class="lb cz">Cause</span>Torque and P-factor cause the airplane to roll and yaw to the left.<span class="pg">AFH 3-19</span></p><p><span class="lb fx">Fix</span>Use right rudder and aileron flight control pressures to counteract it.<span class="pg">AFH 3-19</span></p></div>
+    <div class="er b"><h4>5 · Fixation on the airplane&#8217;s nose during straight climbs, resulting in climbing with one wing low.</h4><p><span class="lb fx">Fix</span>Reference the wingtips to maintain the climb attitude while cross-checking the flight instruments.<span class="pg">AFH 3-19</span></p></div>
+    <div class="er b"><h4>6 · Initiating a climbing turn without coordinated use of flight controls, resulting in no turn and a climb with one wing low.</h4><p><span class="lb fx">Fix</span>Apply rudder simultaneously with aileron in the direction of turn.<span class="pg">AFH 3-12</span></p></div>
+    <div class="er b"><h4>7 · Improper coordination resulting in a slip that counteracts the rate of climb, resulting in little or no altitude gain.</h4><p><span class="lb fx">Fix</span>Sense the slip (pressed toward the inside of the turn) and use rudder to keep the flight coordinated.<span class="pg">AFH 3-11, 3-13</span></p></div>
+    <div class="er b"><h4>8 · Inability to keep pitch and bank attitude constant during climbing turns.</h4><p><span class="lb fx">Fix</span>Hold a constant, shallow bank; add back pressure for the lost vertical lift; trim nose-up.<span class="pg">AFH 3-19, 3-20</span></p></div>
+    <div class="er b"><h4>9 · Attempting to exceed the airplane&#8217;s climb capability.</h4><p><span class="lb fx">Fix</span>Consult the AFM/POH performance charts for the conditions; limit climbing turns to shallow banks.<span class="pg">AFH 3-17, 3-20</span><br><span class="lb fx" style="color:var(--bl)">POH</span>P100i chart: Figure 5-15, Climb Performance.<span class="pg">POH p. 5-18</span></p></div>
+    <div class="er b"><h4>10 · Using excessive forward elevator pressure during level-off resulting in a loss of altitude or excessive low G-force.</h4><p><span class="lb cz">Cause</span>Altitude is lost if pitch is changed too rapidly for the airspeed to increase.<span class="pg">AFH 3-20</span></p><p><span class="lb fx">Fix</span>Lead by ~10% of the climb rate; lower the nose smoothly and slowly.<span class="pg">AFH 3-20</span></p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 3-20 (common errors 1–10, FAA wording) · fixes: AFH pp. 3-11, 3-12, 3-13, 3-17, 3-19, 3-20 · POH VB-2960 Fig. 5-15 p. 5-18 (error 9)</div>
+  <aside class="notes"><p>Each card is the AFH p. 3-20 list item word for word, with the correction the AFH text itself gives. Causes are shown only where the AFH states them: error 4 (torque and P-factor yaw the airplane left, AFH 3-19) and error 10 (altitude loss when pitch is changed too rapidly for the airspeed to increase, AFH 3-20).</p><p>Error 9: the AFH says to consult the AFM/POH performance charts for the conditions (3-17); in the P100i that chart is POH Figure 5-15, Climb Performance. Climb performance is degraded or possibly non-existent in medium or steep banks (3-20).</p><p>Error 10 example from the AFH: climbing at 500 fpm, begin the level-off 50 ft before the altitude.</p><p>For S2, let the learner make the error, then give the AFH correction.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

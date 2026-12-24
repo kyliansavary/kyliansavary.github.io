@@ -1,0 +1,900 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Communications, Light Signals, and Runway Lighting Systems · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Communications, Light Signals, and Runway Lighting Systems","codes":["PA.III.A","CA.III.A","AI.VI.A"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"PA.III.A":["K1","K2","K3","K4","K5","K6","K7","K8","K9","R1","R2","R4","S1","S2","S3"],
+"CA.III.A":["K1","K2","K3","K4","K5","K6","K7","K8","K9","R1","R2","R3","S1","S2","S3"],
+"AI.VI.A":["K1","K2","K3","K4","K5","K6","K7","K8","K9","R1","R2","S1","S2","S3","S4"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Airport operations</span>Private · Commercial · CFI</div>
+  <h1 class="b" style="margin-top:26px;font-size:104px">Communications,<br>Light Signals &amp;<br>Runway Lighting</h1>
+  <div class="sub b" style="max-width:820px">Pick the frequency · say it the standard way · squawk the right code · read the light</div>
+  <div class="codes b"><span><b>PA.III.A</b> Private ACS-6C</span><span><b>CA.III.A</b> Commercial ACS-7B</span><span><b>AI.VI.A</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:100px;top:150px;width:800px;height:720px">
+    <svg class="dw" viewBox="0 0 1000 900">
+      <rect x="250" y="560" width="520" height="64" rx="4" fill="#1a2232" stroke="#2a3a58" stroke-width="2"/>
+      <path d="M280 592H740" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="22 18" opacity=".7"/>
+      <g fill="#f7f4ec"><circle cx="270" cy="556" r="4"/><circle cx="350" cy="556" r="4"/><circle cx="430" cy="556" r="4"/><circle cx="510" cy="556" r="4"/><circle cx="590" cy="556" r="4"/><circle cx="270" cy="628" r="4"/><circle cx="350" cy="628" r="4"/><circle cx="430" cy="628" r="4"/><circle cx="510" cy="628" r="4"/><circle cx="590" cy="628" r="4"/></g>
+      <g fill="#ffb21f"><circle cx="670" cy="556" r="4"/><circle cx="750" cy="556" r="4"/><circle cx="670" cy="628" r="4"/><circle cx="750" cy="628" r="4"/></g>
+      <path class="ghost" d="M150 592H860A110 110 0 0 0 860 372H160A110 110 0 0 0 160 592"/>
+      <path id="hpat" class="path draw" data-dur="2.6" d="M150 592H860A110 110 0 0 0 860 372H160A110 110 0 0 0 160 592H250"/>
+      <polygon points="520,760 60,560 60,640" fill="#3fe08f" opacity=".5">
+        <animate attributeName="fill" values="#3fe08f;#3fe08f;#3fe08f;#3fe08f;#3fe08f;#3fe08f;#3fe08f;#3fe08f;#ff4d5e;#ff4d5e;#ff4d5e;#ff4d5e" keyTimes="0;.0833;.1667;.25;.3333;.4167;.5;.5833;.6667;.75;.8333;.9167" calcMode="discrete" dur="9s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".5;.5;.5;.5;.5;0;.5;0;.5;.5;.5;.5" keyTimes="0;.0833;.1667;.25;.3333;.4167;.5;.5833;.6667;.75;.8333;.9167" calcMode="discrete" dur="9s" repeatCount="indefinite"/>
+      </polygon>
+      <rect x="500" y="740" width="40" height="110" fill="#22304a" stroke="#4a5d80" stroke-width="2"/>
+      <path d="M484 712H556L548 744H492Z" fill="#2ad8f0" opacity=".85"/>
+      <text class="lbl" x="560" y="840">TOWER</text>
+      <g class="lbl-lg" style="font-size:30px">
+        <text x="40" y="250" style="fill:#3fe08f" opacity="0">STEADY GREEN · cleared to land<animate attributeName="opacity" values="1;0;0" keyTimes="0;.3333;.6667" calcMode="discrete" dur="9s" repeatCount="indefinite"/></text>
+        <text x="40" y="250" style="fill:#3fe08f" opacity="0">FLASHING GREEN · return for landing<animate attributeName="opacity" values="0;1;0" keyTimes="0;.3333;.6667" calcMode="discrete" dur="9s" repeatCount="indefinite"/></text>
+        <text x="40" y="250" style="fill:#ff4d5e" opacity="0">STEADY RED · give way, keep circling<animate attributeName="opacity" values="0;0;1" keyTimes="0;.3333;.6667" calcMode="discrete" dur="9s" repeatCount="indefinite"/></text>
+      </g>
+      <text class="lbl" x="40" y="290">AIRCRAFT IN FLIGHT · AIM TBL 4-3-1</text>
+      <use href="#ac-top" class="fly acft" data-path="#hpat" data-dur="11" data-scale="1.3" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>One deck for three tests: Private (PA.III.A), Commercial (CA.III.A) and Flight Instructor (AI.VI.A). The knowledge is the same; the CFI must also teach it and analyze common errors.</p><p>Paragon has no separate maneuver page for this task. The deck uses the AIM and PHAK for procedures, the PA-28-181 POH (VB-2960) for the P100i radios and failure checklists, and the Paragon Standards Manual P100i V1.6 for the avionics description and the radio-related standards it sets (COM 1 in flight, flight following, declaring an emergency).</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs: talk, squawk, lose the radio, read the lights, pass the checkride</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Radios &amp; phraseology</text><text class="lbl" x="20" y="560">frequencies · calls · readbacks</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="380" y="90">2 · Transponder &amp; radar</text><text class="lbl" x="380" y="60">codes · ident · radar services</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="780" y="490">3 · Lost comm &amp; emergencies</text><text class="lbl" x="780" y="520">P100i COM failure · 7600 · 7700 · NTSB</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1150" y="70">4 · Light signals &amp; lighting</text><text class="lbl" x="1150" y="40">light gun · runway lights · PAPI · RWSL</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1380" y="380">5 · Standards</text><text class="lbl" x="1380" y="410">risks · skills · CFI elements</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS · AIM 4-2-1</span>Objective</div>
+  <h2 class="b">The radio is a link that can break fast: the goal is understanding</h2>
+  <div class="row">
+    <div class="col w55">
+      <div class="call faa b"><span class="lbl">Private / Commercial objective</span>“…satisfactory knowledge, risk management, and skills associated with normal and emergency radio communications, air traffic control (ATC) light signals, and runway lighting systems.”</div>
+      <div class="call faa b"><span class="lbl">CFI objective · AI.VI.A</span>“…understands communications, ATC light signals, and runway lighting systems and can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.”</div>
+      <div class="call b"><span class="lbl">AIM 4-2-1</span>“Radio communications are a critical link in the ATC system. The link can be a strong bond between pilot and controller or it can be broken with surprising speed and disastrous results.” The single most important thought is <b>understanding</b>.</div>
+    </div>
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 640 560">
+        <rect x="40" y="440" width="560" height="10" fill="#1c2a44"/>
+        <rect x="90" y="300" width="44" height="140" fill="#22304a" stroke="#4a5d80" stroke-width="2"/>
+        <path d="M72 272H152L144 304H80Z" fill="#2ad8f0" opacity=".85"/>
+        <text class="lbl" x="60" y="490">ATC</text>
+        <g transform="translate(470 150)"><use href="#ac-side" class="acft" transform="scale(2.6)"/></g>
+        <text class="lbl" x="400" y="230">YOU</text>
+        <g fill="none" stroke="#2ad8f0" stroke-width="4">
+          <path d="M180 250Q205 280 180 310"><animate attributeName="opacity" values="0;1;0" dur="2s" repeatCount="indefinite"/></path>
+          <path d="M210 230Q250 280 210 330"><animate attributeName="opacity" values="0;1;0" dur="2s" begin=".3s" repeatCount="indefinite"/></path>
+          <path d="M240 210Q295 280 240 350"><animate attributeName="opacity" values="0;1;0" dur="2s" begin=".6s" repeatCount="indefinite"/></path>
+        </g>
+        <g fill="none" stroke="#ff4fd8" stroke-width="4">
+          <path d="M390 130Q365 160 390 190"><animate attributeName="opacity" values="0;1;0" dur="2s" begin="1s" repeatCount="indefinite"/></path>
+          <path d="M360 110Q320 160 360 210"><animate attributeName="opacity" values="0;1;0" dur="2s" begin="1.3s" repeatCount="indefinite"/></path>
+          <path d="M330 90Q275 160 330 230"><animate attributeName="opacity" values="0;1;0" dur="2s" begin="1.6s" repeatCount="indefinite"/></path>
+        </g>
+        <text class="lbl-lg b" x="180" y="60" data-d=".6" style="fill:#3fe08f">LISTEN · THINK · TALK</text>
+        <text class="lbl b" x="200" y="400" data-d="1">call · readback · confirm</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 16 · FAA-S-ACS-7B p. 16 · FAA-S-ACS-25 p. 32 · AIM 4-2-1 a–b (p. 4-2-1) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The most dangerous radio call is the one that was misunderstood. AIM 4-2-1 says brevity matters, but when concise phraseology is not adequate, use whatever words are necessary to get the message across.</p></aside>
+</section>
+
+<!-- 4 ELEMENT MAP -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS</span>Same task, three books</div>
+  <h2 class="b sm">The same knowledge on all three tests, with different element numbers</h2>
+  <table class="t b">
+    <tr><th>Element</th><th>Private PA.III.A</th><th>Commercial CA.III.A</th><th>CFI AI.VI.A</th></tr>
+    <tr><td class="k">Frequencies · phraseology · light signals · transponder · lost comm · equipment · radar</td><td class="n">K1–K7</td><td class="n">K1–K7</td><td class="n">K1–K7</td></tr>
+    <tr><td class="k">NTSB accident/incident reporting</td><td class="n">K8</td><td class="n">K8</td><td class="dim">—</td></tr>
+    <tr><td class="k">Runway Status Lighting Systems</td><td class="n">K9</td><td class="n">K9</td><td class="n">K8</td></tr>
+    <tr><td class="k">Common errors related to this Task</td><td class="dim">—</td><td class="dim">—</td><td class="n">K9 · S4</td></tr>
+    <tr><td class="k">Risk: communication · declaring an emergency</td><td class="n">R1 · R2</td><td class="n">R1 · R2</td><td class="n">R1 · R2</td></tr>
+    <tr><td class="k">Risk: use of non-standard phraseology</td><td class="n">R4</td><td class="n">R3</td><td class="dim">—</td></tr>
+    <tr><td class="k">Skills: select frequencies · transmit · acknowledge and comply</td><td class="n">S1–S3</td><td class="n">S1–S3</td><td class="n">S1–S3</td></tr>
+  </table>
+  <div class="call b" style="margin-top:22px"><span class="lbl">Archived</span>PA.III.A.R3 is archived in ACS-6C, so the Private risk list skips from R2 to R4.</div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 16 · FAA-S-ACS-7B p. 16 · FAA-S-ACS-25 p. 32 (references: 14 CFR part 91; AIM; FAA-H-8083-2, -3, -9 (CFI), -25)</div>
+  <aside class="notes"><p>This deck keeps the PA/CA element numbers in the kicker of each slide and adds the CFI number when it differs (for example RWSL: PA/CA K9 = AI K8).</p></aside>
+</section>
+
+<!-- 5 SECTION RADIOS -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">01</div>
+  <div class="kick b"><span class="tag">K1 · K2 · S1 · S2 · S3</span>Radios and phraseology</div>
+  <h2 class="b" style="font-size:100px">The right frequency,<br>the standard words</h2>
+</section>
+
+<!-- 6 P100i RADIOS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag mg">P100i · POH 7 · Paragon</span>The airplane's radios · S1</div>
+  <h2 class="b">Two COMs, one audio panel, one transponder: know which box does what</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 980 600">
+        <g class="b" data-d=".2"><rect x="10" y="250" width="170" height="100" rx="12" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl-lg" x="95" y="295" text-anchor="middle">Headset</text><text class="lbl" x="95" y="328" text-anchor="middle">mic · PTT</text></g>
+        <g class="b" data-d=".5"><rect x="250" y="240" width="230" height="120" rx="12" fill="#0b1424" stroke="#ffb21f" stroke-width="3"/><text class="lbl-lg" x="365" y="290" text-anchor="middle">GMA 245R</text><text class="lbl" x="365" y="325" text-anchor="middle">audio panel</text></g>
+        <g class="b" data-d=".8"><rect x="580" y="40" width="390" height="130" rx="12" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="775" y="88" text-anchor="middle">GNC 255A · COM 1</text><text class="lbl" x="775" y="122" text-anchor="middle">panel Nav/Com</text><text class="lbl" x="775" y="152" text-anchor="middle">CB COM 1 · row 1 col 6</text></g>
+        <g class="b" data-d="1.1"><rect x="580" y="235" width="390" height="130" rx="12" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl-lg" x="775" y="283" text-anchor="middle">GTR 20 · VHF COM</text><text class="lbl" x="775" y="317" text-anchor="middle">remote, run by G3X</text><text class="lbl" x="775" y="347" text-anchor="middle">118.000–136.975 MHz</text></g>
+        <g class="b" data-d="1.4"><rect x="580" y="430" width="390" height="130" rx="12" fill="#0b1424" stroke="#ff4fd8" stroke-width="3"/><text class="lbl-lg" x="775" y="478" text-anchor="middle">GNX 375</text><text class="lbl" x="775" y="512" text-anchor="middle">GPS + Mode S xpdr</text><text class="lbl" x="775" y="542" text-anchor="middle">ADS-B Out 1090 ES</text></g>
+        <path class="draw" data-d="1.6" d="M180 300H250" stroke="#f7f4ec" stroke-width="4" fill="none"/>
+        <path class="draw" data-d="1.8" d="M480 280C530 280 530 105 580 105" stroke="#f7f4ec" stroke-width="4" fill="none"/>
+        <path class="draw" data-d="1.9" d="M480 300H580" stroke="#f7f4ec" stroke-width="4" fill="none"/>
+        <path class="draw" data-d="2.0" d="M365 360V495H580" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="10 8" fill="none" data-keepdash/>
+        <text class="lbl b" x="380" y="440" data-d="2.2">G3X XPDR box</text>
+        <circle r="8" fill="#2ad8f0"><animateMotion dur="2.4s" repeatCount="indefinite" path="M180 300H250M480 280C530 280 530 105 580 105"/></circle>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b class="gr">COM 1</b> is the <b>GNC 255A</b> (the POH calls it the “external com”).</li>
+        <li class="b">The <b>GTR 20</b> is a remote COM fully controlled by the <b>G3X Touch</b> displays (CNS bar: COM, STBY, MIC/COM, XPDR, IDENT).</li>
+        <li class="b">GNC 255A keys: <b>FLIP/FLOP</b> swaps active/standby, <b>MON</b> listens to standby, <b>FUNC → RECENT FREQS</b> recalls the last 20.</li>
+      </ul>
+      <div class="call pf b"><span class="lbl">Paragon standard</span>Paragon has no separate procedure for this task; the radio flows here come from the POH and AIM. Paragon: “COM 1 should be used at all times in flight.” With a G3X (PFD) failure, COM 2 is lost and COM 1 cannot be selected if COM 2 was in use; the system switches to COM 1.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §7 pp. 7-25 to 7-27, §3 pp. 3-26, 3-27 · Paragon P100i V1.6 pp. 68, 73–74, 87–89, 251 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Have the student point at each box in the airplane. The audio panel (GMA 245R) is remote behind the panel and is controlled on the G3X. The POH PFD-failure checklist says COM1 (external com): tune as necessary, and lists Com 2 as inoperative.</p></aside>
+</section>
+
+<!-- 7 K1 OBTAIN FREQUENCIES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PA/CA/AI K1</span>How to obtain appropriate radio frequencies</div>
+  <h2 class="b">Find every frequency before engine start, not while taxiing</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="grid g2">
+        <div class="card b"><h3>Chart Supplement</h3><p>The most comprehensive airport data: communications, lighting and the radio-controlled lighting frequency.</p></div>
+        <div class="card b"><h3>Aeronautical charts</h3><p>Sectional tower / CTAF data. CTAF also on approach and DP charts, or ask any FSS.</p></div>
+        <div class="card b"><h3>NOTAMs</h3><p>Temporary changes: closed frequencies, tower hours, lighting out.</p></div>
+        <div class="card b"><h3>ATIS</h3><p>Recorded noncontrol information; also names the frequencies to use.</p></div>
+      </div>
+      <div class="call tip b"><span class="lbl">In the P100i</span>The GNC 255A labels stored frequencies by type: tower, ground, ATIS, AWOS, CTAF, UNICOM, approach, departure, clearance, FSS, mandatory frequency.</div>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Use</th><th>Frequency</th><th>Source</th></tr>
+        <tr><td class="k">Ground control (most)</td><td class="n">121.6–121.9</td><td>AIM 4-3-14</td></tr>
+        <tr><td class="k">MULTICOM (none of these)</td><td class="n">122.9</td><td>AIM 4-1-11</td></tr>
+        <tr><td class="k">UNICOM (nontowered)</td><td class="n">122.7 · 122.8 · 123.0 …</td><td>AIM TBL 4-1-2</td></tr>
+        <tr><td class="k">UNICOM with tower/FSS</td><td class="n">122.95</td><td>AIM TBL 4-1-2</td></tr>
+        <tr><td class="k">FSS en route simplex</td><td class="n">122.2</td><td>AIM 4-2-14</td></tr>
+        <tr><td class="k">Emergency</td><td class="n">121.5</td><td>AIM 6-3-1</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C p. 14-3 · AIM 4-1-9 (p. 4-1-4), 4-1-11, 4-1-13, 4-2-14, 4-3-14 c–d, 6-3-1 h · Paragon P100i V1.6 p. 90 (GNC 255A frequency type list)</div>
+  <aside class="notes"><p>Full AIM TBL 4-1-2 UNICOM list for airports without an operating tower: 122.700, 122.725, 122.800, 122.975, 123.000, 123.050, 123.075. With a tower or FSS on the airport: 122.950.</p><p>Ground control frequencies are mostly 121.6–121.9 MHz, so a controller may say “contact ground point seven” for 121.7. If there is any doubt about which frequency is in use, ask (AIM 4-3-14 d).</p><p>Build a frequency list for the departure, en route and destination airports during preflight, then load the next frequency into standby before you need it.</p></aside>
+</section>
+
+<!-- 8 S1 FREQUENCY FLOW -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">S1</span>Select and activate appropriate frequencies</div>
+  <h2 class="b">A towered flight is a chain of frequencies: always know the next one</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 600">
+      <text class="lbl-lg" x="20" y="40" style="fill:#2ad8f0">DEPARTURE</text>
+      <path id="dep" class="path draw" data-dur="2.2" d="M80 170H1640"/>
+      <g class="b" data-d=".4"><circle cx="160" cy="170" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="100" y="120">ATIS</text><text class="lbl" x="90" y="220">listen first,</text><text class="lbl" x="90" y="248">note the code</text></g>
+      <g class="b" data-d=".7"><circle cx="560" cy="170" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="470" y="120">GROUND</text><text class="lbl" x="440" y="220">before start / taxi · stay</text><text class="lbl" x="440" y="248">through taxi and runup</text></g>
+      <g class="b" data-d="1"><circle cx="1000" cy="170" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="920" y="120">TOWER</text><text class="lbl" x="880" y="220">when ready for takeoff</text></g>
+      <g class="b" data-d="1.3"><circle cx="1440" cy="170" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1340" y="120">DEPARTURE</text><text class="lbl" x="1300" y="220">when the tower says</text></g>
+      <text class="lbl-lg" x="20" y="340" style="fill:#ff4fd8">ARRIVAL</text>
+      <path id="arr" class="path draw" data-d="1.6" data-dur="2.2" d="M80 470H1640"/>
+      <g class="b" data-d="1.8"><circle cx="160" cy="470" r="16" fill="#03060c" stroke="#ff4fd8" stroke-width="4"/><text class="lbl-lg" x="100" y="420">ATIS</text><text class="lbl" x="90" y="520">before approach</text></g>
+      <g class="b" data-d="2.1"><circle cx="560" cy="470" r="16" fill="#03060c" stroke="#ff4fd8" stroke-width="4"/><text class="lbl-lg" x="460" y="420">APPROACH</text><text class="lbl" x="420" y="520">≈ 25 mi where sequencing</text><text class="lbl" x="420" y="548">is provided</text></g>
+      <g class="b" data-d="2.4"><circle cx="1000" cy="470" r="16" fill="#03060c" stroke="#ff4fd8" stroke-width="4"/><text class="lbl-lg" x="920" y="420">TOWER</text><text class="lbl" x="880" y="520">when approach</text><text class="lbl" x="880" y="548">says so</text></g>
+      <g class="b" data-d="2.7"><circle cx="1440" cy="470" r="16" fill="#03060c" stroke="#ff4fd8" stroke-width="4"/><text class="lbl-lg" x="1360" y="420">GROUND</text><text class="lbl" x="1340" y="520">only when the</text><text class="lbl" x="1340" y="548">tower directs it</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#dep" data-dur="6" data-scale="1.2" data-loop data-ease="none"/>
+      <use href="#ac-top" class="fly acft" data-path="#arr" data-dur="6" data-d="1.6" data-scale="1.2" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <div class="row" style="margin-top:6px;flex:0 0 auto">
+    <div class="call pf b col"><span class="lbl">Paragon · pilotage &amp; DR</span>Request flight following with ground control prior to taxi; enter the altitude, squawk code and departure frequency assigned.</div>
+    <div class="call faa b col"><span class="lbl">AIM 4-2-3 e</span>When told to change frequencies, select the new one as soon as possible, unless told to change at a specific time, fix or altitude.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-3-14 a, c (pp. 4-3-21, 4-3-22) · 4-1-18 a (p. 4-1-15) · 4-2-3 d–e (p. 4-2-3) · Paragon P100i V1.6 p. 185 steps 1–2 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AIM 4-3-14: contact ground (or clearance delivery) before starting engines, remain on ground during taxi and runup, then change to tower when ready. After landing, do not change from tower to ground until the controller directs it.</p><p>Arriving VFR where sequencing is provided: call approach about 25 miles out (AIM 4-1-18). Approach tells you when or where to contact the tower.</p></aside>
+</section>
+
+<!-- 9 NONTOWERED / CTAF -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">PHAK 14-3 · AIM 4-1-9</span>Nontowered airports · K2 · S2</div>
+  <h2 class="b sm">No tower: self-announce on the CTAF, from 10 miles out to clear of the runway</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/phak-14-1.webp" alt="FAA table of recommended communication procedures at airports without an operating tower: UNICOM, MULTICOM 122.9, FSS and CTAF, with outbound, inbound and practice instrument approach calls"></div>
+      <figcaption><b>Figure 14-1.</b> Recommended communication procedures. PHAK p. 14-3</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Outbound: <b>before taxiing</b> and <b>before taxiing onto the runway</b>.</li>
+        <li class="b">Inbound: <b>10 miles out</b>, entering <b>downwind, base, final</b>, <b>leaving the runway</b>.</li>
+        <li class="b">Use the correct <b>airport name</b> in every call, at the start and the end (“…Frederick”).</li>
+      </ul>
+      <div class="call err b"><span class="lbl">AIM 4-1-9 g</span>“Traffic in the area, please advise” is not a recognized self-announce phrase and should not be used under any condition.</div>
+      <div class="call pf b"><span class="lbl">Paragon caution</span>Straight-in approaches to airports without an operating control tower are prohibited (midair collision risk).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK p. 14-3 Figure 14-1 · AIM 4-1-9 a, b, c, g, h (pp. 4-1-2 to 4-1-6) · Paragon P100i V1.6 p. 105 (Traffic Pattern caution)</div>
+  <aside class="notes"><p>AIM self-announce example: “Strawn traffic, Queen Air Seven One Five Five Bravo departing runway two six. Departing the pattern to the (direction), climbing to (altitude) Strawn.” UNICOM inbound phraseology: report about 10 miles out with altitude, type, identification, location, landing or overflight, and request wind and runway.</p><p>The AIM discourages VFR straight-ins and says to announce 8 to 10 miles out if one is flown; the Paragon standard is stricter and prohibits them at nontowered airports.</p></aside>
+</section>
+
+<!-- 10 K2 INITIAL CONTACT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · S2</span>Proper radio communication procedures and ATC phraseology</div>
+  <h2 class="b">Listen, think, then make the call in the standard order</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="card b"><h3>Radio technique · AIM 4-2-2</h3>
+        <ul class="b">
+          <li><b>Listen</b> before you transmit; after a frequency change, pause and make sure it is clear.</li>
+          <li><b>Think</b> before keying; jot down anything lengthy.</li>
+          <li>Mic close to the lips, a slight pause after keying, normal conversational tone.</li>
+          <li>After releasing, <b>wait a few seconds</b> before calling again.</li>
+        </ul></div>
+      <div class="call b"><span class="lbl">Student pilots · AIM 4-2-4 c</span>Say “student pilot” on the initial call to each ATC facility to get extra help.</div>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Name of the facility</b> being called (“Miami Ground”).<span class="co">AIM 4-2-3 a(1)(a) · TBL 4-2-1</span></div>
+        <div class="step"><b>Full aircraft identification</b>: type + registration, “N” dropped (“Piper Six Niner Six Yankee”).<span class="co">4-2-3 a(1)(b) · 4-2-4 a(3)</span></div>
+        <div class="step"><b>On the airport surface, your position</b> (“south ramp”).<span class="co">4-2-3 a(1)(c)</span></div>
+        <div class="step"><b>Type of message or the short request</b>; add “information (code) received.”<span class="co">4-2-3 a(1)(d) · a(3)</span></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AIM example</span>“Columbia Ground, Cessna Three One Six Zero Foxtrot, south ramp, I-F-R Memphis.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-2-2 a–d (p. 4-2-1), 4-2-3 a (p. 4-2-2), 4-2-4 a(3), c (pp. 4-2-4, 4-2-5), TBL 4-2-1</div>
+  <aside class="notes"><p>The word “Over” is added only if required. If reception is reasonably assured, put the request, position or altitude and the ATIS code in the first call to cut frequency congestion, but do not overload the controller (AIM 4-2-3 a(3)).</p><p>Never abbreviate the call sign on initial contact. After ATC abbreviates it, you may use the abbreviated form (AIM 4-2-4 a).</p></aside>
+</section>
+
+<!-- 11 NUMBERS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · S2</span>Pilot/Controller Glossary phraseology</div>
+  <h2 class="b">Numbers are spoken one way only, so nothing is misheard</h2>
+  <div class="row">
+    <div class="col w55">
+      <table class="t b">
+        <tr><th>Item</th><th>Written</th><th>Spoken</th></tr>
+        <tr><td class="k">Altitude below FL 180</td><td class="n">4,500</td><td>“four thousand five hundred”</td></tr>
+        <tr><td class="k">Above 9,900</td><td class="n">13,500</td><td>“one three thousand five hundred”</td></tr>
+        <tr><td class="k">Frequency</td><td class="n">122.1</td><td>“one two two point one”</td></tr>
+        <tr><td class="k">Heading (magnetic)</td><td class="n">100</td><td>“heading one zero zero”</td></tr>
+        <tr><td class="k">Wind</td><td class="n">220</td><td>“wind two two zero”</td></tr>
+        <tr><td class="k">Speed</td><td class="n">250</td><td>“two five zero knots”</td></tr>
+        <tr><td class="k">Time (UTC)</td><td class="n">0920</td><td>“zero niner two zero” (Zulu)</td></tr>
+        <tr><td class="k">Other numbers</td><td class="n">10</td><td>“one zero”</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="draw-box" style="flex:0 0 320px">
+        <svg class="dw" viewBox="0 0 700 350">
+          <g class="lbl-lg" style="font-size:46px">
+            <text x="20" y="80" style="fill:#2ad8f0">3 TREE</text><text x="250" y="80" style="fill:#2ad8f0">4 FOW-ER</text><text x="520" y="80" style="fill:#2ad8f0">5 FIFE</text>
+            <text x="20" y="170" style="fill:#ff4fd8">9 NIN-ER</text><text x="300" y="170" style="fill:#ff4fd8">8 AIT</text><text x="500" y="170" style="fill:#ff4fd8">0 ZEE-RO</text>
+          </g>
+          <path class="draw" d="M20 220H680" stroke="#1c2a44" stroke-width="2"/>
+          <text class="lbl b" x="20" y="262" data-d=".8">Phonetic alphabet · AIM TBL 4-2-2:</text>
+          <text class="lbl b" x="20" y="296" data-d=".9">identify your aircraft on initial contact</text>
+          <text class="lbl b" x="20" y="330" data-d="1">and spell letters (A Alfa … Z Zulu)</text>
+        </svg>
+      </div>
+      <div class="call faa b"><span class="lbl">AIM 4-2-10</span>Bearing, course, heading and wind direction should always be magnetic; the word “true” must be added when it applies.</div>
+      <div class="call tip b"><span class="lbl">Clock</span>FAA uses UTC. Eastern Standard Time + 5 hours = UTC (for daylight time, subtract 1 hour).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-2-7 (TBL 4-2-2), 4-2-8, 4-2-9, 4-2-10, 4-2-11, 4-2-12 (TBL 4-2-3), pp. 4-2-6 to 4-2-8 · PHAK p. 14-24 Figure 14-41</div>
+  <aside class="notes"><p>Drill: read three numbers from today's ATIS out loud the AIM way: altimeter, wind, a frequency. ICAO procedures say “decimal” instead of “point”; the FAA honors either from aircraft required to use ICAO procedures.</p></aside>
+</section>
+
+<!-- 12 S3 ACKNOWLEDGE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">S3 · K2</span>Acknowledge and comply</div>
+  <h2 class="b">Read back with your call sign, and say “unable” when you cannot comply</h2>
+  <div class="row">
+    <div class="col w45">
+      <ul class="b">
+        <li class="b">Acknowledge every callup and clearance with your <b>aircraft identification</b> plus “Wilco,” “Roger,” “Affirmative,” “Negative” or other appropriate remarks.</li>
+        <li class="b"><b>Acknowledge frequency changes</b>; otherwise ATC cannot tell a frequency change from a radio failure.</li>
+        <li class="b">Runway <b>“hold short”</b> instructions must be read back <b>verbatim</b>, runway identifier and call sign included.</li>
+        <li class="b">Unsure? “<b>Say again</b>,” or ask for <b>progressive taxi</b>. Doubt about identity: “<b>Verify clearance for</b> (call sign).”</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">PHAK 14-33</span>14 CFR 91.123 requires you to follow ATC clearances and instructions. If you cannot safely comply, inform ATC immediately with the word “UNABLE.”</div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 600">
+        <g class="b" data-d=".2"><rect x="20" y="30" width="560" height="160" rx="22" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/>
+          <text class="lbl" x="44" y="70" style="fill:#2ad8f0">CONTROLLER</text>
+          <text class="lbl-lg" x="44" y="106" style="font-size:28px">November 477ZA, Runway four, taxi via</text>
+          <text class="lbl-lg" x="44" y="140" style="font-size:28px">Echo, hold short of Runway two five</text>
+          <text class="lbl-lg" x="44" y="174" style="font-size:28px">at Taxiway Delta.</text></g>
+        <g class="b" data-d="1.4"><rect x="200" y="240" width="580" height="160" rx="22" fill="#0b1424" stroke="#ff4fd8" stroke-width="3"/>
+          <text class="lbl" x="224" y="280" style="fill:#ff4fd8">PILOT READBACK</text>
+          <text class="lbl-lg" x="224" y="316" style="font-size:28px">November 477ZA, Runway four via</text>
+          <text class="lbl-lg" x="224" y="350" style="font-size:28px">Echo, hold short of Runway two five</text>
+          <text class="lbl-lg" x="224" y="384" style="font-size:28px">at Delta.</text></g>
+        <g class="b" data-d="2.6"><circle cx="90" cy="490" r="34" fill="none" stroke="#3fe08f" stroke-width="6"/><path d="M72 490l12 12 24-26" stroke="#3fe08f" stroke-width="7" fill="none"/>
+          <text class="lbl-lg" x="150" y="480" style="fill:#3fe08f">Runway, route, hold-short point</text>
+          <text class="lbl-lg" x="150" y="520" style="fill:#3fe08f">and call sign all repeated</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-2-3 c–d (p. 4-2-3), 4-2-4 a(2) · PHAK pp. 14-32 to 14-34, Figure 14-53 (exchange quoted) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The exchange on the right is the PHAK Figure 14-53 example. Point out what the readback contains: call sign, runway, route, and the hold-short point.</p><p>PHAK also recommends writing down taxi instructions as soon as they are received and monitoring clearances to other aircraft, especially ones with similar call signs.</p></aside>
+</section>
+
+<!-- 13 ATIS + have numbers -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · R1</span>ATIS and the words around it</div>
+  <h2 class="b">“Information Sierra” and “have numbers” do not mean the same thing</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3>ATIS contains · AIM 4-1-13 b</h3>
+        <p>Airport name · phonetic letter code · time of the weather (UTC) · wind · visibility · obstructions to vision · sky, temperature, dew point, altimeter · approach and runway in use.</p></div>
+      <div class="call faa b"><span class="lbl">AIM 4-1-13 d</span>Notify controllers on initial contact that you received the ATIS by repeating its code word: “Information Sierra received.”</div>
+      <div class="call warn b"><span class="lbl">AIM 4-1-13 h</span>“Have numbers” means you have wind, runway and altimeter ONLY. It does not indicate receipt of the ATIS broadcast and should never be used for that.</div>
+    </div>
+    <div class="col w40">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="5000">0</span><small>ft</small></div><div class="k">No ceiling on ATIS</div><div class="s2">means 5,000 ft or above</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="5">0</span><small>mi</small></div><div class="k">No visibility on ATIS</div><div class="s2">means 5 miles or more</div></div>
+      </div>
+      <div class="call tip b"><span class="lbl">Departure ATIS</span>Protected volume is no more than 5 NM and 100 ft AGL; arrival ATIS is normally 20–60 NM. Listen when cockpit duties are least pressing.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-1-13 a–h (pp. 4-1-9, 4-1-10) · AIM 4-1-8 note (“have numbers”)</div>
+  <aside class="notes"><p>A remark may be made on the broadcast: “the weather is better than 5000 and 5.” If you acknowledge an ATIS that is not current, the controller will issue the pertinent information.</p></aside>
+</section>
+
+<!-- 14 SECTION TRANSPONDER -->
+<section class="section" data-tr="zoom" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">K4 · K7</span>Transponder and radar</div>
+  <h2 class="b" style="font-size:100px">Squawk it right,<br>use the radar help</h2>
+</section>
+
+<!-- 15 K4 TRANSPONDER USE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K4</span>Appropriate use of transponder(s)</div>
+  <h2 class="b">ALT mode on the ground and in the air, 1200 unless ATC assigns a code</h2>
+  <div class="row">
+    <div class="col w50">
+      <ul class="b">
+        <li class="b">On any part of the <b>movement area</b>: altitude-reporting mode and ADS-B Out on (AIM 4-1-20 a3).</li>
+        <li class="b">Airborne in controlled airspace: the <b>assigned code with altitude reporting</b>; if practicable, also in uncontrolled airspace.</li>
+        <li class="b">VFR: <b>1200</b> regardless of altitude, unless ATC instructs otherwise.</li>
+        <li class="b"><b>IDENT only when ATC requests it.</b> Report your exact altitude to the nearest 100 ft on initial contact.</li>
+        <li class="b">Mode C and ADS-B Out required: Class A, B, C; above B/C to 10,000 MSL; Class E at/above 10,000 MSL (except at/below 2,500 AGL); within 30 mi of a Class B primary airport (Mode C veil).</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">P100i · POH 4-13</span>On the ground the G3X shows <b>GND</b> while the GNX 375 shows <b>ALT</b>: the GNX 375 has no GND mode. “Always use the ALT mode while in the air and on the ground, unless otherwise requested by ATC.”</div>
+      <div class="call pf b"><span class="lbl">G3X steps · Paragon p. 69</span>Touch the transponder data box (or Main Menu → XPDR) → keypad code → Enter. Touch <b>VFR</b> for the preset VFR code. Touch <b>IDENT</b>: the bar turns green momentarily.</div>
+      <div class="call b"><span class="lbl">GNX 375 · POH 7-25</span>Mode S, ADS-B Out on 1090 ES, ADS-B In on 1090 and 978 MHz. IDENT sends the SPI pulse for 18 seconds.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-1-20 a(3)–(5), c(3), d, f(2) (pp. 4-1-18 to 4-1-20) · POH VB-2960 pp. 4-13, 7-25 · Paragon P100i V1.6 p. 69</div>
+  <aside class="notes"><p>AIM: altitude encoders are preset to standard pressure; ATC applies the local altimeter correction. “Stop altitude squawk, altitude differs by (number) feet” may mean the reported altitude is wrong or the altimeter setting is wrong: verify the altimeter.</p><p>Paragon's wording (Instrument Flight Deck Check, Paragon p. 198): “Set/Verify transponder in GND mode (Green) with proper code”; it switches automatically in flight. In the P100i teach the POH behavior: the G3X shows GND while the GNX 375 itself stays in ALT (the GNX 375 has no GND mode; POH p. 4-13).</p></aside>
+</section>
+
+<!-- 16 CODES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K4 · K5 · R2</span>Special codes</div>
+  <h2 class="b">Three codes trigger alarms: never pass through them on the way to another</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 620">
+        <rect x="120" y="40" width="560" height="200" rx="26" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <text class="lbl" x="150" y="82">XPDR · ALT</text>
+        <g style="font:700 120px 'JetBrains Mono',monospace" text-anchor="middle">
+          <text x="400" y="200" style="fill:#2ad8f0" opacity="0">2700<animate attributeName="opacity" values="1;0;0;0" keyTimes="0;.25;.5;.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/></text>
+          <text x="400" y="200" style="fill:#3fe08f" opacity="0">2200<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.25;.5;.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/></text>
+          <text x="400" y="200" style="fill:#3fe08f" opacity="0">7200<animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.25;.5;.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/></text>
+          <text x="400" y="200" style="fill:#ff4d5e" opacity="0">7700<animate attributeName="opacity" values="0;0;0;1" keyTimes="0;.25;.5;.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/></text>
+        </g>
+        <g opacity="0"><animate attributeName="opacity" values="0;0;0;1" keyTimes="0;.25;.5;.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/>
+          <path d="M160 70L640 220M640 70L160 220" stroke="#ff4d5e" stroke-width="10"/>
+          <text class="lbl-lg" x="400" y="290" text-anchor="middle" style="fill:#ff4d5e">2700 → 7700 → 7200 : false alarm</text></g>
+        <g opacity="0"><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.25;.5;.75" calcMode="discrete" dur="8s" repeatCount="indefinite"/>
+          <text class="lbl-lg" x="400" y="290" text-anchor="middle" style="fill:#3fe08f">2700 → 2200 → 7200 : correct</text></g>
+        <g class="b" data-d=".6">
+          <rect x="40" y="340" width="230" height="130" rx="14" fill="#2a0e14" stroke="#ff4d5e" stroke-width="3"/><text class="lbl-lg" x="155" y="400" text-anchor="middle" style="fill:#ff4d5e;font-size:44px">7500</text><text class="lbl" x="155" y="440" text-anchor="middle">hijack</text>
+          <rect x="285" y="340" width="230" height="130" rx="14" fill="#2a1d08" stroke="#ffb21f" stroke-width="3"/><text class="lbl-lg" x="400" y="400" text-anchor="middle" style="fill:#ffb21f;font-size:44px">7600</text><text class="lbl" x="400" y="440" text-anchor="middle">lost comm</text>
+          <rect x="530" y="340" width="230" height="130" rx="14" fill="#2a0e14" stroke="#ff4d5e" stroke-width="3"/><text class="lbl-lg" x="645" y="400" text-anchor="middle" style="fill:#ff4d5e;font-size:44px">7700</text><text class="lbl" x="645" y="440" text-anchor="middle">emergency</text></g>
+        <g class="b" data-d="1"><rect x="40" y="490" width="720" height="100" rx="14" fill="#0b1424" stroke="#2a3a58" stroke-width="2"/><text class="lbl-lg" x="70" y="535" style="font-size:30px">1200 VFR · never 7777 (military)</text><text class="lbl" x="70" y="572">7600–7677 · 7700–7777 also alarm</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>ATC says</th><th>You do</th></tr>
+        <tr><td class="k">SQUAWK (number)</td><td>Set that code, altitude reporting on</td></tr>
+        <tr><td class="k">IDENT</td><td>Press IDENT</td></tr>
+        <tr><td class="k">SQUAWK STANDBY</td><td>Transponder to standby</td></tr>
+        <tr><td class="k">SQUAWK NORMAL</td><td>Resume on the previous code</td></tr>
+        <tr><td class="k">SQUAWK ALTITUDE</td><td>Altitude reporting on</td></tr>
+        <tr><td class="k">STOP ALTITUDE SQUAWK</td><td>Altitude reporting off</td></tr>
+        <tr><td class="k">SQUAWK MAYDAY</td><td>Code 7700</td></tr>
+        <tr><td class="k">SQUAWK VFR</td><td>Code 1200 (or other VFR code)</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-1-20 b, e, g (pp. 4-1-19 to 4-1-22) · AIM 6-2-2, 6-4-2 · PHAK p. 14-25 Figure 14-43 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AIM example: from 2700 to 7200, switch first to 2200, then to 7200, not to 7700 and then 7200. On the G3X keypad you type the whole code and press Enter, so the transient code problem is mostly a knob-type transponder issue, but the habit and the knowledge are tested.</p><p>Only nondiscrete code 7500 is decoded as the hijack code.</p></aside>
+</section>
+
+<!-- 17 K7 RADAR ASSISTANCE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K7 · S3</span>Radar assistance</div>
+  <h2 class="b sm">Radar services help you see traffic; they never replace see and avoid</h2>
+  <div class="row">
+    <div class="col w45">
+      <figure class="fig b"><div class="im"><img src="img/phak-14-44.webp" alt="FAA illustration: two aircraft crabbing into a crosswind; ATC calls traffic at 12 o'clock based on track, but pilot A sees it at 1 o'clock and pilot B at 10 o'clock"></div>
+        <figcaption><b>Figure 14-44.</b> Traffic advisories. PHAK p. 14-26</figcaption></figure>
+      <div class="call tip b"><span class="lbl">Why the clock is off</span>ATC sees your track, not your heading. If you are crabbing, the traffic appears off the called clock position by your crab angle.</div>
+    </div>
+    <div class="col">
+      <div class="card b"><h3>Basic radar service for VFR · AIM 4-1-18</h3><p>Safety alerts · traffic advisories · limited radar vectoring (workload permitting) · sequencing where established.</p></div>
+      <ul class="b">
+        <li class="b">Traffic call: <b>clock position, distance (NM), direction of travel, type and altitude</b> if known (“Traffic 10 o'clock, 3 miles, west-bound”).</li>
+        <li class="b">Vectors to VFR aircraft are <b>advisory</b>: flying safely and following the CFRs remains the pilot's job (AIM 4-1-17).</li>
+        <li class="b">Keep ATC told about the <b>weather ahead</b> so you are not vectored into IMC.</li>
+        <li class="b">While receiving advisories, <b>monitor the frequency at all times</b>; tell ATC before leaving it, then squawk 1200.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK pp. 14-24 to 14-26, Figure 14-44 · AIM 4-1-15 b–c (pp. 4-1-11, 4-1-12), 4-1-17 (p. 4-1-14), 4-1-18 a (p. 4-1-15)</div>
+  <aside class="notes"><p>Radar limitations (PHAK 14-24): radio waves travel line of sight, can be bent by inversions, attenuated by heavy precipitation, blocked by terrain; the fastest radar updates every 4.7 seconds. ADS-B position updates once a second.</p><p>Controllers have complete discretion whether they can provide advisory service. A VFR pilot with a Mode C transponder may request MSAW monitoring.</p></aside>
+</section>
+
+<!-- 18 SECTION LOST COMM -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">K5 · K6 · R2 · K8</span>When the radio fails, or the flight does</div>
+  <h2 class="b" style="font-size:100px">Lost comm,<br>emergencies, reporting</h2>
+</section>
+
+<!-- 19 K6 EQUIPMENT -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">K6</span>Equipment issues that could cause loss of communication</div>
+  <h2 class="b">Trace the signal from your lips to the antenna to find the break</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 470">
+      <path id="chain" d="M120 140H1580" stroke="#1c2a44" stroke-width="6" fill="none"/>
+      <g class="b" data-d="0.2"><rect x="20" y="80" width="300" height="120" rx="14" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl-lg" x="170" y="135" text-anchor="middle">Headset</text><text class="lbl" x="170" y="170" text-anchor="middle">mic · PTT</text></g>
+      <g class="b" data-d="0.5"><rect x="360" y="80" width="300" height="120" rx="14" fill="#0b1424" stroke="#ffb21f" stroke-width="3"/><text class="lbl-lg" x="510" y="135" text-anchor="middle">Audio panel</text><text class="lbl" x="510" y="170" text-anchor="middle">GMA 245R</text></g>
+      <g class="b" data-d="0.8"><rect x="700" y="80" width="300" height="120" rx="14" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="850" y="135" text-anchor="middle">COM radio</text><text class="lbl" x="850" y="170" text-anchor="middle">freq · vol</text></g>
+      <g class="b" data-d="1.1"><rect x="1040" y="80" width="300" height="120" rx="14" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl-lg" x="1190" y="135" text-anchor="middle">Power</text><text class="lbl" x="1190" y="170" text-anchor="middle">alt · battery</text></g>
+      <g class="b" data-d="1.4"><rect x="1380" y="80" width="300" height="120" rx="14" fill="#0b1424" stroke="#ff4fd8" stroke-width="3"/><text class="lbl-lg" x="1530" y="135" text-anchor="middle">Antenna</text><text class="lbl" x="1530" y="170" text-anchor="middle">line of sight</text></g>
+      <circle r="10" fill="#2ad8f0"><animateMotion dur="3s" repeatCount="indefinite" path="M320 140H360M660 140H700M1000 140H1040M1340 140H1380"/></circle>
+      <g class="b" data-d="1.8">
+        <text class="lbl" x="30" y="250" style="fill:#ff4d5e">✕ headset / jack</text>        <text class="lbl" x="30" y="280">→ other headset,</text>        <text class="lbl" x="30" y="310">copilot jack + PTT</text>
+        <text class="lbl" x="370" y="250" style="fill:#ff4d5e">✕ audio panel</text>        <text class="lbl" x="370" y="280">→ pull AUDIO</text>        <text class="lbl" x="370" y="310">CONTROL CB:</text>        <text class="lbl" x="370" y="340">fail-safe COM 1</text>
+        <text class="lbl" x="710" y="250" style="fill:#ff4d5e">✕ freq, volume,</text>        <text class="lbl" x="710" y="280">stuck mic → check</text>        <text class="lbl" x="710" y="310">255A: TX stops 35 s</text>
+        <text class="lbl" x="1050" y="250" style="fill:#ff4d5e">✕ electrical fail</text>        <text class="lbl" x="1050" y="280">→ COM 1 + COM 2</text>        <text class="lbl" x="1050" y="310">both lost</text>
+        <text class="lbl" x="1390" y="250" style="fill:#ff4d5e">✕ out of range</text>        <text class="lbl" x="1390" y="280">→ climb if able,</text>        <text class="lbl" x="1390" y="310">other station</text>
+      </g>
+      <g class="b" data-d="2.2"><rect x="20" y="375" width="1660" height="80" rx="14" fill="#2a1d08" stroke="#ffb21f" stroke-width="2"/><text class="lbl-lg" x="50" y="425" style="fill:#ffb21f;font-size:28px">Alternator failure (POH 3-22, 3-23): COM transmit 3 min max · 30 min of battery, longer with strobe, nav lights and other loads off</text></g>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-2-2 e–f (p. 4-2-1), 6-3-2 a(1) · PHAK p. 14-22 (VHF line of sight) · POH VB-2960 pp. 3-22 to 3-24, 3-26, 3-27, 3-32 · Paragon P100i V1.6 p. 89 (stuck mic) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AIM 4-2-2 e: be alert to the sounds, or lack of sounds, in your receiver: check volume, recheck frequency, make sure the mic is not stuck in transmit. A stuck mike can block a frequency for extended periods.</p><p>POH: complete electrical failure makes PFD, MFD, Com 1 and Com 2, GPS/VHF nav and the transponder inoperative. PFD failure makes Com 2 inoperative; tune COM1 (external com). Higher altitude increases VHF line-of-sight range.</p><p>Alternator failure (POH 3.5d, pp. 3-22, 3-23): electrical load SHED in less than 3 minutes; for 30 minutes of battery life, Com radio transmit 3 minutes usage maximum. POH NOTE: “The 30 minutes of battery life can be extended by deactivating any of the following: USB ports, avionics and panel lighting, strobe lights, nav lights, or the autopilot.” Then land as soon as possible.</p></aside>
+</section>
+
+<!-- 20 POH COM FAILURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag mg">POH 3.5e</span>P100i COM Failure checklist · K5 · K6</div>
+  <h2 class="b">P100i COM failure: headset, audio panel, copilot side, then 7600</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Indication:</b> inability to communicate / receive on COM1 and COM2. <b>Try using another headset.</b><span class="co">POH 3-32</span></div>
+      <div class="step">If that fails: <b>AUDIO CONTROL circuit breaker (Row 1, Col. 8) — PULL</b>. With no power to the audio panel, a fail-safe path connects the pilot's headset/mic to COM1.<span class="co">POH 3-32 NOTE</span></div>
+      <div class="step">If that fails: plug the headset into the <b>copilot mike/phone jacks</b> and use the <b>copilot side push to talk</b>.<span class="co">POH 3-32</span></div>
+      <div class="step">If still unable to make radio contact: <b>TRANSPONDER — SQUAWK 7600</b>. <b>Exit and avoid IFR conditions</b> as soon as practical.<span class="co">POH 3-32 · AIM 6-4-2</span></div>
+    </div>
+    <div class="col w40">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="7600">0</span></div><div class="k">Lost two-way radio</div><div class="s2">You may not be in radar coverage</div></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AIM 6-4-3 · reestablish contact</span>Try the previously assigned frequency, an FSS, or 121.5. There is no priority: if able, do all at the same time.</div>
+      <div class="call tip b"><span class="lbl">Before blaming the radio</span>Volume up, squelch off (press the GNC 255A volume knob: “SQ”), correct frequency, MIC/COM page on the G3X.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.5e COM Failure, p. 3-32 · AIM 6-4-2, 6-4-3 (pp. 6-4-2, 6-4-3) · Paragon P100i V1.6 pp. 68, 89 (GNC 255A squelch)</div>
+  <aside class="notes"><p>This is the POH checklist, in order. Practice it on the ground with the master on: have the student find the AUDIO CONTROL breaker (Row 1, Col. 8) without looking twice.</p></aside>
+</section>
+
+<!-- 21 K5 VFR LOST COMM AT TOWER -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">K5 · K3</span>Lost communication procedures (VFR, towered airport)</div>
+  <h2 class="b sm">No radio at a tower: stay outside Class D, join the pattern, watch the tower</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 720">
+        <circle cx="470" cy="380" r="240" fill="rgba(42,216,240,.05)" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="16 10"/>
+        <text class="lbl" x="60" y="140" style="fill:#2ad8f0">CLASS D</text>
+        <rect x="380" y="365" width="180" height="30" fill="#1a2232" stroke="#2a3a58" stroke-width="2"/>
+        <rect x="459" y="252" width="22" height="68" fill="#22304a"/><path d="M448 234H492L487 252H453Z" fill="#2ad8f0"/>
+        <polygon points="470,245 720,365 720,395" fill="#3fe08f" opacity=".5"><animate attributeName="opacity" values=".55;.15;.55" dur="1.6s" repeatCount="indefinite"/></polygon>
+        <path class="ghost" d="M180 600A60 60 0 1 0 60 600A60 60 0 1 0 180 600L300 510Q320 480 350 480H640A50 50 0 0 0 640 380H420"/>
+        <path id="nordo" class="path draw" data-dur="3" d="M180 600A60 60 0 1 0 60 600A60 60 0 1 0 180 600L300 510Q320 480 350 480H640A50 50 0 0 0 640 380H420"/>
+        <g class="b" data-d="1"><circle cx="120" cy="660" r="9" fill="#ffb21f"/><text class="lbl" x="200" y="700" style="fill:#ffb21f">1 · stay outside until flow is known</text></g>
+        <g class="b" data-d="1.6"><circle cx="300" cy="510" r="9" fill="#ffb21f"/><text class="lbl" x="330" y="540" style="fill:#ffb21f">2 · join the pattern</text></g>
+        <g class="b" data-d="2.2"><text class="lbl" x="560" y="90" style="fill:#3fe08f">3 · steady green</text><text class="lbl" x="560" y="120" style="fill:#3fe08f">= cleared to land</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#nordo" data-dur="9" data-d="1" data-scale="1.2" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Failure</th><th>Arriving (AIM 4-2-13)</th></tr>
+        <tr><td class="k">Receiver out</td><td>Stay outside → call type, position, altitude, intent; ask for lights → report 3–5 mi, downwind, base</td></tr>
+        <tr><td class="k">Transmitter out</td><td>Stay outside → join pattern → monitor tower, watch for lights</td></tr>
+        <tr><td class="k">Both out</td><td>Stay outside → join pattern → keep the tower in sight</td></tr>
+      </table>
+      <div class="call b"><span class="lbl">Acknowledge</span>Day: <b>rock the wings</b> (on the ground: move ailerons or rudder). Night: <b>blink the landing or navigation lights</b>.</div>
+      <div class="call faa b"><span class="lbl">Departing · PHAK 14-23</span>Fix the radio, or phone the tower for authorization to depart.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-2-13 a–b (p. 4-2-9), 4-3-13 e (p. 4-3-21) · PHAK pp. 14-23, 14-24 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>"Stay outside" in the table means outside or above Class D until the direction and flow of traffic are known (AIM 4-2-13). Busy airports may not accept NORDO arrivals (PHAK 14-23/24).</p><p>Remind the student to squawk 7600 first. Then plan the arrival: often the safest choice is a nontowered airport with lower traffic volume (PHAK 14-24), with extra vigilance because others expect radio calls.</p></aside>
+</section>
+
+<!-- 22 IFR LOST COMM -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">K5</span>Two-way radio failure under IFR (AIM 6-4-1 quoting 14 CFR 91.185)</div>
+  <h2 class="b sm">IFR lost comm: if VFR, stay VFR and land as soon as practicable</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">VFR conditions</span>If the failure occurs in VFR conditions, or VFR is encountered after it: continue the flight under VFR and <b>land as soon as practicable</b> (not “as soon as possible”).</div>
+      <div class="card b"><h3>IFR conditions · route</h3><p>1 Assigned in the last clearance · 2 if vectored, direct to the fix/route/airway in the vector clearance · 3 the route ATC said to expect · 4 the filed route.</p></div>
+    </div>
+    <div class="col">
+      <div class="card b"><h3>IFR conditions · altitude: the HIGHEST of</h3><p>The altitude in the last clearance · the minimum IFR altitude for the segment · the altitude ATC said to expect — for each route segment being flown.</p></div>
+      <div class="card b"><h3>Leave the clearance limit</h3><p>Fix where an approach begins: start descent/approach as close as possible to the EFC time, or, if none, to the ETA from the filed or amended ETE. Otherwise leave the limit at the EFC (or on arrival over it if none) and proceed to an approach fix.</p></div>
+      <div class="call b"><span class="lbl">AIM 6-4-1 b</span>Whether lost comm is an emergency depends on the circumstances, and it is the pilot's determination. 14 CFR 91.3(b) authorizes deviation to meet an emergency.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-1-1 c, 6-4-1 a–c (pp. 6-4-1, 6-4-2) · 14 CFR 91.185 and 91.3(b) as quoted and cited in the AIM</div>
+  <aside class="notes"><p>Private and Commercial applicants should know the VFR part cold and recognize the IFR structure. The Instrument deck covers this in depth. Work the AIM examples: last assigned 7,000 with an MEA of 9,000 ahead: climb to 9,000 where required, then back to 7,000 when the MEA drops below it.</p></aside>
+</section>
+
+<!-- 23 R2 EMERGENCY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">R2 · K4</span>Deciding if and when to declare an emergency</div>
+  <h2 class="b sm">Doubt about position, fuel or weather is already urgency: ask for help then</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 700 640">
+        <path class="draw" data-dur="1.4" d="M80 600L80 60" stroke="#2a3a58" stroke-width="6" fill="none" marker-end="url(#arw-wh)"/>
+        <g class="b" data-d=".3"><rect x="120" y="470" width="540" height="110" rx="14" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="150" y="518" style="fill:#3fe08f">NORMAL</text><text class="lbl" x="150" y="555">routine calls · normal code</text></g>
+        <g class="b" data-d=".8"><rect x="120" y="290" width="540" height="140" rx="14" fill="#2a1d08" stroke="#ffb21f" stroke-width="3"/><text class="lbl-lg" x="150" y="338" style="fill:#ffb21f">URGENCY · PAN-PAN ×3</text><text class="lbl" x="150" y="375">doubt about position, fuel,</text><text class="lbl" x="150" y="405">weather, anything unsafe</text></g>
+        <g class="b" data-d="1.3"><rect x="120" y="80" width="540" height="170" rx="14" fill="#2a0e14" stroke="#ff4d5e" stroke-width="3"/><text class="lbl-lg" x="150" y="128" style="fill:#ff4d5e">DISTRESS · MAYDAY ×3</text><text class="lbl" x="150" y="165">fire · mechanical failure ·</text><text class="lbl" x="150" y="195">structural damage · VFR pilot</text><text class="lbl" x="150" y="225">unable to stay VFR</text></g>
+        <circle cx="80" cy="560" r="14" fill="#ff4fd8"><animate attributeName="cy" values="560;370;160;160;560" keyTimes="0;.3;.6;.9;1" dur="6s" repeatCount="indefinite"/></circle>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 6-1-2</span>“An aircraft is in at least an urgency condition the moment the pilot becomes doubtful about position, fuel endurance, weather, or any other condition that could adversely affect flight safety. This is the time to ask for help, not after the situation has developed into a distress condition.”</div>
+      <ul class="b">
+        <li class="b">Squawk <b>7700</b> if not already in contact with ATC; if in contact, keep the assigned code unless told otherwise.</li>
+        <li class="b">Call on the frequency in use; <b>121.5</b> if needed. Climb, if possible, for better radio and radar coverage.</li>
+      </ul>
+      <div class="call pf b"><span class="lbl">P100i · Paragon</span>Engine failure: declare an emergency on 121.5 or another appropriate frequency, set 7700 or as directed by ATC. GNC 255A: hold FLIP/FLOP about 2 s to load 121.500.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-1-2 (p. 6-1-1), 6-2-1 b, 6-2-2, 6-3-1 c–h, 6-3-2 a (pp. 6-3-1, 6-3-2) · Paragon P100i V1.6 pp. 89, 131 (step 5 c–d) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Message order (AIM 6-3-2 a(3)): MAYDAY/PAN-PAN · station addressed · ident and type · nature of the emergency · weather · intentions and request · position and heading · altitude · fuel in minutes · people on board · anything else useful.</p><p>AIM 6-1-2 b: “Delay has caused accidents and cost lives. Safety is not a luxury! Take action!” MAYDAY commands radio silence on the frequency; PAN-PAN has priority over everything except distress.</p><p>A noninstrument-rated pilot who cannot continue VFR should say so, state the lack of an instrument rating, and declare a distress condition (AIM 6-2-1 b).</p></aside>
+</section>
+
+<!-- 24 K8 NTSB -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">PA/CA K8</span>National Transportation Safety Board (NTSB) accident/incident reporting</div>
+  <h2 class="b sm">Accidents and listed incidents: notify the nearest NTSB office immediately</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3>Notify immediately when · AIM 7-7-2 a</h3>
+        <ul class="b">
+          <li>An aircraft <b>accident</b> occurs</li>
+          <li>Flight control system malfunction or failure</li>
+          <li>A required crewmember cannot perform duties due to injury or illness</li>
+          <li>Inflight fire · aircraft collide in flight</li>
+          <li>Damage to property other than the aircraft over <b>$25,000</b></li>
+          <li>An aircraft is <b>overdue</b> and believed involved in an accident</li>
+        </ul></div>
+    </div>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="10">0</span><small>days</small></div><div class="k">Written report after an accident</div><div class="s2">NTSB Form 6120.1 or 6120.2</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="7">0</span><small>days</small></div><div class="k">Overdue aircraft still missing</div><div class="s2">report then due</div></div>
+      </div>
+      <div class="call b"><span class="lbl">Incidents</span>A report on a listed incident is filed only when an authorized NTSB representative requests it. Notice may be by telephone, or through the FAA.</div>
+      <div class="call tip b"><span class="lbl">Not the same thing · AIM 7-7-1</span>NASA ASRS reports (voluntary) must be delivered or postmarked within 10 days of the incident to be considered timely.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 7-7-1 d, 7-7-2 a–e (pp. 7-7-1, 7-7-2) · large multi-engine items (over 12,500 lb) and turbine items omitted as not applicable to the P100i</div>
+  <aside class="notes"><p>The notification contains, if available: type, nationality and registration; owner and operator; PIC; date and time; last departure point and intended landing; position; persons aboard, killed and seriously injured; nature of the event, weather and damage; any dangerous articles carried (AIM 7-7-2 c).</p><p>The CFI ACS does not list this element, but CFIs teach it for the Private and Commercial tests.</p></aside>
+</section>
+
+<!-- 25 SECTION LIGHTS -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag">K3 · K9 (AI K8)</span>Light signals and runway lighting</div>
+  <h2 class="b" style="font-size:100px">Read the light,<br>respect the red</h2>
+</section>
+
+<!-- 26 K3 LIGHT GUN TABLE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">PHAK 14-25 · AIM 4-3-13</span>ATC light signal recognition · K3</div>
+  <h2 class="b sm">Six signals, and each one means something different on the ground and in the air</h2>
+  <figure class="fig b"><div class="im"><img src="img/phak-14-42.webp" alt="FAA table of light gun signals: steady green, flashing green, steady red, flashing red, flashing white, alternating red and green, with meanings for vehicles, aircraft on the ground and aircraft in flight"></div>
+    <figcaption><b>Figure 14-42.</b> Light gun signals. PHAK p. 14-25 (same as AIM TBL 4-3-1)</figcaption></figure>
+  <div class="row" style="margin-top:14px;flex:0 0 auto">
+    <div class="call warn b col"><span class="lbl">Disadvantages · AIM 4-3-13 b</span>You may not be looking at the tower when the signal is sent, and a light can only approve or disapprove what you seem about to do.</div>
+    <div class="call tip b col"><span class="lbl">At night · AIM 4-3-13 c</span>To get the tower's attention, turn on a landing light and taxi clear of the active runway where the tower can see it.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK p. 14-25 Figure 14-42 · AIM 4-3-13 a–e, TBL 4-3-1 (pp. 4-3-20, 4-3-21)</div>
+  <aside class="notes"><p>The light gun emits an intense narrow beam of red, white or green. The only supplementary information it can send is the alternating red and green “general warning signal”: exercise extreme caution.</p><p>Teaching tip: group them. Steady = a clearance or a stop. Flashing green = go somewhere (taxi, or come back to land). Flashing red = get off / do not land. Flashing white on the ground = return to start.</p></aside>
+</section>
+
+<!-- 27 LIGHT GUN ANIMATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · S3</span>Practice the sight picture</div>
+  <h2 class="b sm">Say the meaning for where you are before the next light comes</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 640">
+      <rect x="0" y="520" width="1700" height="120" class="ground"/>
+      <rect x="760" y="300" width="70" height="220" fill="#22304a" stroke="#4a5d80" stroke-width="2"/>
+      <path d="M730 255H860L848 305H742Z" fill="#2ad8f0" opacity=".85"/>
+      <text class="lbl" x="730" y="580">TOWER</text>
+      <g>
+        <polygon points="795,275 260,470 260,520" fill="#3fe08f" opacity=".6"/>
+        <polygon points="795,275 1400,110 1400,170" fill="#3fe08f" opacity=".6"/>
+        <animate attributeName="fill" values="#3fe08f;#3fe08f;#3fe08f;#3fe08f;#3fe08f;#3fe08f;#3fe08f;#3fe08f;#ff4d5e;#ff4d5e;#ff4d5e;#ff4d5e;#ff4d5e;#ff4d5e;#ff4d5e;#ff4d5e;#f7f4ec;#f7f4ec;#f7f4ec;#f7f4ec;#ff4d5e;#3fe08f;#ff4d5e;#3fe08f" keyTimes="0;.0417;.0833;.125;.1667;.2083;.25;.2917;.3333;.375;.4167;.4583;.5;.5417;.5833;.625;.6667;.7083;.75;.7917;.8333;.875;.9167;.9583" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="1;1;1;1;1;0;1;0;1;1;1;1;1;0;1;0;1;0;1;0;1;1;1;1" keyTimes="0;.0417;.0833;.125;.1667;.2083;.25;.2917;.3333;.375;.4167;.4583;.5;.5417;.5833;.625;.6667;.7083;.75;.7917;.8333;.875;.9167;.9583" calcMode="discrete" dur="18s" repeatCount="indefinite"/>
+      </g>
+      <g transform="translate(200 495)"><use href="#ac-side" class="acft" transform="scale(1.8)"/></g>
+      <g transform="translate(1470 140) rotate(-4)"><use href="#ac-side" class="acft" transform="scale(1.8)"/></g>
+      <text class="lbl-lg" x="60" y="420" style="fill:#2ad8f0">ON THE GROUND</text>
+      <text class="lbl-lg" x="1300" y="60" style="fill:#ff4fd8">IN FLIGHT</text>
+      <g class="lbl-lg" style="font-size:30px">
+        <g opacity="0"><animate attributeName="opacity" values="1;0;0;0;0;0" keyTimes="0;.1667;.3333;.5;.6667;.8333" calcMode="discrete" dur="18s" repeatCount="indefinite"/><text x="850" y="380" style="fill:#3fe08f">STEADY GREEN</text><text x="40" y="620">Cleared for takeoff</text><text x="1060" y="250">Cleared to land</text></g>
+        <g opacity="0"><animate attributeName="opacity" values="0;1;0;0;0;0" keyTimes="0;.1667;.3333;.5;.6667;.8333" calcMode="discrete" dur="18s" repeatCount="indefinite"/><text x="850" y="380" style="fill:#3fe08f">FLASHING GREEN</text><text x="40" y="620">Cleared for taxi</text><text x="1000" y="250">Return for landing (then steady green)</text></g>
+        <g opacity="0"><animate attributeName="opacity" values="0;0;1;0;0;0" keyTimes="0;.1667;.3333;.5;.6667;.8333" calcMode="discrete" dur="18s" repeatCount="indefinite"/><text x="850" y="380" style="fill:#ff4d5e">STEADY RED</text><text x="40" y="620">Stop</text><text x="1000" y="250">Give way, continue circling</text></g>
+        <g opacity="0"><animate attributeName="opacity" values="0;0;0;1;0;0" keyTimes="0;.1667;.3333;.5;.6667;.8333" calcMode="discrete" dur="18s" repeatCount="indefinite"/><text x="850" y="380" style="fill:#ff4d5e">FLASHING RED</text><text x="40" y="620">Taxi clear of the runway in use</text><text x="1000" y="250">Airport unsafe, do not land</text></g>
+        <g opacity="0"><animate attributeName="opacity" values="0;0;0;0;1;0" keyTimes="0;.1667;.3333;.5;.6667;.8333" calcMode="discrete" dur="18s" repeatCount="indefinite"/><text x="850" y="380" style="fill:#f7f4ec">FLASHING WHITE</text><text x="40" y="620">Return to starting point on airport</text><text x="1060" y="250">Not applicable</text></g>
+        <g opacity="0"><animate attributeName="opacity" values="0;0;0;0;0;1" keyTimes="0;.1667;.3333;.5;.6667;.8333" calcMode="discrete" dur="18s" repeatCount="indefinite"/><text x="850" y="380" style="fill:#ffb21f">ALTERNATING RED / GREEN</text><text x="40" y="620">Exercise extreme caution</text><text x="1000" y="250">Exercise extreme caution</text></g>
+      </g>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM TBL 4-3-1 (p. 4-3-21) · PHAK Figure 14-42 · animation by Savary Lesson Plans (each signal shown for 3 seconds)</div>
+  <aside class="notes"><p>Pause the slide on each signal and point out the meaning for both airplanes. Flashing red to an airplane on final: airport unsafe, do not land.</p></aside>
+</section>
+
+<!-- 28 RUNWAY LIGHTING -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">Runway lighting systems</span>AIM 2-1 · PHAK 14-16 to 14-19</div>
+  <h2 class="b sm">Light colors tell you where you are on the airport</h2>
+  <div class="draw-box" style="flex:0 0 420px">
+    <svg class="dw" viewBox="0 0 1700 470">
+      <rect x="160" y="110" width="1380" height="130" fill="#1a2232" stroke="#2a3a58" stroke-width="2"/>
+      <path d="M200 175H1500" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="30 26" opacity=".5"/>
+      <g class="b" data-d=".2" fill="#f7f4ec"><circle cx="220" cy="104" r="6"/><circle cx="340" cy="104" r="6"/><circle cx="460" cy="104" r="6"/><circle cx="580" cy="104" r="6"/><circle cx="700" cy="104" r="6"/><circle cx="820" cy="104" r="6"/><circle cx="940" cy="104" r="6"/><circle cx="1060" cy="104" r="6"/><circle cx="220" cy="246" r="6"/><circle cx="340" cy="246" r="6"/><circle cx="460" cy="246" r="6"/><circle cx="580" cy="246" r="6"/><circle cx="700" cy="246" r="6"/><circle cx="820" cy="246" r="6"/><circle cx="940" cy="246" r="6"/><circle cx="1060" cy="246" r="6"/></g>
+      <g class="b" data-d=".6" fill="#ffb21f"><circle cx="1180" cy="104" r="6"/><circle cx="1300" cy="104" r="6"/><circle cx="1420" cy="104" r="6"/><circle cx="1180" cy="246" r="6"/><circle cx="1300" cy="246" r="6"/><circle cx="1420" cy="246" r="6"/></g>
+      <g class="b" data-d="1" fill="#3fe08f"><circle cx="150" cy="125" r="7"/><circle cx="150" cy="155" r="7"/><circle cx="150" cy="195" r="7"/><circle cx="150" cy="225" r="7"/></g>
+      <g class="b" data-d="1.2" fill="#ff4d5e"><circle cx="1550" cy="125" r="7"/><circle cx="1550" cy="155" r="7"/><circle cx="1550" cy="195" r="7"/><circle cx="1550" cy="225" r="7"/></g>
+      <g fill="#f7f4ec"><circle cx="135" cy="88" r="9"><animate attributeName="opacity" values="1;0;0;0" dur="1s" repeatCount="indefinite"/></circle><circle cx="135" cy="262" r="9"><animate attributeName="opacity" values="1;0;0;0" dur="1s" repeatCount="indefinite"/></circle></g>
+      <path d="M760 246V440M860 246V440" stroke="#2a3a58" stroke-width="2"/>
+      <g class="b" data-d="1.5" fill="#4f7dff"><circle cx="752" cy="290" r="6"/><circle cx="752" cy="350" r="6"/><circle cx="752" cy="410" r="6"/><circle cx="868" cy="290" r="6"/><circle cx="868" cy="350" r="6"/><circle cx="868" cy="410" r="6"/></g>
+      <g class="b" data-d="1.7" fill="#3fe08f"><circle cx="810" cy="300" r="5"/><circle cx="810" cy="340" r="5"/><circle cx="810" cy="380" r="5"/><circle cx="810" cy="420" r="5"/></g>
+      <path class="draw" data-d="2" d="M1060 70H1540" stroke="#ffb21f" stroke-width="3" fill="none" marker-end="url(#arw-am)"/>
+      <text class="lbl b" x="1080" y="28" data-d="2.1" style="fill:#ffb21f">caution zone (instrument runways):</text><text class="lbl b" x="1080" y="56" data-d="2.1" style="fill:#ffb21f">last 2,000 ft or half, whichever is less</text>
+      <text class="lbl b" x="220" y="55" data-d=".3">edge lights white (HIRL · MIRL · LIRL)</text>
+      <text class="lbl b" x="20" y="300" data-d="1.1" style="fill:#3fe08f">threshold: green</text><text class="lbl b" x="20" y="330" data-d="1.1" style="fill:#3fe08f">outward</text>
+      <text class="lbl b" x="1500" y="300" data-d="1.3" style="fill:#ff4d5e">end: red toward</text><text class="lbl b" x="1500" y="330" data-d="1.3" style="fill:#ff4d5e">the runway</text>
+      <text class="lbl b" x="20" y="400" data-d=".8">REIL: synchronized</text><text class="lbl b" x="20" y="430" data-d=".8">white flashes</text>
+      <text class="lbl b" x="900" y="360" data-d="1.6" style="fill:#4f7dff">taxiway edge: blue</text><text class="lbl b" x="900" y="390" data-d="1.8" style="fill:#3fe08f">taxiway centerline: green</text>
+      <text class="lbl b" x="900" y="430" data-d="1.9">landing direction →</text>
+    </svg>
+  </div>
+  <div class="grid g4" style="margin-top:12px">
+    <div class="card b"><h3>Beacon</h3><p>White + green: lighted land airport. On in daytime in a surface area: <i>often</i> IFR, but do not rely on it.</p></div>
+    <div class="card b"><h3>Centerline (RCLS)</h3><p>White; red/white from 3,000 ft remaining; all red for the last 1,000 ft.</p></div>
+    <div class="card b"><h3>Touchdown zone</h3><p>White bars from 100 ft to 3,000 ft past the threshold (or midpoint).</p></div>
+    <div class="card b"><h3>Lead-off / LAHSO</h3><p>Lead-off: green/yellow inside the runway area. LAHSO: pulsing white at the hold-short point.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 2-1-3, 2-1-4, 2-1-5, 2-1-9, 2-1-10 (pp. 2-1-6, 2-1-12 to 2-1-14) · PHAK pp. 14-16 to 14-19 · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>The yellow caution zone exists on instrument runways only; the PHAK calls those lights amber. The same fixture at the runway end shows green outward (threshold for landing aircraft) and red toward the runway (end for departing aircraft).</p><p>Beacon: military airports show two quick white flashes between greens. In Class B, C, D or E surface areas, a beacon operating in daylight often means ground visibility below 3 miles and/or ceiling below 1,000 ft, but pilots must not rely on it (AIM 2-1-9). Flash rates: 24 to 30 per minute for airports, 30 to 45 for heliports. Paragon night landing: fly direct to the rotating beacon until the runway outline is distinguishable.</p></aside>
+</section>
+
+<!-- 29 PAPI / VASI -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">Visual glidepath indicators</span>AIM 2-1-2 · PHAK 14-17</div>
+  <h2 class="b sm">PAPI: two white and two red means on the glidepath</h2>
+  <div class="row">
+    <div class="col w55">
+      <div class="draw-box" style="flex:0 0 430px">
+        <svg class="dw" viewBox="0 0 900 560">
+          <rect x="0" y="470" width="900" height="90" class="ground"/>
+          <rect x="770" y="462" width="130" height="10" fill="#2a3a58"/>
+          <g stroke-width="2" fill="none" stroke-dasharray="8 8">
+            <path d="M780 470L100 120" stroke="#f7f4ec" opacity=".5"/><path d="M780 470L100 170" stroke="#f7f4ec" opacity=".5"/>
+            <path d="M780 470L100 210" stroke="#3fe08f"/>
+            <path d="M780 470L100 250" stroke="#ff4d5e" opacity=".6"/><path d="M780 470L100 300" stroke="#ff4d5e" opacity=".6"/>
+          </g>
+          <g>
+            <animateTransform attributeName="transform" type="translate" values="260 202;260 241;260 271;260 302;260 340" keyTimes="0;.2;.4;.6;.8" calcMode="discrete" dur="10s" repeatCount="indefinite"/>
+            <g transform="rotate(21)"><use href="#ac-side" class="acft" transform="scale(1.6)"/></g>
+          </g>
+          <rect x="560" y="500" width="200" height="44" rx="10" fill="#0b1424" stroke="#2a3a58" stroke-width="2"/>
+          <circle cx="590" cy="522" r="13" fill="#f7f4ec"><animate attributeName="fill" values="#f7f4ec;#f7f4ec;#f7f4ec;#f7f4ec;#ff4d5e" keyTimes="0;.2;.4;.6;.8" calcMode="discrete" dur="10s" repeatCount="indefinite"/></circle>
+          <circle cx="637" cy="522" r="13" fill="#f7f4ec"><animate attributeName="fill" values="#f7f4ec;#f7f4ec;#f7f4ec;#ff4d5e;#ff4d5e" keyTimes="0;.2;.4;.6;.8" calcMode="discrete" dur="10s" repeatCount="indefinite"/></circle>
+          <circle cx="684" cy="522" r="13" fill="#f7f4ec"><animate attributeName="fill" values="#f7f4ec;#f7f4ec;#ff4d5e;#ff4d5e;#ff4d5e" keyTimes="0;.2;.4;.6;.8" calcMode="discrete" dur="10s" repeatCount="indefinite"/></circle>
+          <circle cx="731" cy="522" r="13" fill="#f7f4ec"><animate attributeName="fill" values="#f7f4ec;#ff4d5e;#ff4d5e;#ff4d5e;#ff4d5e" keyTimes="0;.2;.4;.6;.8" calcMode="discrete" dur="10s" repeatCount="indefinite"/></circle>
+          <g class="lbl-lg" style="font-size:32px">
+            <text x="30" y="50" opacity="0" style="fill:#f7f4ec">HIGH · 4 white · more than 3.5°<animate attributeName="opacity" values="1;0;0;0;0" keyTimes="0;.2;.4;.6;.8" calcMode="discrete" dur="10s" repeatCount="indefinite"/></text>
+            <text x="30" y="50" opacity="0" style="fill:#f7f4ec">SLIGHTLY HIGH · 3 white 1 red · 3.2°<animate attributeName="opacity" values="0;1;0;0;0" keyTimes="0;.2;.4;.6;.8" calcMode="discrete" dur="10s" repeatCount="indefinite"/></text>
+            <text x="30" y="50" opacity="0" style="fill:#3fe08f">ON GLIDEPATH · 2 white 2 red · 3°<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.2;.4;.6;.8" calcMode="discrete" dur="10s" repeatCount="indefinite"/></text>
+            <text x="30" y="50" opacity="0" style="fill:#ff4d5e">SLIGHTLY LOW · 1 white 3 red · 2.8°<animate attributeName="opacity" values="0;0;0;1;0" keyTimes="0;.2;.4;.6;.8" calcMode="discrete" dur="10s" repeatCount="indefinite"/></text>
+            <text x="30" y="50" opacity="0" style="fill:#ff4d5e">LOW · 4 red · less than 2.5°<animate attributeName="opacity" values="0;0;0;0;1" keyTimes="0;.2;.4;.6;.8" calcMode="discrete" dur="10s" repeatCount="indefinite"/></text>
+          </g>
+          <text class="lbl" x="290" y="528">PAPI (left side)</text>
+        </svg>
+      </div>
+      <figure class="fig b"><div class="im"><img src="img/phak-14-30.webp" alt="FAA illustration of the five PAPI indications from high (four white) to low (four red), on glidepath two white and two red at 3 degrees"></div>
+        <figcaption><b>Figure 14-30.</b> Precision approach path indicator for a typical 3° glide slope. PHAK p. 14-17</figcaption></figure>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>PAPI</b>: one row of 2 or 4 lights, normally left side. Visible about 5 mi by day, up to 20 at night. Obstruction clearance within ±10° of centerline to <b>3.4 NM</b>.</li>
+        <li class="b"><b>VASI</b>: 2-bar on glidepath = <b>red over white</b> (far bar red, near bar white). Clearance ±10° to <b>4 NM</b>.</li>
+        <li class="b"><b>Tri-color</b>: red below, green on, amber above.</li>
+        <li class="b"><b>Pulsating</b>: steady white on path, steady red slightly low, pulsing red below, pulsing white above.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">AIM 2-1-2</span>Do not begin a descent using the VASI or PAPI until the aircraft is visually aligned with the runway. Lateral guidance comes from the runway or runway lights.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 2-1-2 a–d (pp. 2-1-1 to 2-1-5) · PHAK p. 14-17 Figures 14-29 to 14-31 · animation by Savary Lesson Plans (angles exaggerated)</div>
+  <aside class="notes"><p>Some VASI angles are as high as 4.5° for obstacle clearance; the 3-bar VASI's upper glidepath is for high-cockpit aircraft. Paragon's night landing standard: stay at or above the runway's glide path to ensure obstacle clearance.</p><p>Tri-color: descending from green to red, a dark amber may show during the transition. Pulsating: the on-path indication may also be alternating red and white; the pulse rate increases farther off the glide path (AIM 2-1-2 c–d).</p></aside>
+</section>
+
+<!-- 30 PCL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">Pilot control of airport lighting</span>AIM 2-1-8 · S1</div>
+  <h2 class="b sm">Click seven times in five seconds, then adjust down if you want</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 560">
+        <rect x="80" y="330" width="640" height="70" fill="#1a2232" stroke="#2a3a58" stroke-width="2"/>
+        <g fill="#f7f4ec" opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.45;.5;1" dur="8s" repeatCount="indefinite"/>
+          <circle cx="100" cy="322" r="7"/><circle cx="200" cy="322" r="7"/><circle cx="300" cy="322" r="7"/><circle cx="400" cy="322" r="7"/><circle cx="500" cy="322" r="7"/><circle cx="600" cy="322" r="7"/><circle cx="700" cy="322" r="7"/>
+          <circle cx="100" cy="408" r="7"/><circle cx="200" cy="408" r="7"/><circle cx="300" cy="408" r="7"/><circle cx="400" cy="408" r="7"/><circle cx="500" cy="408" r="7"/><circle cx="600" cy="408" r="7"/><circle cx="700" cy="408" r="7"/>
+          <text class="lbl-lg" x="230" y="470" style="fill:#3fe08f">ON · 15 minutes</text></g>
+        <rect x="80" y="60" width="200" height="120" rx="20" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/>
+        <text class="lbl-lg" x="125" y="135">PTT</text>
+        <circle cx="400" cy="120" r="40" fill="#2ad8f0" opacity="0"><animate attributeName="opacity" values="0;1;0;1;0;1;0;1;0;1;0;1;0;1;0;0" keyTimes="0;.03;.06;.09;.12;.15;.18;.21;.24;.27;.3;.33;.36;.39;.42;1" calcMode="discrete" dur="8s" repeatCount="indefinite"/></circle>
+        <text class="lbl-lg" x="470" y="110">7 clicks</text><text class="lbl" x="470" y="145">within 5 seconds</text>
+        <text class="lbl" x="80" y="240">on the published lighting frequency (often CTAF)</text>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Key mike</th><th>Function</th></tr>
+        <tr><td class="k">7 times in 5 s</td><td>Highest intensity available</td></tr>
+        <tr><td class="k">5 times in 5 s</td><td>Medium or lower intensity (lower REIL or REIL off)</td></tr>
+        <tr><td class="k">3 times in 5 s</td><td>Lowest intensity available (lower REIL or REIL off)</td></tr>
+      </table>
+      <ul class="b">
+        <li class="b">Lights stay on <b>15 minutes</b> from the most recent activation.</li>
+        <li class="b">Always key it again when overflying the airport or just before the final segment, so the receiver hears you and you get a full 15 minutes.</li>
+        <li class="b">The frequency is in the <b>Chart Supplement</b> and on approach charts, <b>not on sectional charts</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 2-1-7, 2-1-8 b–d, TBL 2-1-3 (pp. 2-1-9 to 2-1-12) · PHAK p. 14-19 Figure 14-34 · AIM 4-1-9 c (CTAF used for lighting where possible) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>At towered airports ATC controls the lighting; pilots may request lights on or off and intensity changes (AIM 2-1-7). Radio-controlled lighting receivers may be set at low sensitivity because nearby airports share frequencies, so the airplane must be relatively close.</p></aside>
+</section>
+
+<!-- 31 RWSL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PA/CA K9 · AI K8</span>Runway Status Lighting Systems</div>
+  <h2 class="b sm">RWSL red means the runway is unsafe now; lights going out is not a clearance</h2>
+  <div class="row">
+    <div class="col w40">
+      <figure class="fig b"><div class="im"><img src="img/phak-14-35.webp" alt="Photo of red in-pavement Runway Entrance Lights along a taxiway centerline leading to a runway hold line"></div>
+        <figcaption><b>Figure 14-35.</b> Runway Entrance Lights (REL). PHAK p. 14-20</figcaption></figure>
+      <figure class="fig b"><div class="im"><img src="img/phak-14-36.webp" alt="Photo of two rows of red in-pavement Takeoff Hold Lights along a runway with an airliner crossing ahead"></div>
+        <figcaption><b>Figure 14-36.</b> Takeoff Hold Lights (THL). PHAK p. 14-20</figcaption></figure>
+    </div>
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="rd">REL</h3><p>Red in-pavement lights from the hold line to the runway. On: high-speed traffic on the runway, or an aircraft on final within the activation area (about 1 mile). Stop at the hold line or remain stopped.</p></div>
+        <div class="card b"><h3 class="rd">THL</h3><p>Double row of red lights for 1,500 ft starting 375 ft from the departure threshold. On: you are in position or rolling and the runway is occupied or about to be. Stop if feasible or remain stopped.</p></div>
+      </div>
+      <ul class="b">
+        <li class="b"><b>Never cross over illuminated red lights.</b> RWSL verifies an ATC clearance; it does not substitute for one.</li>
+        <li class="b">Stopped by RWSL in conflict with a clearance: <b>tell the tower</b> and ask for clarification. RWSL is fully automated: ATC may not see the lights.</li>
+        <li class="b">Transponder/ADS-B <b>on</b> from leaving parking until shutdown: RWSL works from surface surveillance.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 2-1-6 a–e (pp. 2-1-7 to 2-1-9) · PHAK pp. 14-19, 14-20, Figures 14-35, 14-36</div>
+  <aside class="notes"><p>If red lights come on when stopping is impractical for safety (already on the runway, or high in the takeoff roll), proceed by best judgment, understanding the lights mean it is unsafe, and contact ATC at the earliest opportunity (AIM 2-1-6 b(4), c(3)).</p><p>RWSL is fully automated: ATC does not directly use, and may not be able to see, light activations. When the system or a component is disabled, a NOTAM is issued and the ATIS is updated (AIM 2-1-6 a, e).</p></aside>
+</section>
+
+<!-- 32 RWSL ANIMATION + OTHER IN-PAVEMENT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PA/CA K9 · AI K8</span>How the REL react to a departure</div>
+  <h2 class="b sm">RELs light ahead of a departing airplane and go out just before it passes</h2>
+  <div class="draw-box" style="flex:0 0 470px">
+    <svg class="dw" viewBox="0 0 1700 470">
+      <rect x="60" y="80" width="1600" height="130" fill="#1a2232" stroke="#2a3a58" stroke-width="2"/>
+      <path d="M100 145H1620" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="30 26" opacity=".5"/>
+      <g fill="#0b1424" stroke="#2a3a58" stroke-width="2"><rect x="460" y="210" width="90" height="230"/><rect x="860" y="210" width="90" height="230"/><rect x="1260" y="210" width="90" height="230"/></g>
+      <g stroke="#ffb21f" stroke-width="5"><path d="M460 330H550M860 330H950M1260 330H1350"/></g>
+      <g fill="#ff4d5e" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;.05;.125" calcMode="discrete" dur="6s" repeatCount="indefinite"/><circle cx="505" cy="320" r="9"/><circle cx="505" cy="285" r="9"/><circle cx="505" cy="250" r="9"/><circle cx="505" cy="215" r="9"/><circle cx="505" cy="145" r="9"/></g>
+      <g fill="#ff4d5e" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;.05;.3167" calcMode="discrete" dur="6s" repeatCount="indefinite"/><circle cx="905" cy="320" r="9"/><circle cx="905" cy="285" r="9"/><circle cx="905" cy="250" r="9"/><circle cx="905" cy="215" r="9"/><circle cx="905" cy="145" r="9"/></g>
+      <g fill="#ff4d5e" opacity="0"><animate attributeName="opacity" values="0;1;0" keyTimes="0;.05;.5167" calcMode="discrete" dur="6s" repeatCount="indefinite"/><circle cx="1305" cy="320" r="9"/><circle cx="1305" cy="285" r="9"/><circle cx="1305" cy="250" r="9"/><circle cx="1305" cy="215" r="9"/><circle cx="1305" cy="145" r="9"/></g>
+      <g><animateMotion dur="6s" repeatCount="indefinite" path="M150 145H1650" keyPoints="0;1;1" keyTimes="0;.75;1" calcMode="linear"/><use href="#ac-top" class="acft" transform="rotate(90) scale(1.5)"/></g>
+      <text class="lbl b" x="60" y="50">≈ 30 kt: REL ahead light · each goes out ≈ 3–4 s before you · all out once airborne</text>
+      <text class="lbl b" x="570" y="330" data-d=".6" style="fill:#ffb21f">hold line</text>
+      <text class="lbl b" x="60" y="300" data-d=".8">taxiway: stop at</text><text class="lbl b" x="60" y="330" data-d=".8">hold line while red</text>
+    </svg>
+  </div>
+  <div class="grid g3" style="margin-top:12px">
+    <div class="card b"><h3 class="rd">Stop bar</h3><p>Row of steady red in-pavement lights at the runway holding position. Never cross a red stop bar, even with an ATC clearance.</p></div>
+    <div class="card b"><h3 class="am">Runway guard lights</h3><p>Flashing yellow (elevated pair or in-pavement row) at the hold position: you are at a runway.</p></div>
+    <div class="card b"><h3 class="am">Clearance bar</h3><p>Three in-pavement steady yellow lights at a hold point or an intersecting taxiway.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 2-1-6 b(1)–(2) (p. 2-1-7), 2-1-10 (pp. 2-1-13, 2-1-14) · PHAK p. 14-19 · animation by Savary Lesson Plans (timing simplified)</div>
+  <aside class="notes"><p>Arrivals: when an aircraft on final is about 1 mile from the threshold, all REL arrays along the runway light, then go out about 3 to 4 seconds before the aircraft reaches each one; below about 80 knots only arrays within 30 seconds of its path stay lit; at about 34 knots all go out (AIM 2-1-6 b(2)).</p><p>THL need two users: an aircraft in position or rolling, plus another aircraft or vehicle on or about to cross the runway.</p></aside>
+</section>
+
+<!-- 33 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">05</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Risk · skills</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 34 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>Identify · assess · mitigate</div>
+  <h2 class="b sm">Three risks, and how to manage each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Communication.</b><span class="why">Identify: misheard clearances, similar call signs, blocked or wrong frequency, radio failure. Assess: is a runway or an altitude involved? Mitigate: full readbacks with call sign, write down taxi instructions, “say again,” “verify clearance for…,” next frequency in standby, POH COM failure flow ready. (PA · CA · AI R1)</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Deciding if and when to declare an emergency.</b><span class="why">Identify: reluctance to declare. Assess: doubt about position, fuel, weather = at least urgency (AIM 6-1-2). Mitigate: decide early, PAN-PAN or MAYDAY, 7700 if not in contact, 121.5; the PIC may deviate from part 91 Subpart A and B rules to the extent required to meet an emergency and must tell ATC as soon as possible (AIM 6-1-1). (PA · CA · AI R2)</span></span></div>
+  <div class="el b"><span class="c cr">R4 · R3</span><span class="x"><b>Use of non-standard phraseology.</b><span class="why">Identify: jargon, chatter, CB slang, “have numbers” for ATIS, “traffic in the area, please advise.” Assess: the controller or other pilots may understand something else. Mitigate: AIM 4-2 and the Pilot/Controller Glossary; plain words when standard phrases are not enough. (PA R4 · CA R3)</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C, 7B, 25 risk elements · AIM 4-1-9 g, 4-1-13 h, 4-2-1 b–c, 4-2-4, 6-1-1, 6-1-2 · PHAK pp. 14-32, 14-33</div>
+  <aside class="notes"><p>Use a real event for each risk: a taxi clearance read back wrong, a pilot who waited too long to say PAN-PAN.</p></aside>
+</section>
+
+<!-- 35 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S3 · AI K9 · S4</div>
+  <h2 class="b sm">Skills the examiner will watch on every flight</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Select and activate appropriate frequencies.</b><span class="why">ATIS → ground → tower → departure; CTAF / UNICOM / MULTICOM; lighting frequency; COM 1 in flight (Paragon).</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Transmit using standard phraseology and procedures as specified in the Aeronautical Information Manual (AIM) and Pilot/Controller Glossary.</b><span class="why">Facility · full call sign · position on surface · request; numbers spoken the AIM way; self-announce with airport name.</span></span></div>
+  <div class="el b"><span class="c cs">S3</span><span class="x"><b>Acknowledge radio communications and comply with ATC instructions or as directed by the evaluator.</b><span class="why">Call sign + readback; acknowledge frequency changes; “unable” when you cannot comply; answer light signals by rocking wings or blinking lights.</span></span></div>
+  <div class="el b"><span class="c cs">AI K9 · S4</span><span class="x"><b>K9: Common errors related to this Task. · S4: Analyze and correct common errors related to this Task.</b><span class="why">CFI only. No FAA handbook has a common-errors list for this Task; the instructor covers it verbally.</span></span></div>
+  <div class="call b" style="margin-top:20px"><span class="lbl">CFI · AI.VI.A</span>The CFI applicant “demonstrates and simultaneously explains how to” do each skill: make the call and teach why it is built that way.</div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 16 · FAA-S-ACS-7B p. 16 · FAA-S-ACS-25 p. 32 skills elements and AI.VI.A.K9 · Paragon P100i V1.6 p. 251</div>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Eights on Pylons · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Eights on Pylons","codes":["CA.V.E","AI.IX.F"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"CA.V.E":["K1","K2","K3","K4","K5","R1","R2","R3","R4","R5","R6","R7","S1","S2","S3","S4","S5","S6","S7","S8"],
+"AI.IX.F":["K1","K2","K3","K4","K5","K6","R1","R2","R3","R4","R5","R6","R7","S1","S2","S3","S4","S5","S6","S7","S8","S9"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Ground reference maneuver</span>Commercial · CFI</div>
+  <h1 class="b" style="margin-top:26px">Eights on<br>Pylons</h1>
+  <div class="sub b" style="max-width:780px">Line of sight on the pylon<br>Pivotal altitude · coordination</div>
+  <div class="codes b"><span><b>CA.V.E</b> Commercial ACS-7B</span><span><b>AI.IX.F</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:110px;top:150px;width:860px;height:780px">
+    <svg class="dw" viewBox="0 0 1000 900">
+      <rect x="20" y="120" width="960" height="680" rx="26" fill="#0b1a12" stroke="#1d3a2a" stroke-width="2"/>
+      <path class="road" d="M40 450H960" style="stroke:#263244"/>
+      <path class="ghost" d="M780 170L500 450"/>
+      <text class="lbl b" x="690" y="150" data-d="1.2" style="fill:#ffb21f">ENTRY · 45° DOWNWIND</text>
+      <path id="hero8" class="path draw" data-dur="3.2" d="M500 450L398 550A140 140 0 1 1 398 350L602 550A140 140 0 1 0 602 350L500 450"/>
+      <g class="b" data-d=".6"><circle cx="300" cy="450" r="14" fill="#ffb21f"/><text class="lbl" x="265" y="500" style="fill:#ffb21f">PYLON 1</text></g>
+      <g class="b" data-d=".8"><circle cx="700" cy="450" r="14" fill="#ffb21f"/><text class="lbl" x="665" y="500" style="fill:#ffb21f">PYLON 2</text></g>
+      <g class="b" data-d="1"><path class="wind" d="M500 40V120"/><text class="lbl" x="525" y="80">WIND</text></g>
+      <text class="lbl b" x="40" y="850" data-d="1.6" style="fill:#2ad8f0">pylons on a line perpendicular to the wind</text>
+      <use href="#ac-top" class="fly acft" data-path="#hero8" data-dur="11" data-scale="1.4" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers Eights on Pylons for two tests: Commercial Pilot (CA.V.E, ACS-7B) and Flight Instructor (AI.IX.F, ACS-25). The CFI version adds common errors (K6) and “demonstrates and simultaneously explains” on every skill, plus S9, analyze and correct common errors.</p><p>Flown in the Piper Pilot 100i with the Paragon Standards Manual P100i V1.6 procedure. Airplane numbers come from the PA-28-181 POH (VB-2960); confirm them against the POH in the airplane you fly.</p></aside>
+</section>
+
+<!-- 2 ROUTE -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from why to the common errors</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="520">1 · Why</text><text class="lbl" x="20" y="550">purpose · how it differs</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="390" y="90">2 · Knowledge</text><text class="lbl" x="390" y="60">line of sight · PA · wind · rudder</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="800" y="490">3 · P100i procedure</text><text class="lbl" x="800" y="520">Paragon steps 1–10 · sight picture</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1190" y="70">4 · ACS standards</text><text class="lbl" x="1190" y="40">every element · risks · skills</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1470" y="380">5 · Common errors</text><text class="lbl" x="1470" y="410">AFH error → AFH fix</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 7-14</span>Objective · K1</div>
+  <h2 class="b">The most advanced ground reference maneuver builds intuitive control</h2>
+  <div class="row">
+    <div class="col w40">
+      <div class="call faa b"><span class="lbl">AFH 7-14</span>“The eights on pylons is the most advanced and difficult of the ground-reference maneuvers. Because of the techniques involved, the eights on pylons are unmatched for developing intuitive control of the airplane.”</div>
+      <ul class="b">
+        <li class="b">Like eights around pylons, except <b>altitude is varied</b> to hold a visual reference on the pivot points; trains <b>accurate maneuvering</b> while <b>dividing attention</b>.</li>
+      </ul>
+      <div class="el b"><span class="c ck">K1</span><span class="x"><b>Purpose of eights on pylons.</b> CFI: <b>Purpose of and procedures for eights on pylons.</b></span></div>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/afh-7-10.webp" alt="FAA illustration of eights on pylons seen from above: a figure-eight track around two pylons with the wind from the top, labels for entry, gaining altitude, high groundspeed and high pivotal altitude, lowest groundspeed and lowest pivotal altitude"></div>
+      <figcaption><b>Figure 7-10.</b> Eights on pylons. AFH p. 7-14</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 7-14, 7-15 · Paragon P100i V1.6 Eights on Pylons, Purpose (p. 181) · CA.V.E.K1 / AI.IX.F.K1</div>
+  <aside class="notes"><p>Read the purpose aloud. The Paragon Standards Manual uses the same purpose statement as the AFH.</p><p>Point at Figure 7-10: the pilot does not fly a fixed ground track. The airplane goes up and down so that a line from the pilot's eye to the pylon stays fixed. That is the whole maneuver in one sentence.</p></aside>
+</section>
+
+<!-- 4 HOW IT DIFFERS -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 7-13 · 7-15</span>Around vs on</div>
+  <h2 class="b">Eights around pylons fly a track; eights on pylons fly a line of sight</h2>
+  <table class="t b">
+    <tr><th>&nbsp;</th><th>Eights around pylons</th><th>Eights on pylons</th></tr>
+    <tr><td class="k">What the pilot holds</td><td>A constant radius from each pylon (ground track)</td><td>The visual reference line on the pylon (lateral orientation to a spot)</td></tr>
+    <tr><td class="k">Altitude</td><td>Constant</td><td>Varied: the <b class="cy">pivotal altitude</b>, set by groundspeed</td></tr>
+    <tr><td class="k">Bank angle</td><td>Varied to keep the radius; steepest downwind</td><td>Whatever the distance from the pylon gives; ACS: not over 40°</td></tr>
+    <tr><td class="k">Drift correction in the turn</td><td>Yes, constant-radius turns</td><td>No: the turn need not be a constant radius</td></tr>
+    <tr><td class="k">Between the pylons</td><td>Straight legs tangent to both circles</td><td>3–5 s straight and level, crabbed for wind</td></tr>
+  </table>
+  <div class="call tip b" style="margin-top:26px"><span class="lbl">Test selection</span>Initial Commercial ASEL: the evaluator must select Task E, Eights on Pylons. CFI ASEL: the evaluator must select Tasks E and F (F is eights on pylons) in Area IX.</div>
+  <div class="src"><b>SOURCE</b>AFH pp. 7-13 to 7-17 · ACS-7B Appendix 3, p. 78 · ACS-25 Area IX note, p. 58</div>
+  <aside class="notes"><p>Commercial applicants practiced turns around a point and eights around pylons style wind correction earlier. Here the logic flips: the pilot stops caring about the ground track and starts caring about where the pylon sits against the wing.</p><p>Both test standards make this task mandatory for single-engine land applicants, so it will be on the checkride.</p></aside>
+</section>
+
+<!-- 5 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K2 · K3 · K4</div>
+  <h2 class="b" style="font-size:100px">Line of sight, pivotal altitude,<br>wind and coordination</h2>
+</section>
+
+<!-- 6 LINE OF SIGHT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 7-14 · 7-15</span>The visual reference line</div>
+  <h2 class="b">Hold a line from your eye, parallel to the lateral axis, on the pylon</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/afh-7-11.webp" alt="FAA illustration: the line of sight from the pilot's eye runs parallel to the lateral axis of the airplane; two photos over a wing show the pylon ahead of the line when too high and behind it when too low"></div>
+      <figcaption><b>Figure 7-11.</b> Line of sight. AFH p. 7-15</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Imagine a <b>taut string</b> from your eyes to the pylon. It should stay <b>parallel to the lateral axis</b> all the way around.</li>
+        <li class="b">It is <b>not the wingtip</b>: high-wing, low-wing and different seats all see a different angle to the tip.</li>
+        <li class="b">The line may sit ahead, behind, above or below the tip; it differs for each pilot and seat.</li>
+      </ul>
+      <div class="call pf b"><span class="lbl">Paragon · P100i</span>The line-of-sight reference is the <b>center line of the wing rivets</b> (the “rivet line”). Match it with the pylon.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 7-14, 7-15, Figure 7-11 · Paragon P100i V1.6 Eights on Pylons steps 6–7 (p. 181)</div>
+  <aside class="notes"><p>In the low-wing Pilot 100i the wing is below the pilot's eye, so the rivet line on the top of the wing gives a line that points down and out toward the pylon. Before flight, sit in the seat and find the rivet line that runs parallel to the lateral axis from your eye.</p><p>Side-by-side seating: the AFH says there is very little variation between pilots if their eyes are at about the same level. A short or tall student may need a seat adjustment.</p></aside>
+</section>
+
+<!-- 7 PIVOT ANIMATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3</span>What “pivot” means</div>
+  <h2 class="b">At pivotal altitude the line pivots on the pylon as the airplane turns</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="-330 -320 660 580">
+        <circle r="230" class="ghost"/>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="10s" repeatCount="indefinite"/>
+          <line x1="0" y1="-230" x2="0" y2="0" stroke="#ffb21f" stroke-width="4" stroke-dasharray="12 8"/>
+          <use href="#ac-top" class="acft" transform="translate(0 -230) rotate(90) scale(2)"/>
+          <line x1="0" y1="-282" x2="0" y2="-120" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="4 5"/>
+        </g>
+        <circle r="16" fill="#ffb21f"/>
+        <text class="lbl" x="-45" y="50" style="fill:#ffb21f">PYLON</text>
+        <text class="lbl b" x="-325" y="-280" data-d=".8" style="fill:#ffb21f">- - line of sight</text>
+        <text class="lbl b" x="140" y="-280" data-d="1" style="fill:#2ad8f0">··· lateral axis</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 7-15 · definition</span>“The pivotal altitude is the altitude at which, for a given groundspeed, the projection of the visual reference line to the pylon appears to pivot.”</div>
+      <ul class="b">
+        <li class="b">The line of sight and the lateral axis stay <b>on top of each other</b> all the way around.</li>
+        <li class="b">Too high: the reference line moves <b>rearward</b> around the pylon. Too low: it moves <b>forward</b>.</li>
+        <li class="b">Pilot's job: keep the line <b>still</b> on the pylon, with altitude, not rudder.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 7-14 to 7-16 · animated drawing by Savary Lesson Plans (top view, no wind)</div>
+  <aside class="notes"><p>The drawing is a no-wind case so the airplane flies a circle. With wind the path stretches (see the wind slide), but the line still has to stay on the pylon.</p><p>If the line drifts forward of the pylon, the airplane is below pivotal altitude. Correct by climbing slightly (Paragon step 7).</p></aside>
+</section>
+
+<!-- 8 PIVOTAL ALTITUDE FORMULA -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · S2</span>Pivotal altitude</div>
+  <h2 class="b">Pivotal altitude grows with the square of groundspeed</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 980 620">
+        <g stroke="#1c2a44" stroke-width="1.5">
+          <line x1="120" y1="520" x2="940" y2="520"/><line x1="120" y1="60" x2="120" y2="520"/>
+          <line x1="120" y1="410" x2="940" y2="410"/><line x1="120" y1="300" x2="940" y2="300"/><line x1="120" y1="190" x2="940" y2="190"/><line x1="120" y1="80" x2="940" y2="80"/>
+        </g>
+        <g class="lbl"><text x="50" y="527">500</text><text x="50" y="417">700</text><text x="50" y="307">900</text><text x="36" y="197">1,100</text><text x="36" y="87">1,300</text>
+          <text x="105" y="560">80</text><text x="305" y="560">90</text><text x="500" y="560">100</text><text x="700" y="560">110</text><text x="900" y="560">120</text>
+          <text x="10" y="40">PIVOTAL ALT (FT ABOVE PYLON)</text><text x="640" y="605">GROUNDSPEED (KT)</text></g>
+        <path class="path draw" data-dur="2" d="M120 483.5 L160 467.7 L200 451.6 L240 435.0 L280 418.1 L320 400.8 L360 383.0 L400 364.9 L440 346.4 L480 327.5 L520 308.3 L560 288.6 L600 268.6 L640 248.1 L680 227.3 L720 206.1 L760 184.5 L800 162.5 L840 140.1 L880 117.3 L920 94.1"/>
+        <g class="b" data-d="2.1"><circle cx="320" cy="400.8" r="10" fill="#2ad8f0"/><text class="lbl" x="335" y="440" style="fill:#2ad8f0">90 kt → 717 ft</text></g>
+        <g class="b" data-d="2.4"><circle cx="520" cy="308.3" r="10" fill="#3fe08f"/><text class="lbl" x="535" y="345" style="fill:#3fe08f">100 kt → 885 ft</text></g>
+        <g class="b" data-d="2.7"><circle cx="720" cy="206.1" r="10" fill="#ffb21f"/><text class="lbl" x="735" y="245" style="fill:#ffb21f">110 kt → 1,071 ft</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card b"><h3 class="mono" style="font-size:24px">AFH rule of thumb</h3>
+        <p class="mono" style="font-size:28px;color:#eef2f8">PA = GS(kt)² ÷ 11.3<br>PA = GS(mph)² ÷ 15<br>+ MSL elevation of the pylon</p></div>
+      <table class="t b" style="font-size:23px">
+        <tr><th>GS kt</th><th>GS mph</th><th>Approx. PA (AFH 7-12)</th></tr>
+        <tr><td class="n">87</td><td>100</td><td class="n">670</td></tr>
+        <tr><td class="n">96</td><td>110</td><td class="n">810</td></tr>
+        <tr><td class="n">104</td><td>120</td><td class="n">960</td></tr>
+        <tr><td class="n">113</td><td>130</td><td class="n">1,130</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 7-15 and Figure 7-12 (selected rows) · Paragon P100i V1.6 step 2a (p. 181) · curve and labeled points calculated from GS² ÷ 11.3</div>
+  <aside class="notes"><p>Figure 7-12 lists 87, 91, 96, 100, 104, 109 and 113 kt (100 to 130 mph) giving 670, 735, 810, 885, 960, 1,050 and 1,130 ft. The table is above the pylon; add the pylon's MSL elevation for the altimeter reading.</p><p>Why it works (calculated, no wind): in a level coordinated turn tan(bank) = V² ÷ (g × radius). With the line of sight along the lateral axis, tan(bank) also equals height ÷ radius. Set them equal and the radius and bank cancel: height = V² ÷ g. In feet with V in knots: V(ft/s) = 1.688 × kt, so height = 2.849 × kt² ÷ 32.17 = kt² ÷ 11.3. That is exactly the AFH rule.</p></aside>
+</section>
+
+<!-- 9 BANK DOES NOT CHANGE PA -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3</span>Pivotal altitude and factors that affect it</div>
+  <h2 class="b">Groundspeed sets pivotal altitude; bank angle does not</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/afh-7-14.webp" alt="FAA illustration: three airplanes at the same pivotal altitude banked 60, 45 and 30 degrees, each with a sight line along the wing to the same pylon; the closer the airplane, the steeper the bank"></div>
+      <figcaption><b>Figure 7-14.</b> Bank angle versus pivotal altitude. AFH p. 7-17</figcaption></figure>
+    <div class="col">
+      <div class="el b"><span class="c ck">GS</span><span class="x"><b>Groundspeed</b><span class="why">The only driver. It changes with heading in wind, so PA changes all the way around.</span></span></div>
+      <div class="el b"><span class="c ck">WIND</span><span class="x"><b>Wind direction and speed</b><span class="why">Upwind: slower, lower. Downwind: faster, higher.</span></span></div>
+      <div class="el b"><span class="c ck">AIRSPEED</span><span class="x"><b>Airspeed flown</b><span class="why">Faster airspeed gives more groundspeed and a higher PA.</span></span></div>
+      <div class="el b"><span class="c ck">ELEV</span><span class="x"><b>Pylon elevation (MSL)</b><span class="why">Added to the formula; pylons at the same elevation.</span></span></div>
+      <div class="el b"><span class="c ck">BANK</span><span class="x"><b>Not bank</b>, unless the bank is steep enough to affect groundspeed.<span class="why">Distance from the pylon sets the bank.</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 7-15, 7-16, 7-17 and Figure 7-14 · CA.V.E.K3 / AI.IX.F.K3</div>
+  <aside class="notes"><p>AFH 7-17: “The pilot should understand that the bank chosen does not alter the pivotal altitude.” AFH 7-16: “Distance from the pylon affects the angle of bank.”</p><p>Calculated, from the geometry in Figure 7-14 (tan bank = height ÷ distance): at 885 ft above the pylon, a 40° bank puts the airplane about 1,055 ft from the pylon, 30° about 1,530 ft, 20° about 2,430 ft. Closer means steeper.</p></aside>
+</section>
+
+<!-- 10 TOO HIGH TOO LOW -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · S6 · S8</span>Reading the error</div>
+  <h2 class="b">Too high, the pylon moves ahead; too low, it falls behind</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/afh-7-13.webp" alt="FAA illustration: the same turn around a tower at three altitudes, labeled too high, pivotal altitude and too low, with the sight lines to the pylon"></div>
+      <figcaption><b>Figure 7-13.</b> Effect of different altitudes on line of sight. AFH p. 7-16</figcaption></figure>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Altitude</th><th>Reference line</th><th>Pylon appears</th><th>Correction</th></tr>
+        <tr><td class="k rd">Above PA</td><td>moves rearward</td><td>to move <b>ahead</b></td><td class="am"><b>Descend</b> slightly</td></tr>
+        <tr><td class="k gr">At PA</td><td>pivots</td><td>still on the line</td><td class="gr">Hold</td></tr>
+        <tr><td class="k rd">Below PA</td><td>moves forward</td><td>to move <b>back</b></td><td class="am"><b>Climb</b> slightly</td></tr>
+      </table>
+      <div class="call pf b"><span class="lbl">Paragon step 7</span>Hold the rivet line on the pylon by adjusting altitude: slight descent if the pylon moves ahead of the reference line, slight climb if the pylon moves behind it.</div>
+      <div class="call warn b"><span class="lbl">AFH 7-17</span>Correct by the apparent movement of the reference line. Chasing pivotal altitude with the altimeter is ineffective.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 7-16, 7-17, Figure 7-13 · Paragon P100i V1.6 step 7 (p. 181)</div>
+  <aside class="notes"><p>Memory aid: “Pylon ahead, push ahead (descend). Pylon behind, pull it back (climb).” Paragon explains the descent as picking up groundspeed and the climb as reducing groundspeed; the AFH explains it as moving to the pivotal altitude for the current groundspeed. Both lead to the same control input.</p></aside>
+</section>
+
+<!-- 11 WIND AROUND THE EIGHT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · K4</span>Wind, groundspeed and pivotal altitude</div>
+  <h2 class="b">Wind changes groundspeed, so pivotal altitude rises and falls around the eight</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 1000 720">
+        <rect x="20" y="70" width="960" height="630" rx="22" fill="#0b1a12" stroke="#1d3a2a" stroke-width="2"/>
+        <g class="b"><path class="wind" d="M500 6V70"/><text class="lbl" x="520" y="46">WIND</text></g>
+        <path id="w8" class="path draw" data-dur="2.6" d="M500 400L427.6 499.8A170 170 0 1 1 427.6 300.2L572.4 499.8A170 170 0 1 0 572.4 300.2L500 400"/>
+        <circle cx="290" cy="400" r="12" fill="#ffb21f"/><circle cx="710" cy="400" r="12" fill="#ffb21f"/>
+        <g class="b" data-d="1.2"><circle cx="120" cy="400" r="10" fill="#2ad8f0"/><text class="lbl" x="140" y="385" style="fill:#2ad8f0">lowest GS</text><text class="lbl" x="140" y="420" style="fill:#2ad8f0">lowest PA</text></g>
+        <g class="b" data-d="1.4"><circle cx="880" cy="400" r="10" fill="#2ad8f0"/><text class="lbl" x="735" y="385" style="fill:#2ad8f0">lowest GS</text><text class="lbl" x="735" y="420" style="fill:#2ad8f0">lowest PA</text></g>
+        <g class="b" data-d="1.7"><circle cx="500" cy="400" r="10" fill="#ff4fd8"/><text class="lbl" x="580" y="625" style="fill:#ff4fd8">DOWNWIND DIAGONALS</text><text class="lbl" x="580" y="655" style="fill:#ff4fd8">highest GS · highest PA</text></g>
+        <g class="b" data-d="2"><text class="lbl" x="130" y="205" style="fill:#3fe08f">turning downwind: CLIMB</text><text class="lbl" x="580" y="205" style="fill:#3fe08f">turning downwind: CLIMB</text><text class="lbl" x="80" y="625" style="fill:#ffb21f">turning upwind: DESCEND</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#w8" data-dur="10" data-d="2.6" data-scale="1.3" data-loop data-ease="none"/>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Heading <b>upwind</b>: groundspeed decreases, PA lowers, so <b>descend</b> to hold the line.</li>
+        <li class="b">Turning toward <b>downwind</b>: groundspeed increases, PA rises, so <b>climb</b> (“gaining altitude” in Figure 7-10).</li>
+        <li class="b">The ground track is <b>not a constant radius</b>: no drift correction is needed in the turn.</li>
+        <li class="b">On the straight legs, <b>crab</b> to arrive the same distance downwind of the next pylon.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 7-3, 7-14, 7-16, 7-17 and Figure 7-10 · drawing by Savary Lesson Plans (labels follow Figure 7-10)</div>
+  <aside class="notes"><p>AFH 7-3: when the airplane is headed upwind, the groundspeed is decreased; when headed downwind, it is increased. AFH 7-16: the pilot should calculate the pivotal altitude for each position: upwind, downwind and crosswind.</p></aside>
+</section>
+
+<!-- 12 GROUND TRACK AND CRAB -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K4</span>Effect of wind on ground track</div>
+  <h2 class="b">Between the pylons, crab into the wind to hold the diagonal</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 700 620">
+        <rect x="10" y="10" width="680" height="600" rx="20" fill="#0b1a12" stroke="#1d3a2a" stroke-width="2"/>
+        <path class="ghost" d="M120 120L580 520"/>
+        <path id="crab" class="path draw" data-dur="1.6" d="M120 120L580 520"/>
+        <g class="b" data-d=".4"><path class="wind" d="M600 60V170"/><text class="lbl" x="560" y="200">WIND</text></g>
+        <g class="b" data-d="1.6"><use href="#ac-top" class="acft" transform="translate(350 320) rotate(118) scale(2.2)"/></g>
+        <line class="draw" data-d="1.8" x1="350" y1="320" x2="470" y2="384" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="8 6" data-keepdash/>
+        <text class="lbl b" x="420" y="330" data-d="2" style="fill:#2ad8f0">nose: crabbed upwind</text>
+        <text class="lbl b" x="200" y="90" data-d="2.2" style="fill:#ff4fd8">track: the diagonal</text>
+        <text class="lbl b" x="60" y="580" data-d="2.4">3–5 s straight and level</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 7-2 · drift</span>At 100 kt in a 20 kt direct crosswind, the airplane must turn about 12° into the wind to cancel drift; with 10 kt, about 6°.</div>
+      <div class="call faa b"><span class="lbl">AFH 7-3</span>Pilots do not calculate drift correction angles for ground reference maneuvers; they use the references and adjust the airplane's relationship to them to cancel drift.</div>
+      <div class="call pf b"><span class="lbl">Paragon steps 8–9</span>Roll out on a 45° downwind, crabbing as necessary. In the 3–5 s straight segment, crab for wind, return to the pivotal altitude, and position for the next pylon.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 7-2, 7-3, 7-17 · Paragon P100i V1.6 steps 8–9 (p. 181) · drawing by Savary Lesson Plans (crab angle exaggerated)</div>
+  <aside class="notes"><p>The AFH says the rollout should have the proper wind correction angle so the airplane arrives at a point downwind from the second pylon equal in distance to the corresponding point at the first pylon. If you arrive too close, the bank must be steeper; too far and it gets shallow.</p><p>Calculated example: on a 45° diagonal with a 10 kt wind, the crosswind part is about 70% of the wind (AFH 7-3), about 7 kt, so roughly 4° of crab at 100 kt.</p></aside>
+</section>
+
+<!-- 13 COORDINATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · R5</span>Aerodynamics associated with the eights on pylons, including coordinated and uncoordinated flight</div>
+  <h2 class="b">The rudder is only for coordination, never to move the pylon</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/afh-3-13.webp" alt="FAA illustration of a skid, a coordinated turn and a slip: ball to the outside in a skid, centered when coordinated, to the inside in a slip, with the sideways force the pilot feels"></div>
+      <figcaption><b>Figure 3-13.</b> Indications of a slip and skid. AFH p. 3-13</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Banking adds <b>adverse yaw</b>; rudder with aileron makes the turn <b>coordinated</b>.</li>
+        <li class="b"><b>Skid</b> (too much rudder): ball outside, pushed to the outside. <b>Slip</b>: ball inside, pushed to the inside.</li>
+        <li class="b">Using rudder to yaw the wing onto the pylon makes a <b>skid or slip</b> at low altitude in a bank.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">AFH 7-17</span>“Deflecting the rudder to yaw the airplane and force the wing and reference line forward or backward to the pylon places the airplane in uncoordinated flight, at low altitude, with steep bank angles and should not be attempted.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-12, 3-13 (Figures 3-12, 3-13), 7-17, 7-18 · CA.V.E.K2 / AI.IX.F.K2</div>
+  <aside class="notes"><p>AFH 5-22: a stall that occurs while the airplane is in a slipping or skidding turn can result in a spin entry. AFH 5-20: a skidding cross-control stall can occur with very little warning and can be deadly close to the ground. At eights-on-pylons altitudes there is no room to recover from a spin.</p></aside>
+</section>
+
+<!-- 14 LOAD FACTOR & STALL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · R3</span>Load factor and stall margin</div>
+  <h2 class="b">A 40° bank raises the stall speed, so know your margin before you go</h2>
+  <div class="row">
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v">≤<span class="count" data-to="40">0</span><small>°</small></div><div class="k">ACS max bank (S5)</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="1.31">0</span><small>G</small></div><div class="k">Level turn at 40°</div><div class="s2">calculated: 1 ÷ cos 40°</div></div>
+        <div class="stat b"><div class="v">≈<span class="count" data-to="57">0</span><small>KIAS</small></div><div class="k">Stall at 40°, 2,550 lb</div><div class="s2">calculated: 50 × √1.31</div></div>
+      </div>
+      <div class="call poh b"><span class="lbl">P100i · POH 3.3 · Figure 5-5</span>Stall 2,550 lb, 0° flaps: <b class="wh">50 KIAS</b>. Chart example: 2,350 lb, 40° bank, flaps up: <b class="wh">56 KIAS</b>. VO: <b class="wh">113 KIAS</b> at 2,550 lb, 98 KIAS at 1,917 lb.</div>
+    </div>
+    <div class="col w40">
+      <div class="call faa b"><span class="lbl">AFH 7-2 · general note</span>A ground reference maneuver should not exceed a bank angle of 45° or an airspeed greater than the maneuvering speed. In preflight planning, determine the predicted (POH/AFM) stall speed at 50° or at the highest bank angle expected.</div>
+      <div class="call tip b"><span class="lbl">Why it matters</span>Each turn adds back pressure (more angle of attack) while altitude is being changed. Coordinated, at cruise speed and ≤40°, the margin is large. Skidding and pulling erodes it.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>CA.V.E.S5 · AFH p. 7-2, p. 3-12 · POH VB-2960 §2.3 (p. 2-2), §3.3 (p. 3-11), Figure 5-5 (p. 5-13) · load factor and stall speed calculated (√ load factor), rounded</div>
+  <aside class="notes"><p>Math: cos 40° = 0.766, so load factor = 1.305. √1.305 = 1.142. 50 KIAS × 1.142 = 57.1 KIAS at maximum weight, close to the POH chart example of 56 KIAS at 2,350 lb.</p><p>AFH 3-12: in a level turn the total lift must increase to meet the vertical lift requirement, so the pilot increases angle of attack and adds power to counter the added drag.</p></aside>
+</section>
+
+<!-- 15 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Standard procedure · K5</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 16 PLANNING -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–2 · S2</span>Plan the pivotal altitudes</div>
+  <h2 class="b">Compute the pivotal altitude for upwind, crosswind and downwind</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Establish the airplane on a downwind at 1,000 ft AGL.</b><span class="co">PARAGON STEP 1</span></div>
+      <div class="step"><b>Normal cruise airspeed (approx. 2,300 RPM)</b>, identify your <b>groundspeed</b>, and calculate an approximate pivotal altitude.<br>2a · PA = <b class="cy">groundspeed (kt)² ÷ 11.3</b>, then <b>add the MSL elevation</b> of the ground reference.<span class="co">PARAGON STEPS 2, 2a · ACS S2 · AFH 7-15</span></div>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">AFH 7-16 · preflight</span>Estimate PA before flight: wind from weather reports and other pilots, pylon MSL from the sectional chart, maneuvering airspeeds (by weight) from the POH. Calculate PA for <b>upwind, downwind and crosswind</b>.</div>
+      <div class="call pf b"><span class="lbl">Paragon · speed reference</span>Paragon's steep-turn standard pairs about 2,200–2,300 RPM with 95–100 KIAS, below VO. Check today's VO by weight.</div>
+      <table class="t b" style="font-size:22px">
+        <tr><th>Kneeboard · example</th><th>GS</th><th>PA above pylon</th></tr>
+        <tr><td class="k">Upwind</td><td class="n">90</td><td class="n">717</td></tr>
+        <tr><td class="k">Crosswind</td><td class="n">≈100</td><td class="n">885</td></tr>
+        <tr><td class="k">Downwind</td><td class="n">110</td><td class="n">1,071</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Eights on Pylons steps 1–2a (p. 181), Steep Turns step 4 (p. 167) · AFH pp. 7-15, 7-16 · POH §2.3 · example: 100 kt, 10 kt wind, calculated</div>
+  <aside class="notes"><p>Paragon has the student fly a downwind leg first. That gives the downwind groundspeed directly, and the student can estimate the upwind groundspeed by subtracting twice the wind component, or by flying a short upwind leg.</p><p>Write the three numbers on the kneeboard as MSL altimeter values: upwind, crosswind, downwind. They are a starting point only: in the turn, the pylon, not the altimeter, tells you where pivotal altitude is.</p></aside>
+</section>
+
+<!-- 17 PYLON SELECTION -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 3 · S3 · R7</span>Choosing the pylons</div>
+  <h2 class="b">Two prominent pylons on a line perpendicular to the wind</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 640">
+        <rect x="10" y="60" width="840" height="570" rx="20" fill="#0b1a12" stroke="#1d3a2a" stroke-width="2"/>
+        <g class="b"><path class="wind" d="M430 0V70"/><text class="lbl" x="450" y="40">WIND</text></g>
+        <path class="road draw" data-dur="1" d="M30 330H830"/>
+        <text class="lbl b" x="40" y="315" data-d=".8">road ⟂ wind</text>
+        <g class="b" data-d="1"><circle cx="250" cy="330" r="16" fill="#ffb21f"/><text class="lbl" x="200" y="380" style="fill:#ffb21f">PYLON 1</text></g>
+        <g class="b" data-d="1.2"><circle cx="610" cy="330" r="16" fill="#ffb21f"/><text class="lbl" x="560" y="380" style="fill:#ffb21f">PYLON 2</text></g>
+        <path class="draw" data-d="1.4" d="M310 230L550 430" stroke="#ff4fd8" stroke-width="4" stroke-dasharray="10 8" fill="none" data-keepdash/>
+        <text class="lbl b" x="470" y="230" data-d="1.6" style="fill:#ff4fd8">3–5 s straight</text>
+        <g class="b" data-d="1.8"><rect x="570" y="470" width="260" height="110" fill="rgba(63,224,143,.12)" stroke="#3fe08f" stroke-width="2" stroke-dasharray="8 6"/><text class="lbl" x="592" y="512" style="fill:#3fe08f">landing field</text><text class="lbl" x="592" y="542" style="fill:#3fe08f">in glide range</text></g>
+        <g class="b" data-d="2"><path d="M110 470l18-60 18 60z" fill="#ff4d5e"/><text class="lbl" x="40" y="510" style="fill:#ff4d5e">tower: 500 ft above,</text><text class="lbl" x="40" y="538" style="fill:#ff4d5e">2,000 ft horizontally</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Small, prominent</b> points, visible as you finish one turn and head for the next.</li>
+        <li class="b"><b>Perpendicular to the downwind flight path</b> (to the wind), along a straight reference line like a road (Paragon).</li>
+        <li class="b">Spaced for <b>3–5 s</b> of straight and level flight: time to plan, no wasted legs.</li>
+        <li class="b">At the <b>same elevation</b>, or you must climb or descend between turns.</li>
+        <li class="b">Away from people, towns and livestock; obstructions cleared; <b>emergency fields</b> in reach.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 step 3 (p. 181) · AFH pp. 7-1, 7-2, 7-16 · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>AFH 7-2: the altitude should provide obstruction clearance of no less than 500 ft vertically above the obstruction and 2,000 ft horizontally; pilots should consider engine failure and have one or more locations for an emergency landing.</p><p>AFH 7-1: references of similar size and proportion make ground reference maneuvers easier; larger or brighter objects can look closer than they are.</p></aside>
+</section>
+
+<!-- 18 PRE-MANEUVER -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 4 · S1 · R2</span>Pre-maneuver checklist and clearing turns</div>
+  <h2 class="b">CHEAPS and two clearing turns before every eight</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="card b"><h3 class="cy">CHEAPS · Paragon memory aid</h3>
+        <p class="mono" style="font-size:25px;line-height:1.6;color:#eef2f8"><b class="cy">C</b> Clearing turns<br><b class="cy">H</b> Heading bug<br><b class="cy">E</b> ESP (in)active<br><b class="cy">A</b> Altitude bug<br><b class="cy">P</b> Power setting(s)<br><b class="cy">S</b> Systems / Switches</p></div>
+    </div>
+    <div class="col">
+      <ol class="b">
+        <li class="b"><b>Fuel pump ON</b> for full-power and low-altitude (&lt;1,500 ft AGL) maneuvers. Eights are flown near 1,000 ft AGL.</li>
+        <li class="b"><b>Mixture RICH.</b></li>
+        <li class="b"><b>Landing light ON</b>; beacon / anti-collision (strobe) <b>ON</b>.</li>
+        <li class="b">Clearing turns: medium bank, scan <b>above, below and ahead</b>, 90° each way, then begin the maneuver immediately.</li>
+      </ol>
+      <div class="call faa b"><span class="lbl">AFH 7-2</span>Look for other aircraft, including helicopters, and obstructions such as towers and wires. Make any radio announcements, such as on a practice area frequency.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Pre-Maneuver Checklist (p. 137), Clearing Turns (p. 138), Eights on Pylons step 4 (p. 181) · AFH p. 7-2</div>
+  <aside class="notes"><p>Paragon allows the pre-maneuver checklist during the first 90° of the clearing turn, and configuring for the maneuver during the second 90°, as long as it does not distract from clearing. Turning maneuvers should start in the direction of the last area cleared.</p></aside>
+</section>
+
+<!-- 19 ENTRY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 5–6 · S4 · S5</span>Entry</div>
+  <h2 class="b">Enter on a 45° downwind between the pylons; first turn into the wind</h2>
+  <div class="row">
+    <div class="col"><div class="proc" style="counter-reset:p 4">
+      <div class="step">Enter <b>at your pivotal altitude</b> on a <b>45° downwind</b> between the pylons. The first turn is <b>always into the wind</b>.<span class="co">PARAGON STEP 5 · ACS S4</span></div>
+      <div class="step">As the line-of-sight reference approaches the pylon, <b>enter a bank as necessary</b>: match the rivet line with the pylon.<span class="co">PARAGON STEP 6 · ACS S5 ≤ 40°</span></div>
+    </div>
+      <div class="call faa b"><span class="lbl">AFH 7-17</span>Begin the turn as the pylon appears just ahead of the wingtip, lowering the upwind wing until the reference line aligns with the pylon.</div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 640">
+        <rect x="10" y="60" width="880" height="570" rx="20" fill="#0b1a12" stroke="#1d3a2a" stroke-width="2"/>
+        <g class="b"><path class="wind" d="M450 0V70"/><text class="lbl" x="470" y="40">WIND</text></g>
+        <path class="ghost" d="M450 340L358 430A126 126 0 1 1 358 250L542 430A126 126 0 1 0 542 250L450 340"/>
+        <path id="entry" class="path draw" data-dur="2.4" d="M690 100L450 340L358 430A126 126 0 1 1 358 250"/>
+        <circle cx="270" cy="340" r="13" fill="#ffb21f"/><circle cx="630" cy="340" r="13" fill="#ffb21f"/>
+        <g class="b" data-d=".8"><circle class="pt" cx="690" cy="100" r="9"/><text class="lbl" x="220" y="108">5 · enter at PA, 45° downwind</text></g>
+        <g class="b" data-d="1.4"><circle class="pt" cx="358" cy="430" r="9"/><text class="lbl" x="380" y="535">6 · pylon just ahead of the wing:</text><text class="lbl" x="380" y="563">roll in, rivet line on pylon</text></g>
+        <g class="b" data-d="2"><text class="lbl" x="40" y="612" style="fill:#2ad8f0">first turn into the wind (upwind side)</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#entry" data-dur="6" data-d="2.4" data-scale="1.3" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 steps 5–6 (p. 181) · AFH p. 7-17 · drawing by Savary Lesson Plans after AFH Figure 7-10</div>
+  <aside class="notes"><p>AFH wording: fly diagonally crosswind between the pylons to a point downwind from the first pylon so that the first turn can be made into the wind. Paragon wording: a 45° downwind between the pylons. Same picture.</p><p>The entry distance from the pylon sets the bank. If the bank needed would exceed 40°, the entry was too close: roll out and re-enter farther from the pylon.</p></aside>
+</section>
+
+<!-- 20 IN THE TURN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 7 · S6 · S8</span>In the turn</div>
+  <h2 class="b">Hold the rivet line on the pylon with small climbs and descents</h2>
+  <div class="row">
+    <div class="draw-box" style="flex:0 0 52%">
+      <svg class="dw" viewBox="0 0 1000 620">
+        <g transform="translate(0 0)">
+          <rect x="0" y="40" width="480" height="140" fill="#13284a"/><rect x="0" y="180" width="480" height="380" fill="#0e1a12"/>
+          <polygon points="140,560 340,560 265,300 215,300" fill="#c6cfdd" opacity=".85"/>
+          <line x1="240" y1="555" x2="240" y2="300" stroke="#ff4fd8" stroke-width="3" stroke-dasharray="10 6"/>
+          <line x1="240" y1="300" x2="240" y2="230" stroke="#ff4fd8" stroke-width="2" stroke-dasharray="6 8"/>
+          <circle cx="240" cy="220" r="13" fill="#ffb21f"><animate attributeName="cx" values="240;240;330;330;240" keyTimes="0;.2;.5;.85;1" dur="5s" repeatCount="indefinite"/></circle>
+          <text class="lbl" x="240" y="25" text-anchor="middle" style="fill:#eef2f8">PYLON AHEAD of the line</text>
+          <text class="lbl" x="470" y="160" text-anchor="end" style="fill:#8592a8">nose side →</text><text class="lbl" x="10" y="160" style="fill:#8592a8">← tail side</text>
+          <text class="lbl-lg" x="240" y="605" text-anchor="middle" style="fill:#ffb21f">DESCEND slightly</text>
+        </g>
+        <g transform="translate(520 0)">
+          <rect x="0" y="40" width="480" height="140" fill="#13284a"/><rect x="0" y="180" width="480" height="380" fill="#0e1a12"/>
+          <polygon points="140,560 340,560 265,300 215,300" fill="#c6cfdd" opacity=".85"/>
+          <line x1="240" y1="555" x2="240" y2="300" stroke="#ff4fd8" stroke-width="3" stroke-dasharray="10 6"/>
+          <line x1="240" y1="300" x2="240" y2="230" stroke="#ff4fd8" stroke-width="2" stroke-dasharray="6 8"/>
+          <circle cx="240" cy="220" r="13" fill="#ffb21f"><animate attributeName="cx" values="240;240;150;150;240" keyTimes="0;.2;.5;.85;1" dur="5s" repeatCount="indefinite"/></circle>
+          <text class="lbl" x="240" y="25" text-anchor="middle" style="fill:#eef2f8">PYLON BEHIND the line</text>
+          <text class="lbl" x="470" y="160" text-anchor="end" style="fill:#8592a8">nose side →</text><text class="lbl" x="10" y="160" style="fill:#8592a8">← tail side</text>
+          <text class="lbl-lg" x="240" y="605" text-anchor="middle" style="fill:#3fe08f">CLIMB slightly</text>
+        </g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc" style="counter-reset:p 6">
+        <div class="step">Hold the <b>rivet line on the pylon</b> by adjusting altitude.<span class="co">PARAGON STEP 7 · ACS S6</span></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 7-17 · temporary variations</span>For gusts or inattention: <b>reduce bank slightly</b> to fly relatively straight and bring a lagging reference line forward, or <b>increase bank briefly</b> to turn back a line that has moved ahead.</div>
+      <div class="call tip b"><span class="lbl">Feel</span>Corrections are small and continuous. With practice they become “barely noticeable.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 step 7 (p. 181) · AFH p. 7-17 · schematic view out the left window along a lowered wing, by Savary Lesson Plans</div>
+  <aside class="notes"><p>The drawing looks out the left window along a lowered left wing: the nose is to the right of the picture, the tail to the left. The magenta dashed line is the rivet line projected to the ground. When the pylon slides toward the nose, the airplane is above pivotal altitude: lower the nose slightly. When the pylon slides toward the tail, climb slightly.</p><p>Bank changes are for gust and inattention corrections; altitude is the main tool for holding pivotal altitude. If you climb or descend, adjust power to keep airspeed, which keeps groundspeed and pivotal altitude predictable.</p></aside>
+</section>
+
+<!-- 21 SIGHT PICTURE AI -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S7</span>Sight picture</div>
+  <h2 class="b">Eyes on the pylon and the horizon; quick glances inside</h2>
+  <div class="row c">
+    <div class="col w45" style="align-items:center">
+      <div class="ai b" data-seq="0,0;1,32;-1,24;1,34;0,0;1,-32;-1,-24;0,0" data-caps="DIAGONAL · WINGS LEVEL · CRAB|ROLL IN RIGHT · LINE ON PYLON|UPWIND · NOSE SLIGHTLY DOWN|TURNING DOWNWIND · NOSE UP|ROLL OUT · 45° DOWNWIND|ROLL IN LEFT · PYLON 2|UPWIND · NOSE SLIGHTLY DOWN|ROLL OUT · RESUME" data-loop data-hold="1.5"></div>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">The pylon and the rivet line are the <b>primary reference</b>; the horizon gives pitch and bank.</li>
+        <li class="b">Quick <b>crosschecks</b>: airspeed, ball, engine instruments, then back outside.</li>
+        <li class="b">Keep <b>scanning for traffic</b> and the emergency field between turns.</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">AFH 7-1 · division of attention</span>Control the airplane's attitude while tracking a specific path, scan for hazards, prepare for an emergency landing, and scan flight and engine instruments at regular intervals.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 7-1, 7-15, 7-17 · animated attitude indicator by Savary Lesson Plans (pitch and bank are illustrative; the real bank is whatever the geometry needs, ≤ 40°)</div>
+  <aside class="notes"><p>AFH 7-1 warns that fixating on a single reference costs the ability to judge rate. Even here, where the pylon is the main reference, keep moving the eyes: pylon, horizon, ball, airspeed, traffic.</p></aside>
+</section>
+
+<!-- 22 ROLLOUT, DIAGONAL, SECOND PYLON -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 8–10</span>Rollout, straight segment, opposite turn</div>
+  <h2 class="b">Roll out on a 45° downwind, crab, then repeat it the other way</h2>
+  <div class="row">
+    <div class="col"><div class="proc" style="counter-reset:p 7">
+      <div class="step"><b>Roll out on a 45° downwind</b> in the opposite direction, crabbing as necessary, to set up for the next turn.<span class="co">PARAGON STEP 8</span></div>
+      <div class="step">Straight and level <b>approx. 3–5 s</b>: crab for wind, <b>return to the pivotal altitude</b>, position for the next pylon.<span class="co">PARAGON STEP 9 · ACS S3</span></div>
+      <div class="step"><b>Next turn exactly as the first</b>, but in the opposite direction.<span class="co">PARAGON STEP 10</span></div>
+    </div>
+      <div class="el b"><span class="c ck">K5</span><span class="x"><b>Phases of the eights on pylons maneuver from entry to recovery.</b><span class="why">Setup and entry (steps 1–6) → pylon turn (7) → rollout (8) → straight segment (9) → opposite turn (10) → recovery: roll out, resume cruise, re-adjust configuration (Pre-Maneuver Checklist item 5).</span></span></div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 620">
+        <rect x="10" y="40" width="880" height="560" rx="20" fill="#0b1a12" stroke="#1d3a2a" stroke-width="2"/>
+        <path class="ghost" d="M450 330L358 420A126 126 0 1 1 358 240L542 420A126 126 0 1 0 542 240L450 330"/>
+        <path id="sec" class="path draw" data-dur="2.4" d="M268 456A126 126 0 0 1 358 240L542 420A126 126 0 1 0 542 240L450 330"/>
+        <circle cx="270" cy="330" r="13" fill="#ffb21f"/><circle cx="630" cy="330" r="13" fill="#ffb21f"/>
+        <g class="b" data-d=".8"><circle class="pt" cx="358" cy="240" r="9"/><text class="lbl" x="40" y="90">8 · roll out, 45° downwind</text></g>
+        <g class="b" data-d="1.2"><circle class="pt" cx="450" cy="330" r="9"/><path class="ghost" d="M450 330L520 120"/><text class="lbl" x="500" y="100">9 · 3–5 s · crab · back to PA</text></g>
+        <g class="b" data-d="1.6"><circle class="pt" cx="542" cy="420" r="9"/><text class="lbl" x="300" y="560">10 · opposite turn around pylon 2</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#sec" data-dur="6" data-d="2.4" data-scale="1.3" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 steps 8–10 (p. 181), Pre-Maneuver Checklist item 5 (p. 137) · AFH p. 7-17 · ACS CA.V.E.K5 / AI.IX.F.K5 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 7-17: complete the rollout with the proper wind correction angle so the airplane arrives at a point downwind from the second pylon that is equal in distance from that pylon as the corresponding point was from the first pylon. Then begin the opposite turn by lowering the upwind wing until the reference line aligns with the pylon.</p><p>Paragon gives no fixed number of eights; fly as many as the evaluator or instructor asks. To finish, roll out and resume cruise, then re-adjust the configuration (CHEAPS step 5: re-adjust aircraft configuration at the completion of the maneuver).</p></aside>
+</section>
+
+<!-- 23 FINDING PA IN FLIGHT (DEMO) -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">AFH 7-16 · S2</span>Find pivotal altitude in flight</div>
+  <h2 class="b">Start high, descend in a medium bank until the line stops moving</h2>
+  <div class="row c">
+    <div class="draw-box" style="flex:0 0 55%">
+      <svg class="dw" viewBox="0 0 1000 600">
+        <rect x="0" y="520" width="1000" height="80" class="ground"/>
+        <line x1="60" y1="300" x2="960" y2="300" stroke="#3fe08f" stroke-width="3" stroke-dasharray="12 8"/>
+        <text class="lbl" x="70" y="290" style="fill:#3fe08f">PIVOTAL ALTITUDE</text>
+        <text class="lbl" x="70" y="80" style="fill:#ff4d5e">above PA: line moves BACKWARD</text>
+        <text class="lbl" x="70" y="110" style="fill:#ff4d5e">(pylon appears to move forward)</text>
+        <text class="lbl" x="70" y="430" style="fill:#2ad8f0">below PA: line moves FORWARD</text>
+        <text class="lbl" x="70" y="460" style="fill:#2ad8f0">(pylon appears to move back)</text>
+        <path id="dem" class="path draw" data-dur="2.4" d="M560 70C640 70 700 130 640 170S520 220 600 250S760 300 690 340S600 380 700 380S820 330 900 300"/>
+        <g class="b" data-d="2.6"><text class="lbl" x="745" y="160">power back,</text><text class="lbl" x="745" y="188">descend in medium bank</text></g>
+        <g class="b" data-d="3"><text class="lbl" x="745" y="420" style="fill:#2ad8f0">below: add power,</text><text class="lbl" x="745" y="448" style="fill:#2ad8f0">climb back to PA</text></g>
+        <use href="#ac-side" class="fly acft" data-path="#dem" data-dur="7" data-d="2.4" data-scale="2" data-side data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <ol class="b">
+        <li class="b">Below PA, medium bank: the line moves <b>forward</b>.</li>
+        <li class="b">Climb <b>well above</b> PA, medium bank: the line moves <b>backward</b>.</li>
+        <li class="b">Reduce power, <b>descend at maneuvering speed</b> in the turn: the backward motion slows and stops.</li>
+        <li class="b">Too low? <b>Add power</b> to hold airspeed and climb back until it pivots.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 7-16 (demonstration of pivotal altitude) · drawing by Savary Lesson Plans (side view, altitude exaggerated)</div>
+  <aside class="notes"><p>This is the AFH's own demonstration sequence and a perfect CFI teaching tool: it lets the learner see the pivotal altitude instead of trusting a number. The AFH calls the altitude at which the line stops moving across the ground the pivotal altitude.</p><p>Do the demonstration at the planned altitude block, still respecting obstruction clearance and keeping an emergency landing field in reach.</p></aside>
+</section>
+
+<!-- 24 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Every element · common errors</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 25 COMPLETION STANDARDS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S1–S9</span>Completion standards</div>
+  <h2 class="b">No altitude tolerance: the standard is the line on the pylon</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">≤<span class="count" data-to="40">0</span><small>°</small></div><div class="k">Bank angle (S5)</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="3">0</span>–5<small>s</small></div><div class="k">Straight and level between pylons</div><div class="s2">Paragon step 9 · AFH 7-16</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="1000">0</span><small>ft AGL</small></div><div class="k">Paragon setup altitude</div><div class="s2">step 1, then enter at PA</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="11.3">0</span></div><div class="k">GS (kt)² ÷ 11.3</div><div class="s2">+ pylon MSL</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px">
+    <tr><th>Test</th><th>Task</th><th>Skills</th><th>Extra</th></tr>
+    <tr><td class="k">Commercial Pilot · ACS-7B</td><td class="mono">CA.V.E</td><td>S1–S8</td><td>Required for initial ASEL / ASES (Appendix 3)</td></tr>
+    <tr><td class="k">Flight Instructor · ACS-25</td><td class="mono">AI.IX.F</td><td>S1–S9</td><td>ASEL / ASES: Tasks E and F required · demonstrate and simultaneously explain; K6, S9 common errors</td></tr>
+    <tr><td class="k">Paragon P100i V1.6</td><td class="mono">p. 182</td><td>Standards 1–8</td><td>Same wording as the ACS skills S1–S8</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-7B pp. 40, 78 · FAA-S-ACS-25 pp. 58, 63 · Paragon P100i V1.6 completion standards (p. 182) and steps 1, 9 (p. 181) · AFH pp. 7-15, 7-16</div>
+  <aside class="notes"><p>Unlike steep turns, the ACS gives no ±100 ft altitude tolerance here, because altitude is supposed to change. The examiner grades the line of sight on the pylon, coordination, bank ≤ 40°, correct entry, pylon choice and division of attention.</p></aside>
+</section>
+
+<!-- 27 RISK 1-4 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R4 · identify, assess, mitigate</div>
+  <h2 class="b sm">Low, banked and looking outside: manage each risk</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Division of attention between aircraft control and orientation.</b><span class="why">Identify: eyes locked on the pylon. Mitigate: pylon → horizon → ball/airspeed → traffic, in a rhythm; brief the eight on the ground.</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Collision hazards.</b><span class="why">Mitigate: clearing turns, practice-area radio calls, landing light and strobe on (CHEAPS), watch for helicopters, towers and wires.</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Low altitude maneuvering, including stall, spin, or controlled flight into terrain (CFIT).</b><span class="why">Mitigate: bank ≤ 40°, stay coordinated, cruise speed below VO, obstructions cleared by 500 ft vertically / 2,000 ft horizontally.</span></span></div>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Mitigate: prominent pylons on a road, wind direction known before entry, aviate first; if you lose the pylon, roll out, find both pylons and re-enter as in Paragon steps 1–5.</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS CA.V.E / AI.IX.F R1–R4 · AFH pp. 7-1, 7-2, 7-16 · Paragon P100i V1.6 pp. 137–138, 181</div>
+  <aside class="notes"><p>For the CFI test, the AI version reads “explains and teaches how to identify and manage risk associated with…”.</p></aside>
+</section>
+
+<!-- 28 RISK 5-7 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R5–R7</div>
+  <h2 class="b sm">Coordination, energy, and a place to land</h2>
+  <div class="row">
+    <div class="col">
+      <div class="el b"><span class="c cr">R5</span><span class="x"><b>Uncoordinated flight.</b><span class="why">The classic trap: rudder to move the wing onto the pylon. A stall in a skid or slip can enter a spin. Mitigate: rudder only to coordinate; altitude moves the line.</span></span></div>
+      <div class="el b"><span class="c cr">R6</span><span class="x"><b>Energy management.</b><span class="why">Each climb trades airspeed for altitude, each descent the reverse. Use power to hold airspeed (AFH 7-16) so groundspeed and pivotal altitude stay predictable; stay below VO.</span></span></div>
+      <div class="el b"><span class="c cr">R7</span><span class="x"><b>Emergency landing considerations.</b><span class="why">At about 1,000 ft AGL there is little time. Pick the field before entry; fuel pump on and mixture rich (CHEAPS).</span></span></div>
+    </div>
+    <div class="col w40">
+      <div class="call poh b"><span class="lbl">POH 3.5b · engine power loss in flight</span>Airspeed <b class="wh">76 KIAS</b> · fuel selector to tank with fuel · fuel pump ON · mixture RICH · alternate air OPEN · mags OFF then ON one at a time. If not restored: power-off landing.</div>
+      <div class="call faa b"><span class="lbl">AFH 7-2</span>Lower altitudes mean less time to configure the airplane and reduced gliding distance before a forced landing.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>ACS R5–R7 · AFH pp. 4-1, 4-2 (energy), 5-20, 5-22, 7-2, 7-16, 7-17 · POH VB-2960 §3.3 (p. 3-11), §3.5b (pp. 3-15, 3-16) · Paragon p. 137</div>
+  <aside class="notes"><p>AFH 4-1: energy management is planning, monitoring and controlling altitude and airspeed; mismanagement of energy contributes to loss of control, CFIT and approach-and-landing accidents. AFH 4-2: when energy is exchanged, altitude and airspeed change in opposite directions.</p><p>Simulated engine failure during eights: turn toward the pre-selected field, pitch for 76 KIAS, and run the flow. The POH power-off landing procedure aims for 1,000 ft above the field at the downwind position, which you may already be below.</p></aside>
+</section>
+
+<!-- 29 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S9</div>
+  <h2 class="b sm">Skills the examiner will watch</h2>
+  <div class="grid g2" style="gap:0 50px">
+    <div>
+      <div class="el b"><span class="c cs">S1</span><span class="x"><b>Clear the area.</b></span></div>
+      <div class="el b"><span class="c cs">S2</span><span class="x"><b>Determine the approximate pivotal altitude.</b></span></div>
+      <div class="el b"><span class="c cs">S3</span><span class="x"><b>Select suitable pylons that permits straight-and-level flight between the pylons.</b></span></div>
+      <div class="el b"><span class="c cs">S4</span><span class="x"><b>Enter the maneuver in the correct direction and position using an appropriate altitude and airspeed.</b></span></div>
+      <div class="el b"><span class="c cs">S5</span><span class="x"><b>Establish the correct bank angle for the conditions, not to exceed 40°.</b></span></div>
+    </div>
+    <div>
+      <div class="el b"><span class="c cs">S6</span><span class="x"><b>Apply smooth and continuous corrections so that the line-of-sight reference line remains on the pylon.</b></span></div>
+      <div class="el b"><span class="c cs">S7</span><span class="x"><b>Divide attention between accurate, coordinated airplane control and outside visual references.</b></span></div>
+      <div class="el b"><span class="c cs">S8</span><span class="x"><b>Maintain pylon position using appropriate pivotal altitude, avoiding slips and skids.</b></span></div>
+      <div class="el b"><span class="c cs">AI S9</span><span class="x"><b>Analyze and correct common errors related to this Task.</b></span></div>
+    </div>
+  </div>
+  <div class="call b" style="margin-top:16px"><span class="lbl">CFI · AI.IX.F</span>The CFI applicant “demonstrates and simultaneously explains how to” do each skill: fly it and teach it at the same time.</div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-7B CA.V.E S1–S8 (p. 40) · FAA-S-ACS-25 AI.IX.F S1–S9 (p. 63)</div>
+</section>
+
+<!-- 30 COMMON ERRORS -->
+<section data-tr="rise" data-part="errors" id="eop-errors">
+  <style>#eop-errors .er{padding:16px 22px}#eop-errors .er h4{font-size:26px;margin-bottom:6px}#eop-errors .er p{font-size:21px;line-height:1.3;margin:4px 0}</style>
+  <div class="kick b"><span class="tag am">AFH 7-18</span>Common errors related to this Task · AI K6 · S9</div>
+  <h2 class="b sm">Common errors: the rudder trap first, then the AFH list</h2>
+  <div class="errs" style="grid-template-columns:1fr 1fr 1fr;gap:14px">
+    <div class="er b" style="border-top-color:#ff4d5e"><h4>Most common: incorrect use of the rudder</h4><p>AFH: line moves forward of the pylon, many pilots apply inside rudder to yaw the wing backward; line moves behind, outside rudder <i>(7-18)</i>.</p><p><span class="lb fx">Fix</span>Use the rudder only for coordination (7-18). Line ahead of the pylon: increase altitude; line behind: decrease altitude (7-17).</p></div>
+    <div class="er b"><h4>1 · Failure to adequately clear the surrounding area for safety hazards, initially and throughout the maneuver</h4><p><span class="lb fx">Fix</span>Two 90° clearing turns, looking left, right, above and below; look for aircraft, including helicopters, and obstructions such as radio towers and wires (7-2). <i>Paragon: CHEAPS and clearing turns, pp. 137–138.</i></p></div>
+    <div class="er b"><h4>2 · Skidding or slipping in turns (whether trying to hold the pylon with rudder or not)</h4><p><span class="lb fx">Fix</span>Rudder only for coordination (7-18). Yawing the wing to the pylon is uncoordinated flight at low altitude and steep bank: do not attempt it (7-17).</p></div>
+    <div class="er b"><h4>3 · Excessive gain or loss of altitude &nbsp;·&nbsp; 8 · Abrupt control usage</h4><p><span class="lb fx">Fix</span>Prompt correction with very fine control pressures; for gusts or inattention, reduce or increase the bank slightly (7-17). Climb or descend as necessary to hold the line on the pylon (7-16).</p></div>
+    <div class="er b"><h4>4 · Poor choice of pylons</h4><p><span class="lb fx">Fix</span>Prominent pylons at the same elevation, on a line perpendicular to the wind, spaced for 3 to 5 s of straight-and-level flight (7-16).</p></div>
+    <div class="er b"><h4>5 · Not entering the pylon turns into the wind</h4><p><span class="lb fx">Fix</span>Fly diagonally crosswind between the pylons to a point downwind of the first pylon, so the first turn is into the wind (7-17). <i>Paragon step 5: 45° downwind at pivotal altitude, p. 181.</i></p></div>
+    <div class="er b"><h4>6 · Failure to assume a heading when flying between pylons that will compensate sufficiently for drift</h4><p><span class="lb fx">Fix</span>Roll out with the proper wind correction angle, to arrive as far downwind of pylon 2 as you were of pylon 1 (7-17).</p></div>
+    <div class="er b"><h4>7 · Failure to time the bank so that the turn entry is completed with the pylon in position</h4><p><span class="lb fx">Fix</span>Begin the turn as the pylon appears just ahead of the wingtip; lower the upwind wing until the reference line aligns with the pylon (7-17).</p></div>
+    <div class="er b"><h4>9 · Inability to select pivotal altitude</h4><p><span class="lb fx">Fix</span>Preflight: GS² ÷ 11.3 (kt) + pylon MSL, for upwind, downwind and crosswind (7-15, 7-16). In flight: the altitude where the line stops moving (7-16).</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 7-18 (list, AFH numbers) · fixes AFH pp. 7-2, 7-15 to 7-18 as marked · Paragon V1.6 pp. 137–138, 181 (labelled) · AI.IX.F.K6, S9</div>
+  <aside class="notes"><p>AFH 7-18: “The most common error in attempting to hold a pylon is incorrect use of the rudder. … The pilot should use the rudder only for coordination.” The other cards are the AFH's nine-item list, numbered as in the AFH (3, excessive gain or loss of altitude, and 8, abrupt control usage, share one card). Each fix is the AFH's own guidance, with its page; the two Paragon items are labelled.</p><p>AFH 7-17 on corrections: “If the visual reference line appears to move ahead of the pylon (pylon appears to move back), the pilot should increase altitude. If the visual reference line appears to move behind the pylon (pylon appears to move ahead), the pilot should decrease altitude.” Temporary variations from gusts or inattention: reduce the bank slightly to bring forward a lagging line, or increase it temporarily to turn back a line that has moved ahead. “Attempting to correct pivotal altitude by the using the altimeter is ineffective.”</p><p>For the CFI applicant (AI.IX.F.S9, analyze and correct common errors): name the error from this list and give the AFH fix as you demonstrate.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

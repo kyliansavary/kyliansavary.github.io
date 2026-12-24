@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Timed Turns to Magnetic Compass Headings · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Timed Turns to Magnetic Compass Headings","codes":["IR.IV.A","CFII.VI.F"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"IR.IV.A":["K1","K2","K3","R1","R2","R3","S1","S2"],
+"CFII.VI.F":["1a","1b","1c","2a","2b","2c","2d","3","4"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Partial panel skill</span>Instrument · CFII</div>
+  <h1 class="b" style="margin-top:26px">Timed Turns<br>to Compass<br>Headings</h1>
+  <div class="sub b" style="max-width:860px">Calibrate the turn rate · fly the clock · confirm on the compass</div>
+  <div class="codes b" style="max-width:860px;flex-wrap:wrap"><span><b>IR.IV.A</b> Instrument ACS-8C</span><span><b>CFII.VI.F</b> CFII PTS 8081-9E</span></div>
+  <div style="position:absolute;right:100px;top:140px;width:780px;height:760px">
+    <svg class="dw" viewBox="0 0 1000 980">
+      <circle cx="500" cy="480" r="330" fill="none" stroke="#1c2a44" stroke-width="2"/>
+      <g class="lbl-lg" text-anchor="middle" style="fill:#7f8aa3"><text x="500" y="120">N</text><text x="870" y="492">E</text><text x="500" y="868">S</text><text x="130" y="492">W</text></g>
+      <path class="ghost" d="M790 640A330 330 0 0 0 500 150H40"/>
+      <path id="hero" class="path draw" data-dur="3.4" d="M985 640H790A330 330 0 0 0 500 150H40"/>
+      <circle class="pt b" data-d="1" cx="790" cy="640" r="11"/>
+      <g class="b" data-d="1.2"><text class="lbl" x="700" y="700">HDG 120 · START TIMER</text><text class="lbl" x="700" y="730">ROLL IN · STANDARD RATE</text></g>
+      <g class="b" data-d="2"><circle cx="500" cy="150" r="11" fill="#3fe08f"/><text class="lbl" x="420" y="105" style="fill:#3fe08f">40 s · ROLL OUT · 360</text></g>
+      <g class="b" data-d="1.6"><circle cx="500" cy="480" r="120" fill="#03060c" stroke="#2a3a58" stroke-width="4"/>
+        <line x1="500" y1="480" x2="500" y2="372" stroke="#ffb21f" stroke-width="6" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 500 480" to="360 500 480" dur="6s" repeatCount="indefinite"/></line>
+        <circle cx="500" cy="480" r="9" fill="#ffb21f"/>
+        <text class="lbl-lg" x="500" y="560" text-anchor="middle">120° ÷ 3</text><text class="lbl" x="500" y="440" text-anchor="middle" style="fill:#2ad8f0">= 40 s</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#hero" data-dur="9" data-scale="1.5" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>One deck for two tests: Instrument (IR.IV.A, Instrument Flight: the turning part, flown with the compass and the clock) and CFII (Area of Operation VI, Task F, Timed Turns to Magnetic Compass Headings).</p><p>Flown in the Piper Pilot 100i (Garmin G3X Touch PFD, Garmin G5 standby, non-stabilized magnetic compass) using the Paragon Standards Manual P100i V1.6 procedures “Timed Turns to Magnetic Compass Headings” (p. 225) and “Compass Turns to Magnetic Compass Headings” (pp. 226–230).</p><p>The hero is the IFH example: from 120° to 360° is 120° of heading change; 120 ÷ 3 = 40 seconds at standard rate (IFH 7-53).</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from why it matters to the errors the examiner watches for</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="560">objective · heading failure in the P100i</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="390" y="90">2 · The magnetic compass</text><text class="lbl" x="300" y="60">reading · variation · deviation · turning · acceleration</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="800" y="490">3 · Rate and the clock</text><text class="lbl" x="800" y="520">standard rate · calibration · P100i procedure</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1190" y="70">4 · Standards</text><text class="lbl" x="1190" y="40">tolerances · risks · skills</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1470" y="380">5 · Common errors</text><text class="lbl" x="1470" y="410">error → FAA fix</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>Students: the deck is built so you can study the whole task from it. CFIIs: legs 2 and 3 are the ground lesson; leg 4 is the standards briefing; leg 5 is what you will analyze and correct in the airplane (CFII.VI.F objective 4).</p></aside>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS · PTS · Paragon</span>Objective</div>
+  <h2 class="b sm">Turn to a heading with only the turn rate, the clock and the compass</h2>
+  <div class="row">
+    <div class="col w60">
+      <table class="t b" style="font-size:22px">
+        <tr><th>Source · task</th><th>Objective (wording shortened)</th></tr>
+        <tr><td class="k">Instrument · IR.IV.A</td><td>“…knowledge, risk management, and skills associated with performing basic flight maneuvers solely by reference to instruments.”</td></tr>
+        <tr><td class="k">CFII · VI.F</td><td>Instructional knowledge of timed turns to magnetic compass headings (1a–1c) and of their common errors (2a–2d); demonstrate and simultaneously explain (3); analyze and correct simulated common errors (4).</td></tr>
+        <tr><td class="k">Paragon P100i · p. 225</td><td>“To obtain proficiency in executing turns to headings using the turn coordinator and magnetic compass as the only directional references.”</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="3">0</span><small>°/s</small></div><div class="k">Standard rate</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="30">0</span><small>s</small></div><div class="k">90° at standard rate</div></div>
+      </div>
+      <div class="call faa b"><span class="lbl">IFH 7-21 · definition</span>“A timed turn is a turn in which the clock and the turn coordinator are used to change heading by a specific number of degrees in a given time.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 10 · FAA-S-8081-9E p. 36 · Paragon Standards Manual P100i V1.6 p. 225 · IFH FAA-H-8083-15B p. 7-21</div>
+  <aside class="notes"><p>IR.IV.A is the whole “Instrument Flight” task. This deck teaches every one of its elements as they apply to turns flown with the clock and the compass; the sister decks (straight-and-level, turns to headings, climbs and descents) cover the rest.</p><p>CFII footnote (PTS p. 36): if the airplane used for the test has a turn needle, substitute turn needle for miniature aircraft of turn coordinator. In the P100i the rate of turn is shown by the G3X turn rate trend vector (POH 7-9) and on the G5 standby (POH 7-28).</p></aside>
+</section>
+
+<!-- 4 WHY: P100i FAILURE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag rd">IR.IV.A.K3</span>Why it matters in the P100i</div>
+  <h2 class="b sm">Lose the ADAHRS and both heading displays go red: the wet compass is what is left</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 640">
+        <rect x="30" y="40" width="560" height="420" rx="16" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <rect x="50" y="60" width="520" height="210" fill="#1d4f8a"/><rect x="50" y="270" width="520" height="70" fill="#6b4220"/><line x1="50" y1="270" x2="570" y2="270" stroke="#fff" stroke-width="3"/>
+        <path d="M250 270h50l10 12 10-12h50" stroke="#ffb21f" stroke-width="7" fill="none" stroke-linecap="round"/>
+        <path d="M120 450A190 110 0 0 1 500 450" fill="#2a2016" stroke="#4a5568" stroke-width="3"/>
+        <text class="lbl" x="44" y="500">G3X TOUCH PFD</text>
+        <g class="b" data-d=".8"><path class="draw" data-d=".8" d="M200 360L420 450M420 360L200 450" stroke="#ff4d5e" stroke-width="10" fill="none"/></g>
+        <rect x="630" y="40" width="240" height="240" rx="14" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <rect x="645" y="55" width="210" height="140" fill="#1d4f8a"/><rect x="645" y="150" width="210" height="45" fill="#6b4220"/>
+        <rect x="645" y="200" width="210" height="64" fill="#2a2016"/>
+        <path class="draw" data-d="1.2" d="M690 205L810 260M810 205L690 260" stroke="#ff4d5e" stroke-width="8" fill="none"/>
+        <text class="lbl" x="640" y="310">G5 STANDBY</text>
+        <g class="b" data-d="1.8"><rect x="640" y="360" width="230" height="150" rx="16" fill="#1a1a1a" stroke="#3fe08f" stroke-width="5"/>
+          <rect x="665" y="385" width="180" height="85" rx="10" fill="#050505"/><text class="lbl-lg" x="755" y="440" text-anchor="middle" style="fill:#f7f4ec">3 N 33</text>
+          <line x1="755" y1="388" x2="755" y2="468" stroke="#ffb21f" stroke-width="3"/>
+          <text class="lbl" x="636" y="550" style="fill:#3fe08f">WET COMPASS</text><text class="lbl" x="636" y="578" style="fill:#3fe08f">no power needed</text></g>
+        <g class="b" data-d="2.4"><rect x="40" y="540" width="540" height="70" rx="10" fill="#03060c" stroke="#ffb21f" stroke-width="3"/><text class="lbl" x="60" y="584" style="fill:#ffb21f">AHRS FAIL · ADC FAIL · heading red X</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b" style="font-size:24px"><span class="lbl">POH 3-28 / 3-29 · ADAHRS failure</span>Red-X over G3X and G5 standby heading. Aircraft control: use standby instrument. The G3X and G5 standby heading will be inoperative, requiring the pilot to use the non-stabilized magnetic compass (or other information for course guidance). If ADAHRS data stays invalid: exit and avoid IFR conditions as soon as practical.</div>
+      <ul class="b" style="font-size:26px">
+        <li class="b">G5 on its internal battery: <b>no heading</b>; use the standby wet compass (POH 7-29).</li>
+        <li class="b">Amber <b>HDG</b> annunciation: use standby compass (POH 3-8).</li>
+        <li class="b">IFH 7-53: timed turns become essential with a <b>loss of the heading indicator</b> (AHRS or magnetometer).</li>
+      </ul>
+      <div class="el b"><span class="c ck">K3</span><span class="x"><b>Normal and abnormal instrument indications and operations.</b><span class="why">Abnormal: red-X heading after an ADAHRS failure. Normal compass and clock checks: next slides.</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 pp. 3-8, 3-28, 3-29, 7-29 · IFH FAA-H-8083-15B p. 7-53 · drawing by Savary Lesson Plans (simplified displays)</div>
+  <aside class="notes"><p>IR.IV.A.K3 “Normal and abnormal instrument indications and operations.” This is the abnormal case that makes this task real in the P100i. POH 3-29: after a brief delay the G3X displays attitude, altitude and airspeed from the G5 (AHRS REVERT and ADC REVERT amber messages), but OAT, TAS and heading become inoperative.</p><p>POH 2-17: the non-stabilized magnetic compass is required equipment for both VFR and IFR. IFH 7-53: “The magnetic compass is the only instrument that requires no other source of power for operation.”</p><p>Why timed turns instead of compass turns? IFH 7-53: “Magnetic compass turns require the pilot to take into account various errors associated with the compass; timed turns do not.”</p></aside>
+</section>
+
+<!-- 5 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>CFII 1a · IR.IV.A.K2 · K3</div>
+  <h2 class="b" style="font-size:100px">The magnetic compass:<br>how it works, how it lies</h2>
+</section>
+
+<!-- 6 COMPASS CONSTRUCTION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">CFII 1a · IR K2</span>Operating characteristics</div>
+  <h2 class="b sm">A floating card read from behind, good only to about 18° of bank</h2>
+  <div class="row">
+    <figure class="fig b l" style="flex:0 0 420px"><div class="im"><img src="img/ifh-5-16.webp" alt="FAA drawing of an aircraft magnetic compass: card showing 3, N and 33 behind a glass window with a vertical lubber line, N-S and E-W compensator screws below"></div>
+      <figcaption><b>Figure 5-16.</b> A magnetic compass. The vertical line is called the lubber line. IFH p. 5-11</figcaption></figure>
+    <div class="col">
+      <ul class="b" style="font-size:26px">
+        <li class="b">Two small magnets on a <b>float</b> in fluid “similar to kerosene”; the card is read opposite the <b>lubber line</b>.</li>
+        <li class="b">The card shows every 30° without the last zero: <b>3 = 030°, 33 = 330°</b>; long marks 10°, short marks 5°.</li>
+        <li class="b">The card stays still and the pilot turns around it, seeing it <b>from behind</b>: heading north, 33 is to the right of N.</li>
+        <li class="b">Pivot and jewel cup let the float tilt up to <b class="am">≈ 18° of bank</b>. Steeper: <b>erratic and unpredictable</b>.</li>
+      </ul>
+      <div class="draw-box" style="flex:0 0 190px">
+        <svg class="dw" viewBox="0 0 900 190">
+          <rect x="20" y="20" width="860" height="120" rx="14" fill="#050505" stroke="#2a3a58" stroke-width="3"/>
+          <defs><clipPath id="cardclip"><rect x="24" y="24" width="852" height="112" rx="12"/></clipPath></defs>
+          <g clip-path="url(#cardclip)"><g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-150 0;-150 0;0 0" keyTimes="0;.2;.45;.8;1" dur="7s" repeatCount="indefinite"/>
+            <g class="lbl-lg" text-anchor="middle" style="fill:#f7f4ec"><text x="150" y="95">6</text><text x="300" y="95">3</text><text x="450" y="95">N</text><text x="600" y="95">33</text><text x="750" y="95">30</text><text x="900" y="95">W</text></g></g></g>
+          <line x1="450" y1="24" x2="450" y2="136" stroke="#ffb21f" stroke-width="4"/>
+          <text class="lbl" x="30" y="178" style="fill:#2ad8f0">Turn LEFT from north: 33, then 30 slide in from the right of the lubber line</text>
+        </svg>
+      </div>
+      <div class="el b"><span class="c ck">CFII 1a</span><span class="x"><b>Operating characteristics and errors of the magnetic compass.</b><span class="why">Characteristics here; variation, deviation, turning, acceleration and oscillation errors on the next slides.</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 5-11 (Figure 5-16) · PHAK FAA-H-8083-25C p. 8-23 · animated card by Savary Lesson Plans (shows the backward graduation)</div>
+  <aside class="notes"><p>IFH 5-11: “The jewel-and-pivot type mounting allows the float freedom to rotate and tilt up to approximately 18° angle of bank. At steeper bank angles, the compass indications are erratic and unpredictable.”</p><p>Teaching point: a standard rate turn at 90 KIAS needs about 13.5° of bank (Paragon rule of thumb, slide 14), inside the compass's 18° limit. That is one reason compass work is done at standard rate or less.</p><p>The compass housing is completely full of fluid; a diaphragm or bellows at the rear lets the fluid expand and contract (IFH 5-11).</p></aside>
+</section>
+
+<!-- 7 VARIATION AND DEVIATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">CFII 1a · IR K3</span>Variation and deviation</div>
+  <h2 class="b sm">Variation depends on where you are; deviation depends on the airplane and the heading</h2>
+  <div class="row">
+    <div class="col w50">
+      <div class="grid g2">
+        <div class="card b"><h3 class="cy">Variation</h3><p>Angle between true and magnetic north. Same on every heading; changes with <b>location</b> (isogonic lines). Cannot be reduced.</p></div>
+        <div class="card b"><h3 class="am">Deviation</h3><p>Error from the airplane's own magnetic fields (current, wiring, magnetized parts). Different on <b>each heading</b>; minimized by “swinging the compass.”</p></div>
+      </div>
+      <div class="card b" style="margin-top:18px"><h3 class="mono" style="font-size:24px">IFH / PHAK sequence</h3>
+        <p class="mono" style="font-size:24px;color:#eef2f8">True ± Variation = Magnetic<br>Magnetic ± Deviation = Compass</p><p>IFH example: TC 180° + 10° W var = MC 190°; −2° dev = <b class="gr">compass course 188°</b>.</p></div>
+    </div>
+    <div class="col">
+      <figure class="fig b r"><div class="im"><img src="img/ifh-5-19.webp" alt="FAA compass correction card: for each heading from 000 to 330 in 30 degree steps, the heading to steer with radios on and with radios off"></div>
+        <figcaption><b>Figure 5-19.</b> A compass correction card shows the deviation correction for any heading. IFH p. 5-13</figcaption></figure>
+      <div class="call faa b" style="font-size:23px"><span class="lbl">PHAK 8-25 · who adjusts</span>Only AMTs can adjust the compass or complete the correction card. Pilots fly compass headings using the card, and note any equipment causing magnetic interference (radios, pitot heat…).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 5-12, 5-13 (Figure 5-19), 7-21 · PHAK FAA-H-8083-25C pp. 8-24, 8-25</div>
+  <aside class="notes"><p>Read the card in the figure: to fly magnetic 120° with the radios on, steer 123° (IFH 5-13). With the radios off, the card says 125°.</p><p>IFH 7-21: if timed turns are flown without the heading indicator, “use the magnetic compass at the completion of the turn to check turn accuracy, taking compass deviation errors into consideration.” So the correction card belongs in your timed-turn check: look at it before you fly the turn.</p><p>Find the correction card in your P100i and read the values for the headings you will use today.</p></aside>
+</section>
+
+<!-- 8 CHECK BEFORE FLIGHT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag gr">IR.IV.A.K3</span>Normal indications before you need it</div>
+  <h2 class="b sm">Check the compass and the clock on the ground, not when the heading fails</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Preflight:</b> compass <b>full of fluid</b>, correction card in place and current; clock set and running.<span class="co">IFH 5-37 · PREFLIGHT ITEMS 12–13</span></div>
+      <div class="step"><b>After engine start:</b> card <b>moves freely</b>, bowl full; compare with a <b>known heading</b> (runway heading) while stopped or taxiing straight; note the card correction for the takeoff runway.<span class="co">IFH 5-37 · AFTER ENGINE START ITEM 3</span></div>
+      <div class="step"><b>Paragon deck check:</b> clock correct time · heading indicator compared with the compass · compass full of fluid, moving freely, indicating the proper known direction.<span class="co">PARAGON INSTRUMENT FLIGHT DECK CHECK · ITEMS 5–7</span></div>
+      <div class="step"><b>Standby:</b> the G5 must be checked before flight; IFR flight is prohibited with any component of the standby inoperative.<span class="co">POH 7-29</span></div>
+    </div>
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 600 600">
+        <rect x="200" y="0" width="200" height="600" fill="#1a2234"/>
+        <g stroke="#f7f4ec" stroke-width="6"><line x1="300" y1="30" x2="300" y2="90"/><line x1="300" y1="140" x2="300" y2="200"/><line x1="300" y1="250" x2="300" y2="310"/><line x1="300" y1="360" x2="300" y2="420"/></g>
+        <text class="lbl-lg" x="300" y="560" text-anchor="middle" style="fill:#f7f4ec">36</text>
+        <path id="taxi" d="M300 600V40" fill="none"/>
+        <use href="#ac-top" class="fly acft" data-path="#taxi" data-dur="6" data-scale="1.4" data-loop/>
+        <g class="b" data-d="1"><rect x="420" y="200" width="160" height="90" rx="10" fill="#050505" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="500" y="258" text-anchor="middle" style="fill:#f7f4ec">N</text><line x1="500" y1="206" x2="500" y2="284" stroke="#ffb21f" stroke-width="3"/>
+          <text class="lbl" x="420" y="320" style="fill:#3fe08f">≈ runway 36?</text></g>
+        <g class="b" data-d="1.4"><text class="lbl" x="10" y="250" style="fill:#2ad8f0">known</text><text class="lbl" x="10" y="278" style="fill:#2ad8f0">heading</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 5-37 · Paragon P100i V1.6 Instrument Flight Deck Check Task A, p. 197 · POH VB-2960 p. 7-29 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>IR.IV.A.K3 asks for normal and abnormal indications. Normal: card full of fluid, free movement, reading close to the runway heading (allowing for deviation and for the runway's rounding). Abnormal: bubble or low fluid, card sticking, a reading far from a known heading.</p><p>The timer you will use in flight is on the G3X PFD status bar (POH 7-9: “A timer, clock, and outside air temperature are presented in the PFD status bar”). A stopwatch is fine too: Paragon lists the stop watch as the second-best directional aid after the heading indicator (Turns (IR) Task C, p. 223).</p></aside>
+</section>
+
+<!-- 9 TURNING ERROR -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">CFII 1a</span>Magnetic dip · turning error</div>
+  <h2 class="b sm">In a bank the card tilts, dip pulls on it, and north and south headings read wrong</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/ifh-5-20.webp" alt="FAA illustration in two rows: compass on a north heading (top) and a south heading (bottom), shown in a left turn, with no error, and in a right turn; the dip of the earth's field pulls the tilted card so it swings"></div>
+      <figcaption><b>Figure 5-20.</b> Northerly turning error. IFH p. 5-14</figcaption></figure>
+    <div class="col">
+      <ul class="b" style="font-size:25px">
+        <li class="b">The earth's field dips toward the ground as you go toward the magnetic poles: the <b>dip angle</b>.</li>
+        <li class="b">The float's center of gravity is below the pivot, so it reads correctly only when the card is <b>level</b>.</li>
+        <li class="b">In a turn the card tilts and dip pulls on it. The error is <b>largest on north and south</b>, none on east and west, and grows nearer the poles.</li>
+      </ul>
+      <div class="draw-box" style="flex:0 0 300px">
+        <svg class="dw" viewBox="0 0 900 300">
+          <circle cx="170" cy="150" r="120" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/><text class="lbl" x="170" y="22" text-anchor="middle">N</text>
+          <line x1="170" y1="150" x2="170" y2="44" stroke="#2ad8f0" stroke-width="7" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="90 170 150;45 170 150;0 170 150;0 170 150;90 170 150" keyTimes="0;.3;.6;.85;1" dur="8s" repeatCount="indefinite"/></line>
+          <line x1="170" y1="150" x2="170" y2="60" stroke="#ffb21f" stroke-width="7" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="90 170 150;66 170 150;30 170 150;0 170 150;90 170 150" keyTimes="0;.3;.6;.85;1" dur="8s" repeatCount="indefinite"/></line>
+          <circle cx="170" cy="150" r="9" fill="#f7f4ec"/>
+          <text class="lbl" x="330" y="90" style="fill:#2ad8f0">Real heading: east → north (left turn)</text>
+          <text class="lbl" x="330" y="140" style="fill:#ffb21f">Compass: lags behind the turn,</text>
+          <text class="lbl" x="330" y="170" style="fill:#ffb21f">still near 030 as you reach north</text>
+          <text class="lbl" x="330" y="220">then catches up once wings are level</text>
+          <text class="lbl" x="330" y="270" style="fill:#7f8aa3">illustration · 30° latitude</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 5-13, 5-14 (Figure 5-20), 7-22 · PHAK FAA-H-8083-25C pp. 8-25, 8-26 · animation by Savary Lesson Plans (illustrative, error ≈ latitude at north per IFH 7-22)</div>
+  <aside class="notes"><p>PHAK 8-26 explains why: the compass is built to rotate only in the horizontal plane by lowering the center of gravity below the pivot. Once tilted out of the horizontal plane, it is affected by the vertical component of the earth's field, which leads to the northerly and southerly turning errors. Close to the magnetic poles the compass becomes unusable.</p><p>Wording trap: the handbooks call the north-heading error a “lead” of the card in one place (IFH 5-13) and a “lag” of the indication in another (IFH 7-22). What the pilot sees, and what matters, is the IFH 7-22 wording: turning to north the compass indication lags; turning to south it leads. Same physics.</p></aside>
+</section>
+
+<!-- 10 UNOS RULES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">CFII 1a · 1c</span>Lead and lag · UNOS</div>
+  <h2 class="b sm">Turning to north, stop early; turning to south, stop late: about the latitude</h2>
+  <div class="row">
+    <figure class="fig b l" style="flex:0 0 470px"><div class="im"><img src="img/ifh-7-35.webp" alt="FAA illustration: an airplane turning from east to north while the compass still reads 37 degrees (compass lags turning to the north), and an airplane turning from west to south while the compass already reads 210 degrees (compass leads turning to the south)"></div>
+      <figcaption><b>Figure 7-35.</b> North and south turn error. IFH p. 7-22</figcaption></figure>
+    <div class="col">
+      <ol class="b" style="font-size:24px">
+        <li class="b">North heading, turn started east or west: compass <b>lags</b> or shows a turn the opposite way.</li>
+        <li class="b">South heading, turn started east or west: compass <b>precedes</b> the turn.</li>
+        <li class="b">East or west heading: correct when starting a turn either way.</li>
+        <li class="b">East or west: acceleration → north indication; deceleration → south.</li>
+        <li class="b">North or south heading: no error from diving, climbing or speed change.</li>
+      </ol>
+      <div class="call pf b" style="font-size:24px"><span class="lbl">Paragon memory aid</span><b>UNOS</b>: Undershoot North, Overshoot South. With 15°–18° of bank, the lead or lag ≈ the <b>latitude</b> where you are turning.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 7-22 (five points, Figure 7-35) · Paragon P100i V1.6 Compass Turns Tasks A–B, pp. 226–227</div>
+  <aside class="notes"><p>Two rules of thumb exist in FAA books. IFH 7-22 (15°–18° bank): the lead or lag is approximately equal to the latitude. PHAK 8-26 and IFH 5-13: stop the turn 15° plus half the latitude before north (after south). At 30° latitude both give 30°; at 40°, the PHAK rule gives 35°. Paragon teaches the latitude rule.</p></aside>
+</section>
+
+<!-- 11 ACCELERATION + OSCILLATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">CFII 1a</span>Acceleration and oscillation errors</div>
+  <h2 class="b sm">ANDS on east and west, and read the middle of the swing</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/ifh-5-21.webp" alt="FAA illustration of an airplane on an easterly heading: at constant airspeed the compass reads east; when accelerating the card swings to show a turn to the north; when decelerating it shows a turn to the south"></div>
+      <figcaption><b>Figure 5-21.</b> The effects of acceleration error. IFH p. 5-14</figcaption></figure>
+    <div class="col">
+      <div class="card b"><h3 class="am">Acceleration error · ANDS</h3><p>Pendulous mounting: on <b>east or west</b>, <b>A</b>ccelerate → shows a turn to the <b>N</b>orth; <b>D</b>ecelerate → <b>S</b>outh.</p></div>
+      <div class="card b"><h3 class="cy">Oscillation error</h3><p>A combination of all the other errors: the card swings back and forth around the heading. Use the <b>average</b> between the swings.</p></div>
+      <div class="draw-box" style="flex:0 0 250px">
+        <svg class="dw" viewBox="0 0 800 250">
+          <line x1="40" y1="125" x2="780" y2="125" stroke="#3fe08f" stroke-width="3" stroke-dasharray="12 8"/>
+          <path class="draw" data-dur="3" d="M40 125C80 20 120 20 160 125S240 230 280 125 340 50 380 125 440 190 480 125 530 85 560 125 610 155 640 125 700 112 780 125" stroke="#ffb21f" stroke-width="5" fill="none"/>
+          <text class="lbl" x="560" y="50" style="fill:#ffb21f">card swing</text>
+          <text class="lbl" x="460" y="230" style="fill:#3fe08f">average = heading</text>
+          <text class="lbl" x="40" y="240" style="fill:#7f8aa3">time →</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 5-14 (Figure 5-21, oscillation error), p. 7-22 · PHAK FAA-H-8083-25C p. 8-26 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Why this matters in a timed turn: the turn ends with a rollout, and any speed change or turbulence makes the card swing. Paragon step 7: “Allow magnetic compass to settle, then verify heading.” IFH 7-22: “Abrupt changes in attitude or airspeed and the resulting erratic movements of the compass card make accurate interpretations of the instrument very difficult.”</p><p>The power was not changed for the turn, so a well-flown timed turn has almost no acceleration error on the rollout. Climbing or descending with a speed change on an east or west heading will move the card.</p></aside>
+</section>
+
+<!-- 12 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Knowledge · procedure</span>CFII 1b · 1c · IR K1 · K2</div>
+  <h2 class="b" style="font-size:100px">The turn rate,<br>the clock, the procedure</h2>
+</section>
+
+<!-- 13 STANDARD RATE MATH -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">IR.IV.A.K1</span>Standard rate and time</div>
+  <h2 class="b sm">Degrees to turn divided by 3 is the number of seconds</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 700 640">
+        <circle cx="350" cy="320" r="260" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <g stroke="#f7f4ec" stroke-width="4"><line x1="350" y1="60" x2="350" y2="96"/><line x1="610" y1="320" x2="574" y2="320"/><line x1="350" y1="580" x2="350" y2="544"/><line x1="90" y1="320" x2="126" y2="320"/></g>
+        <path class="draw" data-dur="1.2" d="M350 110A210 210 0 0 1 455 138" stroke="#ffb21f" stroke-width="16" fill="none"/>
+        <path class="draw" data-d="1.2" data-dur="1.6" d="M350 140A180 180 0 0 1 530 320" stroke="#2ad8f0" stroke-width="16" fill="none"/>
+        <path class="draw" data-d="2.8" data-dur="2" d="M350 170A150 150 0 0 1 350 470" stroke="#ff4fd8" stroke-width="16" fill="none"/>
+        <line x1="350" y1="320" x2="350" y2="80" stroke="#f7f4ec" stroke-width="5" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 350 320" to="360 350 320" dur="12s" repeatCount="indefinite"/></line>
+        <circle cx="350" cy="320" r="10" fill="#f7f4ec"/>
+        <g class="b" data-d="1"><text class="lbl" x="470" y="110" style="fill:#ffb21f">10 s = 30°</text></g>
+        <g class="b" data-d="2.4"><text class="lbl" x="545" y="390" style="fill:#2ad8f0">30 s = 90°</text></g>
+        <g class="b" data-d="4.4"><text class="lbl" x="200" y="520" style="fill:#ff4fd8">1 min = 180°</text></g>
+        <text class="lbl" x="250" y="625">sweep: 2 min = 360°</text>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b" style="font-size:24px">
+        <tr><th>Heading change</th><th>Standard rate (3°/s)</th><th>Half-standard (1.5°/s)</th></tr>
+        <tr><td class="k">30°</td><td class="n">10 s</td><td class="n">20 s</td></tr>
+        <tr><td class="k">45°</td><td class="n">15 s</td><td class="n">30 s</td></tr>
+        <tr><td class="k">90°</td><td class="n">30 s</td><td class="n">60 s</td></tr>
+        <tr><td class="k">120°</td><td class="n">40 s</td><td class="n">80 s</td></tr>
+        <tr><td class="k">180°</td><td class="n">60 s</td><td class="n">—</td></tr>
+      </table>
+      <div class="call faa b" style="font-size:24px"><span class="lbl">IFH 7-21</span>Hold the turn at the calibrated standard rate indication, or <b>half-standard rate for small heading changes</b>.</div>
+      <div class="call pf b" style="font-size:24px"><span class="lbl">Paragon step 1</span>3° per second, 30° in 10 seconds, 180° in one minute, or 360° in two minutes.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-21, 7-53 · Paragon P100i V1.6 Timed Turns step 1, p. 225 · table values calculated (degrees ÷ rate) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>IFH 7-21 examples: standard rate, 45° in 15 seconds; half standard rate, 45° in 30 seconds. IFH 7-53: from 120° to 360° the pilot calculates the difference (120°) and divides by 3: 40 seconds.</p><p>Drill: give the student headings and have them compute direction and time aloud (“from 210 to 300: right, 90°, 30 seconds”). IFH 7-25 shortcut for the reciprocal: subtract 200 and add 20 (305 → 125).</p></aside>
+</section>
+
+<!-- 14 TURN RATE IN THE P100i / BANK -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">IR.IV.A.K2</span>Interpretation and limitations · P100i</div>
+  <h2 class="b sm">The rate instrument shows the turn; the attitude indicator is where you set the bank</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 600">
+        <path d="M60 560A390 390 0 0 1 840 560" fill="#2a2016" stroke="#4a5568" stroke-width="3"/>
+        <g stroke="#f7f4ec" stroke-width="4"><line x1="450" y1="150" x2="450" y2="105"/><line x1="530" y1="158" x2="539" y2="114"/><line x1="607" y1="182" x2="625" y2="141"/><line x1="370" y1="158" x2="361" y2="114"/><line x1="293" y1="182" x2="275" y2="141"/></g>
+        <g class="lbl" text-anchor="middle"><text x="450" y="210">N</text><text x="300" y="250">33</text><text x="600" y="250">3</text></g>
+        <rect x="390" y="20" width="120" height="52" rx="6" fill="#03060c" stroke="#f7f4ec" stroke-width="2"/><text class="lbl-lg" x="450" y="58" text-anchor="middle">360°</text>
+        <use href="#ac-top" class="acft" transform="translate(450 450) scale(1.7)"/>
+        <g class="step"><path class="draw" data-dur="1.2" d="M450 128A432 432 0 0 0 365.7 136.3" stroke="#ffb21f" stroke-width="12" fill="none"/><text class="lbl" x="40" y="70" style="fill:#ffb21f">SLOWER THAN STANDARD</text></g>
+        <g class="step"><path class="draw" data-dur="1.6" d="M450 128A432 432 0 0 0 284.7 160.9" stroke="#ff4fd8" stroke-width="12" fill="none"/><text class="lbl" x="40" y="110" style="fill:#ff4fd8">STANDARD: 2nd tick</text></g>
+        <text class="lbl" x="560" y="560" style="fill:#7f8aa3">left turn shown</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b" style="font-size:23px"><span class="lbl">POH 7-9 · G3X PFD</span>“A standard rate turn is accomplished when the turn rate trend vector stops at the second tick mark (standard rate tick mark).” The G5 standby also shows slip/skid and rate of turn (POH 7-28).</div>
+      <div class="card b"><h3 class="mono" style="font-size:24px">Bank for standard rate · Paragon</h3><p class="mono" style="font-size:24px;color:#eef2f8">airspeed ÷ 10 + half of that</p><p>90 KIAS → 9 + 4.5 = <b class="gr">≈ 13.5°</b> · never more than <b>30°</b>.</p></div>
+      <div class="call faa b" style="font-size:23px"><span class="lbl">IFH 7-20 · 7-26 · limitation</span>The turn coordinator shows rate and direction of turn, not the bank angle. “Note the exact angle of bank shown on the banking scale of the attitude indicator when the turn coordinator indicates a standard rate turn.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 pp. 7-9, 7-28 · Paragon P100i V1.6 Turns (IR) Task A step 2, p. 221; 90 KIAS: Precision Approach Task B, p. 243 · IFH FAA-H-8083-15B pp. 7-20, 7-26, 7-53 · drawing by Savary Lesson Plans · bank calculated</div>
+  <aside class="notes"><p>Press → twice: a rate short of the standard rate tick, then standard rate at the second tick (POH 7-9). The POH names only the second tick; ask your instructor to show you the other marks in the airplane.</p><p>Why 90 KIAS? Paragon does not set an airspeed for timed turns; 90 KIAS at about 2,100–2,200 RPM is the Paragon instrument approach speed, where you would actually need a timed turn. Exact standard-rate bank at 90 KTAS from the PHAK formula (tan bank = 3 × TAS ÷ 1,091) is 13.9°, within half a degree of the rule of thumb.</p><p>IFH 7-53: “Normal standard rate turn bank angles range from 10° to 20°.” The exact angle is unimportant; what matters is the rate, which is why the rate instrument is calibrated (next slides).</p><p>Footnote of the CFII PTS: if the aircraft has a turn needle, substitute turn needle for the miniature aircraft of the turn coordinator. In the P100i, the “miniature aircraft” is the G3X trend vector and the G5 rate of turn display.</p></aside>
+</section>
+
+<!-- 15 PRIMARY AND SUPPORTING -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">IR.IV.A.K1 · K2</span>Cross-check in a timed turn</div>
+  <h2 class="b sm">The same scan as any turn, but the clock replaces the heading indicator</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/ifh-7-34.webp" alt="FAA analog six-pack in a standard rate left turn, labeled: altimeter primary pitch, attitude indicator supporting pitch and bank, airspeed indicator primary power, turn coordinator primary bank, vertical speed indicator supporting pitch"></div>
+      <figcaption><b>Figure 7-34.</b> Turn coordinator calibration. IFH p. 7-21</figcaption></figure>
+    <div class="col">
+      <table class="t b" style="font-size:24px">
+        <tr><th></th><th>Primary</th><th>Supporting</th></tr>
+        <tr><td class="k">Pitch</td><td class="n" style="font-size:24px">Altimeter</td><td>AI, VSI</td></tr>
+        <tr><td class="k">Bank</td><td class="n" style="font-size:24px">Turn rate</td><td>AI</td></tr>
+        <tr><td class="k">Power</td><td class="n" style="font-size:24px">ASI</td><td>Tachometer (fixed pitch)</td></tr>
+        <tr><td class="k">Direction</td><td class="n" style="font-size:24px">Clock</td><td>Compass (after)</td></tr>
+      </table>
+      <div class="call faa b" style="font-size:23px"><span class="lbl">IFH 7-21</span>“The same cross-check and control technique is used in making a timed turn that is used to execute turns to predetermined headings, except the clock is substituted for the heading indicator.”</div>
+      <div class="el b"><span class="c ck">K1</span><span class="x"><b>Elements related to attitude instrument flying during straight-and-level flight, climbs, turns, and descents…</b></span></div>
+      <div class="el b"><span class="c ck">K2</span><span class="x"><b>Interpretation, operation, and limitations of pitch, bank, and power instruments.</b></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-9 (tachometer: supporting power, fixed-pitch propeller), 7-21 (Figure 7-34), 7-53 · FAA-S-ACS-8C p. 10 · AI = attitude indicator</div>
+  <aside class="notes"><p>IFH 7-53 (electronic displays): “The primary pitch instrument is the altimeter. The primary power instrument is the ASI and the primary bank instrument is the turn rate indicator.”</p><p>IR.IV.A.K1, elements of attitude instrument flying in turns: as the wings bank the vertical component of lift decreases, so a little back pressure is held to keep the altitude; the added angle of attack adds drag, watched on the airspeed indicator. On the rollout, lower the pitch as the wings come level (IFH 7-51; Paragon Turns (IR) Task B step 3, p. 222).</p><p>Paragon Turns (IR) Task A step 5: do not use trim in a turn, since it is a transition maneuver; trim may be used for sustained turns.</p></aside>
+</section>
+
+<!-- 16 CALIBRATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">CFII 1b</span>Calibrating the turn rate, both directions</div>
+  <h2 class="b sm">Before you trust the clock, prove that “standard rate” really is 3° per second</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Full panel.</b> Establish an indicated <b>standard rate turn</b> (trend vector at the 2nd tick).<span class="co">IFH 7-21 · 7-53</span></div>
+      <div class="step"><b>Start the timer</b> as the heading passes a <b>cardinal heading</b> (IFH 7-21 analog: as the sweep-second hand passes 12, 3, 6 or 9, note the heading).</div>
+      <div class="step"><b>Hold the indicated rate.</b> Check heading every <b>10 s → 30°</b>, or stop the timer at the next cardinal heading: <b>90° should take 30 s</b>.</div>
+      <div class="step"><b>Correct the indication:</b> turning too slowly → hold the indication a little <b>above</b> the standard rate mark (more bank); too fast → a little <b>below</b>.</div>
+      <div class="step"><b>Repeat to the other side</b>, note both corrections and the bank angle each one takes, and apply them to every timed turn.</div>
+    </div>
+    <div class="col w40">
+      <div class="el b"><span class="c ck">CFII 1b</span><span class="x"><b>Calibration of the miniature aircraft of the turn coordinator, both right and left, using full panel and the clock.</b></span></div>
+      <div class="draw-box" style="flex:0 0 420px">
+        <svg class="dw" viewBox="0 0 640 420">
+          <line x1="40" y1="360" x2="620" y2="360" stroke="#2a3a58" stroke-width="3"/>
+          <g class="lbl"><text x="30" y="400">0 s</text><text x="210" y="400">10</text><text x="390" y="400">20</text><text x="560" y="400">30 s</text></g>
+          <line x1="40" y1="360" x2="580" y2="60" stroke="#3fe08f" stroke-width="5" stroke-dasharray="12 8"/>
+          <text class="lbl" x="430" y="60" style="fill:#3fe08f">3°/s → 90°</text>
+          <path class="draw" data-dur="2" d="M40 360L580 87" stroke="#ffb21f" stroke-width="6" fill="none"/>
+          <g class="b" data-d="2"><text class="lbl" x="330" y="300" style="fill:#ffb21f">too slow: ≈ 82° in 30 s</text><text class="lbl" x="330" y="328" style="fill:#ffb21f">→ more deflection</text></g>
+          <text class="lbl" x="40" y="40">HEADING CHANGE</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-21 (analog), 7-53 (electronic displays) · Paragon P100i V1.6 completion standards 2–4, p. 225 · FAA-S-8081-9E p. 36 (1b, 2a) · drawing by Savary Lesson Plans (82° example calculated: 90° × 30 s ÷ 33 s ≈ 82°)</div>
+  <aside class="notes"><p>IFH 7-21: “If the airplane turns more than or less than 30° in that interval, a respectively larger or smaller deflection of the miniature aircraft of the turn coordinator is necessary to produce a standard rate turn. After calibrating the turn coordinator during turns in each direction, note the corrected deflections, if any, and apply them during all timed turns.”</p><p>IFH 7-53: “If the time taken to change heading by 90° is more or less than 30 seconds, then a deflection above or below the standard rate line needs to be made to compensate for the difference.”</p><p>Paragon completion standards: establishes indicated standard rate turns, both right and left; applies the clock correctly to the calibration procedure; changes bank angle as necessary to produce a standard rate turn.</p><p>CFII 2a, incorrect calibration procedures: the IFH 7-21 fix is to calibrate during turns in each direction, note the corrected deflections and apply them during all timed turns (errors slide).</p><p>Worked example: 90° took 33 s → 90 ÷ 33 ≈ 2.73°/s, so in 30 s only about 82° (calculated). Add a little bank. Write down the bank angle that gives a true 3°/s; that number is what you fly on the standby attitude indicator when the heading has failed.</p></aside>
+</section>
+
+<!-- 17 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Standard procedure · CFII 1c</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 18 PARAGON TIMED TURN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–7</span>Timed turn · IR S2</div>
+  <h2 class="b sm">Compute the time, start the clock, roll in, roll out when the time is up</h2>
+  <div class="row">
+    <div class="proc col" style="font-size:25px">
+      <div class="step" style="padding-bottom:6px;padding-top:8px;font-size:25px"><b>Determine the time</b> to the desired heading (3°/s).<span class="co">PARAGON STEP 1 · 120° → 40 s</span></div>
+      <div class="step" style="padding-bottom:6px;padding-top:8px;font-size:25px"><b>Reference</b> the magnetic compass heading.<span class="co">PARAGON STEP 2</span></div>
+      <div class="step" style="padding-bottom:6px;padding-top:8px;font-size:25px"><b>Note the time</b> and/or start the timer.<span class="co">PARAGON STEP 3 · G3X STATUS BAR TIMER</span></div>
+      <div class="step" style="padding-bottom:6px;padding-top:8px;font-size:25px"><b>Begin the turn</b> in the desired direction.<span class="co">PARAGON STEP 4</span></div>
+      <div class="step" style="padding-bottom:6px;padding-top:8px;font-size:25px"><b>Establish and maintain</b> a standard rate turn (the calibrated indication).<span class="co">PARAGON STEP 5</span></div>
+      <div class="step" style="padding-bottom:6px;padding-top:8px;font-size:25px"><b>After the time expires</b>, roll out on the attitude indicator, or the standby attitude indicator (partial panel).<span class="co">PARAGON STEP 6</span></div>
+      <div class="step" style="padding-bottom:6px;padding-top:8px;font-size:25px"><b>Let the compass settle</b>, then verify the heading.<span class="co">PARAGON STEP 7</span></div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 800 700">
+        <path class="ghost" d="M640 690V420A260 260 0 0 0 250 194.8L77 295"/>
+        <path id="tt" class="path draw" data-dur="3" d="M640 690V420A260 260 0 0 0 250 194.8L77 295"/>
+        <circle class="pt b" cx="640" cy="600" r="9"/><text class="lbl b" x="615" y="608" text-anchor="end">2–3 · compass 120 · timer</text>
+        <circle class="pt b" cx="640" cy="420" r="9"/><text class="lbl b" x="615" y="440" text-anchor="end">4–5 · roll in</text>
+        <circle class="pt b" cx="510" cy="194.8" r="9"/><text class="lbl b" x="540" y="170">hold the rate</text>
+        <circle class="pt b" cx="250" cy="194.8" r="9"/><text class="lbl b" x="170" y="150">6 · 40 s: roll out</text>
+        <circle class="pt b" cx="137" cy="260" r="9"/><text class="lbl b" x="40" y="340">7 · settle · verify</text>
+        <text class="lbl-lg b" x="240" y="480">120° → 360°</text><text class="lbl b" x="240" y="520">left · 120° · 40 s</text>
+        <use href="#ac-top" class="fly acft" data-path="#tt" data-dur="8" data-d="3" data-scale="1.4" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6, Timed Turns to Magnetic Compass Headings steps 1–7, p. 225 · IFH FAA-H-8083-15B p. 7-53 (120° → 360° example) · POH VB-2960 p. 7-9 (timer) · drawing by Savary Lesson Plans (top view, not to scale)</div>
+  <aside class="notes"><p>Note: the drawing shows the airplane flying north on the page; it is a top view of the path, not a map with north up. The turn is 120° of heading change to the left.</p><p>IFH 7-21 (analog): start the roll-in when the clock's second hand passes a cardinal point, and begin the roll-out when the computed number of seconds has elapsed. IFH 7-53 (EFD): timing should start as the aircraft begins rolling into the standard rate turn.</p><p>Before step 1, Paragon Turns (IR): trim for straight and level flight; the turn itself is not trimmed.</p><p>CFII objective 3 (demonstrate and simultaneously explain): say each step out loud while flying it: “120 to 360, left, 120 degrees, 40 seconds. Compass reads 120. Timer started. Rolling left… standard rate… 20 seconds… 40: rolling out.”</p></aside>
+</section>
+
+<!-- 19 SIGHT PICTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">IR.IV.A.S2 · CFII 2c</span>Roll-in and roll-out</div>
+  <h2 class="b sm">Same roll rate in and out, and the entry and exit cancel in the timing</h2>
+  <div class="row c">
+    <div class="col w45" style="align-items:center">
+      <div class="ai b" data-seq="0,0;1,-14;1,-14;1,-14;0,0" data-caps="WINGS LEVEL · TIMER STARTS|ROLL IN · ≈ 14° LEFT|HOLD RATE · ALT · SPEED|TIME UP · ROLL OUT|WINGS LEVEL · LET THE CARD SETTLE" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col">
+      <div class="draw-box" style="flex:0 0 260px">
+        <svg class="dw" viewBox="0 0 900 260">
+          <line x1="40" y1="200" x2="860" y2="200" stroke="#2a3a58" stroke-width="3"/>
+          <path class="draw" data-dur="2.4" d="M40 200L160 80H740L860 200" stroke="#ff4fd8" stroke-width="6" fill="none"/>
+          <path class="b" data-d="1" d="M40 200L160 80V200Z" fill="rgba(255,178,31,.35)"/><path class="b" data-d="1.6" d="M740 80L860 200H740Z" fill="rgba(42,216,240,.35)"/>
+          <text class="lbl" x="40" y="240" style="fill:#ffb21f">roll-in: less than 3°/s</text><text class="lbl" x="600" y="240" style="fill:#2ad8f0">roll-out: still turning</text>
+          <text class="lbl" x="300" y="60">TURN RATE · equal areas cancel</text>
+        </svg>
+      </div>
+      <div class="call faa b" style="font-size:24px"><span class="lbl">IFH 7-21 · 7-53</span>If the rates of roll-in and roll-out are the same, the time taken during entry and recovery does not need to be considered in the time computation.</div>
+      <ul class="b" style="font-size:25px">
+        <li class="b">Coordinated aileron and rudder; <b>ball centered</b>.</li>
+        <li class="b">Back pressure as the bank comes in; <b>lower the pitch</b> as it comes out (Paragon Task B step 3).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-21, 7-53 · Paragon P100i V1.6 Turns (IR) Tasks A–B, pp. 221–222 · animated attitude indicator and rate diagram by Savary Lesson Plans (bank ≈ 13.5° at 90 KIAS, pitch illustrative)</div>
+  <aside class="notes"><p>The rate diagram: during the roll-in the airplane turns at less than standard rate (the amber triangle is “missing” heading change); during the roll-out it is still turning after the timer stopped (the cyan triangle is “extra” heading change). Same roll rate, same size triangles: they cancel.</p><p>CFII 2c, uncoordinated use of controls: with the ball off center, the turn indication does not come from the bank alone (IFH 7-26), and skids and slips give false sensations of banking or tilting (IFH 3-5). Keep the ball in the scan; the G5 standby shows slip/skid (POH 7-28).</p></aside>
+</section>
+
+<!-- 20 FULL VS PARTIAL PANEL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">CFII 1c</span>Full panel and partial panel</div>
+  <h2 class="b sm">Full panel to practice and check; partial panel when the heading is gone</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3 class="gr">Full panel</h3><p>Practice timed turns with the full panel and <b>check the heading indicator</b> for accuracy (IFH 7-21). Calibrate here and write down the bank for a true 3°/s each way.</p></div>
+      <div class="card b"><h3 class="am">Partial panel · ADAHRS / AHRS failure</h3><p>Heading lost: Paragon order of preference is <b>heading indicator → stop watch → magnetic compass</b>. Roll in on the <b>standby attitude indicator</b> to the predetermined bank and hold it; monitor the <b>standby altimeter</b>.</p></div>
+      <div class="call faa b" style="font-size:23px"><span class="lbl">IFH 7-21</span>If the turns are executed without the heading indicator, “use the magnetic compass at the completion of the turn to check turn accuracy, taking compass deviation errors into consideration.”</div>
+    </div>
+    <div class="col w45">
+    <div class="draw-box" style="flex:0 0 560px">
+      <svg class="dw" viewBox="0 0 760 640">
+        <g class="b" data-d=".3"><rect x="10" y="40" width="350" height="250" rx="14" fill="#0b1424" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="28" y="90" style="fill:#3fe08f">FULL</text>
+          <text class="lbl" x="28" y="140">attitude ✓ rate ✓</text><text class="lbl" x="28" y="175">heading ✓ timer ✓</text><text class="lbl" x="28" y="210">compass ✓</text><text class="lbl" x="28" y="260" style="fill:#3fe08f">check turn on HDG</text></g>
+        <g class="b" data-d=".9"><rect x="395" y="40" width="355" height="250" rx="14" fill="#0b1424" stroke="#ffb21f" stroke-width="4"/><text class="lbl-lg" x="410" y="90" style="fill:#ffb21f">PARTIAL</text>
+          <text class="lbl" x="410" y="140">standby attitude ✓</text><text class="lbl" x="410" y="175">heading ✗ (red X)</text><text class="lbl" x="410" y="210">timer ✓ compass ✓</text><text class="lbl" x="410" y="260" style="fill:#ffb21f">check turn on compass</text></g>
+        <path class="draw" data-d="1.4" d="M190 300V380H570V300" stroke="#2ad8f0" stroke-width="4" fill="none"/>
+        <path class="draw" data-d="1.8" d="M380 380V450" stroke="#2ad8f0" stroke-width="4" fill="none" marker-end="url(#arw-cy)"/>
+        <g class="b" data-d="2.2"><rect x="110" y="470" width="540" height="130" rx="14" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/>
+          <text class="lbl" x="135" y="520" style="fill:#2ad8f0">same time ÷ 3 · same calibrated</text><text class="lbl" x="135" y="555" style="fill:#2ad8f0">bank · let the card settle</text></g>
+      </svg>
+    </div>
+    <div class="el b"><span class="c ck">CFII 1c</span><span class="x"><b>Procedures using full panel and partial panel performing compass turns to a specified heading.</b></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 7-21 · Paragon P100i V1.6 Turns (IR) Task C steps 1–6, p. 223; Timed Turns step 6, p. 225 · POH VB-2960 pp. 3-28, 3-29 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>POH 3-29: with an ADAHRS failure the G3X shows attitude, altitude and airspeed from the G5 standby (AHRS REVERT, ADC REVERT), but heading is inoperative on both. The rate of turn presentation with heading failed is something to see in the airplane or simulator with your instructor; the Paragon partial panel turn is flown on the standby attitude indicator bank angle.</p><p>Paragon Task C step 4: “Maintain a constant bank angle and rate of turn (3° per second, 30° in 10 seconds, 180° in one minute, or 360° in two minutes) using the Standby Attitude Indicator.”</p><p>That is why the full-panel calibration matters: it tells you the bank angle that gives a real 3°/s in your airplane at your speed.</p></aside>
+</section>
+
+<!-- 21 COMPASS TURNS N S E W -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Tasks A–C</span>Compass turns · CFII 1c</div>
+  <h2 class="b sm">No clock? Fly standard rate and roll out on the compass, corrected for latitude</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="-360 -330 720 660">
+        <circle r="260" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <g class="lbl-lg" text-anchor="middle"><text y="-275">N</text><text x="300" y="10">E</text><text y="300">S</text><text x="-300" y="10">W</text></g>
+        <path class="path draw" data-dur="1.6" d="M220 0A220 220 0 0 0 0 -220" marker-end="url(#arw-mg)"/>
+        <path class="path draw" data-d="1.6" data-dur="1.6" d="M-220 0A220 220 0 0 0 0 220" marker-end="url(#arw-mg)"/>
+        <g class="b" data-d="1.2"><line x1="110" y1="-190.5" x2="130" y2="-225" stroke="#ffb21f" stroke-width="6"/><text class="lbl" x="60" y="-245" style="fill:#ffb21f">compass 030: roll out</text></g>
+        <g class="b" data-d="2.8"><line x1="110" y1="190.5" x2="130" y2="225" stroke="#ffb21f" stroke-width="6"/><text class="lbl" x="60" y="270" style="fill:#ffb21f">compass 150: roll out</text></g>
+        <text class="lbl b" data-d=".4" x="150" y="-60" text-anchor="end" style="fill:#2ad8f0">E → N: undershoot</text>
+        <text class="lbl b" data-d="2" x="-185" y="70" style="fill:#2ad8f0">W → S: overshoot</text>
+        <text class="lbl" x="-120" y="-10" style="fill:#7f8aa3">latitude 30°</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Reference</b> the compass heading; <b>establish and maintain</b> a standard rate turn; <b>monitor</b> the compass.<span class="co">PARAGON STEPS 1–3 · ALL TASKS</span></div>
+        <div class="step"><b>To north:</b> roll out to arrive wings level the latitude <b>before</b> north. E → N at 30°: roll out on <b class="am">030</b>.<span class="co">TASK A · UNDERSHOOT NORTH</span></div>
+        <div class="step"><b>To south:</b> roll out the latitude <b>after</b> south. W → S at 30°: roll out on <b class="am">150</b>.<span class="co">TASK B · OVERSHOOT SOUTH</span></div>
+        <div class="step"><b>To east or west:</b> no lead or lag from the compass error. N → E: roll out on <b class="am">090</b>.<span class="co">TASK C</span></div>
+      </div>
+      <div class="call faa b" style="font-size:22px"><span class="lbl">IFH 7-22 · adds the normal rollout lead</span>E → N at 30°: start the roll-out at <b>037</b>; E → S at <b>203</b>; from the west: <b>323</b> (north), <b>157</b> (south). To east or west: from a northerly heading ≈ 10°–12° early; from a southerly heading ≈ 5° early.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Compass Turns Tasks A–C, pp. 226–228 · IFH FAA-H-8083-15B p. 7-22 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon and the IFH agree on the error (≈ latitude at 15°–18° of bank). The IFH also adds the normal rollout lead (half the bank, 7.5° at 15°) to the turning error: 30 + 7.5 ≈ 37. Teach the Paragon numbers as the standard and show the IFH refinement; in the airplane the difference is a few degrees, well inside ±10°.</p><p>Paragon Task C says the compass will not lead or lag in a turn to east or west; the IFH still recommends starting the rollout 10°–12° early from a northerly heading and about 5° early from a southerly one, which includes the normal rollout lead.</p><p>Latitude: use the latitude of your practice area from the chart.</p></aside>
+</section>
+
+<!-- 22 OTHER HEADINGS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Task D</span>Turns to other headings · CFII 1c</div>
+  <h2 class="b sm">Between the cardinal headings, scale the latitude error by how far you are from east or west</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3 class="mono" style="font-size:24px">Interpolation</h3><p class="mono" style="font-size:24px;color:#eef2f8">error ≈ latitude × (degrees from E or W ÷ 90)</p><p>Maximum on north and south, zero on east and west (Paragon Task D).</p></div>
+      <table class="t b" style="font-size:23px">
+        <tr><th>Paragon example · 30° lat</th><th>From E/W</th><th>Error</th><th>Roll out on</th></tr>
+        <tr><td class="k">090 → 030 (northerly)</td><td class="n">60° = ⅔</td><td class="n">20°</td><td class="n">050 (before)</td></tr>
+        <tr><td class="k">060 → 330 (northerly)</td><td class="n">60° = ⅔</td><td class="n">20°</td><td class="n">350 (before)</td></tr>
+        <tr><td class="k">180 → 240 (southerly)</td><td class="n">30° = ⅓</td><td class="n">10°</td><td class="n">250 (past)</td></tr>
+      </table>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 640">
+        <line x1="60" y1="560" x2="720" y2="560" stroke="#2a3a58" stroke-width="3"/><line x1="60" y1="560" x2="60" y2="80" stroke="#2a3a58" stroke-width="3"/>
+        <g class="lbl"><text x="40" y="600">E/W</text><text x="250" y="600">30°</text><text x="460" y="600">60°</text><text x="640" y="600">N/S</text><text x="10" y="565">0°</text><text x="10" y="420">10°</text><text x="10" y="274">20°</text><text x="10" y="125">30°</text>
+          <text x="80" y="60">ERROR AT 30° LATITUDE</text></g>
+        <path class="path draw" data-dur="2" d="M60 560L690 120"/>
+        <g class="b" data-d="2"><circle cx="270" cy="413" r="11" fill="#ffb21f"/><text class="lbl" x="290" y="450" style="fill:#ffb21f">240: 10°</text></g>
+        <g class="b" data-d="2.3"><circle cx="480" cy="267" r="11" fill="#ffb21f"/><text class="lbl" x="500" y="300" style="fill:#ffb21f">030 / 330: 20°</text></g>
+        <g class="b" data-d="2.6"><circle cx="690" cy="120" r="11" fill="#3fe08f"/><text class="lbl" x="520" y="100" style="fill:#3fe08f">N or S: 30°</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Compass Turns Task D steps 1–7, pp. 229–230 · IFH FAA-H-8083-15B p. 7-22 · graph by Savary Lesson Plans (straight-line interpolation as Paragon describes it)</div>
+  <aside class="notes"><p>IFH 7-22: “When turning to other headings, the lead or lag must be interpolated.”</p><p>Paragon Task D example: turning left from 060° to 330° at latitude 30°, 330° is two-thirds of the way from west to north; 30° × ⅔ = 20°; begin the rollout to arrive wings level at 350°, 20° before 330°.</p><p>Northerly headings: roll out before (the compass lags). Southerly headings: roll out after passing (the compass leads). Paragon step 7: monitor the magnetic compass to ensure the proper heading.</p><p>Practical CFII tip: with a timer available, use the timed turn and let the compass only confirm. Compass turns are the fallback when there is no working clock.</p></aside>
+</section>
+
+<!-- 23 AFTER THE ROLLOUT -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">IR.IV.A.S2 · CFII 2d</span>After the rollout</div>
+  <h2 class="b sm">Fly straight and level first, read the compass second, then fix small errors</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Wings level, altitude held:</b> lower the pitch as the bank comes out. Trimming should not be necessary if you did not trim in the turn.<span class="co">PARAGON TURNS (IR) TASK B · STEPS 2–4</span></div>
+      <div class="step"><b>Let the card settle</b>; read the average of any swing.<span class="co">PARAGON STEP 7 · IFH 5-14</span></div>
+      <div class="step"><b>Apply the correction card</b> for that heading.<span class="co">IFH 7-21</span></div>
+      <div class="step"><b>Small correction:</b> half-standard rate, timed (for example 10° → about 7 s at 1.5°/s).<span class="co">IFH 7-21 · CALCULATED</span></div>
+    </div>
+    <div class="col w45">
+      <div class="call err b"><span class="lbl">IFH 7-26 · compass-turn error</span>“Fixation on the compass during the roll-out. Until the airplane is in straight-and-level unaccelerated flight, it is unnecessary to read the indicated heading.”</div>
+      <div class="call faa b"><span class="lbl">IFH 7-25 · pitch error 7</span>Failure to maintain the straight-and-level cross-check after roll-out: “This error commonly follows a perfectly executed turn.”</div>
+      <div class="call pf b"><span class="lbl">Paragon Turns (IR) Task D step 5</span>“Let the magnetic compass settle out and then make adjustments to heading to reach desired heading.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Turns (IR) Task B, p. 222; Task D step 5, p. 224; Timed Turns step 7, p. 225 · IFH FAA-H-8083-15B pp. 5-14, 7-21, 7-25, 7-26 · correction time calculated (10 ÷ 1.5)</div>
+  <aside class="notes"><p>CFII 2d, improper trim control: the IFH trim errors (7-26) include failure to understand the relationship between trim and attitude/power changes, and chasing the vertical speed needle so that tension on the controls prevents sensing the pressures to be trimmed off. In a timed turn, start trimmed for level flight; do not trim during a short turn (Paragon); re-check trim after the rollout.</p></aside>
+</section>
+
+<!-- 24 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">05</div>
+  <div class="kick b"><span class="tag gr">ACS · PTS</span>Tolerances · risks · skills · errors</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 25 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">IR.IV.A.S1</span>Completion standards</div>
+  <h2 class="b">Four numbers, held through the whole timed turn</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">±<span class="count" data-to="100">0</span><small>ft</small></div><div class="k">Altitude</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>kt</small></div><div class="k">Airspeed</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="5">0</span><small>°</small></div><div class="k">Bank in turns</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>°</small></div><div class="k">Heading</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px;font-size:22px">
+    <tr><th>Source</th><th>Task</th><th>Standard</th></tr>
+    <tr><td class="k">Instrument · ACS-8C</td><td class="mono">IR.IV.A.S1</td><td>Altitude ±100 ft in level flight, selected headings ±10°, airspeed ±10 kt, bank ±5° during turns</td></tr>
+    <tr><td class="k">CFII · PTS 8081-9E</td><td class="mono">CFII.VI.F</td><td>Instructional knowledge (1a–1c, 2a–2d), demonstrate and simultaneously explain (3), analyze and correct simulated errors (4)</td></tr>
+    <tr><td class="k">Paragon P100i</td><td class="mono">p. 225</td><td>Altitude 100 ft, airspeed 10 kt, bank 5° of the standard or half-standard rate turn, roll out on specific headings within 10°</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 10 · FAA-S-8081-9E p. 36 · Paragon P100i V1.6 Timed Turns completion standard 6, p. 225</div>
+  <aside class="notes"><p>Paragon completion standards (p. 225): 1 knowledge of calibrating the turn coordinator, compass characteristics and errors, timed turns; 2 establishes indicated standard rate turns, both right and left; 3 applies the clock correctly to the calibration procedure; 4 changes bank angle as necessary to produce a standard rate turn; 5 makes timed turns to specific compass headings; 6 the tolerances above.</p></aside>
+</section>
+
+<!-- 26 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>IR.IV.A R1–R3 · identify, assess, mitigate</div>
+  <h2 class="b sm">Three risks, and how to manage each one in a timed turn</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Situations that can affect physiology and degrade instrument cross-check.</b><span class="why">Illness, medication, alcohol, fatigue, sleep loss and mild hypoxia increase susceptibility to disorientation: be physically tuned for flight in reduced visibility (IFH 3-8, 3-9). A heading failure adds workload: compute time before the roll-in, not during it.</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Spatial disorientation and optical illusions.</b><span class="why">In a prolonged constant-rate turn the inner ear stops sensing the turn; on recovery it senses a turn the other way, and head movement during a turn can trigger the coriolis illusion. Keep the timer and compass in view with minimal head movement, and trust the instruments (IFH 3-5, 3-6).</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Flying unfamiliar aircraft or operating with unfamiliar flight display systems and avionics.</b><span class="why">Know where the P100i timer is (G3X status bar), what the G5 shows after an ADAHRS failure, and read the correction card before flight. Become familiar with all sections of the POH (IFH 7-33; POH 3-28, 7-9, 7-28).</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 10 (IR.IV.A.R1–R3) · IFH FAA-H-8083-15B pp. 3-5, 3-6, 3-8, 3-9, 7-33 · POH VB-2960 pp. 3-28, 7-9, 7-28</div>
+  <aside class="notes"><p>IFH 3-5: “Uncoordinated turns, especially climbing turns, can cause misleading signals to be sent to the brain. Skids and slips give the sensation of banking or tilting… fatigue or illness can exacerbate these sensations.”</p><p>IFH 3-6, coriolis: “it is important that pilots develop an instrument cross-check or scan that involves minimal head movement.” The P100i wet compass sits away from the PFD: practice glancing at it with your eyes, not your head.</p><p>Collision hazard during practice: a safety pilot or instructor looks outside while you are under the view-limiting device.</p></aside>
+</section>
+
+<!-- 27 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>IR.IV.A S1–S2 · CFII 3–4</div>
+  <h2 class="b sm">Skills the examiner will watch, and what the CFII adds</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Maintain altitude ±100 feet during level flight, selected headings ±10°, airspeed ±10 knots, and bank angles ±5° during turns.</b><span class="why">Timed turn: bank ±5° of the calibrated standard rate bank, roll out within 10° of the assigned heading.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Use proper instrument cross-check and interpretation, and apply the appropriate pitch, bank, power, and trim corrections when applicable.</b><span class="why">Altimeter, turn rate and airspeed primary; clock in place of the heading indicator; compass read only wings level and unaccelerated.</span></span></div>
+  <div class="el b"><span class="c cs">CFII 3</span><span class="x"><b>Demonstrates and simultaneously explains timed turns to magnetic compass headings from an instructional standpoint.</b><span class="why">Talk through calibration, the time computation, roll-in, the count, the rollout and the compass check while flying it.</span></span></div>
+  <div class="el b"><span class="c cs">CFII 4</span><span class="x"><b>Analyzes and corrects simulated common errors related to timed turns to magnetic compass headings.</b><span class="why">The evaluator flies the errors on the next slide; name the error and the FAA fix.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 10 (IR.IV.A.S1–S2) · FAA-S-8081-9E p. 36 (Area VI Task F, objectives 3–4) · IFH FAA-H-8083-15B pp. 7-21, 7-26</div>
+</section>
+
+<!-- 28 ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">CFII PTS 2a–2d · IFH 7-26</span>Common errors</div>
+  <h2 class="b sm">Common errors, and the fix the FAA gives for each</h2>
+  <div class="errs">
+    <div class="er b"><h4>2a · Incorrect calibration procedures</h4><p><span class="lb fx">Fix</span>Hold an indicated standard rate turn; from a cardinal point of the second hand, note the heading change every 10 s. More or less than 30° → a larger or smaller deflection. Calibrate in each direction and apply the corrected deflections in all timed turns (IFH 7-21).</p></div>
+    <div class="er b"><h4>2b · Improper timing</h4><p><span class="lb fx">Fix</span>Start the roll-in as the second hand passes a cardinal point; begin the roll-out when the computed seconds have elapsed. Same roll-in and roll-out rates → entry and recovery need not be counted (IFH 7-21).</p></div>
+    <div class="er b"><h4>2c · Uncoordinated use of controls</h4><p><span class="lb fx">Fix</span>Roll in and out with coordinated aileron and rudder pressures; check the ball throughout the turn (IFH 7-19, 7-20). Unless the ball is centered, do not assume the turn results from a banked attitude (IFH 7-26).</p></div>
+    <div class="er b"><h4>2d · Improper trim control</h4><p><span class="lb cz">Cause</span>Trim errors result from faults such as failure to recognize the need for a trim change due to slow cross-check, and failure to trim following power changes (IFH 7-26).</p><p><span class="lb fx">Fix</span>Trim off the pressures of pitch and power changes (IFH 7-20). <span style="color:var(--cy)">Paragon:</span> trim for straight and level first; no trim in a transition turn (p. 221).</p></div>
+    <div class="er b"><h4>IFH 1 · Faulty understanding or computation of lead and lag</h4><p><span class="lb fx">Fix</span>At 15°–18° of bank, lead or lag ≈ latitude. To north: lead = latitude + normal roll-out lead. To south: pass south by latitude − normal lead. Interpolate other headings (IFH 7-22).</p></div>
+    <div class="er b"><h4>IFH 2 · Fixation on the compass during the roll-out</h4><p><span class="lb fx">Fix</span>“…after the roll-out, cross-check for straight-and-level flight before checking the accuracy of the turn” (IFH 7-26).</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>Errors: FAA-S-8081-9E p. 36 (Task F, 2a–2d) · IFH FAA-H-8083-15B p. 7-26 (Errors During Compass Turns 1–2) · Fixes: IFH pp. 7-19, 7-20, 7-21, 7-22, 7-26 · Paragon P100i V1.6 Turns (IR) Task A, p. 221</div>
+  <aside class="notes"><p>CFII objective 4: the evaluator simulates these errors; you analyze and correct them. For each one: name the error, then give the FAA fix.</p><p>Cards 1–4 are the CFII PTS list (Area VI Task F, objective 2a–2d). Cards 5–6 are the IFH 7-26 list “Errors During Compass Turns”. The PTS names the errors but gives no fixes; the fixes are quoted or paraphrased from the IFH pages shown.</p><p>IFH 7-26 trim errors (all four faults): failure to recognize the need for a trim change due to slow cross-check and interpretation; failure to understand the relationship between trim and attitude/power changes; chasing the vertical speed needle (overcontrolling leads to tension and prevents sensing the pressures to be trimmed off); failure to trim following power changes. IFH 7-20: “The ball should be checked throughout the turn, especially if control pressures are held rather than trimmed off.”</p><p>IFH 7-22 lead/lag example at 30° latitude: from an easterly heading to north, start the roll-out when the compass reads 37° (30° plus one-half the 15° bank); to south, at 203°. From a northerly heading to east or west, roll out about 10°–12° early; from a southerly heading, about 5° early.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

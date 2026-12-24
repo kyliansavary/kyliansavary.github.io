@@ -1,0 +1,938 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Systems and Equipment Malfunctions (Seminole) · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+<style>
+.mini{font-size:23px;line-height:1.36}
+.chk{font:600 20px/1.42 "B612 Mono",monospace;color:var(--ink);background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+.chk .tt{font:700 26px/1.1 "Barlow Condensed",sans-serif;color:var(--bl);margin-bottom:8px;letter-spacing:.01em}
+.chk div{display:flex;gap:10px}
+.chk div span:first-child{flex:1 1 auto;min-width:28%;border-bottom:2px dotted rgba(255,255,255,.16)}
+.chk div span:last-child{flex:0 1 auto;max-width:58%;color:#3fe08f;text-align:right}
+.chk .h{display:block;font:italic 700 19px/1.5 Barlow,sans-serif;color:var(--am);margin-top:6px}
+.chk .nt{display:block;font:500 18px/1.35 Barlow,sans-serif;color:var(--ink2);margin-top:6px}
+.el.sm{padding:9px 0}.el.sm .x{font-size:24px}.el.sm .x .why{font-size:20px}
+table.t.tc{font-size:22px}table.t.tc td{padding:9px 16px}table.t.tc th{padding:11px 16px}table.t.tc td.n{font-size:22px}
+.card.sm{padding:20px 24px}.card.sm h3{font-size:28px}.card.sm p{font-size:22px;line-height:1.34}
+</style>
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Systems and Equipment Malfunctions (Seminole)","codes":["PA.IX.C","CA.IX.C","AI.XII.C"],"aircraft":"Piper Seminole · PA-44-180","back":"../../#maneuvers",
+"acs":{"PA.IX.C":["K1","K1a","K1b","K1c","K1d","K2","K2a","K2b","K2c","K2d","K2e","K2f","K3","K4","K5","R1","R2","R3","R4","S1","S2"],
+"CA.IX.C":["K1","K1a","K1b","K1c","K1d","K2","K2a","K2b","K2c","K2d","K2e","K2f","K3","K4","K5","R1","R2","R3","R4","S1","S2"],
+"AI.XII.C":["K1","K2","K2a","K2b","K2c","K2d","K2e","K2f","K3","K4","K5","K6","R1","R2","R3","R4","S1","S2","S3"]}}</script>
+<!-- original twin sprites drawn for this deck by Savary Lesson Plans: low wing, two wing nacelles, T-tail, counter-rotating props -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="tw-top" fill="currentColor">
+  <path d="M0-35c3.4 0 5 5 5 12V14l-2 13h-6L-5 14V-23c0-7 1.6-12 5-12z"/>
+  <path d="M-48-1L-5-6H5L48-1v6L5 3H-5L-48 5z"/>
+  <path d="M-21-19c0-2.6 1.6-4.2 3.6-4.2s3.6 1.6 3.6 4.2V10h-7.2z"/>
+  <path d="M13.8-19c0-2.6 1.6-4.2 3.6-4.2S21-21.6 21-19V10h-7.2z"/>
+  <path d="M-27-24.5h19M8-24.5h19" stroke="currentColor" stroke-width="2.4" opacity=".85"/>
+  <path d="M-14 24h28v4.6h-28z"/>
+  <path d="M-3.2-27h6.4v6.5h-6.4z" fill="#0b1424" opacity=".7"/>
+</g>
+<g id="tw-front" fill="currentColor">
+  <path d="M-58 0L-8-3H8L58 0v3.4L8 2.4H-8L-58 3.4z"/>
+  <circle r="8.6"/>
+  <circle cx="-19" cy="2" r="5.8"/><circle cx="19" cy="2" r="5.8"/>
+  <path d="M-19-11v26M19-11v26" stroke="currentColor" stroke-width="1.6" opacity=".75"/>
+  <path d="M-1.8-28h3.6v19h-3.6z"/><path d="M-16-30.5h32v3h-32z"/>
+</g>
+<g id="tw-side" fill="currentColor">
+  <path d="M-38-3L-31-5H14c9 0 15 2 18 5c-3 3-9 4-18 4H-31z"/>
+  <path d="M-1-5c4-5 12-6 18-1z"/><path d="M4-6.2h11l2 1.6H3z" fill="#0b1424" opacity=".7"/>
+  <path d="M-38-3l4-19h6l2 17z"/><path d="M-43-23.5h18v3h-18z"/>
+  <path d="M-3 3h23l-1 2.4H-3z" opacity=".75"/>
+  <path d="M7 1h16c3 0 5 1.5 5 3s-2 3-5 3H7z"/>
+  <path d="M29.5-7v22" stroke="currentColor" stroke-width="1.4" opacity=".6"/>
+</g>
+</defs></svg>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag rd">Emergency operations · AMEL</span>Private · Commercial · CFI</div>
+  <h1 class="b" style="margin-top:26px">Systems &amp;<br>Equipment<br>Malfunctions</h1>
+  <div class="sub b" style="max-width:820px">Piper Seminole PA-44-180 · Garmin G1000 · two engines, two alternators, hydraulic gear: more systems, more ways to fail</div>
+  <div class="codes b"><span><b>PA.IX.C</b> Private ACS-6C</span><span><b>CA.IX.C</b> Commercial ACS-7B</span><span><b>AI.XII.C</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:110px;top:140px;width:840px;height:560px">
+    <svg class="dw" viewBox="0 0 1000 660">
+      <rect x="30" y="30" width="940" height="600" rx="26" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+      <rect x="60" y="60" width="560" height="540" rx="10" fill="#081020" stroke="#1c2a44" stroke-width="2"/>
+      <path class="ghost" d="M100 520C220 520 250 300 360 300S540 420 590 170"/>
+      <path id="hpath" class="path draw" data-dur="2.6" d="M100 520C220 520 250 300 360 300S540 420 590 170"/>
+      <use href="#tw-top" class="fly acft" data-path="#hpath" data-dur="7" data-scale="1.6" data-loop/>
+      <text class="lbl" x="650" y="96">CAS</text>
+      <g class="b" data-d="1"><rect x="650" y="116" width="290" height="70" rx="6" fill="rgba(255,77,94,.18)" stroke="#ff4d5e" stroke-width="3"/><text class="lbl-lg" x="795" y="163" text-anchor="middle" style="fill:#ff4d5e">L ALTR FAIL</text></g>
+      <g class="b" data-d="1.7"><rect x="650" y="206" width="290" height="70" rx="6" fill="rgba(255,77,94,.18)" stroke="#ff4d5e" stroke-width="3"/><text class="lbl-lg" x="795" y="253" text-anchor="middle" style="fill:#ff4d5e">R ENG CHT</text></g>
+      <g class="b" data-d="2.4"><rect x="650" y="296" width="290" height="70" rx="6" fill="rgba(255,178,31,.16)" stroke="#ffb21f" stroke-width="3"/><text class="lbl-lg" x="795" y="343" text-anchor="middle" style="fill:#ffb21f">GEAR SYS</text></g>
+      <g class="b" data-d="3.1"><rect x="650" y="386" width="290" height="70" rx="6" fill="rgba(255,178,31,.16)" stroke="#ffb21f" stroke-width="3"/><text class="lbl-lg" x="795" y="433" text-anchor="middle" style="fill:#ffb21f">PITOT HEAT FAIL</text></g>
+      <g class="b" data-d="3.8"><rect x="650" y="476" width="290" height="70" rx="6" fill="rgba(247,244,236,.06)" stroke="#f7f4ec" stroke-width="3"/><text class="lbl-lg" x="795" y="523" text-anchor="middle">EMERG BATT ON</text></g>
+    </svg>
+  </div>
+  <aside class="notes"><p>One task for three tests: Private (PA.IX.C), Commercial (CA.IX.C) and Flight Instructor (AI.XII.C), here taught in the multi-engine airplane: the Piper Seminole PA-44-180 with Garmin G1000.</p><p>Every checklist and number comes from the Seminole POH (VB-2636) Section 3; systems descriptions from POH Section 7 and the Paragon PA-44 Pilot Training Supplement (PTS REV 4.0, 08/2024 version) Chapter 2. Paragon's PA-44 supplement has no stand-alone procedure for this task; its Engine Failure During Flight procedure (pp. 124–125) is used for engine power loss.</p><p>The CAS boxes in the drawing are real Seminole messages from POH Section 3.1. Drawing by Savary Lesson Plans.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from the objective to what the examiner tests</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="560">objective · CAS · checklists</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="380" y="90">2 · Engines &amp; propellers</text><text class="lbl" x="380" y="60">power loss · OEI · feather · indications</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="760" y="490">3 · Electrical &amp; instruments</text><text class="lbl" x="760" y="520">alternators · AHRS · ADC · pitot-static · G1000</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1130" y="70">4 · Gear, flaps, trim, fire, door</text><text class="lbl" x="1130" y="40">hydraulic gear · heater · CO · storm window</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1460" y="380">5 · ACS standards</text><text class="lbl" x="1460" y="410">risks · skills</text></g>
+      <use href="#tw-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.5"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>The order follows the ACS knowledge elements: K1 power loss, K2a–K2f systems, K3 smoke and fire, K4 other systems, K5 door or window, then the risk management and skill elements.</p></aside>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS objective</span>PA.IX.C · CA.IX.C · AI.XII.C</div>
+  <h2 class="b sm">Know this airplane's failures well enough to act on them, and to teach them</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">Private ACS-6C · Commercial ACS-7B</span>“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with system and equipment malfunctions appropriate to the airplane provided for the practical test.”</div>
+      <div class="call faa b"><span class="lbl">CFI ACS-25 · AI.XII.C</span>“To determine the applicant understands system and equipment malfunctions appropriate to the aircraft provided for the practical test, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.”</div>
+      <div class="call b"><span class="lbl">CFI ACS-25 · Area XII note</span>“For AMEL or AMES, the evaluator must select Tasks E or F; Task G; and at least one other Task.”</div>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">AFH 18-1 · manufacturer first</span>The key to managing an emergency, or to keeping an abnormal situation from becoming a true emergency, is a thorough familiarity with, and adherence to, the procedures developed by the airplane manufacturer. If the handbook conflicts with the AFM/POH, the manufacturer's procedures take precedence.</div>
+      <div class="call pf b"><span class="lbl">Paragon PA-44 supplement</span>No stand-alone procedure for this task. Use the Seminole POH Section 3 checklists; Paragon's Engine Failure During Flight procedure (pp. 124–125) covers engine power loss.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 52 · FAA-S-ACS-7B p. 53 · FAA-S-ACS-25 pp. 80, 82 · AFH FAA-H-8083-3C p. 18-1 · Paragon PA-44 Pilot Training Supplement Rev 4.0, contents p. 85 and pp. 124–125</div>
+  <aside class="notes"><p>“Appropriate to the airplane provided” is the heart of this task. The examiner asks about the Seminole: two fuel-injected Lycomings with counter-rotating, feathering Hartzell propellers, two 65-amp alternators, a main battery plus an emergency battery, a G1000 with a standby instrument, hydraulic retractable gear, manual flaps, a combustion heater, and one cabin door on the right side.</p><p>The ACS references for this task are FAA-H-8083-2 (Risk Management Handbook), -3 (AFH), -25 (PHAK) and the POH/AFM; the CFI task adds -9 (Aviation Instructor's Handbook) and -23.</p><p>The Area XII note means that on a multi-engine CFI test, this task can be the “one other Task” the evaluator selects.</p></aside>
+</section>
+
+<!-- 4 CAS -->
+<section data-part="why">
+  <div class="kick b"><span class="tag">POH 3.1</span>How the Seminole tells you something failed</div>
+  <h2 class="b sm">Red warning, amber caution, white advisory: each one points to a checklist page</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 660">
+        <g class="b" data-d=".2"><rect x="20" y="20" width="780" height="220" rx="12" fill="rgba(255,77,94,.13)" stroke="#ff4d5e" stroke-width="3"/>
+          <text class="lbl-lg" x="45" y="68" style="fill:#ff4d5e">WARNING · RED</text>
+          <text class="lbl" x="45" y="112">L/R ALTR FAIL · L/R ENG CHT · L/R FUEL QTY</text>
+          <text class="lbl" x="45" y="146">L/R START ENGD · CO LVL HIGH · GEAR SYS (ground)</text>
+          <text class="lbl" x="45" y="180">CHECK GEAR (&lt;400 ft) · HTR OVRHEAT · USP ACTIVE</text>
+          <text class="lbl" x="45" y="216" style="fill:#9aa7bd">EIS: oil · prop RPM · ALTR amps · E VOLTS</text></g>
+        <g class="b" data-d=".7"><rect x="20" y="260" width="780" height="190" rx="12" fill="rgba(255,178,31,.12)" stroke="#ffb21f" stroke-width="3"/>
+          <text class="lbl-lg" x="45" y="308" style="fill:#ffb21f">CAUTION · AMBER</text>
+          <text class="lbl" x="45" y="352">CO LVL HIGH · L/R FUEL QTY · GEAR SYS (in flight)</text>
+          <text class="lbl" x="45" y="386">CHECK GEAR (&gt;400 ft) · HYDR PUMP</text>
+          <text class="lbl" x="45" y="420">PITOT HEAT FAIL · PITOT HEAT OFF</text></g>
+        <g class="b" data-d="1.2"><rect x="20" y="470" width="780" height="130" rx="12" fill="rgba(247,244,236,.06)" stroke="#f7f4ec" stroke-width="3"/>
+          <text class="lbl-lg" x="45" y="518">ADVISORY · WHITE</text>
+          <text class="lbl" x="45" y="562">EMERG BATT ON · FUEL IMBAL · PFD / MFD / AV FAN FAIL</text></g>
+        <text class="lbl b" data-d="1.6" x="20" y="640">Each POH table gives the Checklist Page for the message</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 3.1 · terminology</span><b>Land as soon as possible</b> - “A landing should be accomplished at the nearest suitable airfield considering the severity of the emergency, weather conditions, field facilities, and ambient lighting.”<br><b>Land as soon as practical</b> - “Emergency conditions are less urgent, and although the mission is to be terminated, the emergency is such that an immediate landing at the nearest suitable airfield may not be necessary.”</div>
+      <div class="call warn b"><span class="lbl">POH 3-38 · CAS not trusted</span>“If a CAS message appears that is not expected, treat it as if the condition exists.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.1 pp. 3-2 to 3-6 (CAS tables, terminology), p. 3-38 · drawing by Savary Lesson Plans (message list grouped from the POH tables)</div>
+  <aside class="notes"><p>The POH checklists name the alert with each indication: a red warning comes with a Master Warning and triple chime (for example ALTR FAIL, oil pressure), an amber caution with a Master Caution and double chime (for example PITOT HEAT FAIL, HYDR PUMP), the cooling-fan advisories with a single chime.</p><p>Some red and amber alerts have no text message: they show only on the EIS (engine indication system) strip, for example oil pressure, oil temperature, propeller overspeed (above 2,720 RPM for more than 5 seconds), alternator amperage above 65 amps and emergency battery voltage.</p><p>POH 3-38: if an abnormal condition exists but the CAS has not activated, use other information to confirm it; if it cannot be determined that the condition does not exist, treat it as if it does.</p></aside>
+</section>
+
+<!-- 5 CHECKLISTS -->
+<section data-part="why">
+  <div class="kick b"><span class="tag am">R1 · AI R2</span>Checklist usage</div>
+  <h2 class="b sm">Memory items to control the airplane, then the boxed checklist to finish the job</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 3.1 · general</span>“Emergency procedures checklists, depicted within boxes, describe immediate action sequences that should be followed during critical situations.” “When applicable, amplified procedures are provided immediately below the relevant emergency procedure, to enhance the pilot’s understanding of the procedure.” “They are not a substitute for sound judgement and common sense.”</div>
+      <div class="call faa b"><span class="lbl">AFH 1-15</span>Checklists need not be “do lists”: the proper actions can be accomplished, and then the checklist used to ensure all necessary tasks were completed, “with emphasis on the ‘check’ in checklist.”</div>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">AFH 13-35 · multiengine training</span>Pilots who do not use a checklist effectively are at a significant disadvantage in multiengine airplanes. Certain immediate action items, such as a response to an engine failure in a critical phase of flight, are best committed to memory; after they are accomplished, and as workload permits, compare the action taken with a checklist. If the checklist and the AFM/POH differ, the AFM/POH always takes precedence.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.1 p. 3-1 · AFH FAA-H-8083-3C pp. 1-15, 13-35 · ACS PA.IX.C.R1 / CA.IX.C.R1 / AI.XII.C.R2</div>
+  <aside class="notes"><p>Risk element R1 (CFI R2) is “checklist usage for a system or equipment malfunction.” Identify: working the failure from memory alone, or reading the checklist before the airplane is under control. Assess: missed items, such as not shedding load within 3 minutes of a dual alternator failure, or securing the wrong engine. Mitigate: fly first, do the memory items, then read the boxed checklist and verify each item; read the amplified text when time allows, because it often holds the decision.</p><p>POH 3.1 also says pilots should periodically review standard emergency procedures to remain proficient.</p></aside>
+</section>
+
+<!-- 6 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K1 · power loss in a twin</div>
+  <h2 class="b" style="font-size:100px">Engines and<br>propellers</h2>
+</section>
+
+<!-- 7 K1 CAUSES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · K1a–K1d</span>Causes of power loss · fuel-injected Lycoming, 180 hp each</div>
+  <h2 class="b sm">Fuel, air, ignition, oil: where the POH and AFH look when an engine runs rough or quits</h2>
+  <div class="row">
+    <div class="col">
+      <table class="t tc b">
+        <tr><th>Cause</th><th>Where it is written</th></tr>
+        <tr><td class="k">Fuel starvation · one tank empty</td><td>AFH 13-34 · POH 3-13, 3-14 (XFEED)</td></tr>
+        <tr><td class="k">Blocked injector nozzles · too lean or rich</td><td>POH 3-21 (engine roughness)</td></tr>
+        <tr><td class="k">Induction system icing · blocked air filter</td><td>POH 3-21, 7-2 (alternate air)</td></tr>
+        <tr><td class="k">Ignition problems</td><td>POH 3-21 · AFH Fig 18-11</td></tr>
+        <tr><td class="k">Oil exhaustion · loss of oil pressure</td><td>POH 3-13, 3-22</td></tr>
+        <tr><td class="k">Fuel leak · fuel flow lost</td><td>POH 3-13, 3-24</td></tr>
+      </table>
+      <div class="chk b"><div class="tt">POH 3.5d · Engine Roughness</div>
+        <div><span>ALT-AIR</span><span>OPEN</span></div>
+        <i class="h">If roughness continues after one minute:</i>
+        <div><span>ALT-AIR</span><span>CLOSE</span></div>
+        <div><span>MIXTURE</span><span>Adjust for maximum smoothness</span></div>
+        <div><span>FUEL PUMP</span><span>ON</span></div>
+        <div><span>Engine Gauges</span><span>CHECK</span></div>
+        <div><span>MAG LEFT/RIGHT Switches</span><span>Individually select OFF and ON</span></div></div>
+    </div>
+    <figure class="fig b r w40"><div class="im"><img src="img/afh-18-11.webp" alt="FAA table of abnormal engine instrument indications such as high oil temperature, low oil pressure, surging rpm and rough running engine, with probable causes and corrective actions"></div>
+      <figcaption><b>Figure 18-11.</b> In-flight abnormal engine instrument indications, possible causes, corrective actions. AFH p. 18-16</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 pp. 3-13, 3-14, 3-21, 3-22, 3-24, 7-2 · AFH FAA-H-8083-3C pp. 13-34, 18-16 (Figure 18-11)</div>
+  <aside class="notes"><p>K1 sub-elements a–d are marked [Archived] in the Private and Commercial ACS (the CFI ACS lists K1 only). The main element remains: causes of partial or complete power loss for this specific powerplant.</p><p>POH 3-21 amplified text: engine roughness may be caused by blockage in the injector nozzles, induction system icing, ignition problems or too lean or rich mixture. Switching the affected engine to XFEED verifies whether fuel contamination is the problem; return the selector to ON if it is not corrected. If roughness persists, consider a precautionary landing.</p><p>AFH 13-34: many cases of power loss are related to fuel starvation, where restoration of power may be made with the selection of another tank. An orderly inventory of gauges and switches may reveal the problem.</p><p>The AFH table is generic (it includes carburetor heat and turbochargers the Seminole does not have). Use it for reasoning; take actions from the POH.</p></aside>
+</section>
+
+<!-- 8 ENGINE FAILURE IN A TWIN -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag mg">K1 · AMEL</span>Paragon · Engine Failure During Flight, steps 1–7</div>
+  <h2 class="b sm">In a twin, a power loss is also a control problem: fly first, identify second</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 720 640">
+        <g transform="translate(360 310)">
+          <g><animateTransform attributeName="transform" type="rotate" values="0;0;-9;-9;0;0" keyTimes="0;.12;.35;.6;.82;1" dur="7s" repeatCount="indefinite"/>
+            <use href="#tw-top" class="acft" transform="scale(5)"/>
+            <g stroke="#ff4d5e" stroke-width="8"><line x1="-112" y1="-150" x2="-60" y2="-106"/><line x1="-60" y1="-150" x2="-112" y2="-106"/></g>
+            <path d="M-86-90V-10" stroke="#ff4d5e" stroke-width="9" marker-end="url(#arw-rd)"/>
+            <path d="M86-125V-200" stroke="#3fe08f" stroke-width="10" marker-end="url(#arw-gr)"/>
+          </g>
+        </g>
+        <text class="lbl b" data-d=".3" x="20" y="40" style="fill:#ff4d5e">LEFT ENGINE</text><text class="lbl b" data-d=".3" x="20" y="72" style="fill:#ff4d5e">windmilling drag</text>
+        <text class="lbl b" data-d=".5" x="500" y="40" style="fill:#3fe08f">RIGHT ENGINE</text><text class="lbl b" data-d=".5" x="500" y="72" style="fill:#3fe08f">full thrust</text>
+        <path class="draw" data-d=".8" d="M430 112Q360 84 292 124" stroke="#ffb21f" stroke-width="6" fill="none" marker-end="url(#arw-am)"/>
+        <text class="lbl b" data-d="1" x="20" y="530" style="fill:#ffb21f">yaw · roll · pitch toward the dead engine</text>
+        <g class="b" data-d="1.6"><rect x="20" y="560" width="680" height="64" rx="10" fill="#0b1424" stroke="#ff4fd8" stroke-width="2"/>
+          <text class="lbl" x="40" y="600" style="fill:#ff4fd8">left foot idle → left engine dead</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Recognize the failure and fly the plane.</b> Rudder and aileron to establish zero side slip.<span class="co">PARAGON STEP 1</span></div>
+        <div class="step"><b>Maintain altitude as able or 88 KIAS</b> (V<sub>YSE</sub>).<span class="co">PARAGON STEP 2</span></div>
+        <div class="step"><b>Mixtures, propellers, throttles</b> full forward.<span class="co">PARAGON STEP 3</span></div>
+        <div class="step"><b>Verify flaps up · verify landing gear up.</b><span class="co">PARAGON STEPS 4–5</span></div>
+        <div class="step"><b>Identify:</b> “Dead Foot, Dead Engine,” then the gauges (EGT, oil pressure) confirm.<span class="co">PARAGON STEP 6 · POH 3-7</span></div>
+        <div class="step"><b>Verify:</b> reduce the throttle on the suspected dead engine; no change in performance or yaw = dead engine.<span class="co">PARAGON STEP 7</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 Pilot Training Supplement Rev 4.0, Engine Failure During Flight pp. 124–125, Engine Inoperative Flight Principles pp. 66, 72 · Seminole POH p. 3-7 · AFH FAA-H-8083-3C p. 13-1 · drawing by Savary Lesson Plans (illustrative)</div>
+  <aside class="notes"><p>AFH 13-1: in a multiengine airplane, loss of thrust from one engine affects both performance and control. The loss of 50 percent of power reduces climb performance 80 to 90 percent, and asymmetrical thrust creates control issues.</p><p>Paragon p. 66: the airplane will yaw, roll and pitch down towards the dead engine. Step 2 in full: if the airplane can maintain altitude at a speed greater than 88 KIAS, pitch for altitude; if not, pitch for 88 KIAS (V<sub>YSE</sub>).</p><p>Identification order taught here: “dead foot, dead engine” first, then the gauges to confirm, as the POH 3-7 amplified text says: “DEAD FOOT INDICATES DEAD ENGINE. Additionally, engine indications such as EGT and oil pressure may help in identifying an inoperative engine.” Then verify by retarding its throttle. Paragon step 7 wording, noted: “Do not rely on the engine gauges, they can provide misleading information.”</p><p>“Dead foot, dead engine” (Paragon p. 72, memory aid): the foot doing nothing is on the side of the dead engine.</p><p>POH 7-2: the Seminole's engines counter-rotate (left clockwise, right counterclockwise, viewed from the cockpit), and POH 7-3 says the counter-rotating propellers provide balanced thrust during takeoff and climb, which “eliminates the critical engine factor in single-engine flight.”</p></aside>
+</section>
+
+<!-- 9 POH ABOVE VMCA -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · S2</span>POH 3.5a · Engine Failure During Flight (Speed Above V<sub>MCA</sub>)</div>
+  <h2 class="b sm">Try to restart only when there is time and altitude; otherwise secure it</h2>
+  <div class="row">
+    <div class="chk b" style="flex:0 0 52%;font-size:19px">
+      <div><span>Inoperative Engine</span><span>IDENTIFY</span></div>
+      <div><span>Operating Engine</span><span>ADJUST POWER AS REQUIRED</span></div>
+      <div><span>Airspeed</span><span>ATTAIN AND MAINTAIN AT LEAST 88 KIAS</span></div>
+      <i class="h">Before securing inoperative engine:</i>
+      <div><span>FUEL QTY</span><span>CHECK (XFEED AS REQUIRED)</span></div>
+      <div><span>FUEL PUMP</span><span>ON</span></div>
+      <div><span>MIXTURE</span><span>FULL RICH</span></div>
+      <div><span>ALT-AIR</span><span>OPEN</span></div>
+      <div><span>MAG LEFT/RIGHT Switches</span><span>CHECK</span></div>
+      <div><span>OIL ºF · OIL PSI</span><span>CHECK</span></div>
+      <i class="h">If engine does not restart, complete Engine Securing Procedure.</i>
+      <div><span>Power (Operating Engine)</span><span>AS REQUIRED</span></div>
+      <div><span>FUEL Selector (Operating Engine)</span><span>ON (XFEED AS REQUIRED)</span></div>
+      <div><span>FUEL PUMP · COWL FLAP (Operating Engine)</span><span>AS REQUIRED</span></div>
+      <div><span>Establish Bank</span><span>2° to 3° INTO OPERATING ENGINE</span></div>
+      <div><span>Rudder Trim</span><span>TOWARD OPERATING ENGINE</span></div>
+      <div><span>Electrical Load</span><span>DECREASE TO MIN. REQUIRED</span></div>
+      <i class="h">Land as soon as practical.</i>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon steps 8–11 · feather or restart</span>The decision greatly depends on altitude and performance. “If you are unable to maintain altitude or directional control proceed directly to feather.” Feather: Engine Securing checklist. Restart: In-Flight Engine restart checklist; if it does not restart, secure it.</div>
+      <div class="call warn b"><span class="lbl">POH 3-13</span>“If oil temperature is high and oil pressure is zero, suspect loss of oil and do not attempt to restart the engine.”</div>
+      <div class="call faa b"><span class="lbl">AFH 13-34</span>The engine should be left running if there is any doubt as to needing it for further safe flight. Airplanes have been lost at altitude due to fixation on the engine problem.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.5a pp. 3-13, 3-14 · Paragon PA-44 Pilot Training Supplement Rev 4.0 pp. 124–125 · AFH FAA-H-8083-3C p. 13-34</div>
+  <aside class="notes"><p>Two POH lines are combined on the slide to fit (OIL ºF and OIL PSI, each CHECK; FUEL PUMP and COWL FLAP for the operating engine, each AS REQUIRED); the POH also repeats “Airspeed … ATTAIN AND MAINTAIN AT LEAST 88 KIAS” after the bank line, and the rudder trim line ends “TO APPROXIMATELY 1/2 TRAPEZOID ON THE SLIP INDICATOR.”</p><p>POH caution on this checklist: if engine failure is due to fuel starvation and a fuel leak is suspected, carefully monitor remaining fuel quantity if XFEED is used. POH 3-14: if a fuel leak is suspected, select XFEED OFF and complete the Engine Securing Procedure.</p><p>Paragon training rule (p. 125): the engine will never be fully feathered or shut down below 3,000 ft AGL. Below 3,000 ft AGL the instructor reduces the throttle to IDLE; when the pilot announces “feather,” the instructor sets zero thrust (Paragon: 2,180 RPM or 12" MAP; the POH 4.5s table gives RPM only: 1,850 RPM at 82 KIAS, 2,180 at 88, 2,510 at 100, 2,690 at 110, propeller full forward per Paragon p. 93). AFH 13-35 also recommends that all in-flight simulated engine failures below 3,000 ft AGL be introduced with a smooth reduction of the throttle.</p></aside>
+</section>
+
+<!-- 10 BELOW VMCA + SPEEDS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag mg">K1 · R3 · AMEL</span>POH 3.3 airspeeds · Engine Failure During Flight (Speed Below V<sub>MCA</sub>)</div>
+  <h2 class="b sm">Below V<sub>MCA</sub> (56 KIAS): rudder against the yaw, reduce power, lower the nose</h2>
+  <div class="stats" style="margin-bottom:22px">
+    <div class="stat b"><div class="v rd"><span class="count" data-to="56">0</span><small>KIAS</small></div><div class="k">V<sub>MCA</sub> · OEI air minimum control</div></div>
+    <div class="stat b"><div class="v am"><span class="count" data-to="82">0</span><small>KIAS</small></div><div class="k">V<sub>XSE</sub> · V<sub>SSE</sub></div></div>
+    <div class="stat b"><div class="v" style="color:#5b8cff"><span class="count" data-to="88">0</span><small>KIAS</small></div><div class="k">V<sub>YSE</sub> · OEI best rate</div></div>
+  </div>
+  <div class="row">
+    <div class="chk b" style="flex:0 0 55%">
+      <div><span>Rudder</span><span>APPLY AGAINST YAW</span></div>
+      <div><span>THROTTLES (Both Engines)</span><span>RETARD TO ARREST TURN/YAW</span></div>
+      <div><span>Pitch Attitude</span><span>LOWER NOSE TO ACCELERATE ABOVE Vmca (56 KIAS)</span></div>
+      <div><span>Operating Engine</span><span>INCREASE POWER AS AIRSPEED INCREASES ABOVE Vmca (56 KIAS)</span></div>
+      <i class="h">If altitude permits, a restart may be attempted.</i>
+      <span class="nt">“If restart fails or if altitude does not permit restart:” IDENTIFY and VERIFY, FEATHER, CUT-OFF, then bank, 88 KIAS, rudder trim and secure the inoperative engine (POH 3-12).</span>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 3-12 · amplified</span>“In order to maximize control effectiveness during the recovery, bank the airplane up to 5° towards the operating engine.”</div>
+      <div class="call poh b"><span class="lbl">POH 3-17 · general fact 3</span>“Airspeed should not be allowed to fall below VXSE (82 KIAS) any lesser speed will result in significantly reduced climb performance.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.3 p. 3-7, §3.5a pp. 3-12, 3-17, §4.3 p. 4-2 (V<sub>SSE</sub> 82 KIAS) · ACS PA.IX.C.R3 (undesired aircraft state)</div>
+  <aside class="notes"><p>Why this belongs in a systems deck: any malfunction that ends in an engine failure at low speed (for example during slow flight or a climb) becomes a V<sub>MC</sub> problem. Recognizing it and reducing power is the recovery.</p><p>POH 3.3 also lists maneuvering speed 135 KIAS at 3,800 lb (115 KIAS at 2,870 lb) and never exceed 202 KIAS.</p><p>AFH 13-25: V<sub>MC</sub> may increase more than 3 knots for each degree of bank reduction between 5° and wings level; loss of directional control may be experienced at speeds almost 20 knots above published V<sub>MC</sub> with the wings held level.</p></aside>
+</section>
+
+<!-- 11 ZERO SIDESLIP -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag mg">K1 · AMEL</span>After the failure · best performance on one engine</div>
+  <h2 class="b sm">Bank 2°–3° into the good engine, half a trapezoid toward it: “raise the dead”</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 620">
+        <line x1="40" y1="300" x2="780" y2="300" class="ghost"/>
+        <g transform="translate(410 300)">
+          <g><animateTransform attributeName="transform" type="rotate" values="0;0;3;3;0" keyTimes="0;.15;.4;.85;1" dur="6s" repeatCount="indefinite"/>
+            <use href="#tw-front" class="acft" transform="scale(5.4)"/>
+            <path d="M0-60V-240" stroke="#3fe08f" stroke-width="7" marker-end="url(#arw-gr)"/>
+            <g stroke="#ff4d5e" stroke-width="8"><line x1="-128" y1="-30" x2="-78" y2="20"/><line x1="-78" y1="-30" x2="-128" y2="20"/></g>
+          </g>
+        </g>
+        <path class="draw" data-d="1.2" d="M420 74H520" stroke="#ff4fd8" stroke-width="6" marker-end="url(#arw-mg)" fill="none"/>
+        <text class="lbl b" data-d="1.4" x="440" y="40" style="fill:#ff4fd8">horizontal lift component</text>
+        <text class="lbl" x="20" y="40" style="fill:#9aa7bd">viewed from behind</text>
+        <text class="lbl b" data-d="1.6" x="20" y="400" style="fill:#ff4d5e">dead engine (left) raised</text>
+        <text class="lbl b" data-d="1.6" x="460" y="400" style="fill:#3fe08f">operating engine (right)</text>
+        <g class="b" data-d="2">
+          <path d="M410 470l-16 26h32z" fill="#f7f4ec"/>
+          <rect x="386" y="500" width="48" height="12" fill="#f7f4ec"><animate attributeName="x" values="386;386;410;410;386" keyTimes="0;.15;.4;.85;1" dur="6s" repeatCount="indefinite"/></rect>
+          <text class="lbl" x="20" y="560">slip trapezoid: ½ width</text><text class="lbl" x="20" y="592">toward the operating engine</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 3-17 · general fact 6</span>“To maximize climb performance after airplane is under control of the pilot and failed engine is secured, maintain a 2° to 3° bank towards the operating engine and trim the rudder as needed for straight flight. This will result in approximately 1/2 trapazoid displacement towards the operating engine.”</div>
+      <div class="call pf b"><span class="lbl">Paragon p. 72 · memory aid</span>“Raise the Dead”: bank into the operating engine to establish zero sideslip; the dead engine belongs up.</div>
+      <div class="call tip b"><span class="lbl">G1000 · Paragon p. 24</span>Slip is shown as a trapezoid under the bank pointer. One trapezoid width equals one ball width.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 p. 3-17 (POH spelling “trapazoid”) · Paragon PA-44 Pilot Training Supplement Rev 4.0 pp. 24, 72 · drawing by Savary Lesson Plans (bank and trapezoid shift exaggerated for clarity)</div>
+  <aside class="notes"><p>POH 3-17 general fact 5: to maximize controllability during recovery following an engine loss near or below V<sub>MC</sub>, bank approximately 5° into the operating engine and use rudder to maintain straight flight; the trapezoid will be displaced 1/2 to 3/4 towards the operating engine.</p><p>The POH checklists use this setting on every engine-inoperative procedure: “Establish Bank … 2° to 3° INTO OPERATING ENGINE” and “Rudder Trim … TOWARD OPERATING ENGINE TO APPROXIMATELY 1/2 TRAPEZOID ON THE SLIP INDICATOR.”</p><p>Zero sideslip aligns the fuselage with the relative wind and minimizes drag (Paragon p. 71).</p></aside>
+</section>
+
+<!-- 12 SECURING AND FEATHER -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · S2</span>POH 3.5a · Engine Securing Procedure (Feathering Procedure)</div>
+  <h2 class="b sm">Feather before the propeller drops below 950 RPM, or it will not feather</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 34%">
+      <div class="chk b">
+        <div><span>THROTTLE</span><span>CLOSE</span></div>
+        <div><span>PROPELLER</span><span>FEATHER (950 RPM Min.)</span></div>
+        <div><span>MIXTURE</span><span>CUT-OFF</span></div>
+        <div><span>COWL FLAP</span><span>CLOSE</span></div>
+        <div><span>MAG LEFT/RIGHT Switches</span><span>OFF</span></div>
+        <div><span>FUEL PUMP Switch</span><span>OFF</span></div>
+        <div><span>ALTR Switch</span><span>OFF</span></div>
+        <div><span>FUEL selector</span><span>OFF</span></div>
+        <div><span>Electrical load</span><span>REDUCE</span></div></div>
+      <div class="call poh b mini"><span class="lbl">POH 3-16 · climb penalty</span>Inoperative engine propeller windmilling (Gear and Flaps Up): <b>−200 ft/min</b>.</div>
+    </div>
+    <div class="draw-box" style="flex:0 0 26%">
+      <svg class="dw" viewBox="0 0 420 620">
+        <line x1="20" y1="300" x2="400" y2="300" class="ghost"/>
+        <text class="lbl" x="20" y="40">relative wind →</text>
+        <g transform="translate(210 300)"><g><animateTransform attributeName="transform" type="rotate" values="-15;-15;-90;-90;-15" keyTimes="0;.2;.55;.85;1" dur="6s" repeatCount="indefinite"/>
+          <path d="M-150 0C-110-22 60-26 150-4C60 10-110 12-150 0z" fill="#f7f4ec"/></g></g>
+        <text class="lbl" x="20" y="520" style="fill:#2ad8f0">low pitch: oil pressure</text>
+        <text class="lbl" x="20" y="555" style="fill:#3fe08f">feather: nitrogen + spring</text>
+        <text class="lbl" x="20" y="590" style="fill:#9aa7bd">blade section, illustrative</text>
+      </svg>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/afh-13-3.webp" alt="FAA graph of change in parasite drag versus propeller blade angle: a windmilling propeller near flat blade angle makes very high drag, falling to a minimum at the feathered position near 90 degrees"></div>
+      <figcaption><b>Figure 13-3.</b> Propeller drag contribution. AFH p. 13-5</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 pp. 3-7, 3-8, 3-16, §7.5 pp. 7-3, 7-4 · AFH FAA-H-8083-3C pp. 13-3, 13-5, 13-6 · animated blade section by Savary Lesson Plans</div>
+  <aside class="notes"><p>POH 3-8: move the throttle of the inoperative engine towards IDLE; if no changes are noted, identification is confirmed. Move the propeller control to FEATHER (fully aft) before the propeller speed drops below 950 RPM, otherwise the propeller will not feather. OEI performance decreases significantly if the propeller is not feathered.</p><p>POH 7-3, 7-4: oil pressure drives the Hartzell propeller toward high RPM (unfeather); nitrogen pressure and a large spring drive it toward low RPM and feather. A centrifugal feathering lock makes feathering impossible below 950 RPM.</p><p>AFH 13-3: a propeller windmilling at high speed in the low range of blade angles can produce parasite drag as great as the parasite drag of the entire airframe. AFH 13-6: completely securing a failed engine may not be necessary or even desirable depending on the failure mode, altitude and time available; the pilot might manipulate the wrong switch under pressure.</p></aside>
+</section>
+
+<!-- 13 EIS + PROP OVERSPEED -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · K4</span>POH 3.5e · abnormal engine indications · 3.5p propeller overspeed</div>
+  <h2 class="b sm">Abnormal engine indications: each has a POH checklist for the affected engine</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 56%">
+      <table class="t tc b">
+        <tr><th>Indication</th><th>POH action (affected engine)</th></tr>
+        <tr><td class="k">Low oil pressure (red &lt; 25 PSI)</td><td>THROTTLE MINIMUM REQUIRED · PROPELLER DECREASE · with high oil temp: secure the engine, land as soon as possible; normal oil temp: land as soon as practical</td></tr>
+        <tr><td class="k">High oil temp (&gt; 245 °F) or CHT (&gt; 500 °F)</td><td>COWL FLAPS OPEN · MIXTURE ENRICHEN · Power REDUCE · Airspeed INCREASE (if altitude permits)</td></tr>
+        <tr><td class="k">Loss of fuel flow</td><td>FUEL PUMP ON; no immediate recovery: pump off, possible leak</td></tr>
+        <tr><td class="k">Fuel qty (tank ≤ 5 gal warning)</td><td>One tank low: XFEED, land as soon as practical · both low: selectors ON, land as soon as possible</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="chk b"><div class="tt">POH 3.5p · Propeller Overspeed</div>
+        <div><span>THROTTLE (Affected Engine)</span><span>RETARD</span></div>
+        <div><span>PROPELLER (Affected Engine)</span><span>DECREASE (do not feather)</span></div>
+        <div><span>OIL PSI (Affected Engine)</span><span>CHECK</span></div>
+        <div><span>Airspeed</span><span>REDUCE</span></div>
+        <div><span>THROTTLE (Affected Engine)</span><span>AS REQUIRED to remain below 2700 rpm</span></div>
+        <span class="nt">“Propeller overspeed is usually caused by a malfunction in the propeller governor which allows the blades to rotate to full low pitch.”</span></div>
+      <div class="call poh b mini"><span class="lbl">POH 3.5c · air start (unfeathering accumulator)</span>The school Seminoles have the unfeathering system. POH note: “With the propeller unfeathering system installed, the propeller will usually windmill automatically when the propeller control is moved forward.” Starter assist is required if it is not rotating within 5–7 seconds.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 pp. 3-4, 3-5 (limits), 3-19, 3-20, 3-22 to 3-24, 3-50 · Paragon PA-44 Pilot Training Supplement Rev 4.0 p. 20 (propeller overspeed)</div>
+  <aside class="notes"><p>The table condenses the POH boxed checklists; read them in the POH. Oil pressure amplified text (3-22): a partial loss usually indicates a malfunction in the oil pressure regulating system; a complete loss may signify oil exhaustion: complete the Engine Securing Procedure. If oil is depleted the engine seizes, and if feathering is not initiated above 950 RPM the propeller will not feather.</p><p>POH 3-23: abnormally high oil temperature may be caused by low oil level; monitor oil pressure. Excessive CHT may parallel excessive oil temperature; if the problem persists, land as soon as practical.</p><p>Fuel quantity (3-24): Master Warning at 5 gal or less in a tank or 10 gal total; Master Caution at 10 gal in a tank or 20 gal total.</p><p>Paragon p. 20: should propeller overspeed occur, retard the throttle, move the propeller control to full DECREASE RPM and then set it if any control is available, reduce airspeed using the throttle and maintain a maximum of 2,700 RPM.</p><p>POH 3.5c Unfeathering Procedure / Unfeathering Accumulator Functioning (p. 3-19), inoperative engine: FUEL Selector ON; MAG LEFT/RIGHT Switches ON; FUEL PUMP ON; THROTTLE OPEN 1/4 inch; PROPELLER FULL INCREASE; MIXTURE ADVANCE (after propeller rotation); THROTTLE reduce power until engine is warm; ALTR ON (after restart); FUEL PUMP as required (after restart). POH note: when propeller unfeathering occurs, it may be necessary to retard the prop control slightly so as to not overspeed the prop. If restart is not successful: MIXTURE (inoperative engine) CUT-OFF and proceed to the Engine Securing Procedure (3.5a). If the propeller is stationary 5–7 seconds after the propeller control is moved forward, use the Starter Assisted procedure (p. 3-20): propeller INCREASE (to cruise setting), mixture FULL RICH, ENG START engage until the prop windmills (engage it as soon as possible after advancing the mixture to minimize flooding).</p><p>AFH 13-6: as the engine starts after unfeathering, reduce propeller RPM immediately until the engine has had several minutes to warm up, and monitor cylinder head and oil temperatures.</p></aside>
+</section>
+
+<!-- 14 SECTION -->
+<section class="section" data-tr="zoom" data-part="aero">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K2a · K2b · K2c · K2d</div>
+  <h2 class="b" style="font-size:100px">Electrical system<br>and instruments</h2>
+</section>
+
+<!-- 15 ELECTRICAL + SINGLE ALTR -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2a</span>Seminole electrical system · POH 3.5j single alternator failure</div>
+  <h2 class="b sm">Two alternators share the load: lose one and keep the other under 65 amps</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 640">
+        <g class="b" data-d=".1"><rect x="20" y="30" width="230" height="110" rx="10" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="135" y="78" text-anchor="middle">L ALTR</text><text class="lbl" x="135" y="116" text-anchor="middle">28 V · 65 A</text></g>
+        <g class="b" data-d=".2"><rect x="610" y="30" width="230" height="110" rx="10" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="725" y="78" text-anchor="middle">R ALTR</text><text class="lbl" x="725" y="116" text-anchor="middle">28 V · 65 A</text></g>
+        <g class="b" data-d=".4"><rect x="290" y="200" width="280" height="80" rx="10" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl-lg" x="430" y="252" text-anchor="middle">Tie bus</text></g>
+        <g class="b" data-d=".6"><rect x="20" y="360" width="250" height="110" rx="10" fill="#0b1424" stroke="#ffb21f" stroke-width="3"/><text class="lbl-lg" x="145" y="408" text-anchor="middle">Battery</text><text class="lbl" x="145" y="446" text-anchor="middle">24 V · 13.6 Ah</text></g>
+        <g class="b" data-d=".7"><rect x="310" y="360" width="240" height="110" rx="10" fill="#0b1424" stroke="#f7f4ec" stroke-width="3"/><text class="lbl-lg" x="430" y="408" text-anchor="middle">Main buses</text><text class="lbl" x="430" y="446" text-anchor="middle">split bus</text></g>
+        <g class="b" data-d=".8"><rect x="590" y="360" width="250" height="110" rx="10" fill="#0b1424" stroke="#ff4fd8" stroke-width="3"/><text class="lbl-lg" x="715" y="408" text-anchor="middle">Emerg. battery</text><text class="lbl" x="715" y="446" text-anchor="middle">30 min</text></g>
+        <path class="draw" data-d="1" d="M135 140V240H290" stroke="#3fe08f" stroke-width="6" fill="none" marker-end="url(#arw-gr)"/>
+        <path class="draw" data-d="1.1" d="M725 140V240H570" stroke="#3fe08f" stroke-width="6" fill="none" marker-end="url(#arw-gr)"/>
+        <path class="draw" data-d="1.3" d="M430 280V360" stroke="#3fe08f" stroke-width="6" fill="none" marker-end="url(#arw-gr)"/>
+        <path class="draw" data-d="1.5" d="M270 415H310" stroke="#ffb21f" stroke-width="6" fill="none"/>
+        <g class="step"><g stroke="#ff4d5e" stroke-width="10"><line x1="35" y1="40" x2="235" y2="130"/><line x1="235" y1="40" x2="35" y2="130"/></g>
+          <rect x="20" y="520" width="820" height="90" rx="10" fill="rgba(255,178,31,.12)" stroke="#ffb21f" stroke-width="2"/>
+          <text class="lbl-lg" x="430" y="575" text-anchor="middle" style="fill:#ffb21f">L ALTR FAIL → R ALTR carries all: keep it &lt; 65 A</text></g>
+      </svg>
+    </div>
+    <div class="chk b" style="flex:1;align-self:flex-start">
+      <div class="tt">Single Alternator Failure</div>
+      <div><span>Verify Failure</span><span>CHECK ALTR AMPS Indication</span></div>
+      <div><span>Electrical Load</span><span>REDUCE less than 65 AMPS</span></div>
+      <div><span></span><span>(60 AMPS if on ground)</span></div>
+      <div><span>Failed ALTR Switch</span><span>OFF</span></div>
+      <div><span>Failed Alternator Field Circuit Breaker</span><span>RESET</span></div>
+      <span class="nt">L ALTR FIELD Circuit Breaker (Row 2, Col. 15) · R ALTR FIELD Circuit Breaker (Row 2, Col. 16)</span>
+      <div><span>Failed ALTR Switch</span><span>ON</span></div>
+      <i class="h">If alternator still failed:</i>
+      <div><span>Failed ALTR Switch</span><span>OFF</span></div>
+      <div><span>ALTR AMPS Indication</span><span>MONITOR</span></div>
+      <div><span></span><span>(MAINTAIN less than 65 AMPS)</span></div>
+      <div><span></span><span>(60 AMPS if on ground)</span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.5j p. 3-28, §7.19 pp. 7-59, 7-63 · AFH FAA-H-8083-3C p. 13-9 · bus layout simplified from POH Figure 7-25 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Press → to show the failure overlay.</p><p>POH 7-59: the electrical system is a negative-ground, dual-fed, split-bus system. Each alternator has a control unit with a voltage regulator and an overvoltage relay that takes the alternator off line above 32 volts, which activates the ALTR FAIL warning.</p><p>AFH 13-9: alternator paralleling circuitry shares the load equally; after a failure the inoperative unit is isolated and the system powered from the remaining one, and the pilot may need to shed load.</p><p>Multi-engine link: the Engine Securing Procedure turns the ALTR switch of the dead engine OFF, so every engine failure is also a single-alternator condition. That is why the POH OEI checklist ends with “Electrical Load … DECREASE TO MIN. REQUIRED.”</p><p>POH 3-28 note: reset a tripped breaker only if the system is essential for safety of flight; wait at least one minute and verify there is no smoke or burning smell; if it opens a second time, leave it out. Do not reset any nonessential circuit breakers in flight.</p></aside>
+</section>
+
+<!-- 16 DUAL ALTR -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2a · S2</span>POH 3.5j · Dual Alternator Failure</div>
+  <h2 class="b sm">Both alternators gone: about 30 minutes of power, if you shed load within 3</h2>
+  <div class="row">
+    <div class="chk b" style="flex:0 0 50%;font-size:19px">
+      <div><span>Verify Failure</span><span>CHECK ALTR AMPS Indication</span></div>
+      <i class="h">Attempt to reset alternators:</i>
+      <div><span>Failed ALTR Switches</span><span>OFF</span></div>
+      <div><span>Failed Alternators Field Circuit Breaker</span><span>RESET if tripped</span></div>
+      <div><span>Failed ALTR Switches</span><span>ON</span></div>
+      <i class="h">If only one alternator resets:</i>
+      <div><span>Operating ALTR Switch · Failed ALTR Switch</span><span>ON · OFF</span></div>
+      <div><span>Electrical Load</span><span>MAINTAIN LESS than 65 AMPS</span></div>
+      <i class="h">If neither alternator resets:</i>
+      <div><span>Both Alternator Switches</span><span>OFF</span></div>
+      <div><span>Electrical Load</span><span>SHED in less than 3 minutes</span></div>
+      <div><span>NON ESS BUS Circuit Breaker (Row 1, Col. 1)</span><span>PULL</span></div>
+      <div><span>LIGHTING BUS Circuit Breaker (Row 1, Col. 2)</span><span>PULL</span></div>
+      <div><span>AVIONICS BUS Circuit Breaker (Row 1, Col. 3)</span><span>PULL</span></div>
+      <div><span>AVION MASTER Switch</span><span>OFF</span></div>
+      <div><span>EMERG BATT</span><span>VERIFY ARM</span></div>
+    </div>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v am"><span class="count" data-to="30">0</span><small>min</small></div><div class="k">Approx. power remaining</div></div>
+        <div class="stat b"><div class="v rd">&lt;<span class="count" data-to="3">0</span><small>min</small></div><div class="k">To shed the load</div></div>
+      </div>
+      <table class="t tc b">
+        <tr><th>To ensure 30 minutes of battery life</th><th>Max</th></tr>
+        <tr><td class="k">BATT AMPS</td><td class="n">−20 AMPS</td></tr>
+        <tr><td class="k">PITOT HEAT</td><td class="n">15 min</td></tr>
+        <tr><td class="k">Com Radio</td><td class="n">3 min</td></tr>
+      </table>
+      <div class="draw-box" style="flex:0 0 110px">
+        <svg class="dw" viewBox="0 0 900 120">
+          <rect x="10" y="20" width="820" height="80" rx="12" fill="#0b1424" stroke="#ffb21f" stroke-width="4"/><rect x="830" y="45" width="26" height="30" fill="#ffb21f"/>
+          <rect x="20" y="30" width="800" height="60" rx="7" fill="#3fe08f"><animate attributeName="width" values="800;800;40;40" keyTimes="0;.15;.85;1" dur="8s" repeatCount="indefinite"/><animate attributeName="fill" values="#3fe08f;#3fe08f;#ffb21f;#ff4d5e" keyTimes="0;.3;.7;1" dur="8s" repeatCount="indefinite"/></rect>
+                  </svg>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.5j pp. 3-29, 3-30 · AFH FAA-H-8083-3C pp. 18-13, 18-14 · animated battery by Savary Lesson Plans (illustrative, not to time scale)</div>
+  <aside class="notes"><p>The POH caution on this checklist: approximately 30 minutes of electrical power remains after a dual alternator failure; to ensure 30 minutes, complete the load shedding within 3 minutes. Two POH lines are combined on the slide (operating switch ON, failed switch OFF); the POH also lists the L and R ALTR FIELD breakers (Row 2, Col. 15 and 16), “(60 AMPS on ground)” and “Ammeter … MONITOR.”</p><p>POH 3-30: if neither alternator resets, the main battery becomes the primary source. As it depletes, the emergency battery should activate automatically (about 20 volts), shown by EMERG BATT ON and the VOLT display changing to E VOLTS. If it does not, turn the BATT MASTR, ALTR 1 and ALTR 2 switches OFF to force the emergency battery to power the essential bus.</p><p>AFH 18-14: if a complete loss is expected, shed all but the most necessary equipment, notify ATC immediately and request vectors to the nearest suitable airport; with electrically operated gear, plan the arrival well ahead and anticipate a manual gear extension.</p></aside>
+</section>
+
+<!-- 17 COMPLETE ELECTRICAL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2a · K2d</span>POH 3.5j · Complete Electrical Failure</div>
+  <h2 class="b sm">On the emergency battery: PFD, engine gauges, COM1, NAV1, standby, and gear by hand</h2>
+  <div class="row">
+    <div class="chk b" style="flex:0 0 50%">
+      <div class="tt">Indication: Single Chime, EMERG BATT ON</div>
+      <div><span>EMERG BATT Switch</span><span>Verify ARM</span></div>
+      <div><span>Standby Flight Instrument</span><span>Verify OPERATIONAL</span></div>
+      <div><span>Aircraft Control</span><span>Use PFD and Standby Instrument</span></div>
+      <div><span>BATT MASTR Switch</span><span>OFF</span></div>
+      <div><span>ALTR LEFT/RIGHT Switches</span><span>OFF</span></div>
+      <i class="h">Prior to landing:</i>
+      <div><span>Landing Light</span><span>INOPERATIVE</span></div>
+      <div><span>GEAR</span><span>Use Manual Extension of Landing Gear procedure</span></div>
+      <i class="h">Approximately 30 minutes of electrical power is available. Land as soon as possible.</i>
+    </div>
+    <div class="col">
+      <div class="card b sm"><h3 class="gr">Operates on the emergency bus</h3><p>Primary Flight Display (reversionary mode) · Engine Instruments · COM1 · NAV1 · Standby Instrument · Audio Panel · Avionics Lighting/Dimming</p></div>
+      <div class="call warn b mini"><span class="lbl">POH 3-32 · Emergency Battery Voltage (red E VOLTS)</span>“Complete electrical failure is imminent.” Land as soon as possible.</div>
+      <div class="call faa b mini"><span class="lbl">AFH 18-13</span>Electrically powered landing gear and flaps do not function properly on a partially depleted battery; selecting those motors may cause an immediate total loss of electrical power.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.5j pp. 3-31, 3-32, §7.9 p. 7-45 (standby instrument), §7.19 p. 7-59 · Paragon PA-44 Pilot Training Supplement Rev 4.0 p. 43 · AFH FAA-H-8083-3C p. 18-13</div>
+  <aside class="notes"><p>POH cautions: the emergency battery is designed to power all items on the emergency bus for a minimum of 30 minutes; cooling air for the PFD is lost on the emergency bus (PFD FAN FAIL advisory). E VOLTS must be at least 23.3 volts before flight (POH 7-60, Paragon p. 43).</p><p>Standby instrument (POH 7-45): it runs on the essential bus until the primary battery is depleted, then on the emergency battery for 30 minutes. The school standby is the Garmin G5: if the alternators, primary and emergency batteries all fail, it reverts to its internal battery for approximately four hours of additional operation and displays a battery status indicator showing endurance in hours and minutes.</p><p>The Seminole gear pump is electric (POH 7-46), so with no electrical power the gear comes down only by the emergency extension knob.</p></aside>
+</section>
+
+<!-- 18 VACUUM / AHRS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2b · K2d</span>Vacuum/pressure and associated flight instruments · POH 3.5k AHRS failure</div>
+  <h2 class="b sm">The G1000 Seminole has no vacuum pump: attitude and heading come from the AHRS</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/phak-8-20.webp" alt="FAA illustration of a typical vacuum system: engine-driven vacuum pump, relief valve, air filter, suction gauge, attitude indicator and heading indicator connected by tubing"></div>
+      <figcaption><b>Figure 8-20.</b> Typical vacuum system. PHAK p. 8-17</figcaption></figure>
+    <div class="col">
+      <div class="card b sm"><h3 class="am">In a vacuum airplane</h3><p>Suction usually 4.5–5.5 "Hg. Below the normal range the gyros slow down and the gyroscopic instruments may become unstable and inaccurate.</p></div>
+      <div class="chk b"><div class="tt">AHRS Total Failure · In Flight</div>
+        <div><span>Standby Instrument</span><span>VERIFY NO FAILURE INDICATIONS</span></div>
+        <div><span>Attitude and Heading</span><span>Use Standby Instrument</span></div>
+        <div><span>Course</span><span>Set using CRS knob on PFD</span></div>
+        <div><span>System Messages (Messages Softkey)</span><span>CONSIDER</span></div>
+        <div><span>AHRS Circuit Breaker (Row 2, Col. 8)</span><span>RESET</span></div>
+        <i class="h">If AHRS data still invalid: Exit and avoid flight in IMC</i></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 8-16, 8-17, 8-22 · Seminole POH VB-2636 §3.5k p. 3-35 (no vacuum system in POH Section 7) · Paragon PA-44 Pilot Training Supplement Rev 4.0 p. 24</div>
+  <aside class="notes"><p>The examiner may still ask about vacuum failures because the ACS element names them. Teach the generic system from the PHAK, then show what replaces it in this airplane: the G1000 Attitude and Heading Reference System (AHRS) and Air Data Computer (ADC) (Paragon p. 24), backed up by the independent standby instrument.</p><p>AHRS failure indication (POH 3-35): sky/ground presentation removed, course pointer straight up, red X's on all attitude and heading indicators. The course pointer points up at all times but the CDI still works in GPS/OBS and VOR/LOC. The autopilot (including ESP and USP) is inoperative while the AHRS is inoperative. For partial AHRS failures a red X appears over the affected indication only. On the ground: if AHRS data is still invalid after the reset, IFR operations are not authorized.</p><p>AFH 5-3 lists a vacuum pump failure at night in IMC as a classic task-saturation trap; the glass-cockpit equivalent is an AHRS failure flown on the standby instrument.</p></aside>
+</section>
+
+<!-- 19 PITOT-STATIC -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2c</span>Pitot-static system malfunction · POH 7.21 · 3.5k pitot heat</div>
+  <h2 class="b sm">One pitot head under the left wing feeds both the air data computer and the standby</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/afh-18-10.webp" alt="FAA table: pitot blocked makes airspeed increase with altitude gain; both static sources blocked makes airspeed decrease with altitude gain while altimeter and VSI stop changing; all blocked freezes all three"></div>
+      <figcaption><b>Figure 18-10.</b> Effects of blocked pitot-static sources. AFH p. 18-15</figcaption></figure>
+    <div class="col">
+      <div class="call poh b mini"><span class="lbl">POH 7.21 · alternate static</span>“The storm window and cabin vents must be closed and the cabin heater and defroster must be on during alternate static source operation. Altimeter error with alternate static pressure, is less than 50 feet unless otherwise placarded.”</div>
+      <div class="chk b"><div class="tt">Master Caution, Double Chime, PITOT HEAT FAIL</div>
+        <div><span>PITOT HEAT Switch</span><span>OFF</span></div>
+        <div><span>PITOT HEAT Circuit Breaker (Row 2, Col. 2)</span><span>RESET</span></div>
+        <div><span>PITOT HEAT Switch</span><span>ON</span></div>
+        <i class="h">If Pitot Heat still inoperative: Exit and Avoid Instrument Meteorological Conditions.</i></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §7.21 p. 7-67, §3.5k p. 3-47 · AFH FAA-H-8083-3C pp. 18-14, 18-15 (Figure 18-10)</div>
+  <aside class="notes"><p>POH 7-67: static and total pressure are sensed by a single pitot head on the bottom of the left wing, with independent lines to the Garmin air data computer and to the standby instrument. The alternate static valve is below the left side of the instrument panel. A partially or completely blocked pitot head gives erratic or zero readings. Check the pitot cover is removed during preflight; ground operation of pitot heat is limited to 3 minutes.</p><p>AFH 18-15: many light aircraft with glass displays share the same pitot-static inputs for the backup instruments, so both can fail together. In the Seminole, comparing the PFD with the standby will not catch a blocked pitot head: both are fed by it. Use pitch and power for known performance.</p><p>The POH pitot heat checklist ends “Exit and Avoid Instrument Meteorological Conditions.” The airplane is approved for non-icing operations only (POH 2-6).</p></aside>
+</section>
+
+<!-- 20 STATIC BLOCKAGE + ADC -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2c · K2d</span>Partial static blockage · POH 3.5k ADC failure</div>
+  <h2 class="b sm">A partly blocked static source shows too high, too fast, too slow a descent</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 600">
+        <rect x="0" y="540" width="860" height="60" class="ground"/>
+        <path id="dsc" class="path draw" data-dur="3" d="M30 80H190L760 470H850"/>
+        <path class="draw" data-d="1.4" data-dur="3" d="M190 80C390 110 590 220 760 320H850" stroke="#ffb21f" stroke-width="5" stroke-dasharray="14 10" fill="none" data-keepdash/>
+        <use href="#tw-side" class="fly acft" data-path="#dsc" data-dur="6" data-scale="1.7" data-side data-loop/>
+        <text class="lbl b" data-d="1" x="160" y="260" style="fill:#ff4fd8">actual flight path</text>
+        <text class="lbl b" data-d="2.2" x="500" y="150" style="fill:#ffb21f">what the altimeter shows</text>
+        <g class="b" data-d="3"><rect x="20" y="380" width="470" height="130" rx="10" fill="#0b1424" stroke="#ffb21f" stroke-width="2"/>
+          <text class="lbl" x="40" y="415">Altimeter: higher than actual</text><text class="lbl" x="40" y="450">Airspeed: faster than actual</text><text class="lbl" x="40" y="485">VSI: less descent than actual</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b mini"><span class="lbl">AFH 18-14 / 18-15</span>Partial static blockage is insidious: instruments may operate normally in takeoff, climb and cruise, with no indication until a descent. Confirm by opening the alternate static source while climbing or descending; if the indications move significantly, use the alternate source for the rest of the flight.</div>
+      <div class="chk b"><div class="tt">ADC Total Failure · In Flight</div>
+        <div><span>Standby Instrument</span><span>VERIFY AIR DATA INDICATIONS</span></div>
+        <div><span>Airspeed, Altitude and Vertical Speed</span><span>USE Standby Instrument</span></div>
+        <div><span>System Messages (Messages Softkey)</span><span>CONSIDER</span></div>
+        <div><span>ADC Circuit Breaker (Row 2, Col. 7)</span><span>RESET</span></div>
+        <i class="h">If ADC data still invalid: Exit and avoid flight in IMC.</i></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 18-14, 18-15 · Seminole POH VB-2636 §3.5k p. 3-36 · drawing by Savary Lesson Plans (path shapes illustrative)</div>
+  <aside class="notes"><p>AFH 18-15: if the pilot levels off and then climbs, the altitude indication may still lag, the VSI shows less climb than actual, and indicated airspeed may begin to decrease at an alarming rate; the least pitch-up may show airspeed dangerously near stall speed.</p><p>ADC failure indication (POH 3-36): red or yellow X's on all air data indications. During an ADC failure the Traffic Advisory System and the GFC 700 autopilot (including ESP and USP) are inoperative. On the ground: if ADC data is still invalid after the reset, IFR operations are not authorized.</p></aside>
+</section>
+
+<!-- 21 PFD / MFD -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2d</span>Electronic flight deck display malfunction · POH 3.5k PFD and MFD failure</div>
+  <h2 class="b sm">One screen goes blank: push DISPLAY BACKUP and fly the other one</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 620">
+        <rect x="20" y="40" width="390" height="300" rx="14" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <rect x="450" y="40" width="390" height="300" rx="14" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <text class="lbl" x="40" y="30">PFD</text><text class="lbl" x="470" y="30">MFD</text>
+        <rect x="45" y="65" width="340" height="125" fill="#2b74c9"/><rect x="45" y="190" width="340" height="125" fill="#7a4a1f"/><line x1="45" y1="190" x2="385" y2="190" stroke="#fff" stroke-width="3"/>
+        <rect x="475" y="65" width="340" height="250" fill="#10283a"/><path d="M500 280L560 220 620 250 700 150 790 190" stroke="#3fe08f" stroke-width="4" fill="none"/>
+        <g class="b" data-d="1"><rect x="40" y="60" width="350" height="260" fill="#000"/><text class="lbl-lg" x="215" y="200" text-anchor="middle" style="fill:#555">blank</text></g>
+        <g class="b" data-d="2.2"><rect x="475" y="65" width="340" height="250" fill="#0b1424"/>
+          <rect x="545" y="70" width="265" height="120" fill="#2b74c9"/><rect x="545" y="190" width="265" height="120" fill="#7a4a1f"/><line x1="545" y1="190" x2="810" y2="190" stroke="#fff" stroke-width="3"/>
+          <g fill="#3fe08f"><rect x="485" y="80" width="12" height="70"/><rect x="505" y="100" width="12" height="50"/><rect x="485" y="170" width="40" height="8"/><rect x="485" y="190" width="40" height="8"/></g>
+          <text class="lbl" x="560" y="300" style="fill:#fff">reversionary</text></g>
+        <g class="b" data-d="1.6"><rect x="300" y="380" width="260" height="70" rx="10" fill="#ff4d5e"/><text class="lbl-lg" x="430" y="426" text-anchor="middle" style="fill:#fff">DISPLAY BACKUP</text></g>
+        <text class="lbl b" data-d="2.6" x="20" y="510">Reversionary: flight instruments + engine and</text>
+        <text class="lbl b" data-d="2.6" x="20" y="545">systems information on one screen</text>
+        <text class="lbl b" data-d="2.9" x="20" y="590" style="fill:#ff4fd8">Standby instrument: always the cross-check</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="chk b"><div class="tt">PFD Failure · PFD display goes blank</div>
+        <div><span>Standby Instrument</span><span>Verify OPERATIONAL</span></div>
+        <div><span>Aircraft Control</span><span>Use standby instrument</span></div>
+        <div><span>DISPLAY BACKUP (red button on audio panel)</span><span>PUSH</span></div>
+        <div><span></span><span>(button extended)</span></div>
+        <div><span>Aircraft Control</span><span>Use MFD and Standby Instrument</span></div>
+        <i class="h">Exit and avoid IMC as soon as practical.</i></div>
+      <div class="chk b"><div class="tt">MFD Failure · MFD display goes blank</div>
+        <div><span>DISPLAY BACKUP (red button on audio panel)</span><span>PUSH</span></div>
+        <div><span></span><span>(button extended)</span></div>
+        <i class="h">Exit and avoid IMC as soon as practical.</i></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.5k pp. 3-32 to 3-34, §7.9 p. 7-45 · AFH FAA-H-8083-3C pp. 18-15, 18-16 · drawing by Savary Lesson Plans (screens schematic)</div>
+  <aside class="notes"><p>PFD failure (POH 3-33): the MFD stays in normal mode until DISPLAY BACKUP is pushed. Equipment that depends on the PFD includes COM1 (121.5 MHz still available), NAV1, NAV1 DME, GPS1, Traffic and the GFC 700 autopilot: hand-fly and use COM2 and NAV2. The POH marks these notes as applicable to certain serial numbers only: see the POH for the serial-number applicability.</p><p>MFD failure (POH 3-34): the PFD should revert automatically; pushing DISPLAY BACKUP ensures it. “Without automatic or manual reversion of the PFD, engine indications would not be available.” An engaged autopilot stays engaged in its current modes, cannot change modes and, if disengaged, cannot be re-engaged. COM2, NAV2, DME, GPS2, ADF and ESP depend on the MFD.</p><p>In either case the pilot must compare attitude, heading, airspeed and altitude between the remaining display and the standby instrument.</p><p>AFH 18-15, 18-16: electronic failure indications are not standardized; obtain equipment-specific information for both the aircraft and the avionics.</p></aside>
+</section>
+
+<!-- 22 OTHER AVIONICS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2d · K4</span>POH 3.5k · engine displays, CAS, COM, GPS</div>
+  <h2 class="b sm">When the data is missing or wrong, the POH says how to keep flying safely</h2>
+  <div class="grid g2">
+    <div class="card b sm"><h3 class="am">Erroneous or lost engine and fuel displays</h3><p>Yellow X. Set power by throttle position, engine sound and speed · monitor other indications · use known power settings from the POH tables · reset the GEA breaker (Row 2, Col. 3) if all engine parameters, VOLTS, ALTR AMPS, BATT AMPS or FUEL QTY are invalid · still unavailable: land as soon as practical.</p></div>
+    <div class="card b sm"><h3 class="am">Erroneous or lost CAS messages</h3><p>Yellow X over the CAS window: monitor engine and airframe indications, land as soon as practical. Unexpected message: treat it as if the condition exists. Expected message missing: confirm with other information.</p></div>
+    <div class="card b sm"><h3 class="cy">COM1 and COM2 failure</h3><p>AUDIO MKR breaker (Row 2, Col. 9) PULL: “removing power from the audio panel actuates a fail-safe connection between the pilot’s headset/microphone and COM1.” Exit and avoid IMC as soon as practical.</p></div>
+    <div class="card b sm"><h3 class="cy">Dual GPS failure</h3><p>Amber “DR” on the HSI and map. Use an alternate navigation source (ILS, LOC, VOR, DME, ADF). Dead reckoning grows unreliable over time and the amber CDI is removed after 20 minutes. TAWS is inoperative.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.5k pp. 3-37 to 3-40</div>
+  <aside class="notes"><p>POH 3-38: CAS messages are inhibited for many EIS parameters on the MFD, but the Master Warning and Master Caution and their chimes still activate whenever an indicated parameter enters the red or yellow band.</p><p>Dual GPS, loss of integrity (LOI) mode (POH 3-40): all GPS-derived information is removed, “NO GPS POSITION” is shown, TAWS and TAS are inoperative; crosscheck and use other navigation sources.</p><p>Loss of navigation information while the autopilot is coupled (POH 3-46): the autopilot rolls wings level into ROL mode; select a valid source; on an approach, execute the missed approach.</p></aside>
+</section>
+
+<!-- 23 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K2e · K2f · K3 · K4 · K5</div>
+  <h2 class="b" style="font-size:96px">Gear, flaps, trim,<br>fire and the door</h2>
+</section>
+
+<!-- 24 GEAR SYSTEM / UNSAFE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2e</span>Landing gear · POH 7.11 · 3.5h Landing Gear Unsafe</div>
+  <h2 class="b sm">Hydraulic gear: an electric pump raises it, gravity and springs can lower it</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 620">
+        <text class="lbl" x="20" y="34">MFD gear indications (POH 7-50)</text>
+        <defs><pattern id="xh" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="#0b1424"/><path d="M0 0V10M0 0H10" stroke="#f7f4ec" stroke-width="2"/></pattern></defs>
+        <g class="b" data-d=".3"><circle cx="150" cy="90" r="26" fill="#3fe08f"/><circle cx="95" cy="150" r="26" fill="#3fe08f"/><circle cx="205" cy="150" r="26" fill="#3fe08f"/><text class="lbl" x="270" y="130" style="fill:#3fe08f">down: solid green circle</text></g>
+        <g class="b" data-d="1"><circle cx="150" cy="240" r="24" fill="none" stroke="#f7f4ec" stroke-width="5"/><circle cx="95" cy="300" r="24" fill="none" stroke="#f7f4ec" stroke-width="5"/><circle cx="205" cy="300" r="24" fill="none" stroke="#f7f4ec" stroke-width="5"/><text class="lbl" x="270" y="280">up: hollow white circle</text></g>
+        <g class="b" data-d="1.7"><rect x="125" y="360" width="50" height="50" fill="url(#xh)" stroke="#f7f4ec" stroke-width="3"/><text class="lbl" x="270" y="394">in transit: crosshatched square</text></g>
+        <g class="b" data-d="2.4"><circle cx="150" cy="475" r="25" fill="#ff4d5e"/><text class="lbl" x="270" y="484" style="fill:#ff4d5e">unknown: solid red circle</text></g>
+        <text class="lbl b" data-d="2.8" x="20" y="560">GEAR SYS: selector and gear disagree</text>
+        <text class="lbl b" data-d="2.8" x="20" y="595">(warning on the ground, caution in flight)</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card b sm"><h3 class="cy">CHECK GEAR is triggered when</h3><p>Gear not down and locked and manifold pressure below 14 in. Hg on either engine · gear selector UP on the ground · gear not down and flaps at the second or third notch. Caution above ≈ 400 ft AGL, warning below. Only the manifold-pressure aural can be muted.</p></div>
+      <div class="chk b"><div class="tt">Indication: Master Warning, Aural Alert, CHECK GEAR</div>
+        <div><span>GEAR</span><span>DOWN</span></div>
+        <div><span>Gear Position Indications</span><span>3 GREEN</span></div></div>
+      <div class="call faa b mini"><span class="lbl">AFH 12-17 · retractable gear</span>Frequent pilot errors include neglecting to extend the gear, inadvertent retraction, failing to check gear position, misusing the emergency gear system, retracting prematurely and extending too late. Use the checklist; know the emergency extension procedure.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.5h pp. 3-26, 3-27, §7.11 pp. 7-46, 7-50, 7-51 · AFH FAA-H-8083-3C p. 12-17 · drawing by Savary Lesson Plans (symbols redrawn from the POH description)</div>
+  <aside class="notes"><p>POH 7-46: the gear is hydraulically operated by an electrically powered, reversible pump; extension or retraction normally takes six to ten seconds. Retract before 109 KIAS; the gear may be lowered at any speed up to 140 KIAS. Do not reverse the selector while the gear is in transit.</p><p>POH 7-51: AGL for the 400-ft threshold comes from GPS altitude and position compared to a terrain database. The flap-triggered aural can only be silenced by retracting the flaps or extending the gear.</p><p>The amber CHECK GEAR caution (above about 400 ft AGL) has the same checklist with “GEAR … DOWN (if desired).”</p></aside>
+</section>
+
+<!-- 25 GEAR MALFUNCTION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2e · S2</span>POH 3.5i · Landing Gear Malfunction · manual extension</div>
+  <h2 class="b sm">Gear won't come down normally: slow to 100 KIAS, selector DOWN, pull the knob</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 48%">
+      <div class="chk b" style="font-size:19px">
+        <div class="tt">Indication: GEAR SYS (Master Warning or Caution) · EIS gear display</div>
+        <i class="h">Check following before extending gear manually:</i>
+        <div><span>Circuit Breakers</span><span>CHECK</span></div>
+        <div><span>BATT MASTR Switch</span><span>ON</span></div>
+        <div><span>ALTR LEFT/RIGHT</span><span>CHECK</span></div>
+        <i class="h">Manual Extension of Landing Gear:</i>
+        <div><span>Airspeed</span><span>REDUCE (100 KIAS max.)</span></div>
+        <div><span>GEAR</span><span>DOWN</span></div>
+        <div><span>Emerg. Gear Extend Knob</span><span>Move wire guard and PULL</span></div>
+        <div><span>Gear Position Indications</span><span>3 GREEN</span></div>
+        <i class="h">Leave emergency gear extension knob out.</i></div>
+      <div class="call faa b mini"><span class="lbl">AFH 13-35 · OEI</span>If the landing gear has been lowered with an alternate means of extension, retraction may not be possible, virtually negating any climb capability.</div>
+    </div>
+    <div class="col">
+      <figure class="fig b r" style="flex:0 1 auto"><div class="im"><img src="img/afh-18-7.webp" alt="FAA illustration of a light airplane landing wings level, nose high, on one main gear and the nose gear, with the other main gear retracted"></div>
+        <figcaption><b>Figure 18-7.</b> Landing with one main gear retracted. AFH p. 18-12</figcaption></figure>
+      <div class="call faa b mini"><span class="lbl">AFH 18-12 · gear-up landing inevitable</span>Choose an airport with crash and rescue, ask for equipment standing by, consider burning off fuel. One main up: land nose-high, wings level, hold the unsupported wing off as long as possible.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.5i p. 3-27, §3.5l p. 3-48, §7.11 p. 7-52 · Paragon PA-44 Pilot Training Supplement Rev 4.0 p. 32 · AFH FAA-H-8083-3C pp. 13-35, 18-12</div>
+  <aside class="notes"><p>POH 7-52 and Paragon p. 32: the gear is held up by hydraulic pressure; pulling the emergency knob releases that pressure and gravity extends the gear. Put the selector DOWN first so the pump does not try to raise the gear. After a real malfunction, leave the knob out until the airplane is on jacks and the system is checked.</p><p>The school does not practice emergency gear extension in flight: the student learns this POH procedure as knowledge and can recite and explain each step.</p><p>Hydraulic pump failures (POH 3-48): HYDR PUMP caution (pump running over 16 seconds): pull the GEAR PUMP breaker (Row 2, Col. 12), reset it before landing, and use manual extension if it opens. Pump will not activate: return the gear to its original position, reset the breaker, reselect; if the gear stays up, manual extension; if it stays down, remain below V<sub>LE</sub> (140 KIAS).</p><p>AFH 18-12: with only the nose gear retracted, hold the nose off until almost full up-elevator, then let it settle slowly; avoid braking unless necessary.</p><p>AFH 13-35: pulling circuit breakers is not recommended for training purposes and can lead to a subsequent gear-up landing.</p></aside>
+</section>
+
+<!-- 26 FLAPS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2e</span>Flap malfunction · manual flaps · split flap</div>
+  <h2 class="b sm">No-flap landings need up to 50% more runway; a split flap rolls toward the clean wing</h2>
+  <div class="row">
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 680 600">
+        <line x1="20" y1="470" x2="660" y2="470" stroke="#1c2a44" stroke-width="2"/>
+        <g transform="translate(340 270)">
+          <g><animateTransform attributeName="transform" type="rotate" values="0;0;12;12;0;0" keyTimes="0;.15;.4;.65;.9;1" dur="6s" repeatCount="indefinite"/>
+            <use href="#tw-front" class="acft" transform="scale(5)"/>
+            <rect x="-250" y="16" width="120" height="16" fill="#3fe08f"/>
+            <text class="lbl" x="-300" y="80" style="fill:#3fe08f">flap extended</text>
+            <text class="lbl" x="110" y="80" style="fill:#ffb21f">flap stuck up</text>
+          </g>
+        </g>
+        <path class="draw" data-d=".6" d="M560 120A250 250 0 0 1 640 250" stroke="#ff4d5e" stroke-width="6" fill="none" marker-end="url(#arw)" style="color:#ff4d5e"/>
+        <text class="lbl b" data-d="1" x="500" y="100" style="fill:#ff4d5e">roll</text>
+        <text class="lbl" x="20" y="40" style="fill:#9aa7bd">viewed from behind</text>
+        <text class="lbl b" data-d="1.4" x="20" y="530">Counter: opposite aileron + opposite rudder</text>
+        <text class="lbl b" data-d="1.4" x="20" y="565">(cross-controlled)</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b" style="font-size:25px;gap:12px">
+        <li class="b">Seminole flaps are <b>manual</b>, spring-loaded up: 10°, 25°, 40°. The POH has no flap-failure checklist: use the AFH guidance.</li>
+        <li class="b">No flaps: up to <b>50%</b> more landing distance, nose-high attitude, float in the roundout; fly a wider, longer pattern.</li>
+        <li class="b">Split flap: almost full aileron may be needed; no crosswind from the side of the deployed flap; approach faster than normal and fly it onto the runway.</li>
+      </ul>
+      <table class="t tc b">
+        <tr><th>POH 3-16 · OEI climb penalties</th><th>ft/min</th></tr>
+        <tr><td class="k">Landing gear extended / flaps up</td><td class="n">−250</td></tr>
+        <tr><td class="k">Flaps extended 25° / gear down</td><td class="n">−490</td></tr>
+        <tr><td class="k">Flaps extended fully / gear down</td><td class="n">−525</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 18-10, 18-11 · Seminole POH VB-2636 p. 3-16, §7.15 pp. 7-54, 7-55 · drawing by Savary Lesson Plans (roll angle illustrative)</div>
+  <aside class="notes"><p>Multi-engine link: a gear or flap that will not retract is a drag problem if an engine fails. The POH penalties show why a gear-down, flaps-extended twin may not climb on one engine, and why the POH warning says the propeller must be feathered and the gear and flaps retracted for continued OEI flight (POH 3-15).</p><p>AFH 18-11: with flaps up and power reduced the airplane is slightly less stable in pitch and roll; a nose-high final can hide the runway and feel close to a stall. Do not force it on fast, do not flare excessively (tail strike).</p><p>AFH 18-11, split flap: the yaw from the extended flap's drag needs substantial opposite rudder, so the airplane is cross-controlled; do not risk an asymmetric stall by flaring excessively; touch down with a safe margin above flaps-up stall speed.</p><p>POH 7-55: the right flap locks in the fully retracted position to serve as a step and supports a load only when fully up.</p></aside>
+</section>
+
+<!-- 27 TRIM / AUTOPILOT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2f</span>Inoperative trim · POH 3.5k electric trim and autopilot</div>
+  <h2 class="b sm">Trim runaway: hold the wheel, disconnect, pull the breaker, trim by hand</h2>
+  <div class="row">
+    <div class="col">
+      <div class="chk b"><div class="tt">Electric Pitch Trim Runaway</div>
+        <div><span>Control Wheel</span><span>GRASP FIRMLY</span></div>
+        <div><span>Attitude Indicators</span><span>CROSSCHECK</span></div>
+        <div><span>A/P DISC Switch</span><span>DEPRESS and HOLD</span></div>
+        <div><span>PITCH TRIM Circuit Breaker (Row 3, Col. 1)</span><span>PULL</span></div>
+        <div><span>Pitch Trim</span><span>RETRIM MANUALLY</span></div></div>
+      <div class="chk b"><div class="tt">Electric Pitch Trim Failure · red boxed PTRM</div>
+        <div><span>Autopilot</span><span>DISCONNECT</span></div>
+        <span class="nt">Expect residual control forces on disconnect.</span></div>
+    </div>
+    <div class="col w45">
+      <div class="call warn b mini"><span class="lbl">POH 3-44 · caution</span>“Do not attempt to overpower the autopilot in the event of a mistrim. The autopilot servos will oppose pilot input and will trim opposite the direction of pilot input (pitch axis only). This could lead to a significant out-of-trim condition.”</div>
+      <div class="call poh b mini"><span class="lbl">POH 7.15 · trim in the Seminole</span>The stabilator's anti-servo tab “also acts as a longitudinal trim tab”; the rudder has a combination rudder trim and anti-servo tab. Both trim controls are on the console between the front seats.</div>
+      <div class="call tip b mini"><span class="lbl">AMEL · rudder trim</span>Every POH engine-inoperative checklist uses “Rudder Trim … TOWARD OPERATING ENGINE”; POH 3-17: “trim the rudder as needed for straight flight.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.5k pp. 3-41, 3-42, 3-44, §3.5a pp. 3-13, 3-15, §7.15 p. 7-54 · AFH FAA-H-8083-3C pp. 5-2, 18-11</div>
+  <aside class="notes"><p>Autopilot malfunction (POH 3-41): control wheel grasp firmly, attitude indicators crosscheck, A/P DISC depress and hold, retrim as necessary, AUTOPILOT breaker (Row 3, Col. 2) pull, do not re-engage. Do not press the LVL switch (if installed) if an autopilot or pitch trim malfunction is suspected.</p><p>Autopilot out-of-trim (POH 3-44): amber AIL or ELE arrows; grasp with both hands and be prepared for a sustained force in the direction of the arrow on disconnect. Autopilot overspeed (MAXSPD): reduce power. Underspeed (MINSPD, USP ACTIVE): increase power; consider flaps and gear position.</p><p>AFH 5-2: runaway trim and asymmetric flaps are mechanical factors that can directly cause an upset. AFH 18-11: trim can raise or lower a free-floating elevator within limits if the primary linkage fails.</p></aside>
+</section>
+
+<!-- 28 FIRE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag rd">K3</span>Smoke or fire · POH 3.5f engine fire · 3.5g electrical fire</div>
+  <h2 class="b sm">Engine fire: shut off fuel and feather that engine; electrical fire: power off, gear down by hand</h2>
+  <div class="row">
+    <div class="draw-box" style="flex:0 0 27%">
+      <svg class="dw" viewBox="0 0 460 620">
+        <g transform="translate(230 260)"><use href="#tw-top" class="acft" transform="scale(4.4)"/></g>
+        <g class="b" data-d=".4"><circle cx="153" cy="210" r="30" fill="rgba(255,120,40,.5)"><animate attributeName="r" values="24;38;24" dur="1.4s" repeatCount="indefinite"/></circle></g>
+        <g class="b" data-d=".8"><circle cx="230" cy="190" r="18" fill="rgba(160,170,190,.5)"><animate attributeName="r" values="14;26;14" dur="2.2s" repeatCount="indefinite"/></circle></g>
+        <text class="lbl b" data-d="1.2" x="10" y="440" style="fill:#ffb21f">engine: fuel or oil</text>
+        <text class="lbl b" data-d="1.2" x="10" y="472" style="fill:#ffb21f">on a hot surface</text>
+        <text class="lbl b" data-d="1.5" x="10" y="520" style="fill:#2ad8f0">electrical: burning</text>
+        <text class="lbl b" data-d="1.5" x="10" y="552" style="fill:#2ad8f0">insulation odor</text>
+      </svg>
+    </div>
+    <div class="chk b" style="flex:0 0 33%;align-self:flex-start"><div class="tt">Engine Fire in Flight</div>
+      <div><span>FUEL Selector (Affected Engine)</span><span>OFF</span></div>
+      <div><span>THROTTLE (Affected Engine)</span><span>CLOSE</span></div>
+      <div><span>PROPELLER (Affected Engine)</span><span>FEATHER</span></div>
+      <div><span>MIXTURE (Affected Engine)</span><span>CUT-OFF</span></div>
+      <div><span>COWL FLAP (Affected Engine)</span><span>OPEN</span></div>
+      <div><span>Affected Engine</span><span>COMPLETE Engine Securing Procedure</span></div>
+      <i class="h">If fire persists:</i>
+      <div><span>Airspeed</span><span>INCREASE in attempt to blow out fire</span></div>
+      <i class="h">Land as soon as possible.</i></div>
+    <div class="chk b" style="flex:1;align-self:flex-start"><div class="tt">Electrical Fire</div>
+      <div><span>EMERG BATT</span><span>VERIFY ARM</span></div>
+      <div><span>BATT MASTR</span><span>OFF</span></div>
+      <div><span>ALTR LEFT/RIGHT Switches</span><span>OFF</span></div>
+      <div><span>Vents</span><span>CLOSED (To avoid drafts)</span></div>
+      <div><span>CABIN HEAT</span><span>OFF</span></div>
+      <div><span>Fire</span><span>EXTINGUISH</span></div>
+      <i class="h">After fire is extinguished:</i>
+      <div><span>Vents</span><span>OPEN</span></div>
+      <div><span>Airspeed (if needed)</span><span>INCREASE</span></div>
+      <div><span>Emergency Descent (If needed)</span><span>To a safe altitude</span></div>
+      <i class="h">Land as soon as possible. Prior to landing:</i>
+      <div><span>GEAR</span><span>Manual Extension</span></div></div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.5f p. 3-25, §3.5g p. 3-26 · AFH FAA-H-8083-3C pp. 18-9, 18-10 · drawing by Savary Lesson Plans (positions schematic)</div>
+  <aside class="notes"><p>Three electrical-fire lines are shortened on the slide; the POH wording is: “Airspeed (if needed) … INCREASE to maximize ventilation airflow,” “Emergency Descent (If needed) … To a safe altitude consistent with terrain,” and “GEAR … Use Manual Extension of Landing Gear procedure,” with the warning “The landing gear must be lowered using the emergency extension procedure.”</p><p>AFH 18-9: an engine compartment fire is usually caused by fuel, oil or hydraulic fluid contacting a hot surface; thick black smoke suggests oil-fed, bright orange flames fuel-fed. For an oil-fed fire, stopping the propeller by feathering stops the engine-driven pump feeding it.</p><p>AFH 18-10, twin specific: pilots of twins may continue to the nearest airport, but a fire can seriously impair a wing and lead to structural failure, may burn under the wing out of view, and may rekindle with changes in airflow and airspeed. The airplane is expendable; the occupants are not.</p><p>AFH 18-10, electrical fire: if power is absolutely essential, master off, all switches off, master on, then switches one at a time checking for odor, smoke or sparks; this recreates the original problem, so land as soon as possible.</p><p>Engine fire during start (POH 3-25): if not started, mixture cut-off, throttle full open, continue to crank; if started, keep it running to pull the fire into the engine; if fire continues, shut down both engines, use the external extinguisher and evacuate.</p></aside>
+</section>
+
+<!-- 29 OTHER SYSTEMS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · K4</span>Any other system specific to the aircraft · heater · CO · icing · fuel</div>
+  <h2 class="b sm">The Seminole burns fuel to heat the cabin: smoke, heat or CO can come from there too</h2>
+  <div class="grid g3">
+    <div class="card b sm"><h3 class="rd">Heater overheat</h3><p>Master Warning, Triple Chime, HTR OVRHEAT: CABIN HEAT … OFF. The overheat switch shut the heater down; it is reset on the heater shroud in the nose compartment.</p></div>
+    <div class="card b sm"><h3 class="rd">CO LVL HIGH</h3><p>Press CO RST to reset. If it continues: “Shut off the heater and any other opening to the engine compartment. Open a fresh air source immediately. Don’t smoke.” Land as soon as practical.</p></div>
+    <div class="card b sm"><h3 class="cy">Icing · oxygen</h3><p>Approved for non-icing operations; flight in icing is prohibited: select alternate air, pitot heat ON, exit icing. No supplemental oxygen system in the POH.</p></div>
+    <div class="card b sm"><h3 class="am">Fuel crossfeed</h3><p>ON · OFF · XFEED for each engine. With one engine inoperative and the operating engine on XFEED, the inoperative engine's selector must be OFF. “Do not take off with a selector on XFEED.”</p></div>
+    <div class="card b sm"><h3 class="am">Starter engaged</h3><p>L/R START ENGD (over 30 seconds) in flight: THROTTLE REDUCE · ENG START breaker (Row 1, Col. 12) PULL · land as soon as possible.</p></div>
+    <div class="card b sm"><h3 class="mg">Cooling fans</h3><p>AV, PFD or MFD FAN FAIL: on the ground, do not fly until resolved; in flight, fix before the next flight. Displays may dim if too hot.</p></div>
+  </div>
+  <div class="call faa b mini" style="margin-top:18px"><span class="lbl">AFH 18-10 · cabin fire</span>Use the extinguisher first, then open the vents to purge smoke; if smoke increases with the vents open, close them at once: there may be a fire in the heating system. The Seminole's extinguisher is between the front seats (POH 7-79).</div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 pp. 2-6, 3-3, 3-47, 3-49, 3-51, 3-52, 4-19, 7-58, 7-69, 7-72, 7-79 · AFH FAA-H-8083-3C pp. 13-8, 13-9, 18-10</div>
+  <aside class="notes"><p>K4 asks about “any other system specific to the aircraft (e.g., supplemental oxygen, deicing).” For the Seminole: no oxygen system appears in the POH, and the airplane is approved for non-icing operations only (POH 2-6), with heated pitot, alternate induction air and an anti-icing fuel vent design. AFH 13-9: anti-icing or deicing equipment does not by itself mean the airplane is approved for icing.</p><p>Combustion heater (POH 7-69, 7-72; AFH 13-8): a Janitrol heater burns fuel from the left tank (about one-half gallon per hour). To prevent an overheat trip, run the fan for two minutes on the ground before switching off, and in flight leave the air intake open at least fifteen seconds after switching the heater off. CO caution 50–200 PPM, warning above 200 PPM.</p><p>Cabin fire sources (AFH 18-10): careless smoking, electrical system malfunctions, heating system malfunctions.</p></aside>
+</section>
+
+<!-- 30 DOOR -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5</span>Inadvertent door or window opening · POH 3.5o</div>
+  <h2 class="b sm">An open door is seldom the danger: the distraction is</h2>
+  <div class="row">
+    <div class="draw-box" style="flex:0 0 30%">
+      <svg class="dw" viewBox="0 0 520 620">
+        <g transform="translate(250 290)"><use href="#tw-top" class="acft" transform="scale(5)"/></g>
+        <g class="b" data-d=".5"><path d="M266 182L300 110" stroke="#ffb21f" stroke-width="8"><animate attributeName="d" values="M266 182L300 110;M266 182L318 120;M266 182L300 110" dur="1.2s" repeatCount="indefinite"/></path>
+          <text class="lbl" x="250" y="60" style="fill:#ffb21f">cabin door</text><text class="lbl" x="250" y="90" style="fill:#ffb21f">(forward right)</text></g>
+        <g class="b" data-d="1.3"><path d="M250 470H90" stroke="#3fe08f" stroke-width="5" marker-end="url(#arw-gr)"/><text class="lbl" x="30" y="525" style="fill:#3fe08f">slip away from the door</text><text class="lbl" x="30" y="555" style="fill:#3fe08f">may push it closed</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b" style="font-size:24px;gap:10px">
+        <li class="b"><b>Fly the airplane.</b> A door that opens seldom if ever compromises a light twin's ability to fly.</li>
+        <li class="b">After lift-off, don't rush: climb to pattern altitude, normal pattern, normal landing, complete the landing checklist.</li>
+        <li class="b">Don't release the seat belt or harness to reach it; close it on the ground.</li>
+      </ul>
+      <div class="call warn b mini"><span class="lbl">Window · POH placard and 7-76</span>Storm window: “DO NOT OPEN ABOVE 129 KIAS.” The pilot's left side window is the emergency exit: “The emergency exit is for ground use only. When released, the window will fall free from the fuselage.”</div>
+    </div>
+    <div class="chk b" style="flex:0 0 30%;align-self:flex-start"><div class="tt">Open Door · to close the door in flight</div>
+      <div><span>Airspeed</span><span>REDUCE to less than 82 KIAS</span></div>
+      <div><span>Cabin Vents</span><span>CLOSE</span></div>
+      <div><span>Storm Window</span><span>OPEN</span></div>
+      <div><span>Upper latch (if open)</span><span>CLOSE latch</span></div>
+      <div><span>Lower latch (if open)</span><span>PULL on armrest while closing latch</span></div>
+      <div><span>If both latches open</span><span>CLOSE lower latch then upper latch</span></div></div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.5o p. 3-50, §2.33 placards, §7.27 pp. 7-76, 7-77 · AFH FAA-H-8083-3C pp. 13-9, 18-17 · drawing by Savary Lesson Plans (positions schematic)</div>
+  <aside class="notes"><p>AFH 18-17: accidents are almost never caused by an open door; an open-door accident is caused by the pilot's distraction or failure to maintain control. Most doors do not stay wide open: they bang open and settle partly closed. A slip toward the door may open it wider; a slip away may push it closed. Rushing to land can produce steep turns at low altitude.</p><p>AFH 13-9 (multiengine): pilots should never become so preoccupied with an open door (of any kind) that they fail to fly the airplane.</p><p>POH 3-50: if both upper and lower latches are open, the door trails slightly open and airspeed is reduced slightly. Note the closing speed is below 82 KIAS, which is V<sub>SSE</sub>: do not combine an open-door attempt with a simulated engine failure.</p><p>Prevention (POH 7-76): the cabin door is double latched; hold it closed with the armrest, move the lower latch to LATCHED, then engage the upper latch. Both latches must be secure before flight. The Seminole also has a cargo door on the aft right side (POH 7-1).</p></aside>
+</section>
+
+<!-- 31 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">05</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Risks · skills</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 32 STARTLE & UAS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">R3 · R4 · AI R1 · AI R4</span>Startle response · undesired aircraft state</div>
+  <h2 class="b sm">A malfunction can cause an upset by taking your attention off the flying</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="0,0;27,0;0,0;-12,0;0,0;0,50;0,0" data-caps="WINGS LEVEL|UPSET · PITCH > 25° UP|RECOVER|UPSET · PITCH > 10° DOWN|RECOVER|UPSET · BANK > 45°|FLY THE AIRPLANE" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col">
+      <div class="call faa b mini"><span class="lbl">AFH 5-3 · startle</span>An uncontrollable, automatic muscle reflex, raised heart rate and blood pressure, elicited by a sudden, intense event that violates a pilot's expectations. Pilots can protect themselves through scenario-based training with realistic distractions.</div>
+      <div class="call faa b mini"><span class="lbl">AFH 5-1, 5-2 · undesired state</span>An upset exceeds pitch 25° nose up, 10° nose down, bank 45°, or flies at airspeeds inappropriate for the conditions. Mechanical causes include asymmetrical flaps, binding controls and runaway trim; an anomaly can also cause an upset by diverting the pilot's attention.</div>
+      <div class="call warn b mini"><span class="lbl">AMEL · Seminole</span>Below V<sub>MCA</sub> (56 KIAS) with one engine at high power, the undesired state is loss of directional control: reduce power, lower the nose (POH 3-12).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 5-1 to 5-3 · Seminole POH VB-2636 p. 3-12 · ACS PA.IX.C.R3, R4 · AI.XII.C.R1, R4 · animated attitude indicator by Savary Lesson Plans (attitudes illustrative; thresholds from AFH 5-1)</div>
+  <aside class="notes"><p>Element numbers differ: Private/Commercial R3 undesired aircraft state, R4 startle; CFI R1 startle, R4 undesired aircraft state.</p><p>AFH 5-3, sensory overload: expected warnings may be missing; a stall warning system may fail, so other cues are needed: aerodynamic buffet, loss of roll authority, or inability to arrest a descent (in the Seminole the stall warning is an aural alert from two lift detectors on the left wing, POH 7-79).</p><p>AFH 13-35 for the CFI: surprising a multiengine learner with an emergency without a thorough briefing creates a hazardous condition; stall-spin accidents in training for emergencies rival those from actual emergencies. Brief how simulated emergencies will be introduced and what the learner is expected to do. Simulation of in-flight engine failures below V<sub>SSE</sub> introduces a very high and unnecessary training risk.</p></aside>
+</section>
+
+<!-- 33 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>Identify · assess · mitigate</div>
+  <h2 class="b sm">Four risks, and how to manage each one in the Seminole</h2>
+  <div class="el sm b"><span class="c cr">R1</span><span class="x"><b>Checklist usage for a system or equipment malfunction.</b> (CFI R2)<span class="why">Memory items to control the airplane, then the POH boxed checklist from the CAS checklist page, verified item by item; read the amplified text when time allows.</span></span></div>
+  <div class="el sm b"><span class="c cr">R2</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b> (CFI R3)<span class="why">Fly first (AFH 13-34: airplanes lost through fixation on the engine problem); exit IMC when the POH says so; notify ATC and request vectors (AFH 18-14).</span></span></div>
+  <div class="el sm b"><span class="c cr">R3</span><span class="x"><b>Undesired aircraft state.</b> (CFI R4)<span class="why">Know the upset limits and V<sub>MCA</sub> 56 KIAS; hold at least V<sub>YSE</sub> 88 KIAS after an engine failure; fly the standby on any attitude doubt; respect V<sub>LE</sub> 140 KIAS and 100 KIAS for manual gear extension.</span></span></div>
+  <div class="el sm b"><span class="c cr">R4</span><span class="x"><b>Startle response.</b> (CFI R1)<span class="why">Briefed, scenario-based training with realistic distractions (AFH 5-3, 13-35); keep flying the airplane first, then identify the failure.</span></span></div>
+  <div class="call faa b mini" style="margin-top:16px"><span class="lbl">AFH 18-1 · psychological hazards</span>Reluctance to accept the emergency can lead to failure to lower the nose, delay in selecting a landing area, and indecision. Desperate attempts to correct whatever went wrong at the expense of airplane control fall into the same category.</div>
+  <div class="src"><b>SOURCE</b>ACS PA.IX.C / CA.IX.C R1–R4 · AI.XII.C R1–R4 · AFH FAA-H-8083-3C pp. 5-3, 13-34, 13-35, 18-1, 18-14 · Seminole POH VB-2636 pp. 3-7, 3-13, 3-27, 7-46</div>
+  <aside class="notes"><p>The ACS numbers these differently for the CFI (shown in brackets). Teach them by the words, not the numbers.</p><p>AFH 13-35: many normal, abnormal and emergency procedures can be practiced in the airplane on the ground with the engines off, using it as a procedures trainer; restore every item to its proper position afterward.</p></aside>
+</section>
+
+<!-- 34 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S2 · AI K6 · AI S3</div>
+  <h2 class="b sm">At least three simulated malfunctions, each to the right checklist</h2>
+  <div class="el sm b"><span class="c cs">S1</span><span class="x"><b>Determine appropriate action for simulated emergencies specified by the evaluator, from at least three of the elements or sub-elements listed in K1 through K5.</b><span class="why">Any three of: power loss · electrical · vacuum/instruments · pitot-static · display · gear/flaps · trim · smoke/fire · other systems · door or window.</span></span></div>
+  <div class="el sm b"><span class="c cs">S2</span><span class="x"><b>Complete the appropriate checklist(s).</b><span class="why">Seminole POH Section 3 boxed checklist, verified item by item.</span></span></div>
+  <div class="el sm b"><span class="c ck">AI K6</span><span class="x"><b>Common errors related to this Task.</b><span class="why">CFI only.</span></span></div>
+  <div class="el sm b"><span class="c cs">AI S3</span><span class="x"><b>Analyze and correct common errors related to this Task.</b><span class="why">CFI only. The AFH and PHAK have no common-errors list for this task.</span></span></div>
+  <table class="t tc b" style="margin-top:16px">
+    <tr><th>Test</th><th>Task</th><th>Extra for this test</th></tr>
+    <tr><td class="k">Private · ACS-6C</td><td class="mono">PA.IX.C</td><td>K1 sub-elements a–d archived</td></tr>
+    <tr><td class="k">Commercial · ACS-7B</td><td class="mono">CA.IX.C</td><td>Same elements as Private</td></tr>
+    <tr><td class="k">Flight Instructor · ACS-25</td><td class="mono">AI.XII.C</td><td>Demonstrate and simultaneously explain · K6 and S3 common errors</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C pp. 52–53 · FAA-S-ACS-7B pp. 53–54 · FAA-S-ACS-25 pp. 82–83</div>
+  <aside class="notes"><p>The ACS sets no numeric tolerances for this task. The standard is the correct action and the correct checklist while keeping control of the airplane.</p><p>AI.XII.C.K6 and S3 (common errors): the AFH and PHAK have no common-errors list for this task, so this deck has no errors slide; the CFI covers K6 and S3 verbally.</p><p>Paragon training rules that apply to simulated malfunctions in the Seminole: engine failures below 3,000 ft AGL are simulated only by reducing the throttle (instructor sets zero thrust when the pilot announces “feather”: Paragon 2,180 RPM or 12" MAP; POH 4.5s p. 4-29, RPM only, 2,180 RPM at 88 KIAS), never by feathering or shutting down (Paragon p. 125). AFH 13-35: pulling circuit breakers is not recommended for training.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

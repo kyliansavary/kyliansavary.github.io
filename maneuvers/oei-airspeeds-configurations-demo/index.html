@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Demonstration of Effects of Various Airspeeds and Configurations during Engine Inoperative Performance · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+<style>
+/* deck-local helpers (twin drawings) */
+svg.dw .tw{color:#f7f4ec}
+svg.dw .dead{color:#ff4d5e}
+.vsi-cap{font:600 22px "B612 Mono",monospace;fill:#ffb21f}
+.minitab td,.minitab th{padding:10px 16px}
+</style>
+</head><body>
+<!-- Twin (PA-44 style, T-tail, two nacelles) top view, nose up. Original drawing by Savary Lesson Plans. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="tw-top" fill="currentColor">
+  <path d="M-46-3L-15-6H15L46-3V2L15 3H-15L-46 2z"/>
+  <path d="M0-31c3 0 4.6 5 4.6 12V13L1.6 26h-3.2L-4.6 13V-19c0-7 1.6-12 4.6-12z"/>
+  <path d="M-13 22H13V26H-13z"/>
+  <path d="M-16.5-14c0-4 6-4 6 0V7h-6zM10.5-14c0-4 6-4 6 0V7h-6z"/>
+  <path d="M-2.4-21h4.8v5h-4.8z" fill="#0b1424"/>
+  <ellipse cx="-13.5" cy="-19" rx="10" ry="1.6" opacity=".45"/><ellipse cx="13.5" cy="-19" rx="10" ry="1.6" opacity=".45"/>
+</g>
+<!-- same airframe, left propeller stopped (feathered / failed) -->
+<g id="tw-top-l" fill="currentColor">
+  <path d="M-46-3L-15-6H15L46-3V2L15 3H-15L-46 2z"/>
+  <path d="M0-31c3 0 4.6 5 4.6 12V13L1.6 26h-3.2L-4.6 13V-19c0-7 1.6-12 4.6-12z"/>
+  <path d="M-13 22H13V26H-13z"/>
+  <path d="M-16.5-14c0-4 6-4 6 0V7h-6zM10.5-14c0-4 6-4 6 0V7h-6z"/>
+  <path d="M-2.4-21h4.8v5h-4.8z" fill="#0b1424"/>
+  <path d="M-22.5-19.6h18v1.2h-18z" fill="#ff4d5e"/><ellipse cx="13.5" cy="-19" rx="10" ry="1.6" opacity=".45"/>
+</g>
+</defs></svg>
+
+<script type="application/json" id="deck-meta">{"title":"OEI Airspeeds & Configurations Demo","codes":["AI.XIII.C"],"aircraft":"Piper Seminole · PA-44-180","back":"../../#maneuvers",
+"acs":{"AI.XIII.C":["K1","K2","K3","K4","K5","K5a","K5b","K5c","K5d","K6","K7","K8","R1","R2","R3","R4","R5","R6","S1","S2","S2a","S2b","S2c","S2d","S3","S4","S5"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Multiengine operations</span>CFI · AMEL · Piper Seminole G1000</div>
+  <h1 class="b" style="margin-top:26px;font-size:112px;line-height:.95">Airspeed and<br>Configuration,<br>One Engine Out</h1>
+  <div class="sub b" style="max-width:980px">Demonstration of effects of various airspeeds and configurations during engine inoperative performance</div>
+  <div class="codes b" style="max-width:1000px"><span><b>AI.XIII.C</b> Flight Instructor ACS-25</span><span><b>Paragon PA-44</b> Drag Demonstration p. 122</span></div>
+  <div style="position:absolute;right:90px;top:130px;width:640px;height:760px">
+    <svg class="dw" viewBox="0 0 760 900">
+      <path class="ghost" d="M500 880V40"/>
+      <path id="hero" class="path draw" data-dur="2.4" d="M500 880C500 600 500 380 500 40"/>
+      <g class="b" data-d="1"><path d="M300 120v120" stroke="#2ad8f0" stroke-width="6" marker-end="url(#arw-cy)"/><path d="M700 120v120" stroke="#2ad8f0" stroke-width="6" marker-end="url(#arw-cy)"/>
+        <text class="lbl" x="400" y="100" style="fill:#2ad8f0">RELATIVE WIND</text></g>
+      <use href="#tw-top-l" class="fly tw" data-path="#hero" data-dur="7" data-scale="3.2" data-loop data-ease="none"/>
+      <g class="b" data-d="1.6">
+        <rect x="40" y="640" width="250" height="210" rx="14" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <text class="lbl" x="62" y="680" style="fill:#ffb21f">NOTE VSI</text>
+        <text class="lbl" x="62" y="720">88 KIAS · zero thrust</text>
+        <text class="lbl" x="62" y="756">82 · 100 · 88</text>
+        <text class="lbl" x="62" y="792">flaps 25 · 40 · gear</text>
+        <text class="lbl" x="62" y="828" style="fill:#ff4d5e">windmilling</text>
+      </g>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers one CFI task: AI.XIII.C, Demonstration of Effects of Various Airspeeds and Configurations during Engine Inoperative Performance (AMEL and AMES), from the Flight Instructor for Airplane Category ACS, FAA-S-ACS-25. It is a CFI-only task; the Private and Commercial multiengine tests have no matching task.</p><p>It is flown in the Piper Seminole PA-44-180 (G1000) using the Paragon PA-44 PTS REV 4.0, 08/2024 version "Drag Demonstration" (p. 122). Airplane numbers come from the Seminole POH VB-2636. The drawing is original: the left propeller is stopped (red).</p></aside>
+</section>
+
+<!-- 2 ROUTE -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Four legs: why, the knowledge, the Seminole procedure, the standard</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 300 140 520 140S860 420 1080 420 1380 140 1640 160"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="560">objective · 80–90 % climb loss</text></g>
+      <g class="b" data-d=".8"><circle cx="520" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="440" y="90">2 · Knowledge</text><text class="lbl" x="440" y="60">VYSE · gear · flaps · windmilling · zero sideslip</text></g>
+      <g class="b" data-d="1.2"><circle cx="1080" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="980" y="490">3 · Seminole procedure</text><text class="lbl" x="980" y="520">Paragon drag demonstration, steps 1–18</text></g>
+      <g class="b" data-d="1.6"><circle cx="1640" cy="160" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1380" y="250">4 · ACS standard</text><text class="lbl" x="1380" y="280">knowledge · risk · skills</text></g>
+      <use href="#tw-top" class="fly tw" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>No FAA handbook has a common-errors list for this exact task (the AFH 8083-3C has no drag-demonstration section), so the deck ends on the ACS skills slide. The CFI still covers AI.XIII.C.K8 and S5 (common errors) verbally.</p></aside>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS-25 · AFH 13-36</span>Objective · K1</div>
+  <h2 class="b sm">Show the learner, on the VSI, what each knot and each drag item costs with one engine</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">ACS objective · AI.XIII.C</span>To determine the applicant understands the effects of various airspeeds and configurations during engine inoperative performance, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.</div>
+      <div class="el b"><span class="c ck">K1</span><span class="x"><b>Purpose for and elements of demonstration of effects of various airspeeds and configurations during engine inoperative performance.</b><span class="why">Purpose: this slide (AFH 13-36). Elements: airspeed at, above, below VYSE (K4) and gear, flaps, both, windmilling propeller (K5a–d), flown per Paragon p. 122.</span></span></div>
+      <div class="call b" style="font-size:24px"><span class="lbl">ACS note</span>See Appendix 2: Safety of Flight and Appendix 3: Aircraft, Equipment, and Operational Requirements &amp; Limitations. Task title: AMEL and AMES (seaplane not taught here).</div>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">AFH p. 13-36 · why the CFI demonstrates it</span>“A windmilling propeller, in many cases, has given the improperly trained multiengine pilot the mistaken perception that the engine is still developing useful thrust, resulting in a psychological reluctance to feather, as feathering results in cessation of propeller rotation. The flight instructor should spend ample time demonstrating the difference in the performance capabilities of the airplane with a simulated feathered propeller (zero thrust) as opposed to a windmilling propeller.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 Task XIII.C pp. 89–90 · AFH FAA-H-8083-3C p. 13-36 · Paragon PA-44 PTS REV 4.0, 08/2024 version p. 122</div>
+  <aside class="notes"><p>Read the ACS objective aloud. Then the AFH reason: a learner who has only ever seen zero thrust may believe a windmilling propeller still helps. The demonstration makes the cost of every drag item visible on the VSI, so the learner believes the memory items (gear up, flaps up, feather) before they ever need them.</p><p>Paragon's task heading reads "CFI XIV.F." (older CFI PTS numbering). In the current ACS-25 this task is AI.XIII.C.</p></aside>
+</section>
+
+<!-- 4 80-90 % -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 13-1 · Paragon p. 69</span>Why it matters</div>
+  <h2 class="b">Lose half the power and you lose 80 to 90 percent of the climb</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 640">
+        <line x1="80" y1="540" x2="860" y2="540" stroke="#1c2a44" stroke-width="2"/>
+        <text class="lbl" x="110" y="620">BOTH ENGINES</text><text class="lbl" x="520" y="620">ONE ENGINE</text>
+        <!-- both engines: 400 hp available, 175 required -->
+        <rect class="b" data-d=".3" x="110" y="140" width="130" height="400" fill="#2ad8f0" fill-opacity=".25" stroke="#2ad8f0" stroke-width="3"/>
+        <text class="lbl b" data-d=".4" x="112" y="125" style="fill:#2ad8f0">400 hp available</text>
+        <rect class="b" data-d=".7" x="260" y="365" width="130" height="175" fill="#f7f4ec" fill-opacity=".18" stroke="#f7f4ec" stroke-width="3"/>
+        <text class="lbl b" data-d=".8" x="262" y="590" style="fill:#c6cfdd">175 hp req.</text>
+        <path class="draw" data-d="1" d="M325 330V150" stroke="#3fe08f" stroke-width="5" marker-end="url(#arw-gr)" fill="none"/>
+        <text class="lbl b" data-d="1.2" x="340" y="260" style="fill:#3fe08f">225 hp to climb</text>
+        <!-- one engine: 200 available, 175 required -->
+        <rect class="b" data-d="1.8" x="520" y="340" width="130" height="200" fill="#2ad8f0" fill-opacity=".25" stroke="#2ad8f0" stroke-width="3"/>
+        <text class="lbl b" data-d="1.9" x="522" y="325" style="fill:#2ad8f0">200 hp</text>
+        <rect class="b" data-d="2.2" x="670" y="365" width="130" height="175" fill="#f7f4ec" fill-opacity=".18" stroke="#f7f4ec" stroke-width="3"/><text class="lbl b" data-d="2.3" x="672" y="590" style="fill:#c6cfdd">175 hp req.</text>
+        <path class="draw" data-d="2.5" d="M735 362V342" stroke="#ff4d5e" stroke-width="5" fill="none"/>
+        <text class="lbl b" data-d="2.7" x="640" y="300" style="fill:#ff4d5e">only 25 hp to climb</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH p. 13-1</span>“In a multiengine airplane, loss of thrust from one engine affects both performance and control. The most obvious problem is the loss of 50 percent of power, which reduces climb performance 80 to 90 percent.”</div>
+      <div class="call pf b"><span class="lbl">Paragon p. 69 · hypothetical twin</span>Each engine 200 hp (400 total); 175 hp needed for level flight. One engine inoperative leaves 200 hp, so only 25 hp is left to climb.</div>
+      <ul class="b">
+        <li class="b">Climb comes only from power <b>in excess</b> of what level flight needs.</li>
+        <li class="b">With so little excess, every knot off VYSE and every drag item shows up at once on the VSI.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 13-1, 13-3 · Paragon PA-44 PTS REV 4.0, 08/2024 version p. 69 (hypothetical example, not Seminole data) · PHAK FAA-H-8083-25C p. 11-6 · bar drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The AFH 13-3 makes the same point: climb performance is a function of thrust horsepower in excess of that required for level flight. The bars use Paragon's hypothetical numbers: 400 − 175 = 225 hp excess with two engines; 200 − 175 = 25 hp with one. That is about 89 percent less excess power (calculated: 25 ÷ 225 ≈ 0.11), consistent with the AFH 80 to 90 percent figure.</p></aside>
+</section>
+
+<!-- 5 SEMINOLE SPEEDS -->
+<section data-part="why">
+  <div class="kick b"><span class="tag">Seminole numbers</span>The speeds this demonstration uses</div>
+  <h2 class="b">Blue line 88, VSSE 82: the demonstration lives between them and 100</h2>
+  <div class="row">
+    <figure class="fig b l" style="flex:0 0 30%"><div class="im"><img src="img/afh-13-1.webp" alt="FAA illustration of a multiengine airspeed indicator with a red radial line for VMC and a blue radial line for VYSE"></div>
+      <figcaption><b>Figure 13-1.</b> Airspeed indicator markings for a multiengine airplane. AFH p. 13-2</figcaption></figure>
+    <div class="col">
+      <table class="t b" style="font-size:24px">
+        <tr><th>Seminole speed</th><th>KIAS</th><th>POH wording</th></tr>
+        <tr><td class="k">VYSE (blue line)</td><td class="n">88</td><td>One Engine Inoperative Best Rate of Climb Speed</td></tr>
+        <tr><td class="k">VXSE</td><td class="n">82</td><td>One engine inoperative best angle of climb</td></tr>
+        <tr><td class="k">VSSE</td><td class="n">82</td><td>Intentional One Engine Inoperative Speed</td></tr>
+        <tr><td class="k">VMCA (red line)</td><td class="n">56</td><td>Air Minimum Control Speed</td></tr>
+        <tr><td class="k">VFE</td><td class="n">111</td><td>Maximum Flaps Extended Speed</td></tr>
+        <tr><td class="k">VLO retraction</td><td class="n">109</td><td>Maximum Landing Gear Retraction Speed</td></tr>
+      </table>
+      <div class="call poh b"><span class="lbl">POH 2.3 · note</span>“Vmca for this airplane is defined by aerodynamic stall.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §2.3 p. 2-2, §3.3 p. 3-7, §4.3 p. 4-2 · Paragon PA-44 PTS REV 4.0, 08/2024 version p. 12 (V-speeds study table) · AFH p. 13-2</div>
+  <aside class="notes"><p>The AFH figure is a generic twin; the Seminole marks its blue line at 88 KT and its red line at 56 KT (POH 2.5). VLE and the extension VLO are 140 KIAS; the 109 KIAS retraction limit matters in the recovery (Paragon step 17).</p><p>AFH 13-1: "VYSE—best rate of climb speed with OEI. Marked with a blue radial line on most airspeed indicators. Above the single-engine absolute ceiling, VYSE yields the minimum rate of sink."</p></aside>
+</section>
+
+<!-- 6 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K2 · K3 · K4 · K5a–d · K6 · K7</div>
+  <h2 class="b" style="font-size:100px">Airspeed, drag and sideslip:<br>where the climb goes</h2>
+</section>
+
+<!-- 7 K4 AIRSPEED -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K4</span>Airspeed at, above and below VYSE</div>
+  <h2 class="b">At 88 KIAS the excess power is greatest; faster or slower, the VSI gets worse</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <g stroke="#1c2a44" stroke-width="1.5"><line x1="90" y1="520" x2="870" y2="520"/><line x1="90" y1="60" x2="90" y2="520"/></g>
+        <text class="lbl" x="20" y="44">OEI RATE OF CLIMB</text><text class="lbl" x="700" y="560">AIRSPEED</text>
+        <path id="k4c" class="path draw" data-dur="2" d="M120 470C260 230 340 150 450 140S650 190 860 420"/>
+        <g class="b" data-d="2"><line x1="450" y1="140" x2="450" y2="520" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="8 8"/><circle cx="450" cy="140" r="11" fill="#2ad8f0"/><text class="lbl" x="400" y="110" style="fill:#2ad8f0">88 VYSE · best</text></g>
+        <g class="b" data-d="2.4"><line x1="370" y1="160" x2="370" y2="520" stroke="#ffb21f" stroke-width="3" stroke-dasharray="8 8"/><circle cx="370" cy="160" r="10" fill="#ffb21f"/><text class="lbl" x="255" y="555" style="fill:#ffb21f">82 VXSE / VSSE</text></g>
+        <g class="b" data-d="2.8"><line x1="600" y1="172" x2="600" y2="520" stroke="#ffb21f" stroke-width="3" stroke-dasharray="8 8"/><circle cx="600" cy="172" r="10" fill="#ffb21f"/><text class="lbl" x="580" y="555" style="fill:#ffb21f">100</text></g>
+        <text class="lbl b" data-d="3.1" x="120" y="250" style="fill:#ff4d5e">◀ SLOWER</text>
+        <text class="lbl b" data-d="3.3" x="720" y="150" style="fill:#ff4d5e">FASTER ▶</text>
+        <use href="#tw-top-l" class="fly tw" data-path="#k4c" data-dur="6" data-d="2" data-scale="1" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon p. 73 · four factors</span>“1) Airspeed: Too much or too little will adversely affect climb performance.”</div>
+      <div class="call poh b"><span class="lbl">POH 3.5a · p. 3-17</span>“Airspeed should not be allowed to fall below VXSE (82 KIAS) any lesser speed will result in significantly reduced climb performance.”</div>
+      <div class="call faa b"><span class="lbl">PHAK p. 11-8</span>“Maximum ROC occurs at an airspeed and AOA combination that produces the maximum excess power.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 13-1 (VYSE) · PHAK pp. 11-6, 11-8 · Paragon PA-44 PTS REV 4.0, 08/2024 version p. 73 · POH VB-2636 p. 3-17 · curve shape illustrative (no POH data off 88 KIAS), drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>K4 asks for the effect on performance of airspeed changes at, above, and below VYSE. At VYSE the gap between power available and power required is largest, so the rate of climb is best (or the sink is least, above the single-engine absolute ceiling, AFH 13-1). Slower: induced drag rises and the airplane moves toward VMC and the stall. Faster: parasite drag rises. Either way, the excess power shrinks and the VSI shows it.</p><p>The POH publishes OEI climb data only at 88 KIAS (Figure 5-21), so the curve shape is a teaching sketch, not Seminole data. The demonstration itself (Paragon steps 9–11) gives the real numbers in your airplane on that day.</p></aside>
+</section>
+
+<!-- 8 PHAK FIG -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">PHAK 11-8</span>K4 · why VYSE</div>
+  <h2 class="b">VY is where power available exceeds power required by the most</h2>
+  <figure class="fig b" style="flex:0 0 auto;width:1400px;margin:6px auto 0"><div class="im" style="height:440px"><img src="img/phak-11-9.webp" alt="FAA chart: power available and power required versus true airspeed for a jet and a propeller airplane; maximum rate of climb is where power excess is greatest"></div>
+    <figcaption><b>Figure 11-9.</b> Comparison of maximum ROC between jet and propeller airplanes. PHAK p. 11-8</figcaption></figure>
+  <div class="row" style="margin-top:22px">
+    <div class="call faa b col"><span class="lbl">PHAK p. 11-8</span>“…maximum ROC for a typical propeller airplane occurs at an airspeed and AOA combination closer to L/DMAX.”</div>
+    <div class="call tip b col"><span class="lbl">Teach it this way</span>With one engine, the full-throttle PA (power available) curve drops toward PR (power required). The gap PE (power excess) is now thin, so a few knots either side of 88 closes it quickly.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C p. 11-8, Figure 11-9 · AFH p. 13-3 (climb is a function of excess thrust horsepower)</div>
+  <aside class="notes"><p>Use the right (propeller) half of the figure. Point at PE, the vertical gap. Then show what losing one engine does to the PA curve: it drops toward PR and the gap becomes a sliver. That sliver is the OEI climb the POH chart shows at 88 KIAS.</p></aside>
+</section>
+
+<!-- 9 DRAG PENALTIES (K5) -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5a · K5b · K5c · K5d</span>Configuration</div>
+  <h2 class="b sm">The POH prices each drag item in feet per minute of lost climb</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <line x1="330" y1="40" x2="330" y2="520" stroke="#f7f4ec" stroke-width="2"/>
+        <text class="lbl" x="300" y="30">0</text>
+        <g class="lbl"><text x="10" y="112">Gear down, flaps up</text><text x="10" y="222">Flaps 25°, gear down</text><text x="10" y="332">Flaps full, gear down</text><text x="10" y="442">Windmilling prop</text><text x="10" y="470" class="dim" style="fill:#8592a8">(gear and flaps up)</text></g>
+        <rect class="b" data-d=".4" x="330" y="80" width="250" height="50" fill="#ffb21f"/><text class="lbl b" data-d=".6" x="595" y="115" style="fill:#ffb21f">− 250 fpm</text>
+        <rect class="b" data-d=".8" x="330" y="190" width="490" height="50" fill="#ff8a3d"/><text class="lbl b" data-d="1" x="600" y="180" style="fill:#ff8a3d">− 490 fpm</text>
+        <rect class="b" data-d="1.2" x="330" y="300" width="525" height="50" fill="#ff4d5e"/><text class="lbl b" data-d="1.4" x="640" y="290" style="fill:#ff4d5e">− 525 fpm</text>
+        <rect class="b" data-d="1.6" x="330" y="410" width="200" height="50" fill="#ff4fd8"/><text class="lbl b" data-d="1.8" x="545" y="445" style="fill:#ff4fd8">− 200 fpm</text>
+        <text class="lbl" x="330" y="540" style="fill:#8592a8">bar length = POH penalty (1 px = 1 fpm)</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 3.5a · p. 3-16 · Summary of Factors Affecting Single Engine Operations</span>“Significant climb performance penalties can result from landing gear, flap, or windmilling propeller drag. These penalties are approximated as follows:<br>Landing gear extended/Flaps Up ........ − 250 ft./min.<br>Flaps extended 25°/Gear Down ........ − 490 ft./min.<br>Flaps extended fully/Gear Down ........ − 525 ft./min.<br>Inoperative engine propeller windmilling (Gear and Flaps Up) ........ −200 ft./min.”</div>
+      <div class="call faa b"><span class="lbl">PHAK p. 11-8</span>“…lowering the landing gear, or lowering the flaps all decrease both excess thrust and excess power for all aircraft.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.5a p. 3-16 · PHAK p. 11-8 · Paragon PA-44 PTS REV 4.0, 08/2024 version p. 73 (drag: “Flaps, Cowl Flaps, Gear, Sideslip, Windmilling Prop, etc”) · bars drawn to scale by Savary Lesson Plans</div>
+  <aside class="notes"><p>Compare these penalties with the POH Figure 5-21 example: 285 fpm one-engine climb (8°C, 1,250 ft pressure altitude, 3,430 lb, prop feathered, gear up, flaps 0°, 88 KIAS). Gear alone (−250) nearly erases it; flaps and gear (−490 / −525) turn it into a descent. That is the lesson the learner should leave with.</p><p>The POH gives the flap penalties with the gear DOWN. It gives no "flaps extended, gear up" number, so the Paragon sequence (flaps before gear) will not match the POH table one line at a time; read the VSI in flight.</p></aside>
+</section>
+
+<!-- 10 GEAR & FLAPS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5a · K5b · K5c</span>Gear, flaps, gear and flaps</div>
+  <h2 class="b">Gear and flaps out: most light twins cannot climb on one engine</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 560">
+        <!-- side view twin, nose right -->
+        <g transform="translate(410 250) scale(5)" fill="#f7f4ec">
+          <path d="M44 0c0-3-4-5-10-5H-20l-14-3v-1l-6-14h-6l2 18v6l6 2H34c6 0 10-1 10-3z"/>
+          <path d="M-52-24h16v3h-16z"/>
+          <path d="M-8 1h22v3H-8z" opacity=".85"/>
+          <path d="M14-4l8-1v4h-8z" fill="#0b1424" opacity=".7"/>
+          <path d="M-2-3h24c3 0 4 2 4 3s-1 3-4 3H-2z" fill="#c6cfdd"/><path d="M27-9v18" stroke="#c6cfdd" stroke-width="1"/>
+        </g>
+        <!-- gear -->
+        <g class="b" data-d=".6"><path d="M535 272v48M450 272v50M480 272v50" stroke="#ffb21f" stroke-width="6"/><circle cx="535" cy="326" r="11" fill="#ffb21f"/><circle cx="465" cy="330" r="13" fill="#ffb21f"/>
+          <text class="lbl" x="560" y="350" style="fill:#ffb21f">GEAR DOWN</text></g>
+        <!-- flaps -->
+        <g class="b" data-d="1.2"><path d="M380 272l-40 34" stroke="#ff4d5e" stroke-width="10" stroke-linecap="round"/>
+          <text class="lbl" x="170" y="350" style="fill:#ff4d5e">FLAPS 25° / 40°</text></g>
+        <g class="b" data-d="1.8"><path d="M760 150H600" stroke="#2ad8f0" stroke-width="5" marker-end="url(#arw-cy)"/><text class="lbl" x="610" y="130" style="fill:#2ad8f0">relative wind</text>
+          <path d="M300 420H120" stroke="#ff4fd8" stroke-width="7" marker-end="url(#arw-mg)"/><text class="lbl" x="110" y="460" style="fill:#ff4fd8">more parasite drag</text></g>
+        <text class="lbl" x="440" y="540" style="fill:#8592a8">side view (original drawing)</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH p. 13-35</span>“Most light-twins do not have the performance to climb on one engine with landing gear and flaps extended. Considerable altitude is lost while maintaining VYSE and retracting landing gear and flaps. Losses of 500 feet or more are not unusual.”</div>
+      <div class="call faa b"><span class="lbl">AFH p. 13-33</span>“The use of wing flaps for takeoff virtually eliminates the likelihood of a single-engine climb until the flaps are retracted.”</div>
+      <div class="call poh b"><span class="lbl">POH p. 3-17 · item 2</span>“A windmilling propeller and extended landing gear cause a severe drag penalty and therefore, climb or continued level flight is improbable, depending on weight, altitude and temperature.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 13-33, 13-35 · Seminole POH VB-2636 pp. 3-16, 3-17 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>K5a landing gear extended, K5b wing flaps extended, K5c landing gear and wing flaps extended. In the Seminole the flaps have 10°, 25° and 40° notches; Paragon's demonstration uses 25° then 40° (steps 12–13).</p><p>Connect it to real flying: this is why the engine-failure-after-liftoff memory items clean the airplane up (AFH 13-31: most POHs direct VYSE, takeoff power, flaps and gear up, identify, verify, feather).</p></aside>
+</section>
+
+<!-- 11 WINDMILLING -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5d</span>Windmilling propeller on the inoperative engine</div>
+  <h2 class="b">A windmilling propeller can drag as much as the whole airframe</h2>
+  <div class="row">
+    <div class="col w45">
+      <figure class="fig b l"><div class="im"><img src="img/afh-13-3.webp" alt="FAA chart: change in equivalent parasite drag versus propeller blade angle; a windmilling propeller at flat blade angle makes the most drag, the feathered position the least"></div>
+        <figcaption><b>Figure 13-3.</b> Propeller drag contribution. AFH p. 13-5</figcaption></figure>
+    </div>
+    <div class="col">
+      <div class="draw-box" style="flex:0 0 300px">
+        <svg class="dw" viewBox="0 0 900 300">
+          <!-- front view twin -->
+          <path d="M120 170H780" stroke="#f7f4ec" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="450" cy="165" r="34" fill="#f7f4ec"/><path d="M446 40h8v100h-8z" fill="#f7f4ec"/><path d="M380 40h140v9H380z" fill="#f7f4ec"/>
+          <circle cx="300" cy="170" r="20" fill="#f7f4ec"/><circle cx="600" cy="170" r="20" fill="#f7f4ec"/>
+          <!-- left (pilot's left = viewer's right in front view) : windmilling -->
+          <g><line x1="600" y1="100" x2="600" y2="240" stroke="#ff4fd8" stroke-width="9" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" from="0 600 170" to="-360 600 170" dur=".45s" repeatCount="indefinite"/></line></g>
+          <line x1="300" y1="100" x2="300" y2="240" stroke="#3fe08f" stroke-width="9" stroke-linecap="round"/>
+          <text class="lbl" x="530" y="290" style="fill:#ff4fd8">WINDMILLING · high drag</text>
+          <text class="lbl" x="150" y="290" style="fill:#3fe08f">FEATHERED · least drag</text>
+          <text class="lbl" x="20" y="30" style="fill:#8592a8">front view, for comparison only</text>
+        </svg>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH p. 13-3</span>“A propeller windmilling at high speed in the low range of blade angles can produce parasite drag as great as the parasite drag of the entire airframe.”</div>
+      <div class="call poh b"><span class="lbl">POH 3.5a · p. 3-8</span>“One engine inoperative performance will decrease significantly if the propeller of the inoperative engine is not feathered.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 13-3, 13-5 (Figure 13-3) · Seminole POH VB-2636 pp. 3-8, 3-16 · animated drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 13-3: "When the propeller blade angle is in the feathered position, parasite drag from the propeller is at a minimum." The Seminole POH prices a windmilling propeller (gear and flaps up) at about −200 fpm.</p><p>Aerodynamic forces drive a windmilling blade toward low pitch, high rpm (AFH 13-5), which is exactly where Figure 13-3 shows the most drag.</p></aside>
+</section>
+
+<!-- 12 ZERO THRUST -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5d · K7</span>Simulating the feathered propeller</div>
+  <h2 class="b sm">Zero thrust: power set so the turning propeller drags like a feathered one</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH p. 13-29</span>“Zero thrust means the pilot sets power on one engine such that drag from its rotating propeller equals that of a stopped feathered propeller.”</div>
+      <div class="call poh b"><span class="lbl">POH 4.5s · p. 4-29 · Practice One Engine Inoperative Flight</span>“Simulated one engine inoperative flight can be practiced without actually shutting down one engine by setting the propeller rpm of an engine to approximate zero thrust. This is accomplished at typical training altitudes with the throttle adjusted to produce the appropriate engine speed shown below and the mixture full rich, or leaned as required for smooth low power operation.”</div>
+      <div class="call warn b"><span class="lbl">POH 4.5s · caution</span>“A rapid reduction in power (full throttle to idle in less than 2 seconds) may be harmful to the engine.”</div>
+    </div>
+    <div class="col w40">
+      <table class="t b">
+        <tr><th colspan="2">POH · Propeller rpm for Zero Thrust</th></tr>
+        <tr><th>KIAS</th><th>RPM</th></tr>
+        <tr><td class="k">82 Vsse</td><td class="n">1850</td></tr>
+        <tr><td class="k">88 Vyse</td><td class="n">2180</td></tr>
+        <tr><td class="k">100</td><td class="n">2510</td></tr>
+        <tr><td class="k">110</td><td class="n">2690</td></tr>
+      </table>
+      <div class="call pf b"><span class="lbl">Paragon step 8 · p. 93 note</span>“Simulate feather (12'' MP approximately) on left engine, Note VSI.” Zero thrust: “2180 RPM approximately 12'' MP at 88 KIAS.” The POH gives the rpm only.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 13-29 · Seminole POH VB-2636 §4.5s p. 4-29 · Paragon PA-44 PTS REV 4.0, 08/2024 version pp. 14, 93 and 122</div>
+  <aside class="notes"><p>The zero-thrust rpm changes with airspeed: when Paragon steps 9 and 10 move the airplane to 82 and 100 KIAS, the "failed" engine's rpm no longer matches zero thrust unless the instructor resets it (1850 at 82, 2510 at 100). Brief who will adjust it.</p><p>AFH 13-36: when the instructor sets zero thrust, "It is vital that the learner be kept informed of the instructor's intentions. At this point the instructor may say words to the effect, 'I have the right engine; you have the left. I have set zero thrust and the right engine is simulated feathered.'"</p></aside>
+</section>
+
+<!-- 13 ZERO SIDESLIP -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · K7</span>Bank attitude and coordination</div>
+  <h2 class="b sm">Fly zero sideslip: 2° to 3° of bank toward the operating engine, about ½ trapezoid</h2>
+  <div class="row">
+    <div class="col w55">
+      <figure class="fig b l"><div class="im"><img src="img/afh-13-17.webp" alt="FAA illustration of zero sideslip engine-out flight: the airplane is banked slightly toward the operating engine, the yaw string is centered and the slip indicator is displaced toward the operating engine"></div>
+        <figcaption><b>Figure 13-17.</b> Zero sideslip engine-out flight. AFH p. 13-29</figcaption></figure>
+      <div class="draw-box" style="flex:0 0 250px">
+        <svg class="dw" viewBox="0 0 900 250">
+          <path d="M290 110A200 200 0 0 1 610 110" stroke="#f7f4ec" stroke-width="3" fill="none"/>
+          <path d="M450 46l-20 32h40z" fill="#f7f4ec"/>
+          <path d="M428 86h44l8 18h-60z" fill="#ffb21f"><animateTransform attributeName="transform" type="translate" values="0 0;0 0;26 0;26 0;0 0" keyTimes="0;.2;.45;.85;1" dur="6s" repeatCount="indefinite"/></path>
+          <text class="lbl" x="560" y="200" style="fill:#3fe08f">→ operating (right) engine</text>
+          <text class="lbl" x="20" y="160" style="fill:#ffb21f">slip trapezoid</text><text class="lbl" x="20" y="190" style="fill:#ffb21f">≈ ½ width toward</text><text class="lbl" x="20" y="220" style="fill:#ffb21f">the operating engine</text>
+          <text class="lbl" x="560" y="235" style="fill:#8592a8">“raising the dead engine”</text>
+        </svg>
+      </div>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 3.5a · p. 3-17 · item 6</span>“To maximize climb performance after airplane is under control of the pilot and failed engine is secured, maintain a 2° to 3° bank towards the operating engine and trim the rudder as needed for straight flight. This will result in approximately 1/2 trapazoid displacement towards the operating engine.”</div>
+      <div class="call faa b"><span class="lbl">AFH p. 13-27</span>“After the flaps and landing gear have been retracted and the propeller of the failed engine feathered, a key element in best climb performance is minimizing sideslip.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 pp. 3-17, 7-7 (G1000 slip trapezoid: one trapezoid width = one ball width) · AFH pp. 13-27 to 13-29, 13-33 · animated drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 13-29: "Any attitude other than zero sideslip increases drag, decreasing performance."</p><p>The POH G1000 description: "Slip information is shown as a trapezoid under the bank pointer. One width of the trapezoid is equal to one ball width slip." So the AFH's "one-third to one-half of a ball width" and the POH's "1/2 trapazoid" describe the same picture. "trapazoid" is the POH's own spelling.</p><p>AFH 13-28: wings level, ball centered gives a moderate sideslip toward the inoperative engine and raises VMC; ailerons alone (8–10° bank, no rudder) gives a large sideslip, and instructors should not normally demonstrate it.</p></aside>
+</section>
+
+<!-- 14 SIDESLIP COMPARISON (wings level vs zero sideslip) -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 13-28</span>K3 · K7 · what not to fly</div>
+  <h2 class="b">Wings level with the ball centered is a sideslip: more drag, higher VMC</h2>
+  <div class="row">
+    <figure class="fig b w55"><div class="im"><img src="img/afh-13-15.webp" alt="FAA illustration of wings level engine-out flight: the airplane slips toward the dead engine, and rudder and fin are in opposition"></div>
+      <figcaption><b>Figure 13-15.</b> Wings level engine-out flight. AFH p. 13-28</figcaption></figure>
+    <div class="col">
+      <div class="draw-box" style="flex:0 0 340px">
+        <svg class="dw" viewBox="0 0 700 340">
+          <g transform="translate(180 190)"><use href="#tw-top-l" class="tw" transform="scale(2.6)"/></g>
+          <text class="lbl" x="90" y="330" style="fill:#ff4d5e">SIDESLIP</text>
+          <g transform="translate(520 190)"><use href="#tw-top-l" class="tw" transform="scale(2.6)"/></g>
+          <path d="M520 10V100" stroke="#2ad8f0" stroke-width="6" marker-end="url(#arw-cy)"/>
+          <text class="lbl" x="430" y="330" style="fill:#3fe08f">ZERO SIDESLIP</text>
+          <path class="draw" data-d=".5" d="M70 20L140 100" stroke="#2ad8f0" stroke-width="6" fill="none" marker-end="url(#arw-cy)"/>
+        </svg>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH p. 13-28</span>“The result is a moderate sideslip toward the inoperative engine. Climb performance is reduced by the moderate sideslip. With wings level, VMC is significantly higher than published…”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 13-28, 13-29 (Figures 13-15, 13-17) · Paragon PA-44 PTS REV 4.0, 08/2024 version pp. 66–67, 70–71 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Use this slide to show why the bank is part of the ACS entry (K3: pitch attitude, bank attitude, and airspeed). If the learner flies the demonstration wings level, the VSI readings include sideslip drag and the comparison between configurations is muddied.</p><p>Paragon pp. 66–67: rudder first to stop the yaw, then about 2–3° of bank "raising the dead engine". AFH 13-31: "Attempting to correct the roll with aileron without first applying rudder increases drag and adverse yaw and further degrades directional control."</p></aside>
+</section>
+
+<!-- 15 ALTITUDE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · R1</span>Selection of altitude</div>
+  <h2 class="b sm">Pick an altitude that finishes the whole demonstration no lower than 3,000 ft AGL</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 600">
+        <rect x="0" y="520" width="820" height="80" class="ground"/>
+        <line x1="0" y1="380" x2="820" y2="380" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="12 8"/>
+        <text class="lbl" x="20" y="410" style="fill:#ff4d5e">3,000 FT AGL · complete no lower</text>
+        <line x1="0" y1="120" x2="820" y2="120" stroke="#ffb21f" stroke-width="2" stroke-dasharray="4 10"/>
+        <text class="lbl" x="20" y="105" style="fill:#ffb21f">single-engine service ceiling (varies: weight, DA)</text>
+        <path id="altp" class="path draw" data-dur="2.6" d="M40 200H200C300 200 330 230 420 250S600 300 780 300"/>
+        <text class="lbl b" data-d="1" x="40" y="185">ENTRY</text>
+        <text class="lbl b" data-d="2" x="300" y="340">sink with drag added</text>
+        <text class="lbl b" data-d="2.6" x="600" y="250" style="fill:#3fe08f">RECOVER</text>
+        <use href="#tw-top-l" class="fly tw" data-path="#altp" data-dur="6" data-scale="1.2" data-loop/>
+        <text class="lbl" x="20" y="565" style="fill:#8592a8">terrain</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">ACS-25 Appendix 2 · Multiengine Considerations</span>“The evaluator must select an entry altitude that will allow the single-engine demonstration Tasks to be completed no lower than 3,000 feet AGL or the manufacturer's recommended altitude (whichever is higher).”</div>
+      <div class="call pf b"><span class="lbl">Paragon step 1</span>“Select an altitude that will allow you to recover before 3000' AGL.”</div>
+      <div class="call faa b"><span class="lbl">AFH p. 13-36</span>“At certain elevations and with many popular multiengine training airplanes, this may be above the single-engine service ceiling, and level flight will not be possible.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 Appendix 2 p. 101 · AFH FAA-H-8083-3C pp. 13-11, 13-36 · Paragon PA-44 PTS REV 4.0, 08/2024 version pp. 73, 122 · drawing by Savary Lesson Plans (altitudes not to scale)</div>
+  <aside class="notes"><p>Each configuration change costs altitude, so start high enough that the last item (step 15) and the recovery still finish above 3,000 ft AGL. The Seminole POH gives no altitude for this demonstration (it gives "at or above 4000 ft. AGL" only for the VMCA demonstration, POH 4.5r).</p><p>Single-engine service ceiling (AFH 13-11): the altitude where the airplane can no longer maintain a 50 fpm rate of climb with OEI. If the demonstration is flown above it, the airplane descends even clean, at 88 KIAS, with zero thrust; the comparison between items still works, but plan more altitude.</p></aside>
+</section>
+
+<!-- 16 POH CHART CONDITIONS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · K4 · K5</span>The POH baseline</div>
+  <h2 class="b">The POH one-engine climb chart assumes the best case: 88 KIAS, clean, feathered</h2>
+  <div class="row">
+    <div class="col">
+      <table class="t b minitab">
+        <tr><th colspan="2">POH Figure 5-21 · Climb Performance – One Engine Operating – Gear Up · Associated conditions</th></tr>
+        <tr><td class="k">Wing flaps</td><td>0°</td></tr>
+        <tr><td class="k">Cowl flaps</td><td>Operating engine OPEN · inoperative engine CLOSED</td></tr>
+        <tr><td class="k">Landing gear</td><td>UP</td></tr>
+        <tr><td class="k">Mixture</td><td>FULL RICH</td></tr>
+        <tr><td class="k">Prop (inoperative engine)</td><td>FEATHERED</td></tr>
+        <tr><td class="k">Power</td><td>2700 RPM, FULL THROTTLE</td></tr>
+        <tr><td class="k">Airspeed</td><td class="n">88 KIAS</td></tr>
+        <tr><td class="k">Note</td><td>2° TO 3° BANK TOWARD OPERATING ENGINE</td></tr>
+      </table>
+    </div>
+    <div class="col w40">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="285">0</span><small>fpm</small></div><div class="k">POH chart example</div><div class="s2">8°C · 1,250 ft press. alt. · 3,430 lb</div></div>
+      </div>
+      <div class="call tip b"><span class="lbl">Teaching point</span>Every item the demonstration adds (a knot off 88, gear, flaps, windmilling) moves the airplane away from the chart's conditions, and the VSI drops below the charted value.</div>
+      <div class="call faa b"><span class="lbl">AFH p. 13-27</span>“Since the AFM/POH performance charts for one engine inoperative flight were determined at zero sideslip, this technique should be used to obtain the charted OEI performance.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 Figure 5-21 p. 5-24 (conditions and example as printed) · AFH p. 13-27</div>
+  <aside class="notes"><p>Read the chart conditions with the learner before the flight. Then work the chart for today's weight, pressure altitude and temperature: that number is the best the airplane can do. Paragon p. 73 lists the four factors climb performance depends on: airspeed, power, weight and drag.</p></aside>
+</section>
+
+<!-- 17 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon PA-44 PTS REV 4.0, 08/2024 version p. 122</span>Drag Demonstration (CFI certificate only)</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Seminole</h2>
+</section>
+
+<!-- 18 SET UP 1-5 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–5</span>Set up · K2 · K3 · R1 · R5</div>
+  <h2 class="b">Altitude, checklist, clearing, configure, slow to 88</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Select an altitude</b> that will allow you to recover before <b class="cy">3000' AGL</b>.<span class="co">PARAGON STEP 1 · ACS K2 · R1</span></div>
+      <div class="step"><b>Pre-Maneuver Checklist.</b><span class="co">PARAGON STEP 2 · R4</span></div>
+      <div class="step"><b>Clearing Turns.</b><span class="co">PARAGON STEP 3 · R5 COLLISION HAZARDS</span></div>
+      <div class="step">Configure for <b>straight and level</b>, select an <b>outside reference</b> point, set the <b>cowl flaps open</b>. <b>Mixtures Rich, Props Full Forward.</b><span class="co">PARAGON STEP 4 · K3</span></div>
+      <div class="step">Reduce power to <b class="cy">15"</b> while pitching to <b>maintain altitude</b>.<span class="co">PARAGON STEP 5 · STANDARD POWER “VMC/DRAG DEMO 15" FWD”</span></div>
+    </div>
+    <div class="col w40">
+      <div class="draw-box">
+        <svg class="dw" viewBox="0 0 600 560">
+          <rect x="0" y="400" width="600" height="160" class="ground"/>
+          <path d="M440 400l40-70 40 70z" fill="#1d3a2a"/><circle cx="480" cy="320" r="10" fill="#ffb21f"/><text class="lbl" x="360" y="300" style="fill:#ffb21f">REFERENCE</text>
+          <path class="draw" data-keepdash d="M60 220C140 150 220 150 300 220S460 290 540 220" stroke="#2ad8f0" stroke-width="4" fill="none" stroke-dasharray="14 10"/>
+          <text class="lbl" x="170" y="130" style="fill:#2ad8f0">CLEARING TURNS</text>
+          <path d="M20 480H580" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="10 8"/><text class="lbl" x="40" y="520" style="fill:#ff4d5e">RECOVER ABOVE 3,000 FT AGL</text>
+          <path id="su" d="M40 60H560" fill="none"/>
+          <use href="#tw-top" class="fly tw" data-path="#su" data-dur="6" data-scale="1.3" data-loop/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 PTS REV 4.0, 08/2024 version p. 122 steps 1–5 and p. 14 (standard power settings) · FAA-S-ACS-25 Appendix 2</div>
+  <aside class="notes"><p>Paragon has no diagram for this task ("DIAGRAM: N/A"). The drawing is a reminder of the set-up only.</p><p>Mixtures rich and props full forward means the operating engine will have full power available (POH Figure 5-21 conditions: full rich, 2700 RPM, full throttle) and, with its throttle closed, the "failed" engine's propeller is turned largely by the airflow (AFH 12-9: below the green arc "it is usually the windmilling propeller that powers the engine"). Treating that reading as the windmilling case is this deck's reading of Paragon steps 7 and 15; Paragon itself does not use the word.</p></aside>
+</section>
+
+<!-- 19 STEPS 6-8 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 6–8</span>Fail the left engine · K5d · K6 · K7 · S2d</div>
+  <h2 class="b">Close the left throttle at 88, full power right, note the VSI, then zero thrust</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 5">
+      <div class="step">At <b class="cy">88 KIAS</b>, <b>close the left throttle</b> and apply <b>full power</b> to the right engine.<span class="co">PARAGON STEP 6 · K7 SMOOTH CONTROL</span></div>
+      <div class="step">Adjust <b>pitch to maintain 88 KIAS</b>. <b class="am">Note VSI.</b><span class="co">PARAGON STEP 7 · K6 AIRSPEED CONTROL</span></div>
+      <div class="step"><b>Simulate feather</b> (<b class="cy">12'' MP approximately</b>) on the left engine. <b class="am">Note VSI.</b><span class="co">PARAGON STEP 8 · ZERO THRUST · S2d</span></div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 600">
+        <g transform="translate(380 250)"><use href="#tw-top" class="tw" transform="scale(4)"/></g>
+        <!-- left prop changes: windmilling disc pulsing then feathered line -->
+        <ellipse cx="326" cy="174" rx="40" ry="7" fill="#ff4fd8"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.5;.95;1" dur="8s" repeatCount="indefinite"/></ellipse>
+        <rect x="290" y="171" width="72" height="6" fill="#3fe08f" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.45;.5;.95;1" dur="8s" repeatCount="indefinite"/></rect>
+        <path d="M600 120v-80" stroke="#3fe08f" stroke-width="8" marker-end="url(#arw-gr)"/><text class="lbl" x="560" y="150" style="fill:#3fe08f">full power</text>
+        <text class="vsi-cap" x="40" y="470"><tspan>LEFT: throttle closed, prop forward</tspan><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.5;.95;1" dur="8s" repeatCount="indefinite"/></text>
+        <text class="vsi-cap" x="40" y="470" style="fill:#3fe08f" opacity="0"><tspan>LEFT: ≈ 12" MP · zero thrust</tspan><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.45;.5;.95;1" dur="8s" repeatCount="indefinite"/></text>
+        <text class="lbl" x="40" y="520">bank ≈ 2–3° toward the right (operating) engine</text>
+        <text class="lbl" x="40" y="560" style="fill:#8592a8">pitch for 88 KIAS · note VSI each time</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 PTS REV 4.0, 08/2024 version p. 122 steps 6–8 · Seminole POH VB-2636 pp. 3-17 (bank), 4-29 (zero thrust 2180 RPM at 88 KIAS) · AFH pp. 13-35, 13-36 · animated drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Step 7 reading: the left engine's throttle is closed with its propeller control full forward, so its propeller is turned by the airflow: this approximates the windmilling propeller (K5d). Step 8 reading: zero thrust, the simulated feathered propeller. The difference between the two readings is the AFH 13-36 lesson.</p><p>Smooth throttle movement: AFH 13-35 "The FAA recommends that all in-flight simulated engine failures below 3,000 feet AGL, be introduced with a smooth reduction of the throttle." POH 4.5s caution: full throttle to idle in less than 2 seconds may be harmful to the engine.</p><p>Seminole engines counter-rotate (POH 7.5): "Counter-rotating propellers provide balanced thrust during takeoff and climb which eliminates the critical engine factor in single-engine flight." Paragon fails the left engine. AFH 13-24: with a counter-rotating right engine "the degree of asymmetrical thrust is the same with either engine inoperative. No engine is more critical than the other…"</p></aside>
+</section>
+
+<!-- 20 STEPS 9-11 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 9–11</span>Airspeed · K4 · K6 · S1 · S3</div>
+  <h2 class="b">Pitch for 82, note the VSI; pitch for 100, note it; return to 88</h2>
+  <div class="row">
+    <div class="col"><div class="proc" style="counter-reset:p 8">
+      <div class="step"><b>Pitch for 82 KIAS</b>. <b class="am">Note VSI.</b><span class="co">PARAGON STEP 9 · BELOW VYSE · = VSSE / VXSE</span></div>
+      <div class="step"><b>Pitch for 100 KIAS</b>. <b class="am">Note VSI.</b><span class="co">PARAGON STEP 10 · ABOVE VYSE</span></div>
+      <div class="step"><b>Return to 88 KIAS.</b><span class="co">PARAGON STEP 11 · AT VYSE</span></div>
+    </div>
+      <div class="call warn b" style="margin-top:22px"><span class="lbl">Never slower than 82</span>POH 4.5q: VSSE 82 KIAS. AFH 13-18: “No engine failure should ever be introduced below safe, intentional one-engine inoperative speed (VSSE).”</div>
+    </div>
+    <div class="col w45" style="align-items:center">
+      <div class="ai b" data-seq="3,2.5;5,2.5;5,2.5;1,2.5;1,2.5;3,2.5" data-caps="88 KIAS · ZERO THRUST · NOTE VSI|PITCH UP · SLOW TO 82|82 KIAS · NOTE VSI|PITCH DOWN · ACCELERATE TO 100|100 KIAS · NOTE VSI|RETURN TO 88" data-loop data-hold="1.6"></div>
+      <p class="dim b" style="font-size:22px;text-align:center;max-width:620px;margin-top:70px">Bank held about 2.5° right (left engine failed). Pitch values illustrative: read the real attitude for each speed in the airplane.</p>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 PTS REV 4.0, 08/2024 version p. 122 steps 9–11 · Seminole POH VB-2636 pp. 3-17, 4-27 · AFH pp. 13-18, 13-29 · animated attitude indicator by Savary Lesson Plans (pitch illustrative)</div>
+  <aside class="notes"><p>What the learner should see: the best VSI reading at 88 KIAS; a worse reading at 82 and at 100 KIAS (K4). Say it while flying (S1: demonstrate, describe, and explain).</p><p>AFH 13-29: "The only significant difference would be the pitch attitude required to maintain VYSE under different density altitude, power available, and weight conditions." Give the airplane time to stabilize at each speed before reading the VSI (K6, airspeed control throughout the demonstration).</p><p>Zero thrust rpm varies with airspeed (POH 4-29: 1850 RPM at 82, 2510 at 100). Brief whether the instructor will reset it at each speed.</p></aside>
+</section>
+
+<!-- 21 STEPS 12-15 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 12–15</span>Configuration · K5a–d · S2a–d · S3</div>
+  <h2 class="b">At 88: flaps 25°, flaps 40°, gear down, left throttle idle. Note the VSI each time</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 11">
+      <div class="step"><b>Add Flaps 25°.</b> <b class="am">Note VSI.</b><span class="co">PARAGON STEP 12 · K5b · S2b</span></div>
+      <div class="step"><b>Add Flaps 40°.</b> <b class="am">Note VSI.</b><span class="co">PARAGON STEP 13 · K5b · S2b</span></div>
+      <div class="step"><b>Extend Landing Gear.</b> <b class="am">Note VSI.</b><span class="co">PARAGON STEP 14 · K5a/K5c · S2a/S2c</span></div>
+      <div class="step"><b>Set left throttle to IDLE.</b> <b class="am">Note VSI.</b><span class="co">PARAGON STEP 15 · K5d · S2d WINDMILLING</span></div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 600">
+        <g transform="translate(400 210) scale(5)" fill="#f7f4ec">
+          <path d="M44 0c0-3-4-5-10-5H-20l-14-3v-1l-6-14h-6l2 18v6l6 2H34c6 0 10-1 10-3z"/>
+          <path d="M-52-24h16v3h-16z"/><path d="M-8 1h22v3H-8z" opacity=".85"/>
+          <path d="M-2-3h24c3 0 4 2 4 3s-1 3-4 3H-2z" fill="#c6cfdd"/><path d="M27-9v18" stroke="#c6cfdd" stroke-width="1"/>
+        </g>
+        <!-- flaps 25 then 40 -->
+        <path d="M370 232l-34 22" stroke="#ffb21f" stroke-width="10" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.2;.22;.4;1" dur="10s" repeatCount="indefinite"/></path>
+        <path d="M370 232l-26 34" stroke="#ff4d5e" stroke-width="10" stroke-linecap="round" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.4;.42;.97;1" dur="10s" repeatCount="indefinite"/></path>
+        <!-- gear -->
+        <g opacity="0"><path d="M525 232v48M455 232v50" stroke="#ffb21f" stroke-width="6"/><circle cx="525" cy="286" r="11" fill="#ffb21f"/><circle cx="455" cy="290" r="13" fill="#ffb21f"/>
+          <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.6;.62;.97;1" dur="10s" repeatCount="indefinite"/></g>
+        <!-- trend bar -->
+        <rect x="80" y="360" width="660" height="40" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="2"/>
+        <rect x="80" y="360" height="40" rx="8" fill="#ff4d5e" width="40"><animate attributeName="width" values="40;40;250;400;560;660;660" keyTimes="0;.2;.22;.42;.62;.82;1" dur="10s" repeatCount="indefinite"/></rect>
+        <text class="lbl" x="80" y="440">VSI trend: lost climb grows with each item (no scale)</text>
+        <text class="vsi-cap" x="80" y="500">88 · CLEAN · ZERO THRUST<animate attributeName="opacity" values="1;1;0;0;0" keyTimes="0;.19;.2;.99;1" dur="10s" repeatCount="indefinite"/></text>
+        <text class="vsi-cap" x="80" y="500" opacity="0">+ FLAPS 25°<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.2;.22;.4;1" dur="10s" repeatCount="indefinite"/></text>
+        <text class="vsi-cap" x="80" y="500" opacity="0">+ FLAPS 40°<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.4;.42;.6;1" dur="10s" repeatCount="indefinite"/></text>
+        <text class="vsi-cap" x="80" y="500" opacity="0">+ GEAR DOWN<animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.6;.62;.8;1" dur="10s" repeatCount="indefinite"/></text>
+        <text class="vsi-cap" x="80" y="500" opacity="0" style="fill:#ff4fd8">+ LEFT THROTTLE IDLE · WINDMILLING<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.8;.82;.97;1" dur="10s" repeatCount="indefinite"/></text>
+        <text class="lbl" x="80" y="560" style="fill:#8592a8">gear up + MP &lt; 14" or flaps 25°/40°: CHECK GEAR</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 PTS REV 4.0, 08/2024 version p. 122 steps 12–15 · Seminole POH VB-2636 pp. 3-16, 7-51 · PHAK p. 11-8 · animated drawing by Savary Lesson Plans (trend only, not to scale)</div>
+  <aside class="notes"><p>K5a gear, K5b flaps, K5c gear and flaps, K5d windmilling propeller: each one is seen here. Paragon adds the flaps first (25°, 40°) with the gear up, then the gear (now gear and flaps, K5c), then idles the left throttle so its propeller windmills with everything extended.</p><p>POH 7-51: a CHECK GEAR CAS message appears when "The gear is not down and locked down and the manifold pressure is below 14 inches on either one or both engines" and when "The gear is not down and locked and wing flaps are extended to the second or third notch position". So expect it from step 7 on (left throttle closed, then about 12" MP), not only when the flaps go down. The low-manifold-pressure aural may be muted with the WARNING or CAUTION softkey. The aural alert triggered by flap position "can only be silenced by retracting the flaps or by extending the gear". Brief it so it is not a surprise (R6 distractions).</p><p>Note the bar is a trend only. The POH penalties (−250, −490, −525, −200 fpm) are given for specific combinations (slide 9); the VSI in flight gives today's values.</p></aside>
+</section>
+
+<!-- 22 RECOVERY 16-18 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 16–18</span>Recovery · S4 · R2 · R4</div>
+  <h2 class="b">Recover: both throttles 20", flaps up in steps, positive rate below 109, gear up</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 15">
+      <div class="step">Set <b>throttles to 20" MAP</b>, and retract <b>flaps in increments to 0°</b>.<span class="co">PARAGON STEP 16 · R4 CONFIGURING</span></div>
+      <div class="step">Verify <b>positive rate below 109 KIAS</b>, then <b>raise landing gear</b>.<span class="co">PARAGON STEP 17 · POH VLO RETRACTION 109 KIAS</span></div>
+      <div class="step">Return the aircraft to <b>cruise flight</b> by <b>syncing the power</b> on both engines and <b>trimming</b> for level flight.<span class="co">PARAGON STEP 18 · ACS S4</span></div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 560">
+        <line x1="40" y1="460" x2="720" y2="460" stroke="#1c2a44" stroke-width="2"/>
+        <path id="rec" class="path draw" data-dur="3" d="M40 300C200 330 280 360 330 360S470 330 560 260 680 200 720 190"/>
+        <circle class="pt b" data-d="1" cx="330" cy="360" r="10"/><text class="lbl-lg b" data-d="1" x="318" y="410">16</text>
+        <circle class="pt b" data-d="1.8" cx="520" cy="290" r="10"/><text class="lbl-lg b" data-d="1.8" x="530" y="340">17</text>
+        <circle class="pt b" data-d="2.6" cx="700" cy="194" r="10"/><text class="lbl-lg b" data-d="2.6" x="690" y="160">18</text>
+        <text class="lbl b" data-d="1" x="40" y="80">16 · 20" both engines · flaps up in steps</text>
+        <text class="lbl b" data-d="1.8" x="40" y="112">17 · positive rate, below 109 · gear up</text>
+        <text class="lbl b" data-d="2.6" x="40" y="144">18 · sync power · trim · cruise</text>
+        <use href="#tw-top" class="fly tw" data-path="#rec" data-dur="5" data-d="2" data-scale="1.3" data-loop/>
+        <text class="lbl" x="40" y="520" style="fill:#8592a8">profile sketch, not to scale</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 PTS REV 4.0, 08/2024 version p. 122 recovery steps 16–18 · Seminole POH VB-2636 §2.3 p. 2-2 (VLO retraction 109 KIAS, VFE 111 KIAS) · FAA-S-ACS-25 AI.XIII.C.S4 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>ACS S4: "Return to normal cruise flight at the altitude and heading specified by the evaluator." Brief the altitude and heading before the demonstration so the recovery has a target.</p><p>Restoring power on the simulated failed engine after a long period at low power: AFH 13-36, "If possible, avoid high power applications immediately following a prolonged cool-down at a zero-thrust power setting." Paragon sets both throttles to 20" first.</p></aside>
+</section>
+
+<!-- 23 K6 K7 TECHNIQUE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">K6 · K7</span>Airspeed control and smooth, coordinated control</div>
+  <h2 class="b sm">Pitch holds the airspeed, rudder holds the heading, trim takes the load</h2>
+  <div class="grid g2">
+    <div class="card b"><h3 class="cy">K6 · Airspeed control throughout</h3><p>Pitch for the target (88, 82, 100, 88) and wait for the airspeed to settle before reading the VSI. Each configuration change at 88 needs a new pitch attitude to hold 88.</p><p class="dim" style="font-size:22px">Paragon steps 7, 9–11: “Adjust pitch to maintain 88 KIAS”, “Pitch for 82 KIAS”.</p></div>
+    <div class="card b"><h3 class="gr">K7 · Smooth control and coordination</h3><p>Rudder first to stop the yaw, then a slight bank toward the operating engine, then rudder trim. Smooth throttle movement on both engines.</p><p class="dim" style="font-size:22px">AFH 13-31 · POH 3-17 · AFH 13-35</p></div>
+  </div>
+  <div class="row" style="margin-top:20px;align-items:flex-start">
+    <div class="call faa b col"><span class="lbl">AFH p. 13-31</span>“After rudder is applied to stop the yaw, a slight amount of aileron should be used to bank the airplane toward the operative engine… Trim should be adjusted to lower the control forces.”</div>
+    <div class="call faa b col"><span class="lbl">AFH p. 13-18</span>“For spin avoidance when practicing engine failures, the flight instructor should pay strict attention to the maintenance of proper airspeed and bank angle as the learner executes the appropriate procedure.”</div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 13-18, 13-31, 13-35 · Seminole POH VB-2636 p. 3-17 · Paragon PA-44 PTS REV 4.0, 08/2024 version pp. 66–67, 122</div>
+  <aside class="notes"><p>K6 and K7 are what the evaluator watches while the CFI applicant talks. A rushed configuration change with a big pitch excursion gives a VSI reading that is mostly the zoom or dive, not the drag. Stabilize, then read.</p><p>AFH 13-31: "Climb performance suffers when bank angles exceed approximately 2 or 3°."</p></aside>
+</section>
+
+<!-- 24 TEACHING IT -->
+<section data-part="teach">
+  <div class="kick b"><span class="tag gr">S1 · R6</span>Teaching the demonstration</div>
+  <h2 class="b sm">Brief it, assign the engines out loud, then explain each VSI change as it happens</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH p. 13-35 · Multiengine Training Considerations</span>“The participants should conduct a preflight briefing of the objectives, maneuvers, expected learner actions, and completion standards before the flight begins.” · “A clear understanding exists as to how simulated emergencies will be introduced, and what action the learner is expected to take.”</div>
+      <div class="call faa b"><span class="lbl">AFH p. 13-36</span>“Any ambiguity as to who is operating what systems or controls increases the likelihood of an unintended outcome.”</div>
+      <div class="call faa b"><span class="lbl">ACS-25 Appendix 2 · positive exchange of flight controls</span>“You have the flight controls.” · “I have the flight controls.” · “You have the flight controls.”</div>
+    </div>
+    <div class="col w40">
+      <div class="card b"><h3 class="cy">AIH · demonstration-performance</h3><p>Five phases: <b>explanation, demonstration, learner performance, instructor supervision, and evaluation.</b> On the ground: explain the sequence and the VSI log. In the air: demonstrate and explain each reading, then let the learner fly it.</p></div>
+      <div class="call tip b"><span class="lbl">Make the numbers stick</span>Have the learner write each VSI reading on a kneeboard line: 88 throttle closed, 88 zero thrust, 82, 100, flaps 25, flaps 40, gear, left throttle idle.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 13-35, 13-36 · Aviation Instructor's Handbook FAA-H-8083-9B p. 5-21 · FAA-S-ACS-25 Appendix 2 p. 100 · AI.XIII.C.S1</div>
+  <aside class="notes"><p>S1: "Demonstrate, describe, and explain effects of various airspeeds and configurations during engine inoperative performance." The CFI applicant flies and explains at the same time.</p><p>AFH 13-36: to show what the airplane does at higher weights, altitudes and temperatures, "the instructor may occasionally artificially limit the amount of manifold pressure available on the operative engine." Avoid loading passengers to practice at maximum weight (AFH 13-36).</p></aside>
+</section>
+
+<!-- 25 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS-25 AI.XIII.C</span>Knowledge · risk management · skills</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 26 LIMITS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Standards</span>Numbers that bound the demonstration</div>
+  <h2 class="b">No numeric tolerance in the task: these limits come from the ACS appendix and the POH</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">3,000<small>ft AGL</small></div><div class="k">Complete no lower</div><div class="s2">ACS-25 Appendix 2</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="88">0</span><small>KIAS</small></div><div class="k">VYSE reference</div><div class="s2">POH 2.3</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="82">0</span><small>KIAS</small></div><div class="k">Never below VSSE</div><div class="s2">POH 4.5q · AFH 13-18</div></div>
+    <div class="stat b"><div class="v">2–3<small>°</small></div><div class="k">Bank toward operating engine</div><div class="s2">POH 3-17</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px">
+    <tr><th>Item</th><th>Value</th><th>Source</th></tr>
+    <tr><td class="k">Flap extension at 88 KIAS</td><td>below VFE 111 KIAS</td><td>POH 2.3</td></tr>
+    <tr><td class="k">Gear retraction in the recovery</td><td>positive rate, below VLO 109 KIAS</td><td>Paragon step 17 · POH 2.3</td></tr>
+    <tr><td class="k">Return (S4)</td><td>altitude and heading specified by the evaluator</td><td>ACS AI.XIII.C.S4</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 AI.XIII.C and Appendix 2 p. 101 · Seminole POH VB-2636 §2.3, §4.5q, p. 3-17 · AFH p. 13-18 · Paragon PA-44 PTS REV 4.0, 08/2024 version p. 122</div>
+  <aside class="notes"><p>The task's skill elements have no ± tolerances. S3 asks the applicant to "Maintain appropriate airspeed, attitude, and altitude combinations for the various configurations": hold each target speed while the VSI is read.</p></aside>
+</section>
+
+<!-- 27 KNOWLEDGE -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Knowledge</span>K1–K8 · describing and explaining</div>
+  <h2 class="b sm">Knowledge elements, exact ACS wording, and where each is taught</h2>
+  <div class="grid g2" style="gap:6px 30px">
+    <div class="el b"><span class="c ck">K1</span><span class="x"><b>Purpose for and elements of demonstration of effects of various airspeeds and configurations during engine inoperative performance.</b><span class="why">Slides 3–4</span></span></div>
+    <div class="el b"><span class="c ck">K2</span><span class="x"><b>Selection of appropriate altitude for the demonstration.</b><span class="why">Slide 15 · Paragon step 1</span></span></div>
+    <div class="el b"><span class="c ck">K3</span><span class="x"><b>Proper entry procedure to include pitch attitude, bank attitude, and airspeed.</b><span class="why">Slides 13–14, 18–19 · 88 KIAS, 2–3° bank</span></span></div>
+    <div class="el b"><span class="c ck">K4</span><span class="x"><b>Effects on performance of airspeed changes at, above, and below VYSE.</b><span class="why">Slides 7–8, 20</span></span></div>
+    <div class="el b"><span class="c ck">K5</span><span class="x"><b>Effects on performance of various configurations including: a. Landing gear extended · b. Wing flaps extended · c. Landing gear and wing flaps extended · d. Windmilling propeller on the inoperative engine</b><span class="why">K5a–c slides 9–10, 21 · K5d slides 11–12, 19, 21</span></span></div>
+    <div class="el b"><span class="c ck">K6</span><span class="x"><b>Airspeed control throughout the demonstration.</b><span class="why">Slides 20, 23</span></span></div>
+    <div class="el b"><span class="c ck">K7</span><span class="x"><b>Smooth control technique and coordination throughout the demonstration.</b><span class="why">Slides 13, 19, 23</span></span></div>
+    <div class="el b"><span class="c ck">K8</span><span class="x"><b>Common errors related to this Task.</b><span class="why">No FAA common-errors list exists for this task; the CFI covers it verbally.</span></span></div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 AI.XIII.C Knowledge elements K1–K8, p. 89</div>
+</section>
+
+<!-- 28 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R6 · identify, assess, mitigate</div>
+  <h2 class="b sm">Six risks, and how the CFI manages each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Altitude selection.</b><span class="why">Every item costs altitude; above the single-engine service ceiling the airplane sinks even clean. Mitigate: enter high enough to finish no lower than 3,000 ft AGL (ACS App. 2, Paragon step 1).</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Entry and recovery procedures.</b><span class="why">Smooth throttle reductions (AFH 13-35, POH 4-29 caution); recovery per Paragon 16–18: 20" both, flaps up in increments, gear up below 109 KIAS with a positive rate.</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Loss of control or stall.</b><span class="why">Never below VSSE 82 KIAS; VMCA is defined by aerodynamic stall (POH 2.3); hold airspeed and bank (AFH 13-18); rudder before aileron (AFH 13-31).</span></span></div>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Configuring the airplane.</b><span class="why">Flaps only below VFE 111, gear retraction below 109; expect CHECK GEAR from MP below 14" or flaps 25°/40° (POH 7-51); restore every item.</span></span></div>
+  <div class="el b"><span class="c cr">R5</span><span class="x"><b>Collision hazards.</b><span class="why">Clearing turns (Paragon step 3); the ACS requires continual alertness for other traffic (Appendix 2).</span></span></div>
+  <div class="el b"><span class="c cr">R6</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Brief who operates which engine (AFH 13-36); fly first: “Airplanes have been lost at altitude due to apparent fixation on the engine problem” (AFH 13-34); keep the outside reference.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 AI.XIII.C R1–R6 pp. 89–90, Appendix 2 · AFH pp. 13-18, 13-31, 13-34 to 13-36 · Seminole POH VB-2636 §2.3, 4-29, 7-51 · Paragon PA-44 PTS REV 4.0, 08/2024 version p. 122</div>
+</section>
+
+<!-- 29 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S5 · demonstrates and simultaneously explains</div>
+  <h2 class="b sm">Skills the examiner will watch, exact ACS wording</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Demonstrate, describe, and explain effects of various airspeeds and configurations during engine inoperative performance.</b><span class="why">Paragon steps 6–15 with a spoken explanation at each VSI reading.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Demonstrate smooth control inputs when transitioning between various airspeeds and configurations, which include: a. Landing gear extended · b. Wing flaps extended · c. Landing gear and wing flaps extended · d. Windmilling propeller on the inoperative engine</b><span class="why">S2a step 14 · S2b steps 12–13 · S2c step 14 · S2d steps 7 and 15.</span></span></div>
+  <div class="el b"><span class="c cs">S3</span><span class="x"><b>Maintain appropriate airspeed, attitude, and altitude combinations for the various configurations.</b><span class="why">Pitch for the target speed, 2–3° bank, read the VSI once stable.</span></span></div>
+  <div class="el b"><span class="c cs">S4</span><span class="x"><b>Return to normal cruise flight at the altitude and heading specified by the evaluator.</b><span class="why">Paragon steps 16–18.</span></span></div>
+  <div class="el b"><span class="c cs">S5</span><span class="x"><b>Analyze and correct common errors related to this Task.</b><span class="why">No FAA common-errors list exists for this task; the CFI covers it verbally.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 AI.XIII.C Skills S1–S5, p. 90 · Paragon PA-44 PTS REV 4.0, 08/2024 version p. 122</div>
+  <aside class="notes"><p>The deck ends here by design: no FAA handbook has a common-errors list for this exact task, so there is no errors slide (owner rule). K8 and S5 stay in the ACS list and are covered verbally.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

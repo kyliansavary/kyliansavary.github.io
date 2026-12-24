@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Before Takeoff Check (Seminole) · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+<style>
+.poh-list{font:500 21px/1.42 "B612 Mono",monospace;color:var(--ink2);display:flex;flex-direction:column}
+.poh-list div{display:flex;gap:10px;white-space:nowrap}
+.poh-list div span:first-child{flex:0 0 auto}
+.poh-list div i{flex:1;border-bottom:2px dotted rgba(133,146,168,.45);transform:translateY(-7px)}
+.poh-list div span:last-child{color:var(--ink);flex:0 0 auto}
+.poh-list h4{margin:10px 0 4px;font:700 21px/1.2 Barlow,sans-serif;color:#9db8ff;white-space:normal}
+.poh-list h4:first-child{margin-top:0}
+.poh-list em{font-style:normal;color:#ffb21f;font-size:.86em;margin-left:8px}
+.mini{font-size:23px;line-height:1.36}
+.proc.tight>div{padding:6px 0 10px 70px;font-size:24px}
+.proc.tight>div::before{width:44px;height:44px;font-size:21px;line-height:38px;left:-24px;top:2px}
+.el.sm{padding:8px 0}.el.sm .x{font-size:24px}
+.t.sm td,.t.sm th{font-size:22px;padding:7px 12px}
+</style>
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Before Takeoff Check (Seminole)","codes":["PA.II.F","CA.II.F","AI.V.F"],"aircraft":"Piper Seminole · PA-44-180","back":"../../#maneuvers",
+"acs":{"PA.II.F":["K1","K1a","K1b","K1c","R1","R2","R3","R4","S1","S2","S3","S4","S5"],
+"CA.II.F":["K1","K1a","K1b","K1c","R1","R2","R3","R4","S1","S2","S3","S4","S5"],
+"AI.V.F":["K1","K1a","K1b","K1c","R1","R2","R3","R4","S1","S2","S3","S4","S5"]}}</script>
+<!-- original twin drawings for this deck (Savary Lesson Plans): two nacelles, counter-rotating props, T-tail stabilator -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="bt-top" fill="currentColor"><path d="M0-38c3.6 0 5 5 5 12V21l-2 10h-6l-2-10V-26c0-7 1.4-12 5-12z"/><path d="M-58-4H58l-2.4 9H-55.6z"/><rect x="-25" y="-20" width="10" height="30" rx="4.5"/><rect x="15" y="-20" width="10" height="30" rx="4.5"/><path d="M-18 27h36v5.5h-36z"/><path d="M-32-22.5h24M8-22.5h24" stroke="currentColor" stroke-width="1.8"/><circle cy="-27" r="1.8" fill="#0b1424"/></g>
+<g id="bt-side" fill="currentColor"><path d="M-44-2L-32-6H14C26-6 35-3 40 0C35 3 26 5 14 5H-33L-44 1z"/><path d="M-44-2L-40-25H-33L-29-6z"/><path d="M-49-28H-26v3.4H-49z"/><path d="M1 0h25c4 0 6 1.5 6 3.2s-2 3.2-6 3.2H1z" opacity=".8"/><path d="M33-8v21" stroke="currentColor" stroke-width="1.5" opacity=".6"/><path d="M16-4h8v3h-8z" fill="#0b1424" opacity=".7"/><path d="M9 6v6M30 4v8" stroke="currentColor" stroke-width="1.7"/><circle cx="9" cy="13" r="2.5"/><circle cx="30" cy="13" r="2.3"/></g>
+</defs></svg>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Preflight procedures · AMEL</span>Private · Commercial · CFI</div>
+  <h1 class="b" style="margin-top:26px;font-size:124px">Before<br>Takeoff<br>Check</h1>
+  <div class="sub b">Piper Seminole PA-44-180<br>Two engines, two propellers,<br>one go/no-go decision</div>
+  <div class="codes b"><span><b>PA.II.F</b> Private ACS-6C</span><span><b>CA.II.F</b> Commercial ACS-7B</span><span><b>AI.V.F</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:60px;top:130px;width:760px;height:690px">
+    <svg class="dw" viewBox="0 0 1000 900">
+      <rect x="770" y="0" width="160" height="900" fill="#1a2130" stroke="#2a3446" stroke-width="2"/>
+      <line x1="850" y1="20" x2="850" y2="600" stroke="#f7f4ec" stroke-width="5" stroke-dasharray="40 30"/>
+      <text x="850" y="700" text-anchor="middle" style="font:700 64px 'Barlow Condensed';fill:#f7f4ec">36</text>
+      <g fill="#f7f4ec"><rect x="785" y="740" width="10" height="70"/><rect x="805" y="740" width="10" height="70"/><rect x="885" y="740" width="10" height="70"/><rect x="905" y="740" width="10" height="70"/></g>
+      <rect x="60" y="800" width="710" height="70" fill="#1a2130"/>
+      <line x1="60" y1="835" x2="710" y2="835" stroke="#ffb21f" stroke-width="3"/>
+      <g stroke="#ffb21f" stroke-width="4"><line x1="725" y1="802" x2="725" y2="868"/><line x1="737" y1="802" x2="737" y2="868"/><line x1="751" y1="802" x2="751" y2="868" stroke-dasharray="8 7"/><line x1="763" y1="802" x2="763" y2="868" stroke-dasharray="8 7"/></g>
+      <rect x="240" y="420" width="420" height="380" fill="#151c29" stroke="#2a3446" stroke-width="2"/>
+      <text class="lbl b" x="450" y="455" text-anchor="middle" data-d=".6">RUN-UP AREA</text>
+      <path class="wind b" data-d="1" d="M450 110V260"/>
+      <text class="lbl b" x="470" y="160" data-d="1" style="fill:#f7f4ec">WIND 360°</text>
+      <path id="hero" class="path draw" data-dur="2.6" d="M80 835H300C400 835 450 780 450 700V580"/>
+      <circle class="pt" cx="450" cy="580" r="9"/>
+      <text class="lbl b" x="450" y="720" text-anchor="middle" data-d="2.6" style="fill:#ff4fd8">NOSE INTO WIND</text>
+      <text class="lbl b" x="450" y="755" text-anchor="middle" data-d="2.8" style="fill:#2ad8f0">L · R ENGINES CHECKED</text>
+      <use href="#bt-top" class="fly acft" data-path="#hero" data-dur="6" data-scale="1.7" data-loop/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers the before takeoff check (PA.II.F, CA.II.F, AI.V.F) in the multiengine airplane: the Piper Seminole PA-44-180 with Garmin G1000. The Pilot 100i deck covers the same ACS codes in the single-engine airplane. The ACS elements are identical on all three tests; the CFI applicant also teaches them while doing them.</p><p>Airplane numbers and checklists: Seminole POH VB-2636 (Ground Check 4.5f, Before Takeoff 4.5g). Paragon PA-44 Pilot Training Supplement REV 4.0, 08/2024 version has no separate before-takeoff task: Takeoff and Climb Task A step 1 requires all before takeoff checklists complete before calling the tower. FAA guidance: AFH chapters 2 and 13.</p></aside>
+</section>
+
+<!-- 2 ROUTE -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Four legs, from why the twin run-up matters to what the examiner looks for</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C300 460 300 140 560 140S840 420 1080 420 1340 140 1580 140"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="520">1 · Why</text><text class="lbl" x="20" y="550">objective · twin climb after a failure</text></g>
+      <g class="b" data-d=".8"><circle cx="560" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="380" y="90">2 · Knowledge</text><text class="lbl" x="380" y="60">feather · governor · mags · fuel · limits</text></g>
+      <g class="b" data-d="1.2"><circle cx="1080" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="930" y="490">3 · Seminole procedure</text><text class="lbl" x="930" y="520">POH checklists · performance · safety brief</text></g>
+      <g class="b" data-d="1.6"><circle cx="1580" cy="140" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1490" y="40" text-anchor="end">4 · Risks &amp; standards</text><text class="lbl" x="1490" y="70" text-anchor="end">runway · wake · engine failure</text><text class="lbl" x="1490" y="98" text-anchor="end">every K, R and S element</text></g>
+      <use href="#bt-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.2"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>The knowledge section explains every limit the student reads during the run-up (500, 175, 50, 300, 550–650), so the procedure section only has to put them in POH order.</p></aside>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS · AFH 2-21</span>Objective · AMEL notes</div>
+  <h2 class="b sm">A systematic POH check of engines, controls, systems, instruments and avionics, done twice over</h2>
+  <div class="row">
+    <div class="col w55">
+      <div class="call faa b mini"><span class="lbl">AFH 2-21</span>“The before-takeoff check is the systematic AFM/POH procedure for checking the engine, controls, systems, instruments, and avionics prior to flight.”</div>
+      <div class="call faa b mini"><span class="lbl">PA.II.F · CA.II.F objective</span>“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with before takeoff check.”</div>
+      <div class="call faa b mini"><span class="lbl">AI.V.F objective</span>“To determine the applicant understands before takeoff checks, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.”</div>
+      <div class="call b mini"><span class="lbl">AMEL</span>The task carries no ASEL/AMEL split: every element applies in the twin. Adding an AMEL rating to a Private or Commercial ASEL certificate: Area II Tasks <b>A, B, C, D, F</b> are required (F is this task). CFI adding a multiengine rating: Area V, “the evaluator must select at least one Task.”</div>
+    </div>
+    <div class="draw-box">
+      <svg class="dw" viewBox="0 0 600 640">
+        <rect x="40" y="30" width="520" height="590" rx="18" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <rect x="220" y="10" width="160" height="44" rx="8" fill="#1c2a44"/>
+        <text x="300" y="100" text-anchor="middle" style="font:700 30px 'Barlow Condensed';fill:#eef2f8">GROUND CHECK · BEFORE TAKEOFF</text>
+        <g class="lbl"><text x="90" y="160">Propeller feather</text><text x="90" y="230">Magnetos</text><text x="90" y="300">ALT-AIR</text><text x="90" y="370">Propeller exercise</text><text x="90" y="440">Idle</text><text x="90" y="510">Fuel · pumps</text><text x="90" y="580">Cowl flaps</text></g>
+        <g class="lbl" style="fill:#2ad8f0"><text x="410" y="125" text-anchor="middle">L</text><text x="490" y="125" text-anchor="middle">R</text></g>
+        <g stroke="#1c2a44" stroke-width="2"><line x1="90" y1="175" x2="530" y2="175"/><line x1="90" y1="245" x2="530" y2="245"/><line x1="90" y1="315" x2="530" y2="315"/><line x1="90" y1="385" x2="530" y2="385"/><line x1="90" y1="455" x2="530" y2="455"/><line x1="90" y1="525" x2="530" y2="525"/><line x1="90" y1="595" x2="530" y2="595"/></g>
+        <g fill="none" stroke="#3fe08f" stroke-width="7" stroke-linecap="round">
+          <path class="draw" data-d=".3" data-dur=".35" d="M396 152l12 12 20-26"/><path class="draw" data-d=".6" data-dur=".35" d="M476 152l12 12 20-26"/>
+          <path class="draw" data-d=".9" data-dur=".35" d="M396 222l12 12 20-26"/><path class="draw" data-d="1.2" data-dur=".35" d="M476 222l12 12 20-26"/>
+          <path class="draw" data-d="1.5" data-dur=".35" d="M396 292l12 12 20-26"/><path class="draw" data-d="1.8" data-dur=".35" d="M476 292l12 12 20-26"/>
+          <path class="draw" data-d="2.1" data-dur=".35" d="M396 362l12 12 20-26"/><path class="draw" data-d="2.4" data-dur=".35" d="M476 362l12 12 20-26"/>
+          <path class="draw" data-d="2.7" data-dur=".35" d="M396 432l12 12 20-26"/><path class="draw" data-d="3" data-dur=".35" d="M476 432l12 12 20-26"/>
+          <path class="draw" data-d="3.3" data-dur=".35" d="M396 502l12 12 20-26"/><path class="draw" data-d="3.6" data-dur=".35" d="M476 502l12 12 20-26"/>
+          <path class="draw" data-d="3.9" data-dur=".35" d="M396 572l12 12 20-26"/><path class="draw" data-d="4.2" data-dur=".35" d="M476 572l12 12 20-26"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 2-21 · FAA-S-ACS-6C pp. 15, 72 · FAA-S-ACS-7B pp. 15, 72 · FAA-S-ACS-25 pp. 27, 31, 98 · Seminole POH VB-2636 §4.5f–4.5g pp. 4-14–4-16 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The Seminole items listed on the drawing are the POH Ground Check and Before Takeoff items that exist for each engine. Teach the student to say “left” and “right” for each one, so a check that was done on only one engine is noticed.</p><p>AFH 2-21: the check is normally done after taxiing to a run-up position near the takeoff end of the runway; taxiing usually warms the engine to at least minimum operating temperature, but the pilot still verifies oil temperature is within the proper range before applying high power.</p></aside>
+</section>
+
+<!-- 4 WHY TWIN -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 13-11 · 13-12</span>Why it matters in a twin</div>
+  <h2 class="b sm">The takeoff decision is reviewed as the last item of the before-takeoff checklist</h2>
+  <div class="row">
+    <div class="col w55">
+      <figure class="fig b"><div class="im"><img src="img/afh-13-6.webp" alt="FAA illustration: after brake release and lift-off at VR or VLOF, a green decision area extends until best angle of climb VXSE; the gear up and loss of one engine path then continues to best rate of climb VYSE over trees and terrain"></div>
+        <figcaption><b>Figure 13-6.</b> Area of decision for engine failure after lift-off. AFH p. 13-11</figcaption></figure>
+      <div class="stats" style="margin-top:14px">
+        <div class="stat b"><div class="v">80–90<small>%</small></div><div class="k">climb performance lost</div><div class="s2">with 50% of the power gone (AFH 13-1)</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="285">0</span><small>fpm</small></div><div class="k">Seminole, one engine</div><div class="s2">POH Fig 5-21 example: 1,250 ft, 8 °C, 3,430 lb</div></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="call faa b mini"><span class="lbl">AFH 13-11</span>“The pilot should be thoroughly familiar with the airplane’s performance capabilities and limitations in order to make an informed takeoff decision as part of the preflight planning. That decision should be reviewed as the last item of the ‘before takeoff’ checklist.”</div>
+      <div class="call faa b mini"><span class="lbl">AFH 13-12</span>“A pre-takeoff safety brief clearly defines all pre-planned emergency actions to all crewmembers. Even if operating the aircraft alone, the pilot should review and be familiar with takeoff emergency considerations. Indecision at the moment an emergency occurs degrades reaction time and the ability to make a proper response.”</div>
+      <div class="call poh b mini"><span class="lbl">POH Figs 5-13 · 5-15 caution</span>“BEST ONE ENGINE INOPERATIVE RATE OF CLIMB IS LESS THAN 50 FPM IF T.O. WT. IS IN THE SHADED AREA.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 13-1, 13-11, 13-12, Figure 13-6 · Seminole POH VB-2636 Figures 5-13 (p. 5-17), 5-15 (p. 5-19), 5-21 (p. 5-24)</div>
+  <aside class="notes"><p>In a single-engine airplane the run-up asks “will the engine make power?” In the twin it also asks “if one engine quits on this takeoff, what will I do, and can the airplane climb on the other?” That is why the AFH puts the takeoff decision at the end of the before-takeoff checklist.</p><p>Figure 5-21 example (one engine operating, gear up, inoperative propeller feathered, 88 KIAS, 2°–3° bank toward the operating engine): 285 fpm at 1,250 ft pressure altitude, 8 °C, 3,430 lb.</p></aside>
+</section>
+
+<!-- 5 SECTION KNOWLEDGE -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K1 · K1a · K1b · K1c</div>
+  <h2 class="b" style="font-size:100px">Every item has a reason<br>and a malfunction it catches</h2>
+  <aside class="notes"><p>K1 is the stem: “Purpose of before takeoff checklist items, including:” a. reasons for checking each item, b. detecting malfunctions, c. ensuring the aircraft is in safe operating condition as recommended by the manufacturer.</p></aside>
+</section>
+
+<!-- 6 K1a TABLE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · K1a</span>Purpose of before takeoff checklist items · reasons for checking each item</div>
+  <h2 class="b sm">The AFH’s core systems, found in the Seminole POH checklists</h2>
+  <table class="t sm b">
+    <tr><th>AFH system</th><th>Seminole POH item (as printed)</th><th>Why (what it protects)</th></tr>
+    <tr><td class="k">Fuel system</td><td>FUEL Selectors · ON; FUEL QTY · SUFFICIENT; FUEL PUMPS · ON</td><td>Each engine fed from its own tank for the whole takeoff</td></tr>
+    <tr><td class="k">Trim</td><td>Stabilator and Rudder Trims · SET</td><td>Normal control forces at rotation and climb</td></tr>
+    <tr><td class="k">Flight controls</td><td>Flight Controls · FREE and CORRECT</td><td>Full, free and correct movement in all directions</td></tr>
+    <tr><td class="k">Engine operation</td><td>PROPELLERS FEATHER - CHECK and EXERCISE; LEFT/RIGHT MAG CHECK; ALT-AIR CHECK; IDLE - CHECK</td><td>Two engines that make and keep power, and propellers that will feather</td></tr>
+    <tr><td class="k">Electrical</td><td>E VOLTS 23.3 V minimum (if low at start); CAS messages · consider</td><td>Power for the G1000 and standby after takeoff</td></tr>
+    <tr><td class="k">Flight instruments</td><td>Flight Instruments · CHECK; Altimeters (Standby and PFD) · SET</td><td>Correct attitude, heading and altitude information</td></tr>
+    <tr><td class="k">Avionics · briefing</td><td>Transponder · AS REQUIRED; Radios · CHECK &amp; SET; pre-takeoff safety brief (AFH)</td><td>Ready for the departure, ready for an engine failure</td></tr>
+  </table>
+  <div class="call faa b mini" style="margin-top:18px"><span class="lbl">AFH 2-21</span>“Each airplane has different features and equipment and the before-takeoff checklist provided in airplane’s AFM/POH should be used to perform the run-up.” Engine operation includes, “if the airplane is equipped with a constant speed or feathering propeller, that its operation is acceptable, and the engine continues to run normally as the propeller is exercised.”</div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 2-21, 2-22 · Seminole POH VB-2636 §4.5b p. 4-8, §4.5d p. 4-13, §4.5f pp. 4-14, 4-15, §4.5g p. 4-16 · AFH 13-12 (safety brief) · “Why” column: teaching summary by Savary Lesson Plans</div>
+  <aside class="notes"><p>The AFH list also has a vacuum system item (“typically between 4.8 and 5.2 inches of mercury at 2,000 rpm”) and carburetor heat “if equipped.” The Seminole POH Ground Check and Before Takeoff checklists list neither: its engines are fuel injected (IO-360-B1G6 / LIO-360-B1G6), and the induction check is ALT-AIR.</p><p>Teach the right-hand column: if the student can say why an item is there, it gets checked properly.</p></aside>
+</section>
+
+<!-- 7 FEATHERING PROPELLERS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1a · K1b</span>Full-feathering propellers</div>
+  <h2 class="b sm">Oil pressure holds the blades out of feather: lose it, and the spring and nitrogen feather them</h2>
+  <div class="row">
+    <figure class="fig b l" style="width:360px;flex:0 0 360px"><div class="im"><img src="img/afh-13-2.webp" alt="FAA illustration of a two-blade propeller in three blade positions: low pitch, high pitch, and full feathered at 90 degrees with the blade edge-on to the airflow"></div>
+      <figcaption><b>Figure 13-2.</b> Feathered propeller. AFH p. 13-4</figcaption></figure>
+    <div class="col">
+      <div class="call faa b mini"><span class="lbl">AFH 13-5</span>Most multiengine propellers are “full feathering, counterweighted, oil-pressure-to-decrease-pitch designs… In effect, the only thing that keeps these propellers from feathering is a constant supply of high-pressure engine oil.” To feather, the propeller control is brought fully aft; “the entire process may take up to 10 seconds.”</div>
+      <div class="call poh b mini"><span class="lbl">Seminole POH 7-3 · 7-4</span>“Oil pressure drives the propeller toward the high RPM or unfeather position; nitrogen pressure and a large spring drives the propeller toward the low RPM or feather position and also prevents propeller overspeeding.” A feathering lock makes it “impossible to feather any time the engine speed falls below 950 RPM.”</div>
+      <div class="call pf b mini"><span class="lbl">Paragon PA-44 p. 19</span>Unfeathering accumulators (installed on the school Seminoles): “feathering time is 10-17 seconds and unfeathering times are 8-12 seconds depending on the oil temperature.”</div>
+      <div class="call warn b mini"><span class="lbl">AFH 13-7</span>“Both feathering and starting a feathered reciprocating engine on the ground are strongly discouraged by manufacturers due to the excessive stress and vibrations generated.” The run-up check is a limited RPM drop, not a full feather.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 13-4, 13-5, 13-7, Figure 13-2 · Seminole POH VB-2636 §7.5 pp. 7-3, 7-4 · Paragon PA-44 Pilot Training Supplement Rev 4.0 pp. 18–19</div>
+  <aside class="notes"><p>Reason for the item (K1a): if an engine fails on takeoff, the propeller must feather or OEI performance “will decrease significantly” (POH 3-8). The run-up is the only time before flight the pilot can see that the feathering mechanism responds.</p><p>Paragon p. 18 gives approximately six seconds for feathering; p. 19 gives 10–17 seconds with the unfeathering accumulators. The school Seminoles have the unfeathering system installed (POH note: "With the propeller unfeathering system installed"). Use the POH and AFH for the principle; the exact time is not a test item.</p></aside>
+</section>
+
+<!-- 8 FEATHER CHECK -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1b · S5</span>Detecting malfunctions: the feather check</div>
+  <h2 class="b sm">At 1,500 RPM, one propeller at a time toward FEATHER: a drop of no more than 500 RPM, then back</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <!-- tapes: 800..1800 RPM mapped y 480..80 (0.4 px/RPM) -->
+        <g transform="translate(170 0)">
+          <rect x="0" y="80" width="110" height="400" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+          <rect x="0" y="200" width="110" height="200" fill="rgba(63,224,143,.14)"/>
+          <rect x="0" y="396" width="110" height="8" fill="#ff4d5e" opacity=".8"/>
+          <text class="lbl-lg" x="55" y="60" text-anchor="middle">LEFT</text>
+          <g><path d="M-6 0l-22-14v28z" fill="#f7f4ec"/><animateTransform attributeName="transform" type="translate" values="0 200;0 200;0 360;0 360;0 200;0 200;0 200" keyTimes="0;.1;.25;.4;.5;.9;1" dur="10s" repeatCount="indefinite"/></g>
+        </g>
+        <g transform="translate(560 0)">
+          <rect x="0" y="80" width="110" height="400" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+          <rect x="0" y="200" width="110" height="200" fill="rgba(63,224,143,.14)"/>
+          <rect x="0" y="396" width="110" height="8" fill="#ff4d5e" opacity=".8"/>
+          <text class="lbl-lg" x="55" y="60" text-anchor="middle">RIGHT</text>
+          <g><path d="M116 0l22-14v28z" fill="#f7f4ec"/><animateTransform attributeName="transform" type="translate" values="0 200;0 200;0 200;0 200;0 368;0 368;0 200" keyTimes="0;.5;.55;.6;.75;.85;1" dur="10s" repeatCount="indefinite"/></g>
+        </g>
+        <g class="lbl" text-anchor="middle"><text x="450" y="206">1,500 RPM</text><text x="450" y="406" style="fill:#ff4d5e">1,000 (−500)</text><text x="450" y="126" style="fill:#5d6b85">1,700</text><text x="450" y="300" style="fill:#3fe08f">allowed drop</text></g>
+        <g style="font:700 30px 'B612 Mono'" text-anchor="middle">
+          <text x="450" y="530" fill="#ffb21f" opacity="0">LEFT PROP → FEATHER, THEN FORWARD<animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.12;.45;.5;1" dur="10s" repeatCount="indefinite" calcMode="discrete"/></text>
+          <text x="450" y="530" fill="#ffb21f" opacity="0">RIGHT PROP → FEATHER, THEN FORWARD<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.55;.56;.9;1" dur="10s" repeatCount="indefinite" calcMode="discrete"/></text>
+        </g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b"><div class="poh-list" style="font-size:22px">
+        <h4>POH 4.5f · Ground Check (extract)</h4>
+        <div><span>PROPELLERS</span><i></i><span>FULL INCREASE</span></div>
+        <div><span>Engine Instruments</span><i></i><span>CHECK</span></div>
+        <div><span>THROTTLES</span><i></i><span>1500 RPM</span></div>
+        <div><span>PROPELLERS (Max. Drop - 500 RPM)</span><i></i><span>FEATHER - CHECK</span></div>
+      </div></div>
+      <ul class="b">
+        <li class="b">The RPM drop shows the governor oil is released and the blades move toward feather.</li>
+        <li class="b">Stop the drop at <b>500 RPM</b>: 1,500 − 500 = <b>1,000 RPM</b> lowest reading (calculated).</li>
+        <li class="b">Return the lever to FULL INCREASE and watch the RPM recover. Check <b>one propeller at a time</b>: left, then right.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §4.5f p. 4-14 (as printed), §7.5 pp. 7-3, 7-4 · AFH FAA-H-8083-3C pp. 13-5, 13-7 · tapes by Savary Lesson Plans (scale 0.4 px/RPM; pointer motion illustrative; 1,000 RPM calculated; one propeller at a time: school standard)</div>
+  <aside class="notes"><p>The POH checklist gives the item and the limit only; the bullets explain what the reading shows, using AFH 13-5 (a reduction in oil pressure lets the counterweights drive the blades to higher pitch and decreases engine RPM). AFH 13-7: feathering on the ground is strongly discouraged by manufacturers, so the lever comes back to FULL INCREASE before the drop passes the POH maximum.</p><p>Say each result out loud for the left and the right engine. The numbers on the drawing are an example. The POH checklist line does not say whether the propellers are checked together or one at a time; the school standard is one propeller at a time (owner decision), so each engine’s drop and recovery is seen on its own, as the drawing shows.</p></aside>
+</section>
+
+<!-- 9 EXERCISE AND GOVERNOR -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1a · K1b</span>Propeller exercise and governor</div>
+  <h2 class="b sm">At 2,200 RPM, exercise each propeller (drop no more than 300) to circulate warm oil and prove the governor</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 580">
+        <!-- lever slot -->
+        <rect x="60" y="70" width="40" height="400" rx="20" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <text class="lbl" x="80" y="50" text-anchor="middle">PROP</text>
+        <text class="lbl" x="120" y="100">FULL INCREASE</text><text class="lbl" x="120" y="455" style="fill:#ffb21f">toward FEATHER</text>
+        <g><rect x="40" y="0" width="80" height="34" rx="10" fill="#2a6dff"/><animateTransform attributeName="transform" type="translate" values="0 80;0 80;0 210;0 210;0 80;0 80;0 125;0 125;0 125;0 80" keyTimes="0;.06;.2;.3;.44;.52;.6;.68;.86;1" dur="11s" repeatCount="indefinite"/></g>
+        <!-- RPM dial -->
+        <g transform="translate(560 320)">
+          <path d="M-220 0A220 220 0 0 1 220 0" fill="none" stroke="#1c2a44" stroke-width="30"/>
+          <path d="M-178 -129.3A220 220 0 0 1 0 -220" fill="none" stroke="#ffb21f" stroke-width="30" opacity=".5"/>
+          <g class="lbl" text-anchor="middle"><text x="-250" y="36">1,700</text><text x="0" y="-242">2,200</text><text x="250" y="36">2,700</text><text x="-212" y="-150" style="fill:#ffb21f" text-anchor="end">1,900</text></g>
+          <g><line x1="0" y1="0" x2="0" y2="-200" stroke="#f7f4ec" stroke-width="8" stroke-linecap="round"/>
+            <animateTransform attributeName="transform" type="rotate" values="0;0;-40;-40;0;0;-27;-27;-27;0" keyTimes="0;.06;.2;.3;.44;.52;.6;.68;.86;1" dur="11s" repeatCount="indefinite"/></g>
+          <circle r="16" fill="#f7f4ec"/>
+          <text y="70" text-anchor="middle" style="font:700 28px 'B612 Mono';fill:#2ad8f0">RPM</text>
+        </g>
+        <g style="font:700 24px 'B612 Mono'">
+          <text x="360" y="440" fill="#ffb21f">1 EXERCISE · DROP ≤ 300<animate attributeName="opacity" values="1;1;.2;.2;1" keyTimes="0;.44;.5;.95;1" dur="11s" repeatCount="indefinite"/></text>
+          <text x="360" y="475" fill="#3fe08f">2 GOVERNOR · 100–200 DROP<animate attributeName="opacity" values=".2;.2;1;1;.2;.2" keyTimes="0;.5;.55;.68;.72;1" dur="11s" repeatCount="indefinite"/></text>
+          <text x="360" y="510" fill="#3fe08f">3 + THROTTLE: MP ↑, RPM SAME<animate attributeName="opacity" values=".2;.2;1;1;.2;.2" keyTimes="0;.68;.72;.86;.92;1" dur="11s" repeatCount="indefinite"/></text>
+        </g>
+        <text class="lbl" x="360" y="560">example readings · one engine shown</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b"><div class="poh-list" style="font-size:22px">
+        <h4>POH 4.5f · Ground Check (extract)</h4>
+        <div><span>THROTTLES</span><i></i><span>2200 RPM</span></div>
+        <div><span>PROPELLERS (Max. Drop - 300 RPM)</span><i></i><span>EXERCISE</span></div>
+      </div></div>
+      <div class="call poh b mini"><span class="lbl">POH p. 4-16 · governor</span>“The governor can be checked by retarding the propeller control until a drop of 100 RPM to 200 RPM appears, then advancing the throttle to get a slight increase in manifold pressure. The propeller speed should stay the same when the throttle is advanced, indicating proper function of the governor.”</div>
+      <div class="call faa b mini"><span class="lbl">AFH 12-8 · why exercise</span>Done “to determine whether the system is operating correctly and to circulate fresh warm oil through the propeller governor system… if the propeller is not exercised before takeoff, there is a possibility that the engine may over-speed on takeoff.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §4.5f pp. 4-14, 4-16 (as printed) · AFH FAA-H-8083-3C p. 12-8 · drawing by Savary Lesson Plans (dial 0.18°/RPM; 1,900 = 2,200 − 300, calculated; needle readings illustrative)</div>
+  <aside class="notes"><p>AFH 12-8 describes the general constant-speed exercise at about 1,600 RPM; follow the Seminole POH number, 2,200 RPM with a maximum drop of 300 RPM.</p><p>AFH 12-8 also explains the over-speed risk: oil has been trapped in the propeller cylinder since the last shutdown, there is some leakage, and the oil tends to congeal, especially in low outside air temperatures.</p><p>The governor check is described in the POH amplified text, not in the checklist line itself.</p></aside>
+</section>
+
+<!-- 10 MAGNETOS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1b · S5</span>Detecting malfunctions: the magneto check</div>
+  <h2 class="b sm">At 2,000 RPM, four magneto checks: each drop 175 RPM or less, no more than 50 RPM apart on the same engine</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="-320 -300 640 480">
+        <path d="M-250 0A250 250 0 0 1 250 0" fill="none" stroke="#1c2a44" stroke-width="34"/>
+        <path d="M-250 0A250 250 0 0 1 -198.3 -152.2" fill="none" stroke="#ff4d5e" stroke-width="34" opacity=".75"/>
+        <path d="M-198.3 -152.2A250 250 0 0 1 0 -250" fill="none" stroke="#3fe08f" stroke-width="34" opacity=".55"/>
+        <g class="lbl" text-anchor="middle"><text x="-282" y="40">1,700</text><text x="0" y="-275">2,000</text><text x="282" y="40">2,300</text><text x="-230" y="-196" style="fill:#ff4d5e">1,825</text></g>
+        <g><line x1="0" y1="0" x2="0" y2="-230" stroke="#f7f4ec" stroke-width="8" stroke-linecap="round"/>
+          <animateTransform attributeName="transform" type="rotate" values="0;0;-30;-30;0;0;-21;-21;0;0;-27;-27;0;0;-36;-36;0;0" keyTimes="0;.04;.08;.18;.22;.26;.3;.4;.44;.5;.54;.64;.68;.72;.76;.86;.9;1" dur="16s" repeatCount="indefinite"/></g>
+        <circle r="18" fill="#f7f4ec"/>
+        <g text-anchor="middle" style="font:700 30px 'B612 Mono'">
+          <text y="80" fill="#2ad8f0" opacity="0">LEFT ENGINE · L MAG −100<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.06;.2;1" dur="16s" repeatCount="indefinite" calcMode="discrete"/></text>
+          <text y="80" fill="#2ad8f0" opacity="0">LEFT ENGINE · R MAG −70 · diff 30 ✓<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.28;.42;1" dur="16s" repeatCount="indefinite" calcMode="discrete"/></text>
+          <text y="80" fill="#ffb21f" opacity="0">RIGHT ENGINE · L MAG −90<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.52;.66;1" dur="16s" repeatCount="indefinite" calcMode="discrete"/></text>
+          <text y="80" fill="#ffb21f" opacity="0">RIGHT ENGINE · R MAG −120 · diff 30 ✓<animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.74;.88;1" dur="16s" repeatCount="indefinite" calcMode="discrete"/></text>
+        </g>
+        <text class="lbl" y="140" text-anchor="middle">example readings · scale 0.3°/RPM</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b"><div class="poh-list" style="font-size:22px">
+        <h4>POH 4.5f · Ground Check (extract)</h4>
+        <div><span>THROTTLES</span><i></i><span>2000 RPM</span></div>
+        <div><span>LEFT/RIGHT MAG (Max. Drop - 175 RPM:</span></div>
+        <div><span>&nbsp;&nbsp;Max. Diff. - 50 RPM)</span><i></i><span>CHECK</span></div>
+      </div></div>
+      <div class="call poh b mini"><span class="lbl">POH p. 4-15</span>“Operation of an engine on one magneto should be kept to a minimum.”</div>
+      <div class="call faa b mini"><span class="lbl">PHAK 7-15 · 7-16</span>A small decrease in RPM is normal. “If the engine stops running when switched to one magneto or if the rpm drop exceeds the allowable limit, do not fly the aircraft until the problem is corrected. The cause could be fouled plugs, broken or shorted wires between the magneto and the plugs, or improperly timed firing of the plugs. It should be noted that ‘no drop’ in rpm is not normal, and in that instance, the aircraft should not be flown.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §4.5f pp. 4-14, 4-15 (as printed) · PHAK FAA-H-8083-25C pp. 7-15, 7-16 · dial by Savary Lesson Plans (1,825 = 2,000 − 175, calculated; readings are an example)</div>
+  <aside class="notes"><p>Each Seminole engine has its own left and right magneto switches; the switches of one engine are separated from the other engine’s and are guarded against being turned off accidentally (POH p. 7-60).</p><p>Say both numbers for each engine: “left engine, left mag 100, right mag 70, difference 30, within limits.” The difference limit compares the two magnetos of the same engine.</p></aside>
+</section>
+
+<!-- 11 ENGINE INDICATIONS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1b · S5</span>Engine indications, left and right</div>
+  <h2 class="b sm">Read both engines against the POH markings, then against each other: they should match</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 560">
+        <g class="lbl-lg"><text x="0" y="70">OIL °F</text><text x="0" y="210">OIL PSI</text><text x="0" y="350">CHT °F</text><text x="0" y="490">IDLE RPM</text></g>
+        <!-- oil temp 0-260 -> x 200-800 (2.308/F) -->
+        <rect x="200" y="40" width="600" height="40" fill="#1c2a44"/><rect x="373" y="40" width="392" height="40" fill="#3fe08f" opacity=".5"/><rect x="765" y="34" width="8" height="52" fill="#ff4d5e"/>
+        <g class="lbl"><text x="355" y="110">75</text><text x="735" y="110">245</text></g>
+        <g><path d="M0 0l-11-18h22z" fill="#2ad8f0"/><animateTransform attributeName="transform" type="translate" values="260 40;520 40;520 40" keyTimes="0;.5;1" dur="6s" repeatCount="indefinite"/></g>
+        <g><path d="M0 0l-11 18h22z" fill="#ffb21f"/><animateTransform attributeName="transform" type="translate" values="250 80;515 80;515 80" keyTimes="0;.5;1" dur="6s" repeatCount="indefinite"/></g>
+        <!-- oil press 0-130 -> x 200-800 (4.615/psi) -->
+        <rect x="200" y="180" width="600" height="40" fill="#1c2a44"/>
+        <rect x="315" y="180" width="139" height="40" fill="#ffb21f" opacity=".5"/><rect x="454" y="180" width="185" height="40" fill="#3fe08f" opacity=".5"/><rect x="639" y="180" width="92" height="40" fill="#ffb21f" opacity=".5"/>
+        <rect x="311" y="174" width="8" height="52" fill="#ff4d5e"/><rect x="727" y="174" width="8" height="52" fill="#ff4d5e"/>
+        <g class="lbl"><text x="300" y="250">25</text><text x="440" y="250">55</text><text x="620" y="250">95</text><text x="712" y="250">115</text></g>
+        <g><path d="M0 0l-11-18h22z" fill="#2ad8f0"/><animateTransform attributeName="transform" type="translate" values="690 180;560 180;560 180" keyTimes="0;.5;1" dur="6s" repeatCount="indefinite"/></g>
+        <g><path d="M0 0l-11 18h22z" fill="#ffb21f"/><animateTransform attributeName="transform" type="translate" values="700 220;566 220;566 220" keyTimes="0;.5;1" dur="6s" repeatCount="indefinite"/></g>
+        <!-- CHT 100-520 -> x 200-800 (1.4286/F) -->
+        <rect x="200" y="320" width="600" height="40" fill="#1c2a44"/><rect x="343" y="320" width="429" height="40" fill="#3fe08f" opacity=".5"/><rect x="771" y="314" width="8" height="52" fill="#ff4d5e"/>
+        <g class="lbl"><text x="325" y="390">200</text><text x="740" y="390">500</text></g>
+        <g><path d="M0 0l-11-18h22z" fill="#2ad8f0"/><animateTransform attributeName="transform" type="translate" values="300 320;500 320;500 320" keyTimes="0;.5;1" dur="6s" repeatCount="indefinite"/></g>
+        <g><path d="M0 0l-11 18h22z" fill="#ffb21f"/><animateTransform attributeName="transform" type="translate" values="290 360;505 360;505 360" keyTimes="0;.5;1" dur="6s" repeatCount="indefinite"/></g>
+        <!-- idle 400-800 -> x 200-800 (1.5/rpm) -->
+        <rect x="200" y="460" width="600" height="40" fill="#1c2a44"/><rect x="425" y="460" width="150" height="40" fill="#3fe08f" opacity=".5"/>
+        <g class="lbl"><text x="400" y="530">550</text><text x="560" y="530">650</text></g>
+        <g><path d="M0 0l-11-18h22z" fill="#2ad8f0"/><animateTransform attributeName="transform" type="translate" values="650 460;500 460;500 460" keyTimes="0;.5;1" dur="6s" repeatCount="indefinite"/></g>
+        <g><path d="M0 0l-11 18h22z" fill="#ffb21f"/><animateTransform attributeName="transform" type="translate" values="660 500;510 500;510 500" keyTimes="0;.5;1" dur="6s" repeatCount="indefinite"/></g>
+        <g class="lbl"><text x="200" y="20" style="fill:#2ad8f0">▼ LEFT</text><text x="320" y="20" style="fill:#ffb21f">▲ RIGHT</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t sm b">
+        <tr><th>Seminole marking (each engine)</th><th>Range</th></tr>
+        <tr><td class="k">Oil temp green · red</td><td>75–245 °F · 245 °F</td></tr>
+        <tr><td class="k">Oil press. green</td><td>55–95 PSI</td></tr>
+        <tr><td class="k">Oil press. yellow</td><td>25–55 idle · 95–115 warm up, taxi &amp; T.O.</td></tr>
+        <tr><td class="k">Oil press. red</td><td>25 min · 115 max</td></tr>
+        <tr><td class="k">CHT green · red</td><td>200–500 °F · 500 °F</td></tr>
+        <tr><td class="k">Fuel flow green</td><td>3.0–25.0 GPH</td></tr>
+        <tr><td class="k">Idle check</td><td>550 to 650 RPM (POH 4.5f)</td></tr>
+      </table>
+      <div class="call faa b mini"><span class="lbl">AFH 2-21 · 13-14</span>On the ground much less air flows through the cowling; cylinders may overheat “long before there is an indication of rising oil temperature.” Head into the wind and monitor CHT. “Unless otherwise directed by the AFM/POH, all ground operations should be conducted with the cowl flaps fully open.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §2.9 p. 2-4, §4.5f p. 4-14 · Paragon PA-44 Rev 4.0 p. 7 · AFH FAA-H-8083-3C pp. 2-21, 13-14 · gauges by Savary Lesson Plans (to scale; pointer positions illustrative)</div>
+  <aside class="notes"><p>The Seminole POH keeps the cowl flaps OPEN in Before Starting Engine (4-8) and Before Takeoff (4-16), which agrees with the AFH.</p><p>Comparing left with right is a twin habit the AFH also asks for on the takeoff roll (13-15): manifold pressure, RPM, fuel flows, EGTs and oil pressures “matched in their normal ranges.” A gauge that is green but far from its partner is a question to answer before takeoff.</p></aside>
+</section>
+
+<!-- 12 INDUCTION AND FUEL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1a · K1b</span>Induction air and fuel</div>
+  <h2 class="b sm">Each engine feeds from its own wing for takeoff: selectors ON, pumps ON, ALT-AIR closed</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 560">
+        <use href="#bt-top" transform="translate(410 280) scale(6.4)" style="color:#16233a"/>
+        <rect x="40" y="230" width="210" height="70" rx="12" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="145" y="272" text-anchor="middle">L · 54 gal</text>
+        <rect x="570" y="230" width="210" height="70" rx="12" fill="#0b1424" stroke="#ffb21f" stroke-width="3"/><text class="lbl" x="675" y="272" text-anchor="middle">R · 54 gal</text>
+        <rect x="235" y="120" width="70" height="90" rx="10" fill="#0b1424" stroke="#eef2f8" stroke-width="3"/><text class="lbl" x="270" y="105" text-anchor="middle">L eng</text>
+        <rect x="515" y="120" width="70" height="90" rx="10" fill="#0b1424" stroke="#eef2f8" stroke-width="3"/><text class="lbl" x="550" y="105" text-anchor="middle">R eng</text>
+        <path d="M145 230V165H235" fill="none" stroke="#2ad8f0" stroke-width="8" stroke-dasharray="18 12"><animate attributeName="stroke-dashoffset" values="60;0" dur="1s" repeatCount="indefinite"/></path>
+        <path d="M675 230V165H585" fill="none" stroke="#ffb21f" stroke-width="8" stroke-dasharray="18 12"><animate attributeName="stroke-dashoffset" values="60;0" dur="1s" repeatCount="indefinite"/></path>
+        <path d="M220 330H600" fill="none" stroke="#5d6b85" stroke-width="4" stroke-dasharray="6 10"/>
+        <text class="lbl" x="410" y="370" text-anchor="middle" style="fill:#5d6b85">X-FEED line · not for takeoff</text>
+        <g class="lbl"><text x="60" y="440" style="fill:#3fe08f">FUEL Selectors · ON · ON</text><text x="60" y="475" style="fill:#3fe08f">FUEL PUMPS · ON</text><text x="60" y="510" style="fill:#3fe08f">ALT-AIR · CLOSE (filtered air)</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b mini"><span class="lbl">Paragon PA-44 p. 40</span>“During all normal operations the levers need to be in the ON position so that each engine draws fuel from the tank on the same side as the engine.” “Do not take off or land with a selector on X-FEED.” Paragon omits the X-FEED check on the ground; that omission “is an intentional deviation from the POH Section 4.5d.”</div>
+      <div class="call faa b mini"><span class="lbl">AFH 13-7 · crossfeed</span>“Pilots should never use crossfeed during takeoff or for normal landing operations with both engines operating.” A quick repositioning of the selectors on the ground “does nothing more than ensure freedom of motion of the handle.”</div>
+      <div class="call poh b mini"><span class="lbl">POH p. 4-16 · alternate air</span>“Alternate air should also be checked prior to takeoff to be sure the control is operating properly. Avoid prolonged ground operation with alternate air OPEN as the air is unfiltered.” Paragon p. 17: “The primary (filtered) induction source should always be used for takeoffs.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 Pilot Training Supplement Rev 4.0 pp. 17, 40 · AFH FAA-H-8083-3C p. 13-7 · Seminole POH VB-2636 §2.23 p. 2-6 (54 gal usable each side), §4.5d p. 4-13, §4.5f pp. 4-14, 4-16, §4.5g p. 4-16 · schematic by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>The POH Before Taxiing checklist reads “FUEL Selectors … ON, BOTH XFEED (30 SEC), ON.” Paragon intentionally omits that crossfeed step; Paragon pilots do not use X-FEED on the ground (“only exercised as a maintenance function”). Teach the Paragon practice and know that the POH line exists.</p><p>The AFH’s full functional crossfeed check (each engine at 1,500 RPM minimum for at least 1 minute on crossfeed, then 1 minute on the main tanks) “is not required prior to every flight.”</p><p>Fuel cannot be transferred from tank to tank (Paragon p. 40).</p></aside>
+</section>
+
+<!-- 13 K1c SAFE CONDITION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1c</span>Ensuring the aircraft is in safe operating condition as recommended by the manufacturer</div>
+  <h2 class="b sm">The POH draws the line: outside it, the Seminole stays on the ground</h2>
+  <div class="grid g3">
+    <div class="card b"><h3 class="rd">Propellers</h3><p>Engine not running normally as the propeller is exercised (AFH 2-21); RPM that changes when the throttle is advanced during the governor check (POH 4-16). Keep each check within the POH drops: <b>500</b> feather, <b>300</b> exercise.</p></div>
+    <div class="card b"><h3 class="rd">Ignition</h3><p>Drop over <b>175 RPM</b>, difference over <b>50 RPM</b>, engine stops on one magneto, or no drop: do not fly until corrected (PHAK).</p></div>
+    <div class="card b"><h3 class="rd">Engine limits</h3><p>Oil pressure, oil temperature or CHT outside the markings; idle outside <b>550–650 RPM</b>; the two engines not matched.</p></div>
+    <div class="card b"><h3 class="am">Emergency battery</h3><p>“If E VOLTS less than <b>23.3 VOLTS</b>, determine cause and correct issue prior to flight.” Rechecked at the end of the Ground Check if low before start.</p></div>
+    <div class="card b"><h3 class="am">Airframe · alerts</h3><p>“Takeoff should not be attempted with <b>ice or frost</b> on the wings.” CAS messages and PFD annunciations: <b>consider any illuminated</b>.</p></div>
+    <div class="card b"><h3 class="gr">Who decides</h3><p>The pilot in command, using the manufacturer’s numbers: the AFH calls the manufacturer “the final authority on the operation of a particular make and model airplane.”</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §2.9 p. 2-4, §4.5b p. 4-8, §4.5f pp. 4-14–4-16, §4.5g p. 4-16, §4.5h p. 4-17 · PHAK FAA-H-8083-25C pp. 7-15, 7-16 · AFH FAA-H-8083-3C pp. 2-21, 13-1</div>
+  <aside class="notes"><p>K1c ties every check to the manufacturer’s numbers. The POH also cautions: prior to takeoff with autopilot on, verify that the autopilot servos are disengaged and that flight controls move freely (p. 4-16); fast taxi turns immediately prior to takeoff should be avoided to prevent unporting fuel feed lines (p. 4-17).</p><p>Paragon discrepancy handling is a school procedure: confirm with dispatch. The CFI should model the decision: a no-go found at the run-up is a good outcome.</p></aside>
+</section>
+
+<!-- 14 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon PA-44 Rev 4.0 · Seminole POH</span>Standard procedure</div>
+  <h2 class="b" style="font-size:100px">Running it in the<br>Seminole</h2>
+</section>
+
+<!-- 15 WHERE THE STEPS LIVE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon · POH</span>Where the steps live</div>
+  <h2 class="b sm">Paragon has no separate task: it requires every before takeoff checklist done before calling the tower</h2>
+  <div class="draw-box" style="height:330px">
+    <svg class="dw" viewBox="0 0 1700 330">
+      <path id="seq" class="path draw" data-dur="3" d="M60 200H1640"/>
+      <g class="b" data-d=".3"><circle cx="90" cy="200" r="14" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="40" y="150">4.5d</text><text class="lbl" x="40" y="260">Warm-up · Before</text><text class="lbl" x="40" y="290">Taxiing (p. 4-13)</text></g>
+      <g class="b" data-d=".7"><circle cx="400" cy="200" r="14" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="350" y="150">4.5e</text><text class="lbl" x="350" y="260">Taxiing</text><text class="lbl" x="350" y="290">(p. 4-14)</text></g>
+      <g class="b" data-d="1.1"><circle cx="710" cy="200" r="16" fill="#03060c" stroke="#ff4fd8" stroke-width="5"/><text class="lbl-lg" x="660" y="150" style="fill:#ff4fd8">4.5f</text><text class="lbl" x="660" y="260">Ground Check</text><text class="lbl" x="660" y="290">(pp. 4-14–4-16)</text></g>
+      <g class="b" data-d="1.5"><circle cx="1020" cy="200" r="16" fill="#03060c" stroke="#ff4fd8" stroke-width="5"/><text class="lbl-lg" x="970" y="150" style="fill:#ff4fd8">4.5g</text><text class="lbl" x="970" y="260">Before Takeoff</text><text class="lbl" x="970" y="290">(p. 4-16) + brief</text></g>
+      <g class="b" data-d="1.9"><circle cx="1400" cy="200" r="14" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1290" y="150" style="fill:#3fe08f">Tower</text><text class="lbl" x="1290" y="260">Paragon Task A</text><text class="lbl" x="1290" y="290">steps 1–6 · 4.5h</text></g>
+      <use href="#bt-top" class="fly acft" data-path="#seq" data-dur="5" data-scale="1.1" data-loop/>
+    </svg>
+  </div>
+  <div class="row">
+    <div class="col">
+      <div class="call pf b mini"><span class="lbl">Paragon PA-44 Takeoff and Climb · Task A step 1</span>“Ensure that all before takeoff checklists are completed prior to calling tower and requesting takeoff.”</div>
+    </div>
+    <div class="col">
+      <div class="call faa b mini"><span class="lbl">AFH 13-14 · ground operation</span>“Good habits learned with single-engine airplanes are directly applicable to multiengine airplanes for preflight and engine start.” Note the larger wingspan in close quarters; do not pivot about a stationary inboard wheel.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 Pilot Training Supplement Rev 4.0, Takeoff and Climb Task A step 1, p. 87 · Seminole POH VB-2636 §4.5d–4.5h pp. 4-13–4-17 · AFH FAA-H-8083-3C p. 13-14 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The checklists used in this deck are the Seminole POH checklists, quoted word for word: the POH checklists are the school checklists.</p><p>AFH 13-14: the multiengine airplane can turn with an assist from differential power, which minimizes the need for brakes during turns, but a sharp turn assisted by brakes and differential power can pivot the airplane about a stationary inboard wheel; “the airplane was not designed for this action.”</p></aside>
+</section>
+
+<!-- 16 POSITION -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S3</span>Position the airplane</div>
+  <h2 class="b sm">Into the wind, firm clean surface, nosewheel straight, and two propeller blasts clear of everything behind</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 620">
+        <rect x="60" y="80" width="780" height="420" fill="#151c29" stroke="#2a3446" stroke-width="2"/>
+        <rect x="0" y="500" width="900" height="80" fill="#1a2130"/><line x1="0" y1="540" x2="900" y2="540" stroke="#ffb21f" stroke-width="3"/>
+        <text class="lbl" x="20" y="610">TAXIWAY</text>
+        <path class="wind" d="M420 0V70"/><text class="lbl" x="440" y="40" style="fill:#f7f4ec">WIND</text>
+        <g transform="translate(720 210) scale(1.4)" opacity=".45"><use href="#bt-top"/></g>
+        <text class="lbl" x="660" y="320">parked aircraft</text>
+        <g class="b" data-d="3"><path d="M355 390L300 492H410Z" fill="rgba(255,77,94,.12)" stroke="#ff4d5e" stroke-width="2" stroke-dasharray="8 8"/><path d="M485 390L430 492H540Z" fill="rgba(255,77,94,.12)" stroke="#ff4d5e" stroke-width="2" stroke-dasharray="8 8"/></g>
+        <text class="lbl b" x="560" y="470" data-d="3" style="fill:#ff4d5e">two prop blasts</text>
+        <path d="M290 320H550" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="10 8" class="b" data-d="3.2"/><text class="lbl b" x="275" y="328" text-anchor="end" data-d="3.2" style="fill:#2ad8f0">wider span</text>
+        <path id="pos" class="path draw" data-dur="2.2" d="M20 540H250C330 540 420 520 420 440V350"/>
+        <circle class="pt b" cx="420" cy="380" r="9" data-d="2.4"/><text class="lbl b" x="80" y="200" data-d="2.4" style="fill:#ffb21f">roll forward slightly</text>
+        <use href="#bt-top" class="fly acft" data-path="#pos" data-dur="5" data-scale="2.1" data-loop/>
+        <text class="lbl" x="80" y="120">firm surface · free of debris</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Firm, smooth</b> surface, free of debris: a propeller that picks up stones gets chips that become stress risers and “may lead to cracks and possible propeller blade failure.”</li>
+        <li class="b"><b>Clear of other aircraft and the taxiway</b>, nothing behind that the propeller airflow could damage.</li>
+        <li class="b">Headed <b>as nearly as possible into the wind</b> to minimize overheating; cowl flaps per the POH (OPEN).</li>
+        <li class="b"><b>Roll forward slightly</b> so the nosewheel is aligned with the longitudinal axis.</li>
+      </ul>
+      <div class="call faa b mini"><span class="lbl">AFH 13-14</span>“The most obvious [difference] is the increased wingspan and the need for even greater vigilance while taxiing in close quarters.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 2-21, 13-14 · Seminole POH VB-2636 §4.5g p. 4-16 (COWL FLAPS OPEN) · ACS PA.II.F.S3 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>ACS S3: “Position the airplane appropriately considering wind direction and the presence of any aircraft, vessels, or buildings as applicable.” In the twin there are two propeller slipstreams, one behind each nacelle, and the wingtips are farther from the pilot. Look at both wingtips before stopping.</p></aside>
+</section>
+
+<!-- 17 GROUND CHECK -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">POH 4.5f</span>Ground Check · S2 · S5</div>
+  <h2 class="b sm">The run-up in POH order, with what each line is looking for</h2>
+  <div class="row">
+    <div class="col w55">
+      <div class="call poh b"><div class="poh-list" style="font-size:21px">
+        <h4>GROUND CHECK (Seminole POH p. 4-14)</h4>
+        <div><span>PARK BRAKE</span><i></i><span>SET</span></div>
+        <div><span>MIXTURES</span><i></i><span>FULL RICH</span></div>
+        <div><span>PROPELLERS</span><i></i><span>FULL INCREASE</span></div>
+        <div><span>Engine Instruments</span><i></i><span>CHECK</span></div>
+        <div><span>THROTTLES</span><i></i><span>1500 RPM</span></div>
+        <div><span>PROPELLERS (Max. Drop - 500 RPM)</span><i></i><span>FEATHER - CHECK</span></div>
+        <div><span>THROTTLES</span><i></i><span>2000 RPM</span></div>
+        <div><span>LEFT/RIGHT MAG (Max. Drop - 175 RPM:</span></div>
+        <div><span>&nbsp;&nbsp;Max. Diff. - 50 RPM)</span><i></i><span>CHECK</span></div>
+        <div><span>ALT-AIR</span><i></i><span>CHECK</span></div>
+        <div><span>THROTTLES</span><i></i><span>2200 RPM</span></div>
+        <div><span>PROPELLERS (Max. Drop - 300 RPM)</span><i></i><span>EXERCISE</span></div>
+        <div><span>THROTTLES (550 to 650 RPM)</span><i></i><span>IDLE - CHECK</span></div>
+        <div><span>FUEL PUMPS</span><i></i><span>ON</span></div>
+        <div><span>THROTTLES</span><i></i><span>1000 RPM</span></div>
+        <div><span>Friction Handle</span><i></i><span>SET</span></div>
+      </div></div>
+    </div>
+    <div class="col">
+      <table class="t sm b">
+        <tr><th>Line</th><th>Looking for</th></tr>
+        <tr><td class="k">Park brake</td><td>Airplane not moving (look outside)</td></tr>
+        <tr><td class="k">Engine Instruments</td><td>Both engines in the markings, matched</td></tr>
+        <tr><td class="k">Feather check</td><td>Drop ≤ 500, recovers · one prop at a time</td></tr>
+        <tr><td class="k">Magnetos</td><td>Each ≤ 175 · diff ≤ 50 · 4 checks</td></tr>
+        <tr><td class="k">ALT-AIR</td><td>Control operates; back to filtered air</td></tr>
+        <tr><td class="k">Exercise</td><td>Drop ≤ 300, smooth recovery</td></tr>
+        <tr><td class="k">Idle</td><td>550–650 RPM, engine keeps running</td></tr>
+      </table>
+      <div class="call poh b mini"><span class="lbl">POH p. 4-15</span>If E VOLTS was less than 23.3 V during Before Starting Engine, the check is repeated here with the alternators and battery master off: “E VOLTS lndication … 23.3 VOLTS MINIMUM.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §4.5f Ground Check pp. 4-14, 4-15 (as printed; “lndication” is the POH spelling) · “Looking for” column: Savary Lesson Plans teaching summary from POH limits and AFH p. 2-21</div>
+  <aside class="notes"><p>Read the real checklist in the airplane, in printed order. The right-hand column is what the student must know without the book: the normal reading for each line.</p><p>The ALT-AIR line on the POH has no number; the POH amplified text says to check the control is operating properly and to avoid prolonged ground operation with alternate air open (unfiltered air).</p></aside>
+</section>
+
+<!-- 18 BEFORE TAKEOFF CHECKLIST -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">POH 4.5g</span>Before Takeoff checklist · S2 · S5</div>
+  <h2 class="b sm">Then set the airplane for takeoff: controls, engines, configuration, alerts, door</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call poh b"><div class="poh-list" style="font-size:21px">
+        <h4>BEFORE TAKEOFF (Seminole POH p. 4-16) · 1 of 2</h4>
+        <div><span>Flight Controls</span><i></i><span>FREE and CORRECT</span></div>
+        <div><span>Flight Instruments</span><i></i><span>CHECK</span></div>
+        <div><span>Engine Instruments</span><i></i><span>CHECK</span></div>
+        <div><span>FUEL QTY</span><i></i><span>SUFFICIENT</span></div>
+        <div><span>PROPELLERS</span><i></i><span>FULL INCREASE</span></div>
+        <div><span>MIXTURES</span><i></i><span>FULL RICH</span></div>
+        <div><span>ALT-AIR</span><i></i><span>CLOSE</span></div>
+        <div><span>COWL FLAPS</span><i></i><span>OPEN</span></div>
+        <div><span>FLAPS</span><i></i><span>CHECK &amp; SET</span></div>
+        <div><span>Stabilator and Rudder Trims</span><i></i><span>SET</span></div>
+      </div></div>
+    </div>
+    <div class="col">
+      <div class="call poh b"><div class="poh-list" style="font-size:21px">
+        <h4>BEFORE TAKEOFF · 2 of 2</h4>
+        <div><span>FUEL Selectors</span><i></i><span>ON</span></div>
+        <div><span>CAS Messages</span><i></i><span>CONSIDER ANY ILLUMINATED</span></div>
+        <div><span>PFD Annunciations</span><i></i><span>CONSIDER ANY ILLUMINATED</span></div>
+        <div><span>System Messages (Messages Softkey)</span><i></i><span>Consider</span></div>
+        <div><span>Transponder</span><i></i><span>AS REQUIRED</span></div>
+        <div><span>FUEL PUMPS</span><i></i><span>ON</span></div>
+        <div><span>PITOT HEAT</span><i></i><span>AS REQUIRED</span></div>
+        <div><span>STROBE LIGHTS</span><i></i><span>ON</span></div>
+        <div><span>Door</span><i></i><span>LATCHED (Lower then Upper)</span></div>
+        <div><span>PARK BRAKE</span><i></i><span>RELEASE</span></div>
+      </div></div>
+      <div class="call warn b mini"><span class="lbl">POH caution · p. 4-16</span>“Prior to takeoff with autopilot on, verify that the autopilot servos are disengaged and that flight controls move freely.”</div>
+      <div class="call poh b mini"><span class="lbl">POH warning · p. 7-66</span>“Strobe lights should not be used in close proximity to the ground, such as during taxiing, takeoff or landing.” Paragon turns the strobes on at lineup (Task A step 4, LIGHTS).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §4.5g Before Takeoff p. 4-16 (as printed, split into two columns), §4.5h p. 4-17, p. 7-66 · Paragon PA-44 Rev 4.0 Task A steps 2, 4, p. 87</div>
+  <aside class="notes"><p>Flaps: the POH normal takeoff allows 0° to 10° (p. 4-17); Paragon Task A step 2 says “Verify flaps are set at 0°.” Teach Paragon’s 0°.</p><p>Strobes: the POH checklist line is STROBE LIGHTS ON here. The POH limitations placard (p. 2-19) reads “TURN OFF STROBE LIGHTS WHEN IN CLOSE PROXIMITY TO GROUND OR DURING FLIGHT THROUGH CLOUD, FOG OR HAZE,” Paragon p. 50 says strobe lights “should not be used in close proximity to the ground, such as during taxiing, takeoff or landing,” and Paragon Task A step 4 turns the strobes on during LIGHTS, CAMERA, ACTION on the runway. AFH 13-14: “The use of strobe lights is normally deferred until taxiing onto the active runway.” Confirm the school’s practice.</p></aside>
+</section>
+
+<!-- 19 DIVIDE ATTENTION -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S4 · R1</span>Divide attention inside and outside</div>
+  <h2 class="b sm">One item inside, one look outside: two engines at run-up power can drag the airplane forward unnoticed</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 520">
+        <rect x="0" y="420" width="800" height="100" class="ground"/>
+        <line x1="0" y1="420" x2="800" y2="420" stroke="#2a4a33" stroke-width="2"/>
+        <line x1="540" y1="300" x2="540" y2="420" stroke="#ffb21f" stroke-width="4" stroke-dasharray="10 8"/><text class="lbl" x="550" y="320" style="fill:#ffb21f">edge of pad</text>
+        <g><g transform="translate(250 380) scale(4.2)"><use href="#bt-side"/></g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 0;150 0;150 0;0 0" keyTimes="0;.35;.6;.85;1" dur="9s" repeatCount="indefinite"/></g>
+        <g style="font:700 30px 'B612 Mono'">
+          <text x="40" y="80" fill="#3fe08f">EYES OUTSIDE ✓<animate attributeName="opacity" values="1;.15;1" keyTimes="0;.3;1" dur="9s" repeatCount="indefinite"/></text>
+          <text x="40" y="140" fill="#ff4d5e">HEAD DOWN · BRAKE SLIPS<animate attributeName="opacity" values=".15;1;1;.15" keyTimes="0;.35;.8;1" dur="9s" repeatCount="indefinite"/></text>
+        </g>
+        <text class="lbl" x="40" y="490">run-up power can overcome a slipping parking brake</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b mini"><span class="lbl">AFH 2-21</span>“If the parking brake slips, or if application of the toe brakes is inadequate for the amount of power applied, the airplane could rapidly move forward and go unnoticed if pilot attention is fixed only inside the airplane. A good operational practice is to split attention from one item inside to a look outside.”</div>
+      <div class="call faa b mini"><span class="lbl">AFH 11-8 · at night</span>“At night the airplane could creep forward without being noticed unless the pilot takes steps to prevent this possibility. Pilots should hold or lock the brakes during the run-up and be alert for any forward movement.”</div>
+      <div class="call faa b mini"><span class="lbl">PHAK 14-32 · 2-23</span>“All checklists should be completed while the aircraft is stopped.” Verbal communication reinforces an activity; touching an object while communicating further enhances the probability it is done.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 2-21, 11-8 · PHAK FAA-H-8083-25C pp. 2-23, 14-32 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>R1 (division of attention): identify it (head down in the checklist and the G1000 engine page), assess it (run-up power on two engines plus a slipping brake moves the airplane toward other aircraft or the runway), mitigate it (one item inside, one look outside; feet on the toe brakes as well as the parking brake; stop and look up whenever anything changes outside).</p><p>CFI (AI.V.F.S4): demonstrate and simultaneously explain the split: say the item, then say what you see outside.</p></aside>
+</section>
+
+<!-- 20 INSTRUMENTS AVIONICS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S5</span>Flight instruments, avionics and alerts</div>
+  <h2 class="b sm">Set the G1000 for this departure, then prove it agrees with the outside</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="0,0;0,0" data-caps="PITCH AND ROLL LEVEL|NO FLAGS, NO RED X" data-loop data-hold="2"></div>
+    </div>
+    <div class="col">
+      <div class="call poh b"><div class="poh-list" style="font-size:21px">
+        <h4>BEFORE TAXIING (POH p. 4-13, extract)</h4>
+        <div><span>Standby Flight Instrument</span><i></i><span>VERIFY ON with no red X’s</span></div>
+        <div><span></span><i style="border:0"></i><span>or failure annunciations</span></div>
+        <div><span>Altimeters (Standby and PFD)</span><i></i><span>SET</span></div>
+        <div><span>Radios</span><i></i><span>CHECK &amp; SET</span></div>
+      </div></div>
+      <ul class="b">
+        <li class="b"><b>Heading</b> agrees with the magnetic compass; heading bug on the runway in use or assigned.</li>
+        <li class="b"><b>Avionics</b>: frequencies, initial navigation sources and courses, autopilot preselects, transponder code.</li>
+        <li class="b"><b>Alerts</b>: CAS messages, PFD annunciations and system messages considered before the runway.</li>
+      </ul>
+      <div class="call faa b mini"><span class="lbl">AFH 2-22 · takeoff checks</span>Ensure “runway numbers on paved runways agree with magnetic compass and heading indicators before beginning takeoff roll.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 2-21, 2-22 · Seminole POH VB-2636 §4.5d p. 4-13, §4.5g p. 4-16 · attitude indicator by Savary Lesson Plans (illustrative)</div>
+  <aside class="notes"><p>AFH 2-21 taxi instrument check: airspeed at or near zero, attitude level with no flags, altimeter at the proper elevation within prescribed limits, turn indicator showing the correct direction with the ball to the outside, heading set and cross-checked to the compass, VSI zero. “These checks can be accomplished on conventional mechanical instrumented aircraft or those with glass displays.”</p><p>POH limitation: the autopilot must be disengaged during takeoff and landing; minimum engagement height after takeoff 400 ft AGL (POH 2.29).</p></aside>
+</section>
+
+<!-- 21 PERFORMANCE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S1</span>Review takeoff performance</div>
+  <h2 class="b sm">Know three distances before you take the runway: ground roll, 50-ft obstacle, accelerate-stop</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="860">0</span><small>ft</small></div><div class="k">Ground roll</div><div class="s2">Fig 5-13 example</div></div>
+        <div class="stat b"><div class="v">1,520<small>ft</small></div><div class="k">Over 50 ft</div><div class="s2">Fig 5-15 example</div></div>
+        <div class="stat b"><div class="v">1,750<small>ft</small></div><div class="k">Accelerate-stop</div><div class="s2">Fig 5-11 example</div></div>
+      </div>
+      <div class="call poh b mini"><span class="lbl">POH examples · 3,430 lb · 8 °C</span>Figs 5-13 and 5-15: 1,250 ft pressure altitude, 6 kt headwind. Fig 5-11: 680 ft, 5 kt headwind. Chart conditions: both engines 2700 RPM and full throttle, flaps 0°, cowl flaps open, paved level dry runway.</div>
+    </div>
+    <div class="col">
+      <figure class="fig b r"><div class="im"><img src="img/afh-13-5a.webp" alt="FAA illustration: from brake release a twin accelerates to VR or VLOF; the accelerate-stop distance ends where it stops on the runway after an engine failure; the accelerate-go distance ends where it reaches 50 feet"></div>
+        <figcaption><b>Figure 13-5A.</b> Accelerate-stop distance and accelerate-go distance. AFH p. 13-10</figcaption></figure>
+      <table class="t sm b">
+        <tr><th>POH weight lb</th><th>3,800</th><th>3,400</th><th>3,000</th><th>2,600</th></tr>
+        <tr><td class="k">Rotate KIAS (Figs 5-13, 5-15)</td><td class="n">70</td><td class="n">66</td><td class="n">62</td><td class="n">57</td></tr>
+      </table>
+      <div class="call faa b mini"><span class="lbl">AFH 13-12</span>Accelerate-stop is usually advisory, but experienced multiengine pilots “insist on runway lengths of at least accelerate-stop distance as a matter of safety and good operating practice.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 Figures 5-11 (p. 5-16), 5-13 (p. 5-17), 5-15 (p. 5-19) · AFH FAA-H-8083-3C pp. 13-10, 13-12, Figure 13-5A</div>
+  <aside class="notes"><p>The examples are not the same day: Figure 5-11 uses 680 ft and a 5 kt headwind; Figures 5-13 and 5-15 use 1,250 ft and 6 kt. Have the student work all three for today’s pressure altitude, OAT, weight and wind component.</p><p>The rotate speed table is printed on Figures 5-13 and 5-15; Figure 5-15 also lists obstacle speeds 82 / 77 / 72 / 67 KIAS for the same weights. The POH normal takeoff (p. 4-17) rotates at 75 KIAS, and takeoff distances for planning are read from the short-field charts.</p><p>S1 asks the applicant to review that performance at the run-up: compare it with the runway, wind and surface you have now.</p></aside>
+</section>
+
+<!-- 22 FACTORS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S1 · R4</span>What changes the numbers</div>
+  <h2 class="b sm">Weight, wind, density altitude and surface move the distances, and they decide whether one engine can climb</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 520">
+        <line x1="420" y1="30" x2="420" y2="430" stroke="#8592a8" stroke-width="2"/>
+        <text class="lbl" x="420" y="460" text-anchor="middle">no change</text>
+        <g class="lbl" text-anchor="end"><text x="290" y="90">Headwind 10%*</text><text x="290" y="190">Tailwind 10%*</text><text x="290" y="290">Weight +10%</text><text x="290" y="390">Speed +10%</text></g>
+        <rect x="306" y="60" width="114" height="44" fill="#3fe08f" class="b l" data-d=".3"/><text class="lbl b" x="440" y="90" data-d=".5" style="fill:#3fe08f">−19%</text>
+        <rect x="420" y="160" width="126" height="44" fill="#ff4d5e" class="b r" data-d=".6"/><text class="lbl b" x="560" y="190" data-d=".8" style="fill:#ff4d5e">+21%</text>
+        <rect x="420" y="260" width="126" height="44" fill="#ff4d5e" class="b r" data-d=".9"/><text class="lbl b" x="560" y="290" data-d="1.1" style="fill:#ff4d5e">≥ +21%</text>
+        <rect x="420" y="360" width="126" height="44" fill="#ffb21f" class="b r" data-d="1.2"/><text class="lbl b" x="560" y="390" data-d="1.4" style="fill:#ffb21f">+21%</text>
+        <text class="lbl" x="20" y="510">* of takeoff airspeed · effect on takeoff distance (PHAK)</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b mini"><span class="lbl">AFH 13-11 · takeoff planning factors</span>Takeoff planning factors include “weight and balance, airplane performance (both single and multiengine), runway length, slope and contamination, terrain and obstacles in the area, weather conditions, and pilot proficiency.”</div>
+      <div class="call poh b mini"><span class="lbl">POH p. 4-17</span>“The performance shown on charts will be reduced by uphill gradient, tailwind component, soft, wet, rough or grassy surface, or poor pilot technique.”</div>
+      <div class="call warn b mini"><span class="lbl">PHAK 11-16</span>“The most critical conditions of takeoff performance are the result of some combination of high gross weight, altitude, temperature, and unfavorable wind.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 13-11 · Seminole POH VB-2636 §4.5h p. 4-17 · PHAK FAA-H-8083-25C pp. 11-15, 11-16 (percentages as published) · bar drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>PHAK 11-15/11-16: a headwind that is 10% of the takeoff airspeed reduces takeoff distance about 19%; a tailwind that is 10% of the takeoff airspeed increases it about 21%. A 10 percent increase in takeoff gross weight causes about a 5% increase in takeoff velocity, at least a 9% decrease in acceleration, and at least a 21% increase in takeoff distance (a 21% weight increase requires a 10% increase in lift-off speed). Ten percent excess takeoff airspeed increases takeoff distance 21%.</p><p>In the twin, the same factors also cut the one-engine climb: remember the POH caution that best OEI climb is less than 50 fpm if the takeoff weight is in the shaded area of Figures 5-13 and 5-15.</p></aside>
+</section>
+
+<!-- 23 SAFETY BRIEF -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S2 · R4</span>Pre-takeoff safety brief</div>
+  <h2 class="b sm">Brief the engine failure out loud: the POH splits it at 75 KIAS and the landing gear</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 610">
+        <rect x="20" y="450" width="640" height="70" fill="#1a2130" stroke="#2a3446"/>
+        <line x1="40" y1="485" x2="640" y2="485" stroke="#f7f4ec" stroke-width="4" stroke-dasharray="30 24"/>
+        <rect x="20" y="440" width="330" height="10" fill="#ffb21f"/><text class="lbl" x="30" y="560" style="fill:#ffb21f">below 75 KIAS or gear down: CLOSE THROTTLES</text>
+        <rect x="350" y="440" width="310" height="10" fill="#2ad8f0"/><text class="lbl" x="30" y="598" style="fill:#2ad8f0">above 75 KIAS, runway left: gear down, land straight ahead</text>
+        <path id="brf" class="path draw" data-dur="2.4" d="M30 485H330C410 485 450 440 540 370S720 170 840 100"/>
+        <circle class="pt b" data-d="1" cx="330" cy="485" r="9"/>
+        <g class="b" data-d="2.4"><text class="lbl" x="30" y="90" style="fill:#3fe08f">gear in transit or up, decision to continue:</text><text class="lbl" x="30" y="122" style="fill:#3fe08f">mixtures · props · throttles forward, flaps up,</text><text class="lbl" x="30" y="154" style="fill:#3fe08f">identify, verify, feather · 88 KIAS (V<tspan baseline-shift="sub" font-size="70%">YSE</tspan>)</text></g>
+        <use href="#bt-top" class="fly acft" data-path="#brf" data-dur="6" data-scale="1.5" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card b"><h3>Brief, in the AFH 2-22 format</h3><p style="font-size:23px">Type of takeoff and runway · wind · rotation speed (<b>75 KIAS</b>, POH 4-17) · initial heading and altitude · the actions for an engine failure in each phase (below), out loud, with a visual check of the correct surface and direction.</p></div>
+      <div class="call poh b mini"><span class="lbl">POH p. 3-8</span>“If engine failure occurs during the takeoff roll, the takeoff MUST be aborted. If failure occurs after liftoff but before 75 KIAS is achieved or before the landing gear is retracted, the takeoff should also be aborted.”</div>
+      <div class="call faa b mini"><span class="lbl">AFH 13-12</span>“The prudent multiengine pilot should pick a decision point in the takeoff and climb sequence in advance… As a general recommendation, if the landing gear has not been selected up, the takeoff should be rejected, even if airborne.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.5a pp. 3-8, 3-9, §4.5h p. 4-17 · AFH FAA-H-8083-3C pp. 2-22, 13-12 · Paragon PA-44 Rev 4.0 Task A note p. 88, Task E p. 92 · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>The AFH 2-22 sample briefing is written for a single-engine airplane (best glide, land ahead). In the Seminole the content comes from the POH: Engine Failure During Takeoff (Speed Below 75 KIAS or Gear Down), p. 3-8, and Engine Failure During Takeoff (Speed Above 75 KIAS), p. 3-9. Paragon Task A note: retract the landing gear only when there is no more usable runway available in the event of an emergency.</p><p>AFH 13-12: the brief “clearly defines all pre-planned emergency actions to all crewmembers”; with an instructor aboard, include who flies and the positive exchange of flight controls (ACS Appendix 2).</p></aside>
+</section>
+
+<!-- 24 R4 ENGINE FAILURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">R4</span>Potential powerplant failure during takeoff or other malfunction</div>
+  <h2 class="b sm">Decide before the roll: abort, land ahead, or continue only if the airplane can climb</h2>
+  <div class="row">
+    <div class="col w45">
+      <figure class="fig b l" style="max-width:360px"><div class="im"><img src="img/afh-13-1.webp" alt="FAA airspeed indicator for a multiengine airplane with a red radial line marking VMC near 80 knots and a blue radial line marking VYSE near 105 knots"></div>
+        <figcaption><b>Figure 13-1.</b> Airspeed indicator markings for a multiengine airplane. AFH p. 13-2</figcaption></figure>
+      <div class="call poh b mini"><span class="lbl">Seminole POH 2-2</span>Red line V<sub>MCA</sub> <b>56 KIAS</b> (“defined by aerodynamic stall”) · blue line V<sub>YSE</sub> <b>88 KIAS</b>. V<sub>XSE</sub> 82 KIAS (Paragon p. 92).</div>
+      <div class="call faa b mini"><span class="lbl">AFH 13-12</span>“The option of continuing the takeoff probably does not exist unless the published single-engine rate-of-climb performance is at least 100 to 200 fpm.”</div>
+    </div>
+    <div class="col">
+      <table class="t sm b">
+        <tr><th>ACS factor</th><th>Seminole, briefed as…</th></tr>
+        <tr><td class="k">Airplane characteristics</td><td>Rotate 75; V<sub>YSE</sub> 88; one-engine climb from Fig 5-21</td></tr>
+        <tr><td class="k">Runway / takeoff path length</td><td>Accelerate-stop (Fig 5-11) vs. runway available</td></tr>
+        <tr><td class="k">Surface conditions</td><td>Charts assume paved, level, dry; wet, soft, uphill reduce performance</td></tr>
+        <tr><td class="k">Environmental conditions</td><td>Density altitude and wind on both distances and OEI climb</td></tr>
+        <tr><td class="k">Obstructions</td><td>V<sub>XSE</sub> 82 or V<sub>YSE</sub> 88 pitch attitude, as necessary (Paragon Task E)</td></tr>
+      </table>
+      <div class="call poh b mini"><span class="lbl">POH p. 3-8 · rejected takeoff (below 75 KIAS or gear down)</span>THROTTLES … IMMEDIATELY CLOSE · Brakes (or land and brake) … AS REQUIRED · Directional Control … MAINTAIN. <i>Callout “Abort, abort” (school wording for Paragon’s “Announce the abort”). Paragon Task D order, noted: announce, rudders, throttles CLOSE, brakes.</i></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C, 7B p. 15 · ACS-25 p. 31 (R4) · Seminole POH VB-2636 §2.3 p. 2-2, pp. 3-8, 4-17, Figs 5-11, 5-21 · Paragon PA-44 Rev 4.0 Tasks D, E pp. 91–92 · AFH FAA-H-8083-3C pp. 13-2, 13-12, 13-15, 13-17, Figure 13-1 (generic indicator)</div>
+  <aside class="notes"><p>Figure 13-1 is a generic multiengine airspeed indicator; its red and blue lines are not the Seminole numbers. The Seminole markings are red line 56 KIAS and blue line 88 KIAS (POH 2.5).</p><p>AFH 13-15: “the airplane should never be airborne before the airspeed exceeds V<sub>MC</sub>.” If an engine fails below V<sub>MC</sub> while on the ground, the takeoff needs to be rejected; directional control can only be maintained by promptly closing both throttles and using rudder and brakes as required.</p><p>ACS Multiengine Considerations: on the practical test, “engine failure (simulated) during takeoff should be accomplished prior to reaching 50 percent of the calculated V<sub>MC</sub>.” For the Seminole that is before 28 KIAS (50% of 56 KIAS, calculated). The simulated failure on the roll is a throttle reduction only, no mixture cut (Paragon p. 93: below 3,000 ft AGL engine failures are simulated only by retarding the throttle).</p><p>Paragon Task D: “The pilot will abort a takeoff anytime abnormalities are noticed in the engine instruments, or if any problem develops that may affect safety of flight.” Abort order: the deck teaches the POH order (POH 3-8; AFH 13-17: “promptly close both throttles and maintain directional control with the rudder, nose-wheel steering, and brakes”): throttles closed first, then brakes and directional control; Paragon Task D lists rudders before throttles. The callout for Paragon’s “Announce the abort” is “Abort, abort.” Throttle speed: in a real failure, close the throttles immediately (POH 3-8). In training, the ACS skill is “Close the throttles smoothly and promptly when a simulated engine failure occurs” (PA.IX.E.S1), and the POH 4.5s p. 4-29 / Paragon p. 93 caution applies: “A rapid reduction in power (full throttle to idle in less than 2 seconds) may be harmful to the engine.”</p></aside>
+</section>
+
+<!-- 25 FINAL CHECKS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S5 · S2</span>Final checks on the runway</div>
+  <h2 class="b sm">Lined up: right runway, LIGHTS · CAMERA · ACTION, then full power and matched engines</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 560">
+        <!-- two RPM tapes 2000-2800 -> y 480..80 (0.5px/rpm) and two MP tapes 14-32 in -->
+        <g class="lbl-lg" text-anchor="middle"><text x="160" y="50">RPM L</text><text x="320" y="50">RPM R</text><text x="500" y="50">MP L</text><text x="660" y="50">MP R</text></g>
+        <g fill="#0b1424" stroke="#2a3a58" stroke-width="3"><rect x="110" y="80" width="100" height="400" rx="8"/><rect x="270" y="80" width="100" height="400" rx="8"/><rect x="450" y="80" width="100" height="400" rx="8"/><rect x="610" y="80" width="100" height="400" rx="8"/></g>
+        <g fill="#ff4d5e"><rect x="110" y="126" width="100" height="8"/><rect x="270" y="126" width="100" height="8"/></g>
+        <g fill="#2ad8f0"><rect x="122" y="480" width="76" height="0"><animate attributeName="y" values="430;430;130;130;430" keyTimes="0;.15;.45;.9;1" dur="8s" repeatCount="indefinite"/><animate attributeName="height" values="50;50;350;350;50" keyTimes="0;.15;.45;.9;1" dur="8s" repeatCount="indefinite"/></rect>
+          <rect x="282" y="480" width="76" height="0"><animate attributeName="y" values="430;430;130;130;430" keyTimes="0;.16;.46;.9;1" dur="8s" repeatCount="indefinite"/><animate attributeName="height" values="50;50;350;350;50" keyTimes="0;.16;.46;.9;1" dur="8s" repeatCount="indefinite"/></rect></g>
+        <g fill="#ffb21f"><rect x="462" y="480" width="76" height="0"><animate attributeName="y" values="420;420;156;156;420" keyTimes="0;.15;.45;.9;1" dur="8s" repeatCount="indefinite"/><animate attributeName="height" values="60;60;324;324;60" keyTimes="0;.15;.45;.9;1" dur="8s" repeatCount="indefinite"/></rect>
+          <rect x="622" y="480" width="76" height="0"><animate attributeName="y" values="420;420;156;156;420" keyTimes="0;.16;.46;.9;1" dur="8s" repeatCount="indefinite"/><animate attributeName="height" values="60;60;324;324;60" keyTimes="0;.16;.46;.9;1" dur="8s" repeatCount="indefinite"/></rect></g>
+        <g class="lbl"><text x="10" y="136">2700</text><text x="380" y="136" style="fill:#ff4d5e">red line</text><text x="560" y="162">29"</text></g>
+        <text x="410" y="540" text-anchor="middle" style="font:700 30px 'B612 Mono';fill:#3fe08f" opacity="0">MATCHED · 2700 · 29" (sea level)<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.47;.48;.9;1" dur="8s" repeatCount="indefinite" calcMode="discrete"/></text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc tight b" style="counter-reset:p 2">
+        <div>Once cleared for takeoff, ensure final is clear and taxi onto centerline of runway, then verify correct runway by using heading and runway markings<span class="co">PARAGON 3</span></div>
+        <div><b>LIGHTS</b> Turn on Landing, Recognition, and Strobe Lights · <b>CAMERA</b> Ensure squawk code is entered and ALT mode is active · <b>ACTION</b> Ensure the fuel pumps are on and Mixture is Rich<span class="co">PARAGON 4</span></div>
+        <div>Smoothly apply full power<span class="co">PARAGON 5</span></div>
+        <div>Check engine instruments and verify all are displaying an appropriate reading and that the engines are producing 2700 RPM and 29" MP at sea level.<span class="co">PARAGON 6 · ACS S5</span></div>
+      </div>
+      <div class="call faa b mini"><span class="lbl">AFH 13-15</span>Manifold pressure, RPM, fuel flows, EGTs and oil pressures should be “matched in their normal ranges.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 Pilot Training Supplement Rev 4.0, Takeoff and Climb Task A steps 3–6, p. 87 (as printed) · AFH FAA-H-8083-3C p. 13-15 · Seminole POH VB-2636 §4.5h p. 4-17 · tapes by Savary Lesson Plans (illustrative, not to scale)</div>
+  <aside class="notes"><p>The ACS S5, “Verify that engine parameters and airplane configuration are suitable,” does not stop at the run-up pad. The last look is on the runway: flaps 0° (Paragon step 2), fuel pumps on, mixtures rich, then both engines at takeoff power before the airplane is committed.</p><p>POH note (p. 4-17): adjust mixture prior to takeoff at high elevations; “Do not overheat engines. Adjust mixture only enough to obtain smooth engine operation.”</p><p>AFH 2-22 also lists, as takeoff checks, a visual check of the correct runway and the runway numbers agreeing with the compass and heading indicators.</p></aside>
+</section>
+
+<!-- 26 R2 RUNWAY CHANGE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">R2</span>Unexpected runway changes by air traffic control (ATC)</div>
+  <h2 class="b sm">A new runway or intersection is a new takeoff: redo the numbers, the brief and the heading check</h2>
+  <div class="row">
+    <figure class="fig b l" style="width:340px;flex:0 0 340px"><div class="im"><img src="img/phak-14-49.webp" alt="FAA airport illustration of an airplane on a taxiway that crosses another runway just short of the runway 36 threshold, a setting where a pilot can line up on the wrong runway"></div>
+      <figcaption><b>Figure 14-49.</b> Confusing runway/runway intersection. PHAK p. 14-33</figcaption></figure>
+    <div class="col">
+      <div class="el b sm"><span class="c cr">1</span><span class="x"><b>Performance.</b><span class="why">New length and wind: accelerate-stop (Fig 5-11) and 50-ft distance (Fig 5-15) against the runway or intersection you now have.</span></span></div>
+      <div class="el b sm"><span class="c cr">2</span><span class="x"><b>Brief.</b><span class="why">Re-brief the abort and the engine-failure actions for the new runway, its obstacles and its departure heading.</span></span></div>
+      <div class="el b sm"><span class="c cr">3</span><span class="x"><b>Set up.</b><span class="why">Heading bug, departure frequencies, navigation sources and transponder for the new departure.</span></span></div>
+      <div class="el b sm"><span class="c cr">4</span><span class="x"><b>Verify.</b><span class="why">Heading and runway markings once lined up (Paragon Task A step 3). Cannot comply safely: say “UNABLE” (PHAK 14-33).</span></span></div>
+      <div class="call faa b mini"><span class="lbl">AIM 4-3-10 · intersection takeoffs</span>“The minimum runway required for takeoff must fall within the reduced runway length and the reduced declared distances before the intersection can be accepted for takeoff.” Controllers give the distance to the runway end rounded “down” to the nearest 50 feet on request.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 14-32, 14-33, Figure 14-49 · AIM 4-3-10 · Seminole POH VB-2636 Figures 5-11, 5-15 · Paragon PA-44 Rev 4.0 Task A step 3, p. 87 · checklist 1–4: Savary Lesson Plans teaching summary</div>
+  <aside class="notes"><p>R2 is a risk element: identify (any change of runway, intersection or departure instruction after the run-up), assess (does the airplane still meet accelerate-stop and climb requirements; does the brief still fit), mitigate (stop if needed and redo the items; ask for time or the full length; say “unable” when it does not work).</p><p>PHAK 14-32: if departing on runway 36, “ensure that you set your aircraft heading ‘bug’ to 360°”, and before adding power “make one last instrument scan to ensure the aircraft heading and runway heading are aligned.” All checklists should be completed while the aircraft is stopped.</p><p>AIM 4-3-10: if for any reason the pilot prefers a different intersection or the full length, “THE PILOT IS EXPECTED TO INFORM ATC ACCORDINGLY.”</p></aside>
+</section>
+
+<!-- 27 R3 WAKE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">R3</span>Wake turbulence</div>
+  <h2 class="b sm">Plan the departure before you take the runway: rotate before the larger aircraft did, and climb above its path</h2>
+  <div class="row">
+    <div class="col w50">
+      <figure class="fig b l"><div class="im"><img src="img/phak-5-14.webp" alt="FAA illustration of a large jet on the runway: its wake begins at the point where it rotates on takeoff and ends where it touches down on landing"></div>
+        <figcaption><b>Figure 5-14.</b> Avoid turbulence from another aircraft. PHAK p. 5-10</figcaption></figure>
+      <div class="call faa b mini"><span class="lbl">PHAK 5-9 · 5-10</span>“Rotate prior to the point at which the preceding aircraft rotated when taking off behind another aircraft.” If unsure of the other aircraft’s takeoff or landing point, “approximately 3 minutes provides a margin of safety that allows wake turbulence dissipation.”</div>
+    </div>
+    <div class="col">
+      <div class="call faa b mini"><span class="lbl">AIM 7-4-6 b6 · departing behind a larger aircraft</span>“Note the larger aircraft’s rotation point and rotate prior to the larger aircraft’s rotation point. Continue climbing above the larger aircraft’s climb path until turning clear of the larger aircraft’s wake.”</div>
+      <div class="call faa b mini"><span class="lbl">AIM 7-4-6 b8 · after a low approach or touch-and-go</span>“You should ensure that an interval of at least 2 minutes has elapsed before your takeoff or landing.”</div>
+      <table class="t sm b">
+        <tr><th>AIM 7-4-9 · ATC interval</th><th>Waivable?</th></tr>
+        <tr><td class="k">Behind a heavy · 2 min (same threshold, close parallel, crossing paths)</td><td>No</td></tr>
+        <tr><td class="k">Small, from an intersection behind a departing large (not B757) · 3 min</td><td>Yes, on pilot request</td></tr>
+        <tr><td class="k">Additional separation</td><td>Request on ground control, at least before taxiing onto the runway</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 5-9, 5-10, Figure 5-14 · AIM 7-4-6 b6, b8 · AIM 7-4-9 b, c, f · AIM 4-3-10 f</div>
+  <aside class="notes"><p>Why this belongs in the before takeoff check: the time to request a delay or a different departure is while still holding short. AIM 7-4-9 f: request additional separation “as soon as practical on ground control and at least before taxiing onto the runway.”</p><p>In the Seminole, the planning question is whether the airplane can rotate (75 KIAS normal) before the larger aircraft’s rotation point on this runway. If not, wait.</p></aside>
+</section>
+
+<!-- 28 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Every element</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 29 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R4 · identify, assess, mitigate</div>
+  <h2 class="b sm">Four risks, and how to manage each in the Seminole</h2>
+  <div class="call faa b mini" style="padding:10px 18px">PA · CA: “The applicant is able to identify, assess, and mitigate risk associated with:” · AI: “The applicant explains and teaches how to identify and manage risk associated with:”</div>
+  <div class="el b sm"><span class="c cr">R1</span><span class="x"><b>Division of attention while conducting before takeoff checks.</b><span class="why">One item inside, one look outside; brakes held; checklist read aloud, switches touched (AFH 2-21, 11-8; PHAK 2-23).</span></span></div>
+  <div class="el b sm"><span class="c cr">R2</span><span class="x"><b>Unexpected runway changes by air traffic control (ATC).</b><span class="why">Stop, recompute Figs 5-11 and 5-15, re-brief, reset the heading bug, verify heading and markings; “unable” if needed (PHAK 14-32, 14-33; AIM 4-3-10).</span></span></div>
+  <div class="el b sm"><span class="c cr">R3</span><span class="x"><b>Wake turbulence.</b><span class="why">Rotate before the larger aircraft’s point, climb above its path; 2 min after a low approach; ask for delay before entering the runway (AIM 7-4-6, 7-4-9).</span></span></div>
+  <div class="el b sm"><span class="c cr">R4</span><span class="x"><b>Potential powerplant failure during takeoff or other malfunction considering operational factors such as airplane characteristics, runway/takeoff path length, surface conditions, environmental conditions, and obstructions.</b><span class="why">Accelerate-stop vs. runway; OEI climb from Fig 5-21; brief the 75 KIAS / gear decision (POH 3-8, 3-9; AFH 13-11, 13-12).</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 15 · FAA-S-ACS-7B p. 15 · FAA-S-ACS-25 p. 31 (exact element text) · references as listed on each line</div>
+  <aside class="notes"><p>Teach each risk as identify (what cue), assess (how bad today, with the numbers), mitigate (what you will do). Example for R4: “Accelerate-stop today from Figure 5-11 is shorter than the runway; one-engine climb from Figure 5-21 is positive; weight is outside the shaded area; below 75 KIAS or gear down, I close both throttles.”</p></aside>
+</section>
+
+<!-- 30 KNOWLEDGE AND SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Knowledge · Skills</span>K1–K1c · S1–S5</div>
+  <h2 class="b sm">What the applicant explains, and what the applicant does</h2>
+  <div class="el b sm"><span class="c ck">K1</span><span class="x"><b>Purpose of before takeoff checklist items, including:</b></span></div>
+  <div class="el b sm"><span class="c ck">K1a</span><span class="x"><b>Reasons for checking each item</b><span class="why">Slides 6–12: each POH item and what it protects.</span></span></div>
+  <div class="el b sm"><span class="c ck">K1b</span><span class="x"><b>Detecting malfunctions</b><span class="why">Feather ≤ 500, mags ≤ 175 / 50, exercise ≤ 300, idle 550–650, gauges matched.</span></span></div>
+  <div class="el b sm"><span class="c ck">K1c</span><span class="x"><b>Ensuring the aircraft is in safe operating condition as recommended by the manufacturer</b><span class="why">POH limits; E VOLTS 23.3; no ice or frost; CAS considered.</span></span></div>
+  <div class="el b sm"><span class="c cs">S1</span><span class="x"><b>Review takeoff performance.</b><span class="why">Figs 5-11, 5-13, 5-15, 5-21 for today.</span></span></div>
+  <div class="el b sm"><span class="c cs">S2</span><span class="x"><b>Complete the appropriate checklist(s).</b><span class="why">POH Ground Check and Before Takeoff; then LIGHTS · CAMERA · ACTION.</span></span></div>
+  <div class="el b sm"><span class="c cs">S3</span><span class="x"><b>Position the airplane appropriately considering wind direction and the presence of any aircraft, vessels, or buildings as applicable.</b></span></div>
+  <div class="el b sm"><span class="c cs">S4</span><span class="x"><b>Divide attention inside and outside the flight deck.</b></span></div>
+  <div class="el b sm"><span class="c cs">S5</span><span class="x"><b>Verify that engine parameters and airplane configuration are suitable.</b><span class="why">Both engines, then flaps 0°, trims, cowl flaps, fuel, pumps.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 15 · FAA-S-ACS-7B p. 15 · FAA-S-ACS-25 p. 31 (exact element text) · AMEL additions: ACS-6C p. 72, ACS-7B p. 72, ACS-25 p. 98</div>
+  <aside class="notes"><p>Headers. Knowledge: PA/CA “The applicant demonstrates understanding of:”; AI “The applicant demonstrates instructional knowledge by describing and explaining:”. Skills: PA/CA “The applicant exhibits the skill to:”; AI “The applicant demonstrates and simultaneously explains how to:”.</p><p>ACS Appendix 2, Use of Checklists (ACS-6C p. 75): “Throughout the practical test, the applicant is evaluated on the use of an appropriate checklist.” The evaluator “should determine whether the applicant demonstrates CRM, appropriately divides attention, and uses proper visual scanning.”</p><p>No FAA handbook publishes a common-errors list for this task, and AI.V.F has no common-errors element, so the deck ends here.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

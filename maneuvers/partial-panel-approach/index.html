@@ -1,0 +1,744 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Approach With Loss of Primary Flight Instrument Indicators · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Approach With Loss of Primary Flight Instrument Indicators","codes":["IR.VII.D","CFII.IX.B"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"IR.VII.D":["K1","K2","R1","R2","R3","S1","S2","S3"],
+"CFII.IX.B":["1a","1b","1c","2a","2b","2c","3","4"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag rd">Emergency operations</span>Instrument · CFII</div>
+  <h1 class="b" style="margin-top:26px">Partial Panel<br>Approach</h1>
+  <div class="sub b" style="max-width:780px">G3X dark or sensors lost · fly the G5 standby · nonprecision approach to the same standards</div>
+  <div class="codes b"><span><b>IR.VII.D</b> Instrument ACS-8C</span><span><b>CFII IX.B</b> CFII PTS 8081-9E</span></div>
+  <div style="position:absolute;right:110px;top:150px;width:820px;height:700px">
+    <svg class="dw" viewBox="0 0 1000 860">
+      <rect x="520" y="40" width="200" height="130" rx="12" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+      <g class="b" data-d=".6"><line x1="540" y1="58" x2="700" y2="152" stroke="#ff4d5e" stroke-width="7"/><line x1="700" y1="58" x2="540" y2="152" stroke="#ff4d5e" stroke-width="7"/></g>
+      <text class="lbl b" x="520" y="205" data-d=".6" style="fill:#8592a8">G3X failed</text>
+      <g class="b" data-d="1"><rect x="800" y="40" width="160" height="130" rx="12" fill="#11203a" stroke="#3fe08f" stroke-width="3"/>
+        <rect x="830" y="60" width="100" height="45" fill="#2b74c9"/><rect x="830" y="105" width="100" height="45" fill="#7a4a1f"/><line x1="830" y1="105" x2="930" y2="105" stroke="#fff" stroke-width="2"/>
+        <path d="M880 103l-24 9h15l9-3 9 3h15z" fill="#ffd400"/>
+        <text class="lbl" x="800" y="205" style="fill:#3fe08f">G5 standby</text></g>
+      <line x1="20" y1="780" x2="990" y2="780" stroke="#2a4a33" stroke-width="3"/>
+      <rect x="840" y="772" width="150" height="14" fill="#3a4a62"/>
+      <path class="ghost" d="M30 330H330L640 600H800C860 600 900 520 990 330"/>
+      <path id="hero" class="path draw" data-dur="3" d="M30 330H330L640 600H800C860 600 900 520 990 330"/>
+      <circle class="pt" cx="330" cy="330" r="9"/><circle class="pt" cx="800" cy="600" r="9"/>
+      <line x1="800" y1="600" x2="800" y2="780" stroke="#ff4d5e" stroke-width="2" stroke-dasharray="8 6"/>
+      <text class="lbl b" x="300" y="300" data-d="1.2">FAF</text>
+      <text class="lbl b" x="600" y="650" data-d="1.4" style="fill:#2ad8f0">MDA +100 / −0</text>
+      <text class="lbl b" x="740" y="740" data-d="1.6" style="fill:#ff4d5e">MAP</text>
+      <text class="lbl b" x="40" y="380" data-d="1.8" style="fill:#ffb21f">90 KIAS on the G5</text>
+      <use href="#ac-side" class="fly acft" data-side data-path="#hero" data-dur="9" data-scale="1.8" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>One deck for two tests: the Instrument Rating (IR.VII.D, Approach with Loss of Primary Flight Instrument Indicators) and the Flight Instructor Instrument rating (CFII PTS Area IX, Task B). The flying is the same: a nonprecision approach without the primary flight instruments. The CFII adds teaching and error analysis.</p><p>Airplane: Piper Pilot 100i (Garmin G3X Touch PFD, G5 standby instrument, GNX 375, GNC 255A). Procedure: Paragon Standards Manual P100i V1.6, Approach with Loss of Primary Flight Instrument (p. 251–252) and Non-Precision Approach Procedure (p. 247–250). Airplane numbers: POH VB-2960.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Six legs, from what fails to how you fly the approach without it</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.6" d="M60 460C200 460 200 150 360 150S560 420 700 420 880 130 1020 130 1200 400 1340 400 1500 220 1640 220"/>
+      <g class="b" data-d=".3"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="525">1 · Why</text><text class="lbl" x="20" y="555">objective · accidents</text></g>
+      <g class="b" data-d=".7"><circle cx="360" cy="150" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="270" y="90">2 · Failure modes</text><text class="lbl" x="270" y="58">PFD · ADAHRS · pitot-static · GPS</text></g>
+      <g class="b" data-d="1.1"><circle cx="700" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="600" y="490">3 · Tell and decide</text><text class="lbl" x="600" y="520">ATC · minimize the loss</text></g>
+      <g class="b" data-d="1.5"><circle cx="1020" cy="130" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="930" y="70">4 · Fly it on the G5</text><text class="lbl" x="930" y="40">Paragon · approach · missed</text></g>
+      <g class="b" data-d="1.9"><circle cx="1340" cy="400" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1230" y="470">5 · ACS standards</text><text class="lbl" x="1230" y="500">tolerances · risks · skills</text></g>
+      <g class="b" data-d="2.3"><circle cx="1640" cy="220" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1440" y="300">6 · Common errors</text><text class="lbl" x="1440" y="330">error → FAA fix</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.8" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS IR.VII.D</span>Objective</div>
+  <h2 class="b sm">Fly a whole approach solely by reference to the instruments that are left</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">IR.VII.D objective</span>“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with performing an approach solely by reference to instruments with the loss of primary flight control instruments.”</div>
+      <ul class="b">
+        <li class="b"><b>Instrument checkride:</b> one procedure is flown “with reference to backup or partial panel instrumentation or navigation display… representing a realistic failure mode(s) for the equipment used.”</li>
+        <li class="b"><b>CFII checkride:</b> at least one nonprecision approach “without the use of the gyroscopic heading and attitude indicators under simulated instrument conditions.”</li>
+      </ul>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/ifh-11-7.webp" alt="FAA illustration of a glass panel with both large displays failed, leaving only a standby airspeed indicator, attitude indicator, altimeter and magnetic compass"></div>
+      <figcaption><b>Figure 11-7.</b> Emergency instrumentation available to the pilot on electronic flight instrumented aircraft. IFH p. 11-7</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 22 (IR.VII.D) and Appendix 3 p. 34 · FAA-S-8081-9E Area VIII note p. 40, Area IX Task B p. 45 · IFH FAA-H-8083-15B p. 11-7</div>
+  <aside class="notes"><p>The ACS skill element IR.VII.D.S2 says the approach is flown “using the skill elements of the non-precision approach Task (see Area of Operation VI, Task A).” So the standards are the same as any nonprecision approach; only the instruments change.</p><p>In the P100i the “realistic failure mode” is a G3X display failure or an ADAHRS failure, leaving the G5 standby instrument and the magnetic compass. In the IFH figure the standby set is analog; in the P100i it is the Garmin G5.</p></aside>
+</section>
+
+<!-- 4 WHY -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">CFII PTS p. 16</span>Why the FAA emphasizes partial panel</div>
+  <h2 class="b sm">Pilots have died in cloud after the primary instruments failed</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">CFII PTS · emphasis on partial panel skills</span>“The FAA is concerned about numerous fatal accidents involving spatial disorientation of instrument rated pilots who have attempted to control and maneuver their aircraft in clouds with inoperative primary flight instruments… or loss of the primary electric flight instruments display.”</div>
+      <div class="call faa b"><span class="lbl">CFII PTS · TAA</span>“Technically advanced aircraft may be equipped with backup flight instruments or an additional electronic flight display that is not located directly in front of the pilot.”</div>
+      <div class="call warn b"><span class="lbl">IFH 11-4 · over-reliance</span>Pilots comfortable with electronic displays tend to rely on them as the primary source of navigation. When a screen fails, the system reverts and the pilot may have no concept of position, nearest airport or traffic.</div>
+    </div>
+    <figure class="fig b r w45"><div class="im"><img src="img/ifh-11-3.webp" alt="FAA illustration of a G1000 in normal mode with PFD and MFD, and in reversionary mode with one screen blank and the other showing a composite display"></div>
+      <figcaption><b>Figure 11-3.</b> G1000 PFD display in normal mode and in the reversionary mode activated upon system failure. IFH p. 11-4</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-8081-9E p. 16 · IFH FAA-H-8083-15B p. 11-4, Figure 11-3 (G1000 shown; the P100i uses a G3X Touch PFD and a G5 standby)</div>
+  <aside class="notes"><p>The PTS says the FAA has stressed that it is imperative for instrument pilots to acquire and maintain adequate instrument skills and be capable of instrument flight with the backup systems installed in the aircraft.</p><p>In the P100i the G5 sits at the top-center of the instrument panel (POH 7-29), not in the place of the G3X attitude display the pilot normally scans.</p></aside>
+</section>
+
+<!-- 5 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K1 · K2 · CFII 1a · 2a</div>
+  <h2 class="b" style="font-size:96px">What can fail,<br>and how you know it</h2>
+</section>
+
+<!-- 6 ARCHITECTURE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2</span>P100i flight instrument system</div>
+  <h2 class="b sm">Two independent attitude and air data sources, one pitot head, one compass</h2>
+  <div class="row c">
+    <div class="draw-box w60">
+      <svg class="dw" viewBox="0 0 1100 700">
+        <rect x="10" y="280" width="250" height="140" rx="14" fill="#11203a" stroke="#f7f4ec" stroke-width="2"/>
+        <text class="lbl-lg" x="28" y="325">Pitot head</text><text class="lbl" x="28" y="362">pitot+static</text><text class="lbl" x="28" y="396">heated</text>
+        <g class="b" data-d=".4"><rect x="330" y="40" width="330" height="150" rx="14" fill="#11203a" stroke="#2ad8f0" stroke-width="2"/>
+          <text class="lbl-lg" x="350" y="85" style="fill:#2ad8f0">ADAHRS</text><text class="lbl" x="350" y="122">attitude·heading</text><text class="lbl" x="350" y="157">air data</text></g>
+        <g class="b" data-d=".8"><rect x="740" y="40" width="350" height="150" rx="14" fill="#11203a" stroke="#3fe08f" stroke-width="2"/>
+          <text class="lbl-lg" x="760" y="85" style="fill:#3fe08f">G3X Touch PFD</text><text class="lbl" x="760" y="122">primary display</text><text class="lbl" x="760" y="157">EIS·CAS·COM 2</text></g>
+        <g class="b" data-d="1.2"><rect x="330" y="290" width="330" height="170" rx="14" fill="#11203a" stroke="#ffb21f" stroke-width="2"/>
+          <text class="lbl-lg" x="350" y="335" style="fill:#ffb21f">G5 standby</text><text class="lbl" x="350" y="372">own attitude</text><text class="lbl" x="350" y="406">own air data</text><text class="lbl" x="350" y="440">CDI·turn rate</text></g>
+        <g class="b" data-d="1.6"><rect x="740" y="290" width="350" height="170" rx="14" fill="#11203a" stroke="#ff4fd8" stroke-width="2"/>
+          <text class="lbl-lg" x="760" y="335" style="fill:#ff4fd8">Navigators</text><text class="lbl" x="760" y="372">GNX 375: GPS</text><text class="lbl" x="760" y="406">GNC 255A: VOR/LOC</text><text class="lbl" x="760" y="440">+ COM</text></g>
+        <g class="b" data-d="2"><rect x="10" y="520" width="300" height="150" rx="14" fill="#11203a" stroke="#ff4d5e" stroke-width="2"/>
+          <text class="lbl-lg" x="28" y="565" style="fill:#ff4d5e">Wet compass</text><text class="lbl" x="28" y="602">no power</text><text class="lbl" x="28" y="636">non-stabilized</text></g>
+        <g class="b" data-d="2.2"><rect x="380" y="520" width="710" height="150" rx="14" fill="#11203a" stroke="#8592a8" stroke-width="2"/>
+          <text class="lbl-lg" x="400" y="565">Electrical</text><text class="lbl" x="400" y="602">alternator out: G5 on bus ≈ 30 min</text><text class="lbl" x="400" y="636">then own battery ≤ 4 h, no heading</text></g>
+        <path class="draw" data-d=".3" d="M260 310C300 310 290 115 325 115" stroke="#f7f4ec" stroke-width="4" fill="none" marker-end="url(#arw-wh)"/>
+        <path class="draw" data-d=".7" d="M660 115H735" stroke="#2ad8f0" stroke-width="4" fill="none" marker-end="url(#arw-cy)"/>
+        <path class="draw" data-d="1.1" d="M260 380H325" stroke="#f7f4ec" stroke-width="4" fill="none" marker-end="url(#arw-wh)"/>
+        <path class="draw" data-d="1.5" d="M740 375H665" stroke="#ff4fd8" stroke-width="4" fill="none" marker-end="url(#arw-mg)"/>
+        <path class="draw" data-d="1.8" d="M495 290V250C495 225 915 230 915 195" stroke="#ffb21f" stroke-width="4" fill="none" stroke-dasharray="12 8" data-keepdash marker-end="url(#arw-am)"/>
+        <text class="lbl b" x="520" y="279" data-d="1.9" style="fill:#ffb21f">backup if ADAHRS fails</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">The <b>G5</b> has integrated attitude and air data sensors: attitude, altitude, airspeed, heading, VS, slip/skid and rate of turn.</li>
+        <li class="b">It gets GPS from the <b>GNX 375</b> and VOR/LOC/GS from the <b>GNC 255A</b>, so it can give <b>CDI course guidance</b>.</li>
+        <li class="b">If the G3X ADAHRS fails, the G5's ADAHRS can feed the PFD <b>and the autopilot</b>.</li>
+      </ul>
+      <div class="call poh b"><span class="lbl">POH 7-29</span>“The standby instrument must be checked for proper operation prior to flight. IFR flight is prohibited when any component of the standby instrument is inoperative.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §7.17 pp. 7-28, 7-29 · §7.25 p. 7-40 · §3.5d p. 3-23 · drawing by Savary Lesson Plans (simplified)</div>
+  <aside class="notes"><p>Purpose of the standby (POH 7-28): “to provide a reference for crosschecking against the G3X Touch system and to display basic flight information during a G3X Touch display system failure.”</p><p>Pitot-static (POH 7-40): one heated pitot head under the left wing supplies total and static pressure; independent lines go to the ADAHRS and to the G5. Electrical (POH 7-29): if the alternator fails, the G5 runs on the essential bus for 30 minutes, then on its internal battery for up to four more hours. Heading is not available on the internal battery: use the wet compass.</p></aside>
+</section>
+
+<!-- 7 FAILURE MAP -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · CFII 1a</span>Failure modes in the P100i</div>
+  <h2 class="b sm">Each failure has its own indication, and leaves you a different set of tools</h2>
+  <table class="t b" style="font-size:21px">
+    <tr><th>Failure</th><th>Indication</th><th>Lost</th><th>Fly / navigate with</th></tr>
+    <tr><td class="k">PFD failure</td><td>G3X display goes blank</td><td>EIS, CAS, COM 2, aural alerts except stall warning</td><td>G5 · COM 1 · G5 CDI with GPS1 or Nav 1 · ≤ 110 KIAS</td></tr>
+    <tr><td class="k">ADAHRS failure</td><td>AHRS FAIL · ADC FAIL · red X on heading, then AHRS / ADC REVERT</td><td>Heading, OAT, TAS · autopilot disconnects (no tone)</td><td>G5 data · TRK mode, Nav 1 or compass · reset ADAHRS breaker</td></tr>
+    <tr><td class="k">AHRS degraded</td><td>AHRS ALIGN · ALIGNING KEEP WINGS LEVEL</td><td>G3X attitude (KEEP WINGS LEVEL: none shown)</td><td>G5 · ±10° bank, ±5° pitch</td></tr>
+    <tr><td class="k">Miscompare</td><td>ATT / IAS / ALT MISCOMP</td><td>Agreement between sources</td><td>Crosscheck with another source</td></tr>
+    <tr><td class="k">GNX 375 failure</td><td>Amber REV and VFR on the CDI</td><td>IFR GPS · transponder</td><td>VOR/LOC/ILS (Nav 1) · G3X internal GPS = VFR only</td></tr>
+    <tr><td class="k">Pitot / static blocked</td><td>Erratic or zero readings</td><td>Airspeed, altitude, VS accuracy</td><td>Pitot heat · alternate static source</td></tr>
+  </table>
+  <div class="call b" style="margin-top:18px"><span class="lbl">POH 3.5e · PFD, ADAHRS and loss-of-navigation checklists end with</span>“Exit and avoid IFR conditions as soon as practical.”</div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.5e pp. 3-26 to 3-30, 3-33 · §7.25 p. 7-40 · Paragon P100i V1.6 p. 251 (transponder inoperative with GNX 375 failure)</div>
+  <aside class="notes"><p>This is the K2 answer in one table: “possible failure modes of primary instruments and how to correct or minimize the effect of the loss.”</p><p>Nav 1 here is the GNC 255A VOR/LOC/ILS receiver (the school calls it Nav 1; the POH checklists call this source “Nav 2”, shown on the HSI as LOC2/NAV2). The G3X internal GPS is approved for VFR only (POH 3-33).</p></aside>
+</section>
+
+<!-- 8 PFD FAILURE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · R1</span>POH 3.5e · PFD failure</div>
+  <h2 class="b sm">PFD failure: the screen goes blank, the G5 becomes your whole panel</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Standby instrument:</b> verify OPERATIONAL.</div>
+      <div class="step"><b>Aircraft control:</b> use the standby instrument.</div>
+      <div class="step"><b>Airspeed:</b> do not exceed <b class="am">110 KIAS</b> (keeps RPM within limits: the engine display is gone).</div>
+      <div class="step"><b>COM 1</b> (external com): tune as necessary.</div>
+      <div class="step"><b>Navigation:</b> G5 display with <b>GPS1</b> (external GPS) or <b>Nav 1</b> (GNC 255A VOR/LOC/ILS).</div>
+      <div class="step"><b>Exit and avoid IFR</b> conditions as soon as practical.</div>
+    </div>
+    <div class="col w40">
+      <div class="draw-box" style="flex:0 0 330px">
+        <svg class="dw" viewBox="0 0 640 330">
+          <rect x="10" y="10" width="380" height="250" rx="14" fill="#11203a" stroke="#2a3a58" stroke-width="3"/>
+          <rect x="30" y="30" width="340" height="210" fill="#2b74c9"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.3;.4;1" dur="6s" repeatCount="indefinite"/></rect>
+          <rect x="30" y="135" width="340" height="105" fill="#7a4a1f"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.3;.4;1" dur="6s" repeatCount="indefinite"/></rect>
+          <text class="lbl" x="40" y="295" style="fill:#8592a8">G3X PFD</text>
+          <rect x="440" y="10" width="190" height="180" rx="14" fill="#11203a" stroke="#3fe08f" stroke-width="3"/>
+          <rect x="470" y="30" width="130" height="70" fill="#2b74c9"/><rect x="470" y="100" width="130" height="70" fill="#7a4a1f"/><line x1="470" y1="100" x2="600" y2="100" stroke="#fff" stroke-width="2"/>
+          <path d="M535 98l-30 10h18l12-4 12 4h18z" fill="#ffd400"/>
+          <text class="lbl" x="440" y="225" style="fill:#3fe08f">G5 still flying</text>
+        </svg>
+      </div>
+      <div class="call warn b"><span class="lbl">POH 3-26 · Warning</span>“All aural alerts, except stall warning, become inoperative when the PFD fails. Maintain additional airspeed awareness during low and high speed flight.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.5e PFD Failure, pp. 3-26, 3-27 · drawing by Savary Lesson Plans (simplified displays)</div>
+  <aside class="notes"><p>POH 3-27 notes: the G5 CDI shows GPS1 or VOR/LOC/ILS deviation depending on the source selected. The autopilot initially disconnects with no disconnect tone, but may be re-engaged using the fully functional G5. Inoperative: engine indication system, CAS and system messages, Com 2, intercom for the aft seat passenger.</p><p>Why 110 KIAS: with no engine display you have no tachometer. Keeping the airspeed at or below 110 KIAS keeps RPM within limits. The Paragon approach speed of 90 KIAS is well below it.</p></aside>
+</section>
+
+<!-- 9 ADAHRS FAILURE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2</span>POH 3.5e · ADAHRS failures</div>
+  <h2 class="b sm">ADAHRS failure: the G3X borrows the G5's data, but heading is gone</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 3-28 · Indication</span>“AHRS FAIL and ADC FAIL Amber Caution CAS Messages, Red-X over G3X and G5 standby heading indicators.”</div>
+      <div class="proc">
+        <div class="step"><b>Aircraft control:</b> use the standby instrument.</div>
+        <div class="step"><b>Navigation:</b> TRK mode (external GPS), Nav 1 (VOR/LOC/ILS), or magnetic compass.</div>
+        <div class="step"><b>ADAHRS circuit breaker</b> (Row 1, Col. 3): RESET. Still invalid: <b>exit and avoid IFR</b> as soon as practical.</div>
+      </div>
+      <ul class="b">
+        <li class="b">After a brief delay the G3X shows G5 attitude, altitude and airspeed: <b class="am">AHRS REVERT · ADC REVERT</b>.</li>
+        <li class="b">Lost: <b>OAT, TAS, heading</b>. Use the non-stabilized compass or other information.</li>
+      </ul>
+    </div>
+    <figure class="fig b r w45"><div class="im"><img src="img/ifh-7-73.webp" alt="FAA illustration of a Garmin PFD with a red X over the attitude display labeled ATTITUDE FAIL and a red HDG flag over the heading"></div>
+      <figcaption><b>Figure 7-73.</b> AHRS unit failed. IFH p. 7-58 (G1000 shown)</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.5e ADAHRS Failures, pp. 3-28, 3-29 · p. 7-11 · IFH FAA-H-8083-15B pp. 7-56, 7-58</div>
+  <aside class="notes"><p>POH 3-28: the autopilot disconnects without a tone, but can be re-engaged using the G5 as its source of air data, attitude and nav information, in TRK mode (GPS track instead of heading) or NAV mode. The course pointer will always point north, but the CDI still shows accurate course deviation.</p><p>POH 3-29: for partial ADAHRS failures, a red X and amber text appear over only the affected parameter(s). The G3X also shows a red X over the XPDR window: operate the transponder directly on the GNX 375.</p><p>IFH 7-56: on the G1000 shown, an AHRS failure removes all heading and attitude indications on the PFD. In the P100i the G3X reverts to G5 attitude, but heading remains lost on both.</p></aside>
+</section>
+
+<!-- 10 DEGRADED AND MISCOMPARE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · CFII 1a</span>POH 3.5e · degraded modes and miscompares</div>
+  <h2 class="b sm">Some failures are quiet: an alignment message or two sources that disagree</h2>
+  <div class="row c">
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="am">AHRS ALIGN</h3><p>The AHRS is beginning to fail and realigning. The attitude behind the message is <b>still valid</b> but should be <b>cross-checked with the standby</b>. Exit IFR as soon as practical.</p></div>
+        <div class="card b"><h3 class="rd">ALIGNING KEEP WINGS LEVEL</h3><p>In flight: the G3X found an invalid attitude solution and <b>shows no attitude</b>. Fly the standby, limit to <b class="am">±10° bank, ±5° pitch</b>.</p></div>
+        <div class="card b"><h3 class="am">ATT · IAS · ALT MISCOMP</h3><p>The G3X and G5 disagree on that parameter. <b>Crosscheck with other sources</b> to decide which one is correct.</p></div>
+        <div class="card b"><h3 class="cy">NO COMP</h3><p>Advisory: that parameter has <b>failed within the ADAHRS</b>.</p></div>
+      </div>
+    </div>
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="0,0;0,-10;5,0;-5,0;0,10;0,0" data-caps="WINGS LEVEL · FLY THE G5|≤ 10° BANK|≤ 5° NOSE UP|≤ 5° NOSE DOWN|≤ 10° BANK|HOLD UNTIL ALIGNED" data-loop data-hold="1.4"></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.5e pp. 3-28 (MISCOMP caution), 3-30 (ADAHRS degraded modes) · p. 7-11 · attitude indicator animation by Savary Lesson Plans (shows the POH limits)</div>
+  <aside class="notes"><p>K1 is about recognizing that a primary instrument is inaccurate, not only that it is dead. A miscompare is exactly that: two sources disagree, and the pilot must decide which one to believe by comparing with other information (POH 3-28).</p><p>POH 7-11: the AHRS will align while the aircraft is in motion, but aligns quicker if the wings are kept level. If the attitude display does not return, continue on the standby and exit IFR (POH 3-30).</p></aside>
+</section>
+
+<!-- 11 RECOGNITION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · CFII 1a · 2a</span>Recognizing an inaccurate instrument</div>
+  <h2 class="b sm">Compare the attitude indicator with the rate-of-turn indicator and the VSI</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <rect x="20" y="20" width="400" height="300" rx="14" fill="#11203a" stroke="#ff4d5e" stroke-width="3"/>
+        <clipPath id="clipA"><rect x="40" y="40" width="360" height="260"/></clipPath>
+        <g clip-path="url(#clipA)"><g><animateTransform attributeName="transform" type="rotate" values="0 220 170;0 220 170;-22 220 170;-22 220 170" keyTimes="0;.25;.55;1" dur="8s" repeatCount="indefinite"/>
+          <rect x="-200" y="-200" width="840" height="370" fill="#2b74c9"/><rect x="-200" y="170" width="840" height="400" fill="#7a4a1f"/><line x1="-200" y1="170" x2="640" y2="170" stroke="#fff" stroke-width="3"/></g></g>
+        <path d="M220 168l-60 20h36l24-8 24 8h36z" fill="#ffd400"/>
+        <text class="lbl-lg" x="30" y="360" style="fill:#ff4d5e">Suspect attitude</text><text class="lbl" x="30" y="392">shows a left bank</text>
+        <rect class="b" data-d=".4" x="480" y="20" width="400" height="130" rx="14" fill="#11203a" stroke="#3fe08f" stroke-width="3"/>
+        <g class="b" data-d=".4"><text class="lbl-lg" x="500" y="65" style="fill:#3fe08f">Rate of turn: 0</text><text class="lbl" x="500" y="100">heading not changing</text><text class="lbl" x="500" y="130">ball centered</text></g>
+        <rect class="b" data-d=".8" x="480" y="170" width="400" height="130" rx="14" fill="#11203a" stroke="#3fe08f" stroke-width="3"/>
+        <g class="b" data-d=".8"><text class="lbl-lg" x="500" y="215" style="fill:#3fe08f">VSI: 0 · altitude steady</text><text class="lbl" x="500" y="250">airspeed steady</text><text class="lbl" x="500" y="280">at the same power</text></g>
+        <rect class="b" data-d="1.2" x="480" y="320" width="400" height="110" rx="14" fill="#11203a" stroke="#ffb21f" stroke-width="3"/>
+        <g class="b" data-d="1.2"><text class="lbl-lg" x="500" y="365" style="fill:#ffb21f">G5 attitude: wings level</text><text class="lbl" x="500" y="400">independent sensor</text></g>
+        <g class="b" data-d="1.8"><rect x="20" y="460" width="860" height="120" rx="14" fill="rgba(255,77,94,.12)" stroke="#ff4d5e" stroke-width="2"/>
+          <text class="lbl-lg" x="40" y="510">Verdict: the attitude display is wrong.</text><text class="lbl" x="40" y="550">Fly what agrees · control first, then troubleshoot</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 11-7</span>“A warning indicator, or an inconsistency between indications on the attitude indicator and the supporting performance instruments, usually identifies system or instrument failure.”</div>
+      <ul class="b">
+        <li class="b">Maintain aircraft control <b>while</b> identifying the failed component.</li>
+        <li class="b"><b>Expedite the cross-check</b>, include all instruments: one instrument, or a system?</li>
+      </ul>
+      <div class="el b"><span class="c ck">K1</span><span class="x"><b>Recognizing if primary flight instruments are inaccurate or inoperative, and advising ATC or the evaluator.</b></span></div>
+      <div class="el b"><span class="c ck">CFII 1a</span><span class="x"><b>Recognition of inaccurate or inoperative primary instrument indicators and advising ATC and the evaluator.</b></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 11-7 (analog instrument failure) · POH VB-2960 p. 3-28 (crosscheck with other source) · drawing by Savary Lesson Plans (example situation)</div>
+  <aside class="notes"><p>IFH 11-7: one method of identification is an immediate comparison of the attitude indicator with the rate-of-turn indicator and VSI. Along with pitch-and-bank information, this compares the static system with the suction or pressure system and the electrical system. Identify the failed component(s) and use the remaining functional instruments to maintain aircraft control.</p><p>In the P100i, the G5 shows rate of turn and slip/skid (POH 7-28), so the comparison is available on the standby alone. Teach the student to say out loud which instruments agree.</p></aside>
+</section>
+
+<!-- 12 ANALOG FAILURES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IFH 11-7 / 11-8</span>Failure modes the CFII also teaches · K2 · CFII 2a</div>
+  <h2 class="b sm">A failing gyro can show a turn that is not happening: check flags, cross-check</h2>
+  <div class="row">
+    <figure class="fig b w55"><div class="im"><img src="img/ifh-11-8.webp" alt="FAA illustration of an analog six-pack panel after a vacuum failure: attitude and heading indicators show a left turn with OFF flags while the turn coordinator, altimeter and VSI show level flight"></div>
+      <figcaption><b>Figure 11-8.</b> Vacuum failure. IFH p. 11-8</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">A vacuum pump failure leaves the attitude and heading indicators <b>inoperative</b>; the gyros slow down and may <b>wander</b>.</li>
+        <li class="b">In the figure the airplane is <b>level at 2,000 ft MSL</b>, not turning left, as the pilot may think if the OFF flags are missed.</li>
+        <li class="b">Many small airplanes have <b>no vacuum warning</b>: monitor the suction gauge.</li>
+        <li class="b">Restore if possible: check the power source, change to a backup or alternate, reset. <b>Covering the failed instrument</b> may help control.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 11-7, 11-8, Figure 11-8 · FAA-S-8081-9E p. 16 (gyroscopic heading and attitude indicators)</div>
+  <aside class="notes"><p>The P100i has no vacuum system, but the CFII teaches students who will fly older airplanes too, and the CFII PTS was written with “gyroscopic heading and/or attitude indicators” in mind (p. 16). The principle is identical on glass: a failed indication can look like a real attitude.</p><p>IFH 11-8: a gyro wandering while connected to the autopilot or flight director can cause incorrect movement or erroneous indications, and can lead the unsuspecting pilot into an unusual attitude that requires a partial panel recovery.</p></aside>
+</section>
+
+<!-- 13 PITOT STATIC -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2</span>Pitot-static failures</div>
+  <h2 class="b sm">One pitot head feeds both displays: a blockage affects both</h2>
+  <div class="row">
+    <figure class="fig b w40"><div class="im"><img src="img/ifh-5-2.webp" alt="FAA diagram of a pitot-static system: static lines to altimeter, VSI and airspeed indicator, pitot line to the airspeed indicator, and an alternate static source valve"></div>
+      <figcaption><b>Figure 5-2.</b> A typical pitot-static system. IFH p. 5-3</figcaption></figure>
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="am">Blocked pitot</h3><p>Ram hole blocked, drain open: airspeed <b>slowly drops to zero</b>. Ram and drain blocked: the ASI <b>acts like an altimeter</b> in climbs and descents.</p></div>
+        <div class="card b"><h3 class="rd">Blocked static</h3><p>Altimeter <b>freezes</b>, VSI shows <b>zero</b>. ASI reads low above the blockage altitude, high below it.</p></div>
+      </div>
+      <div class="call poh b" style="font-size:22px"><span class="lbl">P100i · POH 7-40 · alternate static</span>“…the altimeter, vertical speed indicator and airspeed indicator on the PFD and G5 standby instrument will be using cabin air for static pressure. The vent fan must be off, cabin vents must be closed and the cabin heater and defroster must be on… The altimeter error is less than 50 feet unless otherwise placarded.”</div>
+      <div class="call faa b"><span class="lbl">IFH 5-3 · on alternate static</span>Altimeter slightly high, airspeed greater than actual, VSI shows a momentary climb.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 5-2, 5-3, 11-8 · POH VB-2960 §7.25 p. 7-40</div>
+  <aside class="notes"><p>POH 7-40: a partially or completely blocked pitot head will give erratic or zero readings on the instruments. Pitot heat alleviates problems with icing and heavy rain. During preflight, make sure the pitot cover is removed.</p><p>Teaching point for K1: a frozen altimeter with a VSI at zero looks like perfect level flight. The attitude, power and airspeed picture will not agree with it.</p></aside>
+</section>
+
+<!-- 14 ELECTRICAL AND NAV -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · CFII 1c</span>Electrical and navigation failures</div>
+  <h2 class="b sm">Losing power or the GPS navigator changes what the G5 can show you</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3 class="am">Alternator failure</h3><p>G5 on the essential bus for <b>30 min</b>, then its internal battery for <b>up to 4 h</b>. On battery: <b>no G5 heading</b>, use the wet compass.</p></div>
+      <div class="call poh b"><span class="lbl">POH 3-23 · load-shed</span>“The 30 minutes of battery life can be extended by deactivating any of the following: USB ports, avionics and panel lighting, strobe lights, nav lights, or the autopilot.” Land as soon as possible.</div>
+      <div class="call faa b"><span class="lbl">IFH 11-6</span>Loss of an alternator, “an abnormality in traditionally-equipped aircraft,” is “considered an emergency in technically advanced aircraft.”</div>
+    </div>
+    <div class="col">
+      <div class="card b"><h3 class="mg">GNX 375 failure · Paragon Task B</h3><p>Amber <b>REV and VFR</b>: the G3X reverts to its internal GPS, limited to <b>VFR only</b>. The <b>transponder is inoperative</b>.</p></div>
+      <div class="proc">
+        <div class="step">Confirm the active flight plan is now on the <b>G3X</b> (split screen, FPL page).<span class="co">PARAGON TASK B STEP 1</span></div>
+        <div class="step">Use the <b>Menu</b> button to load approaches, if necessary.<span class="co">PARAGON TASK B STEP 2</span></div>
+      </div>
+      <div class="call poh b"><span class="lbl">POH 2-17</span>“The GNX 375 GPS/Navigator is not required for IFR operations if a functional VHF Nav 2 source with acceptable signal reception is used for course guidance.” <span style="display:block;margin-top:6px;font-size:.9em;opacity:.85">The school calls this radio Nav 1 (GNC 255A).</span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §7.17 p. 7-29 · §3.5d p. 3-23 · §2.25(y) p. 2-17 · p. 7-10 · §3.5e p. 3-33 · Paragon P100i V1.6 Task B, p. 251 · IFH FAA-H-8083-15B p. 11-6</div>
+  <aside class="notes"><p>POH 3-23 alternator failure, “To ensure 30-minutes of battery life”: vent fan OFF; battery discharge −15 A maximum; pitot heat 14 minutes usage maximum; com radio transmit 3 minutes maximum; fuel pump 2 minutes maximum; landing light 2 minutes maximum. Land as soon as possible.</p><p>Paragon Task B note: all flight planning, including loading approaches, must now be done on the G3X. With REV and VFR the G3X is limited to VFR operations: remain VFR if able.</p><p>POH 7-10: an amber VFR by itself on the HSI means the external navigator is working but supplying inadequate CDI scaling: the G5 CDI is removed and GPS navigation is limited to VFR. POH 3-33: with no alternate source, use the CDI only as needed to exit IFR conditions.</p><p>POH 2-17 wording is “a functional VHF Nav 2 source”: that is the GNC 255A, which the school calls Nav 1.</p></aside>
+</section>
+
+<!-- 15 SECTION -->
+<section class="section" data-tr="zoom" data-part="aero">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag am">Decide</span>K1 · S1 · S3 · CFII 1b · 1c</div>
+  <h2 class="b" style="font-size:96px">Tell someone,<br>then minimize the loss</h2>
+</section>
+
+<!-- 16 ADVISE ATC -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · S1 · CFII 1b · 2b</span>Advising ATC or the evaluator</div>
+  <h2 class="b sm">Report the failure early, and say what you can and cannot do</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 5-3-3 · report without ATC request</span>Any loss of navigation receiver capability, GPS anomalies, ILS receiver loss or impaired communications. Other equipment that impairs safety or IFR capability: report it the same way.</div>
+      <div class="call faa b"><span class="lbl">AIM 6-1-2 · urgency</span>“An aircraft is in at least an urgency condition the moment the pilot becomes doubtful about… any other condition that could adversely affect flight safety. This is the time to ask for help.”</div>
+      <div class="call faa b"><span class="lbl">AIM 6-1-1 · authority</span>In an emergency the PIC may deviate from a rule; if an ATC clearance is deviated from, notify ATC as soon as possible and get an amended clearance.</div>
+    </div>
+    <div class="col w45">
+      <div class="card b"><h3 class="cy">What the report contains · AIM 5-3-3</h3>
+        <ol class="b" style="font-size:24px">
+          <li class="step">Aircraft identification</li>
+          <li class="step">Equipment affected</li>
+          <li class="step">Degree to which the capability to operate under IFR is impaired</li>
+          <li class="step">Nature and extent of assistance desired from ATC</li>
+        </ol></div>
+      <div class="call tip b"><span class="lbl">Example call (structure from AIM 5-3-3)</span>“Approach, [callsign], primary flight display failed, flying on the standby instrument, heading indication lost, request no-gyro vectors to the RNAV approach.”</div>
+      <div class="el b"><span class="c ck">CFII 1b</span><span class="x"><b>Notification of ATC or evaluator anytime that the aircraft is unable to comply with an ATC clearance or whether able to continue the flight.</b></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 5-3-3 p. 5-3-19, 6-1-1 and 6-1-2 p. 6-1-1 · ACS IR.VII.D.K1, S1 · CFII PTS IX.B 1b, 2b</div>
+  <aside class="notes"><p>ACS S1: “Advise ATC or the evaluator if unable to comply with a clearance.” CFII 1b: notification of ATC or evaluator anytime the aircraft is unable to comply with a clearance, or whether able to continue the flight.</p><p>On the checkride the evaluator plays ATC. Say the call out loud exactly as you would on frequency. The example call is a teaching example built from the four items the AIM lists; adapt it to the real failure.</p></aside>
+</section>
+
+<!-- 17 MINIMIZE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · S3 · R3</span>Correct or minimize the effect of the loss</div>
+  <h2 class="b sm">Control, identify, restore, tell, decide: in that order</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="30 20 680 610">
+        <path id="flow" class="draw" data-dur="2.6" d="M80 60V560" stroke="#2a3a58" stroke-width="6" fill="none"/>
+        <g class="b" data-d=".2"><circle cx="80" cy="60" r="26" fill="#03060c" stroke="#3fe08f" stroke-width="5"/><text class="lbl-lg" x="69" y="70">1</text><text class="lbl-lg" x="130" y="58" style="fill:#3fe08f">Control</text><text class="lbl" x="130" y="90">fly the G5 · ≤ 110 KIAS</text></g>
+        <g class="b" data-d=".7"><circle cx="80" cy="185" r="26" fill="#03060c" stroke="#2ad8f0" stroke-width="5"/><text class="lbl-lg" x="69" y="195">2</text><text class="lbl-lg" x="130" y="183" style="fill:#2ad8f0">Identify</text><text class="lbl" x="130" y="215">cross-check all instruments · CAS</text></g>
+        <g class="b" data-d="1.2"><circle cx="80" cy="310" r="26" fill="#03060c" stroke="#ffb21f" stroke-width="5"/><text class="lbl-lg" x="69" y="320">3</text><text class="lbl-lg" x="130" y="308" style="fill:#ffb21f">Restore / cover</text><text class="lbl" x="130" y="340">backup · reset breaker · cover</text></g>
+        <g class="b" data-d="1.7"><circle cx="80" cy="435" r="26" fill="#03060c" stroke="#ff4fd8" stroke-width="5"/><text class="lbl-lg" x="69" y="445">4</text><text class="lbl-lg" x="130" y="433" style="fill:#ff4fd8">Tell</text><text class="lbl" x="130" y="465">advise ATC · declare if necessary</text></g>
+        <g class="b" data-d="2.2"><circle cx="80" cy="560" r="26" fill="#03060c" stroke="#ff4d5e" stroke-width="5"/><text class="lbl-lg" x="69" y="570">5</text><text class="lbl-lg" x="130" y="558" style="fill:#ff4d5e">Decide</text><text class="lbl" x="130" y="590">exit IFR as soon as practical · land</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 11-7</span>Attempt to restore the inoperative component(s) by checking the power source, changing to a backup or alternate system, and resetting the instrument if possible. Then advise ATC and, if necessary, declare an emergency before the situation deteriorates beyond the pilot's ability to recover.</div>
+      <div class="call pf b"><span class="lbl">SRM · use the autopilot</span>The P100i autopilot can be re-engaged using the G5 after a PFD or ADAHRS failure (POH). The IFH: the autopilot reduces workload and decreases the chances of entry into an unusual attitude.</div>
+      <div class="el b"><span class="c ck">K2</span><span class="x"><b>Possible failure modes of primary instruments and how to correct or minimize the effect of the loss.</b></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-58, 11-7 · POH VB-2960 §3.5e pp. 3-26 to 3-29 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>This order answers K2's “how to correct or minimize the effect of the loss” and IR.VII.D.R3 (distractions, task prioritization): aircraft control is never traded for troubleshooting.</p><p>On the checkride, the evaluator may ask you to hand-fly the partial panel approach. The ACS Appendix 3 requires at least one approach without the autopilot; the evaluator decides which. Know both: hand-flying on the G5, and re-engaging the autopilot using the G5.</p></aside>
+</section>
+
+<!-- 18 NAV EQUIPMENT IN AN EMERGENCY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">CFII 1c · K2</span>Navigation equipment in an emergency</div>
+  <h2 class="b sm">Use every navigation source left, and let ATC help with headings</h2>
+  <div class="row">
+    <div class="col">
+      <table class="t b" style="font-size:22px">
+        <tr><th>If you lost…</th><th>Navigate with</th></tr>
+        <tr><td class="k">G3X display</td><td>G5 CDI: GPS1 (GNX 375) or VOR/LOC/ILS (Nav 1)</td></tr>
+        <tr><td class="k">Heading (ADAHRS)</td><td>TRK mode (GPS track) · Nav 1 · magnetic compass</td></tr>
+        <tr><td class="k">GNX 375</td><td>Nav 1 VOR/LOC/ILS · G3X internal GPS for VFR only</td></tr>
+        <tr><td class="k">Heading + radar contact</td><td>ATC no-gyro vectors or approach</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">IFH 11-4</span>The electronic display is a supplementary source of navigation data and does not replace en route charts. Know the closest airport and surrounding traffic before a display fails.</div>
+      <div class="el b"><span class="c ck">CFII 1c</span><span class="x"><b>Importance of utilizing navigation equipment in an emergency situation and demonstrating a nonprecision approach without the use of primary flight instruments.</b></span></div>
+    </div>
+    <div class="col w40">
+      <div class="card b"><h3 class="cy">No-gyro approach · AIM 5-4-39</h3><p>Available under radar control when the directional gyro or other stabilized compass is <b>inoperative or inaccurate</b>. Advise ATC and request it. Make all turns at <b>standard rate</b>, immediately on “TURN RIGHT,” “STOP TURN.” On final: <b>half standard rate</b>.</p></div>
+      <div class="call pf b"><span class="lbl">Paragon p. 251</span>“DO NOT rely on GNX375 moving map (magenta line) for navigation. The magenta line is not an instrument.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 pp. 3-26 to 3-29, 3-33 · AIM p. 5-4-39 (No-Gyro Approach) · IFH FAA-H-8083-15B pp. 10-18, 11-4 · Paragon P100i V1.6 p. 251</div>
+  <aside class="notes"><p>CFII 1c: “importance of utilizing navigation equipment in an emergency situation and demonstrating a nonprecision approach without the use of primary flight instruments.” The point: the G5 CDI gives backup course guidance from GPS1 or Nav 1, the GNC 255A (POH 7-29 calls it Nav 2); Paragon says the magenta line is not an instrument.</p><p>The AIM no-gyro text says the pilot will be advised after being turned onto final approach to make turns at half standard rate, during a surveillance or precision radar approach.</p></aside>
+</section>
+
+<!-- 19 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>S2 · CFII 3</div>
+  <h2 class="b" style="font-size:96px">Flying the approach<br>on the G5</h2>
+</section>
+
+<!-- 20 PARAGON TASK A -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Task A</span>G3X failure (PFD) · R1</div>
+  <h2 class="b sm">In training the screen is dimmed: G5, GNX 375 and GNC 255A only</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 600">
+        <rect x="10" y="10" width="840" height="580" rx="24" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <rect x="350" y="30" width="160" height="130" rx="12" fill="#11203a" stroke="#3fe08f" stroke-width="3"/>
+        <rect x="370" y="45" width="120" height="50" fill="#2b74c9"/><rect x="370" y="95" width="120" height="50" fill="#7a4a1f"/><line x1="370" y1="95" x2="490" y2="95" stroke="#fff" stroke-width="2"/>
+        <path d="M430 93l-26 9h16l10-3 10 3h16z" fill="#ffd400"/>
+        <text class="lbl" x="530" y="80" style="fill:#3fe08f">G5 standby</text><text class="lbl" x="530" y="112" style="fill:#3fe08f">attitude · CDI</text>
+        <rect x="40" y="190" width="480" height="300" rx="14" fill="#11203a" stroke="#2a3a58" stroke-width="3"/>
+        <rect x="60" y="210" width="440" height="260" fill="#2b74c9"><animate attributeName="opacity" values=".9;.9;.06;.06;.9" keyTimes="0;.25;.35;.9;1" dur="8s" repeatCount="indefinite"/></rect>
+        <text class="lbl-lg" x="150" y="350" style="fill:#8592a8">G3X · dimmed</text>
+        <rect class="b" data-d=".5" x="560" y="190" width="270" height="130" rx="12" fill="#11203a" stroke="#ff4fd8" stroke-width="3"/>
+        <text class="lbl-lg b" data-d=".5" x="580" y="240" style="fill:#ff4fd8">GNX 375</text><text class="lbl b" data-d=".5" x="580" y="280">FPL page</text>
+        <rect class="b" data-d=".9" x="560" y="350" width="270" height="140" rx="12" fill="#11203a" stroke="#2ad8f0" stroke-width="3"/>
+        <text class="lbl-lg b" data-d=".9" x="580" y="400" style="fill:#2ad8f0">GNC 255A</text><text class="lbl b" data-d=".9" x="580" y="440">COM 1 · VOR/LOC</text>
+        <text class="lbl b" data-d="1.3" x="40" y="550" style="fill:#ffb21f">Schematic, not to scale</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon note</span>The CFI or examiner simulates a screen failure by dimming the screen. The pilot uses the G5 standby, GNX 375 and GNC 255A.</div>
+      <div class="proc">
+        <div class="step"><b>COM 1 at all times</b> in flight: if COM 2 is in use when the screen is dimmed, COM 1 cannot be selected. (In a real failure the system switches to COM 1 automatically.)<span class="co">PARAGON TASK A NOTE</span></div>
+        <div class="step">Use the <b>G5 for primary instrument display and course guidance</b>.<span class="co">PARAGON TASK A STEP 1 · ACS R1</span></div>
+        <div class="step"><b>Do not rely on the magenta line</b>. Keep the GNX 375 on the <b>Flight Plan</b> screen during partial panel training.<span class="co">PARAGON TASK A STEP 1</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6, Approach with Loss of Primary Flight Instrument Indicators, Task A, p. 251 · POH VB-2960 p. 7-29 (G5 location) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Brief the simulated failure on the ground: who dims the screen, when, and what is considered failed. Set COM 1 before the dimming so the student does not lose communications in training.</p><p>CFII 3: demonstrate and simultaneously explain. While flying, the CFII says what is failed, what is left, and which instrument is primary right now.</p></aside>
+</section>
+
+<!-- 21 FLYING THE G5 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">R1 · R2</span>Attitude flying on the standby</div>
+  <h2 class="b sm">Small, gentle inputs on a small instrument: attitude, then performance</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="0,0;0,-13.5;0,0;-2,0;-2,-13.5;0,0" data-caps="LEVEL · 90 KIAS|STANDARD RATE ≈ 13.5°|ROLL OUT|FAF · ≈ 2° NOSE DOWN|DESCENDING TURN|LEVEL AT MDA" data-loop data-hold="1.5"></div>
+    </div>
+    <div class="col">
+      <table class="t b" style="font-size:21px">
+        <tr><th>Paragon partial panel</th><th>Pitch</th><th>Bank</th><th>Power</th></tr>
+        <tr><td class="k">Establishing</td><td>Standby attitude</td><td>Standby attitude</td><td>RPM</td></tr>
+        <tr><td class="k">Maintaining</td><td>Standby altimeter</td><td>Magnetic compass</td><td>Airspeed</td></tr>
+      </table>
+      <ul class="b">
+        <li class="b">Standard rate bank ≈ airspeed ÷ 10 + half: at <b class="cy">90 KIAS ≈ 13.5°</b>, never more than 30°.</li>
+        <li class="b">Altitude off by less than 100 ft: about <b>1° of pitch</b>. Avoid abrupt yoke inputs.</li>
+        <li class="b">VSI rate for a correction ≈ <b>double the altitude error</b> (200 ft → 400 fpm).</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">Real PFD failure: no RPM display</span>The engine indications are on the G3X. Keep ≤ 110 KIAS; use known power settings (POH).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Straight and Level Task B p. 219, Turns Task C p. 223 · IFH FAA-H-8083-15B pp. 7-20, 7-36, 7-37 · POH pp. 3-27, 3-31 · 13.5° calculated (90 ÷ 10 = 9, + 4.5) · attitude animation illustrative</div>
+  <aside class="notes"><p>Paragon Task B (ADC/AHRS failure) primary instruments are shown in the table. With the G3X screen failed (Task A), the standby attitude, altimeter and airspeed are on the G5 and the RPM is not displayed: the POH (3-31) says that if RPM is not available, limit airspeed to 110 KIAS and use known power settings.</p><p>IFH 7-36: with limited instrumentation, make small and precise control inputs; rapid movements cause oscillation, disorientation and fixation on the altitude. IFH 7-37: optimum rate of change 500 to 1,000 fpm.</p></aside>
+</section>
+
+<!-- 22 HEADING WITHOUT A HEADING INDICATOR -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Tasks C–D · K2</span>Heading lost (ADAHRS failure)</div>
+  <h2 class="b sm">No heading: use the stopwatch, then the compass, and know its errors</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="-290 -290 580 580">
+        <circle r="250" fill="#0b1424" stroke="#ffb21f" stroke-width="3"/>
+        <g class="lbl-lg" text-anchor="middle"><text y="-200">N</text><text x="215" y="12">E</text><text y="225">S</text><text x="-215" y="12">W</text></g>
+        <path id="tn" class="path draw" data-dur="2.4" d="M171 -36A175 175 0 0 0 -55 -166"/>
+        <g class="b" data-d="2.4"><line x1="-36" y1="-190" x2="-17" y2="-142" stroke="#3fe08f" stroke-width="5"/></g>
+        <path class="draw" data-d="2.8" data-dur="2.2" d="M175 20A175 175 0 0 1 -50 168" stroke="#2ad8f0" stroke-width="6" fill="none" marker-end="url(#arw-cy)"/>
+                <use href="#ac-top" class="fly acft" data-path="#tn" data-dur="2.4" data-scale="1.2"/>
+        <text class="lbl" text-anchor="middle" y="-10">Northern hemisphere</text><text class="lbl" text-anchor="middle" y="22">bank 15°–18°</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon · order of preference</span>a. Heading indicator · b. Stopwatch · c. Magnetic compass. Standard rate = 3°/s: 30° in 10 s, 180° in 1 min, 360° in 2 min.</div>
+      <ul class="b">
+        <li class="b"><b class="gr">Turning to north:</b> roll out <b>early</b> (latitude + normal lead). <b class="cy">To south:</b> roll out <b>late</b> (latitude − lead).</li>
+        <li class="b"><b>Timed turn:</b> roll in as the second hand passes a cardinal point, roll out when the computed time is up.</li>
+        <li class="b"><b>East/West:</b> acceleration shows a north turn, deceleration a south turn.</li>
+        <li class="b"><b>North/South:</b> no error from climbing, diving or changing airspeed.</li>
+        <li class="b">Roll out, then <b>let the compass settle</b> before correcting.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Turns Tasks C and D, pp. 223–224 · IFH FAA-H-8083-15B pp. 7-21, 7-22 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>IFH 7-22 example: at 30° latitude, turning from east to north with a 15° bank, start the roll-out when the compass reads 37° (30° plus half the bank). From east to south, start the roll-out at 203°. From a northerly heading to east or west, start roll-out about 10° to 12° early; from a southerly heading, about 5° early.</p><p>The P100i alternative to the compass after an ADAHRS failure is the GPS track: TRK mode on the autopilot, or the CDI for course (POH 3-28). On the G5 the course pointer will point north but the CDI deviation stays accurate.</p></aside>
+</section>
+
+<!-- 23 PRIOR TO FAF -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon NPA Task A</span>Prior to the initial approach fix · IR.VI.A S2–S9</div>
+  <h2 class="b sm">Brief it, slow to 90 KIAS early, and fly the course on the G5 CDI</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 620">
+        <path class="ghost" d="M60 90H640"/>
+        <path id="pt" class="path draw" data-dur="3.4" d="M40 90H560L700 170C760 205 790 260 745 300C700 335 640 300 560 250H90"/>
+        <circle class="pt" cx="560" cy="90" r="9"/><text class="lbl" x="520" y="60">IAF / navaid</text>
+        <circle class="pt" cx="330" cy="250" r="9"/><text class="lbl" x="300" y="295">FAF</text>
+        <circle class="pt" cx="120" cy="250" r="9"/><text class="lbl" x="80" y="295">MAP</text>
+        <rect x="20" y="236" width="70" height="28" fill="#3a4a62"/>
+        <g class="b" data-d="1"><circle cx="160" cy="90" r="9" fill="#3fe08f"/><text class="lbl" x="110" y="60" style="fill:#3fe08f">A-B-C</text></g>
+        <g class="b" data-d="1.4"><circle cx="380" cy="90" r="9" fill="#ffb21f"/><text class="lbl" x="330" y="60" style="fill:#ffb21f">90 KIAS</text></g>
+        <g class="b" data-d="2.2"><text class="lbl" x="600" y="215" style="fill:#2ad8f0">5 T's</text></g>
+        <g class="b" data-d="2.6"><text class="lbl" x="40" y="390" style="fill:#3fe08f">A-B-C: ATIS / load · brief · checklists</text>
+          <text class="lbl" x="40" y="430" style="fill:#ffb21f">90 KIAS (2,100–2,200 RPM) 3 NM before</text><text class="lbl" x="40" y="462" style="fill:#ffb21f">the intermediate segment</text>
+          <text class="lbl" x="40" y="505">Vectors: 90 KIAS at least 3 NM before the FAF</text>
+          <text class="lbl" x="40" y="560" style="fill:#8592a8">Generic layout, not a real procedure</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#pt" data-dur="7" data-d="3.4" data-scale="1.2" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Comply</b> with ATC clearances for the initial approach segment.<span class="co">PARAGON A1 · VI.A S2 S4</span></div>
+        <div class="step"><b>A</b> ATIS / load approach · <b>B</b> brief · <b>C</b> descent, approach, before landing checklists.<span class="co">PARAGON A2–A4 · VI.A S3 S7 S10</span></div>
+        <div class="step"><b>Slow to 90 KIAS</b> (2,100–2,200 RPM) 3 NM before the intermediate segment (vectors: at least 3 NM before the FAF).<span class="co">PARAGON · VI.A S8</span></div>
+        <div class="step">Crossing the navaid: turn outbound, <b>Fix/Crossing Check (5 T's)</b>, descend to PT altitude, fly the procedure turn, re-intercept final.<span class="co">PARAGON PT 2–5 · VI.A S9</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Non-Precision Approach Procedure Task A, p. 247 · Approach Brief p. 199 · ACS IR.VI.A S2–S10 pp. 14–15 · drawing by Savary Lesson Plans (generic layout)</div>
+  <aside class="notes"><p>Paragon Approach Brief (p. 199): verify airport and current plate, tune and identify navaids, set the course, read the notes, brief the missed approach, ATIS, approach and tower/ground frequencies, type of entry, FAF and MAP, time, minimum altitude and visibility to descend below MDA. Don't forget NOTAMs.</p><p>On the G5 everything is smaller and there is no moving map to lean on. Brief the approach completely before the failure is simulated, and set the CDI source (GPS1 or Nav 1; the POH labels this source NAV2/LOC2) for the approach in use.</p></aside>
+</section>
+
+<!-- 24 FAF TO MDA -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon NPA Task B</span>Final approach segment · IR.VI.A S11–S12</div>
+  <h2 class="b sm">At the FAF: power, mixture, flaps, 2° down, 600–800 fpm, then level at MDA</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 940 600">
+        <line x1="20" y1="540" x2="920" y2="540" stroke="#2a4a33" stroke-width="3"/>
+        <rect x="780" y="532" width="140" height="14" fill="#3a4a62"/>
+        <path class="ghost" d="M40 150H260L560 410H760"/>
+        <path id="fin" class="path draw" data-dur="3" d="M40 150H260L560 410H760C800 410 820 330 900 200"/>
+        <line x1="760" y1="410" x2="760" y2="540" stroke="#ff4d5e" stroke-width="2" stroke-dasharray="8 6"/>
+        <line x1="40" y1="410" x2="920" y2="410" stroke="#2ad8f0" stroke-width="2" stroke-dasharray="6 8"/>
+        <text class="lbl" x="40" y="440" style="fill:#2ad8f0">MDA</text>
+        <g class="b" data-d="1"><circle class="pt" cx="80" cy="150" r="9"/><text class="lbl" x="20" y="88">90 KIAS level · 2,100–2,200 RPM</text></g>
+        <g class="b" data-d="1.5"><circle class="pt" cx="260" cy="150" r="9"/><text class="lbl" x="275" y="135">FAF</text><text class="lbl" x="20" y="250">1,600–1,700 RPM</text><text class="lbl" x="20" y="282">mixture rich</text><text class="lbl" x="20" y="314">flaps 10° · ≈ 2° down</text></g>
+        <g class="b" data-d="2"><text class="lbl" x="450" y="250" style="fill:#ffb21f">600–800 fpm · 90 KIAS</text></g>
+        <g class="b" data-d="2.5"><circle class="pt" cx="540" cy="392" r="9"/><text class="lbl" x="430" y="480">lead MDA: 2,200 RPM, level</text></g>
+        <g class="b" data-d="3"><text class="lbl" x="700" y="580" style="fill:#ff4d5e">MAP</text><text class="lbl" x="800" y="180" style="fill:#ff4fd8">missed</text></g>
+        <use href="#ac-side" class="fly acft" data-side data-path="#fin" data-dur="8" data-d="3" data-scale="1.6" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="step">Maintain <b>90 KIAS</b> level (≈ 2,100–2,200 RPM). On final, <b>verify the correct course</b> in the CDI.<span class="co">PARAGON B1–B2</span></div>
+        <div class="step">At the FAF: <b>1,600–1,700 RPM</b>, mixture <b>rich</b>, flaps <b>10°</b>, pitch and power for <b>600–800 fpm at 90 KIAS</b> (≈ 2° nose down).<span class="co">PARAGON B3 · VI.A S11</span></div>
+        <div class="step">Hold course with a <b>wind correction heading</b>; small corrections to re-intercept.<span class="co">PARAGON B4 · VI.A S12</span></div>
+        <div class="step">Before MDA, <b>level off</b>: pitch level, <b>2,200 RPM</b>, hold MDA at 90 KIAS.<span class="co">PARAGON B5 · VI.A S12</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Non-Precision Approach Procedure Task B, p. 248, Figure 3-49 p. 250 (redrawn) · ACS IR.VI.A S11, S12 p. 15 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon notes (p. 248): a Constant Descent Final Approach (CDFA) or advisory glidepath may be used as a technique, but plan to reach the published MDA before the visual descent point. With the autopilot, set the altitude bug to the missed approach altitude; an acceptable level-off technique is to press ALT (not LVL) just before the MDA.</p><p>Partial panel: the RPM values are Paragon's numbers for a working panel. With the G3X really failed there is no tachometer, so fly the 90 KIAS and the 600–800 fpm on the G5 and keep under 110 KIAS (POH 3-26).</p></aside>
+</section>
+
+<!-- 25 CALLOUTS MDA TO MAP -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon NPA 6–8</span>MDA to MAP · IR.VI.A S12–S13</div>
+  <h2 class="b sm">Call every altitude, and leave the MDA only with the runway environment in sight</h2>
+  <div class="row c">
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 600 620">
+        <line x1="120" y1="40" x2="120" y2="560" stroke="#2a3a58" stroke-width="6"/>
+        <g class="b" data-d=".2"><line x1="100" y1="60" x2="140" y2="60" stroke="#3fe08f" stroke-width="5"/><text class="lbl-lg" x="170" y="70" style="fill:#3fe08f">“Course alive”</text></g>
+        <g class="b" data-d=".6"><line x1="100" y1="150" x2="140" y2="150" stroke="#f7f4ec" stroke-width="5"/><text class="lbl-lg" x="170" y="160">“1000 above MDA”</text></g>
+        <g class="b" data-d="1"><line x1="100" y1="240" x2="140" y2="240" stroke="#f7f4ec" stroke-width="5"/><text class="lbl-lg" x="170" y="250">“500 above MDA”</text><text class="lbl" x="170" y="282" style="fill:#ffb21f">+ final configuration check</text></g>
+        <g class="b" data-d="1.4"><line x1="100" y1="340" x2="140" y2="340" stroke="#f7f4ec" stroke-width="5"/><text class="lbl-lg" x="170" y="350">“200 above MDA”</text></g>
+        <g class="b" data-d="1.8"><line x1="100" y1="420" x2="140" y2="420" stroke="#f7f4ec" stroke-width="5"/><text class="lbl-lg" x="170" y="430">“100 above MDA”</text></g>
+        <g class="b" data-d="2.2"><line x1="90" y1="510" x2="150" y2="510" stroke="#2ad8f0" stroke-width="7"/><text class="lbl-lg" x="170" y="520" style="fill:#2ad8f0">“MDA”</text></g>
+        <circle r="12" cx="120" cy="40" fill="#ff4fd8"><animate attributeName="cy" values="40;510;510" keyTimes="0;.7;1" dur="6s" repeatCount="indefinite"/></circle>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card b"><h3 class="cy">Stay at MDA until all three</h3><p>a. In a position to descend to land at a <b>normal rate using normal maneuvers</b>; b. flight visibility <b>not less than prescribed</b>; c. the <b>runway environment in sight</b> (approach lights: not below 100 ft above TDZE unless the red terminating or side row bars are also visible).</p></div>
+      <div class="grid g3">
+        <div class="card b"><h3 class="am" style="font-size:24px">“Approach lights”</h3><p>may descend to 100 ft above TDZE</p></div>
+        <div class="card b"><h3 class="gr" style="font-size:24px">“Go visual”</h3><p>runway in sight, visual landing</p></div>
+        <div class="card b"><h3 class="rd" style="font-size:24px">“Go missed”</h3><p>at the MAP with no visual cues</p></div>
+      </div>
+      <div class="call pf b"><span class="lbl">Paragon note</span>In simulated instrument conditions the instructor makes the approach lights, go visual or go missed callouts.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Non-Precision Approach Procedure steps 6–8, p. 249 · ACS IR.VI.A S12, S13, R7 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon lists the runway environment references: approach light system (with the 100 ft limit), threshold markings and lights, runway markings and lights, touchdown zone markings and lights, visual approach slope indicator, runway end identifier lights.</p><p>Step 7: upon arrival at the MAP without the required visual references distinctly visible and identifiable, immediately initiate the missed approach as published or as directed by ATC.</p></aside>
+</section>
+
+<!-- 26 MISSED APPROACH -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon missed approach</span>Go missed on the G5</div>
+  <h2 class="b sm">Going missed on the G5: full power, VY attitude, published climb</h2>
+  <div class="row c">
+    <div class="proc col">
+      <div class="step">Call <b>“Go Missed Approach.”</b> Smoothly and positively apply <b>full power</b>; VY attitude about <b>10°–12° nose high</b>.<span class="co">PARAGON STEPS 1–2</span></div>
+      <div class="step">Positive rate of climb: call <b>“Positive Rate,”</b> retract flaps.<span class="co">PARAGON STEP 3</span></div>
+      <div class="step">Climb at <b class="cy">VY 76 KIAS</b>; fly the published missed approach or ATC instructions. GNX 375: activate the missed approach after the MAP, CDI to GPS if needed.<span class="co">PARAGON STEP 4</span></div>
+      <div class="step">At <b>1,000 ft AGL</b>, cruise climb at <b class="cy">87 KIAS</b>. <b>Advise ATC</b> of your intentions.<span class="co">PARAGON STEPS 5–6 · IR.VII.D S1</span></div>
+    </div>
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="0,0;11,0;11,0;7,0" data-caps="AT MAP · “GO MISSED”|FULL POWER · ≈ 10°–12° UP|POSITIVE RATE · FLAPS UP|1,000 AGL · CRUISE CLIMB" data-loop data-hold="1.6"></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Missed Approach Procedures Task A, p. 253 · POH VB-2960 p. 3-26 (do not exceed 110 KIAS with PFD failure) · attitude animation illustrative</div>
+  <aside class="notes"><p>Paragon notes: place the missed approach altitude in the altitude bug after starting the final segment. With the autopilot, activate TOGA and unsuspend the missed approach on the GNX 375 once at a safe altitude.</p><p>On partial panel the pitch-up for the missed approach is the moment most likely to overcontrol: set the attitude on the G5 and wait for the airspeed to confirm it. The cruise-climb pitch on the animation is only illustrative.</p></aside>
+</section>
+
+<!-- 27 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">05</div>
+  <div class="kick b"><span class="tag gr">ACS · PTS</span>Every element · common errors</div>
+  <h2 class="b" style="font-size:96px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 28 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S2 → IR.VI.A S9, S12</span>Completion standards</div>
+  <h2 class="b sm">Same numbers as any nonprecision approach, flown on the standby</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">±<span class="count" data-to="100">0</span><small>ft</small></div><div class="k">Altitude before final</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>kt</small></div><div class="k">Airspeed</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>°</small></div><div class="k">Selected heading</div></div>
+    <div class="stat b"><div class="v">¾<small>scale</small></div><div class="k">CDI deflection, max</div></div>
+    <div class="stat b"><div class="v">+100<small>/−0</small></div><div class="k">MDA to VDP or MAP</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px;font-size:22px">
+    <tr><th>Test</th><th>Task</th><th>What is required</th></tr>
+    <tr><td class="k">Instrument · ACS-8C</td><td class="mono">IR.VII.D</td><td>Nonprecision approach without the primary flight instruments, using the skill elements of VI.A; one procedure on backup or partial panel (Appendix 3)</td></tr>
+    <tr><td class="k">CFII · PTS 8081-9E</td><td class="mono">IX.B</td><td>Demonstrate and simultaneously explain a nonprecision approach without these indicators; analyze and correct common errors</td></tr>
+    <tr><td class="k">Paragon P100i V1.6</td><td class="mono">p. 252</td><td>Advise ATC or evaluator if unable to comply · complete the approach with the VI.A skill elements · demonstrate SRM</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C pp. 14–15, 22–23, 34 · FAA-S-8081-9E pp. 40, 45 · Paragon P100i V1.6 completion standards p. 252</div>
+  <aside class="notes"><p>IR.VI.A.S9: maintain altitude ±100 ft, selected heading ±10°, airspeed ±10 kt, no more than ¾-scale CDI deflection, and accurately track radials, courses, or bearings, prior to beginning the final approach segment. S12: on the final approach segment, no more than ¾-scale CDI deflection, airspeed ±10 kt, and altitude above MDA +100/−0 ft to the VDP or MAP.</p><p>ACS Appendix 3: ¾ scale is ¾ of the distance the indication may be deflected from on-course, whatever the markings on the display.</p></aside>
+</section>
+
+<!-- 29 VI.A SKILL ELEMENTS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">IR.VII.D.S2</span>The nonprecision approach skill elements, on the G5</div>
+  <h2 class="b sm">S2 brings in all fifteen IR.VI.A skills: here is how each one looks on partial panel</h2>
+  <div class="row">
+    <table class="t b col" style="font-size:19px">
+      <tr><th>VI.A</th><th>Skill (shortened)</th><th>On partial panel</th></tr>
+      <tr><td class="k">S1</td><td>Accomplish the approaches selected</td><td>One on the standby</td></tr>
+      <tr><td class="k">S2</td><td>Two-way communications, phraseology</td><td>COM 1</td></tr>
+      <tr><td class="k">S3</td><td>Select, tune, identify, confirm nav equipment</td><td>G5 CDI source GPS1 / Nav 1</td></tr>
+      <tr><td class="k">S4</td><td>Comply with all clearances</td><td>Or advise unable (S6)</td></tr>
+      <tr><td class="k">S5</td><td>Recognize inaccurate/inoperative instrumentation</td><td>Cross-check, CAS</td></tr>
+      <tr><td class="k">S6</td><td>Advise ATC if unable to comply</td><td>AIM 5-3-3 report</td></tr>
+      <tr><td class="k">S7</td><td>Appropriate checklist(s)</td><td>POH 3.5e + approach</td></tr>
+      <tr><td class="k">S8</td><td>Configuration and airspeed</td><td>90 KIAS · flaps 10° at FAF</td></tr>
+    </table>
+    <table class="t b col" style="font-size:19px">
+      <tr><th>VI.A</th><th>Skill (shortened)</th><th>On partial panel</th></tr>
+      <tr><td class="k">S9</td><td>±100 ft, ±10°, ±10 kt, ¾ CDI before final</td><td>Small inputs</td></tr>
+      <tr><td class="k">S10</td><td>Adjust MDA and visibility (NOTAMs, inop equipment…)</td><td>In the brief</td></tr>
+      <tr><td class="k">S11</td><td>Stabilized descent to the appropriate altitude</td><td>600–800 fpm</td></tr>
+      <tr><td class="k">S12</td><td>¾ CDI, ±10 kt, MDA +100/−0 to VDP or MAP</td><td>Lead the level-off</td></tr>
+      <tr><td class="k">S13</td><td>Visual references: land or missed</td><td>Callouts</td></tr>
+      <tr><td class="k">S14</td><td>MFD / graphical displays, if installed</td><td>Awareness only, not guidance</td></tr>
+      <tr><td class="k">S15</td><td>SRM / CRM</td><td>Autopilot on G5, ATC help</td></tr>
+    </table>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C IR.VI.A S1–S15 pp. 14–15 (shortened), IR.VII.D.S2 p. 23 · Paragon P100i V1.6 pp. 247–252</div>
+  <aside class="notes"><p>Read each skill in full from the ACS with the student. S14 is the trap on partial panel: the GNX 375 map may be used to monitor position and maintain situational awareness, but Paragon is explicit that the magenta line is not an instrument: course guidance comes from the CDI.</p></aside>
+</section>
+
+<!-- 30 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>IR.VII.D R1–R3 · identify, assess, mitigate</div>
+  <h2 class="b sm">Three risks, and how to manage each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Use of secondary flight displays when primary displays have failed.</b><span class="why">The G5 sits at the top-center of the panel (POH 7-29), and pilots tend to omit standby instruments from the scan (IFH 6-28). Mitigate: verify it is operational before flight (IFR prohibited otherwise, POH 7-29), include it in every scan, practice approaches on it.</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Maintaining aircraft control.</b><span class="why">A failed display can look like a real attitude (IFH 11-8). Mitigate: control first with the standby, small and gentle inputs, ≤ 110 KIAS, autopilot on the G5 to reduce workload.</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Troubleshooting, a new navigation source and ATC calls all at once. Mitigate: control → identify → restore → tell → decide; ask ATC for help early (AIM 6-1-2); exit IFR as soon as practical (POH).</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C IR.VII.D R1–R3 p. 23 · IFH FAA-H-8083-15B pp. 6-28, 7-58, 11-7, 11-8 · POH VB-2960 pp. 3-26 to 3-30, 7-29 · AIM 6-1-2</div>
+</section>
+
+<!-- 31 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>IR.VII.D S1–S3 · CFII IX.B 3–4</div>
+  <h2 class="b sm">Skills the examiner will watch</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Advise ATC or the evaluator if unable to comply with a clearance.</b><span class="why">Report the failure and the limits it imposes (AIM 5-3-3).</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Complete a non-precision instrument approach without the use of the primary flight instruments using the skill elements of the non-precision approach Task (see Area of Operation VI, Task A).</b><span class="why">Paragon NPA procedure flown on the G5; VI.A tolerances.</span></span></div>
+  <div class="el b"><span class="c cs">S3</span><span class="x"><b>Use single-pilot resource management (SRM) or crew resource management (CRM), as appropriate.</b><span class="why">Autopilot on the G5, ATC assistance, workload priorities.</span></span></div>
+  <div class="el b"><span class="c cs">CFII 3</span><span class="x"><b>Demonstrates and simultaneously explains loss of primary flight instrument indicators by conducting a non-precision approach without the use of these indicators.</b><span class="why">Fly it and teach it: say what failed, what is left, and which instrument is primary.</span></span></div>
+  <div class="el b"><span class="c cs">CFII 4</span><span class="x"><b>Analyzes and corrects common errors related to loss of primary flight instrument indicators.</b><span class="why">Next slide: each error with the FAA fix.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C IR.VII.D S1–S3 p. 23 · FAA-S-8081-9E Area IX Task B items 3–4, p. 45</div>
+</section>
+
+<!-- 32 ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">CFII 2a–2c · IFH</span>Common errors · CFII 4</div>
+  <h2 class="b sm">Common errors, and the fix the FAA gives for each</h2>
+  <div class="errs">
+    <div class="er b"><h4>2a · Recognition of failed system components that relate to primary flight instrument indication(s)</h4><p><span class="lb fx">Fix</span>Maintain control; expedite the cross-check, include all flight instruments. Compare the attitude indicator with rate of turn and VSI; use the remaining functional instruments. IFH 11-7</p></div>
+    <div class="er b"><h4>2b · Failure to notify ATC of situation</h4><p><span class="lb cz">Cause</span>Some pilots “are reluctant to report an urgency condition.” AIM 6-1-2</p><p><span class="lb fx">Fix</span>Advise ATC and, if necessary, declare an emergency (IFH 11-7). Report equipment affected, IFR impairment, assistance desired (AIM 5-3-3).</p></div>
+    <div class="er b"><h4>2c · Failure to transition to emergency mode/standby instrumentation</h4><p><span class="lb fx">Fix</span>Use the remaining functional instruments; covering the failed instrument(s) may help. IFH 11-7 · Paragon p. 251: “Use G5 for primary instrument display and course guidance.”</p></div>
+    <div class="er b"><h4>IFH 7-36 · Overcontrolling: a larger than necessary pitch correction</h4><p><span class="lb cz">Cause</span>“Reacting abruptly to altitude changes.” IFH 7-36</p><p><span class="lb fx">Fix</span>First a smooth input to stop the needle, then a pitch change back to altitude; under 100 ft, about 1° of pitch. IFH 7-36</p></div>
+    <div class="er b"><h4>IFH 6-27 · Fixation, or staring at one instrument</h4><p><span class="lb fx">Fix</span>Compass fixation: after the roll-out, cross-check for straight-and-level flight before checking the accuracy of the turn. IFH 7-26</p></div>
+    <div class="er b"><h4>IFH 6-28 · Emphasis on a single instrument</h4><p><span class="lb fx">Fix</span>Reference the combination: rolling out of a turn, the attitude indicator, heading indicator, slip/skid indicator and altimeter. IFH 6-28</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>Errors: FAA-S-8081-9E IX.B 2a–2c p. 45 · IFH FAA-H-8083-15B Common Errors pp. 6-27, 6-28, p. 7-36 · Fixes: IFH pp. 6-28, 7-26, 7-36, 11-7 · AIM 5-3-3, 6-1-2 · Paragon P100i V1.6 p. 251</div>
+  <aside class="notes"><p>Errors 2a–2c are the CFII PTS list (p. 45): (a) recognition of failed system components that relate to primary flight instrument indication(s), (b) failure to notify ATC of situation, (c) failure to transition to emergency mode/standby instrumentation. The PTS gives no fixes; the fixes shown are from the IFH (11-7, analog instrument failure) and the AIM.</p><p>The three IFH cards: fixation (6-27) and emphasis (6-28) are from the IFH “Common Errors” list for attitude instrument flying; overcontrolling is from the IFH partial-panel flight text (7-36). The IFH list also names omission (6-28): due to the high reliability of the PFD, pilots tend to omit the standby instruments and the magnetic compass from their scans; one of the most commonly omitted instruments is the slip/skid indicator.</p><p>AIM 5-3-3a1(h): reports of equipment loss should include aircraft identification, equipment affected, degree to which the capability to operate under IFR in the ATC system is impaired, and the nature and extent of assistance desired from ATC. AIM 6-1-2: an aircraft is in at least an urgency condition the moment the pilot becomes doubtful about any condition that could adversely affect flight safety; this is the time to ask for help.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

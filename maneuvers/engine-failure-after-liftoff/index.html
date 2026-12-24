@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engine Failure After Liftoff (Simulated) · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Engine Failure After Liftoff (Simulated)","codes":["PA.IX.F","CA.IX.F","AI.XII.F"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"PA.IX.F":["K1","K2","K3","K4","K5","K6","R1","R2","R3","R4","R5","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"],
+"CA.IX.F":["K1","K2","K3","K4","K5","K6","R1","R2","R3","R4","R5","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"],
+"AI.XII.F":["K1","K2","K3","K4","K5","K6","K7","R1","R2","R3","R4","R5","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10","S11"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Emergency operations · single engine</span>Private · Commercial · CFI</div>
+  <h1 class="b" style="margin-top:26px">Engine Failure<br>After Liftoff</h1>
+  <div class="sub b">Piper Pilot 100i · nose down to 76 KIAS · land ahead under control</div>
+  <div class="codes b"><span><b>PA.IX.F</b> Private ACS-6C</span><span><b>CA.IX.F</b> Commercial ACS-7B</span><span><b>AI.XII.F</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:110px;top:110px;width:860px;height:550px">
+    <svg class="dw" viewBox="0 0 1000 640">
+      <rect x="0" y="560" width="1000" height="80" class="ground"/>
+      <rect x="760" y="548" width="240" height="12" fill="#2f6b3f"/>
+      <path d="M30 560H430" stroke="#4a5568" stroke-width="12"/>
+      <path d="M40 560H420" stroke="#f7f4ec" stroke-width="2" stroke-dasharray="18 16"/>
+      <path class="ghost" d="M560 380L900 160"/>
+      <text class="lbl b" x="760" y="210" data-d="2.4" style="fill:rgba(255,255,255,.45)">planned climb</text>
+      <path id="hero" class="path draw" data-dur="3.4" d="M40 550H250C290 550 310 540 350 516L560 380C600 360 640 370 680 392L900 540C915 549 930 552 960 552"/>
+      <text class="lbl b" x="200" y="606" data-d=".6">ROTATE 60 KIAS</text>
+      <text class="lbl b" x="190" y="440" data-d="1.2" style="fill:#2ad8f0">VY 76 KIAS</text>
+      <g class="b" data-d="2.2"><circle cx="560" cy="380" r="16" fill="none" stroke="#ff4d5e" stroke-width="5"/><text class="lbl" x="420" y="342" style="fill:#ff4d5e">ENGINE QUITS</text></g>
+      <text class="lbl b" x="690" y="350" data-d="2.8" style="fill:#3fe08f">NOSE DOWN · GLIDE 76 KIAS</text>
+      <text class="lbl b" x="790" y="606" data-d="3.2" style="fill:#3fe08f">LAND AHEAD</text>
+      <use href="#ac-side" class="fly acft" data-path="#hero" data-dur="7" data-scale="2.2" data-side data-loop/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck carries the ACS codes for Engine Failure After Liftoff (Simulated): Private PA.IX.F, Commercial CA.IX.F and Flight Instructor AI.XII.F. In all three ACS books the task title is marked (AMEL, AMES): it is graded only on a multiengine practical test.</p><p>This is the single-engine version for the Piper Pilot 100i. It teaches the AFH Chapter 18 “Engine Failure After Takeoff (Single-Engine)” guidance with the POH VB-2960 checklist and Paragon P100i V1.6 numbers. The multiengine technique (VMC, VYSE, feathering, zero thrust) is taught in the Seminole deck.</p></aside>
+</section>
+
+<!-- 2 ROUTE -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Four legs, from why it is dangerous to how it is graded</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C300 460 300 140 560 140S860 420 1060 420 1320 120 1560 120"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="560">scope · low, slow, few choices</text></g>
+      <g class="b" data-d=".8"><circle cx="560" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="470" y="90">2 · Knowledge</text><text class="lbl" x="470" y="60">mindset · energy · glide · turnback</text></g>
+      <g class="b" data-d="1.2"><circle cx="1060" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="960" y="490">3 · P100i procedure</text><text class="lbl" x="960" y="520">brief · reject · land ahead · restart · secure</text></g>
+      <g class="b" data-d="1.6"><circle cx="1560" cy="120" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1400" y="70">4 · ACS standards</text><text class="lbl" x="1400" y="40">tolerances · risks · skills</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE & SCOPE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS · AFH 18-7</span>Objective and scope</div>
+  <h2 class="b sm">The ACS grades this task only in multiengine airplanes; in the P100i it means land ahead</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">Private · Commercial objective</span>“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with engine failure after liftoff.”</div>
+      <div class="call faa b"><span class="lbl">CFI objective · AI.XII.F</span>“To determine the applicant understands engine failure after liftoff, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.”</div>
+      <div class="call faa b"><span class="lbl">ACS Appendix 2 · single-engine considerations</span>“For safety reasons, the evaluator will not request a simulated powerplant failure in a single-engine airplane unless it is possible to safely complete a landing.”</div>
+    </div>
+    <div class="col w45">
+      <div class="call warn b"><span class="lbl">Read first · how this task is graded</span>All three task titles read <b>(AMEL, AMES)</b>: the task is tested <b>only on a multiengine practical test</b>. It is not graded in the Piper Pilot 100i.</div>
+      <div class="call pf b"><span class="lbl">This deck · Pilot 100i</span>Paragon P100i V1.6 has no engine-failure-after-liftoff task. This deck teaches the AFH <b>“Engine Failure After Takeoff (Single-Engine)”</b> with the POH 3.5b checklist and Paragon P100i numbers.</div>
+      <div class="call tip b"><span class="lbl">Multiengine elements</span>VMC, VYSE, VSSE, feathering and zero thrust have no P100i equivalent. They are quoted word for word here and taught in the Seminole deck.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C pp. 55, 76 · FAA-S-ACS-7B pp. 56, 76 · FAA-S-ACS-25 pp. 84, 101 · AFH FAA-H-8083-3C p. 18-7 · Paragon P100i V1.6 table of contents pp. 94–95 · POH VB-2960 §3.5b</div>
+  <aside class="notes"><p>Say it plainly to the learner: on the Private or Commercial single-engine checkride, this task is not graded. What the evaluator can test in the P100i is the related single-engine knowledge and risk management (takeoff briefing, rejected takeoff, emergency approach and landing).</p><p>The ACS references for the task are FAA-H-8083-2 (Risk Management Handbook), FAA-H-8083-3 (AFH), FAA-H-8083-25 (PHAK), FAA-P-8740-66 and the POH/AFM; the CFI book adds FAA-H-8083-9.</p></aside>
+</section>
+
+<!-- 4 OFFICIAL KNOWLEDGE ELEMENTS -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS · K1–K7</span>Official knowledge elements and the P100i parallel</div>
+  <h2 class="b sm">Six of seven knowledge elements are multiengine only</h2>
+  <div class="el b"><span class="c ck">K1</span><span class="x"><b>Factors affecting minimum controllable speed (VMC).</b><span class="why">Multiengine only (Seminole deck). A single has no asymmetric thrust: the P100i task is pitch to glide speed.</span></span></div>
+  <div class="el b"><span class="c ck">K2</span><span class="x"><b>VMC (red line), VYSE (blue line), and safe single-engine speed (VSSE).</b><span class="why">Multiengine only. P100i speeds that matter: VR 60, VY 76, power-off glide 76 KIAS (slide 10).</span></span></div>
+  <div class="el b"><span class="c ck">K3</span><span class="x"><b>Accelerate/stop and accelerate/go distances.</b><span class="why">Multiengine. Single-engine parallel: reject on the runway, land straight ahead if runway remains (slides 16–18).</span></span></div>
+  <div class="el b"><span class="c ck">K4</span><span class="x"><b>How to identify, verify, feather, and secure an inoperative engine.</b><span class="why">Multiengine. P100i: no engine to identify or feather; restart items, then secure with the POH power-off landing checklist (slides 20–21).</span></span></div>
+  <div class="el b"><span class="c ck">K5</span><span class="x"><b>Importance of drag reduction, including propeller feathering, gear and flap retraction, the manufacturer’s recommended control input and its relation to zero sideslip.</b><span class="why">Multiengine. P100i: fixed gear, flaps “as required” (slide 14).</span></span></div>
+  <div class="el b"><span class="c ck">K6</span><span class="x"><b>Simulated propeller feathering and the evaluator’s zero-thrust procedures and responsibilities.</b><span class="why">Multiengine. P100i parallel: how a power loss is simulated safely (slide 22).</span></span></div>
+  <div class="el b"><span class="c ck">K7</span><span class="x"><b>Common errors related to this Task.</b> <span class="dim">(CFI only · the FAA handbooks give no common-errors list for this task; the instructor covers it verbally)</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 55 · FAA-S-ACS-7B p. 56 · FAA-S-ACS-25 p. 84 (K1–K7, exact text) · POH VB-2960 §3.3, §4.3, §4.5i</div>
+  <aside class="notes"><p>The element text is quoted exactly from the ACS. The grey line under each one is ours: it says whether the element has a single-engine parallel and where it is covered. Do not teach VMC or feathering with the P100i; send the learner to the Seminole deck for that.</p></aside>
+</section>
+
+<!-- 5 WHY: LOW AND SLOW -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 18-4, 18-7</span>Why it matters · R1 · R4</div>
+  <h2 class="b sm">Low and slow after takeoff is the one time your choice of landing site is very limited</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 620">
+        <path class="b" data-d="1.6" d="M450 300L250 40H650Z" fill="rgba(63,224,143,.14)" stroke="#3fe08f" stroke-width="2"/>
+        <text class="lbl b" x="450" y="28" data-d="1.8" text-anchor="middle" style="fill:#3fe08f">AHEAD OR SLIGHTLY TO THE SIDE</text>
+        <rect x="420" y="400" width="60" height="200" fill="#2a3446"/>
+        <path d="M450 410V590" stroke="#f7f4ec" stroke-width="2" stroke-dasharray="14 12"/>
+        <text class="lbl" x="500" y="560">RUNWAY BEHIND YOU</text>
+        <path class="draw" data-d="2.4" d="M450 300C330 300 250 380 300 500" stroke="#ff4d5e" stroke-width="4" fill="none" stroke-dasharray="12 10" data-keepdash/>
+        <text class="lbl b" x="90" y="420" data-d="2.6" style="fill:#ff4d5e">TURN BACK?</text>
+        <path id="lowp" class="path draw" data-dur="2" d="M450 590V300C450 220 470 150 520 90"/>
+        <g class="b" data-d="1.2"><circle cx="450" cy="300" r="13" fill="none" stroke="#ff4d5e" stroke-width="5"/><text class="lbl" x="480" y="312" style="fill:#ff4d5e">ENGINE QUITS</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#lowp" data-dur="5" data-scale="1.3" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 18-4 · terrain selection</span>“The only time the pilot has a very limited choice is during the low and slow portion of the takeoff. However, even under these conditions, the ability to change the impact heading only a few degrees may ensure a survivable crash.”</div>
+      <div class="call faa b"><span class="lbl">AFH 18-7</span>“When an engine failure occurs during the initial climb, the pilot should lower the nose of the airplane and establish the proper glide attitude… There’s not much time to decide and a lot to consider.”</div>
+      <div class="call tip b"><span class="lbl">The question</span>Field ahead, slightly to the side, or turn back toward the runway? Answer it <b>before takeoff</b>, in the briefing.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 18-4, 18-7 · drawing by Savary Lesson Plans (the green area is illustrative, not a measured glide cone)</div>
+  <aside class="notes"><p>The emergency-landing site depends on three things the AFH lists: the route selected during preflight planning, the height above the ground when the emergency occurs, and excess airspeed. Right after liftoff the airplane has little of the last two.</p></aside>
+</section>
+
+<!-- 6 SECTION KNOWLEDGE -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>AFH Chapter 18 · POH Section 3</div>
+  <h2 class="b" style="font-size:100px">Accept it, fly the glide,<br>land as slowly as possible</h2>
+</section>
+
+<!-- 7 PSYCHOLOGICAL HAZARDS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 18-1, 18-2</span>Psychological hazards · R5</div>
+  <h2 class="b sm">Three reactions that stop pilots from acting promptly and properly</h2>
+  <div class="grid g3">
+    <div class="card b"><h3 class="rd">Reluctance to accept the emergency</h3><p>The mind freezes. AFH: it “may lead to such errors as: failure to lower the nose to maintain flying speed, delay in the selection of the most suitable landing area within reach, and indecision in general.”</p></div>
+    <div class="card b"><h3 class="am">Undue concern about getting hurt</h3><p>Fear is part of self-preservation, but when it becomes panic “we invite that which we want most to avoid.” The survival record favors pilots who keep their composure.</p></div>
+    <div class="card b"><h3 class="cy">Desire to save the airplane</h3><p>Typical consequences: “making a 180° turn back to the runway when available altitude is insufficient; stretching the glide without regard for minimum control speed…; and accepting an approach and touchdown situation that leaves no margin for error.”</p></div>
+  </div>
+  <div class="call faa b" style="margin-top:28px"><span class="lbl">AFH 18-2</span>“There are times, however, when a pilot should be more interested in sacrificing the airplane so that the occupants can safely walk away from it.” · “The success of an emergency landing is as much a matter of the mind as of skills.” (18-1)</div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 18-1, 18-2</div>
+  <aside class="notes"><p>The third hazard is the one most tied to training: a learner who always found a nice field when the instructor closed the throttle can come to expect one. Brief that a field with trees at the far end, flown into slowly and under control, is a good outcome.</p></aside>
+</section>
+
+<!-- 8 ENERGY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 18-3, 18-7</span>Energy and groundspeed</div>
+  <h2 class="b">Double the groundspeed, four times the energy to absorb</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/afh-18-2.webp" alt="FAA illustration: at a uniform 9G deceleration an airplane at 50 mph stops in 9.4 feet, at 100 mph it needs 37.6 feet"></div>
+      <figcaption><b>Figure 18-2.</b> Stopping distance vs. groundspeed. AFH p. 18-3</figcaption></figure>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="9.4">0</span><small>ft</small></div><div class="k">stop at 50 mph, 9G</div></div>
+        <div class="stat b"><div class="v" style="color:#ff4d5e"><span class="count" data-to="37.6">0</span><small>ft</small></div><div class="k">stop at 100 mph, 9G</div><div class="s2">about four times as far</div></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 18-3</span>“Doubling the groundspeed means quadrupling the total destructive energy… It is important that the actual touchdown during an emergency landing be made at the lowest possible controllable airspeed, using all available aerodynamic devices.”</div>
+      <ul class="b">
+        <li class="b">You took off <b>into the wind</b>: landing ahead keeps the headwind and the low groundspeed (AFH 18-7).</li>
+        <li class="b">A turnback usually ends <b>downwind</b>: higher groundspeed, more kinetic energy, more serious injury if the field is missed.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 18-3 and Figure 18-2 · p. 18-7</div>
+  <aside class="notes"><p>The AFH bases the numbers on a typical light airplane designed to protect occupants at 9G forward and an ideal, uniform deceleration. Kinetic energy grows with the square of speed: 2² = 4, which is why 37.6 ft is four times 9.4 ft.</p></aside>
+</section>
+
+<!-- 9 DISPENSABLE STRUCTURE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 18-2, 18-5</span>Basic safety concepts · R2</div>
+  <h2 class="b sm">Let the wings, gear and crops absorb the stop, and keep the cabin intact</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/afh-18-1.webp" alt="FAA illustration: a small airplane stopped in tall grass and crops, which absorbed its energy"></div>
+      <figcaption><b>Figure 18-1.</b> Using vegetation to absorb energy. AFH p. 18-2</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Avoiding injury is largely: <b>keep the cabin intact</b> by using dispensable structure (wings, landing gear, fuselage bottom), and <b>avoid hitting the interior</b>: seat and body security.</li>
+        <li class="b">Dense crops such as mature corn and grain stop an airplane almost like an arresting device; brush and small trees cushion and brake.</li>
+        <li class="b">Hitting an obstacle at the end of the ground roll is <b>much less hazardous</b> than hitting one at flying speed before touchdown.</li>
+        <li class="b">Roads: most are paralleled by <b>power or telephone lines</b>. Look for the poles.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 18-2, 18-5 and Figure 18-1</div>
+  <aside class="notes"><p>Collision hazards (R2) after an engine failure on climbout are mostly obstacles on the ground: trees, wires, buildings. AFH 18-5: when compromises are needed, it is sometimes better to plan the approach over an unobstructed area, regardless of wind direction.</p></aside>
+</section>
+
+<!-- 10 GLIDE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">POH 3.3 · 4.3 · Fig 5-39</span>The P100i glide</div>
+  <h2 class="b sm">VY and best glide are both 76 KIAS, so the nose must come down at once</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 1000 560">
+        <text class="lbl" x="10" y="36">POWER OFF · FLAPS UP · 76 KIAS · 2,250 LB · NO WIND</text>
+        <line x1="0" y1="480" x2="1000" y2="480" stroke="#2a4a33" stroke-width="3"/>
+        <line x1="180" y1="180" x2="180" y2="480" stroke="#ffb21f" stroke-width="2" stroke-dasharray="8 8"/>
+        <circle cx="180" cy="180" r="9" fill="#ffb21f"/><circle cx="180" cy="330" r="9" fill="#ffb21f"/>
+        <text class="lbl" x="160" y="186" text-anchor="end" style="fill:#ffb21f">1,000 ft AGL</text>
+        <text class="lbl" x="160" y="336" text-anchor="end" style="fill:#ffb21f">500 ft AGL</text>
+        <path id="gl1" class="path draw" data-dur="2.4" d="M180 180L940 480"/>
+        <path class="draw" data-d="1" d="M180 330L540 480" stroke="#3fe08f" stroke-width="5" fill="none"/>
+        <text class="lbl-lg b" x="540" y="525" data-d="1.4" text-anchor="middle" style="fill:#3fe08f">≈ 0.9 NM</text>
+        <text class="lbl-lg b" x="900" y="525" data-d="1.8" text-anchor="middle" style="fill:#ff4fd8">≈ 1.9 NM</text>
+        <use href="#ac-side" class="fly acft" data-path="#gl1" data-dur="5" data-scale="1.8" data-side data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="76">0</span><small>KIAS</small></div><div class="k">VY (POH 4.3)</div></div>
+        <div class="stat b"><div class="v" style="color:#3fe08f"><span class="count" data-to="76">0</span><small>KIAS</small></div><div class="k">power-off glide</div><div class="s2">2,550 lb, flaps 0° (POH 3.3)</div></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 9-28</span>“If the failure occurs at or below best glide speed, the nose should be lowered immediately to maintain or accelerate to best glide speed.”</div>
+      <div class="call pf b"><span class="lbl">Paragon tip</span>“A power-off best glide (Vg) pitch picture looks similar to a level flight pitch picture.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.3, §4.3, Figure 5-39 (example: 11.2 NM from 6,000 ft) · AFH p. 9-28 · Paragon P100i V1.6 p. 131 · distances calculated: 11.2 ÷ 6 ≈ 1.87 NM per 1,000 ft, no wind</div>
+  <aside class="notes"><p>Math: the POH glide chart example gives 11.2 NM from 6,000 ft, so about 1.87 NM per 1,000 ft (a glide ratio of roughly 11:1). From 1,000 ft AGL that is about 1.9 NM; from 500 ft about 0.9 NM, in still air, flaps up, at 76 KIAS. A headwind shortens it. These are calculated from the chart, not published values; and the turn, the reaction time and any flap use all eat into them.</p><p>Climbing at VY the nose is well above the glide picture. With the engine gone, airspeed decays fast at that attitude: the first action is always pitch down to the glide attitude. The G3X glide range ring must not be used to determine gliding distance (POH §2.25 limitation, p. 2-16).</p></aside>
+</section>
+
+<!-- 11 STRAIGHT AHEAD VS TURNBACK -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 18-7</span>Options · R4</div>
+  <h2 class="b sm">Straight ahead or a slight turn usually represents the option with the lowest risk</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 800 620">
+        <path d="M700 40V150" stroke="#2ad8f0" stroke-width="5" marker-end="url(#arw-cy)"/>
+        <text class="lbl" x="660" y="30" style="fill:#2ad8f0">WIND</text>
+        <rect x="380" y="380" width="40" height="220" fill="#2a3446"/>
+        <path id="sa" class="path draw" data-dur="2" d="M400 580V260C400 190 410 120 440 60"/>
+        <text class="lbl b" x="460" y="110" data-d="1.4" style="fill:#3fe08f">into the wind</text>
+        <text class="lbl b" x="460" y="140" data-d="1.4" style="fill:#3fe08f">low groundspeed</text>
+        <path class="draw" data-d="2.2" d="M400 260C400 160 200 140 200 300C200 420 300 520 400 560" stroke="#ff4d5e" stroke-width="5" fill="none" stroke-dasharray="14 10" data-keepdash/>
+        <text class="lbl b" x="20" y="230" data-d="2.8" style="fill:#ff4d5e">TURN BACK</text>
+        <text class="lbl b" x="20" y="580" data-d="3" style="fill:#ff4d5e">downwind · faster</text>
+        <circle cx="400" cy="260" r="12" fill="none" stroke="#ffb21f" stroke-width="5"/>
+        <use href="#ac-top" class="fly acft" data-path="#sa" data-dur="4" data-scale="1.3" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="gr">Ahead · slight turn</h3><p>Gives time to set a safe landing attitude; the landing occurs “under control and as slowly as possible (assuming a takeoff made into a headwind).”</p></div>
+        <div class="card b"><h3 class="rd">Turn back</h3><p>Needs “a more complex analysis.” Risks: cartwheeling if the ground is hit in the turn, an <b>accelerated stall</b> if the nose is not lowered enough, a downwind landing that rushes the pilot.</p></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 18-7</span>At some urban airports the departure path is full of hazards; the pilot might turn back, “but only if certain the airplane can reach the field from its current position and the pilot has trained and practiced the turn back maneuver.”</div>
+      <div class="call poh b"><span class="lbl">POH 3.5b · insufficient runway</span>“Make only shallow turns to avoid obstructions.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 18-7 · POH VB-2960 §3.5b p. 3-14 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH name for the turnback: “the impossible turn.” A pilot who attempts it without due consideration and training “will need considerable luck to prevent disaster.”</p></aside>
+</section>
+
+<!-- 12 TURNBACK MATH -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 18-7, 18-8</span>The FAA turnback example · R4</div>
+  <h2 class="b sm">From 300 ft, a standard-rate turnback ends 1,016 ft below the runway</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/afh-18-5.webp" alt="FAA illustration: an airplane loses its engine at 300 feet AGL after takeoff, turns 180 then 225 degrees back toward the runway, and ends up 1,016 feet below runway elevation"></div>
+      <figcaption><b>Figure 18-5.</b> Turning back to the runway after engine failure. AFH p. 18-8</figcaption></figure>
+    <div class="col">
+      <table class="t b">
+        <tr><th>FAA example step</th><th>Value</th></tr>
+        <tr><td class="k">Engine fails</td><td class="n">300 ft AGL</td></tr>
+        <tr><td class="k">Reaction time · 180° at 3°/s</td><td class="n">4 s · 60 s</td></tr>
+        <tr><td class="k">Turn radius at 65 kt glide</td><td class="n">2,100 ft</td></tr>
+        <tr><td class="k">Total turn 225° + reaction</td><td class="n">75 + 4 s</td></tr>
+        <tr><td class="k">Descent at ≈ 1,000 fpm</td><td class="n">1,316 ft</td></tr>
+        <tr><td class="k">Result</td><td class="n" style="color:#ff4d5e">1,016 ft below the runway</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">AFH 18-7</span>A turn back, if attempted, “requires a turn with a higher bank angle.” A standard-rate or shallow turn takes too much time and distance.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 18-7, 18-8 and Figure 18-5 · check (calculated): 79 s × 1,000 fpm ÷ 60 ≈ 1,316 ft; 1,316 − 300 = 1,016 ft</div>
+  <aside class="notes"><p>The AFH text says the airplane is 4,200 ft to one side of the runway after 180° (two radii of 2,100 ft); Figure 18-5 labels that distance 4,480 ft. Quote the text value.</p><p>This is a generic FAA example at 65 kt, not P100i data. The P100i glides at 76 KIAS; the point of the example is the time a turn takes, not the exact numbers.</p></aside>
+</section>
+
+<!-- 13 IF YOU CONSIDER A TURNBACK -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 18-7, 18-8</span>Turnback training · R4 · R5</div>
+  <h2 class="b sm">Never turn back unless a successful turnback will result</h2>
+  <div class="row">
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Know the altitude loss</b> during the turn for your make and model, and whether the airplane can glide back to the field after the turn.</div>
+        <div class="step"><b>Practice at a safe altitude</b>, both directions, after a simulated failure from a climb; expect the real loss at the <b>high end</b> of the training range.</div>
+        <div class="step"><b>Avoid the accelerated stall</b> in the gliding steep turn: respond to any stall warning and reduce wing loading as necessary.</div>
+        <div class="step">Determine the better direction to turn back, <b>usually into a crosswind</b>; predict height after the turn and the distance to the landing zone.</div>
+      </div>
+    </div>
+    <div class="col w40">
+      <div class="call warn b"><span class="lbl">AFH 18-8</span>“A turnback at low altitudes presents an unacceptable risk for student pilots, low-time pilots, untrained pilots, pilots without adequate proficiency and pilots flying airplanes with insufficient glide performance to return to the field.”</div>
+      <div class="call pf b"><span class="lbl">P100i</span>The POH and Paragon V1.6 publish <b>no turnback altitude</b>. Any turnback altitude in your briefing must come from training with a CFI in the P100i.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 18-7, 18-8 · POH VB-2960 Section 3 · Paragon P100i V1.6 (no turnback procedure)</div>
+  <aside class="notes"><p>AFH 18-8: experienced pilots interested in knowing when and how to make an emergency turnback should use an authorized flight instructor who can explain and demonstrate the practicality or impracticality of “the impossible turn” in the specific make and model.</p><p>A turnback may also overshoot the runway: the pilot needs to sense the aiming point within seconds after the turn and adjust.</p></aside>
+</section>
+
+<!-- 14 ATTITUDE, SINK RATE, CONFIGURATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 18-4</span>Attitude, sink rate and configuration · K5 · R3</div>
+  <h2 class="b sm">Control of attitude and sink rate at touchdown comes before everything else</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 18-4</span>“The most critical and often the most inexcusable error that can be made in the planning and execution of an emergency landing, even in ideal terrain, is the loss of initiative over the airplane’s attitude and sink rate at touchdown.”</div>
+      <ul class="b">
+        <li class="b">No <b>excessive nose-low</b> attitude (sticking the nose in) and no <b>steep bank</b> just before touchdown (higher stall speed, wingtip strike).</li>
+        <li class="b">A flat touchdown at a high sink rate (<b>well over 500 fpm</b>) on a hard surface can be injurious, especially in low-wing airplanes.</li>
+        <li class="b">“Positive airplane control during the final part of the approach has priority over all other considerations, including airplane configuration and checklist tasks.”</li>
+      </ul>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">AFH 18-4 · flaps</span>Flaps improve slow-speed maneuverability and lower the stall speed, but premature use and dissipation of altitude may jeopardize an otherwise sound plan.</div>
+      <div class="call poh b"><span class="lbl">P100i · POH 3.5b</span>Fixed gear. Insufficient runway: flaps <b>as required</b>. When committed to landing: <b class="wh">66 KIAS</b>, flaps <b>as desired</b>. “If the situation allows, flaps are normally fully extended for touchdown.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 18-4 · POH VB-2960 §3.5b pp. 3-14, 3-16</div>
+  <aside class="notes"><p>K5 in the ACS is about multiengine drag reduction (feather, gear, flaps, zero sideslip). In the P100i the only drag device is the flap, and the question reverses: not how to clean up for climb, but when to add flap so the touchdown is as slow as possible without falling short.</p><p>AFH 18-4 also: it is generally better to switch the engine and fuel off just before touchdown; a cooled-down engine reduces the fire hazard. The battery master stays on until electrical power is no longer needed.</p></aside>
+</section>
+
+<!-- 15 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">POH 3.5b · Paragon P100i V1.6 · AFH</span>Procedure</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 16 BRIEFING -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Normal Takeoff step 1</span>Takeoff briefing · R1 · K3 parallel</div>
+  <h2 class="b sm">Decide before you roll: brief out loud what you will do at each point</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 2-22 · sample takeoff briefing (P100i numbers filled in)</span>“This will be normal takeoff from runway __, wind is from __, rotation speed is <b class="cy">60 KIAS</b>, an initial turn to __ and climb to __. The takeoff will be rejected for engine failure below VR, applying appropriate braking, stopping ahead. Engine failure after VR and with runway remaining, I will lower pitch, land, and apply appropriate braking, stopping straight ahead. Engine failure after VR and with no runway remaining, I will lower pitch to best glide speed (<b class="cy">76 KIAS</b>), no turns will be made prior to __, land in the most suitable area, and apply appropriate braking, avoiding hazards on the ground as much as possible. I will only consider turning back to runway __ if I have reached at least __ feet AGL, which would be __ feet MSL. If time permits, fuel, ignition, and electrical systems will be switched off.”</div>
+    </div>
+    <div class="col w40">
+      <div class="call pf b"><span class="lbl">Paragon · Normal Takeoff</span>Step 1: “Perform the ‘Takeoff Briefing’ as specified in the POH/AFM.” Rotate at <b>60 KIAS</b>, climb at <b>VY 76 KIAS</b>, cruise climb above a minimum safe altitude (<b>1,000 AGL</b>).</div>
+      <div class="call faa b"><span class="lbl">AFH 6-1</span>Before every takeoff, consider the options if an engine failure occurs after takeoff, including “the preferred direction for any emergency turns to landing sites based on the departure path, altitude, wind conditions, and terrain.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 2-22, 6-1 · Paragon P100i V1.6 Normal Takeoff and Climb steps 1, 6–9 (p. 109) · POH VB-2960 §3.3, §4.5i</div>
+  <aside class="notes"><p>The blanks stay blank on the slide on purpose: runway, wind, heading, altitudes and the turnback altitude change every flight. The turnback altitude, if any, comes from P100i training with a CFI (AFH 18-8); no FAA, POH or Paragon source gives one for this airplane.</p><p>Single-engine parallel of ACS K3 (accelerate/stop, accelerate/go): the twin pilot computes distances; the P100i pilot decides in the briefing where “runway remaining” ends.</p></aside>
+</section>
+
+<!-- 17 DECISION ZONES -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">AFH 2-22 · POH 3.5b</span>Four situations · S1</div>
+  <h2 class="b">Where the engine quits decides the action</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <rect x="60" y="150" width="320" height="300" fill="rgba(42,216,240,.16)"/>
+      <rect x="380" y="150" width="520" height="300" fill="rgba(63,224,143,.14)"/>
+      <rect x="900" y="150" width="350" height="300" fill="rgba(255,178,31,.16)"/>
+      <rect x="1250" y="150" width="400" height="300" fill="rgba(255,79,216,.14)"/>
+      <line x1="0" y1="450" x2="1700" y2="450" stroke="#2a4a33" stroke-width="3"/>
+      <path d="M40 450H900" stroke="#4a5568" stroke-width="14"/>
+      <path d="M50 450H890" stroke="#f7f4ec" stroke-width="2" stroke-dasharray="18 16"/>
+      <path id="zp" class="path draw" data-dur="3" d="M60 440H380L1640 170"/>
+      <g class="b" data-d=".4"><text class="lbl-lg" x="80" y="40" style="fill:#2ad8f0">A · on the runway</text><text class="lbl" x="80" y="72">before rotation (60 KIAS)</text><text class="lbl" x="80" y="100" style="fill:#2ad8f0">→ reject the takeoff</text></g>
+      <g class="b" data-d=".9"><text class="lbl-lg" x="400" y="510" style="fill:#3fe08f">B · airborne, runway remains</text><text class="lbl" x="400" y="542">→ land and stop straight ahead</text></g>
+      <g class="b" data-d="1.4"><text class="lbl-lg" x="920" y="510" style="fill:#ffb21f">C · no runway left</text><text class="lbl" x="920" y="542">→ 76 KIAS, land ahead, shallow turns</text></g>
+      <g class="b" data-d="1.9"><text class="lbl-lg" x="1260" y="40" style="fill:#ff4fd8">D · altitude to restart</text><text class="lbl" x="1260" y="72">→ 76 KIAS, restart items,</text><text class="lbl" x="1260" y="100">then power-off landing</text></g>
+      <use href="#ac-side" class="fly acft" data-path="#zp" data-dur="7" data-scale="2" data-side data-loop/>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 2-22 (briefing) · POH VB-2960 §3.5b p. 3-14 · Paragon P100i V1.6 Rejected Takeoff (p. 117) · drawing by Savary Lesson Plans (zone boundaries illustrative; set them in your briefing)</div>
+  <aside class="notes"><p>Zone A is Paragon’s Rejected Takeoff task. Zones B and C are the first two parts of the POH “Engine Power Loss During Takeoff” checklist. Zone D is its third part, “if sufficient altitude has been gained to attempt a restart”. The POH does not define “sufficient”: that is pilot judgment and part of the briefing.</p></aside>
+</section>
+
+<!-- 18 REJECTED TAKEOFF -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Rejected Takeoff 1–5</span>Zone A · on the runway</div>
+  <h2 class="b">“Abort, engine failure”: power idle, brake, stop straight ahead</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step">Reject the takeoff <b>any time</b> abnormalities are noticed in engine indications, or any other problem may affect the safety of flight.<span class="co">PARAGON STEP 1</span></div>
+      <div class="step">Call <b>“Abort”</b> and the nature of the problem (“Engine Failure”, “Engine Fire”…).<span class="co">PARAGON STEP 2</span></div>
+      <div class="step"><b>Immediately retard the power to idle.</b><span class="co">PARAGON STEP 3</span></div>
+      <div class="step"><b>Brake</b> as necessary, keep directional control with rudder, aileron for the crosswind.<span class="co">PARAGON STEP 4</span></div>
+      <div class="step"><b>Stop</b> the aircraft as soon as possible.<span class="co">PARAGON STEP 5</span></div>
+    </div>
+    <div class="col w40">
+      <div class="call pf b"><span class="lbl">Paragon completion standards</span>Reject if the powerplant failure occurs <b>prior to becoming airborne</b>, or where the airplane <b>can be safely stopped on the remaining runway</b>. Complete the procedures, checklists and radio calls in a timely manner.</div>
+      <div class="call warn b"><span class="lbl">Paragon note</span>This maneuver may be practiced on <b>dual instructional flights only</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6, Takeoff and Climb Task E: Rejected Takeoff, steps 1–5 and completion standards (p. 117)</div>
+  <aside class="notes"><p>Paragon lists the Rejected Takeoff as an ATP-tagged task, but it is the zone A part of every P100i takeoff briefing. The POH checklist wording for a power loss with runway remaining is “Land and stop straight ahead · Brakes as required.”</p></aside>
+</section>
+
+<!-- 19 ZONES B AND C -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">POH 3.5b · AFH 18-7</span>Zones B and C · S1 · S5 parallel</div>
+  <h2 class="b sm">Nose down first, then land straight ahead under control</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Lower the nose</b> to the glide attitude and <b>maintain safe airspeed</b> (76 KIAS best glide).<span class="co">AFH 18-7 · POH 3.5b · POH 3.3</span></div>
+      <div class="step"><b>Runway remains:</b> land and stop <b>straight ahead</b>, brakes as required.<span class="co">POH 3.5b · ZONE B</span></div>
+      <div class="step"><b>Insufficient runway:</b> maintain safe airspeed, flaps <b>as required</b>, make <b>only shallow turns</b> to avoid obstructions.<span class="co">POH 3.5b · ZONE C</span></div>
+      <div class="step">Touch down <b>as slowly as possible</b>, wings level, attitude and sink rate under control.<span class="co">AFH 18-3, 18-4, 18-7</span></div>
+    </div>
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="8,0;8,0;0,0;0,-10;0,0;4,0" data-caps="VY CLIMB · 76 KIAS|ENGINE QUITS|NOSE DOWN · GLIDE 76 KIAS|SHALLOW TURN AROUND AN OBSTACLE|WINGS LEVEL ON FINAL|FLARE · SLOWEST TOUCHDOWN" data-loop data-hold="1.4"></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.3, §3.5b p. 3-14 · AFH FAA-H-8083-3C pp. 18-3, 18-4, 18-7 · animated attitude indicator by Savary Lesson Plans (pitch and bank are illustrative; learn the real pictures in the airplane)</div>
+  <aside class="notes"><p>POH note: “Proper action following a loss of power, depends on circumstances. If the situation allows, flaps are normally fully extended for touchdown.”</p><p>Trim for the glide (ACS S5 parallel: “trim as required”): POH 3-16 says to trim the aircraft for best gliding angle, 76 KIAS, when power is lost at altitude. Close to the ground, hold the attitude with pressure and trim only if there is time.</p></aside>
+</section>
+
+<!-- 20 ZONE D RESTART -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">POH 3.5b</span>Zone D · enough altitude to attempt a restart · S6 · S10 parallel</div>
+  <h2 class="b sm">With altitude: hold 76 KIAS, run the restart items, then land without power</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Airspeed</b> — maintain <b class="cy">76 KIAS</b>.<span class="co">POH 3.5b</span></div>
+      <div class="step"><b>FUEL selector</b> — switch to tank containing fuel.<span class="co">POH 3.5b</span></div>
+      <div class="step"><b>FUEL PUMP</b> — check ON.<span class="co">POH 3.5b</span></div>
+      <div class="step"><b>MIXTURE</b> — RICH.<span class="co">POH 3.5b</span></div>
+      <div class="step"><b>ALT. AIR</b> — OPEN.<span class="co">POH 3.5b</span></div>
+      <div class="step">If power is not regained, proceed with <b>power-off landing</b>.<span class="co">POH 3.5b → NEXT SLIDE</span></div>
+    </div>
+    <div class="col w40">
+      <div class="call poh b"><span class="lbl">POH 3.5b</span>After fuel exhaustion, power will not be regained after switching tanks until the empty fuel lines are filled: <b>up to ten seconds</b>.</div>
+      <div class="call faa b"><span class="lbl">AFH 9-29</span>Critical items: fuel selector position and quantity in that tank, fuel pressure (electric pump), mixture, magnetos and carburetor heat. “Many actual emergency landings have been made and later found to be the result of the fuel selector valve being positioned to an empty tank.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.5b Engine Power Loss During Takeoff, p. 3-14 · AFH FAA-H-8083-3C p. 9-29</div>
+  <aside class="notes"><p>These five items are the POH “Engine Power Loss During Takeoff” restart list. The longer “Engine Power Loss In Flight” list (adds magnetos off then on one at a time) is for a failure at altitude; Paragon’s emergency approach calls it the Engine Failure In-Flight checklist.</p><p>The P100i is fuel injected (IO-360-B4A, POH Section 1): the AFH’s generic carburetor heat item becomes ALT. AIR on this airplane. Never trade glide speed for checklist items.</p></aside>
+</section>
+
+<!-- 21 SECURE AND COMMUNICATE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">POH 3.5b Power Off Landing · Paragon 5c–h</span>Secure the engine · S8 · S10 parallel</div>
+  <h2 class="b sm">When committed to landing: 66 KIAS, then shut everything off</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Airspeed 66 KIAS</b> · flaps <b>as desired</b>.<span class="co">POH · WHEN COMMITTED TO LANDING</span></div>
+      <div class="step"><b>THROTTLE</b> close · <b>MIXTURE</b> idle cut-off · <b>LEFT/RIGHT MAG</b> switches off.<span class="co">POH</span></div>
+      <div class="step"><b>ALTR</b> switch off · <b>FUEL PUMP</b> off · <b>FUEL selector</b> off.<span class="co">POH</span></div>
+      <div class="step"><b>Seat belts and shoulder harnesses</b> — tighten.<span class="co">POH</span></div>
+      <div class="step">After touchdown: <b>BATTERY MASTER</b> switch off.<span class="co">POH</span></div>
+    </div>
+    <div class="col w40">
+      <div class="call pf b"><span class="lbl">Paragon · if time and altitude permit</span>Declare an emergency on <b>121.5</b> or another appropriate frequency · squawk <b>7700</b> or as directed by ATC · activate the <b>ELT</b> if appropriate · passenger brief: fire fighting, ground egress plan.</div>
+      <div class="call faa b"><span class="lbl">AFH 18-4</span>Switch the engine and fuel off just before touchdown; the battery master stays on until electrical power is no longer needed for vital systems.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.5b Power Off Landing, p. 3-16 · Paragon P100i V1.6 Emergency Approach and Landing steps 5c, 5d, 5g, 5h (p. 131) · AFH FAA-H-8083-3C p. 18-4</div>
+  <aside class="notes"><p>Single-engine parallel of ACS S8 (“Simulate securing the inoperative engine”): in training, touch and call out each item without moving the mixture, mags or fuel selector.</p><p>Right after liftoff there is rarely time for all of it. Priority stays: fly the airplane, land under control; checklist items only as time permits (AFH 2-22 briefing: “If time permits, fuel, ignition, and electrical systems will be switched off”).</p></aside>
+</section>
+
+<!-- 22 SIMULATING SAFELY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon · ACS · AFH 9-29</span>Simulated power loss in a single · K6 parallel · R2</div>
+  <h2 class="b sm">A simulated failure uses the throttle only, and ends as soon as the outcome is known</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon P100i V1.6 note</span>No simulated engine failure by any means other than <b>retarding the throttle</b>. Momentarily advance the throttle to prevent plug fouling and confirm the engine still develops power. Unless the approach is to an airport, abandon the exercise <b>before descending below 500 ft AGL</b>. To an airport: no touch and go; full stop, then taxi back.</div>
+      <div class="call faa b"><span class="lbl">ACS Appendix 2</span>The evaluator will not request a simulated powerplant failure in a single-engine airplane “unless it is possible to safely complete a landing.”</div>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">AFH 9-29 · who has the throttle</span>“Either the instructor or the pilot should have complete control of the throttle. There should be no doubt as to who has control since many near accidents have occurred from such misunderstandings.”</div>
+      <div class="call faa b"><span class="lbl">AFH 9-29</span>Every simulated emergency landing approach is terminated as soon as it can be determined whether or not a safe landing is assured, and never continued to an undue hazard to persons or property on the ground.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Emergency Approach and Landing note (p. 131) · FAA-S-ACS-6C p. 76 · FAA-S-ACS-7B p. 76 · FAA-S-ACS-25 p. 101 · AFH FAA-H-8083-3C p. 9-29</div>
+  <aside class="notes"><p>Paragon V1.6 has no simulated engine-failure-after-liftoff exercise for the P100i. On the ground and at altitude it is practiced through the rejected takeoff, the takeoff briefing and the emergency approach and landing; turnback practice, if taught, is done at a safe altitude (AFH 18-8).</p><p>The ACS K6 element (simulated feathering, zero thrust) is the multiengine version of the same safety idea and is taught in the Seminole deck.</p></aside>
+</section>
+
+<!-- 23 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Official elements · tolerances · risks · skills</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 24 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S9</span>Completion standards</div>
+  <h2 class="b sm">ACS numbers are for the multiengine test; Paragon’s glide standard applies in the P100i</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>°</small></div><div class="k">Heading (ACS S9)</div><div class="s2">multiengine test</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="5">0</span><small>kt</small></div><div class="k">Airspeed (ACS S9)</div><div class="s2">multiengine test</div></div>
+    <div class="stat b"><div class="v" style="color:#3fe08f">±<span class="count" data-to="10">0</span><small>kt</small></div><div class="k">Best glide 76 KIAS</div><div class="s2">Paragon P100i emergency approach</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px">
+    <tr><th>Test</th><th>Task</th><th>Elements</th><th>Tolerance (S9)</th><th>Graded in</th></tr>
+    <tr><td class="k">Private Pilot · ACS-6C</td><td class="mono">PA.IX.F</td><td>K1–K6 · R1–R5 · S1–S10</td><td class="n">±10° · ±5 kt</td><td>AMEL, AMES only</td></tr>
+    <tr><td class="k">Commercial Pilot · ACS-7B</td><td class="mono">CA.IX.F</td><td>K1–K6 · R1–R5 · S1–S10</td><td class="n">±10° · ±5 kt</td><td>AMEL, AMES only</td></tr>
+    <tr><td class="k">Flight Instructor · ACS-25</td><td class="mono">AI.XII.F</td><td>K1–K7 · R1–R5 · S1–S11</td><td class="n">±10° · ±5 kt</td><td>AMEL, AMES only · demonstrate and explain</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C pp. 55–56 · FAA-S-ACS-7B pp. 56–57 · FAA-S-ACS-25 pp. 84–85 · Paragon P100i V1.6 Emergency Approach and Landing completion standard 1 (p. 132)</div>
+  <aside class="notes"><p>The ±10° and ±5 kt in S9 belong to the multiengine task (holding VYSE). In the P100i the closest Paragon standard is the emergency approach: “Establish and maintain the recommended best glide airspeed, +/- 10 knots.”</p><p>Before the failure, the Paragon normal takeoff standard is VY +10/−5 kt (Private) or ±5 kt (Commercial).</p></aside>
+</section>
+
+<!-- 25 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R5 · identify, assess, mitigate in the P100i</div>
+  <h2 class="b sm">All five risks apply in a single: here is how to manage each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Potential engine failure after lift-off.</b><span class="why">Mitigate: takeoff briefing out loud with VR 60 / glide 76 and the landing options ahead; abnormal indications on the roll = reject (slides 16–18).</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Collision hazards.</b><span class="why">Mitigate: make sure the approach and takeoff paths are clear before takeoff (AFH 6-1); after a failure, watch for wires along roads and hit obstacles slowly, at the end of the roll (AFH 18-5).</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Configuring the airplane.</b><span class="why">Mitigate: flaps as required, not so early that the plan falls short (AFH 18-4); control has priority over configuration and checklists.</span></span></div>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Low altitude maneuvering, including stall, spin, or controlled flight into terrain (CFIT).</b><span class="why">Mitigate: nose down at once, hold 76 KIAS, shallow turns only, no untrained turnback; no steep bank near the ground (AFH 18-4, 18-7).</span></span></div>
+  <div class="el b"><span class="c cr">R5</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Mitigate: accept the emergency, fly first, checklist as time permits, decide once (AFH 18-1, 18-4).</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS PA.IX.F / CA.IX.F / AI.XII.F R1–R5 (exact text) · AFH FAA-H-8083-3C pp. 6-1, 18-1, 18-4, 18-5, 18-7 · POH VB-2960 §3.5b</div>
+  <aside class="notes"><p>AFH 18-4: as a general rule, the pilot should not change his or her mind more than once; a well-executed crash landing in poor terrain can be less hazardous than an uncontrolled touchdown on an established field.</p></aside>
+</section>
+
+<!-- 26 SKILLS 1 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S5 · official text and P100i parallel</div>
+  <h2 class="b sm">Skills the examiner will watch on a multiengine test (1 of 2)</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Promptly recognize an engine failure, maintain control, and use appropriate emergency procedures.</b><span class="why">Applies in the P100i: nose down to 76 KIAS, POH 3.5b (slides 18–21).</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Establish VYSE; if obstructions are present, establish best single-engine angle of climb speed (VXSE) or VMC +5 knots, whichever is greater, until obstructions are cleared. Then transition to VYSE.</b><span class="why">Multiengine only. P100i: no climb after a failure; best glide 76 KIAS.</span></span></div>
+  <div class="el b"><span class="c cs">S3</span><span class="x"><b>Reduce drag by retracting landing gear and flaps in accordance with the manufacturer’s guidance.</b><span class="why">Multiengine. P100i: fixed gear; flaps as required (slide 14).</span></span></div>
+  <div class="el b"><span class="c cs">S4</span><span class="x"><b>Simulate feathering the propeller on the inoperative engine (evaluator should then establish zero thrust on the inoperative engine).</b><span class="why">Multiengine only (Seminole deck).</span></span></div>
+  <div class="el b"><span class="c cs">S5</span><span class="x"><b>Use flight controls in the proper combination as recommended by the manufacturer, or as required to maintain best performance, and trim as required.</b><span class="why">P100i parallel: coordinated glide at 76 KIAS, trim as time permits (slide 19).</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 55 · FAA-S-ACS-7B p. 56 · FAA-S-ACS-25 pp. 84–85 (exact element text)</div>
+</section>
+
+<!-- 27 SKILLS 2 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S6–S10 · CFI S11</div>
+  <h2 class="b sm">Skills the examiner will watch on a multiengine test (2 of 2)</h2>
+  <div class="el b"><span class="c cs">S6</span><span class="x"><b>Monitor the operating engine and aircraft systems and make adjustments as necessary.</b><span class="why">Multiengine. P100i parallel: restart items if altitude allows (slide 20).</span></span></div>
+  <div class="el b"><span class="c cs">S7</span><span class="x"><b>Recognize the airplane’s performance capabilities. If a climb is not possible at VYSE, maintain VYSE and return to the departure airport for landing, or initiate an approach to the most suitable landing area available.</b><span class="why">Multiengine. P100i: no climb is possible; glide to the most suitable area ahead (slides 10–13).</span></span></div>
+  <div class="el b"><span class="c cs">S8</span><span class="x"><b>Simulate securing the inoperative engine.</b><span class="why">P100i parallel: call out the POH power-off landing items (slide 21).</span></span></div>
+  <div class="el b"><span class="c cs">S9</span><span class="x"><b>Maintain heading ±10° and airspeed ±5 knots.</b><span class="why">Multiengine tolerance; Paragon P100i glide standard is 76 KIAS ±10 kt (slide 24).</span></span></div>
+  <div class="el b"><span class="c cs">S10</span><span class="x"><b>Complete the appropriate checklist(s).</b><span class="why">P100i: POH 3.5b Engine Power Loss During Takeoff, then Power Off Landing.</span></span></div>
+  <div class="el b"><span class="c cs">S11</span><span class="x"><b>Analyze and correct common errors related to this Task.</b><span class="why">CFI only, with K7. No FAA handbook has a common-errors list for this task; the instructor covers it verbally. The CFI “demonstrates and simultaneously explains how to” do every skill.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 56 · FAA-S-ACS-7B pp. 56–57 · FAA-S-ACS-25 p. 85 (exact element text)</div>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

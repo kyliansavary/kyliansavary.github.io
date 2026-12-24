@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Night Operations</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>/* VOICE  occasion: CFI Task M, Night Operations: a night arrival, serious and cinematic
+   IDEA   the airfield itself: every slide carries a location sign, signs and paint are the type system
+   PICTURE each slide is drawn as pavement, paint and lights, often live and interactive
+   COLOUR asphalt night #0b0d10, FAA marking yellow #ffc629, mandatory red #c8102e, taxi blue, centerline green
+   TYPE   Overpass (Highway Gothic lineage, like airfield signs) + Overpass Mono for ATC speech
+   LAYOUT fixed 1920x1080 stage scaled to the window; text column left, drawing right or full bleed */
+:root{color-scheme:dark;--bg:#07080a;--asph:#0c0e11;--asph2:#15181c;--lane:#1d2126;--ink:#ece8df;--dim:#8f949c;--paint:#ffc629;--red:#c8102e;--white:#f6f3ec;--blue:#3d7dff;--green:#2fe27f;--amber:#ffb200;--sky:#0f1a2b}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:Overpass,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+#vp{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 120%,#13161b 0,#060708 70%)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--asph)}
+#stage::before{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
+#amb{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.55}
+.s{position:absolute;inset:0;z-index:1;padding:96px 110px 120px;display:flex;flex-direction:column;will-change:transform,opacity}
+.s>*{position:relative}
+.t{font-weight:800;font-size:76px;line-height:1.02;letter-spacing:-.02em;margin:26px 0 30px;text-wrap:balance;max-width:1400px}
+.t.sm{font-size:62px}
+.lead{font-size:34px;line-height:1.35;color:#d9d5cc;max-width:1100px;margin:0}
+.dim{color:var(--dim)}
+.y{color:var(--paint)}.r{color:#ff4b5f}.g{color:var(--green)}.b{color:#78a6ff}.w{color:#fff}.a{color:var(--amber)}
+.row{display:flex;gap:56px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:22px;min-height:0}
+.grow{flex:1}
+.pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:22px}
+.pts li{font-size:31px;line-height:1.32;padding-left:52px;position:relative;color:#e4e0d7}
+.pts li::before{content:"";position:absolute;left:0;top:.62em;width:30px;height:6px;border-radius:3px;background:var(--paint);box-shadow:0 0 12px #ffc62955}
+.pts.sm li{font-size:27px}
+.pts b{color:#fff;font-weight:700}
+.fig{position:relative;flex:1;min-height:0}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.src{position:absolute;left:110px;bottom:46px;font-size:21px;color:#7f848c;z-index:3;max-width:1400px}
+.pg{position:absolute;right:66px;bottom:36px;z-index:3}
+.kick{display:flex;align-items:center;gap:22px}
+.kick .tx{font-size:23px;color:#a7abb2;letter-spacing:.02em}
+.mono{font-family:"Overpass Mono",ui-monospace,monospace}
+/* airport signs */
+.sg{display:inline-flex;align-items:center;justify-content:center;gap:.28em;font-weight:800;line-height:1;padding:.18em .42em .1em;border-radius:.07em;white-space:nowrap;vertical-align:middle;letter-spacing:.01em;box-shadow:0 .08em .18em #000c}
+.sg.m{background:var(--red);color:#fff;text-shadow:0 0 .04em #000,0 0 .04em #000,0 0 .04em #000;outline:.06em solid #000}
+.sg.l{background:#0a0a0a;color:#ffcc00;outline:.06em solid #0a0a0a;box-shadow:inset 0 0 0 .07em #ffcc00,0 .08em .18em #000c}
+.sg.d{background:#ffcc00;color:#0a0a0a;outline:.06em solid #0a0a0a}
+.sg.r{background:#0a0a0a;color:#fff;outline:.06em solid #333}
+.sg svg{width:.9em;height:.9em}
+.sgset{display:inline-flex;gap:0}
+.sgset .sg{border-radius:0;box-shadow:none}
+.sgset{box-shadow:0 .1em .25em #000c;outline:.06em solid #000}
+.sgset .div{width:.08em;background:#0a0a0a;align-self:stretch}
+/* cards */
+.card{background:#12151a;border:1px solid #262b33;border-radius:18px;padding:26px 30px}
+.card h3{margin:0 0 10px;font-size:30px;font-weight:800}
+.card p{margin:0;font-size:25px;line-height:1.35;color:#c9c5bc}
+.tag{display:inline-block;font-size:20px;font-weight:700;padding:5px 12px;border-radius:6px;background:#1f242b;color:#c6cad1}
+/* controls */
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{min-height:56px;padding:10px 24px;border-radius:12px;border:2px solid #3a414b;background:#171b21;font-size:25px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{border-color:#6b7480;background:#1e232b}
+.btn:active{transform:translateY(2px)}
+.btn.on{background:var(--paint);color:#111;border-color:var(--paint)}
+.btn:focus-visible,.nv:focus-visible,input:focus-visible{outline:3px solid #78a6ff;outline-offset:3px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:56px;background:transparent;cursor:pointer;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#2a3038,#3a424d)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-14px;border-radius:50%;background:var(--paint);border:4px solid #111;box-shadow:0 0 18px #ffc62988}
+input[type=range]::-moz-range-track{height:10px;border-radius:5px;background:#333a44}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--paint);border:4px solid #111}
+.read{font-size:30px;font-weight:700}
+/* ui chrome */
+#bar{position:fixed;left:0;right:0;bottom:0;height:5px;z-index:20;background:#ffffff0d}
+#barf{height:100%;width:0;background:linear-gradient(90deg,#1f9b57,var(--green));box-shadow:0 0 10px var(--green);transition:width .5s}
+#nav{position:fixed;right:14px;bottom:14px;z-index:21;display:flex;gap:8px;opacity:.25;transition:opacity .3s}
+#nav:hover,#nav:focus-within{opacity:1}
+.nv{width:46px;height:46px;border-radius:10px;border:1px solid #444b55;background:#111418dd;font-size:20px;cursor:pointer;display:grid;place-items:center}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42%;overflow:auto;z-index:19;background:#0b0d10f2;border-top:2px solid var(--paint);padding:22px max(4vw,18px) 34px;font-size:17px;line-height:1.6;color:#d8d4cb;transform:translateY(105%);transition:transform .35s}
+#notes.on{transform:none}
+#notes h4{margin:0 0 8px;font-size:15px;color:var(--paint);font-weight:700}
+#notes p{margin:0 0 10px;max-width:110ch}
+#ov{position:fixed;inset:0;z-index:30;background:#070809f5;overflow:auto;padding:40px max(4vw,16px);display:none}
+#ov.on{display:block}
+#ov h2{margin:0 0 20px;font-size:26px}
+#ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+#ovg button{text-align:left;min-height:96px;padding:14px 16px;border-radius:12px;border:1px solid #2a3038;background:#111419;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+#ovg button:hover,#ovg button.cur{border-color:var(--paint)}
+#ovg .n{font-size:13px;color:#8f949c}
+#ovg .h{font-size:16px;font-weight:700;line-height:1.25}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:25;background:#111418ee;border:1px solid #333a44;border-radius:12px;padding:12px 18px;font-size:15px;color:#cfd3d9;transition:opacity .6s;pointer-events:none;max-width:92vw;text-align:center}
+#fx{position:absolute;inset:0;z-index:10;pointer-events:none}
+.hl{position:absolute;top:0;bottom:0;width:150px;display:flex;gap:14px}
+.hl i{display:block;width:14px;height:100%;background:var(--paint);box-shadow:0 0 30px #ffc629}
+.hl i.d{background:repeating-linear-gradient(180deg,var(--paint) 0 56px,transparent 56px 96px);box-shadow:none}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.2}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.75s}.d6{animation-delay:.9s}.d7{animation-delay:1.05s}.d8{animation-delay:1.2s}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.flap{display:flex;flex-direction:column;gap:14px}
+.fr{display:flex;gap:8px}
+.fr b{width:80px;height:114px;display:grid;place-items:center;background:linear-gradient(#262a31 50%,#1e2227 50%);border:1px solid #343a43;border-radius:8px;font-weight:900;font-size:80px;color:#f3efe6;box-shadow:inset 0 -2px 0 #000,0 6px 14px #0008;position:relative;line-height:1;padding-top:10px}
+.fr b::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:#050607}
+.fr b[data-c=" "]{background:none;box-shadow:none}
+.fr b[data-c=" "]::after{display:none}
+.fr.y b{color:var(--paint)}
+.fr b.fl{animation:flp .07s linear}
+@keyframes flp{from{transform:scaleY(.55)}to{transform:none}}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="ga"><path d="M0-28c3 0 4.5 3 4.5 9V14L3 26h-6l-1.5-12V-19c0-6 1.5-9 4.5-9z"/><path d="M-34-7h68l-1 7h-66z"/><path d="M-12 20h24v5h-24z"/><path d="M-8-29.5h16" stroke="#cfd3d9" stroke-width="1.6"/><path d="M-3-17h6v5h-6z" fill="#000" opacity=".35"/></g>
+<g id="jet"><path d="M0-42c3 0 4 4 4 10V30l-2 10h-4l-2-10V-32c0-6 1-10 4-10z"/><path d="M-3-4L-40 12v5L-3 8zM3-4L40 12v5L3 8z"/><path d="M-2 30l-13 8v3l13-3zM2 30l13 8v3l-13-3z"/><path d="M-24 6h5v9h-5zM19 6h5v9h-5zM-14 2h4v8h-4zM10 2h4v8h-4z" opacity=".75"/><path d="M-2-36h4v4h-4z" fill="#000" opacity=".4"/></g>
+</defs></svg>
+<div id="vp"><div id="stage"><canvas id="amb"></canvas><div id="fx"></div></div></div>
+<div id="bar"><div id="barf"></div></div>
+<div id="nav"><button class="nv" id="bo" title="Overview (O)" aria-label="Overview">▦</button><button class="nv" id="bn" title="Speaker notes (N)" aria-label="Speaker notes">✎</button><button class="nv" id="bf" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button><button class="nv" id="prev" aria-label="Previous slide">‹</button><button class="nv" id="next" aria-label="Next slide">›</button></div>
+<div id="notes"></div>
+<div id="ov"><h2>All slides</h2><div id="ovg"></div></div>
+<div id="toast">→ next · ← back · N speaker notes · O overview · F fullscreen</div>
+<script src="../../assets/js/55ba31d865e5d2cc9219.js"></script>
+<script src="../../assets/js/1a659edfff6f3876d00a.js"></script>
+<a href='/' id='lib-back' style='position:fixed;left:10px;top:10px;z-index:2147483647;font:600 14px/1 system-ui,sans-serif;color:#fff;background:rgba(10,14,22,.72);padding:10px 14px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.25)'>&larr; All lessons</a>
+</body></html>

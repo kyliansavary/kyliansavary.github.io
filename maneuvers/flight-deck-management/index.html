@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Flight Deck Management · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Flight Deck Management","codes":["PA.II.B","CA.II.B","AI.V.B"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"PA.II.B":["K1","K2","K3","K4","R1","R2","R3","S1","S2","S3","S4"],
+"CA.II.B":["K1","K2","K3","K4","R1","R2","R3","S1","S2","S3","S4"],
+"AI.V.B":["K1","K2","K3","K4","R1","R2","R3","S1","S2","S3","S4"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Preflight procedures</span>Private · Commercial · CFI</div>
+  <h1 class="b" style="margin-top:26px">Flight Deck<br>Management</h1>
+  <div class="sub b">Secure it · brief it · check it · program it · manage it</div>
+  <div class="codes b"><span><b>PA.II.B</b> Private ACS-6C</span><span><b>CA.II.B</b> Commercial ACS-7B</span><span><b>AI.V.B</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:110px;top:110px;width:880px;height:500px">
+    <svg class="dw" viewBox="0 0 1000 570">
+      <line x1="20" y1="470" x2="980" y2="470" stroke="#2a4a33" stroke-width="3"/>
+      <path class="ghost" d="M40 470H250C330 470 380 170 470 140H700C790 140 860 470 930 470H980"/>
+      <path id="hero" class="path draw" data-dur="3" d="M40 470H250C330 470 380 170 470 140H700C790 140 860 470 930 470H980"/>
+      <g class="b" data-d=".8"><circle class="pt" cx="90" cy="470" r="10"/><text class="lbl" x="40" y="515">SECURE · BRIEF</text></g>
+      <g class="b" data-d="1.2"><circle class="pt" cx="210" cy="470" r="10"/><text class="lbl" x="150" y="555">CHECKLISTS</text></g>
+      <g class="b" data-d="1.6"><rect x="300" y="140" width="180" height="330" fill="rgba(255,79,216,.08)"/><text class="lbl" x="310" y="115" style="fill:#ff4fd8">STERILE</text></g>
+      <g class="b" data-d="2"><circle class="pt" cx="585" cy="140" r="10"/><text class="lbl" x="500" y="95">PROGRAM · MONITOR</text></g>
+      <g class="b" data-d="2.4"><rect x="720" y="140" width="200" height="330" fill="rgba(255,79,216,.08)"/><text class="lbl" x="735" y="115" style="fill:#ff4fd8">STERILE</text></g>
+      <use href="#ac-side" class="fly acft" data-path="#hero" data-dur="9" data-scale="1.7" data-side data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers Flight Deck Management for three tests: Private (PA.II.B), Commercial (CA.II.B) and Flight Instructor (AI.V.B). The element list is identical in all three; the CFI must also explain and teach each one.</p><p>Airplane: Piper Pilot 100i (PA-28-181, Garmin G3X Touch, GFC 500 autopilot). Procedures come from the Paragon Standards Manual P100i V1.6 and the POH VB-2960; FAA knowledge comes from the AFH, PHAK, IFH and AIM.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from why it matters to what the examiner looks for</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="560">objective · workload</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="390" y="90">2 · Knowledge</text><text class="lbl" x="390" y="60">briefing · checklists · nav data · securing</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="790" y="490">3 · P100i flow</text><text class="lbl" x="790" y="520">Paragon Task C · POH · GFC 500</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1140" y="70">4 · Risk &amp; ADM</text><text class="lbl" x="1140" y="40">devices · INOP gear · passengers · SRM</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1400" y="380">5 · Standards</text><text class="lbl" x="1400" y="410">every ACS element</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS</span>Objective</div>
+  <h2 class="b sm">Organize the airplane and the people in it, then manage them with ADM</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PA.II.B · CA.II.B objective</span>“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with flight deck management practices.”</div>
+      <div class="call faa b"><span class="lbl">AI.V.B objective (CFI)</span>“To determine the applicant understands flight deck management, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.”</div>
+      <div class="call pf b"><span class="lbl">Paragon Task C</span>“To exhibit satisfactory knowledge, risk management, and skills associated with safe flight deck management practices.”</div>
+    </div>
+    <div class="col w40">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="4">0</span></div><div class="k">Knowledge</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="3">0</span></div><div class="k">Risk</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="4">0</span></div><div class="k">Skills</div></div>
+      </div>
+      <div class="call warn b"><span class="lbl">ACS Appendix 2 · why this task follows you all checkride</span>If an applicant fails to use ADM, including SRM/CRM, in any Task, the evaluator notes that Task as failed and also lists the <b>ADM Skill element from the Flight Deck Management Task</b> on the Notice of Disapproval.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 11 &amp; Appendix 2 p. 76 · FAA-S-ACS-7B p. 11 · FAA-S-ACS-25 p. 27 · Paragon P100i V1.6 Task C p. 99</div>
+  <aside class="notes"><p>The ADM skill element is S4: “Appropriately manage risks by utilizing ADM, including SRM/CRM.” Point out to the student that this one element is graded on every task of the checkride, not only on the ramp.</p><p>Task references in the ACS: 14 CFR part 91; AC 120-71; FAA-H-8083-2, -3, -25 (CFI adds -9 and -23); POH/AFM.</p></aside>
+</section>
+
+<!-- 4 WHY: WORKLOAD -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">PHAK 2-24 / 2-25</span>Why it matters</div>
+  <h2 class="b sm">Do the work while the workload is low, so there is margin when it peaks</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/phak-2-20.webp" alt="FAA illustration: task load over time from preflight through takeoff, cruise, and approach and landing; task requirements rise above pilot capabilities near the end and the margin of safety disappears"></div>
+      <figcaption><b>Figure 2-20.</b> The pilot has a certain capacity of doing work and handling tasks … there is a point where the tasking exceeds the pilot’s capability. PHAK p. 2-25</figcaption></figure>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK · workload management</span>“Effective workload management ensures essential operations are accomplished by planning, prioritizing, and sequencing tasks to avoid work overload.”</div>
+      <ul class="b">
+        <li class="b">Prepare for high workload <b>during times of low workload</b>: charts reviewed, frequencies set early.</li>
+        <li class="b">“Checklists should be performed <b>well in advance</b> so there is time to focus on traffic and ATC instructions.”</li>
+        <li class="b">Task saturation: the pilot works harder but <b>accomplishes less</b>. Stop, think, slow down, prioritize.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 2-24, 2-25, Figure 2-20</div>
+  <aside class="notes"><p>Everything in this task is front-loaded: the cabin is organized, passengers briefed, avionics programmed and checked before the airplane moves. That is what keeps the margin of safety open during takeoff and approach, where Figure 2-20 shows the task load peaking.</p></aside>
+</section>
+
+<!-- 5 SECTION KNOWLEDGE -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K1 · K2 · K3 · K4</div>
+  <h2 class="b" style="font-size:100px">Brief the people,<br>check the airplane, trust the data</h2>
+</section>
+
+<!-- 6 SAFETY BRIEF -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · S2</span>Passenger briefing</div>
+  <h2 class="b">Brief every passenger with SAFETY</h2>
+  <div class="row">
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 600 680">
+        <g font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="92">
+          <text class="b" data-d=".2" x="40" y="100" fill="#2ad8f0">S</text>
+          <text class="b" data-d=".5" x="40" y="210" fill="#2ad8f0">A</text>
+          <text class="b" data-d=".8" x="40" y="320" fill="#2ad8f0">F</text>
+          <text class="b" data-d="1.1" x="40" y="430" fill="#2ad8f0">E</text>
+          <text class="b" data-d="1.4" x="40" y="540" fill="#2ad8f0">T</text>
+          <text class="b" data-d="1.7" x="40" y="650" fill="#3fe08f">Y</text>
+        </g>
+        <path class="draw" data-d=".3" d="M120 70H560" stroke="#1c2a44" stroke-width="2" fill="none"/>
+        <text class="lbl-lg b" data-d=".3" x="130" y="64">Seat belts · harness · seat</text>
+        <text class="lbl-lg b" data-d=".6" x="130" y="174">Air vents · environment</text>
+        <text class="lbl-lg b" data-d=".9" x="130" y="284">Fire extinguisher</text>
+        <text class="lbl-lg b" data-d="1.2" x="130" y="394">Exit doors · evacuation</text>
+        <text class="lbl-lg b" data-d="1.5" x="130" y="504">Traffic · Talking</text>
+        <text class="lbl-lg b" data-d="1.8" x="130" y="614">Your questions?</text>
+        <g class="lbl" style="fill:#7f8ba3"><text x="130" y="100">fastened for taxi, takeoff, landing</text><text x="130" y="210">action if anyone feels unwell</text><text x="130" y="320">location and operation</text><text x="130" y="430">how to open · survival kit</text><text x="130" y="540">spot and point · sterile periods</text><text x="130" y="650">speak up!</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b" style="font-size:23px">
+        <tr><th>Letter</th><th>PHAK SAFETY list</th></tr>
+        <tr><td class="k">S</td><td>Seat belts fastened for taxi, takeoff, landing · shoulder harness for takeoff, landing · seat position adjusted and locked</td></tr>
+        <tr><td class="k">A</td><td>Air vents (location, operation) · all environmental controls · action in case of passenger discomfort</td></tr>
+        <tr><td class="k">F</td><td>Fire extinguisher (location and operation)</td></tr>
+        <tr><td class="k">E</td><td>Exit doors (secure, open) · emergency evacuation plan · emergency/survival kit</td></tr>
+        <tr><td class="k">T</td><td>Traffic (scanning, spotting, notifying pilot) · Talking (“sterile flight deck” expectations)</td></tr>
+        <tr><td class="k">Y</td><td>Your questions? (Speak up!)</td></tr>
+      </table>
+      <div class="call faa b" style="font-size:24px;padding:14px 22px"><span class="lbl">PHAK · in addition to SAFETY, discuss</span>Whether smoking is permitted, route, altitudes, time en route, destination, weather en route and at the destination, the controls and what they do, the airplane's general capabilities and limitations.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C p. 2-25 (SAFETY list and additional items) · ACS PA.II.B.K1, S2</div>
+  <aside class="notes"><p>Teach it as a script the student can say from memory in about a minute, pointing at each item. In the P100i “A” means the fresh air vents; “E” is the single cabin door and its latches.</p></aside>
+</section>
+
+<!-- 7 RESTRAINTS P100i -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1</span>Safety restraint systems in the P100i</div>
+  <h2 class="b sm">Three seats, three-point restraints, and the POH checks them five times</h2>
+  <div class="row">
+    <div class="draw-box w40" style="max-height:690px">
+      <svg class="dw" viewBox="0 0 560 680">
+        <path d="M280 20C350 20 400 80 410 170V600C410 640 380 660 340 660H220C180 660 150 640 150 600V170C160 80 210 20 280 20z" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <g fill="#16233b" stroke="#2a3a58" stroke-width="3">
+          <rect x="175" y="230" width="90" height="110" rx="14"/><rect x="295" y="230" width="90" height="110" rx="14"/><rect x="235" y="440" width="90" height="110" rx="14"/></g>
+        <g fill="none" stroke-width="7" stroke-linecap="round">
+          <path class="draw" data-d=".4" d="M180 318H260" stroke="#2ad8f0"/><path class="draw" data-d=".7" d="M188 240L252 316" stroke="#3fe08f"/>
+          <path class="draw" data-d="1" d="M300 318H380" stroke="#2ad8f0"/><path class="draw" data-d="1.3" d="M372 240L308 316" stroke="#3fe08f"/>
+          <path class="draw" data-d="1.6" d="M240 528H320" stroke="#2ad8f0"/><path class="draw" data-d="1.9" d="M248 450L312 526" stroke="#3fe08f"/></g>
+        <text class="lbl b" data-d=".4" x="60" y="290">PILOT</text><text class="lbl b" data-d=".7" x="420" y="290">FRONT</text><text class="lbl b" data-d="1.6" x="350" y="590">AFT CENTER SEAT</text>
+        <g class="b" data-d="2.2"><line x1="40" y1="640" x2="80" y2="640" stroke="#2ad8f0" stroke-width="7"/><text class="lbl" x="90" y="648" style="fill:#2ad8f0">lap belt</text>
+          <line x1="40" y1="676" x2="80" y2="676" stroke="#3fe08f" stroke-width="7"/><text class="lbl" x="90" y="684" style="fill:#3fe08f">inertia-reel harness</text></g>
+        <text class="lbl" x="250" y="60" style="fill:#7f8ba3">NOSE</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b" style="font-size:21px;padding:12px 20px"><span class="lbl">POH 7.29 · cabin features</span>“…equipped with two front seats and a third seat located in the center of the aft cabin.” “Each seat is equipped with a three point restraint system consisting of an adjustable lap belt with an adjustable inertial reel-type shoulder harness. A check of the inertia reel mechanism can be made by <b>pulling sharply</b> on the shoulder strap and checking that the reel will lock in place under sudden stress.”</div>
+      <table class="t b" style="font-size:19px">
+        <tr><th>POH checklist</th><th>Restraint / seat items</th></tr>
+        <tr><td class="k">Before Starting Engine</td><td>Seats … ADJUSTED and LOCKED IN POSITION · Seat Belts and Harness … FASTEN/ADJUST, CHECK INERTIA REEL</td></tr>
+        <tr><td class="k">Before Taxiing</td><td>Passenger Briefing … COMPLETE</td></tr>
+        <tr><td class="k">Before Takeoff</td><td>Seat Backs … ERECT · Belts/Harness … FASTENED/CHECK · Empty Seats … SEAT BELTS SECURELY FASTENED</td></tr>
+        <tr><td class="k">Approach and Landing</td><td>Seat Backs … ERECT · Seat Belts, Harnesses … FASTEN/ADJUSTED</td></tr>
+        <tr><td class="k">Power Off Landing</td><td>Seat belts and shoulder harnesses … TIGHTEN</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §7.29 (p. 7-45), §4.5c (p. 4-9), §4.5e (p. 4-13), §4.5h (p. 4-16), §4.5m (p. 4-20), §3.5b (p. 3-16) · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>POH caution: ensure all occupied seat backrests are full upright for all taxi, takeoff and landing operations. An empty seat's belt is fastened so it cannot flail or jam a control.</p><p>The ACS asks for the “operation and required use of safety restraint systems”: show the passenger how the buckle releases, and tell them when they must be fastened (PHAK: belts for taxi, takeoff and landing; harness for takeoff and landing).</p></aside>
+</section>
+
+<!-- 8 ACS BRIEFING EXTRAS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">S2</span>What the ACS adds to SAFETY</div>
+  <h2 class="b sm">The ACS briefing names eight items: the PIC, belts, harnesses, doors, conduct, sterile aircraft, propeller, emergencies</h2>
+  <div class="grid g4">
+    <div class="card b"><h3 class="cy">PIC</h3><p>Say who the pilot in command is. PHAK: with several pilots aboard and no designated PIC, decision styles may conflict.</p></div>
+    <div class="card b"><h3 class="cy">Safety belts · harnesses</h3><p>How to fasten, adjust, and release; when they must be worn. Check the inertia reel.</p></div>
+    <div class="card b"><h3 class="cy">Doors</h3><p>How to latch and how to open. In flight (POH Open Door): Airspeed … REDUCE to less than 87 KIAS · Cabin vents … CLOSE · If Both Latches Open … CLOSE Side Then Top Latch.</p></div>
+    <div class="card b"><h3 class="cy">Passenger conduct</h3><p>On the ramp, move only as directed or with an escort. In flight, respect sterile periods; know the controls and what they do.</p></div>
+    <div class="card b"><h3 class="am">Sterile aircraft</h3><p>When the pilot needs silence, and how a passenger still reports traffic or a problem.</p></div>
+    <div class="card b"><h3 class="rd">Propeller blade avoidance</h3><p>The propeller is nearly invisible: never walk or reach into its arc to reach the cabin.</p></div>
+    <div class="card b"><h3 class="rd">Emergency procedures</h3><p>Fire extinguisher, evacuation, survival kit, and what you will ask them to do.</p></div>
+    <div class="card b"><h3 class="gr">Paragon standard</h3><p>Completion: the pilot “conduced [sic] a pre-takeoff briefing and passenger briefing.”</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>ACS PA.II.B.S2 · PHAK pp. 2-15, 2-25 · AFH pp. 2-14, 2-17 · POH VB-2960 §3.5i (p. 3-50) · Paragon P100i V1.6 Task C completion standards p. 99</div>
+  <aside class="notes"><p>S2 text: “Conduct an appropriate passenger briefing, including identifying the pilot-in-command (PIC), use of safety belts, shoulder harnesses, doors, passenger conduct, sterile aircraft, propeller blade avoidance, and emergency procedures.” SAFETY covers most of it; add “I am the pilot in command,” conduct, and the propeller.</p></aside>
+</section>
+
+<!-- 9 RAMP & PROPELLER -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag rd">S2 · propeller</span>On the ramp</div>
+  <h2 class="b">Walk passengers to the right wing from behind, never past the nose</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 640">
+        <defs><g id="pax"><circle r="16" fill="#ffb21f"/><circle r="26" fill="none" stroke="#ffb21f" stroke-width="3" opacity=".5"/></g></defs>
+        <rect x="0" y="0" width="900" height="640" fill="#0b1424" rx="16"/>
+        <g transform="translate(430 330)"><use href="#ac-top" class="acft" transform="scale(7.4)"/></g>
+        <circle class="b" data-d=".3" cx="430" cy="105" r="120" fill="rgba(255,77,94,.16)" stroke="#ff4d5e" stroke-width="4" stroke-dasharray="14 10"/>
+        <text class="lbl-lg b" data-d=".5" x="580" y="70" style="fill:#ff4d5e">PROPELLER ARC</text>
+        <text class="lbl b" data-d=".6" x="580" y="102" style="fill:#ff4d5e">no one in front</text>
+        <path id="walk" class="draw" data-d="1" data-dur="1.6" d="M880 600C780 600 650 560 600 480S560 400 540 382" stroke="#ffb21f" stroke-width="4" stroke-dasharray="12 10" fill="none" data-keepdash/>
+        <use href="#pax" class="fly" data-path="#walk" data-dur="4" data-d="1.4" data-rot="0" data-loop/>
+        <text class="lbl b" data-d="1.4" x="400" y="625" style="fill:#ffb21f">from behind the wing</text>
+        <rect class="b" data-d="1.8" x="462" y="350" width="100" height="24" fill="none" stroke="#3fe08f" stroke-width="4"/>
+        <text class="lbl b" data-d="2" x="600" y="420" style="fill:#3fe08f">right flap = step</text>
+        <text class="lbl b" data-d="2" x="600" y="448" style="fill:#3fe08f">full UP only</text>
+        <text class="lbl b" data-d="2.4" x="30" y="50">“CLEAR!”</text><text class="lbl b" data-d="2.4" x="30" y="80">wait for a response</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b" style="font-size:22px;padding:12px 20px"><span class="lbl">AFH 2-14 · passengers on the ramp</span>Passengers may have little experience with an open ramp. Caution them to move on the surface only as directed; if not under the pilot's direct supervision, they should have an escort.</div>
+      <div class="call warn b" style="font-size:22px;padding:12px 20px"><span class="lbl">AFH 2-16 / 2-17 · the propeller</span>Before start, clear the area of persons and equipment, call “CLEAR” and wait for a response. The propeller is nearly invisible: people have been killed walking or reaching into the arc to reach the cabin.</div>
+      <div class="call poh b" style="font-size:21px;padding:12px 20px"><span class="lbl">POH 7.11 · 10.3(c) · 4.5c</span>“The flap will only support a step load in the <b>full up position</b>.” “The flaps must be placed in the “UP” position before they will lock and support weight on the step.” Before Starting Engine: <b>Flaps … RETRACT</b></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 2-14, 2-16, 2-17 · POH VB-2960 §7.11 (p. 7-5), §10.3(c), §4.5c (p. 4-9) · ramp drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>Make the propeller part of the briefing even with the engine off: a passenger who learns to avoid the arc on a cold airplane will avoid it on a hot one. Point to the path in the drawing: around the trailing edge of the right wing, step on the flap only when it is fully up.</p></aside>
+</section>
+
+<!-- 10 STERILE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag mg">S2 · R3</span>Sterile flight deck</div>
+  <h2 class="b">Silence at the two busiest times: departure and arrival</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 560">
+        <line x1="20" y1="470" x2="940" y2="470" stroke="#2a4a33" stroke-width="3"/>
+        <rect class="b" data-d=".2" x="170" y="120" width="230" height="350" fill="rgba(255,79,216,.12)"/>
+        <rect class="b" data-d=".4" x="640" y="120" width="240" height="350" fill="rgba(255,79,216,.12)"/>
+        <path id="ster" class="path draw" data-dur="2.4" d="M40 470H170C250 470 330 170 400 170H640C720 170 800 470 880 470H930"/>
+        <text class="lbl-lg b" data-d=".8" x="180" y="80" style="fill:#ff4fd8">STERILE</text>
+        <text class="lbl b" data-d=".9" x="180" y="108">departure →</text><text class="lbl b" data-d=".9" x="180" y="136">1st intermediate alt</text>
+        <text class="lbl-lg b" data-d="1.1" x="650" y="80" style="fill:#ff4fd8">STERILE</text>
+        <text class="lbl b" data-d="1.2" x="650" y="108">1st vector or</text><text class="lbl b" data-d="1.2" x="650" y="136">descent for approach</text>
+        <text class="lbl-lg b" data-d="1.4" x="430" y="250" style="fill:#3fe08f">LOW WORKLOAD</text>
+        <text class="lbl b" data-d="1.5" x="420" y="285">inform passengers</text>
+        <text class="lbl b" data-d="1.6" x="420" y="315">answer questions</text>
+        <use href="#ac-side" class="fly acft" data-path="#ster" data-dur="8" data-d="2.4" data-scale="1.6" data-side data-loop data-ease="none"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK · managing risks</span>“Use a sterile flight deck (one that is completely silent with no pilot communication with passengers or by passengers) from the time of departure to the first intermediate altitude and clearance from the local airspace.”</div>
+      <div class="call faa b"><span class="lbl">PHAK</span>“Use a sterile flight deck during arrival from the first radar vector for approach or descent for the approach.”</div>
+      <div class="call tip b"><span class="lbl">Brief the exception</span>The T in SAFETY: passengers still point out <b>traffic</b>. A sterile period stops chatter, not safety reports.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C p. 2-25 · profile drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Agree on a signal: for example the pilot raises a hand or says “sterile” before takeoff, and “you can talk now” after leaving the local airspace. The PHAK adds: keep passengers informed when workload is low, and consider using the right-seat passenger for simple tasks such as holding the chart.</p></aside>
+</section>
+
+<!-- 11 EMERGENCY BRIEF -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag rd">S2 · emergency procedures</span>Brief it before you need it</div>
+  <h2 class="b sm">Emergencies in the briefing: fire, the door, egress, and a tight harness</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Fire:</b> decide <b>who flies</b> and who uses the extinguisher: <b class="am">PASS</b> = Pull, Aim, Squeeze, Sweep.<span class="co">PARAGON · EMERGENCY APPROACH STEP 5H</span></div>
+      <div class="step"><b>Ground egress plan:</b> how the door opens, where to go, where to meet, away from the propeller.<span class="co">PARAGON 5H · PHAK SAFETY “E”</span></div>
+      <div class="step"><b>Door opens in flight:</b> it should not affect safe flight (PHAK). Fly first. POH: Airspeed … REDUCE to less than <b class="cy">87 KIAS</b> · Cabin vents … CLOSE · then close the open latch.<span class="co">POH §3.5i OPEN DOOR</span></div>
+      <div class="step"><b>Forced landing:</b> “Seat belts and shoulder harnesses … <b>TIGHTEN</b>” before touchdown.<span class="co">POH §3.5b POWER OFF LANDING</span></div>
+    </div>
+    <div class="col w40">
+      <div class="call faa b"><span class="lbl">PHAK 2-24 · distractions</span>“Many flight deck distractions begin as a minor problem … but result in accidents as the pilot diverts attention to the perceived problem and neglects proper control of the aircraft.”</div>
+      <div class="call faa b"><span class="lbl">PHAK 2-24 · the open door example</span>In VFR flight a cabin door opening should have an insignificant impact on workload; under IFR its impact changes. Put the situation in perspective.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Emergency Approach and Landing step 5h p. 131 · POH VB-2960 §3.5i (p. 3-50), §3.5b (p. 3-16) · PHAK pp. 2-24, 2-25</div>
+  <aside class="notes"><p>POH Open Door: airspeed reduce to less than 87 KIAS; cabin vents close; upper latch close; side latch pull on armrest while closing latch; if both latches open, close side then top latch. With both latches open the door trails slightly open.</p><p>Telling a passenger in advance that an open door is loud but not dangerous removes the most likely distraction from that event.</p></aside>
+</section>
+
+<!-- 12 POSITIVE EXCHANGE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">ACS Appendix 2 · Paragon</span>Positive exchange of flight controls</div>
+  <h2 class="b">Three steps, every time: no doubt about who is flying</h2>
+  <div class="row">
+    <div class="col">
+      <h3 class="b" style="margin:0;font:700 32px 'Barlow Condensed',sans-serif;color:#2ad8f0">Paragon P100i: taking the controls</h3>
+      <div class="proc">
+        <div class="step"><b>Pilot not flying:</b> “I have the flight controls.”</div>
+        <div class="step"><b>Pilot flying</b> (immediately): “You have the flight controls,” and relinquishes them.</div>
+        <div class="step"><b>New pilot flying:</b> “I have the flight controls.”</div>
+      </div>
+      <div class="call pf b"><span class="lbl">Paragon · follow-along demo</span>“I have the flight controls, you follow along.” → “You have the flight controls, I will follow along.” → “I have the flight controls, you follow along.”</div>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">ACS Appendix 2 · AFH 1-16 (handing over)</span>“You have the flight controls.” → “I have the flight controls.” → “You have the flight controls,” with a <b>visual check</b> that the exchange happened.</div>
+      <div class="call b"><span class="lbl">Brief it before flight</span>Paragon: the pilot flying keeps flying until the three-step exchange is complete; the new pilot not flying visually verifies the new pilot flying has the controls before letting go.</div>
+      <div class="call warn b"><span class="lbl">AFH 1-16</span>Numerous accidents have occurred because of a misunderstanding as to who actually had control of the aircraft.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Positive Exchange of Controls p. 139 · FAA-S-ACS-6C Appendix 2 p. 75 · AFH FAA-H-8083-3C p. 1-16</div>
+  <aside class="notes"><p>The two wordings start from different sides: Paragon's procedure is written for the pilot who takes the controls; the AFH/ACS wording is written for the pilot who hands them over. Both are three steps and both end with a visual check. Teach the Paragon wording and recognize the FAA wording on a checkride.</p></aside>
+</section>
+
+<!-- 13 CHECKLISTS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2</span>Use of appropriate checklists</div>
+  <h2 class="b sm">A checklist is a memory aid, and it only works if you are committed to using it</h2>
+  <div class="row">
+    <div class="col">
+      <figure class="fig b l"><div class="im"><img src="img/afh-1-17.webp" alt="FAA illustration: a pilot in a light airplane on approach with a printed before-landing checklist overlaid next to the flight instruments and a control tower"></div>
+        <figcaption><b>Figure 1-17.</b> A sample checklist used by pilots. AFH p. 1-16</figcaption></figure>
+      <div class="call faa b"><span class="lbl">AFH 1-15</span>Checklists need not be “do lists”: the actions can be done, then the checklist used to ensure all were completed, with emphasis on the <b>“check”</b>.</div>
+    </div>
+    <div class="col w40">
+      <div class="card b"><h3>At a minimum, use prepared checklists for</h3>
+        <p>Preflight inspection · Before engine start · Engine starting · Before taxiing · Before takeoff · After takeoff · Cruise · Descent · Before landing · After landing · Engine shutdown and securing</p></div>
+      <div class="call warn b"><span class="lbl">AFH 1-15</span>Pilots who fail to take checklists seriously become complacent and begin to rely solely on memory.</div>
+      <div class="call faa b"><span class="lbl">PHAK 2-23</span>The more advanced the aircraft is, the more crucial checklists become.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 1-15, 1-16, Figure 1-17 · PHAK p. 2-23 · ACS PA.II.B.K2</div>
+  <aside class="notes"><p>The flight instructor should promote a positive attitude toward checklist usage (AFH 1-15). Habit patterns formed in primary training last a career: model it yourself on every flight.</p></aside>
+</section>
+
+<!-- 14 CHECKLIST METHODS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · S4</span>How to run a checklist alone</div>
+  <h2 class="b">Read it, touch it, say it out loud</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 600">
+        <g font-family="Barlow Condensed,sans-serif" font-weight="700" font-size="34" text-anchor="middle">
+          <g class="b" data-d=".2"><rect x="20" y="40" width="360" height="120" rx="16" fill="#0b1424" stroke="#2ad8f0" stroke-width="4"/><text x="200" y="92" fill="#2ad8f0">READ, THEN DO</text><text class="lbl" x="200" y="134" style="font-size:20px">one item at a time</text></g>
+          <g class="b" data-d=".5"><rect x="420" y="40" width="360" height="120" rx="16" fill="#0b1424" stroke="#ffb21f" stroke-width="4"/><text x="600" y="92" fill="#ffb21f">DO, THEN CHECK</text><text class="lbl" x="600" y="134" style="font-size:20px">flow, then verify</text></g>
+          <g class="b" data-d="1"><circle cx="190" cy="420" r="90" fill="#0b1424" stroke="#3fe08f" stroke-width="4"/><text x="190" y="432" fill="#3fe08f">READ</text></g>
+          <g class="b" data-d="1.3"><circle cx="400" cy="300" r="90" fill="#0b1424" stroke="#3fe08f" stroke-width="4"/><text x="400" y="312" fill="#3fe08f">TOUCH</text></g>
+          <g class="b" data-d="1.6"><circle cx="610" cy="420" r="90" fill="#0b1424" stroke="#3fe08f" stroke-width="4"/><text x="610" y="432" fill="#3fe08f">SAY</text></g>
+        </g>
+        <path class="draw" data-d="1.4" d="M262 370L330 340" stroke="#3fe08f" stroke-width="4" fill="none" marker-end="url(#arw-gr)"/>
+        <path class="draw" data-d="1.7" d="M470 340L538 370" stroke="#3fe08f" stroke-width="4" fill="none" marker-end="url(#arw-gr)"/>
+        <path class="draw" data-d="2" d="M520 470Q400 560 284 470" stroke="#3fe08f" stroke-width="4" fill="none" marker-end="url(#arw-gr)"/>
+        <text class="lbl b" data-d="2.2" x="300" y="585">next item</text>
+        <path class="draw" data-d=".8" d="M200 160V210M600 160V210" stroke="#1c2a44" stroke-width="3" fill="none"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 2-23 · verbal communication</span>Verbal communication reinforces an activity; touching an object while communicating further enhances the probability it has been accomplished. Many solo pilots read the checklist out loud and touch the switch or control at critical items.</div>
+      <div class="call faa b"><span class="lbl">ACS Appendix 2 · use of checklists</span>When reading the checklist is impractical or unsafe, perform the immediate-action “memory” items, then review the checklist once conditions permit.</div>
+      <div class="call tip b"><span class="lbl">Use the passenger</span>PHAK: a passenger can read checklist items or reconfirm that critical tasks are completed.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 2-23 (internal resources), 2-25 · AFH p. 1-15 · FAA-S-ACS-6C Appendix 2 p. 75 · diagram by Savary Lesson Plans</div>
+  <aside class="notes"><p>ACS Appendix 2: “In a single-pilot airplane, the applicant should demonstrate the crew resource management (CRM) principles described as single-pilot resource management (SRM).” If using the checklist during a task would be unsafe or impractical, review it after accomplishing the elements.</p></aside>
+</section>
+
+<!-- 15 NAV DATA REQUIREMENTS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3</span>Current and appropriate navigation data</div>
+  <h2 class="b sm">Check every database date before taxi: required for IFR, recommended for VFR</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 560">
+        <text class="lbl-lg" x="20" y="60">Navigation database · 28-day cycle</text>
+        <g class="b" data-d=".2" fill="#0b1424" stroke="#2ad8f0" stroke-width="3">
+          <rect x="20" y="90" width="210" height="70" rx="8"/><rect x="250" y="90" width="210" height="70" rx="8"/><rect x="480" y="90" width="210" height="70" rx="8"/><rect x="710" y="90" width="210" height="70" rx="8"/></g>
+        <g class="lbl b" data-d=".3"><text x="40" y="134">cycle 1</text><text x="270" y="134">cycle 2</text><text x="500" y="134">cycle 3</text><text x="730" y="134">cycle 4</text></g>
+        <text class="lbl-lg" x="20" y="250">Sectional chart · 56-day cycle</text>
+        <g class="b" data-d=".6" fill="#0b1424" stroke="#ffb21f" stroke-width="3"><rect x="20" y="280" width="440" height="70" rx="8"/><rect x="480" y="280" width="440" height="70" rx="8"/></g>
+        <g class="lbl b" data-d=".7"><text x="40" y="324">edition A</text><text x="500" y="324">edition B</text></g>
+        <line class="draw" data-d="1.2" data-dur="2" x1="20" y1="420" x2="920" y2="420" stroke="#f7f4ec" stroke-width="3" marker-end="url(#arw-wh)"/>
+        <text class="lbl" x="860" y="460">time</text>
+        <g class="b" data-d="2"><line x1="420" y1="70" x2="420" y2="440" stroke="#3fe08f" stroke-width="4"/><text class="lbl" x="300" y="500" style="fill:#3fe08f">today: both current ✓</text></g>
+        <g class="b" data-d="2.8"><line x1="660" y1="70" x2="660" y2="440" stroke="#ff4d5e" stroke-width="4" stroke-dasharray="10 8"/><text class="lbl" x="560" y="540" style="fill:#ff4d5e">not updated: data expired ✗</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 1-1-17 · database currency</span>“Databases must be updated for IFR operations and should be updated for all other operations.” There is no requirement for VFR, but an outdated moving map is not recommended in and around critical airspace.</div>
+      <div class="call faa b"><span class="lbl">IFH 1-11 · AIM 5-1-1</span>Electronic databases are updated every <b>28 days</b>. Sectional charts are updated every <b>56 days</b>; use only the latest issue.</div>
+      <div class="call poh b"><span class="lbl">POH 4.5e · Before Taxiing</span><b>Databases … VERIFY CURRENCY</b></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 1-1-17 b.1(c)(2) p. 1-1-23 · AIM 5-1-1 d · IFH FAA-H-8083-15B p. 1-11 · POH VB-2960 §4.5e (p. 4-12) · timeline by Savary Lesson Plans (schematic)</div>
+  <aside class="notes"><p>“Appropriate” data means data for the kind of operation: an IFR GPS approach has to come out of a current database; a VFR flight needs current charts and, if the moving map is used near airspace, a current database or verification against official sources.</p></aside>
+</section>
+
+<!-- 16 OUTDATED DATA -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · R1</span>If the data is not current</div>
+  <h2 class="b sm">An outdated database can fly you into the airspace you meant to avoid</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/ifh-1-7.webp" alt="FAA photo of a portable electronic flight bag in a leather case displaying an instrument approach chart"></div>
+      <figcaption><b>Figure 1-7.</b> Example of an electronic flight bag. IFH p. 1-11</figcaption></figure>
+    <div class="col">
+      <div class="call faa b" style="font-size:21px;padding:12px 20px"><span class="lbl">PHAK 16-32 / 16-33</span>Numerous pilots have ventured into airspace they were trying to avoid by using an outdated database. If the database is expired and cannot be updated, <b>disregard the moving map</b> for critical navigation decisions and verify waypoints against the Chart Supplement or a sectional chart.</div>
+      <div class="call poh b" style="font-size:21px;padding:12px 20px"><span class="lbl">POH 2.25(c)(o) · P100i limitations</span>“GPS/SBAS based IFR enroute, oceanic and terminal navigation predicated upon the Garmin GNX 375 GPS Receiver is prohibited unless the pilot uses a valid, compatible, and current navigation database or verifies each selected waypoint for accuracy by reference to current data.” · “Database transfers or updates are prohibited in flight.” · “Moving map displays … must <b>not</b> be used as the primary or sole means of navigation or course guidance.”</div>
+      <div class="call tip b" style="font-size:21px;padding:12px 20px"><span class="lbl">Teach the check</span>Before taxi: open the database page and read the dates aloud, as part of the Before Taxiing checklist.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 16-32, 16-33 · POH VB-2960 §2.25(c) p. 2-9, §2.25(o) p. 2-15 · IFH Figure 1-7</div>
+  <aside class="notes"><p>POH 2.25(c) also: not all published approaches are in the database; pilots are prohibited from flying any approach path that contains manually entered waypoints. PHAK: waypoints are added, removed, relocated or renamed as needed, so a named waypoint must come from a current database or be verified.</p></aside>
+</section>
+
+<!-- 17 SECURING ITEMS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K4 · S1</span>Securing items and cargo</div>
+  <h2 class="b">Everything has a place, and nothing can fly around the cabin</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 640 660">
+        <path d="M320 20C390 20 440 80 450 170V600C450 640 420 650 380 650H260C220 650 190 640 190 600V170C200 80 250 20 320 20z" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <rect x="215" y="150" width="210" height="40" rx="8" fill="#16233b" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="8 6"/>
+        <text class="lbl" x="465" y="120" style="fill:#ff4d5e">glareshield:</text><text class="lbl" x="465" y="146" style="fill:#ff4d5e">nothing on top</text>
+        <g fill="#16233b" stroke="#2a3a58" stroke-width="3"><rect x="215" y="260" width="90" height="110" rx="14"/><rect x="335" y="260" width="90" height="110" rx="14"/><rect x="275" y="470" width="90" height="110" rx="14"/></g>
+        <g class="b" data-d=".3" stroke="#3fe08f" stroke-width="3" fill="rgba(63,224,143,.12)"><rect x="430" y="260" width="16" height="90"/><rect x="230" y="378" width="60" height="14"/><rect x="350" y="378" width="60" height="14"/><rect x="430" y="470" width="16" height="70"/></g>
+        <g class="lbl b" data-d=".5" style="fill:#3fe08f"><text x="470" y="290">map pocket</text><text x="470" y="316">(copilot side)</text><text x="470" y="400">seat-back</text><text x="470" y="426">pockets</text><text x="470" y="500">documents</text><text x="470" y="526">pocket (aft)</text></g>
+        <g fill="#ffb21f">
+          <rect width="34" height="24" rx="4"><animate attributeName="x" values="60;60;436;436" keyTimes="0;.15;.4;1" dur="6s" repeatCount="indefinite"/><animate attributeName="y" values="230;230;300;300" keyTimes="0;.15;.4;1" dur="6s" repeatCount="indefinite"/></rect>
+          <rect width="30" height="30" rx="15"><animate attributeName="x" values="60;60;60;245;245" keyTimes="0;.3;.4;.65;1" dur="6s" repeatCount="indefinite"/><animate attributeName="y" values="290;290;290;370;370" keyTimes="0;.3;.4;.65;1" dur="6s" repeatCount="indefinite"/></rect>
+          <rect width="30" height="22" rx="4"><animate attributeName="x" values="60;60;60;435;435" keyTimes="0;.5;.6;.85;1" dur="6s" repeatCount="indefinite"/><animate attributeName="y" values="350;350;350;500;500" keyTimes="0;.5;.6;.85;1" dur="6s" repeatCount="indefinite"/></rect>
+        </g>
+        <text class="lbl" x="20" y="205" style="fill:#ffb21f">loose items</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Organize:</b> whatever materials you use, arrange them neatly so they are readily available.<span class="co">PARAGON TASK C STEP 1</span></div>
+        <div class="step"><b>Secure:</b> check cockpit and cabin for articles that might be tossed about in turbulence; secure loose items. Form the habit of good housekeeping.<span class="co">PARAGON TASK C STEP 2</span></div>
+        <div class="step"><b>Nothing on the glareshield:</b> no pilot equipment on top of the instrument panel.<span class="co">PARAGON TASK B STEP 3</span></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 2-14 · 5-23</span>Supervise baggage loading: unsecured or improperly loaded baggage may adversely affect the CG. Excess or loose items may affect weight, CG and controllability.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Task C steps 1–2 p. 99, Task B step 3 p. 98 · AFH FAA-H-8083-3C pp. 2-14, 5-23 · POH VB-2960 §7.29 (cabin pockets) · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>The POH sample loading form for the P100i lists front seat occupants (arm 80.5 in), rear seat occupant (118.1 in) and fuel (95.0 in): anything else carried must be weighed and accounted for in the weight and balance. Items secured, weighed and in the weight and balance is the whole of K4.</p></aside>
+</section>
+
+<!-- 18 SECTION P100i FLOW -->
+<section class="section" data-tr="zoom" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6 · POH</span>The standard flow</div>
+  <h2 class="b" style="font-size:100px">Managing the flight deck<br>in the Piper Pilot 100i</h2>
+</section>
+
+<!-- 19 PARAGON TASK C -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Task C</span>Description · caution · completion</div>
+  <h2 class="b sm">Paragon's standard: organized, secured, a seat you can see out of, and locked</h2>
+  <div class="row">
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Arrange materials</b> neatly so they are readily available.<span class="co">PARAGON STEP 1 · ACS K4</span></div>
+        <div class="step"><b>Check the cockpit and cabin</b> for articles that might be tossed about in turbulence; secure them.<span class="co">PARAGON STEP 2 · ACS S1</span></div>
+        <div class="step"><b>See inside and outside references.</b> If the seat's range of motion is inadequate, use cushions.<span class="co">PARAGON STEP 3</span></div>
+      </div>
+      <div class="call warn b"><span class="lbl">Paragon caution</span>Ensure the seat is <b>locked</b>. Accidents have occurred when a seat moved during acceleration or pitch changes on takeoff or landing: too close or too far from the controls, the pilot may be unable to maintain control.</div>
+    </div>
+    <div class="col w40">
+      <figure class="fig b r"><div class="im"><img src="img/afh-2-5.webp" alt="FAA photo of a finger pointing at a seat rail hole, with a callout: ensure that seats properly latch into the seat rails through the seat lock pins and that seat rail holes are not abnormally worn to an oval shape"></div>
+        <figcaption><b>Figure 2-5.</b> Seats should be inspected to ensure that they are properly latched into the seat rails and checked for damage. AFH p. 2-4</figcaption></figure>
+      <div class="call pf b"><span class="lbl">Paragon completion standards</span>Flight deck and cabin organized, secure and accessible; all available systems used correctly; a pre-takeoff briefing and a passenger briefing conducted.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6, Task C: Flight Deck Management p. 99 · AFH FAA-H-8083-3C p. 2-4, Figure 2-5</div>
+  <aside class="notes"><p>Paragon's conditions for this task: ANY. Its ACS task references are PVT, COMM, ATP; references FAA-H-8083-2, -3, POH/AFM, AC 120-71.</p><p>Demonstration idea: after locking the seat, push firmly forward and back with your body to prove the pin is engaged, then check the POH items “Seats … ADJUSTED and LOCKED IN POSITION.”</p></aside>
+</section>
+
+<!-- 20 POH FLOW TIMELINE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag gr">POH 4.5 · Paragon</span>Flight deck items in the normal checklists · K2 · S1 · S3</div>
+  <h2 class="b sm">Before the airplane moves: secure, verify the data, brief, then brief the takeoff</h2>
+  <div class="draw-box" style="flex:0 0 150px">
+    <svg class="dw" viewBox="0 0 1700 150">
+      <path id="flow" class="path draw" data-dur="2.4" d="M40 75H1660"/>
+      <g class="b" data-d=".3"><circle class="pt" cx="220" cy="75" r="14"/></g>
+      <g class="b" data-d=".7"><circle class="pt" cx="640" cy="75" r="14"/></g>
+      <g class="b" data-d="1.1"><circle class="pt" cx="1060" cy="75" r="14"/></g>
+      <g class="b" data-d="1.5"><circle class="pt" cx="1480" cy="75" r="14" style="fill:#3fe08f"/></g>
+      <use href="#ac-side" class="fly acft" data-path="#flow" data-dur="7" data-d="2" data-scale="1.5" data-side data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <div class="grid g4">
+    <div class="card b"><h3 class="cy">Before Starting Engine</h3><p>Flaps … RETRACT · Door … CLOSED and SECURE · Seats … ADJUSTED and LOCKED IN POSITION · Seat Belts and Harness … FASTEN/ADJUST, CHECK INERTIA REEL</p></div>
+    <div class="card b"><h3 class="cy">Before Taxiing</h3><p><b>Databases … VERIFY CURRENCY</b> · CAS Messages / PFD Annunciations … CONSIDER ANY ILLUMINATED · Fuel Calc tab … ENTER FUEL QUANTITY · Weight and Balance … ENTER WEIGHTS · COM/NAV Radios &amp; AVIONICS … CHECK &amp; SET · Autopilot … Verify Preflight Self-Test (PFT) completed · <b class="am">Passenger Briefing … COMPLETE</b></p></div>
+    <div class="card b"><h3 class="cy">Before Takeoff</h3><p>Seat Backs … ERECT · Seats … ADJUSTED AND LOCKED IN POSITION · Belts/Harness … FASTENED/CHECK · Empty Seats … SEAT BELTS SECURELY FASTENED · Door … LATCHED · Note: “Electronic Stability &amp; Protection (ESP) should be enabled/disabled by the pilot prior to flight”</p></div>
+    <div class="card b"><h3 class="gr">Takeoff briefing</h3><p>Paragon: complete the before takeoff checklist <b>and takeoff briefing</b> prior to takeoff; Paragon completion standard: a pre-takeoff briefing and a passenger briefing.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §4.5c p. 4-9, §4.5e pp. 4-12, 4-13, §4.5h p. 4-16 (selected items, POH wording; use the full checklist) · Paragon P100i V1.6 Taxiing step 10 p. 101, Task C p. 99 · timeline by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon Task B: the P100i checklist is in the aircraft “can,” and an additional version is in the POH, typically in the back seat. Know where both are before the engine starts.</p><p>POH note (Before Takeoff): Electronic Stability &amp; Protection (ESP) should be enabled or disabled by the pilot prior to flight (touch the Autopilot Status Box, then the ESP button).</p></aside>
+</section>
+
+<!-- 21 AUTOMATION MANAGEMENT -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S3</span>Program and manage the automation</div>
+  <h2 class="b sm">Program it on the ground, know what is armed and engaged, and call it out</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 600">
+        <line x1="20" y1="520" x2="800" y2="520" stroke="#2a4a33" stroke-width="3"/>
+        <line x1="20" y1="170" x2="800" y2="170" class="ghost"/>
+        <text class="lbl" x="30" y="155" style="fill:#7f8ba3">selected altitude</text>
+        <path id="lvl" class="path draw" data-dur="2.2" d="M30 500L380 250C440 200 480 170 560 170H800"/>
+        <use href="#ac-side" class="fly acft" data-path="#lvl" data-dur="6" data-d="2.2" data-scale="1.6" data-side data-loop/>
+        <g class="b" data-d=".8"><rect x="40" y="380" width="300" height="80" rx="10" fill="#0b1424" stroke="#ffb21f" stroke-width="3"/><text class="lbl" x="58" y="414" style="fill:#ffb21f">“Altitude armed”</text><text class="lbl" x="58" y="444">set, then verify</text></g>
+        <g class="b" data-d="1.6"><rect x="480" y="230" width="320" height="80" rx="10" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><text class="lbl" x="498" y="264" style="fill:#3fe08f">“Altitude captured”</text><text class="lbl" x="498" y="294">confirm it engaged</text></g>
+        <text class="lbl b" data-d="2" x="30" y="580" style="fill:#7f8ba3">Schematic: verify each armed function engages when expected</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 2-31 · automation management</span>Managing the autopilot means knowing at all times which modes are <b>engaged</b> and which are <b>armed</b>, and verifying that armed functions (navigation tracking, altitude capture) engage at the appropriate time. Callouts work even single-pilot.</div>
+      <div class="call faa b"><span class="lbl">PHAK 2-31 · before departure</span>Verify all programming on the ground, check the routing against a paper log, verify waypoints, and match automation use to pilot proficiency.</div>
+      <div class="call pf b"><span class="lbl">P100i · GFC 500 (Paragon)</span>Battery master ON starts a preflight self-test: white <b>PFT</b>; a failed test shows a yellow AP with a red X. Normal disconnect: A/P DISC / TRIM INTER button, both halves of the trim switch, or the AP key. Abnormal: pulling the AUTOPILOT breaker.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C p. 2-31 · Paragon P100i V1.6 GFC 500 pp. 80, 82 · profile drawing by Savary Lesson Plans (schematic, not G3X mode names)</div>
+  <aside class="notes"><p>PHAK 2-29: two simple rules for an EFD: be able to fly the airplane to the standards without it, and read and understand the installed systems' manuals, including the autopilot. PHAK 2-27: occasionally disengage the automation and hand-fly to maintain stick-and-rudder proficiency, and choose the level of automation that best fits workload and situational awareness.</p><p>Paragon notes the yaw damper button on the P100i mode controller is inoperative.</p></aside>
+</section>
+
+<!-- 22 ESP / LVL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S3 · R1</span>GFC 500 protections</div>
+  <h2 class="b sm">ESP nudges you back, LVL levels the wings, and pushing on the yoke fights the trim</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="0,0;0,-30;2,-50;2,-45;0,0;0,0" data-caps="WINGS LEVEL · HAND-FLYING|STEEPENING BANK|PAST 45°: ESP NUDGES BACK|PILOT CAN OVERPOWER|LVL: WINGS LEVEL, 0 VS|" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v">+<span class="count" data-to="20">0</span><small>° / −15°</small></div><div class="k">ESP pitch limits</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="45">0</span><small>°</small></div><div class="k">ESP roll limit</div></div>
+        <div class="stat b"><div class="v">~<span class="count" data-to="55">0</span><small>kt</small></div><div class="k">ESP low speed</div><div class="s2">and above VNE</div></div>
+      </div>
+      <ul class="b">
+        <li class="b"><b>ESP</b> works only when the autopilot is operable but disengaged; it arms above <b>500 ft AGL</b>, disarms below <b>200 ft AGL</b>. Active more than 10 s in any 20 s → autopilot engages in <b>Level Mode</b>.</li>
+        <li class="b"><b class="rd">Do not press LVL</b> if an autopilot or pitch-trim malfunction is suspected.</li>
+        <li class="b">Pressure on the controls with the autopilot engaged makes the auto-trim run out of trim; expect large forces at disconnect.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 GFC 500 pp. 84–85 · animated attitude indicator by Savary Lesson Plans (illustrative: ESP limits from Paragon, motion not to scale)</div>
+  <aside class="notes"><p>Paragon adds two preflight checks: confirm the autopilot operates and can be overpowered, and note the forces needed to overpower the servo clutches. ESP can be interrupted with the A/P DISC button and disabled on the AFCS page (usually for training). Paragon note: ESP resistive forces may be hard to detect when stall speed is close to 55 knots.</p></aside>
+</section>
+
+<!-- 23 SECTION RISK -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag am">Risk management · ADM</span>R1 · R2 · R3 · S4</div>
+  <h2 class="b" style="font-size:100px">Devices, broken gear,<br>passengers, decisions</h2>
+</section>
+
+<!-- 24 PEDs -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">R1</span>Systems, automation and portable electronic devices</div>
+  <h2 class="b sm">A tablet or phone is a supplement: never the airplane's display, never the only look outside</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 2.25 · G3X limitations</span>
+        <b>(u)</b> “Data provided to a portable electronic device from the G3X Touch Bluetooth® interface is not approved to replace any aircraft display equipment, including navigation or traffic/weather display equipment. The operator should comply with all operational regulations (91.21) regarding portable electronic devices.”<br>
+        <b>(v)</b> “Do not take screenshots of the G3X Touch display while in flight.” · <b>(w)</b> “The G3X has not been approved for use as an Electronic Flight Bag (EFB).”<br>
+        <b>(m)</b> “The display of traffic is an aid to visual acquisition and may not be utilized for aircraft maneuvering.”</div>
+      <div class="call faa b"><span class="lbl">PHAK 14-30 · see and avoid</span>Scan frequency drops with concentration on flight instruments or tablets. Limit the time you focus on them.</div>
+    </div>
+    <div class="col w40">
+      <div class="card b"><h3 class="am">Identify · assess · mitigate</h3>
+        <p><b>Hazard:</b> head-down programming, a dead tablet, unverified data, a device mount near the controls.<br><b>Risk:</b> loss of situational awareness, traffic or airspace conflict.<br><b>Mitigate:</b> program on the ground, charge and stow, backups, no unapproved mounts (part 43), eyes outside.</p></div>
+      <div class="call faa b"><span class="lbl">PHAK 16-33</span>Hand-held GPS use under VFR is not limited by regulation, but mounting it in the aircraft is governed by 14 CFR part 43. Enter user waypoints before flight, not on the fly.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.25 (m) p. 2-15, (u)(v) p. 2-16, (w) p. 2-17 · PHAK FAA-H-8083-25C pp. 14-30, 16-33</div>
+  <aside class="notes"><p>Automation risk from the PHAK (2-31): humans are poor monitors of automated systems; the more reliable the system, the poorer the monitoring. A pilot who stops checking the results becomes a “passenger in command.” Mitigation: verify, call out, and hand-fly regularly.</p></aside>
+</section>
+
+<!-- 25 INOP EQUIPMENT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">R2</span>Inoperative equipment</div>
+  <h2 class="b sm">Found something inoperative? Work the 91.213(d) questions before you decide to go</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 724">
+        <g fill="#eef2f8">
+          <g class="b" data-d=".2"><rect x="10" y="6" width="610" height="56" rx="10" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="28" y="42">Found INOP → maintenance log entry</text></g>
+          <g class="b" data-d=".5"><rect x="10" y="96" width="610" height="72" rx="10" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="28" y="126">Pilot-performed preventive maintenance?</text><text class="lbl" x="28" y="156" style="fill:#7f8ba3">14 CFR part 43, Appendix A</text></g>
+          <g class="b" data-d=".8"><rect x="10" y="200" width="610" height="72" rx="10" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="28" y="230">Required by POH equipment list</text><text class="lbl" x="28" y="260">or kinds-of-operation list?</text></g>
+          <g class="b" data-d="1.1"><rect x="10" y="304" width="610" height="56" rx="10" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="28" y="340">Required by type design (TCDS)?</text></g>
+          <g class="b" data-d="1.4"><rect x="10" y="392" width="610" height="56" rx="10" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="28" y="428">Required by an AD?</text></g>
+          <g class="b" data-d="1.7"><rect x="10" y="480" width="610" height="56" rx="10" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="28" y="516">Required by 14 CFR (e.g., 91.205)?</text></g>
+          <g class="b" data-d="2.1"><rect x="10" y="568" width="610" height="72" rx="10" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><text class="lbl" x="28" y="598">Remove, or deactivate and placard</text><text class="lbl" x="28" y="628" style="fill:#3fe08f">“INOPERATIVE”</text></g>
+          <g class="b" data-d="2.5"><rect x="10" y="664" width="610" height="56" rx="10" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><text class="lbl" x="28" y="700">Risk assessment for the flight</text></g>
+          <g class="b" data-d=".7"><rect x="690" y="90" width="205" height="84" rx="10" fill="rgba(63,224,143,.12)" stroke="#3fe08f" stroke-width="3"/><text class="lbl" x="704" y="124" style="fill:#3fe08f">Fix it, log</text><text class="lbl" x="704" y="156">it, then fly</text></g>
+          <g class="b" data-d="1"><rect x="690" y="270" width="205" height="190" rx="10" fill="rgba(255,77,94,.12)" stroke="#ff4d5e" stroke-width="3"/><text class="lbl" x="704" y="316" style="fill:#ff4d5e">YES to any:</text><text class="lbl" x="704" y="356">unairworthy,</text><text class="lbl" x="704" y="391">maintenance</text><text class="lbl" x="704" y="426">required</text></g>
+        </g>
+        <g fill="none" stroke-width="4">
+          <path class="draw" data-d=".4" d="M300 62V90" stroke="#2ad8f0" marker-end="url(#arw-cy)"/>
+          <path class="draw" data-d=".7" d="M300 168V194" stroke="#2ad8f0" marker-end="url(#arw-cy)"/>
+          <path class="draw" data-d="1" d="M300 272V298" stroke="#2ad8f0" marker-end="url(#arw-cy)"/>
+          <path class="draw" data-d="1.3" d="M300 360V386" stroke="#2ad8f0" marker-end="url(#arw-cy)"/>
+          <path class="draw" data-d="1.6" d="M300 448V474" stroke="#2ad8f0" marker-end="url(#arw-cy)"/>
+          <path class="draw" data-d="2" d="M300 536V562" stroke="#3fe08f" marker-end="url(#arw-gr)"/>
+          <path class="draw" data-d="2.4" d="M300 640V658" stroke="#3fe08f" marker-end="url(#arw-gr)"/>
+          <path class="draw" data-d=".6" d="M620 132H684" stroke="#3fe08f" marker-end="url(#arw-gr)"/>
+          <path class="draw" data-d="1.1" d="M620 236H650V296H684" stroke="#ff4d5e" marker-end="url(#arw)" color="#ff4d5e"/><path class="draw" data-d="1.3" d="M620 332H684" stroke="#ff4d5e" marker-end="url(#arw)" color="#ff4d5e"/><path class="draw" data-d="1.5" d="M620 420H684" stroke="#ff4d5e" marker-end="url(#arw)" color="#ff4d5e"/><path class="draw" data-d="1.7" d="M620 508H650V444H684" stroke="#ff4d5e" marker-end="url(#arw)" color="#ff4d5e"/>
+        </g>
+        <g class="lbl" style="fill:#7f8ba3"><text x="315" y="190">NO</text><text x="315" y="294">NO</text><text x="315" y="382">NO</text><text x="315" y="470">NO</text><text x="315" y="558">NO</text><text x="628" y="122" style="fill:#3fe08f">YES</text><text x="628" y="226" style="fill:#ff4d5e">YES</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b" style="font-size:23px"><span class="lbl">PHAK 9-9</span>Found before departure: <b>cancel</b>, <b>obtain maintenance</b>, or <b>defer</b>. Under 91.213(d): if not required by type design, 14 CFR, or ADs, and safe without it, deactivate or remove it and placard it INOPERATIVE.</div>
+      <div class="call poh b" style="font-size:23px"><span class="lbl">POH 2.25(y) · minimum fully functional equipment</span>(1) “For VFR operations under 14 CFR Part 91, the aircraft must have at least one source of altitude and airspeed information. These may be from either the PFD or the standby instrument.”<br>(3) “The GNX 375 GPS/Navigator is not required for IFR operations if a functional VHF Nav 2 source with acceptable signal reception is used for course guidance.”</div>
+      <p class="b" style="font-size:22px;margin:0;color:#9aa6bd">The school calls this radio Nav 1 (GNC 255A).</p>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 9-9, 9-10 · AFH p. 1-4 · POH VB-2960 §2.25(y) p. 2-17 · chart redrawn from Paragon P100i V1.6 Appendix B p. 260</div>
+  <aside class="notes"><p>Paragon's chart starts with a first branch: can the item be fixed as pilot-performed preventive maintenance (14 CFR part 43 Appendix A; PHAK 9-10)? If yes and the pilot is properly equipped and skilled, fix it, document the work in the maintenance forms, and fly. Removal and complex deactivation must be done by certificated maintenance personnel and recorded (PHAK 9-10). Paragon's last box: the pilot shall conduct a risk assessment for anticipated flight conditions if the inoperative equipment constitutes a hazard.</p><p>Maintenance deferrals are not used for inflight discrepancies; use the POH procedures in flight (PHAK 9-9).</p><p>POH 2.25(y) table (VFR / IFR): PFD 1 (1) / 1 · GNX 375 0 / 1 (3) · ADAHRS 0 / 1 · Magnetometer 0 / 1 · Standby Instrument - Attitude 0 / 1 · Standby Instrument - Airspeed 1 (1) / 1 · Standby Instrument - Altimeter 1 (1) / 1 · Non-stabilized Magnetic Compass 1 / 1 · Engine Indicating System (EIS) (2) 1 / 1. Note (2): “The following engine indications must be functional on the EIS display: Tachometer, Oil Pressure, Oil Temperature, and Fuel Quantity.”</p><p>The POH calls the GNC 255A the Nav 2 source (HSI source LOC2); our school calls this radio Nav 1.</p><p>PHAK 9-10: deferral of maintenance is not to be taken lightly; weigh the effect of the inoperative item on the operation.</p></aside>
+</section>
+
+<!-- 26 PASSENGER DISTRACTIONS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">R3</span>Passenger distractions</div>
+  <h2 class="b sm">Turn passengers from a distraction into a resource</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/phak-2-17.webp" alt="FAA photo of a pilot flying on final approach with a before-landing checklist overlay; a passenger can reconfirm critical items"></div>
+      <figcaption><b>Figure 2-17.</b> When possible, have a passenger reconfirm that critical tasks are completed. PHAK p. 2-23</figcaption></figure>
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="rd">Hazard</h3><p>Talking at critical times, questions, discomfort or fear, pressure to keep going.</p></div>
+        <div class="card b"><h3 class="gr">Mitigate</h3><p>Brief first, sterile periods, inform them when workload is low, give them simple tasks.</p></div>
+      </div>
+      <ul class="b">
+        <li class="b">PHAK: the right-seat person is an underused resource: <b>traffic watch</b>, reading checklist items, noticing a smell or sound.</li>
+        <li class="b">AFH 2-14: distraction and fixation impede the ability to process information.</li>
+        <li class="b">PHAK 2-15: involve passengers in decisions; non-pilots may not understand the risk. This removes self-induced pressure.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 2-15, 2-23, 2-25, Figure 2-17 · AFH FAA-H-8083-3C p. 2-14 · FAA-S-ACS-6C Appendix 2 (use of distractions) p. 75</div>
+  <aside class="notes"><p>ACS Appendix 2: the evaluator should incorporate realistic distractions during the flight portion of the practical test to evaluate situational awareness and control while dividing attention inside and outside the flight deck. A CFI should do the same in training.</p></aside>
+</section>
+
+<!-- 27 ADM / SRM 5P -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">S4</span>ADM, including SRM/CRM</div>
+  <h2 class="b sm">Run the 5 Ps at five decision points, not just once on the ground</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 600">
+        <line x1="20" y1="480" x2="940" y2="480" stroke="#2a4a33" stroke-width="3"/>
+        <path id="fivep" class="path draw" data-dur="2.4" d="M40 480H220C300 480 340 200 420 200H640C720 200 780 480 860 480H930"/>
+        <g class="b" data-d=".5"><circle class="pt" cx="70" cy="480" r="13"/><text class="lbl-lg" x="40" y="535">1</text><text class="lbl" x="66" y="535">preflight</text></g>
+        <g class="b" data-d=".9"><circle class="pt" cx="210" cy="480" r="13"/><text class="lbl-lg" x="180" y="580">2</text><text class="lbl" x="206" y="580">before takeoff</text></g>
+        <g class="b" data-d="1.3"><circle class="pt" cx="530" cy="200" r="13"/><text class="lbl-lg" x="300" y="140">3</text><text class="lbl" x="326" y="140">midpoint · hourly if &gt; 2 h</text></g>
+        <g class="b" data-d="1.7"><circle class="pt" cx="640" cy="200" r="13"/><text class="lbl-lg" x="660" y="180">4</text><text class="lbl" x="686" y="180">before descent</text></g>
+        <g class="b" data-d="2.1"><circle class="pt" cx="800" cy="420" r="13"/><line x1="800" y1="436" x2="800" y2="505" stroke="#ffb21f" stroke-width="2"/><text class="lbl-lg" x="580" y="535">5</text><text class="lbl" x="606" y="535">FAF / entering pattern</text></g>
+        <g class="b" data-d="2.4"><text class="lbl-lg" x="40" y="60" style="fill:#2ad8f0">Plan · Plane · Pilot · Passengers · Programming</text></g>
+        <use href="#ac-side" class="fly acft" data-path="#fivep" data-dur="8" data-d="2.4" data-scale="1.6" data-side data-loop data-ease="none"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 2-4 · SRM</span>“The art and science of managing all the resources (both on-board the aircraft and from outside sources) available to a single pilot … to ensure the successful outcome of the flight.” It includes ADM, risk, task, and automation management, CFIT awareness and SA.</div>
+      <div class="call faa b"><span class="lbl">PHAK 2-14 · the “plane” today</span>Database currency, automation status, and emergency backup systems are part of the plane.</div>
+      <div class="call tip b"><span class="lbl">3P · PHAK 2-15</span><b>Perceive</b> the circumstances · <b>Process</b> their impact on safety · <b>Perform</b> the best course of action, then evaluate.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 2-4, 2-13, 2-14, 2-15 · AFH p. 2-13 (SRM) · profile drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>PHAK 2-13: the easiest point to cancel a flight is before the pilot and passengers walk out the door; the second easiest is just before takeoff. The 5 Ps link this whole task together: the Plane (database currency, INOP equipment), the Passengers (briefing, distractions), the Programming (automation).</p><p>AFH 2-13: SRM integrates situational awareness, human resource management, task management and ADM.</p></aside>
+</section>
+
+<!-- 28 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">05</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Every element</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 29 STANDARDS BY CERTIFICATE -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">ACS</span>Same elements, different depth</div>
+  <h2 class="b sm">Identical K, R and S lists; the CFI must also explain and teach each one</h2>
+  <table class="t b">
+    <tr><th>Test</th><th>Task</th><th>Knowledge</th><th>Risk management</th><th>Skills</th></tr>
+    <tr><td class="k">Private Pilot · ACS-6C</td><td class="mono">PA.II.B</td><td>“demonstrates understanding of” K1–K4</td><td>“identify, assess, and mitigate” R1–R3</td><td>“exhibits the skill to” S1–S4</td></tr>
+    <tr><td class="k">Commercial Pilot · ACS-7B</td><td class="mono">CA.II.B</td><td>same as Private</td><td>same as Private</td><td>same as Private</td></tr>
+    <tr><td class="k">Flight Instructor · ACS-25</td><td class="mono">AI.V.B</td><td>“instructional knowledge by describing and explaining”</td><td>“explains and teaches how to identify and manage”</td><td>“demonstrates and simultaneously explains”</td></tr>
+  </table>
+  <div class="row" style="margin-top:30px;flex:0 0 auto">
+    <div class="call pf b col"><span class="lbl">Paragon completion standards · the measurable target</span>The pilot organized the flight deck and cabin so everything is secure and accessible as needed, utilized all available systems correctly, and conducted a pre-takeoff briefing and a passenger briefing.</div>
+    <div class="call b col w40"><span class="lbl">No numeric tolerances</span>This task has no altitude, airspeed or heading tolerances. It is graded on the elements, and S4 (ADM) is assessed throughout the whole test (ACS Appendix 2).</div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C pp. 11–12 · FAA-S-ACS-7B pp. 11–12 · FAA-S-ACS-25 pp. 27–28 (Area V note: the evaluator must select at least one Task from this Area) · Appendix 2 · Paragon P100i V1.6 Task C p. 99</div>
+  <aside class="notes"><p>Knowledge elements, exact text: K1 Passenger briefing requirements, including operation and required use of safety restraint systems. K2 Use of appropriate checklists. K3 Requirements for current and appropriate navigation data. K4 Securing items and cargo.</p></aside>
+</section>
+
+<!-- 30 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R3 · identify, assess, mitigate</div>
+  <h2 class="b sm">Three risks, and how to manage each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Use of systems or equipment, including automation and portable electronic devices.</b><span class="why">Mitigate: program and verify on the ground, know armed vs engaged modes, call outs, hand-fly regularly, devices charged and stowed, POH 2.25 limits respected.</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Inoperative equipment.</b><span class="why">Mitigate: 91.213(d) questions, placard INOPERATIVE, POH minimum equipment for VFR/IFR, risk assessment for the flight, or cancel.</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Passenger distractions.</b><span class="why">Mitigate: full briefing before engine start, sterile departure and arrival, inform passengers when workload is low, assign simple tasks such as traffic watch.</span></span></div>
+  <div class="call b" style="margin-top:24px"><span class="lbl">CFI · AI.V.B</span>The CFI applicant “explains and teaches how to identify and manage risk” for each element, and is evaluated on teaching it, not only doing it.</div>
+  <div class="src"><b>SOURCE</b>ACS PA.II.B / CA.II.B / AI.V.B R1–R3 · PHAK pp. 2-25, 2-31, 9-9 · POH VB-2960 §2.25</div>
+</section>
+
+<!-- 31 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S4</div>
+  <h2 class="b sm">Skills the examiner will watch</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Secure all items in the aircraft.</b><span class="why">Paragon Task C steps 1–2; nothing on the glareshield; empty-seat belts fastened.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Conduct an appropriate passenger briefing, including identifying the pilot-in-command (PIC), use of safety belts, shoulder harnesses, doors, passenger conduct, sterile aircraft, propeller blade avoidance, and emergency procedures.</b><span class="why">SAFETY + PIC, conduct, propeller; POH “Passenger Briefing … COMPLETE” before taxi.</span></span></div>
+  <div class="el b"><span class="c cs">S3</span><span class="x"><b>Properly program and manage the aircraft's automation, as applicable.</b><span class="why">Databases current, PFT passed, route verified, ESP set, modes called out.</span></span></div>
+  <div class="el b"><span class="c cs">S4</span><span class="x"><b>Appropriately manage risks by utilizing ADM, including SRM/CRM.</b><span class="why">5 Ps at each decision point. Failing ADM in any Task puts this element on the Notice of Disapproval.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C, 7B, 25 Flight Deck Management skills elements · ACS Appendix 2 · Paragon P100i V1.6 Task C p. 99 · POH §4.5</div>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

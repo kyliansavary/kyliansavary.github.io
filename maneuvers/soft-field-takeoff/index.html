@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soft-Field Takeoff and Climb · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Soft-Field Takeoff and Climb","codes":["PA.IV.C","CA.IV.C","AI.VII.C"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"PA.IV.C":["K1","K2","K3","K4","K5","K6","R1","R2a","R2b","R2c","R2d","R2e","R3a","R3b","R4","R5","R6","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10","S11","S12","S13","S14"],
+"CA.IV.C":["K1","K2","K3","K4","K5","K6","R1","R2a","R2b","R2c","R2d","R2e","R3a","R3b","R4","R5","R6","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10","S11","S12","S13","S14"],
+"AI.VII.C":["K1","K2","K3","K4","K5","K6","K7","K8","R1","R2a","R2b","R2c","R2d","R2e","R3a","R3b","R4","R5","R6","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10","S11","S12","S13","S14","S15"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Takeoff · ASEL</span>Private · Commercial · CFI</div>
+  <h1 class="b" style="margin-top:26px">Soft-Field<br>Takeoff<br>and Climb</h1>
+  <div class="sub b">Wheels to wings · lift off slow · accelerate in ground effect</div>
+  <div class="codes b"><span><b>PA.IV.C</b> Private ACS-6C</span><span><b>CA.IV.C</b> Commercial ACS-7B</span><span><b>AI.VII.C</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:110px;top:150px;width:780px;height:578px">
+    <svg class="dw" viewBox="0 0 1000 740">
+      <rect x="0" y="600" width="1000" height="140" class="ground"/>
+      <path d="M0 600H1000" stroke="#3fe08f" stroke-width="4" opacity=".6"/>
+      <g stroke="#3fe08f" stroke-width="3" opacity=".45"><path d="M40 600l6-14M110 600l-4-16M190 600l7-12M260 600l-5-15M330 600l6-13M400 600l-4-15M470 600l6-12"/></g>
+      <rect x="0" y="545" width="1000" height="55" fill="rgba(42,216,240,.07)"/>
+      <text class="lbl b" x="560" y="690" data-d="1.4" style="fill:#2ad8f0">GROUND EFFECT ≤ 1 WINGSPAN</text>
+      <path id="hero" class="path draw" data-dur="3" d="M40 588H330C380 588 400 562 450 560H700C800 560 870 420 980 300"/>
+      <text class="lbl b" x="60" y="650" data-d=".8">NOSE HIGH · WHEELS TO WINGS</text>
+      <text class="lbl b" x="420" y="520" data-d="1.1" style="fill:#ff4fd8">LIFT OFF · LEVEL OFF</text>
+      <text class="lbl b" x="720" y="360" data-d="1.8" style="fill:#3fe08f">VX OR VY</text>
+      <use href="#ac-side" class="fly acft" data-path="#hero" data-dur="8" data-scale="2.2" data-side data-loop/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers the soft-field takeoff and climb for the Private (PA.IV.C), Commercial (CA.IV.C) and Flight Instructor (AI.VII.C) tests. The task is the same; the airspeed tolerance tightens for Commercial and CFI, and the CFI must also teach it and analyze errors.</p><p>Flown in the Piper Pilot 100i with the Paragon Standards Manual P100i V1.6 procedure (Takeoff and Climb, Task D). Airplane numbers come from the PA-28-181 POH (VB-2960).</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from the soft surface to the examiner's tolerances</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="560">objective · soft &amp; rough surfaces</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="400" y="90">2 · Knowledge</text><text class="lbl" x="400" y="60">weight transfer · ground effect · VX/VY · P-factor</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="800" y="490">3 · P100i procedure</text><text class="lbl" x="800" y="520">Paragon steps · sight picture · reject</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1190" y="70">4 · ACS standards</text><text class="lbl" x="1190" y="40">tolerances · risks · skills</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1440" y="380">5 · Common errors</text><text class="lbl" x="1440" y="410">error → FAA fix</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 6-13</span>Objective · AI.VII.C.K1</div>
+  <h2 class="b">Get airborne as soon as possible to escape the surface drag</h2>
+  <div class="row">
+    <div class="col w40">
+      <p class="lead b">“Takeoffs and climbs from soft fields require the use of operational techniques for getting the airplane airborne as quickly as possible to eliminate the drag caused by tall grass, soft sand, mud, and snow…”</p>
+      <ul class="b">
+        <li class="b">Makes <b>judicious use of ground effect</b> to reduce landing gear drag.</li>
+        <li class="b">The same technique works on a <b>rough field</b>: get off the ground early to avoid <b>damaging the landing gear</b>.</li>
+        <li class="b">ACS objective: soft-field takeoff, climb operations, and <b>rejected takeoff procedures</b>.</li>
+      </ul>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/afh-6-10.webp" alt="FAA illustration of the five stages of a soft-field takeoff: accelerate, raise the nose-wheel as soon as possible, lift off, level off in ground effect, accelerate in ground effect to VX or VY"></div>
+      <figcaption><b>Figure 6-10.</b> Soft-field takeoff. Airplane Flying Handbook, FAA-H-8083-3C, p. 6-13</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 6-13 · FAA-S-ACS-6C p. 20 · FAA-S-ACS-7B p. 20 · FAA-S-ACS-25 p. 37 (objective)</div>
+  <aside class="notes"><p>Purpose and procedure (AI.VII.C.K1): the whole technique exists to move the weight from the wheels to the wings as early as possible, lift off at the lowest possible speed, and then use ground effect to accelerate safely to a climb speed.</p><p>The AFH warns that the soft-field procedure is quite different from the short-field procedure used on firm, smooth surfaces. Do not mix them up.</p></aside>
+</section>
+
+<!-- 4 SURFACE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">PHAK 11-12</span>Takeoff surface · R2e</div>
+  <h2 class="b">Any surface that is not hard and smooth makes the ground roll longer</h2>
+  <div class="row">
+    <div class="col w55">
+      <figure class="fig b l"><div class="im"><img src="img/phak-11-16.webp" alt="Two FAA photographs of a light airplane from behind: one on a paved runway and one on a grass strip"></div>
+        <figcaption><b>Figure 11-16.</b> An aircraft's performance during takeoff depends greatly on the runway surface. PHAK p. 11-13</figcaption></figure>
+      <div class="call poh b"><span class="lbl">P100i · POH 4-16</span>“Takeoff distances shown in Section 5 will be increased by uphill runway gradient, soft, wet, rough or grassy runway surface, or poor pilot technique.”</div>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Tires can <b>sink into soft, grassy, or muddy</b> runways; mud, snow, or standing water reduce acceleration.</li>
+        <li class="b">Performance charts assume <b>paved, level, smooth, and dry</b> surfaces.</li>
+        <li class="b">The runway surface for an airport is listed in the <b>Chart Supplement</b>.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">POH 5-1</span>Effects of conditions not considered on the charts, such as soft or grass runway surface, must be evaluated by the pilot.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 11-12, 11-13 · AFH p. 6-13 · PA-28-181 POH VB-2960 pp. 4-16, 5-1</div>
+  <aside class="notes"><p>AFH 6-13: taking off through long, wet grass may prevent the airplane from reaching adequate takeoff speed if the pilot applies normal takeoff techniques.</p><p>The POH gives no correction factor for a grass or soft surface, so the pilot has to add a margin. Brief the student: the chart number is the best case, the soft field will be worse.</p></aside>
+</section>
+
+<!-- 5 SECTION KNOWLEDGE -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K1–K6 · AI K1–K7</div>
+  <h2 class="b" style="font-size:100px">Wheels to wings,<br>then out of ground effect</h2>
+</section>
+
+<!-- 6 WEIGHT TRANSFER -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5 · AI K6</span>Weight transfer</div>
+  <h2 class="b">Hold a high angle of attack so the wings carry the weight early</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 560">
+        <rect x="0" y="430" width="800" height="130" class="ground"/>
+        <path d="M0 430H800" stroke="#3fe08f" stroke-width="3" opacity=".6"/>
+        <g transform="translate(400 380) rotate(-9)"><use href="#ac-side" class="acft" transform="scale(6)"/></g>
+        <line x1="400" y1="330" x2="400" y2="250" stroke="#3fe08f" stroke-width="9" marker-end="url(#arw-gr)">
+          <animate attributeName="y2" values="300;300;100;100" keyTimes="0;.15;.85;1" dur="6s" repeatCount="indefinite"/></line>
+        <text class="lbl-lg" x="430" y="140" style="fill:#3fe08f">LIFT</text>
+        <line x1="420" y1="438" x2="420" y2="520" stroke="#ffb21f" stroke-width="9" marker-end="url(#arw-am)">
+          <animate attributeName="y2" values="530;530;444;444" keyTimes="0;.15;.85;1" dur="6s" repeatCount="indefinite"/></line>
+        <line x1="527" y1="420" x2="527" y2="500" stroke="#ffb21f" stroke-width="7" marker-end="url(#arw-am)">
+          <animate attributeName="y2" values="510;470;430;430" keyTimes="0;.15;.5;1" dur="6s" repeatCount="indefinite"/></line>
+        <text class="lbl" x="40" y="490" style="fill:#ffb21f">WEIGHT ON THE WHEELS</text>
+        <text class="lbl" x="40" y="520" style="fill:#ffb21f">(surface drag)</text>
+        <text class="lbl" x="560" y="490" style="fill:#ffb21f">NOSE WHEEL</text>
+        <text class="lbl" x="560" y="520" style="fill:#ffb21f">off first</text>
+        <text class="lbl" x="40" y="60">SPEED ↑ → LIFT ↑ → WHEEL LOAD ↓</text>
+      </svg>
+    </div>
+    <div class="col">
+      <p class="lead b">Transfer the support of the airplane's weight “as rapidly as possible from the wheels to the wings as the takeoff roll proceeds.”</p>
+      <ul class="b">
+        <li class="b">Hold a <b>relatively high AOA / nose-high attitude</b> as early as possible.</li>
+        <li class="b">As speed builds, lift grows and the wings <b>relieve the wheels</b>, which minimizes drag from <b>surface irregularities or adhesion</b>.</li>
+        <li class="b">Held accurately, “the airplane virtually <b>flies itself off the ground</b>.”</li>
+        <li class="b">Flaps (if the manufacturer recommends) give <b>additional lift</b> for the same goal.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 6-13 · ACS PA.IV.C.K5, S8 · animated drawing by Savary Lesson Plans (arrow lengths illustrative)</div>
+  <aside class="notes"><p>What slows us down on grass: the tires sinking and the grass pulling on the wheels. Every pound the wing lifts is a pound less pressing the tire into the mud. That is the whole maneuver in one sentence.</p></aside>
+</section>
+
+<!-- 7 GROUND EFFECT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K4 · AI K5</span>Ground effect</div>
+  <h2 class="b">Near the surface, induced drag drops and the airplane flies slower</h2>
+  <figure class="fig b"><div class="im"><img src="img/afh-6-7.webp" alt="FAA illustration of an airplane taking off: ground effect decreases induced drag, the airplane may fly at lower indicated airspeed, it accelerates in ground effect to VX or VY, and ground effect becomes negligible at a height of one wingspan"></div>
+    <figcaption><b>Figure 6-7.</b> Takeoff in ground effect area. AFH p. 6-10</figcaption></figure>
+  <div class="row" style="margin-top:18px">
+    <div class="col w55">
+      <table class="t b">
+        <tr><th>Wing height above the surface</th><th>Induced drag</th></tr>
+        <tr><td class="k">1 wingspan</td><td class="n">ground effect negligible</td></tr>
+        <tr><td class="k">¼ wingspan</td><td class="n">≈ 25% less</td></tr>
+        <tr><td class="k">1⁄10 wingspan</td><td class="n">≈ 50% less</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 6-10</span>Reduced upwash, downwash and wingtip vortices reduce induced drag. Local static pressure rises, so airspeed and altitude read slightly low and the VSI usually shows a descent.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 6-10, Figure 6-7 · PHAK FAA-H-8083-25C p. 5-11 (23.5% at ¼ span, 47.6% at 1⁄10 span)</div>
+  <aside class="notes"><p>PHAK p. 5-11: at a height equal to the span the reduction in induced drag is only 1.4 percent; at one-fourth span 23.5 percent; at one-tenth span 47.6 percent. The AFH rounds these to about 25 and 50 percent. The point: the big benefit is only a few feet above the surface, exactly where the soft-field liftoff happens.</p></aside>
+</section>
+
+<!-- 8 LEAVING GROUND EFFECT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag rd">K4 · R5</span>Leaving ground effect</div>
+  <h2 class="b">Climb out of ground effect too slow and the airplane settles back</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <rect x="0" y="500" width="900" height="100" class="ground"/>
+        <path d="M0 500H900" stroke="#3fe08f" stroke-width="3" opacity=".6"/>
+        <rect x="0" y="420" width="900" height="80" fill="rgba(42,216,240,.08)"/>
+        <text class="lbl" x="645" y="494" style="fill:#2ad8f0">GROUND EFFECT AREA</text>
+        <path id="bad" d="M40 492H200C260 492 280 300 360 280C430 265 470 400 560 488" class="draw" data-dur="2" stroke="#ff4d5e" stroke-width="6" fill="none" stroke-dasharray="14 10" data-keepdash/>
+        <text class="lbl b" x="300" y="250" data-d="1" style="fill:#ff4d5e">✗ CLIMB BELOW VX</text>
+        <text class="lbl b" x="560" y="526" data-d="1.4" style="fill:#ff4d5e">settles · touches down</text>
+        <path id="good" class="path draw" data-d="2.2" data-dur="2.4" d="M40 492H200C240 492 250 470 290 468H600C680 468 760 300 880 150"/>
+        <text class="lbl b" x="30" y="560" data-d="3" style="fill:#ff4fd8">✓ LEVEL IN GROUND EFFECT → ACCELERATE TO VX</text>
+        <text class="lbl b" x="610" y="190" data-d="3.6" style="fill:#3fe08f">then climb</text>
+        <use href="#ac-side" class="fly acft" data-path="#good" data-d="4.6" data-dur="5" data-scale="1.8" data-side data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 6-10 · climbing out of ground effect</span>The airplane needs a higher AOA for the same lift, has more induced drag and thrust required, a pitch-up tendency, and a rise in indicated airspeed.</div>
+      <div class="call faa b"><span class="lbl">AFH 6-13</span>“…while transitioning out of the ground effect area, the airplane will have a tendency to settle back onto the surface, even with full power applied. Therefore, it is essential that the airplane remain in ground effect until at least VX is reached.”</div>
+      <div class="call warn b"><span class="lbl">PHAK 11-12 · region of reversed command</span>Climbing out of ground effect without normal climb pitch and airspeed can put the airplane in the region of reversed command at a dangerously low altitude: even full power may not climb.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 6-10, 6-13 · PHAK FAA-H-8083-25C p. 11-12 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>PHAK: the pilot's only recourse in this situation is to lower the pitch attitude to increase airspeed, which inevitably costs altitude. At a few feet above a soft field there is no altitude to give, so the fix is prevention: stay in ground effect until VX.</p></aside>
+</section>
+
+<!-- 9 VX VY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · AI K3</span>VX and VY</div>
+  <h2 class="b">VX buys height over distance; VY buys height over time</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/phak-11-7.webp" alt="FAA illustration comparing a steeper maximum angle of climb path with a shallower maximum rate of climb path toward a tower obstacle"></div>
+      <figcaption><b>Figure 11-7.</b> Maximum angle of climb (AOC) versus maximum rate of climb (ROC). PHAK p. 11-7</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b class="cy">VX</b>: greatest gain in altitude for a given distance over the ground. Use it to <b>clear an obstacle</b>.</li>
+        <li class="b"><b class="gr">VY</b>: greatest gain in altitude per unit of time.</li>
+        <li class="b">“In some airplanes, a deviation of <b>5 knots</b> from the recommended speed may result in a significant reduction in climb performance.” (AFH)</li>
+      </ul>
+      <table class="t b">
+        <tr><th>P100i</th><th>Flaps 25°</th><th>Flaps up</th></tr>
+        <tr><td class="k">VX best angle</td><td class="n">60 KIAS <span class="dim">(Paragon)</span></td><td class="n">64 KIAS</td></tr>
+        <tr><td class="k">VY best rate</td><td class="n">64 KIAS <span class="dim">(Paragon)</span></td><td class="n">76 KIAS</td></tr>
+        <tr><td class="k">Enroute climb</td><td class="dim">—</td><td class="n">87 KIAS</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK p. 11-7, Figure 11-7 · AFH p. 6-10 · POH VB-2960 §4.3 (p. 4-2) and Climb checklist (p. 4-18) · Paragon P100i V1.6 Soft-Field Takeoff step 6 (flaps 25° speeds)</div>
+  <aside class="notes"><p>The flaps-up numbers (64 / 76 / 87) are the POH. The flaps-25° numbers (60 best angle, 64 best rate) come from the Paragon procedure; the POH short-field checklist also uses 60 KIAS as the obstacle clearance speed with 25° flaps.</p><p>Note that 64 KIAS appears twice: it is Paragon's best rate with flaps 25° and the POH's best angle with flaps up. Say which configuration you mean.</p></aside>
+</section>
+
+<!-- 10 CONFIGURATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · AI K4</span>Configuration</div>
+  <h2 class="b">Flaps 25°, elevator full up, and never stop on the soft surface</h2>
+  <div class="row">
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="cy">Flaps 25°</h3><p>Paragon: set flaps 25° and ensure they come down <b>equally</b>. In the POH, 25° is the <b>second notch</b>. Flaps add lift to move weight off the wheels sooner.</p></div>
+        <div class="card b"><h3 class="cy">Elevator full up</h3><p>Paragon: maintain <b>full up elevator while taxiing</b>. Keeps weight off the nose wheel so it does not dig in.</p></div>
+        <div class="card b"><h3 class="am">Keep moving</h3><p>Paragon: a <b>brisk pace</b> into position, <b>avoid braking and/or stopping</b>. AFH: stopping on mud or snow might bog the airplane down.</p></div>
+        <div class="card b"><h3 class="gr">Clean up later</h3><p>Paragon: at a <b>safe altitude, incrementally retract flaps</b>, then accelerate to 76 KIAS. ACS S11: configure after a positive rate of climb is verified.</p></div>
+      </div>
+    </div>
+    <div class="col w40">
+      <div class="draw-box" style="flex:0 0 360px">
+        <svg class="dw" viewBox="0 0 600 360">
+          <path d="M60 170H360" stroke="#f7f4ec" stroke-width="22" stroke-linecap="round"/>
+          <g transform="translate(360 170)"><path d="M0 0H170" stroke="#2a3a58" stroke-width="16" stroke-linecap="round"/>
+            <path d="M0 0H170" stroke="#2ad8f0" stroke-width="16" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0;0;25;25;0" keyTimes="0;.15;.4;.85;1" dur="6s" repeatCount="indefinite"/></path></g>
+          <text class="lbl" x="60" y="110">WING</text><text class="lbl" x="420" y="120" style="fill:#2ad8f0">FLAP</text>
+          <text class="lbl-lg" x="360" y="320" style="fill:#2ad8f0">0° → 25°</text>
+          <text class="lbl" x="60" y="320">2nd notch</text>
+        </svg>
+      </div>
+      <div class="call poh b"><span class="lbl">POH 4-17 · flaps 25° takeoff</span>Flaps 25° (second notch), trim slightly aft of neutral are the POH settings for its flaps-25° (short field) takeoff. Retract flaps slowly after obstacles are cleared and at a safe altitude.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Soft-Field Takeoff steps 2–3, 6 · POH VB-2960 p. 4-17 · AFH p. 6-13 · ACS PA.IV.C.K3, S11</div>
+  <aside class="notes"><p>The POH has no separate soft-field procedure; Paragon's soft-field setup uses the same 25° flap setting as the POH flaps-25° takeoff. Teach the Paragon procedure.</p></aside>
+</section>
+
+<!-- 11 ATMOSPHERE AND WIND -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · AI K2</span>Atmosphere and wind</div>
+  <h2 class="b sm">Density altitude, weight and wind decide the ground roll before you ever taxi</h2>
+  <div class="row">
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>High density altitude</b> reduces engine and propeller performance, increases takeoff roll, and decreases climb performance. (AFH 6-1)</li>
+        <li class="b"><b>Headwind</b> lets the airplane reach lift-off speed at a lower groundspeed; <b>tailwind</b> needs a higher groundspeed. (PHAK 11-15)</li>
+        <li class="b">More <b>weight</b>: higher lift-off speed, more mass to accelerate, more drag and ground friction.</li>
+        <li class="b">The climb pitch will be <b>lower</b> when heavy or when power is limited by density altitude. (AFH 6-5)</li>
+      </ul>
+      <div class="stats">
+        <div class="stat b"><div class="v">−<span class="count" data-to="19">0</span><small>%</small></div><div class="k">Takeoff distance</div><div class="s2">headwind = 10% of takeoff speed</div></div>
+        <div class="stat b"><div class="v">+<span class="count" data-to="21">0</span><small>%</small></div><div class="k">Takeoff distance</div><div class="s2">tailwind = 10% of takeoff speed</div></div>
+      </div>
+    </div>
+    <div class="col w40">
+      <div class="call poh b"><span class="lbl">P100i · POH Figure 5-13 example</span>Flaps 25° ground roll: 2,000 ft pressure altitude, 23 °C, 2,400 lb, 8 kt headwind → <b class="wh">1,071 ft</b>. Chart lift-off speeds 50–55 KIAS (2,250–2,550 lb).</div>
+      <div class="call warn b"><span class="lbl">But the chart assumes</span>Full throttle before brake release, and a <b>paved, level, &amp; dry</b> runway. A soft-field takeoff is a rolling start on a surface the chart does not cover: expect more.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 6-1, 6-5 · PHAK FAA-H-8083-25C p. 11-15 · POH VB-2960 Figure 5-13 (p. 5-17) example and associated conditions</div>
+  <aside class="notes"><p>Have the student work Figure 5-13 for today's numbers before the flight, then discuss why the real roll on grass will be longer: rolling start without brakes, and a surface the chart does not cover.</p></aside>
+</section>
+
+<!-- 12 LEFT TURNING -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K6 · AI K7</span>Left turning tendencies</div>
+  <h2 class="b">Full power, low speed, nose high: the strongest pull to the left</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/phak-5-51.webp" alt="FAA illustration: at low angle of attack both propeller blades carry equal load; at high angle of attack the downward moving blade carries more load"></div>
+      <figcaption><b>Figure 5-51.</b> Asymmetrical loading of propeller (P-factor). PHAK p. 5-33</figcaption></figure>
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="cy">Torque reaction</h3><p>On the takeoff roll it pushes the left side down, more friction on the <b>left main tire</b>, a further turn to the left.</p></div>
+        <div class="card b"><h3 class="cy">Spiraling slipstream</h3><p>Strongest at <b>high propeller speed and low forward speed</b>, as in takeoffs. Strikes the vertical fin.</p></div>
+        <div class="card b"><h3 class="cy">P-factor</h3><p>At high AOA the <b>downward moving blade</b> takes a bigger bite: the nose yaws left.</p></div>
+        <div class="card b"><h3 class="cy">Gyroscopic</h3><p>Any pitch change produces a yaw. Raise and lower the nose <b>smoothly</b>.</p></div>
+      </div>
+      <div class="call tip b"><span class="lbl">Fly it</span>The soft-field roll is flown at a high AOA and full power: expect P-factor from the first moment and keep the nose straight with right rudder, not brakes.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 5-30 to 5-33 · AFH p. 6-3 (torque and P-factor pull the nose left; avoid brakes for steering), p. 6-5</div>
+  <aside class="notes"><p>AFH 6-5: excessive and rapid changes in pitch attitude result in proportionate changes in the effects of torque, and torque imparts a rolling force most evident as the gear leaves the surface. On a soft-field takeoff the pitch changes twice near the ground (nose up, then lowered to level off), so coordinate each one.</p></aside>
+</section>
+
+<!-- 13 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Takeoff and Climb · Task D</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 14 BEFORE TAKEOFF -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–3</span>Before the runway · S1 · S2 · S3 · S6</div>
+  <h2 class="b">Brief, set flaps 25°, then roll onto the centerline without stopping</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Takeoff briefing</b> per the POH/AFM and the <b>Before Takeoff checklist</b> complete (Normal Takeoff steps 1–2).<span class="co">PARAGON STEP 1 · ACS S1</span></div>
+      <div class="step">Set <b class="cy">flaps 25°</b> (ensure they come down equally) and hold <b>full up elevator</b> while taxiing.<span class="co">PARAGON STEP 2 · ACS K3</span></div>
+      <div class="step">Keep the airplane moving at a <b>brisk pace</b> into position. <b>Avoid braking and/or stopping.</b><span class="co">PARAGON STEP 3 · ACS S6</span></div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 640">
+        <rect x="560" y="20" width="200" height="600" fill="#121a26" stroke="#2a3a58" stroke-width="3"/>
+        <path d="M660 40V600" stroke="#f7f4ec" stroke-width="4" stroke-dasharray="26 22"/>
+        <text class="lbl" x="600" y="610">RWY</text>
+        <path d="M40 560H400" stroke="#1d2a3c" stroke-width="60"/>
+        <path id="tx" class="path draw" data-dur="2.4" d="M60 560H420C560 560 660 540 660 420V60"/>
+        <circle class="pt b" cx="300" cy="560" r="10"/><text class="lbl b" x="150" y="470">CLEAR · RADIO · VERIFY RWY</text>
+        <text class="lbl b" x="180" y="390" data-d=".8" style="fill:#ff4fd8">ROLLING · NO STOP</text>
+        <text class="lbl b" x="180" y="420" data-d=".8" style="fill:#ff4fd8">ELEVATOR FULL UP</text>
+        <text class="lbl b" x="690" y="300" data-d="1.4" style="fill:#3fe08f">ALIGN ·</text><text class="lbl b" x="690" y="330" data-d="1.4" style="fill:#3fe08f">FULL POWER</text>
+        <use href="#ac-top" class="fly acft" data-path="#tx" data-dur="6" data-d="2.4" data-scale="1.6" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6, Normal Takeoff steps 1–2 and Soft-Field Takeoff steps 1–3 · AFH pp. 6-1, 6-13 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Before the airplane rolls onto the runway: check the wind sock (S4), set the controls for the wind (S5), clear the final approach and runway (S6), make the CTAF call or have the takeoff clearance (S2), and confirm it is the assigned/correct runway (S3).</p><p>AFH 6-1: at nontowered airports announce intentions on the CTAF; at towered airports receive a takeoff clearance before taxiing onto the active runway.</p></aside>
+</section>
+
+<!-- 15 TAKEOFF ROLL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 4–6</span>Takeoff roll · S6 · S7 · S8</div>
+  <h2 class="b">Full power, check the engine, full back pressure until the nose wheel lifts</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 3">
+      <div class="step"><b>Smoothly and positively</b> apply full power.<span class="co">PARAGON STEP 4 · ACS S6</span></div>
+      <div class="step">Check engine instruments: <b class="cy">static RPM 2,240–2,340</b>, all other engine instruments in the green.<span class="co">PARAGON STEP 5 · ACS S7</span></div>
+      <div class="step">Apply <b>full back pressure</b> until the nose wheel comes off the runway. <b>Adjust back pressure</b> to keep the nose wheel clear until the airplane lifts off.<span class="co">PARAGON STEP 6 · ACS S8</span></div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 520">
+        <rect x="0" y="400" width="900" height="120" class="ground"/>
+        <path d="M0 400H900" stroke="#3fe08f" stroke-width="3" opacity=".6"/>
+        <g stroke="#3fe08f" stroke-width="3" opacity=".45"><path d="M80 400l6-14M200 400l-4-16M320 400l7-12M440 400l-5-15M560 400l6-13M680 400l-4-15M800 400l6-12"/></g>
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="40 0;40 0;600 0;600 0" keyTimes="0;.1;.9;1" dur="6s" repeatCount="indefinite"/>
+          <g transform="translate(150 362)">
+            <g><animateTransform attributeName="transform" type="rotate" values="0;0;-11;-11" keyTimes="0;.15;.45;1" dur="6s" repeatCount="indefinite"/>
+              <use href="#ac-side" class="acft" transform="scale(4.2)"/></g>
+          </g>
+        </g>
+        <text class="lbl" x="40" y="470">POWER · RPM 2,240–2,340 · GAUGES GREEN</text>
+        <text class="lbl" x="40" y="60" style="fill:#2ad8f0">FULL BACK PRESSURE → NOSE WHEEL OFF</text>
+        <text class="lbl" x="40" y="92" style="fill:#2ad8f0">then hold it just clear</text>
+        <text class="lbl" x="700" y="300" style="fill:#ff4fd8">→ LIFT OFF</text>
+      </svg>
+    </div>
+  </div>
+  <div class="call faa b" style="margin-top:14px"><span class="lbl">AFH 6-13</span>Apply takeoff power “smoothly and as rapidly as the powerplant can accept without faltering.” POH 4-16: full throttle should be reached without backfiring, skipping, faltering or a drop in oil pressure, and the airspeed indicator should be confirmed working.</div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Soft-Field Takeoff steps 4–6 · POH VB-2960 §2.7 (static RPM 2,240–2,340), p. 4-16 · AFH p. 6-13 · drawing by Savary Lesson Plans (pitch illustrative)</div>
+  <aside class="notes"><p>The full back pressure is for the start of the roll, when the elevator has little authority. As speed builds and the nose wheel comes up, the same full aft yoke would pitch the airplane too high, so the pilot relaxes it to keep the nose wheel just clear. AFH common error: insufficient back pressure during the initial roll, resulting in inadequate AOA.</p></aside>
+</section>
+
+<!-- 16 SIGHT PICTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Sight picture</span>Pitch through the maneuver</div>
+  <h2 class="b">Nose up on the roll, lower it after liftoff, then raise it for the climb</h2>
+  <div class="row c">
+    <div class="col w45" style="align-items:center">
+      <div class="ai b" data-seq="0,0;9,0;9,0;3,0;3,0;9,0;7,0" data-caps="ROLLING · FULL POWER|NOSE WHEEL OFF|HOLD · LIFT OFF|LOWER NOSE · IN GROUND EFFECT|ACCELERATE TO 60 KIAS|CLIMB VX 60 OR VY 64|FLAPS UP · 76 KIAS" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col">
+      <ol class="b">
+        <li class="step"><b>Nose-high roll</b>: a positive AOA that reduces the weight on the nose wheel.</li>
+        <li class="step"><b>Lift-off</b> at an airspeed slower than a safe climb speed, thanks to ground effect.</li>
+        <li class="step"><b>Gently lower the nose</b> with the wheels clear of the surface; accelerate in ground effect.</li>
+        <li class="step"><b>Raise the nose</b> to the VX or VY attitude once the speed is there.</li>
+      </ol>
+      <div class="call faa b"><span class="lbl">AFH · attitude flying</span>Make the pitch change on the natural horizon, hold it, then glance at the airspeed indicator to verify. Do not chase the airspeed indicator.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 6-5, 6-13 · Paragon P100i V1.6 step 6 · animated attitude indicator by Savary Lesson Plans (pitch values illustrative: learn the real sight picture in the airplane)</div>
+  <aside class="notes"><p>AFH common errors to watch for here: climbing too high after lift-off and not leveling off low enough to stay in ground effect; abrupt or excessive elevator while leveling off; and letting the airplane mush and touch down again.</p></aside>
+</section>
+
+<!-- 17 LIFTOFF IN GROUND EFFECT -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 6 · S9</span>Lift-off</div>
+  <h2 class="b">Lift off at the lowest possible speed, then accelerate to 60 KIAS in ground effect</h2>
+  <div class="row c">
+    <div class="draw-box w60">
+      <svg class="dw" viewBox="0 0 1000 520">
+        <rect x="0" y="430" width="1000" height="90" class="ground"/>
+        <path d="M0 430H1000" stroke="#3fe08f" stroke-width="3" opacity=".6"/>
+        <rect x="0" y="350" width="1000" height="80" fill="rgba(42,216,240,.08)"/>
+        <text class="lbl" x="740" y="460" style="fill:#2ad8f0">GROUND EFFECT</text>
+        <path id="lo" class="path draw" data-dur="2.6" d="M30 422H300C350 422 360 400 410 398H700C780 398 860 300 980 180"/>
+        <g class="b" data-d=".6"><circle class="pt" cx="300" cy="422" r="9"/><text class="lbl" x="200" y="500">LIFT OFF (lowest speed)</text></g>
+        <g class="b" data-d="1.1"><circle class="pt" cx="420" cy="398" r="9"/><text class="lbl" x="350" y="330">LOWER NOSE · WHEELS CLEAR</text></g>
+        <g class="b" data-d="1.6"><circle class="pt" cx="700" cy="398" r="9"/><text class="lbl" x="560" y="290" style="fill:#3fe08f">60 KIAS → CLIMB</text></g>
+        <path class="b" data-d="1.8" d="M430 382H680" stroke="#ffb21f" stroke-width="4" marker-end="url(#arw-am)"/>
+        <text class="lbl b" x="460" y="372" data-d="1.8" style="fill:#ffb21f">ACCELERATE</text>
+        <use href="#ac-side" class="fly acft" data-path="#lo" data-d="2.6" data-dur="6" data-scale="1.8" data-side data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon step 6</span>“…Adjust back pressure to maintain the nose wheel clear of the runway until the aircraft lifts off. Adjust pitch to accelerate to 60 KIAS in ground effect.”</div>
+      <div class="call faa b"><span class="lbl">AFH 6-13</span>Gently lower the nose with the wheels clear of the surface to accelerate. Remain in ground effect until at least VX is reached.</div>
+      <div class="call warn b"><span class="lbl">Crosswind</span>Once airborne the wheels no longer stop the drift: hold the wind correction so you stay over the centerline (S13).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Soft-Field Takeoff step 6 · AFH pp. 6-8, 6-13 · ACS PA.IV.C.S9, S13 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>60 KIAS is Paragon's best-angle speed with flaps 25°. The airplane leaves the surface well below it; the time in ground effect is the acceleration from lift-off speed up to 60.</p></aside>
+</section>
+
+<!-- 18 CLIMB BRANCHES -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 6a–e · S10 · S11</span>Initial climb</div>
+  <h2 class="b">No obstacle: climb at 64. Obstacle: climb at 60 until it is cleared</h2>
+  <div class="row">
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="gr">If no obstacle is present</h3>
+          <p>a. Establish VY pitch attitude<br>b. Accelerate to <b class="wh">64 KIAS</b> (best rate with flaps 25)<br>c. At a safe altitude, incrementally retract flaps<br>d. After flaps are retracted accelerate to <b class="wh">76 KIAS</b></p></div>
+        <div class="card b"><h3 class="am">To clear an obstacle</h3>
+          <p>a. Establish VX pitch attitude<br>b. Continue climb at <b class="wh">60 KIAS</b> (best angle with flaps 25)<br>c. Once the obstacle is cleared, accelerate to <b class="wh">64 KIAS</b><br>d. At a safe altitude, incrementally retract flaps<br>e. After flaps are retracted accelerate to <b class="wh">76 KIAS</b> (VY)</p></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 6-13</span>Obstacle after a soft-field takeoff: climb at VX until it is cleared, then adjust pitch to VY and retract flaps.</div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 600">
+        <rect x="0" y="520" width="760" height="80" class="ground"/>
+        <path d="M0 520H760" stroke="#3fe08f" stroke-width="3" opacity=".6"/>
+        <path d="M560 520V250M520 520L560 250L600 520" stroke="#ff4d5e" stroke-width="4" fill="none"/>
+        <text class="lbl" x="610" y="300" style="fill:#ff4d5e">OBSTACLE</text>
+        <path id="vx" class="draw" data-dur="2.2" d="M20 508H140C300 508 380 220 600 140L740 90" stroke="#ffb21f" stroke-width="6" fill="none"/>
+        <path id="vy" class="draw" data-d=".6" data-dur="2.2" d="M20 508H140C300 508 460 380 740 300" stroke="#3fe08f" stroke-width="6" fill="none"/>
+        <text class="lbl b" x="30" y="140" data-d="1.4" style="fill:#ffb21f">60 KIAS (VX, flaps 25)</text>
+        <text class="lbl b" x="200" y="570" data-d="1.8" style="fill:#3fe08f">64 KIAS (VY, flaps 25)</text>
+        <use href="#ac-side" class="fly acft" data-path="#vx" data-d="2.6" data-dur="5" data-scale="1.5" data-side data-loop/>
+        <use href="#ac-side" class="fly acft" data-path="#vy" data-d="2.6" data-dur="5" data-scale="1.5" data-side data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Soft-Field Takeoff step 6 a–e · AFH p. 6-13 · ACS PA.IV.C.S10, S11 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon's obstacle branch step c reads “accelerate to 64 KIAS (Vx)”; 64 KIAS is the POH flaps-up best angle speed. With the flaps still at 25° it is Paragon's best rate speed. Either way the number to fly is 64.</p><p>ACS S11: configure after a positive rate of climb has been verified or in accordance with the manufacturer's instructions. The POH flaps-25° takeoff says retract flaps slowly after obstacles are cleared and at a safe altitude.</p></aside>
+</section>
+
+<!-- 19 CLEANUP -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 7–8</span>Climb out · S12 · S14</div>
+  <h2 class="b">76 KIAS to a safe altitude, then cruise climb above 1,000 ft AGL</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 6">
+      <div class="step">Establish <b>cruise climb</b> above a minimum safe altitude (<b class="cy">1,000 ft AGL</b>).<span class="co">PARAGON STEP 7 · ACS S12</span></div>
+      <div class="step">Complete the <b>climb checklist</b>: best rate 76, best angle 64, enroute <b>87 KIAS</b>, fuel pump OFF at desired altitude.<span class="co">PARAGON STEP 8 · POH 4-18 · ACS S1</span></div>
+    </div>
+    <div class="col w45">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="76">0</span><small>KIAS</small></div><div class="k">VY flaps up</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="87">0</span><small>KIAS</small></div><div class="k">Enroute climb</div><div class="s2">better forward view</div></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 6-5</span>Takeoff power is recommended until at least 500 ft above the surrounding terrain or obstacles.</div>
+      <div class="call faa b"><span class="lbl">Noise abatement · S14 · AFH 6-14</span>Procedures are found in the Chart Supplements, local publications and from the tower. If unfamiliar, ask for the recommended procedures.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Soft-Field Takeoff steps 7–8 · POH VB-2960 p. 4-18 (climb checklist) · AFH pp. 6-5, 6-14</div>
+  <aside class="notes"><p>Paragon Figure 3-9 (the soft-field diagram) labels “Retract flaps, 87 KIAS (1,000' AGL)”. Read it with the written steps: flaps retracted incrementally at a safe altitude, VY 76, then the 87 KIAS enroute climb above 1,000 ft AGL.</p><p>POH 4-18: 87 KIAS produces better forward speed and increased visibility over the nose during the climb.</p></aside>
+</section>
+
+<!-- 20 WIND AND DIRECTIONAL CONTROL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S4 · S5 · S13 · R2a</span>Wind and directional control</div>
+  <h2 class="b">Find the wind, put the aileron into it, and steer with rudder</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 700 620">
+        <rect x="250" y="20" width="200" height="580" fill="#121a26" stroke="#2a3a58" stroke-width="3"/>
+        <path d="M350 40V590" stroke="#f7f4ec" stroke-width="4" stroke-dasharray="26 22"/>
+        <path class="draw" d="M40 260H200" stroke="#2ad8f0" stroke-width="8" marker-end="url(#arw-cy)" fill="none"/>
+        <path class="draw" data-d=".3" d="M40 330H200" stroke="#2ad8f0" stroke-width="8" marker-end="url(#arw-cy)" fill="none"/>
+        <text class="lbl-lg" x="30" y="220" style="fill:#2ad8f0">WIND</text>
+        <path id="cw" d="M350 580V60" fill="none"/>
+        <use href="#ac-top" class="fly acft" data-path="#cw" data-dur="5" data-scale="2.2" data-loop/>
+        <text class="lbl" x="470" y="200" style="fill:#3fe08f">AILERON</text><text class="lbl" x="470" y="230" style="fill:#3fe08f">INTO WIND</text>
+        <text class="lbl" x="470" y="420" style="fill:#ffb21f">RUDDER:</text><text class="lbl" x="470" y="450" style="fill:#ffb21f">STAY ON THE</text><text class="lbl" x="470" y="480" style="fill:#ffb21f">CENTERLINE</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>S4 · wind direction</b>: wind sock, wind tee or tetrahedron; without them, smoke, dust, wind farms or patterns on water.</li>
+        <li class="b"><b>S5 · controls</b>: full aileron into the wind at the start of the roll, reduced as the ailerons become effective; rudder keeps the nose straight.</li>
+        <li class="b">The airplane <b>weathervanes</b> into the wind; P-factor adds left yaw. Use whatever rudder keeps it rolling straight.</li>
+        <li class="b"><b>S13 · after lift-off</b>: hold wind-drift correction so the airplane stays over the runway and extended centerline.</li>
+      </ul>
+      <div class="call poh b"><span class="lbl">P100i · POH 4-2</span>Maximum demonstrated crosswind velocity: <b class="wh">17 KTS</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 6-6 to 6-8, 9-28 (wind clues) · PHAK p. 14-20 (wind direction indicators) · POH VB-2960 §4.3 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>ACS crosswind note for the takeoff tasks: if a crosswind does not exist, the knowledge of crosswind elements is evaluated orally. AFH 6-7: hold enough aileron into the wind to keep the upwind wing from rising; if it rises the airplane can skip sideways, which imposes severe side stresses on the landing gear.</p></aside>
+</section>
+
+<!-- 21 REJECTED TAKEOFF -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag rd">R3a · R3b</span>Rejected takeoff and engine failure</div>
+  <h2 class="b">Pick an abort point before you roll, and keep a plan for a failure after lift-off</h2>
+  <div class="row">
+    <div class="col">
+      <div class="draw-box" style="flex:0 0 260px">
+        <svg class="dw" viewBox="0 0 1000 260">
+          <rect x="20" y="120" width="960" height="90" fill="#121a26" stroke="#2a3a58" stroke-width="3"/>
+          <path d="M40 165H960" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="26 22"/>
+          <path class="draw" d="M560 100V230" stroke="#ff4d5e" stroke-width="6"/>
+          <text class="lbl" x="440" y="80" style="fill:#ff4d5e">NOT AIRBORNE HERE → ABORT</text>
+          <path id="rt" d="M60 165H560"/>
+          <use href="#ac-top" class="fly acft" data-path="#rt" data-dur="4" data-scale="1.5" data-rot="90" data-loop/>
+          <text class="lbl" x="620" y="250" style="fill:#3fe08f">ROOM TO STOP</text>
+        </svg>
+      </div>
+      <div class="call pf b"><span class="lbl">Paragon · Rejected Takeoff (Task E)</span>Reject for any abnormal engine indication or any problem that may affect safety. Call <b>“Abort”</b> and the nature of the problem, power to <b>idle</b>, brake as necessary with rudder for direction and aileron for crosswind, stop as soon as possible. Practiced on dual flights only.</div>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">AFH 6-14 · abort point</span>Identify a point along the runway at which the airplane should be airborne. If it is not, discontinue the takeoff. POH/AFM takeoff + landing ground rolls together estimate the runway needed to accelerate and stop.</div>
+      <div class="call poh b"><span class="lbl">POH 3-14 · power loss during takeoff</span>Runway remaining: land and stop straight ahead. Insufficient runway: safe airspeed, flaps as required, only shallow turns.</div>
+      <div class="call warn b"><span class="lbl">AFH 6-14</span>Failure in the climb: lower the nose immediately to avoid a stall and glide, preferably straight ahead.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Rejected Takeoff (Task E) · AFH FAA-H-8083-3C p. 6-14 · POH VB-2960 §3.5b (p. 3-14) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>POH 3-14, if sufficient altitude has been gained to attempt a restart: maintain 76 KIAS, fuel selector to a tank containing fuel, fuel pump ON, mixture RICH, alternate air OPEN. AFH 6-14: at a climb pitch without power the airplane is at or near a stalling AOA; do not attempt to turn back unless previously trained for it and sufficient altitude exists.</p><p>On a soft surface braking is weaker (PHAK 11-12: surface condition affects braking effectiveness), so the abort point must leave more room than on pavement. Brief it aloud: “If we are not airborne by the windsock, I abort.”</p><p>Inadequate acceleration is itself a reason to reject (AFH 6-14), and it is the most likely problem on a soft field.</p></aside>
+</section>
+
+<!-- 22 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Every element · common errors</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 23 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S9 · S10 · S12</span>Completion standards</div>
+  <h2 class="b">Lift off slow, stay in ground effect, then hold the climb speed</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">+<span class="count" data-to="10">0</span>/−5<small>kt</small></div><div class="k">Private · VX or VY</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="5">0</span><small>kt</small></div><div class="k">Commercial · CFI</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="60">0</span><small>KIAS</small></div><div class="k">Accelerate to in ground effect</div><div class="s2">Paragon, flaps 25°</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px">
+    <tr><th>Test</th><th>Task</th><th>Climb airspeed (S10, S12)</th><th>Extra</th></tr>
+    <tr><td class="k">Private Pilot · ACS-6C</td><td class="mono">PA.IV.C</td><td class="n">+10/−5 kt</td><td>—</td></tr>
+    <tr><td class="k">Commercial Pilot · ACS-7B</td><td class="mono">CA.IV.C</td><td class="n">±5 kt</td><td>—</td></tr>
+    <tr><td class="k">Flight Instructor · ACS-25</td><td class="mono">AI.VII.C</td><td class="n">±5 kt</td><td>Demonstrate and simultaneously explain · K8 / S15 common errors</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C pp. 21–22 · FAA-S-ACS-7B pp. 21–22 · FAA-S-ACS-25 pp. 37–38 · Paragon P100i V1.6 completion standards 10, 12</div>
+  <aside class="notes"><p>The speed is held “to a safe maneuvering altitude” (S12). The CFI ACS requires the evaluator to select at least two takeoff and two landing tasks from Area VII.</p></aside>
+</section>
+
+<!-- 24 RISK WIND -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R2a–R2d · identify, assess, mitigate</div>
+  <h2 class="b sm">Wind risks: crosswind, wind shear, tailwind, wake turbulence</h2>
+  <div class="row">
+    <div class="col w45">
+      <figure class="fig b l"><div class="im"><img src="img/phak-12-17.webp" alt="FAA illustration of an airplane taking off into a microburst: first an increasing headwind, then a strong downdraft, then an increasing tailwind that pushes it toward the ground"></div>
+        <figcaption><b>Figure 12-17.</b> Effects of a microburst wind. PHAK p. 12-11</figcaption></figure>
+    </div>
+    <div class="col">
+      <div class="el b"><span class="c cr">R2a</span><span class="x"><b>Crosswind.</b><span class="why">Check the components against the 17 kt demonstrated value; full aileron into the wind, rudder for the centerline, drift correction after lift-off.</span></span></div>
+      <div class="el b"><span class="c cr">R2b</span><span class="x"><b>Windshear.</b><span class="why">Headwind → downdraft → tailwind on a microburst departure. Associated with fronts, thunderstorms, inversions and strong winds aloft: be alert for it there.</span></span></div>
+      <div class="el b"><span class="c cr">R2c</span><span class="x"><b>Tailwind.</b><span class="why">A tailwind 10% of takeoff speed adds about 21% to takeoff distance. Pick the runway most into the wind.</span></span></div>
+      <div class="el b"><span class="c cr">R2d</span><span class="x"><b>Wake turbulence.</b><span class="why">Behind a larger aircraft: note its rotation point, rotate before it, climb above its path until turning clear (AIM 7-4-6).</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>ACS PA.IV.C / CA.IV.C / AI.VII.C R2a–R2d · PHAK pp. 11-15, 12-11 · AIM 7-4-6b6 · AFH pp. 6-1, 6-6 · POH VB-2960 §4.3</div>
+  <aside class="notes"><p>PHAK 12-11: during an inadvertent takeoff into a microburst the airplane may first see a performance-increasing headwind, then downdrafts, then a rapidly increasing tailwind that can cause terrain impact. On a soft field, where the airplane is already slow and in ground effect, there is no margin for that.</p></aside>
+</section>
+
+<!-- 25 RISK OTHER -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1 · R2e · R3–R6</div>
+  <h2 class="b sm">Runway, surface, abnormal operations, traffic, low altitude, distraction</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Selection of runway based on pilot capability, airplane performance and limitations, available distance, and wind.</b><span class="why">Work the POH flaps-25° charts, add margin for the soft surface, check the Chart Supplement for surface and slope, choose the runway most into the wind.</span></span></div>
+  <div class="el b"><span class="c cr">R2e</span><span class="x"><b>Takeoff surface/condition</b> (AI: runway surface/condition).<span class="why">Grass, mud, snow and standing water slow acceleration and reduce braking; an upslope lengthens the roll.</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Abnormal operations, including planning for: a. Rejected takeoff · b. Potential engine failure in takeoff/climb phase of flight.</b><span class="why">Brief an abort point; Paragon “Abort” call and idle; POH engine power loss during takeoff, straight ahead.</span></span></div>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Collision hazards.</b><span class="why">Clear the approach and takeoff paths before taxiing on; keep scanning during the climb.</span></span></div>
+  <div class="el b"><span class="c cr">R5</span><span class="x"><b>Low altitude maneuvering, including stall, spin, or CFIT.</b><span class="why">The airplane flies below a safe climb speed in ground effect: stay level until VX, climb in coordinated flight, no steep turns near the ground.</span></span></div>
+  <div class="el b"><span class="c cr">R6</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Takeoff and initial climb are short phases often taken for granted, yet 1 out of 5 accidents occur there. Distraction and fixation displace tasks of greater importance: finish checklists and the briefing before taxiing on. In the climb, do not fixate on pitch or the airspeed indicator and neglect bank.</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS R1–R6 · AFH pp. 2-14, 6-1, 6-5, 6-6, 6-13, 6-14 · PHAK pp. 11-12, 11-13 · POH VB-2960 §3.5b, Section 5 · Paragon P100i V1.6 Task E</div>
+</section>
+
+<!-- 26 SKILLS 1 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S7</div>
+  <h2 class="b sm">Skills before the wheels leave the surface</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Complete the appropriate checklist(s).</b><span class="why">Before takeoff, takeoff briefing, climb checklist.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Make radio calls as appropriate.</b><span class="why">CTAF announcement or takeoff clearance.</span></span></div>
+  <div class="el b"><span class="c cs">S3</span><span class="x"><b>Verify assigned/correct runway.</b><span class="why">Heading bug set to the runway in use or as assigned by ATC; runway signs and number match before rolling on.</span></span></div>
+  <div class="el b"><span class="c cs">S4</span><span class="x"><b>Determine wind direction with or without visible wind direction indicators.</b></span></div>
+  <div class="el b"><span class="c cs">S5</span><span class="x"><b>Position the flight controls for the existing wind, if applicable.</b></span></div>
+  <div class="el b"><span class="c cs">S6</span><span class="x"><b>Clear the area, maintain necessary flight control inputs, taxi into takeoff position and align the airplane on the runway centerline without stopping, while advancing the throttle smoothly to takeoff power.</b><span class="why">Paragon steps 2–4: flaps 25°, full up elevator, brisk pace, no braking.</span></span></div>
+  <div class="el b"><span class="c cs">S7</span><span class="x"><b>Confirm takeoff power and proper engine and flight instrument indications.</b><span class="why">Static RPM 2,240–2,340, engine instruments green, airspeed alive.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C, 7B, 25 Soft-Field Takeoff and Climb skills S1–S7 · Paragon P100i V1.6 steps 1–5 · AFH pp. 2-22, 6-1</div>
+</section>
+
+<!-- 27 SKILLS 2 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S8–S14 · AI S15</div>
+  <h2 class="b sm">Skills from the nose-high roll to a safe maneuvering altitude</h2>
+  <div class="el b"><span class="c cs">S8</span><span class="x"><b>Establish and maintain a pitch attitude that transfers the weight of the airplane from the wheels to the wings as rapidly as possible.</b></span></div>
+  <div class="el b"><span class="c cs">S9</span><span class="x"><b>Lift off at the lowest possible airspeed and remain in ground effect while accelerating to VX or VY, as appropriate.</b></span></div>
+  <div class="el b"><span class="c cs">S10</span><span class="x"><b>Establish a pitch attitude for VX or VY, as appropriate, and maintain selected airspeed</b> +10/−5 kt (Private) / ±5 kt (Commercial, CFI) <b>during the climb.</b></span></div>
+  <div class="el b"><span class="c cs">S11</span><span class="x"><b>Configure the airplane after a positive rate of climb has been verified or in accordance with airplane manufacturer's instructions.</b></span></div>
+  <div class="el b"><span class="c cs">S12</span><span class="x"><b>Maintain VX or VY, as appropriate,</b> +10/−5 kt / ±5 kt <b>to a safe maneuvering altitude.</b></span></div>
+  <div class="el b"><span class="c cs">S13</span><span class="x"><b>Maintain directional control and proper wind-drift correction throughout takeoff and climb.</b></span></div>
+  <div class="el b"><span class="c cs">S14</span><span class="x"><b>Comply with noise abatement procedures, as applicable.</b></span></div>
+  <div class="el b"><span class="c cs">S15</span><span class="x"><b>Analyze and correct common errors related to this Task.</b> (CFI only; with K8)<span class="why">Next slide.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C pp. 21–22 · FAA-S-ACS-7B pp. 21–22 · FAA-S-ACS-25 pp. 37–38 (the CFI “demonstrates and simultaneously explains how to” each skill)</div>
+</section>
+
+<!-- 28 ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">AFH 6-14</span>Common errors · AI K8 · S15</div>
+  <h2 class="b sm">Six errors from the AFH soft-field list, each with the fix the FAA text gives</h2>
+  <div class="errs">
+    <div class="er b"><h4>1 · Failure to review AFM/POH and performance charts prior to takeoff</h4><p><span class="lb fx">Fix · AFH 6-1</span>Before going to the airplane, check the POH/AFM performance charts to determine the predicted performance and decide if the airplane is capable of a safe takeoff and climb.</p></div>
+    <div class="er b"><h4>3 · Insufficient back-elevator pressure during initial takeoff roll resulting in inadequate AOA</h4><p><span class="lb fx">Fix · AFH 6-13</span>As the airplane accelerates, apply enough back-elevator pressure to establish a positive AOA and to reduce the weight supported by the nose-wheel.</p></div>
+    <div class="er b"><h4>4 · Failure to cross-check engine instruments for indications of proper operation after applying power</h4><p><span class="lb fx">Fix · AFH 6-3</span>Check the engine instruments for indications of a malfunction during the takeoff roll.</p><p><span class="lb fx">POH §2.7</span>Static RPM 2,240–2,340.</p></div>
+    <div class="er b"><h4>5 · Poor directional control</h4><p><span class="lb cz">Cause · AFH 6-3</span>Engine torque and P-factor at the initial speeds tend to pull the nose to the left.</p><p><span class="lb fx">Fix · AFH 6-3</span>Use whatever rudder pressure is needed, aileron into any crosswind; avoid the brakes for steering.</p></div>
+    <div class="er b"><h4>6 · Climbing too high after lift-off and not leveling off low enough to maintain ground effect attitude</h4><p><span class="lb fx">Fix · AFH 6-13</span>After becoming airborne, gently lower the nose with the wheels clear of the surface to allow the airplane to accelerate.</p><p><span class="lb fx">Paragon step 6</span>Accelerate to 60 KIAS in ground effect.</p></div>
+    <div class="er b"><h4>8 · Allowing the airplane to “mush” or settle resulting in an inadvertent touchdown after lift-off</h4><p><span class="lb cz">Cause · AFH 6-13</span>Transitioning out of ground effect, the airplane tends to settle back onto the surface, even with full power.</p><p><span class="lb fx">Fix · AFH 6-13</span>Remain in ground effect until at least VX is reached.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH 8083-3C pp. 6-13–6-14 list (No. = position) · fixes AFH 6-1, 6-3, 6-13 · POH §2.7 · Paragon step 6</div>
+  <aside class="notes"><p>Card numbers are the positions of the items in the AFH bulleted list. Full AFH list: failure to review AFM/POH and charts; failure to clear the area; insufficient back-elevator pressure during the initial roll; failure to crosscheck engine instruments; poor directional control; climbing too high after lift-off and not leveling off low enough; abrupt and/or excessive elevator while leveling off; allowing the airplane to mush or settle and touch down; climbing out of ground effect before sufficient climb speed; failure to anticipate the pitch-up as the airplane climbs out of ground effect.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

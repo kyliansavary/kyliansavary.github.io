@@ -1,0 +1,759 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accelerated Stalls (Seminole) · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+<style>
+.mini{font-size:23px;line-height:1.36}
+.el.sm{padding:9px 0}.el.sm .x{font-size:23px}.el.sm .x .why{font-size:20px}
+.errs.c3{grid-template-columns:repeat(3,1fr);gap:12px}
+.errs.c3 .er{padding:14px 20px}.errs.c3 .er h4{font-size:25px;margin-bottom:6px}.errs.c3 .er p{font-size:20px;line-height:1.3}.errs.c3 .er p+p{margin-top:3px}.errs.c3 .er .lb{font-size:12px}
+table.t.tight td{padding:9px 16px;font-size:22px}table.t.tight th{padding:11px 16px}
+.card.sm{padding:16px 22px}.card.sm h3{font-size:26px;margin-bottom:6px}.card.sm p{font-size:21px;line-height:1.34}
+</style>
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Accelerated Stalls (Seminole)","codes":["CA.VII.D","AI.X.E"],"aircraft":"Piper Seminole · PA-44-180","back":"../../#maneuvers",
+"acs":{"CA.VII.D":["K1","K2","K3","K4","R1","R2","R3","R4","R5","R6","R7","R8","S1","S2","S3","S4","S5","S6","S7","S8","S9"],
+"AI.X.E":["K1","K2","K3","K4","K5","K6","R1","R2","R3","R4","R5","R6","R7","R8","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"]}}</script>
+<!-- Original twin sprites drawn for this deck (Savary Lesson Plans): low wing, two wing nacelles, T-tail stabilator, the Seminole layout described in POH 7.3/7.5.
+     me-top: top view, nose up. me-side: side view, nose right. me-front: front view. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="me-top" fill="currentColor">
+  <path d="M0-31c3.2 0 4.4 4.5 4.4 10.5V17l-1.4 9h-6l-1.4-9V-20.5C-4.4-26.5-3.2-31 0-31z"/>
+  <path d="M-43-3H43l-1.2 8.5H-41.8z"/>
+  <rect x="-21" y="-19" width="8.4" height="27" rx="4.2"/><rect x="12.6" y="-19" width="8.4" height="27" rx="4.2"/>
+  <path d="M-25.5-21.5h17.4M8.1-21.5h17.4" stroke="currentColor" stroke-width="2.4"/>
+  <path d="M-14 22.5h28v4.6h-28z"/>
+  <path d="M-2.6-23h5.2v7h-5.2z" fill="#0b1424" opacity=".7"/>
+</g>
+<g id="me-side" fill="currentColor">
+  <path d="M-36-1h7l4-13h5l2 11h33c7 0 12 2 14 5c-2 3-7 4-14 4H-32z"/>
+  <path d="M-31-17h15v3.2h-15z"/>
+  <path d="M15-6l7-1v5h-7z" fill="#0b1424" opacity=".7"/>
+  <ellipse cx="9" cy="4" rx="11" ry="3.6" opacity=".85"/>
+  <path d="M21-5v18" stroke="currentColor" stroke-width="1.6" opacity=".7"/>
+</g>
+<g id="me-front" fill="currentColor">
+  <path d="M-54 3L-8 0H8L54 3v3.6L8 4.2H-8L-54 6.6z"/>
+  <circle r="8.5"/>
+  <circle cx="-19" cy="4" r="5.4"/><circle cx="19" cy="4" r="5.4"/>
+  <path d="M-19-8v24M19-8v24" stroke="currentColor" stroke-width="1.6" opacity=".7"/>
+  <path d="M-1.7-27h3.4v19h-3.4z"/>
+  <path d="M-15-29.5h30v3h-30z"/>
+</g>
+</defs></svg>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Slow flight &amp; stalls · AMEL</span>Commercial · CFI</div>
+  <h1 class="b" style="margin-top:26px">Accelerated<br>Stalls</h1>
+  <div class="sub b">Piper Seminole PA-44-180<br>45° bank · throttles idle<br>recover no lower than 3,000 ft AGL</div>
+  <div class="codes b"><span><b>CA.VII.D</b> Commercial ACS-7B</span><span><b>AI.X.E</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:90px;top:110px;width:780px;height:700px">
+    <svg class="dw" viewBox="0 0 1000 900">
+      <path class="ghost" d="M260 720H420A220 220 0 0 0 640 500A220 220 0 0 0 575.6 344.4L420 188.8"/>
+      <path id="hero" class="path draw" data-dur="3.4" d="M260 720H420A220 220 0 0 0 640 500A220 220 0 0 0 575.6 344.4L420 188.8"/>
+      <circle class="pt" cx="300" cy="720" r="9"/>
+      <circle class="pt" cx="420" cy="720" r="9"/>
+      <g class="b" data-d="1.6"><circle cx="575.6" cy="344.4" r="16" fill="none" stroke="#ff4d5e" stroke-width="4"><animate attributeName="r" values="12;30;12" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.2;1" dur="1.6s" repeatCount="indefinite"/></circle></g>
+      <text class="lbl b" x="240" y="775" data-d=".6">15" MP · SLOW TO 100 KIAS</text>
+      <text class="lbl b" x="240" y="810" data-d="1" style="fill:#3fe08f">45° BANK · THROTTLES IDLE</text>
+      <text class="lbl b" x="680" y="520" data-d="1.3" style="fill:#2ad8f0">BACK PRESSURE ↑ · G ↑</text>
+      <text class="lbl b" x="610" y="330" data-d="1.8" style="fill:#ff4d5e">BUFFET</text>
+      <text class="lbl b" x="610" y="300" data-d="2.2" style="fill:#3fe08f">RECOVER</text>
+      <text class="lbl b" x="200" y="150" data-d="2.6" style="fill:#f7f4ec">AOA ↓ FIRST · WINGS LEVEL · POWER</text>
+      <use href="#me-top" class="fly acft" data-path="#hero" data-dur="9" data-scale="1.5" data-loop/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers the accelerated stall for two tests flown in a multiengine airplane: Commercial Pilot (CA.VII.D) and Flight Instructor (AI.X.E). The ACS task text is the same in a single and a twin; the airplane, its numbers and the school procedure change.</p><p>Airplane: Piper Seminole PA-44-180 with G1000. Numbers come from the Seminole POH (VB-2636) and the Paragon PA-44 Pilot Training Supplement Rev 4.0, Accelerated Stalls (p. 108). Confirm them against the POH in the airplane you fly.</p></aside>
+</section>
+
+<!-- 2 ROUTE -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from the task in a twin to the common errors</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="520">1 · The task</text><text class="lbl" x="20" y="550">ACS in a twin · where it happens</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="380" y="90">2 · Aerodynamics</text><text class="lbl" x="380" y="60">AOA · load factor · VO · two engines</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="790" y="490">3 · Seminole procedure</text><text class="lbl" x="790" y="520">Paragon steps · sight picture · power and VMC</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1150" y="70">4 · ACS standards</text><text class="lbl" x="1150" y="40">every element · risks · skills</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1380" y="380">5 · Common errors</text><text class="lbl" x="1380" y="410">AFH list · FAA fix</text></g>
+      <use href="#me-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>Commercial applicants adding or holding AMEL are tested on CA.VII.D; CFI applicants on AI.X.E, which adds “purpose of and procedures for” (K1), common errors (K6) and “analyze and correct common errors” (S10).</p></aside>
+</section>
+
+<!-- 3 THE TASK IN A TWIN -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS</span>The task · AMEL notes</div>
+  <h2 class="b sm">The same task in a single or a twin, with one extra note for multiengine recovery</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b mini"><span class="lbl">Objective · CA.VII.D</span>“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with accelerated stalls (power-on or power-off).”</div>
+      <div class="call faa b mini"><span class="lbl">Objective · AI.X.E</span>“To determine the applicant understands accelerated stalls (power-on and power-off), can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.”</div>
+      <div class="call b mini"><span class="lbl">Task note (both)</span>“See Appendix 2: Safety of Flight and Appendix 3: Aircraft, Equipment, and Operational Requirements &amp; Limitations for information related to this Task.”</div>
+    </div>
+    <div class="col">
+      <div class="el sm b"><span class="c ck">CA</span><span class="x"><b>Adding AMEL to a commercial certificate</b><span class="why">Additional rating table: an ASEL holder is tested on Area VII “All” tasks, which includes Task D (ACS-7B p. 72).</span></span></div>
+      <div class="el sm b"><span class="c ck">AI</span><span class="x"><b>“For multiengine the evaluator must select Task A and Task C, D, or E.”</b><span class="why">Area of Operation X note (ACS-25 p. 64). Task E is Accelerated Stalls.</span></span></div>
+      <div class="el sm b"><span class="c cs">App 3</span><span class="x"><b>“In a multiengine airplane a successful recovery occurs at the first indication of a stall.”</b><span class="why">Appendix 3, Task D (ACS-7B p. 78) / Task E (ACS-25 p. 103). The rest of this note is taught on the power and VMC slide.</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-7B pp. 48, 72, 78 · FAA-S-ACS-25 pp. 64, 69, 103</div>
+  <aside class="notes"><p>Note the wording difference: the Commercial ACS says power-on <i>or</i> power-off; the CFI ACS says power-on <i>and</i> power-off. The Paragon Seminole procedure flies it with both throttles at idle.</p><p>Both ACSs list these references for the task: AC 61-67; FAA-H-8083-2, FAA-H-8083-3, FAA-H-8083-25; POH/AFM (the CFI task adds FAA-H-8083-9). The Paragon supplement header lists the task as “Commercial VII.D.; CFI XI.D.”; in the current CFI ACS (FAA-S-ACS-25) it is AI.X.E.</p></aside>
+</section>
+
+<!-- 4 OBJECTIVE / PURPOSE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 5-19</span>Purpose · AI K1</div>
+  <h2 class="b">Experience a stall above the 1 G stall speed, and learn to recover instinctively</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH · objectives of the demonstration</span>“…to determine the stall characteristics of the airplane, experience stalls at speeds greater than the +1G stall speed, and develop the ability to instinctively recover at the onset of such stalls.”</div>
+      <div class="call faa b"><span class="lbl">AFH · definition</span>Stalls encountered any time the G-load exceeds +1G are called <b class="wh">“accelerated maneuver stalls.”</b> An accelerated stall is typically demonstrated during steep turns.</div>
+      <div class="call faa b"><span class="lbl">AFH 13-20 · in a multiengine airplane</span>“The entry method for the maneuver is no different than for a single-engine airplane.”</div>
+    </div>
+    <div class="col w45">
+      <div class="call pf b"><span class="lbl">Paragon PA-44 · p. 108</span>Conditions: <b>VFR</b>. Objective: “To determine that the applicant exhibits satisfactory knowledge, risk management and skills related to accelerated (power-on or power-off) stalls.” Diagram: N/A.</div>
+      <div class="el b"><span class="c ck">AI K1</span><span class="x"><b>Purpose of and procedures for accelerated stalls.</b><span class="why">Purpose: this slide. Procedure: the Paragon Seminole section (slides 17–24).</span></span></div>
+      <div class="call tip b"><span class="lbl">Who flies it</span>Only commercial and flight instructor applicants may be required to perform it on a practical test, but <b>all pilots</b> should know the situations that cause it (AFH 5-19).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 5-19, 13-20 · Paragon PA-44 Pilot Training Supplement Rev 4.0 p. 108</div>
+  <aside class="notes"><p>Read the AFH objective aloud: three goals. Stall characteristics, stalls above the 1 G stall speed, instinctive recovery.</p><p>AFH 13-20 adds only a few multiengine points to this maneuver: the same entry as a single, 45° of bank, never above the manufacturer's recommended speed, VA or VO, completion no lower than 3,000 ft AGL, a good speed reduction rate of about 3 to 5 knots per second, and recovery promptly at the stall warning.</p></aside>
+</section>
+
+<!-- 5 WHERE IT HAPPENS -->
+<section data-part="why">
+  <div class="kick b"><span class="tag rd">K3 · AI K4 · R1</span>Factors leading to an accelerated stall</div>
+  <h2 class="b sm">It happens in turns and pull-ups, most famously when overshooting base to final</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 640">
+        <rect x="690" y="30" width="56" height="230" rx="4" fill="#1a2233" stroke="#5a6b8a" stroke-width="2"/>
+        <path d="M718 50V240" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="18 14"/>
+        <text class="lbl" x="560" y="140">RUNWAY</text>
+        <path class="ghost" d="M718 260V420"/>
+        <path class="draw" data-d=".2" d="M60 600H518A200 200 0 0 0 718 400V262" stroke="#2ad8f0" stroke-width="4" fill="none" stroke-dasharray="14 10" data-keepdash/>
+        <text class="lbl b" x="60" y="575" data-d=".4" style="fill:#2ad8f0">PLANNED BASE-TO-FINAL</text>
+        <path id="ovs" class="path draw" data-d="1" data-dur="2.6" d="M60 600H600A200 200 0 0 0 800 400A140 140 0 0 0 718 300"/>
+        <text class="lbl b" x="380" y="630" data-d="1.4" style="fill:#ffb21f">TAILWIND ON BASE · TURN LATE</text>
+        <g class="b" data-d="2.6"><circle cx="800" cy="400" r="12" fill="#ff4d5e"/><text class="lbl" x="540" y="390" style="fill:#ff4d5e">OVERSHOOT</text></g>
+        <g class="b" data-d="3.1"><text class="lbl" x="420" y="250" style="fill:#ff4d5e">THEN: MORE BANK</text><text class="lbl" x="420" y="278" style="fill:#ff4d5e">+ BACK PRESSURE</text><text class="lbl" x="420" y="306" style="fill:#ff4d5e">+ BOTTOM RUDDER</text></g>
+        <use href="#me-top" class="fly acft" data-path="#ovs" data-dur="6" data-d="1" data-scale="1.3" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">The AFH lists the usual setups: <b>improperly executed turns</b>, <b>stall and spin recoveries</b>, <b>pullouts from steep dives</b>, and <b>overshooting a base-to-final turn</b>.</li>
+        <li class="b">PHAK: more than 25% of GA fatal accidents occur during the <b>maneuvering</b> phase; half of those involve <b>stall/spin</b>.</li>
+        <li class="b">In a twin, spin awareness is greatest in stall practice, slow flight, VMC demonstrations and <b>any high asymmetric thrust</b> at low speed / high AOA (AFH 13-18).</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">Preventive actions · AFH 5-20</span>At base-to-final altitude be reluctant to use more than <b>30° of bank</b>, do not make a skidding turn to fix an overshoot, and <b>go around</b>.</div>
+      <div class="el b"><span class="c ck">K3</span><span class="x"><b>Factors leading to an accelerated stall and preventive actions.</b><span class="why">Also AI.X.E.K4 (same words)</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 5-19, 5-20, 13-18 · PHAK FAA-H-8083-25C p. 5-26 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Walk through the drawing: a tailwind on base raises groundspeed, the pilot turns late, overshoots, then steepens the bank, pulls, and adds inside (bottom) rudder to bring the nose around. More bank and more back pressure raise the load factor and the stall speed at the moment the airplane is slow and low. AFH 5-20: the safest action for an overshoot is a go-around.</p><p>AFH 13-18: in a multiengine airplane the yawing moment at the stall can come from rudder input or from asymmetrical thrust.</p></aside>
+</section>
+
+<!-- 6 SECTION AERO -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Aerodynamics</span>K1–K3 · AI K2–K4</div>
+  <h2 class="b" style="font-size:100px">Same critical angle,<br>higher airspeed</h2>
+</section>
+
+<!-- 7 CRITICAL AOA -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · AI K2</span>Angle of attack</div>
+  <h2 class="b">The wing stalls at one angle of attack, at any airspeed, attitude or power</h2>
+  <div class="row">
+    <div class="col w55">
+      <figure class="fig b l"><div class="im"><img src="img/afh-5-8.webp" alt="FAA illustration of an airfoil at 10, 16 and 17 degrees angle of attack, showing smooth flow, then separation beginning, then full separation at the stall"></div>
+      <figcaption><b>Figure 5-8.</b> Critical angle of attack and stall. AFH p. 5-12</figcaption></figure>
+      <div class="el b"><span class="c ck">K1</span><span class="x"><b>Aerodynamics associated with accelerated stalls in various airplane configurations, including the relationship between angle of attack, airspeed, load factor, power setting, airplane weight and center of gravity, airplane attitude, and yaw effects.</b><span class="why">Also AI.X.E.K2 · taught on slides 7–14</span></span></div>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 5-12</span>“It is possible to exceed the critical AOA at any airspeed, at any attitude, and at any power setting.”</div>
+      <div class="call faa b"><span class="lbl">PHAK 5-25</span>A given aircraft always stalls at the <b>same AOA</b> regardless of airspeed, weight, load factor, or density altitude. The critical AOA varies from about <b>16° to 20°</b> depending on design.</div>
+      <ul class="b">
+        <li class="b">The <b>stall speed</b> is not fixed; the <b>stall AOA</b> is.</li>
+        <li class="b">In a turn or pull-up the wing must make more lift, so it flies at a higher AOA at the same airspeed: the critical AOA arrives <b class="am">sooner, at a higher airspeed</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 5-12, Figure 5-8 · PHAK FAA-H-8083-25C p. 5-25</div>
+  <aside class="notes"><p>Key sentence for the whole lesson: the airplane does not stall at a speed, it stalls at an angle. The angles in the figure are the FAA's illustration, not Seminole values.</p><p>AFH 13-19: stall characteristics vary among multiengine airplanes just as they do with single-engine airplanes, yet the most important recovery step is the same in all airplanes: reduce the AOA.</p></aside>
+</section>
+
+<!-- 8 LOAD FACTOR -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · AI K2</span>Load factor in a level turn</div>
+  <h2 class="b">At 45° of bank the wing must carry about 1.41 times the airplane's weight</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/phak-5-52.webp" alt="FAA illustration: in a 60 degree banked level turn, gravity of 1 G and centrifugal force of 1.73 G combine into a load factor of 2 G"></div>
+      <figcaption><b>Figure 5-52.</b> Two forces cause load factor during turns. PHAK p. 5-34</figcaption></figure>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="1.41">0</span><small>G</small></div><div class="k">45° level turn</div><div class="s2">The ACS task bank</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="3.8">0</span><small>G</small></div><div class="k">Seminole · flaps up</div><div class="s2">POH 2.19 limit</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="2.0">0</span><small>G</small></div><div class="k">Seminole · flaps down</div><div class="s2">so never with flaps (AFH 5-19)</div></div>
+      </div>
+      <ul class="b" style="margin-top:20px">
+        <li class="b">In a coordinated level turn, load factor comes from <b>weight + centrifugal force</b>.</li>
+        <li class="b">The pilot supplies the extra lift with <b>back pressure</b>, which raises the AOA.</li>
+        <li class="b">AFH 5-19: the added back pressure increases lift and G load, pushes the pilot down in the seat, and the extra drag <b>may slow the airplane</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK p. 5-34 · AFH p. 5-19 · POH VB-2636 §2.19 · 45° value calculated: 1 ÷ cos 45° = 1.414</div>
+  <aside class="notes"><p>Math: 1 ÷ cos(45°) = 1 ÷ 0.707 = 1.414. At 60°, 1 ÷ 0.5 = 2.0, which the PHAK states directly. PHAK Figure 5-53 shows the curve rising at “a terrific rate” after 45°–50°.</p><p>POH 2.19 also gives a negative limit of −1.5 G, and “No inverted maneuvers approved.” The sensation of G (K2/AI K3, “feel”) is a stall cue: the seat pressure grows as the back pressure grows.</p></aside>
+</section>
+
+<!-- 9 STALL SPEED -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · AI K2</span>Load factor and stall speed</div>
+  <h2 class="b">Stall speed rises with the square root of the load factor</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/phak-5-54.webp" alt="FAA chart: ratio of accelerated stall speed to unaccelerated stall speed versus G load, with a second panel giving accelerated stall speed for unaccelerated stall speeds from 40 to 150 knots"></div>
+      <figcaption><b>Figure 5-54.</b> Load factor changes stall speed. PHAK p. 5-35</figcaption></figure>
+    <div class="col">
+      <table class="t tight b">
+        <tr><th>Level turn</th><th>Load factor</th><th>× 1 G stall</th><th>Seminole, 57 KIAS</th></tr>
+        <tr><td class="k">0°</td><td class="n">1.00</td><td class="n">1.00</td><td class="n">57 KIAS</td></tr>
+        <tr><td class="k">30°</td><td class="n">1.15</td><td class="n">1.07</td><td class="n">≈ 61 KIAS</td></tr>
+        <tr><td class="k">45°</td><td class="n">1.41</td><td class="n">1.19</td><td class="n">≈ 68 KIAS</td></tr>
+        <tr><td class="k">60°</td><td class="n">2.00</td><td class="n">1.41</td><td class="n">≈ 81 KIAS</td></tr>
+      </table>
+      <div class="call poh b"><span class="lbl">POH Figure 5-5 · Stall Speed Vs. Angle of Bank</span>Example: “Angle of bank: 30° · Weight: 3430 lbs. · Wing flaps up · Stall speed: 58.5 KIAS”. The AFH says to know the published 45°, flaps-up stall speed <b>before</b> performing the maneuver.</div>
+      <div class="call faa b"><span class="lbl">PHAK 5-35</span>An aircraft with a 50-knot unaccelerated stall speed can be stalled at <b>100 knots</b> by inducing 4 Gs.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK pp. 5-34, 5-35, 8-9 (green arc = VS1) · AFH p. 5-19 · POH VB-2636 §2.5 (green band 57 KTS), Figure 5-5 · Paragon PA-44 p. 12 (VS 57) · Seminole column calculated: 57 × √(load factor), rounded</div>
+  <aside class="notes"><p>Math for the Seminole column (57 KIAS = bottom of the green arc, which the PHAK defines as VS1, for most aircraft the power-off stall speed at maximum takeoff weight, clean): √1.155 = 1.075 → 61.3; √1.414 = 1.189 → 67.8; √2 = 1.414 → 80.6. These are calculated estimates. The POH chart (Figure 5-5) is the published source and gives lower values at lighter weights: its own example is 58.5 KIAS at 30° and 3,430 lb.</p><p>Paragon slows to 100 KIAS before rolling in, so in the 45° turn at idle the speed decays until the stall warning arrives above the accelerated stall speed.</p></aside>
+</section>
+
+<!-- 10 VA / VO -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · S4 · AI K2</span>Maneuvering speed</div>
+  <h2 class="b">Below VO the wing stalls before it can overstress the airplane</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/phak-5-55.webp" alt="FAA typical V-g diagram: load factor versus indicated airspeed, with the accelerated stall line meeting the limit load factor at maneuvering speed, the normal operating range, caution range and structural damage areas"></div>
+      <figcaption><b>Figure 5-55.</b> Typical Vg diagram. PHAK p. 5-38</figcaption></figure>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 5-19</span>At speeds up to VA or VO the airplane reaches the critical AOA, <b>which unloads the wing</b>, before exceeding the design load limit. Above VA or VO it can reach its design load limit at less than the critical AOA.</div>
+      <table class="t tight b">
+        <tr><th>Seminole · POH §2.3</th><th>VO</th></tr>
+        <tr><td class="k">3,800 lb gross weight</td><td class="n">135 KIAS</td></tr>
+        <tr><td class="k">2,870 lb gross weight</td><td class="n">115 KIAS</td></tr>
+      </table>
+      <div class="call poh b"><span class="lbl">POH 2.3 · caution</span>“Maneuvering speed decreases at lighter weight as the effects of aerodynamic forces become more pronounced. Linear interpolation may be used for intermediate gross weights.”</div>
+      <div class="call pf b"><span class="lbl">Paragon step 6</span>Slow to <b class="cy">100 KIAS</b>: below the lowest published VO (115 KIAS at 2,870 lb).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 5-19 · PHAK pp. 5-35, 5-38 · Seminole POH VB-2636 §2.3, §4.3 · Paragon PA-44 p. 108 step 6</div>
+  <aside class="notes"><p>On the Vg diagram, the curved “accelerated stall” line is the maximum lift the wing can make at each airspeed. Where it meets the limit load factor is the maneuvering speed. Left of that point, pulling harder only stalls the wing; right of it, pulling harder can bend the airplane.</p><p>POH 2.3 defines VO: “Do not make full or abrupt control inputs above this speed.” AFH: VO is the maximum speed where, at any given weight, the pilot may apply full control excursion without exceeding the design limit load factor. PHAK 5-35: operating at or below VA does not protect against multiple full control inputs in one axis or inputs in more than one axis at once. POH 2.17: “Avoid abrupt maneuvers.”</p></aside>
+</section>
+
+<!-- 11 WEIGHT & CG -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · AI K2</span>Weight and center of gravity</div>
+  <h2 class="b">Heavier or nose-heavy: higher stall speed. Tail-heavy: harder recovery</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 620">
+        <text class="lbl-lg b" x="30" y="50" data-d=".2" style="fill:#ffb21f">● FORWARD CG</text>
+        <use href="#me-side" class="acft" transform="translate(400 180) scale(6)"/>
+        <path class="draw" data-d=".5" d="M440 150V60" stroke="#3fe08f" stroke-width="7" marker-end="url(#arw-gr)" fill="none"/>
+        <text class="lbl b" x="460" y="80" data-d=".7" style="fill:#3fe08f">MORE LIFT REQUIRED</text>
+        <circle class="b" data-d=".6" cx="470" cy="185" r="13" fill="#ffb21f"/>
+        <path class="draw" data-d=".9" d="M235 110V250" stroke="#ff4fd8" stroke-width="9" marker-end="url(#arw-mg)" fill="none"/>
+        <text class="lbl b" x="60" y="300" data-d="1.1" style="fill:#ff4fd8">STRONGER TAIL DOWN LOAD</text>
+        <line x1="20" y1="335" x2="780" y2="335" stroke="#1c2a44" stroke-width="2"/>
+        <text class="lbl-lg b" x="30" y="385" data-d="1.4" style="fill:#2ad8f0">● AFT CG</text>
+        <use href="#me-side" class="acft" transform="translate(400 510) scale(6)"/>
+        <path class="draw" data-d="1.6" d="M440 480V420" stroke="#3fe08f" stroke-width="5" marker-end="url(#arw-gr)" fill="none"/>
+        <circle class="b" data-d="1.7" cx="360" cy="515" r="13" fill="#2ad8f0"/>
+        <path class="draw" data-d="2" d="M235 440V500" stroke="#ff4fd8" stroke-width="5" marker-end="url(#arw-mg)" fill="none"/>
+        <text class="lbl b" x="60" y="600" data-d="2.2" style="fill:#ff4fd8">LIGHTER TAIL DOWN LOAD · LESS STABLE</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card sm b"><h3 class="am">Weight</h3><p>Higher weight: <b>higher stalling speed</b> (PHAK 10-2). The 1 G published stall speed is valid at only one weight, typically maximum gross (AFH 5-13).</p></div>
+      <div class="card sm b"><h3 class="am">Forward CG</h3><p>Stalls at a <b>higher speed</b>: the tail's down load adds to wing loading (PHAK 5-44). AFH 13-18: a CG closer to the forward limit gives <b>better stall and spin avoidance</b> characteristics, but does not eliminate the hazard.</p></div>
+      <div class="card sm b"><h3 class="cy">Aft CG</h3><p>POH 6.1: “Longitudinal stability will be reduced. This can lead to inadvertent stalls and even spins; and spin recovery becomes more difficult as the center of gravity moves aft of the approved limit.”</p></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK pp. 5-43, 5-44 (Figure 5-63, redrawn), 10-2 · AFH pp. 5-13, 13-18 · Seminole POH VB-2636 §2.15, §6.1 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Seminole CG limits (POH 2.15): forward 84.0 in at 2,800 lb, 85.0 in at 3,400 lb, 89.0 in at 3,800 lb; aft 93.0 in at all weights; straight-line variation between points. Maximum takeoff weight 3,800 lb (POH 2.13).</p><p>AFH 5-13: the level-flight 1G stall speed is valid only in unaccelerated 1G flight, in coordinated flight, at one weight (typically maximum gross) and at one CG (typically maximum forward CG).</p></aside>
+</section>
+
+<!-- 12 YAW / COORDINATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 yaw · R5</span>Coordination at the stall</div>
+  <h2 class="b">Coordinated, it pitches away. Slipping or skidding, it rolls</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <text class="lbl-lg" x="40" y="50" style="fill:#3fe08f">COORDINATED</text>
+        <text class="lbl-lg" x="330" y="50" style="fill:#ffb21f">SLIP</text>
+        <text class="lbl-lg" x="620" y="50" style="fill:#ff4d5e">SKID</text>
+        <line x1="20" y1="260" x2="880" y2="260" stroke="#1c2a44" stroke-width="2"/>
+        <g transform="translate(150 190)"><g><use href="#me-front" class="acft" transform="scale(2.2)"/><animateTransform attributeName="transform" type="rotate" values="-30;-30;-30" dur="5s" repeatCount="indefinite"/></g></g>
+        <g transform="translate(440 190)"><g><use href="#me-front" class="acft" transform="scale(2.2)"/><animateTransform attributeName="transform" type="rotate" values="-30;-30;20;20" keyTimes="0;.4;.65;1" dur="5s" repeatCount="indefinite"/></g></g>
+        <g transform="translate(730 190)"><g><use href="#me-front" class="acft" transform="scale(2.2)"/><animateTransform attributeName="transform" type="rotate" values="-30;-30;-75;-75" keyTimes="0;.4;.65;1" dur="5s" repeatCount="indefinite"/></g></g>
+        <g font-family="B612 Mono" font-size="22">
+          <text x="40" y="320" fill="#3fe08f">Both wings stall</text><text x="40" y="350" fill="#3fe08f">nearly together:</text><text x="40" y="380" fill="#3fe08f">nose pitches away</text>
+          <text x="330" y="320" fill="#ffb21f">Outer wing may</text><text x="330" y="350" fill="#ffb21f">stall first and</text><text x="330" y="380" fill="#ffb21f">drop abruptly</text>
+          <text x="620" y="320" fill="#ff4d5e">Bank may increase</text><text x="620" y="350" fill="#ff4d5e">to a dangerous</text><text x="620" y="380" fill="#ff4d5e">attitude</text>
+        </g>
+        <g transform="translate(150 470)"><path d="M-90 -20Q0 50 90 -20" stroke="#2a3a58" stroke-width="40" fill="none" stroke-linecap="round"/><circle cx="0" cy="12" r="15" fill="#f7f4ec"/></g>
+        <g transform="translate(440 470)"><path d="M-90 -20Q0 50 90 -20" stroke="#2a3a58" stroke-width="40" fill="none" stroke-linecap="round"/><circle cx="55" cy="0" r="15" fill="#f7f4ec"/></g>
+        <g transform="translate(730 470)"><path d="M-90 -20Q0 50 90 -20" stroke="#2a3a58" stroke-width="40" fill="none" stroke-linecap="round"/><circle cx="-55" cy="0" r="15" fill="#f7f4ec"/></g>
+        <text class="lbl" x="40" y="545">Right turn, seen from the front · ball as the pilot sees it</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 5-20</span>If coordinated at the stall, the nose pitches away from the pilot as in a wings-level stall. If not coordinated, the stall may include a <b>change in bank angle</b> until the AOA is reduced.</div>
+      <div class="call faa b"><span class="lbl">AFH 5-18 · turning stalls</span>If the airplane is allowed to slip, the outer wing may stall first and move downward abruptly. In a skid, the bank angle may increase further.</div>
+      <div class="call warn b"><span class="lbl">Yaw + stall = spin entry · AFH 13-18</span>“At the stall, the presence or introduction of a yawing moment can initiate spin entry. In a multiengine airplane, the yawing moment may be generated by rudder input or <b>asymmetrical thrust</b>.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 5-18, 5-20, 5-22, 13-18 · animated drawing by Savary Lesson Plans (motion illustrative)</div>
+  <aside class="notes"><p>Yaw sources the AFH lists (5-22): incorrect rudder, adverse yaw from aileron, engine/prop effects (P-factor, torque, spiraling slipstream, gyroscopic precession) and wind shear including wake turbulence. A stall in a slipping or skidding turn can enter a spin in the direction of rudder application.</p><p>Feel (AFH 3-13): the pilot feels pressed toward the outside of a turn during a skid and toward the inside of a turn during a slip. The ball positions in the drawing are illustrative.</p></aside>
+</section>
+
+<!-- 13 POWER IN A TWIN -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 power · yaw · AI K2</span>Power setting in a twin</div>
+  <h2 class="b sm">Two engines: balanced thrust when both match, a yaw when they don't</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 700 620">
+        <g transform="translate(350 330)">
+          <g><animateTransform attributeName="transform" type="rotate" values="0;0;14;14;0" keyTimes="0;.35;.6;.85;1" dur="7s" repeatCount="indefinite"/>
+            <use href="#me-top" class="acft" transform="scale(4.8)"/>
+            <path d="M-81-110V-215" stroke="#3fe08f" stroke-width="11" marker-end="url(#arw-gr)" fill="none"/>
+            <path d="M81-110V-215" stroke="#3fe08f" stroke-width="11" marker-end="url(#arw-gr)" fill="none"><animate attributeName="d" values="M81-110V-215;M81-110V-215;M81-110V-135;M81-110V-135;M81-110V-215" keyTimes="0;.35;.5;.85;1" dur="7s" repeatCount="indefinite"/></path>
+          </g>
+        </g>
+        <text class="lbl" x="30" y="530" style="fill:#3fe08f">EQUAL THRUST: NO YAW</text>
+        <text class="lbl" x="30" y="562" style="fill:#ff4d5e">UNEQUAL THRUST: YAW TOWARD LOW SIDE</text>
+        <text class="lbl" x="30" y="600" style="fill:#8fa3c2">TOP VIEW · ILLUSTRATIVE</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 7.5 · Seminole</span>“Counter-rotating propellers provide balanced thrust during takeoff and climb which eliminates the critical engine factor in single-engine flight.”</div>
+      <div class="call faa b"><span class="lbl">AFH 13-19</span>“Immediate full application of power in a stalled condition has an associated risk due to the possibility of <b>asymmetric thrust</b>.” Single-engine stalls, or stalls with significantly more power on one engine than the other, should not be attempted.</div>
+      <div class="call pf b"><span class="lbl">Paragon · power for this task</span>Props full forward, mixtures rich, <b>15" MP</b> to slow, then <b>both throttles to idle</b> in the turn: a power-off accelerated stall: buffet and shaking are less noticeable than power-on (AFH 5-15). In the recovery, AOA first, then power on <b>both</b> engines together (AFH 13-19, 13-20).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §7.5 · AFH pp. 5-15, 5-16, 13-19 · Paragon PA-44 Rev 4.0 pp. 108, 175 · animated drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Power setting and yaw effects are part of K1 / AI K2. In the Seminole the counter-rotating propellers balance the left-turning tendencies of the two engines (POH 7.5: the left engine turns clockwise, the right counterclockwise, seen from the cockpit). That balance holds only when the two engines make the same power: a throttle lagging, a mixture or prop lever out of place, or one engine responding late can give asymmetric thrust at the worst moment, low speed and high AOA.</p><p>Paragon standard power settings (p. 175): Accel Stall 15" MP, props FWD. AFH 5-16: adding power typically reduces the loss of altitude during a stall recovery, but it does not eliminate a stall.</p></aside>
+</section>
+
+<!-- 14 ATTITUDE & DESIGN -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 attitude · K2 · AI K3</span>Attitude, airspeed and stall characteristics</div>
+  <h2 class="b sm">Higher airspeed, lower nose, sharper buffet: the accelerated stall can surprise you</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="30 80 760 440">
+        <path d="M60 300H740" stroke="#2a3a58" stroke-width="3"/>
+        <rect x="60" y="140" width="680" height="160" rx="12" fill="#0f1a2c" stroke="#5a6b8a" stroke-width="3"/>
+        <rect x="200" y="120" width="70" height="200" rx="30" fill="#1a2a44" stroke="#5a6b8a" stroke-width="3"/>
+        <text class="lbl" x="196" y="110">NACELLE</text>
+        <rect x="520" y="240" width="200" height="60" fill="#1a2a44" stroke="#2ad8f0" stroke-width="3"/>
+        <text class="lbl" x="560" y="280" style="fill:#2ad8f0">AILERON</text>
+        <rect x="60" y="140" width="0" height="160" fill="#ff4d5e" opacity=".35"><animate attributeName="width" values="0;0;300;470;470;0" keyTimes="0;.1;.45;.7;.9;1" dur="6s" repeatCount="indefinite"/></rect>
+        <text class="lbl-lg" x="60" y="128">ROOT</text><text class="lbl-lg" x="660" y="128">TIP</text>
+        <path class="draw" data-d=".4" d="M100 380H600" stroke="#ff4d5e" stroke-width="5" fill="none"/><path class="b" data-d="1" d="M598 366l26 14-26 14z" fill="#ff4d5e"/>
+        <text class="lbl b" x="100" y="420" data-d=".6" style="fill:#ff4d5e">SEPARATION SPREADS ROOT → TIP</text>
+        <text class="lbl b" x="100" y="460" data-d="1" style="fill:#3fe08f">TIPS STALL LAST: AILERONS KEEP WORKING LONGER</text>
+        <text class="lbl b" x="100" y="500" data-d="1.4" style="fill:#ffb21f">ONE WING FROM ABOVE · ILLUSTRATIVE (AFH 5-15)</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 5-20 · accelerated stall behavior</span>The stall buffet can be <b>sharper</b>. Stalls from abrupt maneuvers tend to be <b>more aggressive</b>. They occur at <b>higher-than-normal airspeeds</b> or <b>lower-than-anticipated pitch attitudes</b> and can surprise an inexperienced pilot.</div>
+      <div class="call poh b"><span class="lbl">POH 7.33 · Seminole</span>“An approaching stall is indicated by a STALL.....STALL aural alert which is activated between five and ten knots above stall speed. Mild airframe buffeting and gentle pitching may also precede the stall.”</div>
+      <div class="call faa b"><span class="lbl">AFH 5-15 · design factors</span>Geometry, CG, wing design and high-lift devices change stall characteristics. Using aileron before reducing AOA can deepen the stall: <b>reduce AOA first</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 5-13, 5-15, 5-20, 13-19 · Seminole POH VB-2636 §7.33 · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>Attitude (K1): since the airplane can be stalled in any attitude, vision is not a foolproof indicator (AFH 5-13). In the level 45° turn the lift vector is tilted, so the nose does not need to be very high for the wing to reach the critical AOA.</p><p>AFH 5-15: most training airplanes are designed so the wings stall progressively outward from the roots to the tips, so the ailerons keep some effectiveness. The drawing shows that idea; it is not Seminole test data. The POH describes the Seminole's warning and pre-stall cues (7.33) and states altitude loss in a power-off stall with gear and flaps retracted “may be as much as 300 feet” (4.5u).</p></aside>
+</section>
+
+<!-- 15 RECOGNITION & WARNING LIMITS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · AI K3 · R2 · R3</span>Recognition by sight, sound and feel</div>
+  <h2 class="b sm">Recognize the stall with every sense, and know what the warning cannot tell you</h2>
+  <div class="row">
+    <div class="col">
+      <div class="draw-box" style="flex:0 0 300px">
+        <svg class="dw" viewBox="0 0 900 300">
+          <path d="M40 120H860l-20 70H60z" fill="#0f1a2c" stroke="#5a6b8a" stroke-width="3"/>
+          <rect x="300" y="60" width="90" height="190" rx="40" fill="#1a2a44" stroke="#5a6b8a" stroke-width="3"/>
+          <text class="lbl" x="40" y="40">LEFT WING · SCHEMATIC, NOT TO SCALE</text>
+          <text class="lbl" x="40" y="236" style="fill:#8fa3c2">ROOT</text><text class="lbl" x="800" y="236" style="fill:#8fa3c2">TIP</text>
+          <g><circle cx="460" cy="124" r="13" fill="#ffb21f"><animate attributeName="opacity" values="1;.25;1" dur="1.2s" repeatCount="indefinite"/></circle><text class="lbl" x="420" y="280" style="fill:#ffb21f">INBOARD: FLAPS 25° / 40°</text></g>
+          <g><circle cx="620" cy="124" r="13" fill="#3fe08f"><animate attributeName="opacity" values="1;.25;1" dur="1.2s" begin=".6s" repeatCount="indefinite"/></circle><text class="lbl" x="580" y="90" style="fill:#3fe08f">OUTBOARD: FLAPS &lt; 10° · THIS TASK</text></g>
+        </svg>
+      </div>
+      <div class="grid g4" style="gap:12px">
+        <div class="card sm b"><h3>Feel</h3><p>Lighter, less effective controls; <b>G</b> in the seat; buffet.</p></div>
+        <div class="card sm b"><h3>Sound</h3><p>Airflow noise changes; <b>“STALL…STALL”</b>.</p></div>
+        <div class="card sm b"><h3>Sight</h3><p>Pitch awareness, but vision is <b>not foolproof</b>.</p></div>
+        <div class="card sm b"><h3>Kinesthesia</h3><p>“Seat of the pants” sense of speed and direction.</p></div>
+      </div>
+    </div>
+    <div class="col w40">
+      <div class="el b"><span class="c ck">K2</span><span class="x"><b>Stall characteristics as they relate to airplane design, and recognition impending stall and full stall indications using sight, sound, or feel.</b><span class="why">Also AI.X.E.K3 · design: slide 14 · recognition: this slide</span></span></div>
+      <div class="call warn b"><span class="lbl">R2 · range and limits</span>The memorized <b>1 G stall speed</b> is valid only unaccelerated, coordinated, at one weight and CG (AFH 5-13). POH 4.5u: “The stall warning system is inoperative with the Battery Master OFF.”</div>
+      <div class="call tip b"><span class="lbl">R3 · warnings in normal ops</span>Turbulence may momentarily trigger it. ACS Appendix 3 (slow flight): recognize it and promptly correct; lack of correction or recognition is unsatisfactory.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 5-12, 5-13, 5-20 · Seminole POH VB-2636 §4.5u, §7.33 · Paragon PA-44 p. 58 · FAA-S-ACS-7B Appendix 3 p. 78 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>POH 7.33: “The stall warning alert is activated by two lift detectors on the leading edge of the left wing, outboard of the engine nacelle. The inboard detector activates the alert when the flaps are in the 25 and 40 degree positions, the outboard when the flaps are in positions less than 10°.” This task is flown flaps up, so the outboard detector gives the warning. The POH preflight includes “Stall Warning Vanes….CHECK”.</p><p>AOA indicators (AFH 5-13, 5-14) give stall margin awareness but have limits: calibration, unheated probes or vanes, type of indicator, flap setting, wing contamination.</p></aside>
+</section>
+
+<!-- 16 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon PA-44 Rev 4.0</span>Standard procedure · p. 108</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Seminole</h2>
+</section>
+
+<!-- 17 SETUP -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–5</span>Set up · S1 · S2 · S3 · R7</div>
+  <h2 class="b">Set up high: recovery no lower than 3,000 ft AGL</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Select an altitude</b> that will allow recovery no lower than <b class="cy">3,000' AGL</b>.<span class="co">PARAGON STEP 1 · ACS S2</span></div>
+      <div class="step"><b>Perform Pre-Maneuver Checklist.</b><span class="co">PARAGON STEP 2 · R7</span></div>
+      <div class="step"><b>Perform Clearing Turns.</b><span class="co">PARAGON STEP 3 · ACS S1 CLEAR THE AREA</span></div>
+      <div class="step"><b>Set Props Full Forward.</b><span class="co">PARAGON STEP 4</span></div>
+      <div class="step"><b>Set Mixtures Rich.</b><span class="co">PARAGON STEP 5 · ACS S3 CONFIGURATION: CLEAN, GEAR UP, FLAPS UP (AFH 5-19)</span></div>
+    </div>
+    <div class="col w45">
+      <div class="draw-box" style="flex:0 0 330px">
+        <svg class="dw" viewBox="0 90 600 420">
+          <rect x="0" y="400" width="600" height="110" class="ground"/>
+          <path d="M0 400H600" stroke="#2a4a33" stroke-width="2"/>
+          <path id="clr" class="draw" d="M60 220C140 150 220 150 300 220S460 290 540 220" stroke="#2ad8f0" stroke-width="4" fill="none" stroke-dasharray="14 10" data-keepdash/>
+          <text class="lbl" x="190" y="140" style="fill:#2ad8f0">CLEARING TURNS · 90° EACH</text>
+          <use href="#me-top" class="fly acft" data-path="#clr" data-dur="5" data-scale="1" data-loop/>
+          <path d="M20 455H580" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="10 8"/><text class="lbl" x="40" y="495" style="fill:#ff4d5e">3,000 FT AGL · TASK COMPLETE ABOVE</text>
+        </svg>
+      </div>
+      <div class="call pf b mini"><span class="lbl">Pre-maneuver checklist · Paragon p. 94</span>L &amp; R fuel selectors ON · mixtures RICH · landing light ON · strobe ON · LEFT and RIGHT fuel pumps ON. Memory aid <b>CHAPS</b>: <b>C</b>learing turns · <b>H</b>eading bug · <b>A</b>ltitude bug · <b>P</b>ower set · <b>S</b>ystems and switches.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 Pilot Training Supplement Rev 4.0 pp. 94 (pre-maneuver), 95 (clearing turns), 108 steps 1–5 · AFH pp. 5-19, 13-18 · ACS CA.VII.D / AI.X.E S1–S3 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>3,000 ft AGL is the ACS task floor (S2) and the AFH multiengine recommendation for all stall practice: “at an altitude that allows recovery no lower than 3,000 feet AGL for multiengine airplanes, or higher if recommended by the AFM/POH” (AFH 13-18).</p><p>Paragon clearing turns (p. 95): scan left and right, enter a medium banked turn, scan above, below and ahead, roll level after 90°, repeat, then immediately begin the maneuver. Turning maneuvers should be made in the direction of the last area cleared. The pre-maneuver checklist may be done during the clearing turns; at the completion of the maneuver, re-adjust the configuration as appropriate (p. 94 step 6).</p><p>Paragon does not state a gear position for this task. This deck flies it clean: gear up, flaps up. ACS S3 lets the evaluator specify the configuration; AFH 5-19: “A pilot should never practice accelerated stalls with wing flaps in the extended position due to the lower design G-load limitations in that configuration.”</p></aside>
+</section>
+
+<!-- 18 ENTRY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 6–8</span>Entry · S4 · S5</div>
+  <h2 class="b sm">15" MP to 100 KIAS, 45° of bank with throttles idle, then hold altitude with back pressure</h2>
+  <div class="row">
+    <div class="col w40">
+      <div class="proc" style="counter-reset:p 5">
+        <div class="step">Establish a stable aircraft heading, altitude, and airspeed (<b>set 15" MP</b> to slow to <b class="cy">100 KIAS</b>).<span class="co">PARAGON STEP 6 · ACS S4 ≤ VA/VO</span></div>
+        <div class="step">Establish a <b>45° bank</b> and <b>reduce throttles to idle</b>.<span class="co">PARAGON STEP 7 · ACS S5</span></div>
+        <div class="step">Once established in the 45° bank, apply <b>back pressure to prevent a loss in altitude</b>. This will cause the stall.<span class="co">PARAGON STEP 8 · ACS S5</span></div>
+      </div>
+      <div class="call poh b mini"><span class="lbl">POH 7.7 · clean, gear up</span>“Whenever manifold pressure drops below 14 in Hg with the landing gear not down and locked, a CHECK GEAR CAS message is activated along with a continuous CHECK GEAR aural alert.”</div>
+    </div>
+    <div class="draw-box">
+      <svg class="dw" viewBox="0 0 1000 620">
+        <g stroke="#1c2a44" stroke-width="1.5"><line x1="110" y1="560" x2="980" y2="560"/><line x1="110" y1="40" x2="110" y2="560"/>
+          <line x1="110" y1="60" x2="980" y2="60"/><line x1="110" y1="160" x2="980" y2="160"/><line x1="110" y1="260" x2="980" y2="260"/><line x1="110" y1="360" x2="980" y2="360"/><line x1="110" y1="460" x2="980" y2="460"/></g>
+        <g class="lbl"><text x="40" y="67">110</text><text x="40" y="167">100</text><text x="52" y="267">90</text><text x="52" y="367">80</text><text x="52" y="467">70</text><text x="52" y="567">60</text><text x="20" y="30">KIAS</text><text x="850" y="600">TIME →</text></g>
+        <rect class="b" data-d=".2" x="110" y="380" width="870" height="50" fill="rgba(255,178,31,.12)"/>
+        <rect class="b" data-d=".2" x="110" y="480" width="870" height="80" fill="rgba(255,77,94,.10)"/>
+        <line class="draw" data-d=".3" x1="110" y1="480" x2="980" y2="480" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="10 8" data-keepdash/>
+        <text class="lbl b" x="125" y="520" data-d=".6" style="fill:#ff4d5e">≈ 68 KIAS · 45° STALL AT 3,800 LB (CALCULATED)</text>
+        <text class="lbl b" x="125" y="410" data-d=".6" style="fill:#ffb21f">STALL…STALL 5–10 KT ABOVE</text>
+        <path class="path draw" data-d=".6" data-dur="3" d="M110 110H180C250 110 280 160 340 160H420C520 160 620 340 720 420L750 428C790 380 830 290 880 280H980"/>
+        <g class="b" data-d="1"><circle class="pt" cx="180" cy="110" r="9"/><text class="lbl" x="160" y="95">6 · 15" MP</text></g>
+        <g class="b" data-d="1.6"><circle class="pt" cx="420" cy="160" r="9"/><text class="lbl" x="350" y="140">7 · 100 KIAS · 45° · IDLE</text></g>
+        <g class="b" data-d="2.2"><text class="lbl" x="300" y="300" style="fill:#2ad8f0">8 · BACK PRESSURE ↑</text><text class="lbl" x="300" y="330" style="fill:#2ad8f0">≈ 3–5 KT PER SECOND</text></g>
+        <g class="b" data-d="2.8"><circle cx="738" cy="425" r="11" fill="#ff4d5e"/><text class="lbl" x="600" y="460" style="fill:#ff4d5e">9 · BUFFET</text></g>
+        <g class="b" data-d="3.4"><text class="lbl" x="720" y="240" style="fill:#3fe08f">10 · RECOVER → VY 88</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 Rev 4.0 p. 108 steps 6–8, p. 175 · AFH p. 13-20 (3 to 5 knots per second) · Seminole POH VB-2636 §4.3, §7.7, §7.33 · speed curve illustrative; 68 KIAS calculated from 57 × √1.414</div>
+  <aside class="notes"><p>100 KIAS is below the lowest VO the POH publishes (115 KIAS at 2,870 lb), satisfying S4, and well above the calculated ≈ 68 KIAS accelerated stall speed at maximum weight, so there is time to establish the bank before the speed decays.</p><p>AFH 13-20: “Once at an appropriate speed, begin increasing the back pressure on the elevator while maintaining a coordinated 45° turn. A good speed reduction rate is approximately 3 to 5 knots per second.”</p><p>With the throttles at idle and the gear up, expect the CHECK GEAR caution; POH 7.7 says the aural alert may be muted with the acknowledge softkey while the CAS message stays. Brief it before flight so it does not distract (R8). The curve shape is illustrative of the trend only.</p></aside>
+</section>
+
+<!-- 19 FLIGHT PATH -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Top view</span>The maneuver from above</div>
+  <h2 class="b">The stall usually arrives part way around the turn</h2>
+  <div class="row c">
+    <div class="draw-box w60">
+      <svg class="dw" viewBox="0 0 1100 640">
+        <path class="ghost" d="M40 520H460A220 220 0 0 0 680 300A220 220 0 0 0 615.6 144.4L470 0"/>
+        <path id="tp" class="path draw" data-dur="3.2" d="M40 520H460A220 220 0 0 0 680 300A220 220 0 0 0 615.6 144.4L480 10"/>
+        <g class="b" data-d=".5"><circle class="pt" cx="120" cy="520" r="9"/><text class="lbl" x="50" y="570">4–5 · PROPS · MIXTURES</text></g>
+        <g class="b" data-d=".9"><circle class="pt" cx="290" cy="520" r="9"/><text class="lbl" x="230" y="610">6 · 15" MP → 100 KIAS</text></g>
+        <g class="b" data-d="1.3"><circle class="pt" cx="460" cy="520" r="9"/><text class="lbl" x="470" y="575">7 · 45° · THROTTLES IDLE</text></g>
+        <g class="b" data-d="1.8"><circle class="pt" cx="680" cy="300" r="9"/><text class="lbl" x="705" y="310" style="fill:#2ad8f0">8 · HOLD ALTITUDE</text></g>
+        <g class="b" data-d="2.4"><circle cx="615.6" cy="144.4" r="14" fill="none" stroke="#ff4d5e" stroke-width="4"><animate attributeName="r" values="10;28;10" dur="1.6s" repeatCount="indefinite"/></circle><text class="lbl" x="650" y="150" style="fill:#ff4d5e">9 · BUFFET</text></g>
+        <g class="b" data-d="2.8"><text class="lbl" x="60" y="140" style="fill:#3fe08f">10 · AOA ↓ FIRST</text><text class="lbl" x="60" y="170" style="fill:#3fe08f">WINGS LEVEL · POWER</text></g>
+        <use href="#me-top" class="fly acft" data-path="#tp" data-dur="8" data-d="3.2" data-scale="1.5" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Paragon gives no turn direction. Its clearing-turn note: turning maneuvers should be made in the direction of the <b>last area cleared</b> (p. 95).</li>
+        <li class="b">Hold <b>altitude</b> with back pressure and <b>45° of bank</b> with aileron, ball centered, the whole way.</li>
+        <li class="b">No heading target: the stall comes <b>when the AOA gets there</b>, not at a point on the compass.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 Rev 4.0 pp. 95, 108 steps 4–10 · AFH pp. 5-18, 5-19 · drawing by Savary Lesson Plans (geometry illustrative)</div>
+  <aside class="notes"><p>The AFH notes that in turning stalls no attempt should be made to stall or recover on a predetermined heading; to simulate a base-to-final turn, the stall normally should occur within a heading change of approximately 90° (AFH 5-18). Where the stall occurs depends on how fast the back pressure is added and how quickly the speed decays.</p></aside>
+</section>
+
+<!-- 20 SIGHT PICTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Sight picture</span>Attitude indicator · S5 · S6 · S7</div>
+  <h2 class="b">Hold 45°, raise the nose to hold altitude, then lower it at the stall cue</h2>
+  <div class="row c">
+    <div class="col w45" style="align-items:center">
+      <div class="ai b" data-seq="0,0;3,0;4,-45;9,-45;9,-45;0,-45;0,0;8,0" data-caps="STABLE · 15&quot; MP|100 KIAS|45° LEFT · THROTTLES IDLE|BACK PRESSURE · HOLD ALTITUDE|BUFFET · INITIATE RECOVERY|REDUCE AOA FIRST|WINGS LEVEL · THEN POWER|PITCH FOR VX / VY" data-loop data-hold="1.3"></div>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 13-20 · multiengine</span>“Once a stall warning occurs, recover promptly by reducing the AOA until the stall warning stops. Then, roll the wings level with coordinated rudder and add power as necessary to return to the desired flightpath.”</div>
+      <ul class="b">
+        <li class="b">Bank stays at 45°: aileron <b>opposite</b> any overbanking tendency, ball centered.</li>
+        <li class="b">Rising nose + rising G + falling speed = the AOA climbing toward critical.</li>
+        <li class="b">At the cue: <b>nose down first</b>. The horizon moves up in the window as the AOA comes off.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-14 (overbanking tendency), 5-20, 13-20 · Paragon PA-44 Rev 4.0 p. 108 steps 7–10 · animated attitude indicator by Savary Lesson Plans (pitch values illustrative; learn the real picture in the airplane)</div>
+  <aside class="notes"><p>Use the animation to talk through each step before flight. Pitch numbers on the indicator are illustrative, not published values.</p><p>Common surprise: the nose is not very high at the accelerated stall, because the airplane is in a level turn with the lift vector tilted. AFH 5-20: accelerated stalls may occur at lower-than-anticipated pitch attitudes.</p></aside>
+</section>
+
+<!-- 21 RECOVERY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 9–10 · S6 · S7</span>Recovery · K4 · AI K5 · R4</div>
+  <h2 class="b sm">At the stall cue: reduce the AOA first, then wings level and power</h2>
+  <div class="row">
+    <div class="col w50">
+      <figure class="fig b l"><div class="im"><img src="img/afh-13-9.webp" alt="FAA stall recovery template table: 1 disconnect wing leveler or autopilot, 2a nose-down pitch control until impending stall indications are eliminated, 2b nose-down trim as needed, 3 wings level, 4 thrust as needed, 5 retract speed brakes or spoilers, 6 return to the desired flight path"></div>
+        <figcaption><b>Figure 13-9.</b> Stall recovery procedure. AFH p. 13-19</figcaption></figure>
+      <div class="el b"><span class="c ck">K4</span><span class="x"><b>Fundamentals of stall recovery.</b><span class="why">Also AI.X.E.K5 · R4 stall recovery procedure</span></span></div>
+      <div class="call poh b mini"><span class="lbl">POH</span>The Seminole POH gives stall warning and altitude-loss information (7.33, 4.5u) but no separate stall recovery checklist: S7 is flown with the Paragon procedure and the AFH template.</div>
+    </div>
+    <div class="col">
+      <div class="proc" style="counter-reset:p 8">
+        <div class="step"><b>Immediately following the buffet</b>, initiate the stall recovery.<span class="co">PARAGON STEP 9 · ACS S6</span></div>
+        <div class="step"><b>Reduce the angle of attack</b> until the stall warning stops; then <b>roll the wings level</b> with coordinated rudder and <b>add power</b> as necessary, both throttles together.<span class="co">AFH 13-20 ORDER · PARAGON STEP 10 · ACS S7</span></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 13-19 · the multiengine order</span>“…the most important stall recovery step in a multiengine airplane is the same as it is in all airplanes: <b>reduce the angle of attack</b>.” Then, with the stall warning eliminated, roll wings level and add power <b>as needed</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 5-15, 5-16, 13-19, 13-20 (recovery order) · Paragon PA-44 Rev 4.0 p. 108 steps 9–10 · Seminole POH VB-2636 §4.5u, §7.33</div>
+  <aside class="notes"><p>This deck teaches the AFH order: AOA → wings → power as needed. AFH 13-20 (accelerated approach to stall, multiengine): “Once a stall warning occurs, recover promptly by reducing the AOA until the stall warning stops. Then, roll the wings level with coordinated rudder and add power as necessary to return to the desired flightpath.” Paragon step 10 says to reduce the AOA, apply full power and level the wings simultaneously; note it, but fly the AFH order. Both agree that power never replaces or delays the AOA reduction (AFH error 13).</p><p>Paragon step 9 says to recover “immediately following the buffet”. ACS S6 asks for the cues “at the first indication of a stall (e.g., aircraft buffet, stall horn, etc.)” and AFH 13-20 says to recover promptly once a stall warning occurs. The Seminole's STALL…STALL alert comes 5 to 10 knots above the stall (POH 7.33), so it is normally the first indication.</p><p>Template step 1 (wing leveler or autopilot): the Seminole has the GFC 700 autopilot; it is not engaged for this maneuver. The school airplanes have Electronic Stability and Protection (ESP) installed: it "provides a control force feedback to deter the pilot from operating outside a defined envelope"; "the pilot can easily overpower the restoring tendency, and may interrupt ESP with the AP disconnect or CWS switches" (POH 7.10, p. 7-43).</p></aside>
+</section>
+
+<!-- 22 POWER & VMC -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag mg">ACS App 3 · AMEL</span>Power in the recovery · R4 · R5</div>
+  <h2 class="b sm">High power only when the airplane is above VMC and responding normally</h2>
+  <div class="row">
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 600 640">
+        <rect x="200" y="30" width="200" height="580" rx="10" fill="#0b1424" stroke="#5a6b8a" stroke-width="3"/>
+        <rect x="380" y="30" width="20" height="580" fill="#0b1424"/>
+        <rect x="380" y="30" width="20" height="486" fill="#3fe08f" opacity=".7"/>
+        <line x1="360" y1="526" x2="410" y2="526" stroke="#ff4d5e" stroke-width="8"/>
+        <line x1="360" y1="206" x2="410" y2="206" stroke="#4d8bff" stroke-width="8"/>
+        <g class="lbl"><text x="420" y="92">100</text><text x="420" y="214" style="fill:#4d8bff">88 BLUE</text><text x="420" y="292">80</text><text x="420" y="532" style="fill:#ff4d5e">56 RED</text><text x="420" y="412" style="fill:#ffb21f">≈68</text></g>
+        <line x1="360" y1="406" x2="400" y2="406" stroke="#ffb21f" stroke-width="4" stroke-dasharray="6 5"/>
+        <g><path d="M190 0l-40-20v40z" fill="#f7f4ec"/><animateTransform attributeName="transform" type="translate" values="0 86;0 86;0 356;0 356;0 286;0 206;0 206" keyTimes="0;.1;.45;.55;.7;.85;1" dur="8s" repeatCount="indefinite"/></g>
+        <text class="lbl" x="20" y="40">AIRSPEED</text>
+        <text class="lbl" x="20" y="280" style="fill:#2ad8f0">IDLE · DECAY</text>
+        <text class="lbl" x="20" y="364" style="fill:#ff4d5e">STALL CUE</text>
+        <text class="lbl" x="20" y="160" style="fill:#3fe08f">ABOVE VMC:</text><text class="lbl" x="20" y="188" style="fill:#3fe08f">FULL POWER</text>
+        <text class="lbl" x="20" y="600" style="fill:#8fa3c2">ILLUSTRATIVE</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b mini"><span class="lbl">ACS-7B / ACS-25 Appendix 3 · Accelerated Stalls</span>“Pilots must set power for airspeed at or below the design maneuvering speed (VA) for the airplane. In a multiengine airplane a successful recovery occurs at the first indication of a stall. Delaying application of power until the airplane reaches a wings level altitude, attains a speed that exceeds VMC, and responds normally to control inputs is acceptable. A pilot should delay application of high power if the aircraft is not above VMC and responding as expected.”</div>
+      <div class="call poh b mini"><span class="lbl">Seminole · POH 2.3, 2.5</span>VMCA <b>56 KIAS</b> (red line) · VYSE <b>88 KIAS</b> (blue line). “Vmca for this airplane is defined by aerodynamic stall.”</div>
+      <div class="call warn b mini"><span class="lbl">AFH 13-19</span>Single-engine stalls, or stalls with significantly more power on one engine than the other, should not be attempted. Simulated engine failures should not be performed during stall entry and recovery. POH 4.5r: “One engine inoperative stalls are not recommended.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-7B Appendix 3 p. 78 · FAA-S-ACS-25 Appendix 3 p. 103 · AFH p. 13-19 · Seminole POH VB-2636 §2.3, §2.5, §4.5r · 68 KIAS calculated (slide 9) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>This is the multiengine heart of the task. The calculated 45° stall speed at maximum weight (≈ 68 KIAS) is above the 56 KIAS red line, but the ACS still allows the pilot to delay high power until the wings are level, the speed is above VMC and the airplane responds normally. Paragon applies full power together with the AOA reduction; if the airplane is not responding as expected, the ACS says to delay high power.</p><p>AFH 13-18: no engine failure should ever be introduced below VSSE (Seminole 82 KIAS, POH 4.3). AFH 13-19: simulated engine failures should not be performed during stall entry and recovery.</p></aside>
+</section>
+
+<!-- 23 RETURN TO FLIGHTPATH -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 11 · S8 · S9</span>After the recovery</div>
+  <h2 class="b">Accelerate to VX or VY, climb back, return to what the evaluator asked</h2>
+  <div class="draw-box" style="flex:0 0 330px">
+    <svg class="dw" viewBox="20 120 1010 360">
+        <line class="draw" x1="40" y1="200" x2="1020" y2="200" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="12 8" data-keepdash/>
+        <text class="lbl b" x="50" y="185" style="fill:#2ad8f0">ENTRY ALTITUDE</text>
+        <line x1="40" y1="420" x2="1020" y2="420" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="10 8"/>
+        <text class="lbl" x="50" y="455" style="fill:#ff4d5e">3,000 FT AGL · TASK MUST BE COMPLETE ABOVE</text>
+        <path id="rp" class="path draw" data-d=".3" data-dur="3" d="M40 200H360C420 200 440 230 480 270C520 300 560 300 620 280C720 250 820 210 1020 200"/>
+        <g class="b" data-d="1"><circle cx="360" cy="200" r="11" fill="#ff4d5e"/><text class="lbl" x="300" y="160" style="fill:#ff4d5e">BUFFET</text></g>
+        <g class="b" data-d="1.5"><text class="lbl" x="330" y="340" style="fill:#3fe08f">AOA ↓ FIRST</text><text class="lbl" x="330" y="370" style="fill:#3fe08f">WINGS LEVEL · POWER</text></g>
+        <g class="b" data-d="2"><text class="lbl" x="660" y="340" style="fill:#ffb21f">AVOID A SECONDARY STALL:</text><text class="lbl" x="660" y="370" style="fill:#ffb21f">NO ABRUPT PULL</text></g>
+        <g class="b" data-d="2.5"><text class="lbl" x="700" y="170" style="fill:#f7f4ec">CLIMB AT VX 82 / VY 88 KIAS</text></g>
+        <use href="#me-side" class="fly acft" data-path="#rp" data-side data-dur="6" data-d="3.3" data-scale="1.6" data-loop/>
+      </svg>
+  </div>
+  <div class="grid g3">
+    <div class="el b"><span class="c cs">S8</span><span class="x"><b>Configure the airplane as recommended by the manufacturer, and accelerate to best angle of climb speed (VX) or best rate of climb speed (VY).</b><span class="why">Seminole: VX 82 KIAS, VY 88 KIAS (POH 4.3).</span></span></div>
+    <div class="el b"><span class="c cs">S9</span><span class="x"><b>Return to the altitude, heading, and airspeed specified by the evaluator.</b><span class="why">Paragon step 11: “Resume normal cruise flight and accomplish cruise checklist.”</span></span></div>
+    <div class="call faa b"><span class="lbl">Altitude loss</span>“Losing altitude during recovery from a stall is to be expected” (AFH 13-18). POH 4.5u: a power-off stall with gear and flaps retracted may lose as much as <b>300 feet</b>.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>ACS CA.VII.D / AI.X.E S8, S9 · Paragon PA-44 Rev 4.0 p. 108 step 11 · Seminole POH VB-2636 §4.3, §4.5u · AFH pp. 5-18, 13-18, 13-19 · drawing by Savary Lesson Plans (vertical scale exaggerated)</div>
+  <aside class="notes"><p>The task requires completion no lower than 3,000 ft AGL, so the entry altitude must cover the expected loss. The ACS Appendix 3 says evaluation criteria for stall recoveries should not mandate a predetermined value for altitude loss (stated for the power-off and power-on stall tasks).</p><p>AFH 13-19: the pilot should anticipate the need for nose-down trim as the airplane accelerates to VX or VY after recovery.</p></aside>
+</section>
+
+<!-- 24 SECONDARY STALL & SPIN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag rd">R5 · R1</span>Secondary stalls, cross-control stalls and spins</div>
+  <h2 class="b sm">No twin is approved for spins: keep the yaw out and the pull-out smooth</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/afh-5-16.webp" alt="FAA illustration of spin entry and recovery: the airplane stalls, one wing more stalled with greater angle of attack and more drag, then incipient spin, fully developed spin and recovery"></div>
+      <figcaption><b>Figure 5-16.</b> Spin entry and recovery. AFH p. 5-23</figcaption></figure>
+    <div class="col">
+      <div class="card sm b"><h3 class="am">Secondary stall</h3><p>An abrupt recovery that exceeds the critical AOA again, or an attempt to break the stall with power only (AFH 5-18).</p></div>
+      <div class="card sm b"><h3 class="rd">Cross-control stall</h3><p>Aileron one way, rudder the other: little warning, the bank may suddenly change and roll toward inverted, usually the start of a spin (AFH 5-20).</p></div>
+      <div class="call faa b mini"><span class="lbl">AFH 13-18 · twins</span>“No multiengine airplane is approved for spins and their spin recovery characteristics are generally very poor.”</div>
+      <div class="call poh b mini"><span class="lbl">POH 3.5n · Spin Recovery (Intentional Spins Prohibited)</span>Throttles….CLOSED · Rudder….FULL OPPOSITE TO DIRECTION OF SPIN · Control wheel….FULL FORWARD · Ailerons….NEUTRAL · Rudder….NEUTRALIZE when rotation stops · Control wheel….SMOOTH BACK PRESSURE to recover from dive</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 5-18, 5-20, 5-23, 13-18, Figure 5-16 · Seminole POH VB-2636 §2.17, §3.5n</div>
+  <aside class="notes"><p>POH 3.5n note: “Federal Aviation Administration Regulations do not require spin demonstration of multi-engine airplanes; spin tests have not been conducted. The recovery technique presented is based on the best available information.” POH 2.17: “All intentional acrobatic maneuvers (including spins) are prohibited.”</p><p>AFH 13-18: the departure from controlled flight may be abrupt and disorienting; confirm the spin direction with the turn needle or the turn coordinator's symbolic airplane, not the ball. A spin recovery takes considerable altitude. The FAA figure shows a single-engine airplane; the aerodynamics are the same.</p></aside>
+</section>
+
+<!-- 25 ENVIRONMENT -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">R6</span>Environmental elements</div>
+  <h2 class="b sm">Turbulence, microbursts and high density altitude shrink the margin</h2>
+  <div class="grid g3">
+    <div class="card b"><h3>Turbulence</h3><p>Can momentarily trigger the stall warning. Below L/D<sub>MAX</sub>, a disturbance can start a speed decay that continues unless the pilot lowers the AOA or adds power (AFH 5-10). POH 2.3: “Maneuvering speed should not be exceeded while operating in turbulant air.”</p></div>
+    <div class="card b"><h3>Microbursts</h3><p>Downdrafts up to <b>6,000 fpm</b> and headwind losses of <b>30–90 knots</b>, about 1–2 miles across, lasting 5–15 minutes (PHAK 12-11). A pilot who pulls to hold altitude in a downdraft is raising the AOA.</p></div>
+    <div class="card b"><h3>High density altitude</h3><p>Same indicated airspeeds, higher true airspeed. An unsupercharged engine makes <b>less power</b> as altitude increases (PHAK 11-16), so the recovery climb is weaker and more altitude is used.</p></div>
+  </div>
+  <div class="call warn b" style="margin-top:24px"><span class="lbl">Mitigate</span>Practice in smooth air, start high enough to finish above 3,000 ft AGL, plan for a weaker climb on hot, high days, and stay away from convective weather.</div>
+  <div class="src"><b>SOURCE</b>AFH p. 5-10 · Seminole POH VB-2636 §2.3 (spelling as printed) · PHAK pp. 11-16 (density altitude), 12-11 (microburst) · FAA-S-ACS-7B Appendix 3 p. 78</div>
+  <aside class="notes"><p>PHAK 12-11: a microburst is associated with convective precipitation into dry air at cloud base; clues include an intense rain shaft at the surface with virga at cloud base and a ring of blowing dust.</p><p>The Seminole's engines are fuel-injected Lycomings rated 180 hp at 2,700 RPM at sea level (POH 7.5); the POH does not list a turbocharger, so they behave as the PHAK describes for unsupercharged engines.</p></aside>
+</section>
+
+<!-- 26 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Every element · common errors</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 27 STANDARDS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Completion standards</span>CA.VII.D · AI.X.E · Paragon</div>
+  <h2 class="b">Four things to deliver: height, bank, speed limit, prompt recovery</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v"><span class="count" data-to="3000">0</span><small>ft AGL</small></div><div class="k">Complete no lower than</div><div class="s2">S2</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="45">0</span><small>°</small></div><div class="k">Coordinated bank</div><div class="s2">S5</div></div>
+    <div class="stat b"><div class="v">≤ V<small>A</small></div><div class="k">Airspeed limit</div><div class="s2">S4 · Seminole VO 115–135 KIAS</div></div>
+    <div class="stat b"><div class="v">1st</div><div class="k">Indication → recover</div><div class="s2">S6 · S7 · App 3</div></div>
+  </div>
+  <table class="t tight b" style="margin-top:30px">
+    <tr><th>Test</th><th>Task</th><th>Who flies it</th><th>Extra</th></tr>
+    <tr><td class="k">Commercial Pilot · ACS-7B</td><td class="mono">CA.VII.D</td><td>Applicant performs S1–S9</td><td>Power-on <b>or</b> power-off</td></tr>
+    <tr><td class="k">Flight Instructor · ACS-25</td><td class="mono">AI.X.E</td><td>Demonstrates and simultaneously explains S1–S9</td><td>+ S10 analyze and correct common errors</td></tr>
+    <tr><td class="k">Paragon PA-44 Rev 4.0</td><td class="mono">p. 108</td><td>Steps 1–11</td><td>15" MP · 100 KIAS · throttles idle</td></tr>
+  </table>
+  <div class="call faa b" style="margin-top:26px"><span class="lbl">ACS Appendix 3 · Task D (Commercial) / Task E (CFI)</span>“Pilots must set power for airspeed at or below the design maneuvering speed (VA) for the airplane. In a multiengine airplane a successful recovery occurs at the first indication of a stall.”</div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-7B pp. 48–49, Appendix 3 p. 78 · FAA-S-ACS-25 pp. 69–70, Appendix 3 p. 103 · Paragon PA-44 Rev 4.0 p. 108 · Seminole POH VB-2636 §2.3</div>
+  <aside class="notes"><p>The ACS gives no heading or bank tolerance number other than the 45° bank, coordinated, and no altitude-loss number. Fly it precisely anyway.</p><p>Seminole VO is 135 KIAS at 3,800 lb and 115 KIAS at 2,870 lb (POH 2.3); interpolate for weights in between.</p></aside>
+</section>
+
+<!-- 28 RISK 1 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R4 · identify, assess, mitigate</div>
+  <h2 class="b sm">Risk elements 1–4 and how to manage each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Factors and situations that could lead to an inadvertent accelerated stall, spin, and loss of control.</b><span class="why">Identify: steep or overshooting turns, abrupt pull-ups, aft CG, asymmetric thrust at high AOA. Mitigate: ≤ 30° bank near the ground, go around an overshoot, smooth back pressure, load within the POH envelope, matched throttles.</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Range and limitations of stall warning indicators (e.g., aircraft buffet, stall horn, etc.).</b><span class="why">Identify: two lift detectors on the left wing, alert 5–10 kt above the stall; inoperative with the battery master OFF; the 1 G stall speed does not apply in a turn. Mitigate: use every cue; check the stall warning vanes on preflight.</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Stall warning(s) during normal operations.</b><span class="why">Identify: a “STALL…STALL” in a turn or gust is real information. Mitigate: respond by reducing AOA, never by ignoring it.</span></span></div>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Stall recovery procedure.</b><span class="why">Assess: power or aileron before AOA deepens the stall; immediate full power at the stall risks asymmetric thrust. Mitigate: AOA first, wings level, power on both engines, coordinated, then the flightpath.</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS CA.VII.D / AI.X.E R1–R4 · AFH pp. 5-13, 5-15, 5-16, 5-20, 13-18, 13-19 · Seminole POH VB-2636 §4.5u, §6.1, §7.33</div>
+  <aside class="notes"><p>Teach the identify–assess–mitigate chain on one realistic situation, for example the overshooting base-to-final turn from slide 5.</p></aside>
+</section>
+
+<!-- 29 RISK 2 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R5–R8</div>
+  <h2 class="b sm">Risk elements 5–8 and how to manage each one</h2>
+  <div class="el b"><span class="c cr">R5</span><span class="x"><b>Secondary stalls, cross-control stalls, and spins.</b><span class="why">Mitigate: hold the nose-down input until the warning stops; no abrupt pull-up; ball centered; no single-engine stalls; spins prohibited in the Seminole.</span></span></div>
+  <div class="el b"><span class="c cr">R6</span><span class="x"><b>Effect of environmental elements on airplane performance related to accelerated stalls (e.g., turbulence, microbursts, and high-density altitude).</b><span class="why">Mitigate: smooth air, extra height, weaker climb planned on hot high days, avoid convective weather.</span></span></div>
+  <div class="el b"><span class="c cr">R7</span><span class="x"><b>Collision hazards.</b><span class="why">Mitigate: Paragon clearing turns and pre-maneuver checklist, landing light and strobe ON, scan above, below and ahead.</span></span></div>
+  <div class="el b"><span class="c cr">R8</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Mitigate: aviate first; brief the steps and the CHECK GEAR alert on the ground; know the practice-area boundaries and terrain; the CFI watches altitude and traffic.</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS CA.VII.D / AI.X.E R5–R8 · AFH pp. 5-18, 5-20, 13-18, 13-19 · Seminole POH VB-2636 §2.17, §7.7 · Paragon PA-44 Rev 4.0 pp. 94–95</div>
+  <aside class="notes"><p>AFH 13-18: the instructor should be particularly alert during stall and slow flight practice, and pay strict attention to airspeed and bank angle.</p></aside>
+</section>
+
+<!-- 30 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S9 · AI S10</div>
+  <h2 class="b sm">Skills the examiner will watch</h2>
+  <div class="grid g2" style="gap:0 40px">
+    <div>
+      <div class="el b"><span class="c cs">S1</span><span class="x"><b>Clear the area.</b></span></div>
+      <div class="el b"><span class="c cs">S2</span><span class="x"><b>Select an entry altitude that allows the Task to be completed no lower than 3,000 feet above ground level (AGL).</b></span></div>
+      <div class="el b"><span class="c cs">S3</span><span class="x"><b>Establish the configuration as specified by the evaluator.</b></span></div>
+      <div class="el b"><span class="c cs">S4</span><span class="x"><b>Set power appropriate for the configuration, such that the airspeed does not exceed the maneuvering speed (VA) or any other applicable Pilot's Operating Handbook (POH)/Airplane Flight Manual (AFM) limitation.</b></span></div>
+      <div class="el b"><span class="c cs">S5</span><span class="x"><b>Establish and maintain a coordinated turn in a 45° bank, increasing elevator back pressure smoothly and firmly until an impending stall is reached.</b></span></div>
+    </div>
+    <div>
+      <div class="el b"><span class="c cs">S6</span><span class="x"><b>Acknowledge the cues at the first indication of a stall (e.g., aircraft buffet, stall horn, etc.).</b></span></div>
+      <div class="el b"><span class="c cs">S7</span><span class="x"><b>Execute a stall recovery in accordance with procedures set forth in the Pilot's Operating Handbook (POH)/Flight Manual (FM).</b></span></div>
+      <div class="el b"><span class="c cs">S8</span><span class="x"><b>Configure the airplane as recommended by the manufacturer, and accelerate to best angle of climb speed (VX) or best rate of climb speed (VY).</b></span></div>
+      <div class="el b"><span class="c cs">S9</span><span class="x"><b>Return to the altitude, heading, and airspeed specified by the evaluator.</b></span></div>
+      <div class="el b"><span class="c cs">AI S10</span><span class="x"><b>Analyze and correct common errors related to this Task.</b><span class="why">CFI only: see the common-errors slide (AI K6)</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-7B CA.VII.D S1–S9 (pp. 48–49) · FAA-S-ACS-25 AI.X.E S1–S10 (p. 70)</div>
+  <aside class="notes"><p>Call out each skill as it is flown: “Clear… 3,000 AGL… clean… 15 inches, 100 knots, below VO… 45°, throttles idle, ball centered, pulling… buffet, recover.” CFI applicants say this while flying (“demonstrates and simultaneously explains”).</p></aside>
+</section>
+
+<!-- 31 COMMON ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">AFH 5-21</span>Common errors · AI K6 · AI S10</div>
+  <h2 class="b sm">The FAA stall errors that matter most here, each with the fix the FAA gives</h2>
+  <div class="errs c3">
+    <div class="er b"><h4>1 · Failure to adequately clear the area.</h4><p><span class="lb fx">Fix</span>Ensure the area is clear of other air traffic at and below your altitude and that sufficient altitude is available for a recovery (AFH 5-16); multiengine: recovery no lower than 3,000 ft AGL (AFH 13-18).</p></div>
+    <div class="er b"><h4>4 · Inability to recognize an impending stall condition.</h4><p><span class="lb cz">Cause</span>Accelerated stalls occur at higher-than-normal airspeeds or lower-than-anticipated pitch attitudes and “can surprise an inexperienced pilot” (AFH 5-20).</p><p><span class="lb fx">Fix</span>Know the published stall speed for 45° of bank, flaps up, before the maneuver (AFH 5-19).</p></div>
+    <div class="er b"><h4>5 · Failure to take timely action to prevent a full stall during the conduct of impending stalls.</h4><p><span class="lb fx">Fix</span>“Once a stall warning occurs, recover promptly by reducing the AOA until the stall warning stops” (AFH 13-20).</p></div>
+    <div class="er b"><h4>6 · Failure to maintain a constant bank angle during turning stalls.</h4><p><span class="lb cz">Cause</span>“In a skid, the bank angle may increase further” (AFH 5-18).</p><p><span class="lb fx">Fix</span>Keep the airplane coordinated and the turn at a constant bank angle (AFH 5-18).</p></div>
+    <div class="er b"><h4>7 · Failure to maintain proper coordination with the rudder throughout the stall and recovery.</h4><p><span class="lb fx">Fix</span>Proactively cancel yaw with rudder so the stall does not progress into a spin (AFH 5-16); roll wings level with coordinated rudder (AFH 13-20).</p></div>
+    <div class="er b"><h4>9 · Not disconnecting the wing leveler or autopilot, if equipped, prior to reducing AOA.</h4><p><span class="lb fx">Fix</span>Disconnect it immediately: manual control is essential to recovery (AFH 5-16, step 1).</p></div>
+    <div class="er b"><h4>11 · Not maintaining a nose down control input until the stall warning is eliminated. 16 · Excessive forward-elevator pressure… low or negative G load.</h4><p><span class="lb fx">Fix</span>Push forward to reduce the AOA below the critical AOA <b>until</b> the impending stall indications are eliminated (AFH 5-16, Figure 13-9 step 2a); hold the nose-down input <b>as required</b> to eliminate the stall warning (AFH 5-17).</p></div>
+    <div class="er b"><h4>12 · Pilot attempts to level the wings before reducing AOA. 13 · …to recover with power before reducing AOA.</h4><p><span class="lb fx">Fix</span>First reduce the AOA, then roll (AFH 5-15). Power “does not eliminate a stall” (AFH 5-16); add it as needed after the AOA reduction (AFH 13-19).</p></div>
+    <div class="er b"><h4>15 · Inadvertent secondary stall during recovery.</h4><p><span class="lb cz">Cause</span>An abrupt recovery, too little AOA reduction, or trying to break the stall with power only (AFH 5-18).</p><p><span class="lb fx">Fix</span>Smooth and coordinated control movements back to the desired flightpath (AFH 5-16).</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 5-21 (common errors of intentional stalls, numbers kept) · fixes and stated causes: AFH pp. 5-15 to 5-20, 13-18 to 13-20</div>
+  <aside class="notes"><p>The AFH gives one list of 18 common errors for all intentional stalls (p. 5-21); the multiengine chapter (13) has no separate list. These are the ones most relevant to an accelerated stall in the Seminole; the numbers and wording are the AFH's. Each fix is AFH text; a cause is shown only where the AFH states it (4: AFH 5-20; 6: AFH 5-18; 15: AFH 5-18).</p><p>Error 9 applies because the Seminole has the GFC 700 autopilot (POH 7-41: disconnect with the A/P DISC / TRIM INTER switch on the control wheel). Not shown: 2 over-reliance on the airspeed indicator and slip-skid indicator after recovery; 3 inadvertent accelerated stall during a power-off or power-on stall entry; 8 recovering before the critical AOA when practicing the full stall; 10 recovery attempted without recognizing the importance of pitch control and AOA; 14 failure to roll wings level after AOA reduction; 17 excessive airspeed buildup; 18 losing situational awareness.</p><p>CFI applicants (AI K6, S10): be ready to identify each error and give the correction.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

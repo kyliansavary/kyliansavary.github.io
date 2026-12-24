@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cross-Country Flight Planning · Knowledge Lesson</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../maneuvers/_deck/deck.css">
+<style>
+/* Page layout helpers for this lesson (larger body type, fact lines) */
+.s .pts.lg li{font-size:31px}
+.s .card.lg p{font-size:27px;line-height:1.36}
+.s .card.lg h3{font-size:31px}
+.s .tb.md{font-size:27px}
+.s .tb.md th{font-size:23px}
+.s .tb.md td{padding:15px 16px}
+.s .smap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.s .smap div{background:#0b1017e8;border:1px solid var(--ln);border-radius:12px;padding:22px 24px;font-size:27px;line-height:1.3;color:#dfe6ee}
+.s .smap b{display:block;font:700 32px "B612 Mono",monospace;color:var(--cy);margin-bottom:6px}
+.s svg.ce .nd text{font-size:29px}
+.s svg.ce .nd .sub{font-size:21px}
+.s svg.ce .lb text{font-size:18px}
+.s .vc{margin-top:auto;margin-bottom:auto}
+.s svg.ce.n5 .nd text{font-size:23px}
+.s svg.ce.n5 .nd .sub{font-size:17px}
+.s .scn .card.lg p{font-size:25px}
+.s .row:has(+ div > svg.ce){align-items:center}
+.s .ffig{margin:0;display:flex;flex-direction:column;gap:8px;min-height:0}
+.s .ffig img{display:block;max-width:100%;max-height:640px;width:auto;height:auto;object-fit:contain;border-radius:10px;border:1px solid #2a3646;background:#fff}
+.s .ffig figcaption{font-size:18px;color:var(--dim);line-height:1.3}
+.s .ffig figcaption b{color:#cfd8e2}
+.s .acs td:first-child{font-family:"B612 Mono",monospace;color:var(--cy);white-space:nowrap}
+.s .acs td.w{color:#9fb0c2;font-size:.9em}
+.s .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.s .grow{flex:1}
+.s.on .draw-line{stroke-dasharray:100;stroke-dashoffset:100;animation:lsnDraw 1.8s .5s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes lsnDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.s.on .draw-line{stroke-dashoffset:0;animation:none}}
+</style>
+</head>
+<body>
+<svg class="lrn-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- arrowheads (fixed 16 px, user units) for .ce arrows and .chartpath reading paths -->
+    <marker id="lrn-arw" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#cfd8e2"/></marker>
+    <marker id="lrn-arw-lift" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#26dcf2"/></marker>
+    <marker id="lrn-arw-drag" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff4fd8"/></marker>
+    <marker id="lrn-arw-weight" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffb21e"/></marker>
+    <marker id="lrn-arw-thrust" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3dff8f"/></marker>
+    <marker id="lrn-arw-path" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#9fd3ff"/></marker>
+    <marker id="lrn-arw-rd" viewBox="0 0 10 10" refX="8" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff4545"/></marker>
+    <marker id="lrn-arw-am" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffb21e"/></marker>
+  </defs>
+  <!-- airplane, top view, nose toward -y -->
+  <symbol id="ac-top" viewBox="-32 -32 64 64" overflow="visible">
+    <path d="M0-26 C3-26 4-20 4-12 L4-4 L30 4 L30 10 L4 7 L3 20 L11 25 L11 29 L0 27 L-11 29 L-11 25 L-3 20 L-4 7 L-30 10 L-30 4 L-4 -4 L-4-12 C-4-20 -3-26 0-26Z" style="fill:var(--ac-fill,#fff)" stroke="#000" stroke-width="1.5"/>
+    <circle r="2.5" cy="-14" style="fill:var(--ac-mark,#26dcf2)"/>
+  </symbol>
+  <!-- airplane, side view, nose toward +x -->
+  <symbol id="ac-side" viewBox="-42 -21 84 42" overflow="visible">
+    <path d="M30 0 C30-4 24-7 14-7 L4-8 L-2-15 L-8-15 L-6-7 L-26-6 L-34-18 L-40-18 L-37-3 C-37 2 -30 3 -20 3 L16 4 C25 4 30 3 30 0Z" style="fill:var(--ac-fill,#fff)" stroke="#000" stroke-width="1.5"/>
+    <path d="M8-6 L-8-5" style="stroke:var(--ac-mark,#26dcf2)" stroke-width="3"/>
+    <rect x="28" y="-9" width="3" height="18" fill="#8d9aab"/>
+  </symbol>
+</svg>
+<a href='/#cfi' id='lib-back' style='position:fixed;left:10px;top:10px;z-index:2147483647;font:600 14px/1 system-ui,sans-serif;color:#fff;background:rgba(10,14,22,.72);padding:10px 14px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.25)'>&larr; All lessons</a>
+<div id="vp"><div id="stage">
+<canvas id="sky"></canvas><div id="veil"></div>
+<div id="hud"><i></i><i></i><i></i><i></i><b>CROSS-COUNTRY FLIGHT PLANNING · PA-28-181 PILOT 100i</b></div>
+
+<section class="s" data-title="Cross-Country Flight Planning" data-tr="zoom">
+  <div class="row" style="height:100%;align-items:center;gap:60px">
+    <div class="col w50">
+      <div class="kick in"><span class="el gn">CFI AI.II.I</span><span class="el pt">RELATED: PA.I.D · CA.I.D</span></div>
+      <h1 class="t xl in d1">Cross-Country<br>Flight<br>Planning</h1>
+      <p class="lead in d2">All available information, a route you can defend, fuel you can prove, and a plan someone will come looking for.</p>
+      <div class="certs in d3">
+        <div class="cert"><small>DAY VFR RESERVE</small><b>30</b><span class="dim"> min</span></div>
+        <div class="cert"><small>NIGHT VFR RESERVE</small><b>45</b><span class="dim"> min</span></div>
+        <div class="cert"><small>PILOT 100i USABLE</small><b>48</b><span class="dim"> gal</span></div>
+      </div>
+      <p class="src in d4">PA.I.D · CA.I.D · AI.II.I · 14 CFR 91.103, 91.151(a) · Paragon Standards Manual P100i V1.6 p. 9</p>
+    </div>
+    <div class="col w50 hero inZ d2">
+      <div class="fig fp" data-dur="14" data-glyph="top" data-scale="1">
+        <svg viewBox="0 0 800 800" role="img" aria-label="Airplane flying a planned cross-country route past checkpoints">
+          <path d="M60 660 C200 620 260 700 380 640 S560 600 740 650" fill="none" stroke="#2b7de0" stroke-width="6" opacity=".6"/>
+          <path d="M120 120 L300 300 M500 80 L620 260" stroke="#5b6878" stroke-width="5" fill="none"/>
+          <circle cx="560" cy="430" r="60" fill="#ffb21e22" stroke="#ffb21e66" stroke-width="2"/>
+          <path class="route" d="M110 700 L330 470 L560 430 L700 120"/>
+          <g class="cue" data-at=".02"><circle cx="110" cy="700" r="12" fill="#26dcf2"/><text x="140" y="740" class="lbl c" style="font-size:30px">DEPART · start the clock</text></g>
+          <g class="cue" data-at=".35"><circle cx="330" cy="470" r="12" fill="#ffb21e"/><text x="150" y="455" class="lbl a" style="font-size:30px">CP 1</text></g>
+          <g class="cue" data-at=".65"><circle cx="560" cy="430" r="12" fill="#ffb21e"/><text x="590" y="470" class="lbl a" style="font-size:30px">CP 2 · GS check</text></g>
+          <g class="cue" data-at=".98"><circle cx="700" cy="120" r="14" fill="#3dff8f"/><text x="500" y="100" class="lbl g" style="font-size:30px">DESTINATION</text></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>This lesson is built on the CFI task AI.II.I, Navigation and Cross-Country Flight Planning, which also covers plotting, power settings, compass errors, pilotage and dead reckoning, diversion and lost procedures, EFB use and chart symbols. Private (PA.I.D) and Commercial (CA.I.D) Cross-Country Flight Planning link here as related reading. Reserves are 14 CFR 91.151(a); usable fuel is from the Paragon aircraft data page (printed p. 9).</p></aside>
+</section>
+
+<!-- 2 OBJECTIVE AND LESSON PLAN -->
+<section class="s" data-title="Objective and lesson plan">
+  <div class="kick in"><span class="el gn">AI.II.I OBJECTIVE</span><span class="el pt">LESSON ROUTE</span></div>
+  <h2 class="t sm in d1">Plan it on the ground, teach it, and prove it in the air</h2>
+  <div class="row" style="gap:44px;flex:none">
+    <div class="col w50">
+      <div class="quote inL d2" style="font-size:25px">To determine the applicant understands navigation and cross-country flight planning, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.<cite>FAA-S-ACS-25, AI.II.I Objective (quoted)</cite></div>
+      <div class="card am in d3" style="margin-top:6px"><h3>ACS note</h3><p>“Preparation, presentation, and explanation of a computer-generated flight plan is an acceptable option.”</p></div>
+      <p class="dim in d4" style="font-size:20px;margin:0">ACS references: 14 CFR part 91; AIM; Chart Supplements; FAA-H-8083-2, -3, -9, -25; NOTAMs; VFR Navigation Charts.</p>
+    </div>
+    <div class="col w50 in d3">
+      <div class="smap" style="grid-template-columns:repeat(2,1fr)">
+        <div><b>01</b>Standards and preflight action</div>
+        <div><b>02</b>Route, plotting, charts, checkpoints</div>
+        <div><b>03</b>Altitude, power, climb and descent</div>
+        <div><b>04</b>Worked example: KFMY to KVRB</div>
+        <div><b>05</b>Weather, NOTAMs, fuel, ETA and UTC</div>
+        <div><b>06</b>En route: pilotage, DR, compass, diversion, EFB</div>
+        <div><b>07</b>VFR flight plans, intercepts, risk</div>
+      </div>
+    </div>
+  </div>
+  <p class="src">FAA-S-ACS-25 AI.II.I, Objective, Note and References (p. 15) · Private PA.I.D and Commercial CA.I.D link here as related reading</p>
+  <aside class="notes"><p>This lesson is scoped to the CFI task AI.II.I, Navigation and Cross-Country Flight Planning. Private (PA.I.D) and Commercial (CA.I.D) students use the same lesson for their Cross-Country Flight Planning task; their ACS wording differs slightly and is in their own ACS.</p><p>Completion: the applicant presents an assigned cross-country to the first fuel stop with a risk analysis, a completed navigation plan and a simulated VFR flight plan, defends each checkpoint and the chosen altitude, recalculates fuel for a changed scenario, and teaches each knowledge element.</p><p>Equipment: current sectional, Chart Supplement, plotter and flight computer or EFB, POH Section 5 charts, winds aloft forecast, Paragon NWKRAFT sheet, nav log.</p></aside>
+</section>
+
+<!-- 3 STANDARDS: KNOWLEDGE 1 -->
+<section class="s" data-title="Standards: knowledge K1 to K5" data-tr="sweep">
+  <div class="kick in"><span class="el gn">STANDARDS</span><span class="el pt">AI.II.I KNOWLEDGE 1 OF 2</span></div>
+  <h2 class="t sm in d1">The CFI describes and explains every planning step</h2>
+  <table class="tb acs in d2">
+    <tr><th style="width:150px">Element</th><th>“The applicant demonstrates instructional knowledge by describing and explaining:”</th><th style="width:330px">Taught on</th></tr>
+    <tr><td>AI.II.I.K1</td><td>Route planning, including consideration of different classes and special use airspace (SUA) and selection of appropriate and available navigation/communication systems and facilities.</td><td class="w">Route and facilities</td></tr>
+    <tr><td>AI.II.I.K2</td><td>Altitude selection accounting for terrain and obstacles, glide distance of airplane, visual flight rules (VFR) cruising altitudes, and effect of wind.</td><td class="w">Altitude slides, chooser</td></tr>
+    <tr><td>AI.II.I.K3</td><td>Plotting a course.</td><td class="w">Plotting a course</td></tr>
+    <tr><td>AI.II.I.K4</td><td>Power setting selection.</td><td class="w">Power setting</td></tr>
+    <tr><td>AI.II.I.K5</td><td>Calculating:</td><td class="w"></td></tr>
+    <tr><td>AI.II.I.K5a</td><td>a. Time, climb and descent rates, course, distance, heading, true airspeed, and groundspeed</td><td class="w">Climb and descent; nav log</td></tr>
+    <tr><td>AI.II.I.K5b</td><td>b. Estimated time of arrival, including conversion to universal coordinated time (UTC)</td><td class="w">ETA and UTC</td></tr>
+    <tr><td>AI.II.I.K5c</td><td>c. Fuel requirements, including reserve</td><td class="w">Fuel planning</td></tr>
+  </table>
+  <p class="src">FAA-S-ACS-25 AI.II.I, Knowledge K1 to K5c, p. 15 (quoted)</p>
+  <aside class="notes"><p>Element text is quoted exactly from the CFI ACS. The right column says where in this lesson each element is taught.</p></aside>
+</section>
+
+<!-- 3b STANDARDS: KNOWLEDGE 2 -->
+<section class="s" data-title="Standards: knowledge K6 to K15" data-tr="fade">
+  <div class="kick in"><span class="el gn">STANDARDS</span><span class="el pt">AI.II.I KNOWLEDGE 2 OF 2</span></div>
+  <h2 class="t sm in d1">The CFI task adds the navigation you fly after takeoff</h2>
+  <table class="tb acs in d2">
+    <tr><th style="width:150px">Element</th><th>Exact ACS text</th><th style="width:330px">Taught on</th></tr>
+    <tr><td>AI.II.I.K6</td><td>Elements of a VFR flight plan.</td><td class="w">VFR flight plans</td></tr>
+    <tr><td>AI.II.I.K7</td><td>Correlate weather information to make a go/no-go decision.</td><td class="w">Weather, go/no-go</td></tr>
+    <tr><td>AI.II.I.K8</td><td>Procedures for activating and closing a VFR flight plan.</td><td class="w">VFR flight plans</td></tr>
+    <tr><td>AI.II.I.K9</td><td>Magnetic compass errors.</td><td class="w">Compass errors</td></tr>
+    <tr><td>AI.II.I.K10</td><td>Pilotage and dead reckoning.</td><td class="w">Pilotage and DR; checkpoints</td></tr>
+    <tr><td>AI.II.I.K11</td><td>Planned calculations versus actual results and required corrections.</td><td class="w">Planned versus actual</td></tr>
+    <tr><td>AI.II.I.K12</td><td>Diversion and lost procedures.</td><td class="w">Diversion and lost</td></tr>
+    <tr><td>AI.II.I.K13</td><td>Inflight intercept procedures.</td><td class="w">Intercepts</td></tr>
+    <tr><td>AI.II.I.K14</td><td>Use of an electronic flight bag (EFB), if used.</td><td class="w">EFB</td></tr>
+    <tr><td>AI.II.I.K15</td><td>Chart symbols.</td><td class="w">Chart symbols</td></tr>
+  </table>
+  <p class="src">FAA-S-ACS-25 AI.II.I, Knowledge K6 to K15, pp. 15 to 16 (quoted)</p>
+  <aside class="notes"><p>K9 to K12 fold pilotage, dead reckoning, compass errors, diversion and lost procedures into this CFI task. The separate Pilotage and Dead Reckoning, Diversion and Lost Procedures flight lessons show the in-flight procedures; this lesson teaches the knowledge.</p></aside>
+</section>
+
+<!-- 4 STANDARDS: RISK AND SKILLS -->
+<section class="s" data-title="Standards: risk management and skills" data-tr="fade">
+  <div class="kick in"><span class="el gn">STANDARDS</span><span class="el pt">AI.II.I RISK · SKILLS</span></div>
+  <h2 class="t sm in d1">Present an assigned plan with a risk analysis, then rework the fuel</h2>
+  <div class="row" style="gap:30px;flex:none">
+    <div class="col w40 in d2">
+      <table class="tb acs" style="font-size:21px">
+        <tr><th style="width:140px">Risk</th><th>“…identify and manage risk associated with:”</th></tr>
+        <tr><td>AI.II.I.R1</td><td>Pilot.</td></tr>
+        <tr><td>AI.II.I.R2</td><td>Aircraft.</td></tr>
+        <tr><td>AI.II.I.R3</td><td>Environment (e.g., weather, airports, airspace, terrain, obstacles).</td></tr>
+        <tr><td>AI.II.I.R4</td><td>External pressures.</td></tr>
+        <tr><td>AI.II.I.R5</td><td>Limitations of air traffic control (ATC) services.</td></tr>
+        <tr><td>AI.II.I.R6</td><td>Fuel planning.</td></tr>
+      </table>
+    </div>
+    <div class="col w60 in d3">
+      <table class="tb acs" style="font-size:21px">
+        <tr><th style="width:140px">Skill</th><th>“…demonstrates and simultaneously explains how to:”</th></tr>
+        <tr><td>AI.II.I.S1</td><td>Prepare, present, and explain a cross-country flight plan assigned by the evaluator, including a risk analysis to the first fuel stop.</td></tr>
+        <tr><td>AI.II.I.S2</td><td>Apply pertinent information from appropriate and current aeronautical charts, Chart Supplements; Notices to Air Missions (NOTAMs) relative to airport, runway and taxiway closures; and other flight publications.</td></tr>
+        <tr class="hl"><td>AI.II.I.S3</td><td>Create a navigation plan and simulate filing a VFR flight plan.</td></tr>
+        <tr><td>AI.II.I.S4</td><td>Recalculate fuel reserves based on a scenario provided by the evaluator.</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="src">FAA-S-ACS-25 AI.II.I, Risk Management R1 to R6 and Skills S1 to S4, p. 16 (quoted)</p>
+  <aside class="notes"><p>Risk elements are taught on the last slide of the lesson (PAVE plus ATC limits and fuel). S1 and S3 are practiced with the worked example and the nav log; S2 with the chart, NOTAM and Chart Supplement slides; S4 with the fuel calculator.</p></aside>
+</section>
+
+<section class="s" data-title="Preflight action: NWKRAFT" data-tr="sweep">
+  <div class="kick in"><span class="el am">AI.II.I.S1 · 14 CFR 91.103</span><span class="el pt">PARAGON NOTAM GUIDE</span></div>
+  <h2 class="t sm in d1">NWKRAFT turns “all available information” into seven checks</h2>
+  <div class="quote inL d2" style="font-size:22px">Each pilot in command shall, before beginning a flight, become familiar with all available information concerning that flight.<cite>14 CFR 91.103, opening sentence (quoted)</cite></div>
+  <div class="grid4 in d3" style="margin-top:24px;gap:16px">
+    <div class="card cy lg"><h3>N</h3><p>NOTAMs</p></div>
+    <div class="card cy lg"><h3>W</h3><p>Weather</p></div>
+    <div class="card cy lg"><h3>K</h3><p>Known ATC delays</p></div>
+    <div class="card cy lg"><h3>R</h3><p>Runway lengths</p></div>
+    <div class="card mg lg"><h3>A</h3><p>Alternatives</p></div>
+    <div class="card mg lg"><h3>F</h3><p>Fuel</p></div>
+    <div class="card mg lg"><h3>T</h3><p>Takeoff and landing distance</p></div>
+    <div class="card am lg"><h3>Paragon</h3><p>+50% on a wet runway</p></div>
+  </div>
+  <p class="dim in d3" style="font-size:19px;margin:10px 0 0">Paragon names the NWKRAFT sheet but does not spell out the letters; each letter here is matched to an item 91.103 (and AIM 5-1-3(b) for NOTAMs) requires.</p>
+  <div class="inZ d3" style="max-width:1700px;margin-top:26px"><svg class="ce" viewBox="0 0 1700 214" role="img" aria-label="14 CFR 91.103 asks for all available information, the NWKRAFT sheet turns it into seven checks, the weather review asks whether it suits the flight, and you make the go or no-go decision"><g class="nd" transform="translate(179,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">91.103</text><text class="sub" y="20">all available information</text></g><path class="ar" d="M362 92H442"/><g class="nd path" transform="translate(626,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">NWKRAFT sheet</text><text class="sub" y="20">seven checks</text></g><path class="ar" d="M809 92H889"/><g class="nd weight" transform="translate(1074,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Weather review</text><text class="sub" y="20">suits the flight?</text></g><path class="ar" d="M1256 92H1336"/><g class="nd thrust" transform="translate(1521,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Go or no-go</text><text class="sub" y="20">Paragon completion standard</text></g><text class="note" x="850" y="196" text-anchor="middle">Paragon Standards Manual P100i V1.6, printed p. 97</text></svg></div>
+  <p class="src">14 CFR 91.103 (eCFR, current) · AIM 5-1-3(b) · Paragon Standards Manual P100i V1.6, Preflight Planning step 5, printed p. 97; Appendix D NOTAM Guide, printed p. 263</p>
+  <aside class="notes"><p>N: NOTAMs: AIM 5-1-3(b) says 91.103 directs pilots to become familiar with all available information, including NOTAMs; Paragon ties NWKRAFT to 91.103 in its NOTAM guide. W Weather reports and forecasts (91.103(a), IFR or not in the vicinity of an airport). K Known traffic delays ATC has advised (91.103(a)). R Runway lengths at airports of intended use (91.103(b)). A Alternatives available if the flight cannot be completed as planned (91.103(a)). F Fuel requirements (91.103(a)). T Takeoff and landing distance from the approved flight manual data (91.103(b)(1)). Paragon adds Add 50% to takeoff and landing performance for a wet runway (printed p. 97).</p><p>The Paragon manual uses the mnemonic NWKRAFT (Preflight Planning step 5, and its NOTAM guide lists “14 CFR 91.103, Preflight Action (‘Each pilot in command shall’…NWKRAFT)”). The letter-by-letter expansion here maps each letter to the regulation's own items. Weather, fuel, alternatives and known delays are required by 91.103(a) for IFR flights and flights not in the vicinity of an airport, which is every cross-country.</p></aside>
+</section>
+
+<section class="s" data-title="Paragon procedure: preflight planning" data-tr="fade">
+  <div class="kick in"><span class="el gn">PARAGON</span><span class="el pt">PRINTED PP. 97, 194</span></div>
+  <h2 class="t sm in d1">A Paragon cross-country starts with the nav log already done</h2>
+  <div class="row" style="gap:36px;flex:none">
+    <div class="col w55 in d2">
+      <ol class="steps">
+        <li><b>Arrive</b> about 30 min early; dispatch.</li>
+        <li><b>Weather:</b> does it suit the flight?</li>
+        <li><b>Nav log done:</b> 1.4 gal taxi, 15 gph climb, 10.5 gph cruise.</li>
+        <li><b>NWKRAFT</b>; +50% on a wet runway.</li>
+        <li><b>Dispatch release:</b> no sheet, no airplane.</li>
+        <li><b>File</b> if appropriate.</li>
+      </ol>
+    </div>
+    <div class="col w45 in d3">
+      
+      <div class="card mg lg"><h3>At night, also</h3><p>Lit features and many airports; mark the route in <b class="w">black, not red</b>; check airports are open at your ETA (p. 194).</p></div>
+    </div>
+  </div>
+  <p class="src">Paragon Standards Manual P100i V1.6, Ground Operations Task A Preflight Planning, printed p. 97 · Night Flight Task E Night Cross Country Procedures, printed p. 194</p>
+  <aside class="notes"><p>Paragon steps in full (printed p. 97): Arrive early: 30 minutes is usually enough. Check in with dispatch to verify the assigned aircraft. Weather: review it and decide whether it suits the scheduled flight. Nav log done before you arrive. Plan 1.4 gal for start, taxi and run-up, 15 gph for climbs, 10.5 gph for 65% power cruise with best power mixture (POH Section 4, Cruise). NWKRAFT (91.103); add 50% to takeoff and landing performance on a wet runway. Dispatch release: verify Hobbs and tach; no dispatch sheet, no airplane. Check squawks and required inspections. File a VFR or IFR flight plan, if appropriate.</p><p>Completion standard: Prepare for the flight, review the dispatch release, complete the NWKRAFT sheet and review the weather to make the go/no-go decision.</p><p>At night, also: Pick a route with good night features (city lights, freeways, beacons) and many airports along it; use radio navigation aids; mark the route in dark black, not red; check that airports en route and the destination are open at your arrival time.</p><p>Paraphrased from the Paragon pages. The fuel flows are Paragon planning figures that point to the POH Section 4 cruise data; check the POH table for your altitude and temperature on the real flight.</p></aside>
+</section>
+
+<!-- 7 ROUTE AND FACILITIES -->
+<section class="s" data-title="Route, airspace and facilities" data-tr="bank">
+  <div class="kick in"><span class="el mg">AI.II.I.K1</span><span class="el pt">PHAK CH. 16 · AIM 3-4 · 5-1</span></div>
+  <h2 class="t sm in d1">Pick the route for airspace, SUA and the facilities you will actually use</h2>
+  <div class="row" style="gap:36px;flex:none">
+    <div class="col w55 in d2" style="gap:14px">
+      <div class="card cy lg"><h3>Airspace along the line</h3><p>Check the course <b class="w">and both sides</b> for airspace with special requirements: the PHAK example crosses a Class C shelf (floor 2,500 MSL) and passes Class D.</p></div>
+      <div class="card rd lg"><h3>Special use airspace</h3><p>Restricted areas, MOAs (military activity: extreme caution), TFRs by NOTAM. SUA schedules are not in NOTAMs (Paragon).</p></div>
+      <div class="card gn lg"><h3>Nav and comm facilities</h3><p>A VOR slightly off the direct line may be chosen if it makes navigating easier. Check NOTAMs that each NAVAID you plan on is in service.</p></div>
+    </div>
+    <div class="col w45 in d3" style="gap:14px">
+      <table class="tb sm">
+        <tr><th>Facility</th><th>What to know when planning</th></tr>
+        <tr><td>VOR</td><td>Line of sight: about 40 to 45 miles at 1,000 ft AGL, more with altitude</td></tr>
+        <tr><td>GPS</td><td>Current database; GPS NOTAMs (UNREL)</td></tr>
+        <tr><td>Radar, ADS-B</td><td>Line of sight; climbing can improve coverage</td></tr>
+        <tr><td>Comm</td><td>Frequencies on the chart and in the Chart Supplement</td></tr>
+      </table>
+      <a class='card cy' href='/lessons/national-airspace-system/' style='display:block;text-decoration:none'><h3 style="color:#fff">National Airspace System lesson</h3><p style="font-size:19px">Airspace classes and special use airspace in depth.</p></a>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C pp. 16-17, 16-18, 16-22, 16-33 · AIM 3-4-3, 3-4-5, 3-5-3, 4-1-20, 5-1-3 · Paragon Standards Manual P100i V1.6, Appendix D, printed p. 263</p>
+  <aside class="notes"><p>PHAK charting example (p. 16-18): the Chickasha to Guthrie course passes through a segment of the Will Rogers Class C airspace whose floor there is 2,500 ft MSL and ceiling 5,300 ft MSL, and Class D around Wiley Post (surface to 3,800 ft MSL) while the tower operates. PHAK also: a route may use a VOR station off the direct route because it makes navigating easier.</p><p>VOR reception (PHAK p. 16-22): VHF is line of sight; reception at 1,000 ft AGL is generally about 40 to 45 miles and increases with altitude. GPS: check the database currency and GPS NOTAMs; NOTAM UNREL means the expected level of service may not be available (AIM 5-1-3). Surveillance coverage is line of sight; poor coverage can often be improved by climbing (AIM 4-1-20). Restricted areas AIM 3-4-3; MOAs AIM 3-4-5; TFRs AIM 3-5-3. Paragon NOTAM guide: SUA schedules are on the FAA SUA website, not in NOTAMs (printed p. 263).</p><p>Pilot 100i: the school calls the GNC 255A Nav 1; the GNX 375 is the GPS navigator. The 91.159 cruising altitude rule is on the altitude slides.</p></aside>
+</section>
+
+<!-- 7p PLOTTING -->
+<section class="s" data-title="Plotting a course" data-tr="sweep">
+  <div class="kick in"><span class="el mg">AI.II.I.K3 · K5a</span><span class="el pt">PHAK FIG. 16-25</span></div>
+  <h2 class="t sm in d1">Draw it center to center, measure at mid-course, then study both sides of the line</h2>
+  <div class="row" style="gap:36px;flex:none">
+    <figure class="ffig inZ d2" style="width:520px;flex:none"><img src="img/phak-16-25-chart-excerpt.webp" alt="FAA sectional chart excerpt with a course line from Chickasha to Guthrie, Oklahoma, four numbered checkpoints, Class C and Class D airspace, the tallest obstruction and the highest elevation labeled" style="max-height:690px"><figcaption><b>Figure 16-25.</b> Sectional chart excerpt. PHAK p. 16-19</figcaption></figure>
+    <div class="col grow in d3">
+      <ol class="steps">
+        <li><b>Draw</b> from the center of the departure airport to the center of the destination; a non-direct route is two or more straight segments.</li>
+        <li><b>True course:</b> plotter on a meridian <b>near the midpoint</b> (meridians converge).</li>
+        <li><b>Distance:</b> total, and between checkpoints. Sectional: 1 inch = 6.86 NM.</li>
+        <li><b>Airspace</b> on and beside the line (B, C in the figure).</li>
+        <li><b>Terrain and obstructions:</b> highest elevation, tallest obstruction (E, D), then an altitude that fits part 91.</li>
+        <li><b>Headings:</b> TC ± WCA = TH ± V = MH ± D = CH.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C p. 16-2 (scale), p. 16-5 (measuring direction), pp. 16-18 to 16-20 (charting the course), Fig. 16-25</p>
+  <aside class="notes"><p>PHAK example (pp. 16-18 to 16-20): Chickasha direct Guthrie, TAS 115 kt, wind 360° at 10 kt, deviation +2°. TC 031°, distance 53 NM. Tallest obstruction 2,749 ft MSL, highest elevation 2,900 ft MSL; 5,500 ft MSL chosen: above the Class C and D airspace, clear of obstructions and odd thousands plus 500 for a magnetic course 0 to 179°. WCA 3° left gives TH 028°; variation 7° E gives MH 021°; deviation +2° gives CH 023°. GS 106 kt; 35 minutes (30 plus 5 for the climb); 4.7 gal.</p><p>Note for the CFI: the PHAK planning sheet in Fig. 16-26 shows 8,000 ft in its altitude box while the PHAK text chooses 5,500 ft. Teach from the text and point out the mismatch if a student notices it.</p><p>The PHAK also says to measure TC at a meridian near the midpoint of the course because meridians converge toward the poles (p. 16-5).</p></aside>
+</section>
+
+<!-- 7q CHART SYMBOLS -->
+<section class="s" data-title="Chart symbols" data-tr="fade">
+  <div class="kick in"><span class="el mg">AI.II.I.K15 · S2</span><span class="el pt">PHAK FIG. 16-1 · AIM 9-1-5</span></div>
+  <h2 class="t sm in d1">The legend explains every symbol, so read the chart before you read the route</h2>
+  <div class="row" style="gap:34px;flex:none">
+    <figure class="ffig inZ d2" style="width:880px;flex:none"><img src="img/phak-16-1-sectional.webp" alt="FAA sectional chart excerpt of the Pensacola area with the chart legend panel and cover beside it, showing airports, Class C rings, restricted areas, MOAs and a special air traffic rule box"><figcaption><b>Figure 16-1.</b> Sectional chart and legend. PHAK p. 16-2</figcaption></figure>
+    <div class="col grow in d3">
+      <ul class="pts sm">
+        <li>The <b>legend</b> explains airports, navaids, airspace and topography; check the other legend information, including ATC frequencies.</li>
+        <li><b>Sectional</b> 1:500,000 (1 in = 6.86 NM); <b>Terminal Area</b> 1:250,000 (1 in = 3.43 NM); both revised every <b>56 days</b>.</li>
+        <li><b>Towns:</b> use the yellow splashes, not the small circles.</li>
+        <li><b>MEF</b> (maximum elevation figure): use it to stay clear of terrain and obstacles.</li>
+        <li><b>VFR waypoint:</b> four-point star; on a visual checkpoint, a small <b>magenta flag</b>.</li>
+        <li><b>Chart Supplement</b> beats the chart back when they differ.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C p. 16-2, Fig. 16-1; p. 16-17; p. 16-18; p. 16-33; p. 2-9 (MEF) · AIM 9-1-5(a), 5-1-1(d)</p>
+  <aside class="notes"><p>PHAK p. 16-2: Figure 16-1 is an excerpt from the legend of a sectional chart; by referring to the legend a pilot can interpret most of the information on the chart, and should also check the chart for other legend information, including ATC frequencies and airspace. The PHAK text says sectional charts are revised semiannually; the current AIM (9-1-5(a), and 5-1-1(d)) says sectionals and Terminal Area Charts are revised every 56 days, so teach 56 days. Use only the latest charts (AIM 5-1-1(d)).</p><p>Towns (PHAK p. 16-18): normally choose towns shown by splashes of yellow; towns shown by a small circle may be only a half-dozen houses (in isolated areas they can still be prominent). MEF: use maximum elevation figures to minimize the chance of collision with terrain or obstacles (PHAK p. 2-9). VFR waypoints (PHAK p. 16-33): five letters beginning VP; a stand-alone VFR waypoint uses the same four-point star as IFR waypoints; one collocated with a visual checkpoint has a small magenta flag and is pronounceable. Chart Supplement (PHAK p. 16-17): generally has the latest information and should be used in preference to the information on the back of the chart; also check the chart bulletin.</p><p>Teaching: give the student a current sectional and have them find, from the legend, every symbol on their own route before the oral.</p></aside>
+</section>
+
+<section class="s" data-title="Choosing checkpoints" data-tr="sweep">
+  <div class="kick in"><span class="el mg">AI.II.I.K10 · K15</span><span class="el pt">PHAK PP. 16-12, 16-18</span></div>
+  <h2 class="t sm in d1">Pick prominent checkpoints that other features confirm</h2>
+  <div class="row" style="gap:40px;flex:none">
+    <div class="col w55 in d2">
+      <ul class="pts lg"><li><b>Prominent</b> features common to the area: large towns, large lakes and rivers.</li><li><b>Identified by other features</b>: roads, rivers, railroads, lakes, power lines.</li><li><b>Never rely on one</b> checkpoint: choose ample; if one is missed, hold the heading and look for the next.</li><li>At night (Paragon): <b>city lights, freeways, beacons</b>, many airports.</li></ul>
+    </div>
+    <div class="col w45 in d3" style="gap:14px">
+      <div class="card gn lg"><h3>Towns</h3><p>Yellow splashes, not small circles: a circle may be <b class="w">a half-dozen houses</b>.</p></div>
+      <div class="card am lg"><h3>Antennas</h3><p>Hard to see; guy wires can extend about <b class="w">1,500 ft</b> (AIM 7-6-4). Never approach them less than <b class="w">500 ft</b> above the tallest (PHAK).</p></div>
+      
+    </div>
+  </div>
+  <div class="inZ d3" style="max-width:1700px;margin-top:22px"><svg class="ce" viewBox="0 0 1700 168" role="img" aria-label="A checkpoint should be prominent, identified by other features, bracketed by lines you should not cross, and backed up by the next checkpoint"><g class="nd" transform="translate(179,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Prominent</text><text class="sub" y="20">large towns, lakes, rivers</text></g><path class="ar" d="M362 92H442"/><g class="nd path" transform="translate(626,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Confirmed</text><text class="sub" y="20">by other features</text></g><path class="ar" d="M809 92H889"/><g class="nd thrust" transform="translate(1074,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Bracketed</text><text class="sub" y="20">lines you do not cross</text></g><path class="ar" d="M1256 92H1336"/><g class="nd weight" transform="translate(1521,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Backed up</text><text class="sub" y="20">ample checkpoints</text></g></svg></div>
+  <p class="src">PHAK FAA-H-8083-25C p. 16-12 (Pilotage), p. 16-18 (Charting the Course) · AIM 7-6-4 · Paragon Standards Manual P100i V1.6, Night Cross Country, printed p. 194</p>
+  <aside class="notes"><p>PHAK p. 16-12: the checkpoints selected should be prominent features common to the area of the flight; choose checkpoints that can be readily identified by other features, such as roads, rivers, railroad tracks, lakes and power lines. If possible, select features that make useful boundaries or brackets on each side of the course, such as highways, rivers, railroads and mountains; a pilot keeps from drifting too far off course by not crossing them. Never place complete reliance on any single checkpoint; choose ample checkpoints; if one is missed, look for the next one while maintaining the heading. In congested areas some smaller features are not on the chart; new roads and structures may not be shown until the next chart.</p><p>PHAK p. 16-18: easy-to-locate points such as large towns, large lakes and rivers, or combinations such as towns with an airport, towns with a network of highways, and railroads entering and departing. Normally choose towns shown as splashes of yellow; towns shown by a small circle may turn out to be only a half-dozen houses (in isolated areas they can be prominent).</p><p>Antennas: PHAK p. 16-12, TV antennas are supported by almost invisible guy wires; never approach an area of antennas less than 500 ft above the tallest one. AIM 7-6-4: extreme caution below 2,000 ft AGL; guy wires can extend about 1,500 ft horizontally from a structure, so avoid skeletal structures horizontally by at least 2,000 ft. Paragon night cross-country (printed p. 194): city lights, freeways, airport rotating beacons, and as many airports along the route as possible.</p></aside>
+</section>
+
+<section class="s" data-title="Line, point and bracket features" data-tr="fade">
+  <div class="kick in"><span class="el mg">AI.II.I.K10</span><span class="el pt">PHAK P. 16-12 · PARAGON P. 185</span></div>
+  <h2 class="t sm in d1">Build the leg out of features that work together</h2>
+  <div class="row" style="gap:36px;flex:none">
+    <div class="col w45 hero inZ d2">
+      <div class="fig fp" data-dur="12" data-glyph="top" data-scale=".8" style="height:600px;flex:none">
+        <svg viewBox="0 0 800 640" role="img" aria-label="Diagram of a leg with a river crossing, a town, a highway and a lake as brackets, and a coastline beyond the destination">
+          <path d="M0 610 C120 560 260 520 340 470 S520 360 800 330" fill="none" stroke="#2b7de0" stroke-width="7" opacity=".75"/>
+          <text x="600" y="420" class="lbl" style="font-size:22px;fill:#5aa9ff">river (line)</text>
+          <path d="M90 640 L90 0" stroke="#8d9aab" stroke-width="5" stroke-dasharray="18 10"/>
+          <text x="102" y="120" class="lbl" style="font-size:22px">highway: left bracket</text>
+          <ellipse cx="660" cy="530" rx="110" ry="50" fill="#2b7de033" stroke="#2b7de0" stroke-width="3"/>
+          <text x="580" y="612" class="lbl" style="font-size:22px;fill:#5aa9ff">lake: right bracket</text>
+          <path d="M0 40 C200 70 500 20 800 60" fill="none" stroke="#2b7de0" stroke-width="6"/>
+          <text x="470" y="30" class="lbl" style="font-size:22px;fill:#5aa9ff">coastline (line)</text>
+          <circle cx="330" cy="470" r="22" fill="#ffb21e44" stroke="#ffb21e" stroke-width="3"/>
+          <text x="102" y="440" class="lbl a" style="font-size:22px">town (point)</text>
+          <path d="M520 250 l12 -46 l12 46 z" fill="none" stroke="#ff4545" stroke-width="3"/>
+          <text x="552" y="236" class="lbl" style="font-size:20px;fill:#ff8080">tower: caution</text>
+          <path class="route" d="M260 640 L330 470 L410 140 L440 90"/>
+          <g class="cue" data-at=".05"><circle cx="262" cy="625" r="10" fill="#26dcf2"/><text x="285" y="632" class="lbl c" style="font-size:22px">start-of-leg checkpoint</text></g>
+          <g class="cue" data-at=".33"><circle cx="330" cy="470" r="10" fill="#ffb21e"/></g>
+          <g class="cue" data-at=".5"><rect x="365" y="320" width="18" height="18" fill="#26dcf2"/><text x="395" y="335" class="lbl c" style="font-size:22px">TOC, charted</text></g>
+          <g class="cue" data-at=".98"><circle cx="440" cy="90" r="12" fill="#3dff8f"/><text x="300" y="80" class="lbl g" style="font-size:22px">DEST</text></g>
+        </svg>
+      </div>
+      <p class="figcap">Illustration, not a chart.</p>
+    </div>
+    <div class="col w55 in d3">
+      <ol class="steps">
+        <li><b>Start:</b> establish your position and the charted Top of Climb (Paragon).</li>
+        <li><b>Point on a line:</b> a town identified by the river and the highway.</li>
+        <li><b>Brackets:</b> lines on each side of the course; do not cross them.</li>
+        <li><b>Ample checkpoints:</b> miss one, hold the heading, find the next.</li>
+        <li><b>Hard to see:</b> towers and antennas; give them room.</li>
+        <li><b>Timing:</b> within 5 min (Private) or 3 min (Commercial) of the ETA.</li>
+      </ol>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C p. 16-12 · Paragon Standards Manual P100i V1.6, Pilotage and Dead Reckoning, printed p. 185 · FAA-S-ACS-6C PA.VI.A.S6 · FAA-S-ACS-7B CA.VI.A.S6 · AIM 7-6-4 · drawing is an illustration</p>
+  <aside class="notes"><p>Start: Paragon has you establish your position and the charted Top of Climb (TOC) using pilotage and radio navigation (printed p. 185, step 6), so the TOC goes on the nav log. Point on a line and brackets: PHAK p. 16-12, choose checkpoints readily identified by other features, and features that make useful boundaries or brackets on each side of the course (highways, rivers, railroads, mountains); a pilot keeps from drifting too far off course by not crossing them. Ample checkpoints: never place complete reliance on any single checkpoint; if one is missed, look for the next while maintaining the heading (PHAK p. 16-12). Towers: AIM 7-6-4. Timing: the Private and Commercial ACS pilotage standard (PA.VI.A.S6, CA.VI.A.S6) and Paragon completion standards: checkpoints within 5 min (Private) or 3 min (Commercial) of the initial or revised ETA.</p><p>The drawing is an illustration, not a chart.</p></aside>
+</section>
+
+<section class="s" data-title="Choosing the altitude: the whole picture" data-tr="sweep">
+  <div class="kick in"><span class="el mg">AI.II.I.K2</span><span class="el pt">ALTITUDE SELECTION</span></div>
+  <h2 class="t sm in d1">The cruising altitude rule is only the start</h2>
+  <div class="quote inL d2" style="font-size:22px">Altitude selection accounting for terrain and obstacles, glide distance of airplane, visual flight rules (VFR) cruising altitudes, and effect of wind.<cite>FAA-S-ACS-25 AI.II.I.K2 (quoted)</cite></div>
+  <div class="in d3" style="display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:22px">
+    <div class="card am lg"><h3>Legal</h3><p>91.119, 91.159, shelves, SUA</p></div>
+    <div class="card cy lg"><h3>Performance</h3><p>TAS vs climb cost</p></div>
+    <div class="card cy lg"><h3>Wind</h3><p>Groundspeed</p></div>
+    <div class="card gn lg"><h3>Glide</h3><p>Fields in reach</p></div>
+    <div class="card mg lg"><h3>Clouds</h3><p>91.155 clearances</p></div>
+    <div class="card mg lg"><h3>Freezing level</h3><p>Non-icing only</p></div>
+    <div class="card lg"><h3>Turbulence</h3><p>Smoother above cumulus</p></div>
+    <div class="card lg"><h3>Density altitude</h3><p>Longer climbs</p></div>
+    <div class="card lg"><h3>Oxygen</h3><p>Above 12,500 ft</p></div>
+    <div class="card lg"><h3>Radar, radio</h3><p>Line of sight</p></div>
+  </div>
+  <p class="src">FAA-S-ACS-25 AI.II.I.K2 · 14 CFR 91.119, 91.155, 91.159, 91.211 · POH VB-2960 §2.21 p. 2-6, Section 5 · AWH FAA-H-8083-28B 19.2.1 · AIM 4-1-20</p>
+  <aside class="notes"><p>The ten factors in full: Legal: 91.119 minimums, 91.159 cruising altitudes, airspace shelves, SUA, TFRs. Performance: TAS at the same power, and the time and fuel to climb there (POH Section 5). Wind: winds aloft change with height: groundspeed is what you pay for. Glide: higher gives more time and more fields within reach (POH Fig. 5-39). Clouds: 91.155 clearances; the ceiling has to leave room for your altitude. Freezing level: the airplane is approved for non-icing operations only (POH §2.21). Turbulence: convective bumps below and in cumulus; usually smoother above the tops (AWH 19.2.1). Density altitude: hot days lengthen the climb: the POH climb chart starts from the OAT. Oxygen: 91.211 starts above 12,500 ft cabin pressure altitude. Radio and radar: coverage is line of sight; climbing can improve it (AIM 4-1-20).</p><p>This is the map for the next slides. The ACS names four things in K2: terrain and obstacles, glide distance, VFR cruising altitudes and wind. The rest (clouds, icing, turbulence, density altitude, oxygen, radar coverage) come from the regulations, the POH and the weather handbook, and an evaluator will expect a CFI to weigh them. Justifying a cruising altitude means naming at least the legal, wind, glide and weather reasons.</p></aside>
+</section>
+
+<section class="s" data-title="Altitude: the legal limits" data-tr="bank">
+  <div class="kick in"><span class="el am">AI.II.I.K2 · 14 CFR 91.119 · 91.159 · 91.211</span><span class="el pt">AIRSPACE · AIM CH. 3</span></div>
+  <h2 class="t sm in d1">The floor, the cruising rule, and the ceiling over your head set the legal band</h2>
+  <div class="row" style="gap:36px;flex:none">
+    <div class="col w55 in d2">
+      <table class="tb md">
+        <tr><th>Rule</th><th>In short</th></tr>
+        <tr><td>91.119(a)</td><td>High enough to land safely if the engine fails</td></tr>
+        <tr><td>91.119(b) · (c)</td><td>Congested: 1,000 ft above the highest obstacle within 2,000 ft. Elsewhere: 500 ft</td></tr>
+        <tr class="hl"><td>91.159(a)</td><td>Above 3,000 AGL: odd or even + 500</td></tr>
+        <tr><td>91.211(a)</td><td>Oxygen above 12,500 ft</td></tr>
+      </table>
+    </div>
+    <div class="col w45 in d3" style="gap:14px">
+      <div class="card cy lg"><h3>Terrain</h3><p>Read the <b class="w">MEFs</b> along the route.</p></div>
+      <div class="card am lg"><h3>Shelves</h3><p>A Class B or C shelf you stay under <b class="w">caps</b> your altitude.</p></div>
+      <div class="card rd lg"><h3>SUA and TFRs</h3><p>Restricted areas, MOAs, TFRs by NOTAM.</p></div>
+    </div>
+  </div>
+  <div class="inZ d3" style="max-width:1700px;margin-top:22px"><svg class="ce" viewBox="0 0 1700 168" role="img" aria-label="The floor comes from 91.119, the cruising rule from 91.159, the ceiling from airspace shelves, special use airspace, TFRs and 91.211, and you pick an altitude inside that legal band"><g class="nd weight" transform="translate(179,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Floor</text><text class="sub" y="20">91.119 minimums</text></g><path class="ar" d="M362 92H442"/><g class="nd path" transform="translate(626,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Cruising rule</text><text class="sub" y="20">91.159: odd or even + 500</text></g><path class="ar" d="M809 92H889"/><g class="nd rd" transform="translate(1074,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Ceiling</text><text class="sub" y="20">shelves, SUA, TFRs</text></g><path class="ar" d="M1256 92H1336"/><g class="nd thrust" transform="translate(1521,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Legal band</text><text class="sub" y="20">pick inside it</text></g></svg></div>
+  <p class="src">14 CFR 91.119, 91.130(c)(1), 91.131(a)(1), 91.159(a), 91.211(a) (eCFR, current) · AIM 3-4-3, 3-4-5, 3-5-3 · PHAK FAA-H-8083-25C p. 2-9 (MEF) · Paragon Standards Manual P100i V1.6, printed p. 189</p>
+  <aside class="notes"><p>Rule: What it requires; 91.119(a): Anywhere: an altitude that allows an emergency landing without undue hazard to persons or property if the engine fails.; 91.119(b) · (c): Congested areas: 1,000 ft above the highest obstacle within 2,000 ft horizontally. Elsewhere: 500 ft above the surface; over open water or sparsely populated areas, no closer than 500 ft to any person, vessel, vehicle or structure.; 91.159(a): Level cruise more than 3,000 ft above the surface: magnetic course 0° to 179° odd thousands + 500; 180° to 359° even thousands + 500.; 91.211(a): Crew oxygen above 12,500 ft cabin pressure altitude for more than 30 minutes; crew all the time above 14,000 ft; every occupant provided with oxygen above 15,000 ft..</p><p>Terrain and obstacles: Use maximum elevation figures (MEFs) and other easily obtainable data to minimize the chance of collision with terrain or obstacles (PHAK p. 2-9). Paragon's lost procedure: before climbing, consider the MEF and high terrain (printed p. 189).</p><p>Airspace shelves: Class B: you need an ATC clearance (91.131(a)(1)). Class C: two-way radio communication before entering (91.130(c)(1)). A shelf you plan to stay under caps your altitude.</p><p>SUA and TFRs: Restricted areas (AIM 3-4-3), MOAs, where VFR pilots should use extreme caution when military activity is under way (AIM 3-4-5), and TFRs by NOTAM (AIM 3-5-3).</p><p>91.119(a) ties straight into glide distance: the rule itself is written around an engine failure. In Southwest Florida terrain is low, so towers and airspace usually set the limits, not the ground. 91.159 uses magnetic course, so convert true course with the chart's variation before you pick odd or even. Oxygen will not limit a Pilot 100i flight at its usual cruising altitudes, but the student should still know where 91.211 starts.</p></aside>
+</section>
+
+<!-- 7e2 POWER SETTING -->
+<section class="s" data-title="Power setting selection" data-tr="bank">
+  <div class="kick in"><span class="el mg">AI.II.I.K4</span><span class="el pt">POH 4.5k · FIG. 5-23 · PARAGON P. 97</span></div>
+  <h2 class="t sm in d1">Choose the power first: it sets the TAS and the fuel flow on every line of the log</h2>
+  <div class="row" style="gap:36px;flex:none">
+    <div class="col w50 in d2" style="gap:14px">
+      <div class="stats3">
+        <div class="card cy"><small class="dim">NORMAL MAX CRUISE</small><div class="big" style="font-size:54px">75<small>%</small></div></div>
+        <div class="card gn"><small class="dim">POH 65%, BEST ECONOMY</small><div class="big" style="font-size:54px">9.5<small>GPH</small></div></div>
+        <div class="card am"><small class="dim">PARAGON 65%, BEST POWER</small><div class="big" style="font-size:54px">10.5<small>GPH</small></div></div>
+      </div>
+      <ul class="pts sm">
+        <li><b>Best economy:</b> lean to peak EGT. <b>Best power:</b> peak, then enrichen to 100 °F rich of peak.</li>
+        <li>Lean above 5,000 ft, and lower at the pilot's discretion at 75% power or less; in doubt below 5,000 ft, full rich.</li>
+        <li>Power, altitude and temperature give TAS from Section 5.</li>
+      </ul>
+    </div>
+    <div class="col w50 in d3">
+      <div class="draw-wrap" style="position:relative">
+        <svg viewBox="0 0 820 470" style="width:100%;height:460px" role="img" aria-label="Graph of the engine RPM needed for 65 percent power at ISA, rising from 2405 RPM at sea level to 2515 RPM at 10,000 feet">
+          <rect width="820" height="470" rx="14" fill="#0d1a2b"/>
+          <g stroke="#26313f" stroke-width="1">
+            <line x1="110" y1="60" x2="780" y2="60"/><line x1="110" y1="140" x2="780" y2="140"/><line x1="110" y1="220" x2="780" y2="220"/><line x1="110" y1="300" x2="780" y2="300"/><line x1="110" y1="380" x2="780" y2="380"/>
+          </g>
+          <g font-family="B612 Mono,monospace" font-size="18" fill="#8d9aab">
+            <text x="100" y="386" text-anchor="end">2400</text><text x="100" y="306" text-anchor="end">2430</text><text x="100" y="226" text-anchor="end">2460</text><text x="100" y="146" text-anchor="end">2490</text><text x="100" y="66" text-anchor="end">2520</text>
+            <text x="110" y="412" text-anchor="middle">SL</text><text x="244" y="412" text-anchor="middle">2</text><text x="378" y="412" text-anchor="middle">4</text><text x="512" y="412" text-anchor="middle">6</text><text x="646" y="412" text-anchor="middle">8</text><text x="780" y="412" text-anchor="middle">10</text>
+          </g>
+          <text x="445" y="452" text-anchor="middle" font-size="19" fill="#9fb0c2">pressure altitude, thousands of feet</text>
+          <polyline class="draw-line" pathLength="100" points="110,367 244,313 378,247 512,193 646,127 780,73" fill="none" stroke="#3dff8f" stroke-width="5" stroke-linejoin="round"/>
+          <g fill="#3dff8f"><circle cx="110" cy="367" r="7"/><circle cx="244" cy="313" r="7"/><circle cx="378" cy="247" r="7"/><circle cx="512" cy="193" r="7"/><circle cx="646" cy="127" r="7"/><circle cx="780" cy="73" r="7"/></g>
+          <g font-family="B612 Mono,monospace" font-size="19" fill="#eef3f7"><text x="122" y="350">2405</text><text x="256" y="296">2425</text><text x="390" y="230">2450</text><text x="524" y="176">2470</text><text x="600" y="110">2495</text><text x="700" y="56">2515</text></g>
+          <text x="130" y="40" font-size="21" fill="#26dcf2">RPM for 65% power at ISA · TAS 110 → 116 kt</text>
+        </svg>
+      </div>
+      <p class="figcap">Redrawn from POH Fig. 5-23 (ISA rows, 2,550 lb). The same 65% needs more RPM as you climb.</p>
+    </div>
+  </div>
+  <p class="src">POH VB-2960 §4.5k Cruise p. 4-18; Fig. 5-23 p. 5-22; Fig. 5-21, 5-25 (55% 8.2 gph, 75% 11.0 gph) · Paragon Standards Manual P100i V1.6, Preflight Planning step 4, printed p. 97</p>
+  <aside class="notes"><p>POH §4.5k: Power, set per power table; the normal maximum cruising power is 75% of rated horsepower; airspeeds at various altitudes and power settings come from the Section 5 graphs. The mixture should be leaned during cruise above 5,000 ft and at the pilot's discretion at lower altitudes when 75% power or less is used; if in doubt about the power being used, full rich for all operations under 5,000 ft. Best economy: lean to peak EGT. Best power: lean to peak EGT, then enrichen until EGT is 100 °F rich of peak.</p><p>POH power tables (best economy fuel flow): 55% 8.2 gph (Fig. 5-21), 65% 9.5 gph (Fig. 5-23), 75% 11.0 gph (Fig. 5-25). Fig. 5-23 ISA RPM for 65%: sea level 2405, 2,000 ft 2425, 4,000 ft 2450, 6,000 ft 2470, 8,000 ft 2495, 10,000 ft 2515. TAS on the table runs from 110 kt (sea level, ISA-15) to 116 kt (10,000 ft, ISA).</p><p>Paragon plans 10.5 gph for 65% power cruise with best power mixture (POH Section 4, Cruise) and 15 gph in the climb. Use the Paragon numbers on the school nav log; know that the POH best economy figure is lower. Why 65%: it is the POH flight planning example's cruise power (§5.5(e)) and Paragon's planning power.</p></aside>
+</section>
+
+<section class="s" data-title="Altitude: TAS and the cost of the climb" data-tr="fade">
+  <div class="kick in"><span class="el mg">AI.II.I.K2 · K5a</span><span class="el gn">POH SECTION 5</span><span class="el pt">FIG. 5-17 · 5-23 · 5-27</span></div>
+  <h2 class="t sm in d1">Higher is faster, but the climb is not free</h2>
+  <div class="row" style="gap:36px;flex:none">
+    <div class="col w55 in d2">
+      <table class="tb sm" style="font-size:18px">
+        <tr><th>Pressure altitude</th><th>65% TAS, Fig. 5-23 ISA−15 → warmest row</th><th>Fig. 5-23 at ISA (interpolated)</th><th>Fig. 5-27 at ISA (read)</th></tr>
+        <tr><td>Sea level</td><td class="v">110 → 113</td><td class="v">111</td><td class="v">114</td></tr>
+        <tr><td>2,000</td><td class="v">111 → 114</td><td class="v">112</td><td class="v">115</td></tr>
+        <tr><td>4,000</td><td class="v">112 → 115</td><td class="v">113</td><td class="v">116</td></tr>
+        <tr><td>6,000</td><td class="v">113 → 116</td><td class="v">114</td><td class="v">117</td></tr>
+        <tr><td>8,000</td><td class="v">114 → 116</td><td class="v">115</td><td class="v">118</td></tr>
+        <tr><td>10,000</td><td class="v">115 → 116</td><td class="v">116</td><td class="v">119</td></tr>
+      </table>
+      <p class="figcap">KTAS, 2,550 lb, 65% power, best economy mixture, 9.5 gph. The Fig. 5-23 table prints TAS only on its coldest and warmest rows; Fig. 5-27 is drawn at ISA and says to subtract 3 KTAS if the wheel pants are removed.</p>
+    </div>
+    <div class="col w45 in d3">
+      <table class="tb sm" style="font-size:18px">
+        <tr><th>Climb from sea level, ISA</th><th>Time</th><th>Fuel</th><th>Distance</th></tr>
+        <tr><td>to 3,500</td><td class="v">5 min</td><td class="v">1.3 gal</td><td class="v">6.5 NM</td></tr>
+        <tr><td>to 5,500</td><td class="v">9 min</td><td class="v">2.3 gal</td><td class="v">12 NM</td></tr>
+        <tr><td>to 7,500</td><td class="v">13.5 min</td><td class="v">3.3 gal</td><td class="v">19 NM</td></tr>
+        <tr><td>to 9,500</td><td class="v">19.5 min</td><td class="v">4.9 gal</td><td class="v">28 NM</td></tr>
+      </table>
+      <p class="figcap">Read from Fig. 5-17 (2,550 lb, full throttle, flaps up, 76 KIAS). Even the sea-level line reads above zero, and the fuel includes a start, taxi and takeoff allowance, so read the cruise altitude and the field and subtract, as the POH example does: 12 − 3 = 9 min, 4 − 2 = 2 gal, 17 − 5 = 12 NM.</p>
+      <div class="ann cy" style="margin-top:10px">About 5 kt from sea level to 10,000 ft: a 20 kt wind change matters far more</div>
+    </div>
+  </div>
+  <p class="src">Piper PA-28-181 Pilot POH VB-2960 §5.5(c) p. 5-5; Fig. 5-17 p. 5-19; Fig. 5-23 p. 5-22; Fig. 5-27 p. 5-25 · Paragon Standards Manual P100i V1.6, printed p. 97</p>
+  <aside class="notes"><p>The two POH TAS sources disagree by about 3 knots at ISA, and the POH's own flight planning example (§5.5(e)) quotes 117 knots at 6,000 ft and 15 °C from Fig. 5-23, a table whose 6,000 ft row tops out at 116. Teach the student to name the source of every number. The climb values are readings of the chart at ISA with the sea-level reading (about 0.8 min, 1.5 gal, 1.2 NM) subtracted; yours can differ by half a minute or a few tenths of a gallon. Remember that each pressure altitude label on the chart sits just above its line, and the sea-level line is the bottom edge. Paragon plans 15 gph in the climb and 10.5 gph at 65% with best power mixture (printed p. 97), which is more conservative than the POH's 9.5 gph best economy figure.</p></aside>
+</section>
+
+<!-- 7e3 CLIMB AND DESCENT -->
+<section class="s" data-title="Climb, cruise and descent: the POH method" data-tr="fade">
+  <div class="kick in"><span class="el mg">AI.II.I.K5a · K5c</span><span class="el pt">POH §5.5 · FIG. 5-17 · 5-37</span></div>
+  <h2 class="t sm in d1">Read each chart twice and subtract: cruise altitude minus field</h2>
+  <div class="row" style="gap:36px;flex:none">
+    <figure class="wx sm in d2" style="width:62%;flex:none">
+      <table>
+        <thead><tr><th>POH example step</th><th>Operation</th><th>Result</th></tr></thead>
+        <tbody>
+          <tr><th>Climb, Fig. 5-17 (76 KIAS, full throttle)</th><td class="op">12 − 3 min · 17 − 5 NM · 4 − 2 gal</td><td class="res">9 min · 12 NM · 2 gal</td></tr>
+          <tr><th>Descent, Fig. 5-37 (122 KIAS, 2500 RPM)</th><td class="op">16 − 6 min · 33 − 13 NM · 3.2 − 1.3 gal</td><td class="res">10 min · 20 NM · 1.9 gal</td></tr>
+          <tr><th>Cruise distance</th><td class="op">314 − 12 − 20 NM</td><td class="res">282 NM</td></tr>
+          <tr><th>Cruise at 65%, 117 kt, 9.5 gph</th><td class="op">282 ÷ 117 · 9.5 × 2.4</td><td class="res">2.4 h · 22.8 gal</td></tr>
+          <tr><th>Total</th><td class="op">0.15 + 0.17 + 2.4 h · 2 + 1.9 + 22.8 gal</td><td class="res">2.7 h · 26.7 gal</td></tr>
+        </tbody>
+      </table>
+      <figcaption>POH VB-2960 §5.5(c) to (g), pp. 5-5 to 5-8</figcaption>
+    </figure>
+    <div class="col grow in d3" style="gap:14px">
+      <div class="card cy"><h3>Climb rate (calculated)</h3><p style="font-size:20px">4,000 ft ÷ 9 min ≈ <b class="w">440 fpm</b> average in the POH example.</p></div>
+      <div class="card mg"><h3>Descent rate (calculated)</h3><p style="font-size:20px">6,000 to 2,500 ft is 3,500 ft ÷ 10 min = <b class="w">350 fpm</b>; start down 20 NM out.</p></div>
+      <div class="card am"><h3>Why subtract</h3><p style="font-size:20px">The charts start at sea level; Fig. 5-17 fuel also includes start, taxi and takeoff.</p></div>
+    </div>
+  </div>
+  <p class="src">POH VB-2960 §5.5(c) to (g) pp. 5-5 to 5-8; Fig. 5-17 p. 5-19; Fig. 5-37 p. 5-30 · rates calculated from the POH example</p>
+  <aside class="notes"><p>POH §5.5(c) Climb: enter Fig. 5-17 with the cruise pressure altitude and OAT, then with the departure field conditions, and subtract. Example (cruise 6,000 ft, 15 °C; field 2,000 ft, 23 °C): time 12 − 3 = 9 min, distance 17 − 5 = 12 NM, fuel 4 − 2 = 2 gal. Fig. 5-17 conditions: 2,550 lb, full throttle, flaps up, 76 KIAS; the chart includes a fuel allowance for start, taxi and takeoff.</p><p>§5.5(d) Descent, Fig. 5-37 (2,550 lb, 2500 RPM, 122 KIAS, flaps up): 16 − 6 = 10 min, 33 − 13 = 20 NM, 3.2 − 1.3 = 1.9 gal (destination pressure altitude 2,500 ft). §5.5(e) Cruise: 314 − 12 − 20 = 282 NM at 117 kt (65%, 9.5 gph) = 2.4 h and 22.8 gal. (f) total time 0.15 + 0.17 + 2.4 = 2.7 h. (g) total fuel 26.7 gal, 160.2 lb at 6 lb/gal.</p><p>Calculated rates: climb 4,000 ft in 9 min is about 444 fpm on average; descent 3,500 ft in 10 min is 350 fpm. The 20 NM descent distance is where the top of descent goes on the nav log. The POH example's 117 kt cruise speed is a little above the Fig. 5-23 table (116 kt is its highest 6,000 ft value); point out that the student should name the chart behind every number.</p></aside>
+</section>
+
+<section class="s" data-title="Winds aloft: decode, interpolate, resolve" data-tr="sweep">
+  <div class="kick in"><span class="el mg">AI.II.I.K2 · K5a</span><span class="el cy">AWH 27.2.1</span><span class="el pt">WIND COMPONENTS</span></div>
+  <h2 class="t sm in d1">Find the wind at each altitude you might use</h2>
+  <div class="row" style="gap:40px;flex:none">
+    <div class="col w55 in d2">
+      <table class="tb sm" style="font-size:19px">
+        <tr><th>FB group</th><th>Decoded</th></tr>
+        <tr><td style="font-family:'B612 Mono',monospace">9900</td><td>Light and variable, or less than 5 kt</td></tr>
+        <tr><td style="font-family:'B612 Mono',monospace">1709+06</td><td>170° true at 9 kt, +6 °C</td></tr>
+        <tr><td style="font-family:'B612 Mono',monospace">2018+00</td><td>200° true at 18 kt, 0 °C</td></tr>
+        <tr><td style="font-family:'B612 Mono',monospace">7545</td><td>100 kt or more: 75 − 50 = 25 → 250°; 45 + 100 = 145 kt</td></tr>
+      </table>
+      <p class="dim" style="font-size:22px;margin:12px 0 0">Direction is <b style="color:#fff">true</b>; no wind forecast within 1,500 ft of the station (AWH 27.2.1.1).</p>
+    </div>
+    <div class="col w45 in d3" style="gap:14px">
+      <div class="card cy"><h3>Interpolate</h3><p style="font-size:19px">For 7,500 ft, take halfway between the 6,000 and 9,000 ft forecasts: 2422 and 2528 give about 245° at 25 kt <span class="dim">(technique; made-up numbers)</span>.</p></div>
+      <div class="card mg lg"><h3>Resolve</h3><p>Headwind = speed × cos(wind − true course). GS ≈ TAS − headwind.</p></div>
+      <a class='card gn' href='/lessons/weather/' style='display:block;text-decoration:none'><h3 style="color:#fff">Weather lesson</h3><p style="font-size:19px">Winds and temperatures aloft and the other forecast products.</p></a>
+    </div>
+  </div>
+  <p class="src">AWH FAA-H-8083-28B 27.2.1.1 and 27.2.1.1.1, pp. 27-4 and 27-5, Table 27-1 · PHAK FAA-H-8083-25C ch. 16, Wind Triangle or Vector Analysis, pp. 16-13 to 16-16</p>
+  <aside class="notes"><p>DDff+TT: direction in tens of degrees <b>true</b>, speed in knots, temperature in °C, signed from 6,000 to 24,000 ft. No wind forecast within 1,500 ft of the station elevation; no temperature within 2,500 ft (AWH 27.2.1.1). The 3,000 ft level carries no temperature (Table 27-1).</p><p>Resolve: Headwind component = wind speed × cos(wind direction − true course). Groundspeed ≈ TAS − headwind, or TAS + tailwind; the wind triangle gives the exact value with the crosswind.</p><p>The decoding examples are the AWH's own (Table 27-1, Kansas City sample), and 7545 is the AWH's example of a wind of 100 knots or more: it is encoded by adding 50 to the direction and subtracting 100 from the speed, so decode by subtracting 50 and adding 100. Interpolating between levels is a planning technique; the forecast only exists at the listed altitudes. The wind is true, so compare it with true course, not magnetic. The pilotage lesson has the full wind triangle calculator.</p></aside>
+</section>
+
+<section class="s" data-title="Headwind or tailwind: run the numbers" data-tr="bank">
+  <div class="kick in"><span class="el mg">AI.II.I.K2</span><span class="el cy">EXAMPLE · MADE-UP WINDS</span><span class="el pt">POH FIG. 5-17 · 5-23</span></div>
+  <h2 class="t sm in d1">Climb into a tailwind, stay low into a headwind</h2>
+  <div class="row" style="gap:36px;flex:none">
+    <div class="col w60 in d2">
+      <table class="tb sm" style="font-size:18px">
+        <tr><th>250 NM leg, 65%, 9.5 gph</th><th>Wind</th><th>GS</th><th>Climb</th><th>Cruise</th><th>Total</th></tr>
+        <tr><td>Tailwind · 2,500 ft</td><td class="v">220/15</td><td class="v">127 kt</td><td>3.5 min · 0.9 gal · 5 NM</td><td>245 NM ÷ 127 = 116 min</td><td class="v">119 min · 19.2 gal</td></tr>
+        <tr class="hl"><td>Tailwind · 7,500 ft</td><td class="v">246/25</td><td class="v">139 kt</td><td>13.5 min · 3.3 gal · 23 NM</td><td>227 NM ÷ 139 = 98 min</td><td class="v">112 min · 18.9 gal</td></tr>
+        <tr class="hl"><td>Headwind · 2,500 ft</td><td class="v">220/15</td><td class="v">97 kt</td><td>3.5 min · 0.9 gal · 4 NM</td><td>246 NM ÷ 97 = 152 min</td><td class="v">155 min · 24.9 gal</td></tr>
+        <tr><td>Headwind · 8,500 ft</td><td class="v">249/27</td><td class="v">89 kt</td><td>16.5 min · 4.1 gal · 18 NM</td><td>232 NM ÷ 89 = 156 min</td><td class="v">172 min · 28.7 gal</td></tr>
+      </table>
+      <p class="figcap">Made-up winds aloft: 3,000 ft 2215 · 6,000 ft 2422+12 · 9,000 ft 2528+06. Tailwind leg: true course 050°; headwind leg: true course 230°. Sea level field, ISA. TAS from Fig. 5-23 interpolated to ISA; climb from Fig. 5-17 with the wind at mid-climb added; descent flown as cruise.</p>
+    </div>
+    <div class="col w40 in d3" style="gap:14px">
+      <div class="card gn"><h3>Tailwind</h3><p style="font-size:19px">Climbing to 7,500 ft costs 10 more minutes of climb, then pays it back at 12 kt more groundspeed: 7 minutes saved for about the same fuel.</p></div>
+      <div class="card rd"><h3>Headwind</h3><p style="font-size:19px">The higher altitude has both the slower climb and the stronger headwind: about 17 minutes and 3.8 gal lost.</p></div>
+      <div class="card am"><h3>Short legs</h3><p style="font-size:19px">On a 100 NM leg with the same tailwind, every legal altitude from 2,500 to 9,500 ft lands within about a minute and a half: the climb eats the gain. Pick on weather and glide instead.</p></div>
+    </div>
+  </div>
+  <p class="src">POH VB-2960 Fig. 5-17 p. 5-19, Fig. 5-23 p. 5-22 · GS = TAS ± wind component, PHAK FAA-H-8083-25C pp. 16-13 to 16-16 · winds are made up for teaching · times and fuel calculated</p>
+  <aside class="notes"><p>The math for the 7,500 ft tailwind row: climb 13.65 min and 3.3 gal from Fig. 5-17 (sea-level reading subtracted), 18.85 NM in still air plus about 3.75 NM from the tailwind during the climb. Cruise 227.4 NM at 138.5 kt groundspeed is 98.5 min and 15.6 gal at 9.5 gph. Total 112.2 min and 18.9 gal. The altitude chooser a few slides on runs exactly this model, so the student can change the wind and watch the answer change. Rounding in the table is to whole minutes and tenths of a gallon.</p></aside>
+</section>
+
+<section class="s" data-title="Glide distance and landing options" data-tr="fade">
+  <div class="kick in"><span class="el mg">AI.II.I.K2</span><span class="el gn">POH FIG. 5-39</span><span class="el pt">91.119(a) · AFH P. 18-4</span></div>
+  <h2 class="t sm in d1">Every 1,000 ft buys about 1.9 NM of choices</h2>
+  <div class="row scn" data-auto="4" style="gap:36px;flex:none">
+    <div class="col w55 in d2">
+      <div class="ctl"><button class="btn" data-set="a">3,500</button><button class="btn" data-set="b">5,500</button><button class="btn" data-set="c">7,500</button><button class="btn" data-set="d">9,500</button></div>
+      <svg viewBox="0 0 900 460" style="width:100%;height:440px;margin-top:8px" role="img" aria-label="Glide range circles around an airplane on course, with fields and airports inside or outside the circle">
+        <rect x="0" y="0" width="900" height="460" rx="14" fill="#0d1a2b"/>
+        <line x1="20" y1="230" x2="880" y2="230" stroke="#3a4656" stroke-width="3" stroke-dasharray="10 8"/>
+        <circle data-only="a" cx="450" cy="230" r="83" fill="#3dff8f18" stroke="#3dff8f" stroke-width="3"/>
+        <circle data-only="b" cx="450" cy="230" r="131" fill="#3dff8f18" stroke="#3dff8f" stroke-width="3"/>
+        <circle data-only="c" cx="450" cy="230" r="178" fill="#3dff8f18" stroke="#3dff8f" stroke-width="3"/>
+        <circle data-only="d" cx="450" cy="230" r="225" fill="#3dff8f18" stroke="#3dff8f" stroke-width="3"/>
+        <path d="M450 214 l9 22 l-9 -5 l-9 5 z" fill="#fff" transform="rotate(90 450 228)"/>
+        <g fill="#ff4fd8"><circle cx="520" cy="190" r="9"/><circle cx="330" cy="330" r="9"/><circle cx="640" cy="330" r="9"/><circle cx="260" cy="90" r="9"/></g>
+        <text x="540" y="172" style="font-size:20px;fill:#dde5ee">airport 6 NM</text>
+        <text x="200" y="362" style="font-size:20px;fill:#dde5ee">airport 12 NM</text>
+        <text x="610" y="362" style="font-size:20px;fill:#dde5ee">field 17 NM</text>
+        <text x="200" y="70" style="font-size:20px;fill:#dde5ee">airport 18.5 NM</text>
+        <text x="20" y="445" class="lbl" style="font-size:18px;fill:#8d9aab">circle radius from Fig. 5-39, no wind, terrain at sea level · 12.7 px per NM · illustration</text>
+      </svg>
+    </div>
+    <div class="col w45 in d3" style="gap:12px">
+      <div class="card gn"><div data-only="a"><small class="dim">3,500 FT</small><div class="big" style="font-size:52px">6.5<small>NM</small></div></div><div data-only="b"><small class="dim">5,500 FT</small><div class="big" style="font-size:52px">10.3<small>NM</small></div></div><div data-only="c"><small class="dim">7,500 FT</small><div class="big" style="font-size:52px">14.0<small>NM</small></div></div><div data-only="d"><small class="dim">9,500 FT</small><div class="big" style="font-size:52px">17.7<small>NM</small></div></div><p style="font-size:18px;margin-top:6px">POH Glide Range, Fig. 5-39: power off, flaps up, 76 KIAS, 2,250 lb, no wind. Its line is straight: 11.2 NM from 6,000 ft, so about 1.87 NM per 1,000 ft above the terrain. Over terrain, read twice and subtract: 11.2 − 4.8 = 6.4 NM.</p></div>
+      <ul class="pts xs">
+        <li>Choice of emergency landing sites depends on the route chosen in preflight planning, the height above ground and excess airspeed (AFH p. 18-4).</li>
+        <li>POH best glide is 76 KIAS at 2,550 lb, flaps 0 (§3.3); Paragon's table lists V<sub>G</sub> 76 KIAS at 2,250 lb (printed p. 11). A headwind shortens the glide over the ground.</li>
+        <li>The G3X Glide Range Ring must not be used to determine gliding distance (POH §2.25(p)).</li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">POH VB-2960 Fig. 5-39 p. 5-31 (1.87 NM per 1,000 ft calculated from its line), §3.3 p. 3-11, §2.25(p) p. 2-16 · 14 CFR 91.119(a) · AFH FAA-H-8083-3C p. 18-4 · Paragon Standards Manual P100i V1.6, V-speeds, printed p. 11</p>
+  <aside class="notes"><p>The 1.87 NM per 1,000 ft figure is simply the slope of the POH chart line (11.2 NM from 6,000 ft); use the chart itself on the checkride. The chart is drawn at 2,250 lb, lighter than the 2,550 lb maximum; the POH gives the same 76 KIAS glide speed at 2,550 lb. The airports in the drawing are illustrations. Teaching point: from 3,500 ft only the closest airport is within the ring; from 7,500 ft two are; from 9,500 ft three of the four are. That is what 91.119(a) is asking you to think about.</p></aside>
+</section>
+
+<section class="s" data-title="Clouds, ceilings and visibility" data-tr="sweep">
+  <div class="kick in"><span class="el mg">AI.II.I.K2 · K7</span><span class="el am">14 CFR 91.155</span><span class="el pt">METAR · TAF · GFA</span></div>
+  <h2 class="t sm in d1">The ceiling has to leave room for your altitude</h2>
+  <div class="row" style="gap:36px;flex:none">
+    <div class="col w50 in d2">
+      <table class="tb">
+        <tr><th>Airspace</th><th>Visibility</th><th>Distance from clouds</th></tr>
+        <tr><td>Class B</td><td class="v">3 SM</td><td>Clear of clouds</td></tr>
+        <tr class="hl"><td>Class C, D, E below 10,000 MSL</td><td class="v">3 SM</td><td>500 below · 1,000 above · 2,000 horizontal</td></tr>
+        <tr><td>Class E at or above 10,000 MSL</td><td class="v">5 SM</td><td>1,000 below · 1,000 above · 1 SM horizontal</td></tr>
+        <tr><td>Class G, above 1,200 AGL, below 10,000 MSL</td><td class="v">1 SM day · 3 SM night</td><td>500 below · 1,000 above · 2,000 horizontal</td></tr>
+      </table>
+      <p class="dim" style="font-size:20px;margin:8px 0 0">91.155(a), abbreviated; 91.155(c) in the notes.</p>
+    </div>
+    <div class="col w50 in d3" style="gap:14px">
+      <div class="card cy lg"><h3>AGL or MSL?</h3><p>METAR and TAF: <b class="w">AGL</b>. Clouds forecast (GFA): <b class="w">MSL</b>.</p></div>
+      
+      <div class="card am lg"><h3>Above a layer</h3><p>Only over scattered clouds, with a way down (technique).</p></div>
+    </div>
+  </div>
+  <div class="inZ d3" style="max-width:1700px;margin-top:20px"><svg class="ce" viewBox="0 0 1700 214" role="img" aria-label="Take the METAR ceiling in AGL, add the field elevation to get MSL, subtract 500 feet for Class E below the bases, and that gives the highest cruise below: bases at 4,000 MSL allow 3,500"><g class="nd" transform="translate(179,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">METAR ceiling</text><text class="sub" y="20">AGL</text></g><path class="ar" d="M362 92H442"/><g class="nd path" transform="translate(626,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Add field elevation</text><text class="sub" y="20">now MSL</text></g><path class="ar" d="M809 92H889"/><g class="nd weight" transform="translate(1074,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Minus 500 ft</text><text class="sub" y="20">Class E, below the bases</text></g><path class="ar" d="M1256 92H1336"/><g class="nd thrust" transform="translate(1521,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Highest cruise below</text><text class="sub" y="20">bases 4,000 MSL → 3,500</text></g><text class="note" x="850" y="196" text-anchor="middle">check the bases over the whole route, not just at the airports (91.155(a))</text></svg></div>
+  <p class="src">14 CFR 91.155(a), (c) (eCFR, current) · AWH FAA-H-8083-28B 24.4.3.9 pp. 24-15, 24-16 (METAR, ceiling), 27.4.2.9.1 p. 27-14 (TAF), 27.5 p. 27-22 (Aviation Clouds Forecast)</p>
+  <aside class="notes"><p>91.155(a), abbreviated. Under a ceiling of less than 1,000 ft you may not operate VFR within the surface area of an airport's controlled airspace (91.155(c)).</p><p>Read heights in the right reference: METAR and TAF cloud heights are AGL; the Aviation Clouds Forecast (from the GFA) gives bases and tops in MSL. Add the field elevation before you compare with a cruising altitude. The ceiling is the lowest layer aloft reported as broken or overcast; if the sky is totally obscured, the vertical visibility is the ceiling (AWH 24.4.3.9, p. 24-16).</p><p>Below a layer: In Class E you need 500 ft below the bases: a 3,500 ft cruise needs bases at 4,000 ft MSL or higher, and the ceiling over the whole route, not just at the airports.</p><p>Above a layer  (technique): Legal with 1,000 ft above the tops, but only plan it over scattered clouds, with known tops and a destination forecast that leaves you a way down in VFR.</p><p>The most common student error here is comparing a METAR ceiling (AGL) with a cruising altitude (MSL). In Southwest Florida field elevations are low, so the difference is small, but the habit matters everywhere else. The "above a layer" card is an instructor technique: the regulation allows VFR above clouds with the 91.155 distances, but the risk is a layer that closes underneath you. The Aviation Clouds Forecast shows tops of the highest broken or overcast layer when bases are below FL180 (AWH 27.5).</p></aside>
+</section>
+
+<section class="s" data-title="Freezing level and icing" data-tr="bank">
+  <div class="kick in"><span class="el mg">AI.II.I.K2 · K7</span><span class="el am">POH §2.21 NON-ICING</span><span class="el pt">AWH CH. 20 · 5.8</span></div>
+  <h2 class="t sm in d1">Know where zero degrees is before you pick the altitude</h2>
+  <div class="row" style="gap:36px;flex:none">
+    <div class="col w50 in d2">
+      <ul class="pts lg"><li>Approved for <b>non-icing</b> only (POH §2.21).</li><li>Ice needs supercooled water (cloud or precipitation) and an OAT <b>below 0 °C</b>.</li><li>Picked some up? <b>Leave the moisture</b>, or go where it is above freezing.</li></ul>
+    </div>
+    <div class="col w50 in d3" style="gap:14px">
+      
+      <div class="card gn"><h3>Estimate it</h3><p style="font-size:19px">The standard atmosphere cools 6.5 °C per km, about 2 °C per 1,000 ft (calculated). Made-up FB: +12 °C at 6,000 ft → about 6,000 ft more to 0 °C → near 12,000 ft. The AWH warns this estimate can be wrong: real lapse rates vary (AWH 5.8).</p></div>
+      <div class="card am lg"><h3>Margin (technique)</h3><p>Stay well below it near clouds; keep a lower altitude to descend to.</p></div>
+    </div>
+  </div>
+  <p class="src">POH VB-2960 §2.21 p. 2-6 · 14 CFR 91.155 · AWH FAA-H-8083-28B 5.8 p. 5-11; 20.2; 20.3; 20.3.4 p. 20-3; 20.3.10 p. 20-7; Table 3-11 pp. 3-22 to 3-23; 27.2.1.1.1 p. 27-4</p>
+  <aside class="notes"><p>The Pilot 100i is approved for day and night VFR and IFR, <b>non-icing</b> (POH §2.21).; Structural icing needs supercooled water hitting the airframe, and an outside air temperature below 0 °C; almost all of it occurs between 0 and −20 °C (AWH 20.3, 20.3.4).; VFR keeps you out of clouds (91.155), but precipitation is visible moisture too: freezing rain and drizzle are where supercooled large drops are common (AWH 20.2).; A cold-soaked airframe can stay below 0 °C in air above freezing (AWH 20.3.4).; If you pick up ice, leave the visible moisture first: descend below the bases, climb above the tops, or turn; if that is not possible, go to an altitude above freezing (AWH 20.3.10).</p><p>Where to find the freezing level: The Freezing Level Analysis, AIRMETs, PIREPs, upper air forecasts and the GFA tool (AWH Table 3-11), plus the FB temperatures from 6,000 ft up (AWH 27.2.1.1.1).</p><p>Margin  (technique): Keep the cruising altitude well below the freezing level whenever clouds or precipitation are around, and plan a lower altitude you can descend to.</p><p>In Florida the freezing level is usually far above Pilot 100i cruising altitudes, so students skip this step. Make them do it anyway: a winter front can bring it down, and the habit has to exist before they fly somewhere colder. The AWH also notes that about half of icing reports occur between 5,000 and 13,000 ft, which is the band light airplanes use.</p></aside>
+</section>
+
+<section class="s" data-title="Comfort, density altitude, radar and traffic" data-tr="fade">
+  <div class="kick in"><span class="el mg">AI.II.I.K2 · R5</span><span class="el cy">AWH 19.2 · AIM 4-1 · 7-6</span><span class="el pt">POH FIG. 5-17</span></div>
+  <h2 class="t sm in d1">Ride, climb, radar and traffic can each tip the choice</h2>
+  <div class="grid2 in d2" style="gap:16px">
+    <div class="card cy lg"><h3>Turbulence</h3><p>Bumpy under and in cumulus; usually smooth above (AWH 19.2.1).</p></div>
+    <div class="card am lg"><h3>Density altitude</h3><p>To 6,000 ft: <b class="w">12 min</b> at 15 °C, about <b class="w">11</b> at ISA (Fig. 5-17).</p></div>
+    <div class="card gn lg"><h3>Radar and radio</h3><p>Line of sight: climbing often improves coverage (AIM 4-1-20).</p></div>
+    <div class="card mg lg"><h3>Traffic</h3><p>A high percentage of near midair collisions: below <b class="w">8,000 ft AGL</b>, within <b class="w">30 miles</b> of an airport (AIM 7-6-3).</p></div>
+  </div>
+  <p class="src">AWH FAA-H-8083-28B 19.2.1 p. 19-2, 19.2.2 · POH VB-2960 Fig. 5-17 p. 5-19 · AIM 4-1-15, 4-1-20, 7-6-3 · Paragon Standards Manual P100i V1.6, printed p. 185</p>
+  <aside class="notes"><p>Turbulence and comfort: Convective currents are most active on warm summer afternoons with light winds. Expect turbulence beneath and in cumulus clouds; above them the air is generally smooth (AWH 19.2.1). Mechanical turbulence comes from obstructions to the wind near the surface (AWH 19.2.2).</p><p>Density altitude: The POH charts start from pressure altitude and OAT. The POH climb example to 6,000 ft at 15 °C takes 12 minutes; the same climb at ISA (3 °C) reads about 11. Use the real temperature (Fig. 5-17).</p><p>Radar and radio coverage: Surveillance coverage is limited to line of sight, and poor coverage can often be improved by climbing (AIM 4-1-20). Traffic advisories depend on radar limits and controller workload (AIM 4-1-15). Paragon requests flight following before taxi (printed p. 185).</p><p>Traffic: A high percentage of near midair collisions occur below 8,000 ft AGL and within 30 miles of an airport (AIM 7-6-3). Using the correct VFR cruising altitude helps separate you from opposite-direction traffic (technique).</p><p>The density altitude card compares the POH's own example (12 minutes to 6,000 ft at 15 °C) with a reading of the same chart on its ISA line; the point is the direction of the change, not the exact tenth. In summer here, the ride above the cumulus tops is often the deciding factor for passengers, and a higher altitude also improves radio range and radar coverage. Oxygen (91.211) is covered on the legal slide.</p></aside>
+</section>
+
+<section class="s" data-title="Altitude chooser" data-tr="sweep">
+  <div class="kick in"><span class="el mg">AI.II.I.K2</span><span class="el cy">INTERACTIVE</span><span class="el pt">POH FIG. 5-17 · 5-23 · 5-27 · 5-39 · 91.159</span></div>
+  <h2 class="t sm in d1" style="margin-bottom:14px">Compare every candidate altitude at once</h2>
+  <div class="altchoose in d2"></div>
+  <p class="src">14 CFR 91.159(a) · POH VB-2960 Fig. 5-17 p. 5-19, Fig. 5-23 p. 5-22, Fig. 5-27 p. 5-25, Fig. 5-39 p. 5-31 · AWH FAA-H-8083-28B 27.2.1.1.1, 5.8 · Paragon Standards Manual P100i V1.6, printed p. 97 · planning aid only</p>
+  <aside class="notes"><p>How it works: winds are decoded from the FB groups and interpolated between 3,000, 6,000 and 9,000 ft (held constant below 3,000 and above 9,000). TAS is the 65% value at ISA, from the Fig. 5-23 table interpolated between its printed rows, or from the Fig. 5-27 speed power graph. Climb time, fuel and still-air distance are readings of Fig. 5-17 at ISA, field value subtracted, with the wind at mid-climb altitude added to the distance. The descent is flown as cruise. Glide is the Fig. 5-39 line (11.2 NM per 6,000 ft, no wind) above the terrain elevation you enter. The freezing level hint extrapolates the lapse rate between the 6,000 and 9,000 ft FB temperatures (the defaults give 2 °C per 1,000 ft, close to standard); the AWH warns such estimates can be in error (AWH 5.8). It does not replace the POH, the briefing or judgment.</p></aside>
+</section>
+
+<section class="s" data-title="Worked example: KFMY to KVRB checkpoints" data-tr="bank">
+  <div class="kick in"><span class="el mg">AI.II.I.K3 · S1</span><span class="el am">EXAMPLE</span><span class="el pt">SOUTHWEST FLORIDA · NOT FOR NAVIGATION</span></div>
+  <h2 class="t sm in d1">Page Field to Vero Beach, about 100 NM</h2>
+  <div class="row" style="gap:30px;flex:none">
+    <div class="col w45 in d2">
+      <svg viewBox="0 0 820 700" style="width:100%;height:600px" role="img" aria-label="Schematic map from Page Field northeast to Vero Beach with the Caloosahatchee River, LaBelle, Lake Okeechobee, the town of Okeechobee, I-95 and the Atlantic coast">
+        <rect x="0" y="0" width="820" height="700" rx="14" fill="#0d1a2b"/>
+        <polygon points="548,295 494,326 444,387 426,454 449,504 503,540 571,556 626,515 648,428 617,351 585,311" fill="#2b7de044" stroke="#2b7de0" stroke-width="3"/>
+        <text x="470" y="470" style="fill:#cfd8e2;font-size:20px;fill:#5aa9ff">Lake Okeechobee</text>
+        <polyline points="26,606 76,590 158,548 194,538 272,524 358,504 429,488" fill="none" stroke="#2b7de0" stroke-width="5"/>
+        <text x="140" y="600" style="fill:#cfd8e2;font-size:19px;fill:#5aa9ff">Caloosahatchee River</text>
+        <polyline points="117,683 85,530 31,413" fill="none" stroke="#8d9aab" stroke-width="4" stroke-dasharray="14 8"/>
+        <text x="40" y="440" style="fill:#cfd8e2;font-size:19px">I-75</text>
+        <polyline points="698,5 744,249" fill="none" stroke="#8d9aab" stroke-width="4" stroke-dasharray="14 8"/>
+        <text x="640" y="190" style="fill:#cfd8e2;font-size:19px">I-95</text>
+        <polyline points="730,5 807,249" fill="none" stroke="#2b7de0" stroke-width="5"/>
+        <text x="742" y="300" style="fill:#cfd8e2;font-size:19px;fill:#5aa9ff">coast</text>
+        <line x1="79" y1="613" x2="736" y2="68" stroke="#ff4fd8" stroke-width="5"/>
+        <g fill="#ffb21e"><circle cx="272" cy="524" r="8"/><circle cx="548" cy="278" r="8"/><circle cx="417" cy="418" r="6"/></g>
+        <text x="282" y="550" style="fill:#ffb21e;font-size:19px">LaBelle</text>
+        <text x="560" y="272" style="fill:#ffb21e;font-size:19px">Okeechobee</text>
+        <g fill="#26dcf2"><circle cx="79" cy="613" r="11"/><circle cx="736" cy="68" r="11"/><circle cx="539" cy="268" r="6"/></g>
+        <text x="130" y="648" style="fill:#26dcf2;font-size:21px">KFMY</text>
+        <text x="620" y="40" style="fill:#26dcf2;font-size:21px">KVRB</text>
+        <text x="455" y="240" style="fill:#26dcf2;font-size:17px">KOBE</text>
+        <g font-family="B612 Mono,monospace" font-size="20" font-weight="700" fill="#fff">
+          <circle cx="158" cy="548" r="15" fill="#000" stroke="#fff" stroke-width="2"/><text x="151" y="555">1</text>
+          <circle cx="236" cy="483" r="15" fill="#000" stroke="#fff" stroke-width="2"/><text x="229" y="490">2</text>
+          <circle cx="374" cy="369" r="15" fill="#000" stroke="#fff" stroke-width="2"/><text x="367" y="376">3</text>
+          <circle cx="524" cy="244" r="15" fill="#000" stroke="#fff" stroke-width="2"/><text x="517" y="251">4</text>
+          <circle cx="707" cy="92" r="15" fill="#000" stroke="#fff" stroke-width="2"/><text x="700" y="99">5</text>
+        </g>
+        <text x="20" y="690" style="fill:#cfd8e2;font-size:16px;fill:#8d9aab">schematic, shapes and positions approximate · not for navigation</text>
+      </svg>
+    </div>
+    <div class="col w55 in d3">
+      <table class="tb sm" style="font-size:18px">
+        <tr><th>#</th><th>Checkpoint</th><th>From KFMY</th><th>Why it works</th></tr>
+        <tr><td>1</td><td>Caloosahatchee River crossing, near the W.P. Franklin Lock at Olga</td><td class="v">≈ 12 NM</td><td>Start-of-leg line feature; confirms the course early</td></tr>
+        <tr><td>2</td><td>Abeam LaBelle, a town on the river, off the right wing</td><td class="v">≈ 24 NM</td><td>Point on a line; near the 7,500 ft TOC</td></tr>
+        <tr><td>3</td><td>Abeam the northwest shore of Lake Okeechobee, off the right</td><td class="v">≈ 45 NM</td><td>A very large lake: a right bracket you cannot miss</td></tr>
+        <tr><td>4</td><td>Abeam Okeechobee and its airport, at the north end of the lake</td><td class="v">≈ 68 NM</td><td>Point feature on the lake shore; a possible stop</td></tr>
+        <tr><td>5</td><td>I-95, just west of Vero Beach</td><td class="v">≈ 96 NM</td><td>Line feature crossing the course; the coast lies just beyond it</td></tr>
+      </table>
+      <p class="figcap" style="margin-top:10px">True course about 050°. With the chart's variation applied, the magnetic course stays between 0° and 179°: odd thousands + 500 above 3,000 ft AGL. Gaps of 12 to 28 NM are about 7 to 12 minutes at the planned climb and cruise groundspeeds. Plot it on the current sectional, confirm every feature and measure every distance yourself; check SUA and TFRs along the line.</p>
+    </div>
+  </div>
+  <p class="src">Example for teaching, positions approximate · 14 CFR 91.159(a) · Paragon Standards Manual P100i V1.6, printed p. 185 (TOC, groundspeed check) · checkpoint choices are instructor technique</p>
+  <aside class="notes"><p>Route chosen because the features are big and easy to name: the Caloosahatchee runs east from Fort Myers past Alva and LaBelle toward Lake Okeechobee, and the lake itself is the bracket for half the leg. The distances are approximate measurements and are rounded; the student must measure them on the chart. Checkpoint 1 is near the W.P. Franklin Lock and Dam, where the line meets the river about 12 NM out. Other features exist along the route (I-75 a few miles out, canals, small airports); let the student find them on the sectional and decide which are unique enough to use. Watch one in particular: between Okeechobee and Vero Beach the line also crosses Florida's Turnpike, a second divided highway, before it reaches I-95.</p></aside>
+</section>
+
+<section class="s" data-title="Worked example: choosing the altitude" data-tr="fade">
+  <div class="kick in"><span class="el mg">AI.II.I.K2 · S1</span><span class="el am">EXAMPLE · MADE-UP WEATHER</span><span class="el pt">KFMY → KVRB · 100 NM</span></div>
+  <h2 class="t sm in d1">3,500 or 7,500? Weigh it, then decide</h2>
+  <div class="row" style="gap:30px;flex:none">
+    <div class="col w60 in d2">
+      <table class="tb sm" style="font-size:18px">
+        <tr><th>Candidate</th><th>91.159</th><th>Clouds (bases 4,500 · tops 6,000)</th><th>Time · fuel</th><th>Glide</th><th>To 0 °C</th></tr>
+        <tr><td>2,500</td><td>n/a, under 3,000 AGL</td><td>2,000 below the bases: legal</td><td class="v">48.1 min · 8.7 gal</td><td class="v">4.7 NM</td><td class="v">9,500 ft</td></tr>
+        <tr><td>3,500</td><td>Odd + 500: yes</td><td>1,000 below the bases: legal, bumpy</td><td class="v">48.0 min · 8.8 gal</td><td class="v">6.5 NM</td><td class="v">8,500 ft</td></tr>
+        <tr><td>5,500</td><td>Odd + 500: yes</td><td>In the layer: hard to keep 500 below, 1,000 above and 2,000 horizontal</td><td class="na">47.3 min · 9.0 gal</td><td class="v">10.3 NM</td><td class="v">6,500 ft</td></tr>
+        <tr class="hl"><td>7,500</td><td>Odd + 500: yes</td><td>1,500 above the tops: legal, smoother</td><td class="v">47.2 min · 9.2 gal</td><td class="v">14.0 NM</td><td class="v">4,500 ft</td></tr>
+      </table>
+      <p class="figcap">Made-up weather: winds 3,000 ft 2215, 6,000 ft 2422+12, 9,000 ft 2528+06; scattered cumulus, bases 4,500 and tops 6,000 ft MSL; freezing level near 12,000 ft from the FB temperatures. Fuel at Paragon's 10.5 gph, climb from Fig. 5-17, TAS Fig. 5-23 at ISA, glide Fig. 5-39 over sea-level terrain.</p>
+    </div>
+    <div class="col w40 in d3" style="gap:14px">
+      <div class="card gn"><h3>Decision</h3><p style="font-size:19px">Plan 7,500 ft: about a minute faster, 0.4 gal more, more than twice the glide range, a smoother ride above the cumulus, still 4,500 ft below the freezing level. Climb through clear gaps; TOC near checkpoint 2.</p></div>
+      <div class="card am"><h3>Plan B</h3><p style="font-size:19px">If the layer fills in or the destination forecast closes the gaps, stay at 3,500 ft and accept the bumps and the shorter glide. Decide before departure, not on top <span class="dim">(technique)</span>.</p></div>
+      <div class="card cy"><h3>Fuel check</h3><p style="font-size:19px">9.2 gal en route + 1.4 gal start, taxi and run-up + 5.3 gal day reserve (30 min at 10.5 gph) ≈ 15.9 gal of 48 usable.</p></div>
+    </div>
+  </div>
+  <p class="src">Example with made-up weather · 14 CFR 91.151(a), 91.155(a), 91.159(a) · POH VB-2960 Fig. 5-17, 5-23, 5-39 · AWH FAA-H-8083-28B 19.2.1, 5.8 · Paragon Standards Manual P100i V1.6, printed pp. 9, 97</p>
+  <aside class="notes"><p>The numbers come from the altitude chooser with true course 050°, 100 NM, terrain at sea level, freezing level 12,000 ft and Paragon's 10.5 gph. On this short leg the time difference is under two minutes, so the weather and the glide decide, not the speed. Reverse the trip (true course 230°, a headwind) and the answer flips: the lowest legal altitude is fastest, and even thousands + 500 apply above 3,000 ft AGL.</p></aside>
+</section>
+
+<section class="s" data-title="Weather and the go/no-go decision" data-tr="sweep">
+  <div class="kick in"><span class="el mg">AI.II.I.K7 · R3</span><span class="el pt">AWH CH. 3</span></div>
+  <h2 class="t sm in d1">Get the right briefing at the right time</h2>
+  <div class="grid3 in d2" style="margin-top:6px">
+    <div class="card cy lg"><h3>Standard</h3><p>The full picture, for planning.</p></div>
+    <div class="card mg lg"><h3>Abbreviated</h3><p>An update, or one item.</p></div>
+    <div class="card gn lg"><h3>Outlook</h3><p>Departure <b class="w">6 h</b> or more away.</p></div>
+  </div>
+  <div class="row in d3" style="gap:30px;margin-top:20px;flex:none">
+    <div class="col w50"><div class="card rd lg"><h3>“VFR flight not recommended”</h3><p>Advisory only: <b class="w">you</b> decide.</p></div></div>
+    <div class="col w50"><div class="card am lg"><h3>Correlate</h3><p>Current vs forecast, route vs destination: weather <b class="w">may differ from forecast</b>, so plan the alternative.</p></div></div>
+  </div>
+  <div class="inZ d3" style="max-width:1700px;margin-top:22px"><svg class="ce" viewBox="0 0 1700 168" role="img" aria-label="Six hours or more before departure get an outlook briefing, plan from a standard briefing, update with an abbreviated briefing just before departure, and make the go or no-go decision yourself"><g class="nd" transform="translate(179,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">6 h or more out</text><text class="sub" y="20">outlook briefing</text></g><path class="ar" d="M362 92H442"/><g class="nd path" transform="translate(626,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Planning</text><text class="sub" y="20">standard briefing</text></g><path class="ar" d="M809 92H889"/><g class="nd path" transform="translate(1074,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Just before</text><text class="sub" y="20">abbreviated update</text></g><path class="ar" d="M1256 92H1336"/><g class="nd thrust" transform="translate(1521,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Go or no-go</text><text class="sub" y="20">your decision, not the briefer's</text></g></svg></div>
+  <p class="src">AWH FAA-H-8083-28B 3.3.1.1 to 3.3.1.3 (pp. 3-3 to 3-4), 3.3.2.1, 3.3.3.1 · PHAK FAA-H-8083-25C p. 2-9 · AIM 5-1-1</p>
+  <aside class="notes"><p>Standard: The most complete picture: adverse conditions, VFR flight not recommended, synopsis, current conditions, en route and destination forecasts, winds and temperatures aloft, NOTAMs and ATC delays.</p><p>Abbreviated: A shortened briefing to update an earlier one, or when you need specific information or the departure was delayed.</p><p>Outlook: When departure is six or more hours away. Follow it with a standard or abbreviated briefing before departure.</p><p>“VFR flight not recommended”: Advisory only: the decision rests with the pilot. Weigh the current and forecast weather against your experience, ratings and the airplane's equipment.</p><p>Correlate (PHAK p. 2-9, PAVE environment): what is the current ceiling and visibility; consider the possibility that the weather may be different than forecast, have alternative plans and be ready and willing to divert; winds and crosswind at the airports used; thunderstorms; icing, temperature and dew point spread; can a descent be made safely all along the route?</p><p>Where: 1-800-WX-BRIEF, or online at 1800wxbrief.com. If departure is more than two hours away, current conditions are left out unless you ask.</p><p>Winds aloft in the briefing are given in knots and tens of degrees, referenced to true north (AWH p. 3-4), which is what the wind triangle needs. Weather products themselves are taught in the Weather Information lesson; here the point is the go/no-go decision (CFI K7) and the environment risk (R3).</p></aside>
+</section>
+
+<section class="s" data-title="NOTAMs and publications" data-tr="fade">
+  <div class="kick in"><span class="el mg">AI.II.I.S2</span><span class="el pt">AIM 5-1-3 · CHART SUPPLEMENT</span></div>
+  <h2 class="t sm in d1">NOTAMs carry the news the chart cannot show you</h2>
+  <div class="row" style="gap:40px;flex:none">
+    <div class="col w55 in d2">
+      <ul class="pts lg"><li>Time critical information: <b>NOTAM Search</b> or Flight Service.</li><li>Types: <b>D, FDC</b>, International, Military; pointers.</li><li><b>TFRs</b> close airspace at set times.</li><li>The ACS names <b>closures</b>: airport, runway, taxiway.</li><li><b>Chart Supplement:</b> elevation, runways, lighting, services, fuel, frequencies.</li></ul>
+    </div>
+    <div class="col w45 in d3">
+      <div class="card gn lg"><h3>Paragon memory aid</h3><p>“My Dad Flies GPS ATC.” SUA schedules are <b class="w">not</b> in NOTAMs (p. 263).</p></div>
+    </div>
+  </div>
+  <p class="src">AIM 5-1-3 · PHAK FAA-H-8083-25C p. 16-17 · FAA-S-ACS-25 AI.II.I.S2 · Paragon Standards Manual P100i V1.6, Appendix D NOTAM Guide, printed p. 263</p>
+  <aside class="notes"><p>The NOTAM system gives pilots time critical aeronautical information; access it through NOTAM Search online or from Flight Service (AIM 5-1-3).; Classifications: Domestic NOTAMs (NOTAM D), Flight Data Center (FDC) NOTAMs, International and Military NOTAMs. Pointer NOTAMs point to additional information (AIM 5-1-3).; Temporary Flight Restrictions restrict entrance to certain airspace at certain times (AIM 5-1-3).; The ACS skill names NOTAMs for airport, runway and taxiway closures, alongside current charts and the Chart Supplement (S2).</p><p>Chart Supplement (PHAK p. 16-17): study each airport of intended landing: location, elevation, runway and lighting facilities, available services, UNICOM, types of fuel, FSS, tower and ground frequencies, traffic information and remarks; it generally has the latest information and should be used in preference to the back of the chart.</p><p>Paragon NOTAM guide: Memory aid “My Dad Flies GPS ATC”: Military, Distant Dissemination (NOTAM D), FDC, GPS (including GPS pointers), ARTCC (special use airspace, TFRs). It points to the Federal NOTAM System search and reminds you that SUA schedules are not in NOTAMs. (Appendix D, printed p. 263)</p><p>The Paragon guide's categories are its own memory aid; the AIM's classification list is the one to quote on a test. The guide also notes NOTAM times are UTC (Zulu) unless stated otherwise, which is the same convention as ATC (AIM 4-2-12).</p></aside>
+</section>
+
+<section class="s" data-title="Fuel planning" data-tr="bank">
+  <div class="kick in"><span class="el mg">AI.II.I.K5c · S4 · R6</span><span class="el pt">14 CFR 91.151 · PARAGON</span></div>
+  <h2 class="t sm in d1">Prove you land with 30 minutes left by day, 45 at night</h2>
+  <div class="row" style="gap:40px;flex:none">
+    <div class="col w45 in d2">
+      <ul class="pts lg"><li>91.151(a): reserve of <b>30 min</b> day, <b>45 min</b> night.</li><li><b>48 gal</b> usable; about <b>17</b> per tank at the tab.</li><li>Paragon: <b>1.4</b> gal taxi, <b>15</b> gph climb, <b>10.5</b> gph cruise.</li></ul>
+      <p class="figcap" style="margin-top:12px">The calculator uses the Paragon figures and computes the reserve at 10.5 gph. Change the times for S4, the evaluator's scenario.</p>
+    </div>
+    <div class="col w55 in d3">
+      <div class="fuelcalc" data-taxi="1.4" data-climb="15" data-cruise="10.5" data-usable="48"></div>
+    </div>
+  </div>
+  <p class="src">14 CFR 91.151(a) (eCFR) · Paragon Standards Manual P100i V1.6, aircraft data printed p. 9, Fuel System printed p. 25, Preflight Planning printed p. 97</p>
+  <aside class="notes"><p>Fuel facts in full: Airplane, VFR: enough fuel, considering wind and forecast weather, to fly to the first point of intended landing and then, at normal cruising speed, 30 minutes by day or 45 minutes at night (91.151(a)). Pilot 100i: 50 gal total, 48 usable; two tanks of 24 usable each; 17 gal usable in a tank at the bottom of the filler-neck tab. Paragon planning: 1.4 gal start, taxi and run-up; 15 gph climbing; 10.5 gph at 65% cruise, best power.</p><p>The regulation is the legal minimum; the calculator shows the margin. A good S4 scenario: a stronger headwind adds 20 minutes of cruise. Rerun the fuel plan to see whether the flight still lands with the reserve and, if not, where the fuel stop goes. The 10.5 gph figure is Paragon's 65% best power planning number pointing to POH Section 4.</p></aside>
+</section>
+
+<!-- 10b ETA AND UTC -->
+<section class="s" data-title="ETA and conversion to UTC" data-tr="sweep">
+  <div class="kick in"><span class="el mg">AI.II.I.K5b</span><span class="el pt">AIM 4-2-12 · PHAK P. 16-5</span></div>
+  <h2 class="t sm in d1">Add the time en route, then convert: the FAA runs on UTC</h2>
+  <div class="row" style="gap:40px;flex:none">
+    <div class="col w45 in d2" style="gap:14px">
+      <table class="tb md">
+        <tr><th>Standard time</th><th>To UTC</th></tr>
+        <tr><td>Eastern</td><td class="v">+5 h</td></tr>
+        <tr><td>Central</td><td class="v">+6 h</td></tr>
+        <tr><td>Mountain</td><td class="v">+7 h</td></tr>
+        <tr><td>Pacific</td><td class="v">+8 h</td></tr>
+        <tr class="hl"><td>Daylight time</td><td class="v">subtract 1 h</td></tr>
+      </table>
+      <p class="dim" style="font-size:20px;margin:0">Alaska +9, Hawaii +10 (AIM TBL 4-2-3). “Zulu” may be used for UTC.</p>
+    </div>
+    <div class="col w55 in d3" style="gap:16px">
+      <svg viewBox="0 0 900 300" style="width:100%;height:290px" role="img" aria-label="Timeline: depart 1430 Eastern Daylight Time, add 47 minutes en route for an ETA of 1517 local, add 4 hours to get 1917 UTC">
+        <rect width="900" height="300" rx="14" fill="#0d1a2b"/>
+        <line x1="70" y1="150" x2="830" y2="150" stroke="#3a4656" stroke-width="4"/>
+        <path class="draw-line" pathLength="100" d="M70 150 H450" stroke="#ff4fd8" stroke-width="6"/>
+        <path d="M450 150 H830" stroke="#26dcf2" stroke-width="6" stroke-dasharray="14 10"/>
+        <g font-family="B612 Mono,monospace" font-weight="700">
+          <circle cx="70" cy="150" r="14" fill="#26dcf2"/><text x="70" y="110" fill="#fff" font-size="34" text-anchor="middle">1430</text><text x="70" y="235" fill="#8d9aab" font-size="20" text-anchor="middle">depart, EDT</text>
+          <text x="260" y="190" fill="#ff4fd8" font-size="24" text-anchor="middle">+ 47 min ETE</text>
+          <circle cx="450" cy="150" r="14" fill="#ffb21e"/><text x="450" y="110" fill="#fff" font-size="34" text-anchor="middle">1517</text><text x="450" y="235" fill="#8d9aab" font-size="20" text-anchor="middle">ETA, EDT</text>
+          <text x="640" y="190" fill="#26dcf2" font-size="24" text-anchor="middle">+5 − 1 = +4 h</text>
+          <circle cx="830" cy="150" r="14" fill="#3dff8f"/><text x="830" y="110" fill="#3dff8f" font-size="34" text-anchor="end">1917Z</text><text x="830" y="235" fill="#8d9aab" font-size="20" text-anchor="end">ETA, UTC</text>
+        </g>
+        <text x="450" y="282" fill="#8d9aab" font-size="18" text-anchor="middle">calculated example · ETE from the worked example (about 47 min)</text>
+      </svg>
+      <ul class="pts sm">
+        <li>Flight plan departure time is entered in <b>UTC</b> (“Z”).</li>
+        <li>NOTAM times are UTC unless stated otherwise.</li>
+        <li>Going east, check sunset at the destination.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="src">AIM 4-2-12 and TBL 4-2-3 · PHAK FAA-H-8083-25C pp. 16-5 and 16-21 · Paragon Standards Manual P100i V1.6, Appendix D NOTAM Guide, printed p. 263 · example calculated</p>
+  <aside class="notes"><p>AIM 4-2-12: the FAA uses Coordinated Universal Time (UTC) for all operations; the word “local” or the time zone equivalent must be used when local time is given; “Zulu” may be used to denote UTC. TBL 4-2-3: Eastern +5, Central +6, Mountain +7, Pacific +8, Alaska +9, Hawaii +10; for daylight time subtract 1 hour.</p><p>Worked example (calculated): depart 1430 Eastern Daylight Time; ETE 47 min gives ETA 1517 EDT; EDT to UTC is +5 − 1 = +4 h, so ETA 1917Z. The ETE is rounded from the KFMY to KVRB altitude worked example earlier in the lesson (47.2 min).</p><p>PHAK p. 16-5: when flying east from one time zone to another, determine the time of sunset at the destination and take it into account. PHAK p. 16-21: flight plan item for the proposed departure time is in UTC, indicated by “Z”. Paragon NOTAM guide: NOTAM times are UTC/Zulu unless otherwise stated (printed p. 263).</p></aside>
+</section>
+
+<section class="s" data-title="The navigation log" data-tr="sweep">
+  <div class="kick in"><span class="el mg">AI.II.I.K5a · S3</span><span class="el pt">PHAK P. 16-20 · IFH P. 5-13</span></div>
+  <h2 class="t sm in d1">Build the log in order: true course, wind, variation, deviation</h2>
+  <div class="row" style="gap:40px;flex:none">
+    <div class="col w55 in d2">
+      <ol class="steps">
+        <li><b>Plot</b> true course and distance per leg.</li>
+        <li><b>Wind</b> in true: WCA, true heading, GS.</li>
+        <li><b>Variation</b>, then <b>deviation</b>.</li>
+        <li><b>Time and fuel</b> per leg.</li>
+        <li><b>ETA in UTC</b> (“Zulu”).</li>
+        <li><b>In flight:</b> planned vs actual.</li>
+      </ol>
+    </div>
+    <div class="col w45 in d3">
+      <a class='card cy' href='/maneuvers/pilotage-dead-reckoning/' style='display:block;text-decoration:none'><h3 style="color:#fff">Pilotage and Dead Reckoning lesson</h3><p style="font-size:20px">The wind triangle, variation and deviation, compass errors, the groundspeed check and the flight log, with calculators.</p></a>
+      <div class="card am lg" style="margin-top:16px"><h3>When the plan fails</h3><p>Paragon diversion <b class="w">ABCDE</b> (p. 188); lost: the <b class="w">six Cs</b> (p. 189).</p></div>
+    </div>
+  </div>
+  <div class="inZ d3" style="max-width:1700px;margin-top:22px"><svg class="ce" viewBox="0 0 1700 214" role="img" aria-label="True course plus the wind correction gives true heading, variation gives magnetic heading, and the deviation card gives compass heading"><g class="nd" transform="translate(156,92)"><rect x="-156" y="-62.0" width="312" height="124" rx="14"/><text y="-14">True course</text><text class="sub" y="20">plotted</text></g><path class="ar path" d="M316 92H456"/><g class="lb path" transform="translate(386,28)"><rect x="-32" y="-16" width="64" height="32" rx="16"/><text>wind</text></g><g class="nd path" transform="translate(619,92)"><rect x="-156" y="-62.0" width="312" height="124" rx="14"/><text y="-14">True heading</text><text class="sub" y="20">wind triangle, in true</text></g><path class="ar weight" d="M779 92H919"/><g class="lb weight" transform="translate(849,28)"><rect x="-57" y="-16" width="114" height="32" rx="16"/><text>variation</text></g><g class="nd weight" transform="translate(1081,92)"><rect x="-156" y="-62.0" width="312" height="124" rx="14"/><text y="-14">Magnetic heading</text><text class="sub" y="20">± variation</text></g><path class="ar thrust" d="M1242 92H1382"/><g class="lb thrust" transform="translate(1312,28)"><rect x="-57" y="-16" width="114" height="32" rx="16"/><text>deviation</text></g><g class="nd thrust" transform="translate(1544,92)"><rect x="-156" y="-62.0" width="312" height="124" rx="14"/><text y="-14">Compass heading</text><text class="sub" y="20">± deviation card</text></g><text class="note" x="850" y="196" text-anchor="middle">IFH FAA-H-8083-15B pp. 5-12 to 5-13</text></svg></div>
+  <p class="src">PHAK FAA-H-8083-25C p. 16-20 · AWH FAA-H-8083-28B p. 3-4 · IFH FAA-H-8083-15B p. 5-13 · AIM 4-2-12 · Paragon Standards Manual P100i V1.6, printed pp. 188, 189</p>
+  <aside class="notes"><p>The six steps in full: Plot the course and measure true course and distance for each leg between checkpoints. Wind: winds aloft are true, so solve the wind triangle in true: wind correction angle, true heading, groundspeed. True to compass: apply variation for magnetic heading, then the compass card deviation (IFH p. 5-13). Time and fuel per leg from groundspeed and the fuel flow; add them up against the reserve. ETA in UTC. The FAA uses Coordinated Universal Time for all operations, “Zulu” (AIM 4-2-12). In flight: compare planned with actual and correct: the groundspeed check, revised ETAs.</p><p>When the plan fails: Paragon diversion: Alternate, Best guess heading, Clock, Distance, Estimate; then amend the flight plan (printed p. 188). Lost: Circle, Climb, Chart, Cross-reference, Confess, Conserve (printed p. 189).</p><p>The order is the point of this slide: true course, wind correction (true), variation, deviation. Power setting selection (CFI K4) feeds true airspeed and fuel flow; use the POH Section 4 cruise table. The PHAK formula is TC ± WCA = TH ± V = MH ± D = CH (p. 16-20). EFB use (K14) has its own slide.</p></aside>
+</section>
+
+<!-- 11b PILOTAGE AND DR -->
+<section class="s" data-title="Pilotage and dead reckoning" data-tr="sweep">
+  <div class="kick in"><span class="el mg">AI.II.I.K10</span><span class="el pt">PHAK PP. 16-12, 16-13 · PARAGON P. 185</span></div>
+  <h2 class="t sm in d1">Dead reckoning predicts; pilotage confirms and corrects</h2>
+  <div class="row" style="gap:36px;flex:none">
+    <div class="col w45 in d2" style="gap:14px">
+      <div class="card cy lg"><h3>Pilotage</h3><p>Navigation by reference to landmarks or checkpoints. Usually used with dead reckoning and VFR radio navigation.</p></div>
+      <div class="card mg lg"><h3>Dead reckoning</h3><p>Navigation solely by computations based on time, airspeed, distance and direction; adjusted for wind, they give <b class="w">heading and groundspeed</b>.</p></div>
+      <div class="card am lg"><h3>Confused?</h3><p><b class="w">Hold the heading.</b> If you turn away from it, it is easy to become lost.</p></div>
+    </div>
+    <div class="col w55 in d3">
+      <ol class="steps sm">
+        <li><b>Flight following</b> requested before taxi.</li>
+        <li><b>Note the takeoff time</b> (Before Takeoff checklist).</li>
+        <li><b>Establish position and the charted Top of Climb</b> by pilotage and radio navigation.</li>
+        <li><b>Intercept the course</b> by visual references; open the flight plan with FSS.</li>
+        <li><b>Level off</b>, Cruise checklist, <b>groundspeed check</b>.</li>
+        <li><b>Calculate ETAs</b>; hold the course by pilotage, DR and radio navigation.</li>
+      </ol>
+      <p class="figcap">Paragon Pilotage and Dead Reckoning, steps 1 to 13 condensed.</p>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C p. 16-12 (Pilotage), p. 16-13 (Dead Reckoning) · Paragon Standards Manual P100i V1.6, Pilotage and Dead Reckoning, printed p. 185</p>
+  <aside class="notes"><p>PHAK p. 16-13: except for flights over water, dead reckoning is usually used with pilotage for cross-country flying; the heading and groundspeed, as calculated, are constantly monitored and corrected by pilotage as observed from checkpoints. PHAK p. 16-12: if confused, hold the heading; if a turn is made away from the heading, it is easy to become lost. The wind triangle (PHAK pp. 16-13 to 16-16) is the basis of dead reckoning.</p><p>Paragon steps in full (printed p. 185): 1 request flight following with ground control before taxi; 2 enter altitude, squawk and departure frequency; 3 Before Takeoff checklist noting time at takeoff; 4 after the pattern, begin course intercept or fly the assigned heading; 5 climb checklist; 6 establish position and charted TOC by pilotage and radio navigation; 7 intercept and establish on course by visual references; 8 contact FSS to open the flight plan; 9 level off; 10 cruise checklist; 11 groundspeed check; 12 calculate ETAs; 13 maintain course by pilotage, dead reckoning and radio navigation.</p><p>The flight lesson Pilotage and Dead Reckoning (maneuvers/pilotage-dead-reckoning) has the wind triangle and flight log calculators and the in-flight standards.</p></aside>
+</section>
+
+<!-- 11c COMPASS ERRORS -->
+<section class="s" data-title="Magnetic compass errors" data-tr="fade">
+  <div class="kick in"><span class="el mg">AI.II.I.K9</span><span class="el pt">PHAK PP. 8-24 TO 8-27</span></div>
+  <h2 class="t sm in d1">Know what the compass gets wrong before you fly a compass heading</h2>
+  <div class="row" style="gap:34px;flex:none">
+    <div class="col w50 in d2" style="gap:12px">
+      <figure class="ffig"><img src="img/phak-8-36-turning-errors.webp" alt="FAA illustration of a magnetic compass in left and right turns from north (A) and south (B), showing the dip effect moving the card"><figcaption><b>Figure 8-36.</b> Northerly and southerly turning errors. PHAK p. 8-26</figcaption></figure>
+    </div>
+    <div class="col w50 in d3">
+      <table class="tb">
+        <tr><th>Error</th><th>What to do</th></tr>
+        <tr><td>Variation</td><td>True to magnetic, from the isogonic line on the chart</td></tr>
+        <tr><td>Deviation</td><td>Aircraft's own magnetic fields: use the compass correction card</td></tr>
+        <tr><td>Northerly turn</td><td>Stop the turn <b>before</b> the heading: 15° + ½ latitude</td></tr>
+        <tr><td>Southerly turn</td><td>Let it <b>pass</b> the heading: 15° + ½ latitude</td></tr>
+        <tr><td>Acceleration</td><td>East or west: <b>ANDS</b>, accelerate north, decelerate south</td></tr>
+        <tr><td>Oscillation</td><td>Set the heading indicator to the average of the swings</td></tr>
+      </table>
+      <p class="dim" style="font-size:19px;margin:8px 0 0">PHAK examples: near 40° latitude stop 35° early; near 30° let it pass by 30°.</p>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C pp. 8-24 to 8-27, Fig. 8-36 · IFH FAA-H-8083-15B pp. 5-12 to 5-13</p>
+  <aside class="notes"><p>Variation is the angle between true and magnetic north; it is shown by isogonic lines on the chart. Deviation is caused by the aircraft's own magnetic fields (radios, pitot heat and other equipment); it differs for each heading and is recorded by the AMT on a compass correction card. Only AMTs adjust the compass or complete the card. Sequence: True Course ± Variation = Magnetic Course ± Deviation = Compass Course (PHAK example: TC 180° + 10° = MC 190°; −2° deviation = CC 188°).</p><p>Dip errors (PHAK pp. 8-25, 8-26): northerly turning error, a northerly turn should be stopped prior to arrival at the desired heading; rule of thumb 15° plus half the latitude (near 40°: stop 35° before). Southerly turning error, allow the card to pass the desired heading before stopping the turn, by the same rule (near 30°: 30° after). Acceleration error on easterly and westerly headings: accelerating shows a turn toward north, decelerating toward south, “ANDS”. Oscillation error: a combination of all the errors; when setting the heading indicator, use the average indication between the swings (p. 8-27).</p><p>Have the student work out their own latitude's correction from the chart and fly a compass turn to north and south in the airplane.</p></aside>
+</section>
+
+<!-- 11d PLANNED VS ACTUAL -->
+<section class="s" data-title="Planned versus actual" data-tr="bank">
+  <div class="kick in"><span class="el mg">AI.II.I.K11 · K5a</span><span class="el pt">PHAK FIG. 16-26 · PARAGON P. 185</span></div>
+  <h2 class="t sm in d1">Every checkpoint is a test of the plan: compare, then correct</h2>
+  <div class="row" style="gap:34px;flex:none">
+    <figure class="ffig inZ d2" style="width:52%;flex:none"><img src="img/phak-16-26-flight-log.webp" alt="FAA pilot's planning sheet and visual flight log with estimated and actual columns for elapsed time, groundspeed and compass heading at each checkpoint"><figcaption><b>Figure 16-26.</b> Pilot's planning sheet and visual flight log: estimated and actual columns. PHAK p. 16-20</figcaption></figure>
+    <div class="col grow in d3" style="gap:12px">
+      <div class="gscheck" data-gph="10.5"></div>
+      <p class="figcap" style="margin:0">Groundspeed check (calculated): distance ÷ time between two checkpoints; time and fuel to go at Paragon's 10.5 gph.</p>
+      <div class="card am"><h3>Correct</h3><p style="font-size:20px">Revise heading, groundspeed, ETAs and fuel. Land before the planned fuel time runs out or the gauge reads low.</p></div>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C pp. 16-12, 16-20, 16-21, Fig. 16-26 · Paragon Standards Manual P100i V1.6, Pilotage and Dead Reckoning steps 11 to 12, printed p. 185 · calculator: calculated</p>
+  <aside class="notes"><p>PHAK p. 16-21: as the trip progresses, the pilot can note headings and time and make adjustments in heading, groundspeed and time. The visual flight log (Fig. 16-26) has estimated and actual columns for elapsed time, groundspeed and compass heading at each checkpoint. Paragon: complete a groundspeed check after level-off and calculate ETAs (steps 11, 12).</p><p>Fuel (PHAK p. 16-12): plan to be on the surface before the flight time exceeds the time calculated for the preflight fuel amount, or the fuel gauge indicates a low level. The Private and Commercial ACS skill standards for pilotage (PA.VI.A.S6, CA.VI.A.S6) want checkpoints within 5 min (Private) or 3 min (Commercial) of the initial or revised ETA; Paragon repeats these in its completion standards (printed p. 185).</p><p>Teaching: on the dual cross-country, have the student fill in the actual column at every checkpoint and say out loud what changed and what they will do about it. A groundspeed slower than planned means a later ETA and more fuel: rework the reserve (S4).</p></aside>
+</section>
+
+<!-- 11e DIVERSION AND LOST -->
+<section class="s" data-title="Diversion and lost procedures" data-tr="sweep">
+  <div class="kick in"><span class="el mg">AI.II.I.K12</span><span class="el pt">PHAK PP. 16-34, 16-35 · PARAGON PP. 188, 189</span></div>
+  <h2 class="t sm in d1">Divert promptly; if lost, climb, talk and conserve</h2>
+  <div class="row" style="gap:36px;flex:none">
+    <div class="col w50 in d2" style="gap:12px">
+      <h3 class="c" style="margin:0;font:700 30px 'Chakra Petch',sans-serif">Diversion · Paragon ABCDE</h3>
+      <ol class="steps sm">
+        <li><b>A · Alternate:</b> current position, most suitable alternate.</li>
+        <li><b>B · Best guess heading:</b> estimate it and turn.</li>
+        <li><b>C · Clock:</b> start the timer.</li>
+        <li><b>D · Distance:</b> plot on the sectional and measure.</li>
+        <li><b>E · Estimate:</b> ETA and fuel from groundspeed.</li>
+      </ol>
+      <p class="figcap" style="margin:0">Then amend the flight plan with ATC or FSS; close it after landing.</p>
+    </div>
+    <div class="col w50 in d3" style="gap:12px">
+      <h3 class="a" style="margin:0;font:700 30px 'Chakra Petch',sans-serif">Lost · Paragon six Cs</h3>
+      <div class="grid3" style="gap:10px">
+        <div class="card am"><h3>Circle</h3><p style="font-size:18px">over a prominent landmark</p></div>
+        <div class="card am"><h3>Climb</h3><p style="font-size:18px">not into clouds; mind the MEF</p></div>
+        <div class="card am"><h3>Chart</h3><p style="font-size:18px">find prominent landmarks</p></div>
+        <div class="card am"><h3>Cross-ref</h3><p style="font-size:18px">triangulate with navaids</p></div>
+        <div class="card am"><h3>Confess</h3><p style="font-size:18px">FSS or ATC; else 121.5</p></div>
+        <div class="card am"><h3>Conserve</h3><p style="font-size:18px">fuel state, lean</p></div>
+      </div>
+      <p class="figcap" style="margin:0">Maintain aircraft control first (Paragon step 1). PHAK: if threatening, 121.5 MHz and squawk 7700.</p>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C pp. 16-34, 16-35 · Paragon Standards Manual P100i V1.6, Diversion to an Alternate, printed p. 188; Lost Procedures, printed p. 189</p>
+  <aside class="notes"><p>PHAK diversion (pp. 16-34, 16-35): before any cross-country, check the charts for airports or suitable landing areas along or near the route, and for navaids usable in a diversion. In flight, use shortcuts and rule-of-thumb computations; measure the course with a straightedge and the compass rose around a VOR, or follow a radial or airway that parallels the course. If time permits, start the diversion over a prominent ground feature; in an emergency, divert promptly. Once on course, note the time, use the winds aloft nearest the diversion point to calculate heading and groundspeed, then a new arrival time and fuel consumption. Give priority to flying the aircraft. When choosing a diversion altitude, consider cloud heights, winds, terrain and radio reception.</p><p>PHAK lost procedures (p. 16-34): climb, being mindful of traffic and weather; altitude increases radio and navigation reception range and radar coverage. Plot an azimuth from two or more navaids; use GPS if installed. Communicate with any available facility; radar vectors or direction finding may be offered. If the situation becomes threatening, transmit on 121.5 MHz and set the transponder to 7700.</p><p>Paragon diversion (printed p. 188): A Alternate, B Best guess heading, C Clock, D Distance (plot and measure), E Estimate (ETA and fuel); notify ATC and/or FSS to amend the flight plan; close it after landing. Paragon lost (printed p. 189): maintain control; Circle, Climb (do not climb into clouds; consider the sectional MEF and high terrain), Chart, Cross-reference, Confess (FSS or ATC; if unable, 121.50), Conserve (fuel state, lean the mixture).</p></aside>
+</section>
+
+<!-- 11f EFB -->
+<section class="s" data-title="Using an EFB" data-tr="fade">
+  <div class="kick in"><span class="el mg">AI.II.I.K14</span><span class="el pt">RMH · PHAK · AWH 3.2.2</span></div>
+  <h2 class="t sm in d1">An EFB is a tool: the pilot still owns the plan and the navigation</h2>
+  <div class="quote inL d2" style="font-size:23px">A portable or integrated device that allows the pilot to carry all necessary aeronautical and performance data, weight and balance, and aircraft checklists in digital form…<cite>Risk Management Handbook FAA-H-8083-2A, Glossary, p. G-1 (quoted, shortened)</cite></div>
+  <div class="grid3 in d3" style="margin-top:18px;gap:16px">
+    <div class="card cy lg"><h3>Data is old</h3><p>Data-link weather is at least <b class="w">7 to 8 min</b> older than its time stamp; NEXRAD only for broad strategic avoidance.</p></div>
+    <div class="card mg lg"><h3>Database current</h3><p>Expired? Verify waypoints against a current chart or Chart Supplement.</p></div>
+    <div class="card gn lg"><h3>Program on the ground</h3><p>Enter waypoints before flight; minimize head-down time; keep looking out.</p></div>
+    <div class="card am lg"><h3>Too much on screen</h3><p>Layered products overload the pilot: show only what this flight needs.</p></div>
+    <div class="card rd lg"><h3>Responsibility</h3><p>The pilot remains responsible for proper use; it may be <b class="w">evaluated</b> on the practical test.</p></div>
+    <div class="card lg"><h3>Computer plan</h3><p>Acceptable for the test (ACS note): explain every number it produced.</p></div>
+  </div>
+  <p class="src">RMH FAA-H-8083-2A p. G-1, p. 7-2 · PHAK FAA-H-8083-25C p. 13-24, p. 16-33 · AWH FAA-H-8083-28B 3.2.2 p. 3-2 · FAA-S-ACS-25 AI.II.I Note</p>
+  <aside class="notes"><p>RMH glossary: an EFB is a portable or integrated device that allows the pilot to carry all necessary aeronautical and performance data, weight and balance, and aircraft checklists in digital form and may allow remote manipulation of the avionics through wireless radio connections. RMH p. 7-2: automation can create more work and confusion; if it is not working as expected, reduce the level of automation, fly manually and take time to resolve the condition.</p><p>PHAK p. 13-24 (data link weather, pilot responsibility): product latency (assume data-link weather is at least 7 to 8 minutes older than the time stamp; use data-link radar images only for broad strategic avoidance), update cycles, the legend, data integrity, “pilots remain responsible for the proper use of an electronic flight bag (EFB) or installed avionics” and may be evaluated on their use, and information overload. AWH 3.2.2: all weather information has latency; NEXRAD data has a latency of 5 to 15 minutes or more with weather apps and data uplink. PHAK p. 16-33 (GPS tips): check database currency; if expired, verify waypoints against a current official source such as the Chart Supplement or sectional; enter user waypoints before flight, not on the fly; minimize head-down time.</p><p>The ACS note accepts a computer-generated flight plan: the applicant must still prepare, present and explain it. Have the student redo one leg by hand and compare with the app.</p></aside>
+</section>
+
+<section class="s" data-title="Performance and weight and balance" data-tr="fade">
+  <div class="kick in"><span class="el mg">AI.II.I.R2 · S1</span><span class="el am">91.103(b)</span><span class="el pt">LINKED LESSONS</span></div>
+  <h2 class="t sm in d1">Will it carry the load, and will it fit the runway?</h2>
+  <div class="row" style="gap:40px;flex:none">
+    <div class="col w50 in d2">
+      <ul class="pts lg"><li>Know runway lengths and <b>takeoff and landing distances</b> (91.103(b)(1)).</li><li>Max takeoff and landing <b>2,550 lb</b>; ramp <b>2,558 lb</b>.</li><li>Paragon: <b>+50%</b> wet runway; +50% landing with no or partial flaps; both together compound to <b>×2.25</b> (1.5 × 1.5, calculated).</li></ul>
+    </div>
+    <div class="col w50 in d3">
+      <a class='card cy' href='/lessons/performance-limitations/' style='display:block;text-decoration:none'><h3 style="color:#fff">Performance and Limitations lesson</h3><p style="font-size:20px">Takeoff, climb, cruise, landing performance and weight and balance from the POH charts.</p></a>
+      <a class='card mg' href='/lessons/airworthiness-requirements/' style='display:block;margin-top:16px;text-decoration:none'><h3 style="color:#fff">Airworthiness Requirements lesson</h3><p style="font-size:20px">Documents, inspections and inoperative equipment before you go.</p></a>
+      <a class='card gn' href='/lessons/weather/' style='display:block;margin-top:16px;text-decoration:none'><h3 style="color:#fff">Weather Information lesson</h3><p style="font-size:20px">Weather sources and products for the go/no-go.</p></a>
+    </div>
+  </div>
+  <div class="inZ d3" style="max-width:1700px;margin-top:26px"><svg class="ce" viewBox="0 0 1700 214" role="img" aria-label="Run the weight and balance from POH Section 6, take the takeoff and landing distances from the POH, add the Paragon factors (50 percent for a wet runway, 50 percent for a no or partial flap landing, 2.25 times when both apply), and compare with the runway length"><g class="nd" transform="translate(179,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Weight and balance</text><text class="sub" y="20">POH Section 6</text></g><path class="ar" d="M362 92H442"/><g class="nd path" transform="translate(626,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Takeoff and landing</text><text class="sub" y="20">POH distances</text></g><path class="ar" d="M809 92H889"/><g class="nd weight" transform="translate(1074,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Paragon factors</text><text class="sub" y="20">×1.5 · ×1.5 · both ×2.25</text></g><path class="ar" d="M1256 92H1336"/><g class="nd thrust" transform="translate(1521,92)"><rect x="-179" y="-62.0" width="358" height="124" rx="14"/><text y="-14">Compare</text><text class="sub" y="20">with the runway length</text></g><text class="note" x="850" y="196" text-anchor="middle">14 CFR 91.103(b)(1) · Paragon printed pp. 97, 105</text></svg></div>
+  <p class="src">14 CFR 91.103(b) (eCFR) · Paragon Standards Manual P100i V1.6, aircraft data printed p. 10, Preflight Planning p. 97, Preflight Inspection p. 98, Traffic Pattern Operations note p. 105 (×2.25 calculated) · POH VB-2960 Section 6</p>
+  <aside class="notes"><p>For every flight, know the runway lengths and the takeoff and landing distance from the approved flight manual data (91.103(b)(1)).; Pilot 100i maximum ramp weight 2,558 lb; maximum takeoff and landing weight 2,550 lb (Paragon aircraft data, printed p. 10).; The weight and balance is in POH Section 6, one of the SPARROWED documents aboard (Paragon printed p. 98).; Paragon: add 50% to takeoff and landing performance for a wet runway; add 50% to landing performance for no-flap or partial-flap landings, and an additional 50% for wet runway conditions (printed pp. 97, 105). The factors compound: a no-flap or partial-flap landing on a wet runway is 1.5 × 1.5 = 2.25 times the POH landing distance (calculated).</p><p>Keep the cross-country lesson on planning and use the linked lessons for the computations. On the oral, the evaluator may hand you a passenger and bag scenario on the planned route: run the weight and balance and the takeoff distance for the departure airport before you answer go or no-go.</p></aside>
+</section>
+
+<section class="s" data-title="VFR flight plans and intercepts" data-tr="sweep">
+  <div class="kick in"><span class="el mg">AI.II.I.K6 · K8 · K13 · S3</span><span class="el pt">91.153 · AIM 5-1 · 5-6</span></div>
+  <h2 class="t sm in d1">A flight plan only protects you if you open it and close it</h2>
+  <div class="grid3 in d2" style="margin-top:6px">
+    <div class="card cy lg"><h3>What goes in it</h3><p>Who, what, route, altitude, TAS, destination, time, fuel, persons (91.153(a)).</p></div>
+    <div class="card mg lg"><h3>Open and close</h3><p><b class="w">You</b> activate it; close it, or search starts <b class="w">½ hour</b> after ETA.</p></div>
+    <div class="card rd lg"><h3>Intercepted</h3><p>Follow; <b class="w">121.5</b>; squawk <b class="w">7700</b>; rock your wings.</p></div>
+  </div>
+  <div class="ann cy in d3" style="margin-top:22px">Paragon: open the flight plan with Flight Service after departure (printed p. 185); on a diversion, amend it, and close it after landing (p. 188)</div>
+  <div class="inZ d3" style="max-width:1700px;margin-top:20px"><svg class="ce n5" viewBox="0 0 1700 168" role="img" aria-label="File the flight plan, activate it with Flight Service, amend it on a diversion, close it with Flight Service or through ATC, or search and rescue starts half an hour after your ETA"><g class="nd" transform="translate(134,92)"><rect x="-134" y="-62.0" width="268" height="124" rx="14"/><text y="-14">File</text><text class="sub" y="20">Form 7233-4</text></g><path class="ar" d="M272 92H352"/><g class="nd path" transform="translate(492,92)"><rect x="-134" y="-62.0" width="268" height="124" rx="14"/><text y="-14">Activate</text><text class="sub" y="20">with Flight Service</text></g><path class="ar" d="M630 92H710"/><g class="nd" transform="translate(850,92)"><rect x="-134" y="-62.0" width="268" height="124" rx="14"/><text y="-14">Fly, amend</text><text class="sub" y="20">on a diversion</text></g><path class="ar" d="M988 92H1068"/><g class="nd thrust" transform="translate(1208,92)"><rect x="-134" y="-62.0" width="268" height="124" rx="14"/><text y="-14">Close</text><text class="sub" y="20">FSS or ATC relay</text></g><path class="ar" d="M1346 92H1426"/><g class="nd rd" transform="translate(1566,92)"><rect x="-134" y="-62.0" width="268" height="124" rx="14"/><text y="-14">Not closed</text><text class="sub" y="20">search ½ h after ETA</text></g></svg></div>
+  <p class="src">14 CFR 91.153 (eCFR) · AIM 5-1-5, 5-1-13, 5-1-14, 5-6-13, 5-6-14 · PHAK FAA-H-8083-25C p. 16-21 · Paragon Standards Manual P100i V1.6, printed pp. 185, 188</p>
+  <aside class="notes"><p>What goes in it: Aircraft identification · type · PIC name and address · departure point and time · route, cruising altitude, true airspeed · first point of intended landing and elapsed time · fuel on board in hours · persons aboard · anything else needed (91.153(a)).</p><p>Open and close: Not normally required, but strongly recommended; you activate it with Flight Service. FAA Form 7233-4. VFR flight plan proposals are normally retained for two hours after the proposed departure time (AIM 5-1-5(d)). The PHAK (p. 16-21) still says one hour and shows the old domestic form; teach the AIM and Form 7233-4. Close it with Flight Service or have ATC relay; search and rescue starts if it is not closed within ½ hour after your ETA (AIM 5-1-5, 5-1-14; 91.153(b)).</p><p>If you are intercepted: Follow the interceptor's instructions; call on 121.5 (or 243.0) with your identity, position and nature of flight; squawk 7700 unless ATC says otherwise. Rocking wings means “follow me”; rock your wings and follow (AIM 5-6-13, 5-6-14).</p><p>Students often think the flight plan opens itself at the proposed time. It does not: the pilot activates it (AIM 5-1-5), and if you activate with an assumed departure time and do not update it, search and rescue timing is based on that assumed time. 91.153(b): after the flight under the plan is cancelled or completed, notify an FAA Flight Service Station or ATC facility.</p></aside>
+</section>
+
+<!-- 14 RISK -->
+<section class="s" data-title="Risk management" data-tr="iris">
+  <div class="kick in"><span class="el am">AI.II.I.R1 TO R6</span><span class="el pt">PHAK PAVE · AIM 4-1-15</span></div>
+  <h2 class="t sm in d1">Run PAVE on the plan, then add the limits of ATC and of the fuel</h2>
+  <table class="tb in d2">
+    <tr><th style="width:250px">ACS element</th><th>Identify and manage it on this plan</th><th style="width:330px">FAA source</th></tr>
+    <tr><td>R1 Pilot</td><td>IMSAFE; experience, recency and currency for this route and weather; personal minimums</td><td>PHAK p. 2-8</td></tr>
+    <tr><td>R2 Aircraft</td><td>Right aircraft and equipment; runways with margin; planned load; needed altitudes; fuel capacity with reserves</td><td>PHAK p. 2-8 · 91.103(b)</td></tr>
+    <tr><td>R3 Environment</td><td>Ceiling, visibility, forecast changes, icing; terrain (MEF); airports (NOTAM closures, lights); airspace and TFRs; night</td><td>PHAK pp. 2-8, 2-9</td></tr>
+    <tr><td>R4 External pressures</td><td>Someone waiting, passengers, wanting to impress, get-there-itis; “VFR flight not recommended” is advisory, the decision is the pilot's</td><td>PHAK p. 2-9 · AWH 3.3.1.1</td></tr>
+    <tr class="hl"><td>R5 Limits of ATC</td><td>Traffic advisories depend on radar limits, traffic volume, controller workload and frequency congestion; they do not relieve you of see and avoid; coverage is line of sight</td><td>AIM 4-1-15, 4-1-20</td></tr>
+    <tr><td>R6 Fuel planning</td><td>91.151 is the minimum; plan from the POH and Paragon numbers; recheck at every groundspeed check; land before the fuel time or a low gauge</td><td>91.151(a) · PHAK p. 16-12</td></tr>
+  </table>
+  <p class="src">FAA-S-ACS-25 AI.II.I.R1 to R6 · PHAK FAA-H-8083-25C pp. 2-8, 2-9, 16-12 · AIM 4-1-15, 4-1-20 · AWH FAA-H-8083-28B 3.3.1.1 · 14 CFR 91.103(b), 91.151(a)</p>
+  <aside class="notes"><p>PHAK PAVE (pp. 2-8, 2-9): P, pilot in command, “Am I ready for this trip?” in terms of experience, recency, currency, physical and emotional condition, with IMSAFE (p. 2-8: Illness, Medication, Stress, Alcohol, Fatigue, Emotion). A, aircraft: right aircraft, familiar and current, equipped (instruments, lights, nav and comm), runways with adequate margin, planned load, altitudes, fuel capacity with reserves. V, environment: weather (ceiling and visibility, forecast may differ, winds, thunderstorms, icing), terrain (MEF), airport (lights, NOTAMs for closed runways or airports, route chosen for engine failure), airspace (TFRs), night. E, external pressures: someone waiting, passengers, demonstrating qualifications, impressing someone, get-home-itis, goal completion.</p><p>R5, AIM 4-1-15: traffic information service is not intended to relieve the pilot of continual vigilance to see and avoid; limitations of the radar, volume of traffic, controller workload and frequency congestion could prevent the controller from providing it; VFR radar advisory service does not include vectors away from traffic unless requested. AIM 4-1-20: surveillance coverage is line of sight.</p><p>Teaching the risk analysis (S1): have the student build a plan to a real airport and present it with PAVE, then change one thing at a time (a TFR, a stronger headwind, a closed-runway NOTAM, a third passenger) and have them re-decide and recalculate the fuel (S4).</p></aside>
+</section>
+
+</div></div>
+<div id="bar"><div id="barf"></div></div>
+<div id="nav">
+  <button class="nv" id="bPrev" aria-label="Previous">‹</button>
+  <button class="nv" id="bReplay" aria-label="Replay animation">↻</button>
+  <button class="nv" id="bNotes" aria-label="Speaker notes">N</button>
+  <button class="nv" id="bOv" aria-label="All slides">▦</button>
+  <button class="nv" id="bNext" aria-label="Next">›</button>
+</div>
+<div id="notesp"></div>
+<div id="ov"><h2>All slides</h2><div id="ovg"></div><button class="nv" id="ovClose" aria-label="Close">×</button></div>
+<div id="help">← → move · N notes · O overview · R replay · F fullscreen</div>
+<script src="../../maneuvers/_deck/deck.js"></script>
+<script src="extra.js"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+window.IMGS={};window.NOTES={};

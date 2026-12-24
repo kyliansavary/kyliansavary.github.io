@@ -1,0 +1,616 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missed Approach · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Missed Approach","codes":["IR.VI.C","CFII.VIII.C"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"IR.VI.C":["K1","R1","R2","R3","R4","R5","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"],
+"CFII.VIII.C":["1a","1b","1c","1d","1e","1f","1g","1h","2a","2b","2c","2d","2e","2f","2g","3","4","5"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Instrument approach procedures</span>Instrument · CFII</div>
+  <h1 class="b" style="margin-top:26px">Missed<br>Approach</h1>
+  <div class="sub b" style="max-width:760px">No runway at the DA or MAP · power, attitude, configuration · fly the published miss · ask for the next clearance</div>
+  <div class="codes b"><span><b>IR.VI.C</b> Instrument ACS-8C</span><span><b>CFII VIII.C</b> CFII PTS 8081-9E</span></div>
+  <div style="position:absolute;right:110px;top:140px;width:830px;height:720px">
+    <svg class="dw" viewBox="0 0 1000 860">
+      <line x1="20" y1="760" x2="990" y2="760" stroke="#2a4a33" stroke-width="3"/>
+      <rect x="700" y="752" width="170" height="10" fill="#4a5568"/>
+      <path class="ghost" d="M520 560L735 752"/>
+      <path id="hero" class="path draw" data-dur="3.4" d="M30 300H230L520 560Q578 612 640 540L960 200"/>
+      <path class="draw" data-d="2.2" data-dur="1.6" d="M640 540L960 200" stroke="#3fe08f" stroke-width="6" fill="none"/>
+      <g class="b" data-d=".4"><path d="M218 288l24 24M242 288l-24 24" stroke="#f7f4ec" stroke-width="4"/><text class="lbl" x="190" y="270">FAF</text></g>
+      <g class="b" data-d="1.4"><circle class="pt" cx="520" cy="560" r="10"/><text class="lbl" x="250" y="600" style="fill:#ffb21f">DA / MAP</text><text class="lbl" x="250" y="630" style="fill:#ffb21f">no runway in sight</text></g>
+      <text class="lbl-lg b" x="560" y="440" data-d="2.2" style="fill:#3fe08f">GO MISSED</text>
+      <text class="lbl b" x="760" y="520" data-d="2.6" style="fill:#3fe08f">climb ≥ 200 ft/NM</text>
+      <text class="lbl b" x="760" y="550" data-d="2.6" style="fill:#3fe08f">or as published</text>
+      <g class="b" data-d="3"><rect x="760" y="70" width="210" height="80" rx="40" fill="none" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="10 8"/><text class="lbl" x="700" y="40" style="fill:#2ad8f0">hold · next clearance</text></g>
+      <text class="lbl b" x="730" y="800" data-d=".8">RUNWAY</text>
+      <use href="#ac-side" class="fly acft" data-path="#hero" data-dur="8" data-scale="1.5" data-loop data-side data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers the missed approach for two tests: the Instrument Rating practical test (IR.VI.C, FAA-S-ACS-8C) and the flight instructor instrument practical test (CFII Area VIII, Task C, FAA-S-8081-9E).</p><p>Flown in the Piper Pilot 100i (G3X Touch, GNX 375, GFC 500 autopilot) using the Paragon Standards Manual P100i V1.6 Missed Approach Procedures, Tasks A and B. Airplane numbers come from the PA-28-181 POH VB-2960.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from the decision to the examiner's standards</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · When</text><text class="lbl" x="20" y="560">conditions · visual references</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="390" y="90">2 · Knowledge</text><text class="lbl" x="390" y="60">MAP · chart · 200 ft/NM · GPS · autopilot</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="800" y="490">3 · P100i procedure</text><text class="lbl" x="800" y="520">Paragon steps · sight picture · report</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1190" y="70">4 · Standards</text><text class="lbl" x="1190" y="40">tolerances · risks · skills</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1470" y="380">5 · Common errors</text><text class="lbl" x="1470" y="410">error → FAA fix</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS IR.VI.C</span>Objective</div>
+  <h2 class="b">The missed approach is the last segment of every instrument approach</h2>
+  <div class="row">
+    <div class="col w40">
+      <div class="call faa b"><span class="lbl">ACS-8C · objective</span>“…satisfactory knowledge, risk management, and skills associated with performing a missed approach procedure <b>solely by reference to instruments</b>.”</div>
+      <div class="call faa b"><span class="lbl">IFH glossary</span><b>Missed approach:</b> a maneuver conducted by a pilot when an instrument approach cannot be completed to a landing.</div>
+      <ul class="b">
+        <li class="b">It begins at the <b>MAP</b> and ends where an initial or en route segment begins.</li>
+        <li class="b">A clearance for an approach <b>includes</b> the published missed approach, unless ATC says otherwise.</li>
+      </ul>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/ipph-4-28.webp" alt="FAA illustration of the approach segments in plan, profile and three-dimensional view: initial, intermediate, final, then the missed approach segment climbing away from the runway to re-enter the en route phase"></div>
+      <figcaption><b>Figure 4-28.</b> Approach segments and obstacle clearance. Instrument Procedures Handbook, FAA-H-8083-16B, p. 4-50</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C IR.VI.C p. 17 · IFH FAA-H-8083-15B p. G-12 · IPPH FAA-H-8083-16B pp. 4-40, 4-50 · AIM 5-4-21h p. 5-4-59</div>
+  <aside class="notes"><p>Point at the right end of the figure: the missed approach is a full segment with its own obstacle protection, not an improvisation. The CFII PTS objective (Area VIII, Task C) asks the instructor applicant to describe it, demonstrate and simultaneously explain it, and analyze and correct simulated common errors.</p></aside>
+</section>
+
+<!-- 4 WHEN -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AIM 5-5-5 · IFH 10-21</span>Conditions requiring a missed approach · CFII 1b</div>
+  <h2 class="b sm">At the DA or MAP, three conditions must all be met, or you go missed</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <rect class="b" x="170" y="10" width="400" height="60" rx="10" fill="#11203a" stroke="#ffb21f" stroke-width="3"/>
+        <text class="lbl-lg b" x="370" y="50" text-anchor="middle" style="fill:#ffb21f">AT THE DA / DH OR MAP</text>
+        <g class="b" data-d=".5"><rect x="10" y="110" width="660" height="90" rx="10" fill="#0b1424" stroke="#2ad8f0" stroke-width="2"/>
+          <text class="lbl" x="28" y="148">1 · Continuously in a position for a</text><text class="lbl" x="28" y="180">normal descent with normal maneuvers?</text></g>
+        <g class="b" data-d="1"><rect x="10" y="240" width="660" height="90" rx="10" fill="#0b1424" stroke="#2ad8f0" stroke-width="2"/>
+          <text class="lbl" x="28" y="278">2 · Flight visibility not less than</text><text class="lbl" x="28" y="310">the visibility prescribed?</text></g>
+        <g class="b" data-d="1.5"><rect x="10" y="370" width="660" height="90" rx="10" fill="#0b1424" stroke="#2ad8f0" stroke-width="2"/>
+          <text class="lbl" x="28" y="408">3 · Required visual reference for</text><text class="lbl" x="28" y="440">the runway visible, identifiable?</text></g>
+        <path class="draw" data-d="2" d="M670 155H780V500M670 285H780M670 415H780" stroke="#ff4d5e" stroke-width="4" fill="none"/>
+        <text class="lbl b" x="690" y="140" data-d="2.1" style="fill:#ff4d5e">NO</text><text class="lbl b" x="690" y="270" data-d="2.1" style="fill:#ff4d5e">NO</text><text class="lbl b" x="690" y="400" data-d="2.1" style="fill:#ff4d5e">NO</text>
+        <g class="b" data-d="2.6"><rect x="640" y="500" width="250" height="80" rx="12" fill="rgba(255,77,94,.15)" stroke="#ff4d5e" stroke-width="3"/><text class="lbl-lg" x="765" y="552" text-anchor="middle" style="fill:#ff4d5e">GO MISSED</text></g>
+        <path class="draw" data-d="2.4" d="M330 460V500" stroke="#3fe08f" stroke-width="4" fill="none" marker-end="url(#arw-gr)"/>
+        <text class="lbl b" x="180" y="540" data-d="2.6" style="fill:#3fe08f">ALL YES: continue below</text><text class="lbl b" x="180" y="570" data-d="2.6" style="fill:#3fe08f">DA / MDA to land</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 5-5-5 a1 · the pilot executes a missed approach when</span>(a) at the MAP or DH, visual reference to the runway environment is insufficient to complete the landing; (b) a safe approach or landing is not possible; (c) instructed to do so by ATC.</div>
+      <div class="call faa b"><span class="lbl">IFH 10-21 · and also</span>Whenever the requirements for operating below DA/DH or MDA are not met when below MDA, or at the MAP and any time after until touchdown; whenever an identifiable part of the airport is not visible during a circling maneuver at or above MDA.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 10-21 (14 CFR part 91 requirements) · AIM 5-5-5 p. 5-5-3 · Paragon P100i V1.6 pp. 244, 249 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The three gates come straight from the IFH summary of the part 91 rule. Paragon repeats them in the precision (step 10) and non-precision (step 6) procedures: in a position for a normal descent, flight visibility not less than prescribed, runway environment in sight.</p><p>IFH 10-22: only the pilot can determine if flight visibility meets the landing requirement. If it is less than prescribed, execute a missed approach regardless of the reported visibility.</p></aside>
+</section>
+
+<!-- 5 VISUAL REFERENCES -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">IFH 10-21 · Paragon</span>Required visual references · K1 · CFII 1b</div>
+  <h2 class="b sm">At least one of these must be distinctly visible and identifiable</h2>
+  <div class="row">
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="cy">Approach light system</h3><p>Not below <b>100 ft above TDZE</b> on the lights alone, unless the <b>red terminating bars</b> or <b>red side row bars</b> are also visible and identifiable.</p></div>
+        <div class="card b"><h3>Threshold</h3><p>Threshold, threshold markings, threshold lights.</p></div>
+        <div class="card b"><h3>Runway end identifier lights</h3><p>REIL.</p></div>
+        <div class="card b"><h3>Visual approach slope indicator</h3><p>VASI / VGSI.</p></div>
+        <div class="card b"><h3>Touchdown zone</h3><p>Touchdown zone, its markings, its lights.</p></div>
+        <div class="card b"><h3>Runway</h3><p>Runway, runway markings, runway lights.</p></div>
+      </div>
+    </div>
+    <div class="col w40">
+      <div class="call pf b"><span class="lbl">Paragon · callouts at or prior to DA / MAP</span><b>“Approach lights”</b>: may descend to 100 ft above TDZE · <b>“Go visual”</b>: runway in sight, transition to a visual landing · <b>“Go missed approach”</b>: no approach lights or visual cues in sight.</div>
+      <div class="call warn b"><span class="lbl">After descending below DA / MDA · IPPH 4-40</span>A missed approach must be executed if the required visibility is lost or the runway environment is no longer visible (except normal banking while circling), or for a rejected landing: men, equipment or animals on the runway, or an unstabilized approach.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 10-21 · Paragon P100i V1.6 pp. 244 (steps 10–12), 249 (steps 6–8) · IPPH FAA-H-8083-16B p. 4-40</div>
+  <aside class="notes"><p>In simulated instrument conditions, Paragon has the instructor make the “Approach lights”, “Go visual” or “Go missed approach” callouts. On the checkride the evaluator does the same.</p></aside>
+</section>
+
+<!-- 6 SECTION KNOWLEDGE -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>IR.VI.C.K1 · CFII 1a · 1e · 1f · 5</div>
+  <h2 class="b" style="font-size:100px">The procedure behind<br>the dashed line</h2>
+  <div class="el b" style="max-width:1300px;margin-top:40px"><span class="c ck">K1</span><span class="x"><b>Elements related to missed approach procedures and limitations associated with standard instrument approaches, including while using a flight management system (FMS) or autopilot, if equipped.</b><span class="why">Next nine slides: MAP, chart, obstacle protection, climb gradients, early miss, circling, alternate miss, GPS, autopilot</span></span></div>
+</section>
+
+<!-- 7 WHERE IS THE MAP -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1</span>Missed approach point</div>
+  <h2 class="b sm">Precision or APV: the MAP is the DA. Non-precision: a fix, a NAVAID, a waypoint or a time</h2>
+  <div class="row">
+    <div class="draw-box w60">
+      <svg class="dw" viewBox="0 0 1000 640">
+        <text class="lbl-lg b" x="20" y="34" style="fill:#2ad8f0">PRECISION / APV (ILS, LPV, LNAV/VNAV)</text>
+        <line x1="20" y1="290" x2="980" y2="290" stroke="#2a4a33" stroke-width="3"/><rect x="760" y="284" width="150" height="8" fill="#4a5568"/>
+        <path class="ghost" d="M560 210L775 290"/>
+        <path class="path draw" data-dur="1.6" d="M40 70H120L560 210"/>
+        <path class="draw" data-d="1.6" d="M560 210Q600 226 640 196L960 70" stroke="#3fe08f" stroke-width="5" fill="none"/>
+        <g class="b" data-d="1.5"><circle class="pt" cx="560" cy="210" r="9"/><text class="lbl" x="390" y="258" style="fill:#ffb21f">MAP = DA on the glidepath</text></g>
+        <text class="lbl b" x="540" y="110" data-d="2" style="fill:#3fe08f">missed approach</text>
+        <text class="lbl-lg b" x="20" y="364" data-d=".6" style="fill:#2ad8f0">NON-PRECISION (LNAV, LOC, VOR)</text>
+        <line x1="20" y1="620" x2="980" y2="620" stroke="#2a4a33" stroke-width="3"/><rect x="760" y="614" width="150" height="8" fill="#4a5568"/>
+        <path id="npa" class="path draw" data-d=".6" data-dur="2" d="M40 400H120L300 520H640"/>
+        <path class="draw" data-d="2.6" d="M640 520L960 400" stroke="#3fe08f" stroke-width="5" fill="none"/>
+        <path d="M108 388l24 24M132 388l-24 24" stroke="#f7f4ec" stroke-width="4"/><text class="lbl" x="98" y="440">FAF</text>
+        <text class="lbl b" x="330" y="560" data-d="1.8" style="fill:#ff4fd8">level at MDA</text>
+        <g class="b" data-d="2.4"><circle class="pt" cx="640" cy="520" r="9"/><text class="lbl" x="560" y="490" style="fill:#ffb21f">MAP</text></g>
+        <use href="#ac-side" class="fly acft" data-path="#npa" data-d="2.6" data-dur="5" data-scale="1.2" data-loop data-side/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card b"><h3 class="am">Non-precision MAP is defined by</h3><p>Timing from the FAF (table on the chart, by groundspeed), passage of an on-airport NAVAID, a course/DME fix or cross radial, or an RNAV (GPS) waypoint (MAWP).</p></div>
+      <div class="call faa b"><span class="lbl">IPPH 4-41 · charting</span>On all approach charts the MAP is depicted where the <b>solid course line ends</b> and the <b>dotted missed approach line begins</b> (for the lowest published minima).</div>
+      <div class="call faa b"><span class="lbl">IFH 1-30 · DA</span>Obstacle clearance allows a <b>momentary descent below DA</b> while transitioning to the missed approach. Then follow the final course to at least the threshold waypoint or MAP before any turn.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IPPH FAA-H-8083-16B pp. 4-41, 4-50 · IFH FAA-H-8083-15B pp. 1-21, 1-30 · AIM 5-4-20f5 p. 5-4-58 · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>When timing is used, IPPH 4-41: determine the approximate groundspeed from the approach speed, true airspeed and current winds, and start the clock at the FAF. In the P100i, Paragon flies the final approach at 90 KIAS (precision step 1, non-precision step 1).</p><p>AIM 5-4-20: non-vertically guided and circling procedures share the same MAP.</p></aside>
+</section>
+
+<!-- 8 THE CHART -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">CFII 1a · 2a</span>Pertinent information on the selected instrument approach chart</div>
+  <h2 class="b sm">Read the miss in three places: briefing strip, profile icons, plan view</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/ipph-4-24.webp" alt="FAA example chart, ILS or LOC RWY 17C at Dallas-Fort Worth, with the missed approach text highlighted in the briefing strip, the missed approach fix and the alternate missed approach fix boxes, and the missed approach icons in the profile view"></div>
+      <figcaption><b>Figure 4-24.</b> Missed approach procedures for DFW. IPPH p. 4-45 (not for navigation)</figcaption></figure>
+    <div class="col">
+      <div class="el b"><span class="c ck">TEXT</span><span class="x"><b>Briefing strip:</b> the full missed approach instructions.<span class="why">DFW: “Climb to 5000 via TTT VOR/DME R-176 to JASPA Int/TTT 35 DME and hold.”</span></span></div>
+      <div class="el b"><span class="c ck">ICONS</span><span class="x"><b>Profile view:</b> pilot briefing icons for the initial vertical and lateral missed approach guidance.</span></div>
+      <div class="el b"><span class="c ck">PLAN</span><span class="x"><b>Plan view:</b> missed approach track as a thin, hash-marked line with an arrow; missed approach holding pattern as a thin dashed line.<span class="why">An alternate missed approach holding pattern may be depicted too.</span></span></div>
+      <div class="el b"><span class="c ck">LIMITS</span><span class="x"><b>Notes:</b> climb gradients, altitude restrictions, equipment required.<span class="why">Climb straight ahead, or a turning climb, or straight to an altitude then a turn (IFH 1-21).</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IPPH FAA-H-8083-16B pp. 4-41, 4-45 (Figure 4-24) · IFH FAA-H-8083-15B pp. 1-18, 1-21, 1-23, 10-21 · AIM 5-4-21e p. 5-4-59</div>
+  <aside class="notes"><p>IFH 10-21: since the execution of a missed approach occurs when flight deck workload is at a maximum, the procedure should be studied and mastered before beginning the approach.</p><p>IFH 1-23: when the missed approach specifies holding at a facility or fix, the pilot proceeds according to the missed approach track and pattern depicted on the plan view. The textual description also specifies the NAVAIDs or radials that identify the holding fix.</p><p>Have the student brief this chart aloud: altitude first, then the lateral path, then the holding fix and entry.</p></aside>
+</section>
+
+<!-- 9 OBSTACLE PROTECTION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · R1</span>Obstacle protection</div>
+  <h2 class="b sm">Protection assumes you start at the DA or MAP, at or above minimums, and climb 200 ft/NM</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 580">
+        <line x1="20" y1="540" x2="880" y2="540" stroke="#2a4a33" stroke-width="3"/>
+        <path d="M560 540l50-190 50 190z" fill="#1d3a2a" stroke="#2a4a33"/><path d="M700 540l50-280 50 280z" fill="#3a2a1d" stroke="#5a3a24"/>
+        <text class="lbl" x="560" y="568">obstacle</text><text class="lbl" x="700" y="568">tall obstacle</text>
+        <path class="ghost" d="M20 380H140"/><text class="lbl" x="20" y="365">MDA / DA</text>
+        <circle class="pt" cx="140" cy="380" r="10"/><text class="lbl" x="90" y="425" style="fill:#ffb21f">MAP</text>
+        <path class="draw" data-d=".4" d="M140 380L880 190" stroke="#3fe08f" stroke-width="5" fill="none"/>
+        <text class="lbl b" x="560" y="318" data-d=".8" style="fill:#3fe08f">standard: ≥ 200 ft/NM</text>
+        <path id="stp" class="draw" data-d="1.4" d="M140 380L880 60" stroke="#ffb21f" stroke-width="5" fill="none"/>
+        <text class="lbl b" x="130" y="190" data-d="1.8" style="fill:#ffb21f">steeper gradient published</text><text class="lbl b" x="130" y="220" data-d="1.8" style="fill:#ffb21f">when obstacles require it</text>
+        <path class="draw" data-d="2.4" d="M40 470L560 380" stroke="#ff4d5e" stroke-width="4" stroke-dasharray="12 9" fill="none" data-keepdash/>
+        <text class="lbl b" x="30" y="505" data-d="2.6" style="fill:#ff4d5e">started below minimums or</text><text class="lbl b" x="30" y="531" data-d="2.6" style="fill:#ff4d5e">off the procedure: not assured</text>
+        <use href="#ac-side" class="fly acft" data-path="#stp" data-d="2" data-dur="4" data-scale="1.2" data-loop data-side/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 5-4-21b</span>Obstacle protection is predicated on the missed approach being initiated at the DA/DH or at the MAP and <b>not lower than MDA</b>. A climb gradient of <b>at least 200 ft/NM</b> is required unless a higher gradient is published.</div>
+      <table class="t b">
+        <tr><th>Climb rate needed (ft/min)</th><th>GS 76 kt</th><th>GS 90 kt</th></tr>
+        <tr><td class="k">200 ft/NM (standard)</td><td class="n">≈ 253</td><td class="n">300</td></tr>
+        <tr><td class="k">334 ft/NM (Figure 4-25)</td><td class="n">≈ 423</td><td class="n">≈ 501</td></tr>
+      </table>
+      <div class="call warn b"><span class="lbl">AIM 5-4-21b</span>A higher groundspeed (tailwind) increases the climb rate required. TPP page D1 has the conversion table.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 5-4-21b, h pp. 5-4-58, 5-4-59 · IPPH FAA-H-8083-16B pp. 4-40, 4-41 · climb rates calculated: ft/min = ft/NM × groundspeed ÷ 60 · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>Math: 200 × 76 ÷ 60 = 253 ft/min; 200 × 90 ÷ 60 = 300 ft/min; 334 × 76 ÷ 60 = 423 ft/min; 334 × 90 ÷ 60 = 501 ft/min. 76 kt is the Paragon/POH VY; 90 kt is the Paragon approach speed. These are groundspeeds: in a tailwind the requirement rises.</p><p>AIM 5-4-21b: reasonable buffers are provided for normal maneuvers, but no consideration is given to an abnormally early turn.</p></aside>
+</section>
+
+<!-- 10 STEEPER GRADIENT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">S6 · CFII 1f</span>Notification of ATC if unable to comply with a clearance, instruction, restriction, or climb gradient</div>
+  <h2 class="b sm">Plan the gradient before the approach: if unable, use other minimums and tell ATC</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/ipph-4-25.webp" alt="FAA example: Burbank ILS or LOC Z RWY 8 chart with a note that missed approach obstructions require a minimum climb gradient of 334 feet per nautical mile, and if unable, to use the LOC Y RWY 8 procedure, which has higher minimums"></div>
+      <figcaption><b>Figure 4-25.</b> Missed approach point depiction and steeper than standard climb gradient. IPPH p. 4-46</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">The note gives the <b>gradient</b> and where it ends (an altitude or a fix). An alternative is normally charted that uses the standard 200 ft/NM.</li>
+        <li class="b">Some charts publish <b>two lines of minimums</b>: the lower one requires the steeper gradient, the higher one does not.</li>
+        <li class="b">AIM: pilots must <b>preplan</b> that the airplane can meet the gradient required in the event of a missed approach.</li>
+      </ul>
+      <div class="call poh b"><span class="lbl">P100i · POH 4-22 caution</span>“The autopilot coupled go-around may produce climb performance less than that shown in Figure 5-15.” Check Figure 5-15 for today's weight and temperature.</div>
+      <div class="el b"><span class="c cs">S6</span><span class="x"><b>Advise ATC or the evaluator if unable to comply with a clearance, restriction, or climb gradient.</b></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IPPH FAA-H-8083-16B p. 4-41, Figure 4-25 p. 4-46 · AIM 5-4-21b p. 5-4-58 · POH VB-2960 §4.5n p. 4-22, Figure 5-15 p. 5-18 · ACS IR.VI.C.S6</div>
+  <aside class="notes"><p>Teach this as an approach-briefing item: read the note, convert the gradient to feet per minute for the expected groundspeed, and compare with the POH climb chart. If the airplane can't make it, brief the higher minimums before the approach, not at the MAP.</p></aside>
+</section>
+
+<!-- 11 EARLY MISSED -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">R4 · K1</span>Missing before the MAP</div>
+  <h2 class="b sm">Going missed early? Fly the approach track to the MAP before you turn</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <path d="M240 140l40-70 40 70z" fill="#3a2a1d" stroke="#5a3a24"/><path d="M300 150l30-55 30 55z" fill="#3a2a1d" stroke="#5a3a24"/>
+        <text class="lbl" x="130" y="120">terrain</text>
+        <rect x="690" y="310" width="170" height="20" fill="#4a5568"/><text class="lbl" x="720" y="360">RUNWAY</text>
+        <path class="ghost" d="M20 320H690"/>
+        <path d="M68 308l24 24M92 308l-24 24" stroke="#f7f4ec" stroke-width="4"/><text class="lbl" x="58" y="290">FAF</text>
+        <path id="em" class="path draw" data-dur="3" d="M20 320H600Q700 320 740 230T800 60"/>
+        <path class="draw" data-d="1.4" data-dur="1.6" d="M600 320Q700 320 740 230T800 60" stroke="#3fe08f" stroke-width="6" fill="none"/>
+        <g class="b" data-d=".8"><circle cx="230" cy="320" r="11" fill="#2ad8f0"/><text class="lbl" x="130" y="380" style="fill:#2ad8f0">decide to miss early:</text><text class="lbl" x="130" y="408" style="fill:#2ad8f0">climb, keep the course</text></g>
+        <g class="b" data-d="1.2"><circle class="pt" cx="600" cy="320" r="10"/><text class="lbl" x="520" y="290" style="fill:#ffb21f">MAP</text></g>
+        <text class="lbl b" x="800" y="210" data-d="2" style="fill:#3fe08f">turn as</text><text class="lbl b" x="800" y="238" data-d="2" style="fill:#3fe08f">published</text>
+        <path class="draw" data-d="2.2" d="M230 320Q240 220 300 120" stroke="#ff4d5e" stroke-width="4" stroke-dasharray="12 9" fill="none" data-keepdash/>
+        <g class="b" data-d="2.6"><path d="M330 205l26 26M356 205l-26 26" stroke="#ff4d5e" stroke-width="5"/><text class="lbl" x="370" y="226" style="fill:#ff4d5e">early turn: no protection</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#em" data-dur="6" data-scale="1.3" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 5-5-5 a4</span>Missing before the MAP: fly the lateral path of the procedure to the MAP. Climb to the missed approach altitude, <b>except</b> when a maximum altitude is specified between the FAF and the MAP: comply with it, which may require continued descent.</div>
+      <div class="call faa b"><span class="lbl">IFH 10-21 · AIM 5-4-21b</span>Unless otherwise cleared by ATC, fly the IAP to the MAP <b>at or above the MDA or DA/DH</b> before beginning a turn.</div>
+      <div class="card b"><h3 class="am">R4 · reasons to miss before the MAP</h3><p>Unstabilized approach, ATC instruction, loss of the nav signal or GPS on the approach (POH 3-44, 3-46: consider or execute the missed approach), RNAV approach mode not active at the FAWP (IFH 9-30).</p></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 5-5-5 a4 p. 5-5-3, 5-4-21b p. 5-4-58 · IFH FAA-H-8083-15B pp. 9-30, 10-21 · IPPH p. 4-41 · POH VB-2960 pp. 3-44, 3-46 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>IPPH 4-41 gives the real-world case: the Orlando Executive ILS or LOC RWY 7 has an altitude restriction at the BUVAY 3 DME fix to keep aircraft out of the airspace above. A pilot missing before BUVAY may be required to continue descent to 1,200 ft before proceeding to the MAP and starting the climb.</p></aside>
+</section>
+
+<!-- 12 CIRCLING / BELOW MINIMUMS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">R4 · K1</span>Circling, balked landing, below minimums</div>
+  <h2 class="b sm">Lose the runway while circling: climbing turn toward the landing runway</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/aim-5-4-30.webp" alt="FAA diagram: two circling maneuvers around a triangular runway layout; in each, the decision to miss is made at a point in the circle and the airplane makes a climbing turn toward the landing runway to join the missed approach course"></div>
+      <figcaption><b>FIG 5-4-30.</b> Circling and missed approach obstruction clearance areas. AIM p. 5-4-60</figcaption></figure>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 5-4-21c</span>Make an <b>initial climbing turn toward the landing runway</b> and continue the turn until established on the missed approach course. This keeps the airplane within the circling and missed approach obstruction clearance areas.</div>
+      <div class="call warn b"><span class="lbl">AIM 5-4-21h · IPPH 4-41</span>Missed approach started away from the MAP, below MDA or DA(H), or while circling: obstacle clearance is <b>not necessarily provided</b> by the published miss, and separation from other traffic is not assured.</div>
+      <div class="call faa b"><span class="lbl">Balked landing · AIM 5-4-21</span>Contact ATC as soon as possible. If unable, re-intercept a published segment of the miss; or consider staying visual and reattempting a landing, or a circle-climb over the airport.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 5-4-21c, h pp. 5-4-58 to 5-4-61, FIG 5-4-30 p. 5-4-60 · IPPH FAA-H-8083-16B pp. 4-40, 4-41 · IFH FAA-H-8083-15B p. 10-21</div>
+  <aside class="notes"><p>AIM 5-4-21 (p. 5-4-61): before initiating an approach, the pilot should assess the actions to take for a balked landing beyond the MAP or below the MDA or DA(H), considering weather, aircraft performance, obstacles, the obstacle departure procedure and other traffic.</p><p>Approach category (IPPH 4-8) is set by VREF or 1.3 VSO at maximum certified landing weight, not by the speed you fly. But if you operate faster than the upper limit of your category (Category A: less than 91 kt), you must use the higher category minimums, whose circling and missed approach protection is designed for those speeds. Paragon's 90 KIAS approach speed stays below the Category A limit.</p></aside>
+</section>
+
+<!-- 13 ALTERNATE MISSED / VECTORS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">S5 · CFII 1e</span>Compliance with the published or alternate missed approach procedure</div>
+  <h2 class="b sm">ATC can replace the published miss: an alternate procedure or radar vectors</h2>
+  <div class="grid g2" style="flex:1">
+    <div class="card b"><h3 class="cy">Alternate missed approach</h3><p>Preplanned for when the primary missed approach NAVAID is unavailable. Not published as text on the chart, but its holding pattern is depicted. Implemented by NOTAM it becomes a mandatory part of the procedure; ATC may also issue it, for example when the primary NAVAID fails during the approach.</p></div>
+    <div class="card b"><h3 class="cy">Equipment you don't have</h3><p>After beginning the approach, you may reject an alternate miss that needs equipment not necessary for the published approach. If it is issued <b>before</b> the approach: accept it all, request a different approach, or coordinate another action (e.g., an alternate airport).</p></div>
+    <div class="card b"><h3 class="gr">Radar vectors</h3><p>Where radar service is provided, conform to radar vectors when ATC provides them in lieu of the published missed approach. ATC may vector a missed approach when operationally advantageous.</p></div>
+    <div class="card b"><h3 class="am">Stay on the miss until safe</h3><p>Climb to a safe altitude before proceeding off the published missed approach, especially without radar. Additional climb may be needed in the hold before heading back to the IAF or to an alternate.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 5-4-21d, e, g p. 5-4-59 · AIM 5-5-5 b1–b3 p. 5-5-4 · ACS IR.VI.C.S5 · CFII PTS VIII.C 1e</div>
+  <aside class="notes"><p>Link to the DFW chart two slides back: the “ALTERNATE MISSED APCH FIX” box is the depicted alternate holding pattern the AIM describes.</p><p>AIM 5-5-5 a5: when applicable, apply cold temperature correction to missed approach segments and advise ATC.</p></aside>
+</section>
+
+<!-- 14 GPS / GNX 375 -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · S8 · CFII 5</span>GPS navigator and MFD</div>
+  <h2 class="b sm">Activate the miss on the GNX 375 after the MAP, then verify the sequence</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <path class="ghost" d="M560 380H890"/><text class="lbl" x="610" y="420" style="fill:#8592a8">not activated:</text><text class="lbl" x="610" y="446" style="fill:#8592a8">extended final</text>
+        <path id="gp" class="path draw" data-dur="2.2" d="M30 380H560"/>
+        <path id="gm" class="draw" data-d="2.2" data-dur="1.8" d="M560 380Q700 380 760 250T790 110" stroke="#3fe08f" stroke-width="6" fill="none"/>
+        <g class="b" data-d=".3"><path d="M150 368l24 24M174 368l-24 24" stroke="#f7f4ec" stroke-width="4"/><text class="lbl" x="120" y="350">FAWP</text></g>
+        <g class="b" data-d="1.8"><rect x="548" y="368" width="24" height="24" fill="none" stroke="#ffb21f" stroke-width="4"/><text class="lbl" x="510" y="350" style="fill:#ffb21f">MAWP</text></g>
+        <g class="b" data-d="3.6"><rect x="700" y="40" width="190" height="70" rx="35" fill="none" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="10 8"/><text class="lbl" x="640" y="30" style="fill:#2ad8f0">missed approach hold</text></g>
+        <g class="b" data-d="1"><rect x="30" y="430" width="540" height="110" rx="10" fill="#0b1424" stroke="#ff4d5e" stroke-width="2"/>
+          <text class="lbl" x="58" y="466" style="fill:#ff4d5e">Activated BEFORE the MAWP:</text><text class="lbl" x="58" y="496">CDI → terminal ±1 NM, still flies</text><text class="lbl" x="58" y="524">TO the MAWP. No turn before it.</text></g>
+        <g class="b" data-d="2.6"><text class="lbl" x="200" y="160" style="fill:#3fe08f">Paragon: activate missed</text><text class="lbl" x="200" y="188" style="fill:#3fe08f">after passing the MAP; CDI</text><text class="lbl" x="200" y="216" style="fill:#3fe08f">to GPS if needed</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#gp" data-dur="3" data-scale="1.2"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 1-1-17 · 1-1-18 · IFH 9-30</span>A GPS missed approach <b>requires pilot action</b> to sequence the receiver past the MAWP. A <b>WAAS</b> receiver (the GNX 375 has SBAS, POH 7-25) sequences past the MAWP automatically if the miss is designed for RNAV. Paragon: select <b>activate missed approach</b> after passing the MAP either way.</div>
+      <div class="call faa b"><span class="lbl">IFH 9-31</span>Missed approach routings whose first track is via a <b>course</b> (rather than direct to the next waypoint) require additional pilot action to set the course.</div>
+      <div class="call poh b"><span class="lbl">P100i · POH 7-14, 7-25, 2-15</span>Approaches are loaded in the GNX 375 and viewed on the G3X MFD map. Moving map displays must not be the primary or sole means of navigation or course guidance: use them to <b>monitor position and track</b> (ACS S8).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 1-1-17 (f) p. 1-1-30, 1-1-18 d7 p. 1-1-39 · IFH FAA-H-8083-15B pp. 9-30, 9-31 · Paragon P100i V1.6 Task A step 4 p. 253 · POH VB-2960 pp. 2-15, 7-14, 7-25 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The IFH lists “programming and flying direct missed approaches” and “routed missed approaches” as GPS tasks to practice in VMC until thoroughly proficient (IFH 9-32).</p><p>AIM 1-1-18 d7: the WAAS receiver, unlike a GPS receiver, will automatically sequence past the MAWP if the missed approach procedure has been designed for RNAV; selecting the miss before the MAWP still navigates to the MAWP first. Paragon standardizes the action: activate missed approach after passing the MAP, CDI to GPS if needed.</p><p>ACS S8 and CFII item 5: use the MFD and other graphical navigation displays to monitor position and track to help navigate the missed approach. On the P100i that is the G3X Touch MFD map (split screen) and the GNX 375 map.</p></aside>
+</section>
+
+<!-- 15 AUTOPILOT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · R5</span>GFC 500 autopilot and flight director</div>
+  <h2 class="b sm">TO/GA gives pitch and wings-level guidance: you still add power and clean up</h2>
+  <div class="row">
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="7.5">0</span><small>° up</small></div><div class="k">GA mode FD command</div><div class="s2">Wings level, “GA” in both modes</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="200">0</span><small>ft AGL</small></div><div class="k">Min. engagement · approach</div><div class="s2">800 ft AGL all other operations</div></div>
+      </div>
+      <div class="call poh b"><span class="lbl">POH 4-22 · autopilot coupled go-around</span>Mixture FULL RICH · Throttle: select <b>TO/GA</b> and FULL OPEN · Flaps RETRACT INCREMENTALLY · after stabilized in climb, reselect flight director modes as required.</div>
+      <div class="call warn b"><span class="lbl">POH 4-22 caution</span>Large deviations between current airspeed and the IAS target airspeed could produce <b>high pitch attitudes</b> while capturing the airspeed target.</div>
+    </div>
+    <div class="col w45">
+      <div class="call pf b"><span class="lbl">Paragon · using the autopilot</span>Set the <b>missed approach altitude in the altitude bug</b> after starting the final segment (precision: once on glidepath, APR active). On a go-around, press <b>TOGA</b>; once at a safe altitude and airspeed, <b>unsuspend</b> (activate the missed approach on the GNX 375) and resume AFCS lateral and vertical modes.</div>
+      <div class="call faa b"><span class="lbl">IPPH 4-37</span>Accurate flight director guidance is not available during a missed approach if the MDA is left in the altitude window.</div>
+      <div class="call poh b"><span class="lbl">POH 3-42 · mode loss on an approach</span>Disconnect (if coupled) and continue manually, or execute the missed approach.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.27 p. 2-18, §4.5n p. 4-22, p. 7-22 (Go-Around Mode), p. 3-42 · Paragon P100i V1.6 pp. 244, 248, 253 · IPPH FAA-H-8083-16B pp. 4-36, 4-37</div>
+  <aside class="notes"><p>POH 7-22: during a coupled go-around the autopilot remains engaged and the pilot must add power and reduce drag according to the Autopilot Go-Around checklist. The TO/GA button only changes the flight director modes.</p><p>R5, management of automated navigation and autoflight systems: brief which modes you expect after TO/GA, verify the annunciations, and be ready to hand-fly. POH 7-24: ESP arms above 500 ft AGL when the autopilot is not engaged.</p></aside>
+</section>
+
+<!-- 16 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Missed Approach Procedures · Tasks A and B</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 17 BRIEF AND SETUP -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon approach brief</span>Before the FAF · R3 · S4</div>
+  <h2 class="b sm">The miss is flown in the brief: chart, altitude bug, configuration</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Brief the missed approach</b> as part of the approach brief (“A Large Black Cat”: ATIS · Load · Brief incl. NOTAMs · Checklist).<span class="co">PARAGON APPROACH BRIEF STEP 5 · CFII 1a</span></div>
+      <div class="step"><b>Approach and landing checklist:</b> mixture <b>FULL RICH</b>, alternate air <b>closed</b> unless induction icing is indicated.<span class="co">POH 4.5m · ALT AIR REDUCES POWER, CRITICAL IN A GO-AROUND</span></div>
+      <div class="step"><b>Final approach configuration:</b> 90 KIAS, flaps 10°, mixture rich (ILS ≈ 1,800 RPM; LNAV 1,600–1,700 RPM).<span class="co">PARAGON PRECISION / NON-PRECISION TASK B · R3</span></div>
+      <div class="step"><b>Set the missed approach altitude</b> in the altitude bug after starting the final segment.<span class="co">PARAGON MISSED APPROACH NOTE · R5</span></div>
+    </div>
+    <div class="col w40">
+      <div class="call faa b"><span class="lbl">IPPH 4-42</span>“It is a very good idea to brief the published missed approach even if the tower is most likely to give you alternate instructions in the event of a missed approach.”</div>
+      <div class="call tip b"><span class="lbl">Example brief</span>“Missed: climb straight ahead to 2,000, then climbing right turn to 3,000 direct Monroe VOR and hold.” (IPPH example)</div>
+      <div class="call faa b"><span class="lbl">IPPH 4-37 · R3</span>Significant speed and configuration changes during an approach degrade situational awareness and complicate the decision at the DA, DH or MAP.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Approach Brief p. 199, pp. 243, 248, 253 notes · POH VB-2960 §4.5m p. 4-21 · IPPH FAA-H-8083-16B pp. 4-37, 4-42</div>
+  <aside class="notes"><p>R3 (aircraft configuration during an approach and missed approach): the P100i arrives at the MAP at 90 KIAS with 10° of flaps. The only configuration change in the miss is the flaps, after positive rate. That simple, repeatable configuration is a risk mitigation.</p></aside>
+</section>
+
+<!-- 18 CALLOUTS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon step 12 / 8</span>Approach callouts</div>
+  <h2 class="b sm">The callouts count you down to the decision so it is never a surprise</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1600 600">
+      <line x1="20" y1="560" x2="1580" y2="560" stroke="#2a4a33" stroke-width="3"/><rect x="1300" y="553" width="240" height="10" fill="#4a5568"/>
+      <path class="ghost" d="M1200 470L1330 560"/>
+      <path id="co" class="path draw" data-dur="3.6" d="M60 70L1200 470"/>
+      <path class="draw" data-d="3.6" d="M1200 470Q1250 490 1300 440L1560 200" stroke="#3fe08f" stroke-width="6" fill="none"/>
+      <g class="b" data-d=".2"><circle class="pt" cx="60" cy="70" r="9"/><text class="lbl" x="80" y="60">“Course alive” · “Glideslope alive”</text></g>
+      <g class="b" data-d=".8"><circle class="pt" cx="285" cy="149" r="9"/><text class="lbl" x="110" y="215">“1,000 above DA”</text></g>
+      <g class="b" data-d="1.6"><circle class="pt" cx="770" cy="319" r="9"/><text class="lbl" x="640" y="270">“500 above DA”</text><text class="lbl" x="640" y="240" style="fill:#2ad8f0">+ final configuration check</text></g>
+      <g class="b" data-d="2.4"><circle class="pt" cx="1003" cy="401" r="9"/><text class="lbl" x="900" y="452">“200 above”</text></g>
+      <g class="b" data-d="2.9"><circle class="pt" cx="1100" cy="435" r="9"/><text class="lbl" x="1112" y="410">“100 above”</text></g>
+      <g class="b" data-d="3.4"><circle cx="1200" cy="470" r="12" fill="#ff4d5e"/><text class="lbl" x="1060" y="530" style="fill:#ff4d5e">“DA”: execute a missed approach unless…</text></g>
+      <text class="lbl-lg b" x="1340" y="300" data-d="3.9" style="fill:#3fe08f">“GO MISSED</text><text class="lbl-lg b" x="1340" y="336" data-d="3.9" style="fill:#3fe08f">APPROACH”</text>
+      <use href="#ac-side" class="fly acft" data-path="#co" data-dur="5" data-scale="1.3" data-loop data-side/>
+    </svg>
+  </div>
+  <div class="call pf b" style="margin-top:10px"><span class="lbl">Paragon · at or prior to DA / MAP</span>“Approach lights” · “Go visual” · “Go missed approach”. Non-precision: the same calls referenced to the <b>MDA</b>, then “MDA”. In simulated instrument conditions the instructor makes these calls.</div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Precision step 12 p. 244 · Non-precision step 8 p. 249 · drawing by Savary Lesson Plans (heights not to scale)</div>
+  <aside class="notes"><p>Paragon tip: combine the final configuration check with the “500 above” call. Saying “DA, execute a missed approach unless…” primes the go-around: the default answer at minimums is the miss, and landing is the exception that needs the required references.</p></aside>
+</section>
+
+<!-- 19 STEPS 1-3 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Task A 1–3</span>Initiation · S1 · S2 · S3 · CFII 1c</div>
+  <h2 class="b sm">Call it, full power, VY attitude, then flaps up on a positive rate</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step">Landing not possible: call out <b>“Go missed approach.”</b><span class="co">PARAGON STEP 1 · ACS S1 PROMPTLY INITIATE</span></div>
+      <div class="step">Smoothly and positively apply <b>full power</b> and establish the <b>VY climb attitude, ≈ 10°–12° nose high</b>.<span class="co">PARAGON STEP 2 · ACS S2 POWER + PITCH</span></div>
+      <div class="step">Positive rate of climb: call <b>“Positive rate”</b> and <b>retract flaps</b>.<span class="co">PARAGON STEP 3 · ACS S3 CONFIGURE · CLIMB</span></div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 600">
+        <line x1="20" y1="560" x2="880" y2="560" stroke="#2a4a33" stroke-width="3"/>
+        <path id="ga" class="path draw" data-dur="1.4" d="M30 220L300 400Q350 432 410 380L880 90"/>
+        <path class="draw" data-d="1.4" data-dur="1.6" d="M300 400Q350 432 410 380L880 90" stroke="#3fe08f" stroke-width="6" fill="none"/>
+        <g class="b" data-d="1.2"><circle cx="300" cy="400" r="12" fill="#ff4d5e"/><text class="lbl" x="150" y="470" style="fill:#ff4d5e">1 · “Go missed approach”</text></g>
+        <g class="b" data-d="1.8"><circle class="pt" cx="400" cy="388" r="9"/><text class="lbl" x="430" y="430">2 · full power · ≈ 10°–12° up</text></g>
+        <g class="b" data-d="2.4"><circle class="pt" cx="560" cy="290" r="9"/><text class="lbl" x="600" y="330">3 · “Positive rate”</text><text class="lbl" x="640" y="360">flaps up</text></g>
+        <use href="#ac-side" class="fly acft" data-path="#ga" data-dur="4.5" data-scale="1.4" data-loop data-side/>
+      </svg>
+    </div>
+  </div>
+  <div class="call faa b" style="margin-top:6px"><span class="lbl">CFII 1c · initiation of the missed approach, including the prompt application of power, establishment of a climb attitude, and reduction of drag · AFH 9-11 cardinal principles</span><b>Power</b> (first, smoothly, without hesitation) · <b>Attitude</b> (resist pitching up with insufficient airspeed) · <b>Configuration</b> (flaps after the descent has stopped, in small increments).</div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Missed Approach Task A steps 1–3 p. 253 · AFH FAA-H-8083-3C pp. 9-10, 9-11 · ACS IR.VI.C.S1–S3 · FAA-S-8081-9E VIII.C 1c p. 42 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The CFII PTS item 1c wording matches: prompt application of power, establishment of a climb attitude, and reduction of drag. Paragon's completion standard 1 says the same, “in accordance with the aircraft manufacturer's recommendations”.</p><p>Flaps: Paragon says retract flaps after positive rate; the POH Go-Around checklist says retract incrementally. Teach Paragon's order, using the POH technique of bringing them up in steps.</p></aside>
+</section>
+
+<!-- 20 SIGHT PICTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Attitude instrument flying · S2</span>Importance of positive aircraft control · CFII 1h</div>
+  <h2 class="b sm">Fly the attitude indicator: from approach pitch to the VY attitude, wings level</h2>
+  <div class="row c">
+    <div class="col w45" style="align-items:center">
+      <div class="ai b" data-seq="0,0;0,0;11,0;11,0;11,0;11,15;11,0" data-caps="ILS ≈ 0° PITCH · 90 KIAS|AT DA · “GO MISSED”|FULL POWER · ≈ 10°–12° UP|POSITIVE RATE · FLAPS UP|VY 76 KIAS|TURN AS PUBLISHED|ROLL OUT ON COURSE" data-loop data-hold="1.5"></div>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 9-11 · attitude</span>Adding power raises the nose and causes <b>left yaw</b>. Expect considerable <b>forward elevator pressure</b> to hold a safe climb attitude, and <b>right rudder</b> for torque and P-factor. Then rough trim.</div>
+      <ul class="b">
+        <li class="b">Attitude indicator is the <b>control</b> instrument; crosscheck airspeed for VY, VSI and altimeter for the <b>positive rate</b>.</li>
+        <li class="b">Airplane control first: AFH warns to use caution when reaching for the flap handle during this high-workload phase.</li>
+        <li class="b">Paragon NPA final is ≈ 2° nose down, so the pitch change is a little larger there.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 9-11 · Paragon P100i V1.6 pp. 243, 248, 253 · animated attitude indicator by Savary Lesson Plans (pitch and bank shown are illustrative; learn the real picture in the airplane)</div>
+  <aside class="notes"><p>CFII 1h, importance of positive aircraft control: the go-around is a large, fast change of power and pitch with the trim set for the approach. Have the student say the sequence out loud while flying it: “Power, attitude, positive rate, flaps, VY, navigate, communicate.”</p></aside>
+</section>
+
+<!-- 21 STEPS 4-6 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Task A 4–6</span>Climb out and navigate · S3 · S4 · S5 · S7</div>
+  <h2 class="b sm">VY 76 KIAS on the published miss, cruise climb 87 KIAS from 1,000 ft AGL</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 3">
+      <div class="step">On climbout at <b class="cy">VY 76 KIAS</b>, execute the <b>published missed approach</b> or as directed by ATC. GNX 375: select <b>activate missed approach</b> after passing the MAP, then CDI to GPS if needed.<span class="co">PARAGON STEP 4 · ACS S5</span></div>
+      <div class="step">At <b class="cy">1,000 ft AGL</b>, establish <b>cruise climb at 87 KIAS</b>.<span class="co">PARAGON STEP 5 · ACS S3 ±10 KT</span></div>
+      <div class="step"><b>Advise ATC of your intentions</b>: another approach or proceed to the alternate.<span class="co">PARAGON STEP 6 · ACS S10</span></div>
+    </div>
+    <div class="col w40">
+      <div class="card b"><h3 style="color:#5b8cff">POH 4.5n · Go-Around checklist · S4 · CFII 1g</h3><p class="mono" style="font-size:23px">MIXTURE ........ FULL RICH<br>THROTTLE ....... FULL OPEN<br>Control wheel .. BACK PRESSURE TO<br>&nbsp;&nbsp;OBTAIN POSITIVE CLIMB ATTITUDE<br>FLAPS .......... RETRACT INCREMENTALLY</p></div>
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="76">0</span><small>KIAS</small></div><div class="k">VY · best rate</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="87">0</span><small>KIAS</small></div><div class="k">En route climb</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Missed Approach Task A steps 4–6 p. 253 · POH VB-2960 §4.5j p. 4-18 (76 / 87 KIAS), §4.5n p. 4-22 · ACS IR.VI.C.S3–S5, S7, S10</div>
+  <aside class="notes"><p>POH 4-18: for climbing en route, 87 KIAS gives better forward speed and visibility over the nose. In the miss, Paragon holds VY until 1,000 ft AGL, then transitions to 87 KIAS.</p><p>S7: hold the recommended airspeed ±10 kt, heading/course/bearing ±10°, and altitudes ±100 ft through the whole procedure, including the level-off at the missed approach altitude and the holding entry.</p></aside>
+</section>
+
+<!-- 22 TASK B CIRCLING -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Task B</span>Missed approach from a circling approach</div>
+  <h2 class="b sm">From the circle: turn toward the runway, overfly it, then join the miss</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 660">
+        <rect x="330" y="318" width="250" height="26" fill="#4a5568" transform="rotate(-20 455 331)"/>
+        <text class="lbl" x="470" y="250">LANDING RUNWAY</text>
+        <path class="ghost" d="M450 650V20"/><text class="lbl" x="470" y="40" style="fill:#2ad8f0">missed approach course</text>
+        <path id="ci" class="path draw" data-dur="2" d="M260 650V260Q260 160 380 160H600Q720 160 720 290V450"/>
+        <path id="cm" class="draw" data-d="2" data-dur="1.6" d="M720 450C720 560 540 560 470 420S450 200 450 60" stroke="#3fe08f" stroke-width="6" fill="none"/>
+        <g class="b" data-d="2"><path d="M706 436l28 28M734 436l-28 28" stroke="#ff4d5e" stroke-width="6"/><text class="lbl" x="745" y="510" style="fill:#ff4d5e">lost visual</text><text class="lbl" x="745" y="538" style="fill:#ff4d5e">reference</text></g>
+        <text class="lbl b" x="500" y="610" data-d="2.4" style="fill:#3fe08f">turn toward runway</text>
+        <text class="lbl b" x="40" y="600" data-d=".6" style="fill:#ff4fd8">circling</text>
+        <use href="#ac-top" class="fly acft" data-path="#cm" data-d="2.2" data-dur="3" data-scale="1.2" data-loop/>
+      </svg>
+    </div>
+    <div class="proc col">
+      <div class="step">Call out <b>“Go missed approach.”</b> Full power, <b>VY attitude ≈ 10°–12°</b>.<span class="co">PARAGON B 1–2</span></div>
+      <div class="step"><b>“Positive rate”</b>, retract flaps.<span class="co">PARAGON B 3</span></div>
+      <div class="step"><b>Turn toward the landing runway</b> to establish a track to overfly the airport.<span class="co">PARAGON B 4 · AIM 5-4-21c</span></div>
+      <div class="step">Decide and fly a <b>heading to re-establish</b> on the missed approach procedure.<span class="co">PARAGON B 5</span></div>
+      <div class="step">At 1,000 ft AGL <b>cruise climb 87 KIAS</b>; <b>advise ATC</b> of your intentions.<span class="co">PARAGON B 6–7</span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Missed Approach Task B p. 254 · AIM 5-4-21c pp. 5-4-58, 5-4-59 · drawing by Savary Lesson Plans (one example; the turn depends on where the reference is lost)</div>
+  <aside class="notes"><p>The circling approach itself is task IR.VI.D (its R7 and S7 cover the miss after the MAP while circling). This slide covers the missed approach procedure Paragon teaches for that case.</p><p>The AIM figure two sections back shows two examples: the turn direction depends on the airplane's position in the circle when visual reference is lost.</p></aside>
+</section>
+
+<!-- 23 REPORT AND NEXT CLEARANCE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S1 · S10 · R2 · CFII 1d</span>Required report to ATC</div>
+  <h2 class="b sm">Report the miss, then ask for what comes next: hold, try again, or divert</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3 class="cy">The report</h3><p class="mono" style="font-size:25px;color:#eef2f8">“Marathon 564, missed approach, request clearance to Chicago.”</p><p style="margin-top:10px">IPPH example of a report made at all times without an ATC request. Include the <b>reason</b> for the miss unless ATC initiated it (AIM 5-5-5 a2).</p></div>
+      <div class="call faa b"><span class="lbl">Non-towered airport · AIM 5-4-21</span>Continuous contact with ATC may not be possible: execute the missed approach <b>without delay</b> and contact ATC when able.</div>
+      <div class="call tip b"><span class="lbl">Aviate · navigate · communicate</span>The report comes after the airplane is climbing on the missed approach path. Paragon puts it at step 6.</div>
+    </div>
+    <div class="col w45">
+      <div class="el b"><span class="c cr">HOLD</span><span class="x"><b>Hold for improved conditions</b> at the missed approach fix.<span class="why">Additional climb may be required in the hold (AIM 5-4-21g).</span></span></div>
+      <div class="el b"><span class="c cr">AGAIN</span><span class="x"><b>Another approach</b>: re-entry into the approach sequence as traffic permits.<span class="why">The missed approach fix is often an IAF (IPPH 4-41).</span></span></div>
+      <div class="el b"><span class="c cr">DIVERT</span><span class="x"><b>Proceed to the alternate airport</b> or another clearance limit.<span class="why">Climb to a safe altitude before leaving the published miss.</span></span></div>
+      <div class="call warn b"><span class="lbl">R2 · assess</span>Choose before the approach what a miss leads to, so the decision at minimums isn't made under the highest workload.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IPPH FAA-H-8083-16B pp. 2-45, 4-41 · AIM 5-5-5 a2, a6, b3 pp. 5-5-3, 5-5-4 · AIM 5-4-21f, g pp. 5-4-59, 5-4-61 · Paragon P100i V1.6 step 6 p. 253 · IFH p. 10-21</div>
+  <aside class="notes"><p>AIM 5-5-5 a6: following a missed approach, the pilot requests clearance for specific action: another approach, hold for improved conditions, proceed to an alternate airport. The controller issues it in response to the pilot's stated intentions (b3).</p><p>IFH 10-21 order: establish climb attitude and climb power, configure, turn to the appropriate heading, advise ATC that a missed approach is being executed, request further clearances.</p></aside>
+</section>
+
+<!-- 24 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS · PTS</span>Every element · common errors</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 25 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S3 · S7</span>Completion standards</div>
+  <h2 class="b">Three numbers to hold from the MAP to the clearance limit</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>kt</small></div><div class="k">Recommended airspeed</div><div class="s2">P100i: VY 76, then 87 KIAS</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>°</small></div><div class="k">Heading, course or bearing</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="100">0</span><small>ft</small></div><div class="k">Altitude(s)</div><div class="s2">Missed approach and holding altitudes</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px">
+    <tr><th>Test</th><th>Task</th><th>What is evaluated</th></tr>
+    <tr><td class="k">Instrument Rating · ACS-8C</td><td class="mono">IR.VI.C</td><td>K1, R1–R5, S1–S10 solely by reference to instruments; the evaluator may end any approach with a landing or a miss</td></tr>
+    <tr><td class="k">CFII · FAA-S-8081-9E</td><td class="mono">VIII.C</td><td>Instructional knowledge (1a–1h, 5) and common errors (2a–2g); demonstrate and simultaneously explain; analyze and correct errors. Combined with Task A and B approaches</td></tr>
+    <tr><td class="k">Paragon P100i V1.6</td><td class="mono">Tasks A, B</td><td>Same ±10 kt / ±10° / ±100 ft completion standards</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C pp. 17, 34 · FAA-S-8081-9E pp. 40, 42 · Paragon P100i V1.6 completion standards p. 254</div>
+</section>
+
+<!-- 26 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R5 · identify, assess, mitigate</div>
+  <h2 class="b sm">Five risks, and how to manage each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Deviations from prescribed procedures or ATC instructions.</b><span class="why">Brief the miss before the FAF, start it at the MAP at or above minimums, no early turns, read back and fly ATC's alternate miss or vectors.</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Holding, diverting, or electing to fly the approach again.</b><span class="why">Decide in the brief what a miss leads to; ask for the specific clearance; climb to a safe altitude before leaving the published miss.</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Aircraft configuration during an approach and missed approach.</b><span class="why">Stable 90 KIAS, flaps 10°, mixture rich, alt air closed; one change in the miss: flaps up after positive rate.</span></span></div>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Factors that might lead to executing a missed approach procedure before the MAP or to a go-around below DA, DH, or MDA, as applicable.</b><span class="why">Unstable approach, ATC, nav or GPS loss, references lost or runway obstructed: fly the course to the MAP; below minimums, obstacle clearance is not assured.</span></span></div>
+  <div class="el b"><span class="c cr">R5</span><span class="x"><b>Management of automated navigation and autoflight systems.</b><span class="why">Missed altitude in the bug, TO/GA with power and flaps by hand, activate the miss on the GNX 375 after the MAP, verify modes.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C IR.VI.C R1–R5 p. 17 · AIM 5-4-21, 5-5-5 · IPPH pp. 4-37, 4-40, 4-41 · POH VB-2960 pp. 3-44, 3-46, 4-21, 4-22 · Paragon P100i V1.6 pp. 243, 248, 253</div>
+</section>
+
+<!-- 27 SKILLS 1-5 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S5</div>
+  <h2 class="b sm">Skills the examiner will watch</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Promptly initiate the missed approach procedure and report it to ATC.</b><span class="why">“Go missed approach” at the DA or MAP; report after the climb is established.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Apply the appropriate power setting for the flight condition and establish a pitch attitude necessary to obtain the desired performance.</b><span class="why">Full power, VY attitude ≈ 10°–12° nose high (Paragon).</span></span></div>
+  <div class="el b"><span class="c cs">S3</span><span class="x"><b>Configure the airplane in accordance with airplane manufacturer's instructions, establish a positive rate of climb, and accelerate to the appropriate airspeed, ±10 knots.</b><span class="why">Positive rate → flaps up (POH: incrementally); VY 76 KIAS.</span></span></div>
+  <div class="el b"><span class="c cs">S4</span><span class="x"><b>Follow the recommended checklist items appropriate to the missed approach/go-around procedure.</b><span class="why">POH 4.5n Go-Around (or Autopilot Coupled Go-Around).</span></span></div>
+  <div class="el b"><span class="c cs">S5</span><span class="x"><b>Comply with the published or alternate missed approach procedure.</b><span class="why">Or radar vectors issued by ATC in lieu of the published miss.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C IR.VI.C S1–S5 p. 17 · Paragon P100i V1.6 p. 253 · POH VB-2960 §4.5n p. 4-22 · AIM 5-4-21d</div>
+</section>
+
+<!-- 28 SKILLS 6-10 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S6–S10 · CFII 3</div>
+  <h2 class="b sm">… and the rest of the procedure, to the next clearance</h2>
+  <div class="el b"><span class="c cs">S6</span><span class="x"><b>Advise ATC or the evaluator if unable to comply with a clearance, restriction, or climb gradient.</b></span></div>
+  <div class="el b"><span class="c cs">S7</span><span class="x"><b>Maintain the recommended airspeed ±10 knots; heading, course, or bearing ±10°; and altitude(s) ±100 feet during the missed approach procedure.</b></span></div>
+  <div class="el b"><span class="c cs">S8</span><span class="x"><b>Use an MFD and other graphical navigation displays, if installed, to monitor position and track to help navigate the missed approach.</b><span class="why">G3X MFD map and GNX 375: monitor only, never the sole means of navigation.</span></span></div>
+  <div class="el b"><span class="c cs">S9</span><span class="x"><b>Use single-pilot resource management (SRM) or crew resource management (CRM), as appropriate.</b><span class="why">Brief, callouts, checklists, automation set up before the FAF.</span></span></div>
+  <div class="el b"><span class="c cs">S10</span><span class="x"><b>Request ATC clearance to attempt another approach, proceed to the alternate airport, holding fix, or other clearance limit, as appropriate, or as directed by the evaluator.</b></span></div>
+  <div class="call b" style="margin-top:16px"><span class="lbl">CFII VIII.C · items 3 and 4</span>The instructor applicant <b>demonstrates and simultaneously explains</b> a missed approach from an instructional standpoint, and <b>analyzes and corrects</b> simulated common errors (next slide).</div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C IR.VI.C S6–S10 p. 17 · FAA-S-8081-9E VIII.C p. 42 · POH VB-2960 p. 2-15</div>
+</section>
+
+<!-- 29 COMMON ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">CFII PTS VIII.C 2a–2g · CFII 4</span>Common errors</div>
+  <h2 class="b sm">Each common error has a fix written in the IFH, AIM or AFH</h2>
+  <div class="errs" style="grid-template-columns:1fr 1fr 1fr;gap:16px">
+    <div class="er b"><h4>a · Failure to have essential knowledge of the information on the instrument approach chart</h4><p><span class="lb fx">Fix</span>Study and master the missed approach procedure before beginning the approach (IFH 10-21). Preplan to meet the climb gradient (AIM 5-4-21b).</p></div>
+    <div class="er b"><h4>b · Failure to recognize conditions requiring a missed approach</h4><p><span class="lb fx">Fix</span>Execute it immediately when the requirements to operate below DA/DH or MDA are not met, when the airport is lost while circling, or when ATC directs (IFH 10-21).</p></div>
+    <div class="er b"><h4>c · Failure to promptly initiate a missed approach</h4><p><span class="lb cz">Cause</span>Go-around delay stems from landing expectancy and pride (AFH 9-11).</p><p><span class="lb fx">Fix</span>Apply full power smoothly, without hesitation (AFH 9-11); set a climb pitch attitude (IFH 10-21).</p></div>
+    <div class="er b"><h4>d · Failure to make the required report to ATC</h4><p><span class="lb fx">Fix</span>Advise ATC that a missed approach is being executed and request further clearances (IFH 10-21; AIM 5-4-21a, f).</p></div>
+    <div class="er b"><h4>e · Failure to comply with the missed approach procedure</h4><p><span class="lb fx">Fix</span>Fly the published or ATC alternate miss (AIM 5-4-21a). Early miss: fly to the MAP at or above the MDA or DA/DH before turning (IFH 10-21). Know the GPS activation (IFH 9-30).</p></div>
+    <div class="er b"><h4>f · Faulty basic instrument flying technique</h4><p><span class="lb fx">Fix</span>Smooth full power, no pitch-up without airspeed, forward elevator pressure, right rudder, rough trim (AFH 9-11); configure for climb (IFH 10-21).</p></div>
+    <div class="er b" style="grid-column:span 3"><h4>g · Descent below the MDA prior to initiating a missed approach</h4><p><span class="lb fx">Fix</span>Stay at or above the MDA unless the requirements to descend are met (IFH 10-21); a miss started below the MDA is not necessarily protected (AIM 5-4-21h).</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>Errors: FAA-S-8081-9E VIII.C 2a–2g p. 42 · Fixes: IFH FAA-H-8083-15B pp. 9-30, 10-21 · AIM 5-4-21a, b, f, h · AFH 8083-3C p. 9-11 (go-around)</div>
+  <aside class="notes"><p>The error list is the CFII PTS list (VIII.C 2a–2g). Each fix is the FAA text for it; the only cause shown is the one the AFH states: delay in initiating a go-around normally stems from landing expectancy (set) and pride, the mistaken belief that going around is an admission of failure (AFH 9-11).</p><p>IFH 9-30: a GPS missed approach requires pilot action to sequence past the MAWP; activating it before the MAWP changes CDI sensitivity to terminal and the receiver still navigates to the MAWP. AIM 1-1-18 adds that a WAAS receiver automatically sequences past the MAWP if the missed approach is designed for RNAV. Show the GNX 375 behavior in the airplane.</p><p>The AFH 9-12 go-around errors (failure to apply maximum allowable power in a timely manner, abrupt power application, improper pitch attitude, failure to configure, failure to compensate for torque/P-factor) are a related FAA list (go-arounds) for discussing item f.</p><p>CFII item 4: during the demonstration, have the applicant set up a simulated error (late initiation, early turn, descent below the MDA) and correct it.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

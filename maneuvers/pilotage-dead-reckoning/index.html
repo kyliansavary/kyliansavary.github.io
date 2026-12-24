@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pilotage and Dead Reckoning · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Pilotage and Dead Reckoning","codes":["PA.VI.A","CA.VI.A"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"PA.VI.A":["K1","K2","K3","K4a","K4b","K4c","K5a","K5b","K5c","K5d","K6","K7","R1","R2","R3","S1","S2","S3","S4","S5","S6","S7"],
+"CA.VI.A":["K1","K2","K3","K4a","K4b","K4c","K5a","K5b","K5c","K5d","K6","K7","R1","R2","R3","S1","S2","S3","S4","S5","S6","S7"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Navigation</span>Private · Commercial</div>
+  <h1 class="b" style="margin-top:26px">Pilotage &amp;<br>Dead<br>Reckoning</h1>
+  <div class="sub b">Plan it on the chart · fly the heading · check it against the ground</div>
+  <div class="codes b"><span><b>PA.VI.A</b> Private ACS-6C</span><span><b>CA.VI.A</b> Commercial ACS-7B</span></div>
+  <div style="position:absolute;right:100px;top:110px;width:700px;height:650px">
+    <svg class="dw" viewBox="0 0 1000 920">
+      <path class="road" d="M40 820C240 700 300 560 470 520S760 380 980 260"/>
+      <path d="M120 900C200 760 380 700 420 560S560 300 700 120" stroke="#2a6fb0" stroke-width="12" fill="none" opacity=".75"/>
+      <path class="ghost" d="M120 820L880 120"/>
+      <path id="hero" class="path draw" data-dur="3" d="M120 820L880 120"/>
+      <circle class="pt b" data-d=".6" cx="120" cy="820" r="12"/><text class="lbl-lg b" data-d=".6" x="40" y="880">DEPARTURE</text>
+      <g class="b" data-d="1.1"><circle cx="310" cy="645" r="22" fill="none" stroke="#ffb21f" stroke-width="5"/><text class="lbl" x="345" y="660" style="fill:#ffb21f">CHECKPOINT 1 · town + highway</text></g>
+      <g class="b" data-d="1.6"><circle cx="500" cy="470" r="22" fill="none" stroke="#ffb21f" stroke-width="5"/><text class="lbl" x="535" y="485" style="fill:#ffb21f">CHECKPOINT 2 · river bend</text></g>
+      <g class="b" data-d="2.1"><circle cx="690" cy="295" r="22" fill="none" stroke="#ffb21f" stroke-width="5"/><text class="lbl" x="725" y="310" style="fill:#ffb21f">CHECKPOINT 3</text></g>
+      <circle class="pt b" data-d="2.6" cx="880" cy="120" r="12"/><text class="lbl-lg b" data-d="2.6" x="720" y="80">DESTINATION</text>
+      <use href="#ac-top" class="fly acft" data-path="#hero" data-dur="8" data-d="1" data-scale="1.5" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers Pilotage and Dead Reckoning for the Private (PA.VI.A) and Commercial (CA.VI.A) tests. The elements are identical; only the skill tolerances are tighter for Commercial.</p><p>The flight is flown in the Piper Pilot 100i using the Paragon Standards Manual P100i V1.6 procedure. Airplane numbers come from the PA-28-181 POH (VB-2960).</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Four legs, from the chart to the checkride</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="520">1 · Why</text><text class="lbl" x="20" y="550">objective · two methods</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="400" y="90">2 · Knowledge</text><text class="lbl" x="400" y="60">wind · compass · route · altitude · TAS</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="800" y="490">3 · P100i procedure</text><text class="lbl" x="800" y="520">Paragon steps · GS check · ETA</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1340" y="130">4 · ACS standards</text><text class="lbl" x="1340" y="162">tolerances · risks · skills</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS · PHAK 16-1</span>Objective</div>
+  <h2 class="b">Navigate from A to B by what you see and what you computed</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">ACS objective · PA.VI.A / CA.VI.A</span>“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with pilotage and dead reckoning.”</div>
+      <p class="lead b">Air navigation is “the process of piloting an aircraft from one geographic position to another while monitoring one’s position as the flight progresses.”</p>
+      <div class="call tip b"><span class="lbl">References the ACS lists</span>FAA-H-8083-2, FAA-H-8083-3 (AFH), FAA-H-8083-25 (PHAK); VFR navigation charts.</div>
+    </div>
+    <div class="col">
+      <div class="grid g3">
+        <div class="card b"><h3 class="am">Pilotage</h3><p>Navigating by reference to <b>visible landmarks</b>.</p></div>
+        <div class="card b"><h3 class="cy">Dead reckoning</h3><p><b>Computations</b> of direction and distance from a known position.</p></div>
+        <div class="card b"><h3 class="mg">Radio navigation</h3><p>By use of <b>radio aids</b> (VOR, GPS: the next task, PA.VI.B).</p></div>
+      </div>
+      <div class="call faa b"><span class="lbl">PHAK 16-1 · planning includes</span>Plotting the course on an aeronautical chart, selecting checkpoints, measuring distances, obtaining pertinent weather, and computing flight time, headings, and fuel requirements.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 38 · FAA-S-ACS-7B p. 41 · PHAK FAA-H-8083-25C p. 16-1</div>
+  <aside class="notes"><p>Read the objective aloud, then the three methods. This task is the first two. In practice all three are used together, and the PHAK says a beginning pilot should use radio aids to supplement pilotage, not to replace it.</p></aside>
+</section>
+
+<!-- 4 WHY BOTH -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">PHAK 16-13 · 16-22</span>K1 · Pilotage and dead reckoning</div>
+  <h2 class="b">Dead reckoning predicts; pilotage confirms and corrects</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 620">
+        <path id="dr1" class="ghost" d="M80 560L820 80"/>
+        <text class="lbl b" x="60" y="60" data-d=".3" style="fill:#2ad8f0">dashed = planned heading + GS</text><text class="lbl b" x="60" y="92" data-d=".3" style="fill:#ff4fd8">magenta = actual track</text>
+        <path id="act" class="path draw" data-dur="3" d="M80 560L300 420L330 395L560 236L590 216L820 80"/>
+        <g class="b" data-d=".9"><circle cx="300" cy="420" r="18" fill="none" stroke="#ffb21f" stroke-width="5"/><text class="lbl" x="330" y="460" style="fill:#ffb21f">CP 1 · on time?</text></g>
+        <g class="b" data-d="1.6"><circle cx="560" cy="236" r="18" fill="none" stroke="#ffb21f" stroke-width="5"/><text class="lbl" x="590" y="280" style="fill:#ffb21f">CP 2 · on course?</text></g>
+        <g class="b" data-d="2.3"><circle cx="820" cy="80" r="14" fill="#3fe08f"/><text class="lbl" x="600" y="60" style="fill:#3fe08f">DESTINATION</text></g>
+        <text class="lbl b" x="430" y="550" data-d="2.6">Each checkpoint resets the error</text>
+        <use href="#ac-top" class="fly acft" data-path="#act" data-dur="6" data-d="1" data-scale="1.3" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 16-13</span>“Except for flights over water, dead reckoning is usually used with pilotage for cross-country flying. The heading and GS, as calculated, is constantly monitored and corrected by pilotage as observed from checkpoints.”</div>
+      <ul class="b">
+        <li class="b"><b>Pilotage</b> works on any course with adequate checkpoints, but is most often used with dead reckoning and VFR radio navigation.</li>
+        <li class="b"><b>Radio aids</b> supplement pilotage: it is “an effective safeguard against disorientation in the event of radio malfunction.”</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 16-12, 16-13, 16-22 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>If the forecast wind is wrong, the dead reckoning heading error grows every minute. Pilotage at each checkpoint shows the real track and groundspeed so the heading and ETA can be corrected.</p></aside>
+</section>
+
+<!-- 5 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K1 – K7</div>
+  <h2 class="b" style="font-size:100px">Wind, compass, chart:<br>the math behind the heading</h2>
+</section>
+
+<!-- 6 PILOTAGE CHECKPOINTS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · K4c · S2</span>Pilotage · selection of appropriate checkpoints</div>
+  <h2 class="b">Pick checkpoints you can't miss, and bracket the course</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 640">
+        <rect x="0" y="0" width="800" height="640" class="ground" rx="10"/>
+        <path d="M70 620C140 470 120 300 160 20" class="road"/><text class="lbl b" x="180" y="600" data-d=".4">HIGHWAY (left bracket)</text>
+        <path d="M640 620C700 450 610 300 690 20" stroke="#2a6fb0" stroke-width="14" fill="none"/><text class="lbl b" x="420" y="560" data-d=".6" style="fill:#5b8cff">RIVER (right bracket)</text>
+        <path d="M30 380L780 330" stroke="#8a6a3a" stroke-width="5" stroke-dasharray="18 8"/><text class="lbl b" x="560" y="320" data-d=".8" style="fill:#c79a5a">RAILROAD</text>
+        <path id="pc" class="path draw" data-dur="2.6" d="M400 620V20"/>
+        <g class="b" data-d="1.2"><ellipse cx="420" cy="365" rx="60" ry="34" fill="#c9a227" opacity=".55"/><text class="lbl" x="490" y="410" style="fill:#ffb21f">TOWN + RAILROAD</text></g>
+        <g class="b" data-d="1.8"><ellipse cx="380" cy="120" rx="70" ry="40" fill="#2a6fb0" opacity=".7"/><text class="lbl" x="200" y="60" style="fill:#5b8cff">LARGE LAKE</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#pc" data-dur="6" data-d="1" data-scale="1.3" data-loop data-ease="none"/>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Prominent</b> features common to the area: roads, rivers, railroads, lakes, power lines.</li>
+        <li class="b"><b>Combinations</b> are best: a town with an airport, a town with highways and railroads entering and leaving.</li>
+        <li class="b">Choose towns shown as <b>yellow splashes</b>, not small circles (except in isolated areas).</li>
+        <li class="b"><b>Brackets</b> on each side (highways, rivers, railroads, mountains) keep you from drifting too far.</li>
+        <li class="b"><b>Never rely on a single checkpoint.</b> If one is missed, look for the next one while maintaining the heading.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">PHAK 16-12</span>“If confused, hold the heading. If a turn is made away from the heading, it is easy to become lost.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 16-12, 16-18 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Scale check from the PHAK: a sectional is 1 inch = 8 SM or 6.86 NM. A checkpoint half an inch off the course line is about 4 SM (3.43 NM) from the course on the ground.</p><p>New roads and structures may not be on the chart yet; charts show the best information available when printed.</p></aside>
+</section>
+
+<!-- 7 WIND EFFECT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · K5a</span>Dead reckoning · wind</div>
+  <h2 class="b">The airplane flies in the air mass, so the wind moves it too</h2>
+  <div class="row">
+    <div class="col w55">
+      <figure class="fig b"><div class="im"><img src="img/phak-16-15.webp" alt="FAA illustration: an airplane heading east along the desired course with wind from the north drifts right; its yellow track diverges from the heading by the drift angle"></div>
+        <figcaption><b>Figure 16-15.</b> Effects of wind drift on maintaining desired course. PHAK p. 16-10</figcaption></figure>
+      <div class="call faa b"><span class="lbl">PHAK 16-9</span>TAS 120 kt eastbound: calm wind → GS 120 · 20 kt tailwind → GS 140 · 20 kt headwind → GS 100.</div>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Term</th><th>PHAK definition</th></tr>
+        <tr><td class="k">Course</td><td>Intended path over the ground</td></tr>
+        <tr><td class="k">Heading</td><td>Direction the nose points</td></tr>
+        <tr><td class="k">Track</td><td>Actual path made over the ground</td></tr>
+        <tr><td class="k">Drift angle</td><td>Angle between heading and track</td></tr>
+        <tr><td class="k">WCA</td><td>Correction applied to the course so track = course</td></tr>
+        <tr><td class="k">Airspeed</td><td>Progress through the air</td></tr>
+        <tr><td class="k">GS</td><td>Progress over the ground</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 16-8 to 16-10, Figure 16-15</div>
+  <aside class="notes"><p>Dead reckoning is “navigation solely by means of computations based on time, airspeed, distance, and direction” (PHAK 16-13). Its products, adjusted for wind, are heading and groundspeed.</p></aside>
+</section>
+
+<!-- 8 WCA ANIMATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5b</span>Wind correction angle</div>
+  <h2 class="b">Wind from the left? Point the nose left of course</h2>
+  <div class="row c">
+    <div class="draw-box w60">
+      <svg class="dw" viewBox="0 0 1000 480">
+        <line x1="60" y1="300" x2="940" y2="300" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="14 10"/>
+        <text class="lbl" x="700" y="290" style="fill:#2ad8f0">DESIRED COURSE 090°</text>
+        <g class="b" data-d=".2"><path class="wind" d="M480 30V110"/><path class="wind" d="M600 30V110"/><path class="wind" d="M720 30V110"/><text class="lbl" x="760" y="70">WIND FROM THE NORTH</text></g>
+        <path id="nocor" class="draw" data-d=".6" data-dur="2.4" d="M60 300L940 440" stroke="#ff4d5e" stroke-width="5" fill="none"/>
+        <text class="lbl b" data-d="1.4" x="60" y="440" style="fill:#ff4d5e">NO CORRECTION: track drifts right</text>
+        <use href="#ac-top" class="fly acft" data-path="#nocor" data-dur="5" data-d=".6" data-scale="1.3" data-rot="81" data-loop style="color:#ff4d5e"/>
+        <path id="cor" class="path draw" data-d="2.4" data-dur="2" d="M60 300H940"/>
+        <text class="lbl b" data-d="3" x="60" y="190" style="fill:#ff4fd8">WCA applied: track = course</text>
+        <g class="b" data-d="3.2"><path d="M300 300l70 -12" stroke="#ffb21f" stroke-width="4" fill="none" marker-end="url(#arw-am)"/><text class="lbl" x="330" y="250" style="fill:#ffb21f">HEADING ≈ 080° (crab into the wind)</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#cor" data-dur="5" data-d="2.4" data-scale="1.3" data-rot="80" data-loop data-ease="none"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 16-9</span>“If the wind is from the left, the correction is made by pointing the aircraft to the left a certain number of degrees, therefore correcting for wind drift. This is the wind correction angle (WCA).”</div>
+      <ul class="b">
+        <li class="b">Wind from the <b>right</b>: <b>add</b> the WCA to TC.</li>
+        <li class="b">Wind from the <b>left</b>: <b>subtract</b> the WCA from TC.</li>
+        <li class="b">The airplane is pointed one way and travels another: that is the crab.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 16-9, 16-16 · drawing by Savary Lesson Plans (angles illustrative)</div>
+</section>
+
+<!-- 9 WIND TRIANGLE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5a · K5b · K5c</span>The wind triangle</div>
+  <h2 class="b">Three vectors give heading and groundspeed</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 560">
+        <line x1="300" y1="40" x2="300" y2="520" stroke="#1c2a44" stroke-width="2"/><text class="lbl" x="285" y="30">N</text>
+        <path class="draw" data-dur="1" d="M300 250H900" stroke="#2ad8f0" stroke-width="5" fill="none"/>
+        <text class="lbl b" data-d=".6" x="700" y="235" style="fill:#2ad8f0">1 · TC 090°</text>
+        <path class="draw" data-d="1.1" data-dur="1" d="M300 250L130 420" stroke="#f7f4ec" stroke-width="5" fill="none" marker-end="url(#arw-wh)"/>
+        <text class="lbl b" data-d="1.6" x="20" y="470">2 · WIND 045° @ 40 kt</text><text class="lbl b" data-d="1.6" x="20" y="500">drawn downwind, 40 units</text>
+        <path class="draw" data-d="2.3" data-dur="1.4" d="M130 420L830 250" stroke="#ff4fd8" stroke-width="6" fill="none" marker-end="url(#arw-mg)"/>
+        <text class="lbl b" data-d="3" x="430" y="400" style="fill:#ff4fd8">3 · TAS 120 kt, 120 units → TH 076°</text>
+        <g class="b" data-d="3.6"><circle cx="830" cy="250" r="11" fill="#3fe08f"/><text class="lbl" x="770" y="300" style="fill:#3fe08f">P · GS 88 kt</text></g>
+        <g class="b" data-d="4"><text class="lbl" x="560" y="160" style="fill:#ffb21f">WCA 14° LEFT</text><path d="M760 250A70 70 0 0 1 762 268" stroke="#ffb21f" stroke-width="4" fill="none"/></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Draw the TC</b> from E (departure) along 090°.</div>
+        <div class="step"><b>Draw the wind</b> from E <b>downwind</b> (not toward 045°), 40 units long.</div>
+        <div class="step"><b>Swing 120 units</b> (TAS) from the wind arrowhead until it meets the TC line at P.</div>
+        <div class="step"><b>Read</b>: EP = GS 88 kt; airspeed line = TH 076°; WCA 14° left.</div>
+      </div>
+      <div class="call faa b"><span class="lbl">PHAK 16-15 · same example</span>220 NM ÷ 88 kt = 2.5 h (2:30). At 8 gal/h: 8 × 2.5 = about 20 gal.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 16-13 to 16-15, Figure 16-21 (redrawn to scale, 6 px = 1 kt)</div>
+  <aside class="notes"><p>Drawn to scale: the wind vector ends 28.3 kt west and 28.3 kt south of E; the 120 kt airspeed line climbs back to the course line. 120 × cos(76.4°) = 28.3 kt north, cancelling the wind; 120 × sin(76.4°) − 28.3 = 88 kt east (calculated check of the PHAK answer).</p><p>“Either consciously or unconsciously, every good pilot thinks of the flight in terms of wind triangle” (PHAK 16-14). In practice use the E6B or electronic flight computer.</p></aside>
+</section>
+
+<!-- 10 TC TO CH -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5a · K2</span>Determining heading, speed, and course</div>
+  <h2 class="b">TC ± WCA = TH ± V = MH ± D = CH</h2>
+  <div class="row">
+    <div class="col w40">
+      <figure class="fig b"><div class="im"><img src="img/phak-16-16.webp" alt="FAA illustration: true north, magnetic north and compass north arrows with true heading 088, variation 10 east giving magnetic heading 078, and deviation giving compass heading 074"></div>
+        <figcaption><b>Figure 16-16.</b> Relationship between true, magnetic, and compass headings. PHAK p. 16-10</figcaption></figure>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>TC</b> — measured on the chart from true north at the <b>mid-meridian</b> (meridians converge).</div>
+        <div class="step"><b>± WCA</b> → <b>TH</b>. Wind from the right add, from the left subtract.</div>
+        <div class="step"><b>± Variation</b> → <b>MH</b>. From the isogonic line: <b class="am">“east is least (subtract), west is best (add)”</b>.</div>
+        <div class="step"><b>± Deviation</b> → <b>CH</b>. From the deviation card near the compass.</div>
+      </div>
+      <div class="call faa b"><span class="lbl">PHAK 16-20 · worked example</span>TC 031° − WCA 3° L = TH 028° − VAR 7° E = MH 021° + DEV 2° = <b>CH 023°</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 16-5 to 16-10, 16-16, 16-20 · Figure 16-16</div>
+  <aside class="notes"><p>Variation is the angle between true north and magnetic north; it depends on location and is shown by magenta isogonic lines. The agonic line is zero variation. Deviation is caused by the airplane's own magnetic fields (engine, radios, electrical circuits); it depends on heading and is measured by “swinging the compass.”</p><p>Note: the PHAK subtracts variation from TH; some sources use magnetic course. Both follow the same east-subtract / west-add rule.</p></aside>
+</section>
+
+<!-- 11 COMPASS TURNING ERRORS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2</span>Magnetic compass errors · turning errors</div>
+  <h2 class="b">In a turn the compass leads or lags because of magnetic dip</h2>
+  <div class="row">
+    <div class="col w55">
+      <figure class="fig b"><div class="im"><img src="img/phak-8-36.webp" alt="FAA illustration of a compass float tilted in left and right turns: on a northerly heading the dip effect swings the card, on a southerly heading the card swings the other way"></div>
+        <figcaption><b>Figure 8-36.</b> Northerly and southerly turning errors. PHAK p. 8-26</figcaption></figure>
+    </div>
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="cy">Turning to north</h3><p>Stop the turn <b>before</b> the compass reaches the heading. Rule of thumb: <b>15° + ½ latitude</b> early.</p></div>
+        <div class="card b"><h3 class="am">Turning to south</h3><p>Let the compass <b>pass</b> the heading, then stop: same <b>15° + ½ latitude</b>.</p></div>
+      </div>
+      <div class="call faa b"><span class="lbl">PHAK 8-26 · examples</span>Near 40° latitude, stop a turn to north 15 + 20 = <b>35° before</b> the heading. Near 30° latitude, stop a turn to south 15 + 15 = <b>30° after</b>.</div>
+      <div class="call tip b"><span class="lbl">PHAK 8-27</span>Starting a turn from a <b>northerly</b> heading, the compass <b>lags</b>. From a <b>southerly</b> heading, it <b>leads</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 8-26, 8-27, Figure 8-36</div>
+  <aside class="notes"><p>The error grows closer to either magnetic pole. Have the student find today's latitude on the sectional and compute the lead before flight.</p></aside>
+</section>
+
+<!-- 12 ACCELERATION ERROR ANIMATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2</span>Acceleration error · oscillation</div>
+  <h2 class="b">East or west: accelerate, it shows north; slow down, it shows south</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 560">
+        <rect x="200" y="120" width="400" height="200" rx="30" fill="#111a2b" stroke="#2a3a58" stroke-width="4"/>
+        <line x1="400" y1="120" x2="400" y2="320" stroke="#ffb21f" stroke-width="5"/>
+        <g>
+          <animateTransform attributeName="transform" type="translate" values="0 0;0 0;-90 0;-90 0;0 0;0 0;90 0;90 0;0 0" keyTimes="0;.1;.22;.42;.5;.6;.72;.92;1" dur="8s" repeatCount="indefinite"/>
+          <g font-family="B612 Mono" font-size="40" fill="#f7f4ec" text-anchor="middle">
+            <text x="130" y="235">S</text><text x="220" y="235">15</text><text x="310" y="235">12</text><text x="400" y="235">E</text><text x="490" y="235">6</text><text x="580" y="235">3</text><text x="670" y="235">N</text>
+          </g>
+          <g stroke="#f7f4ec" stroke-width="3"><line x1="175" y1="270" x2="175" y2="300"/><line x1="265" y1="270" x2="265" y2="300"/><line x1="355" y1="270" x2="355" y2="300"/><line x1="445" y1="270" x2="445" y2="300"/><line x1="535" y1="270" x2="535" y2="300"/><line x1="625" y1="270" x2="625" y2="300"/></g>
+        </g>
+        <rect x="140" y="110" width="60" height="220" fill="#03060c"/><rect x="600" y="110" width="60" height="220" fill="#03060c"/>
+        <text class="lbl-lg" x="400" y="80" text-anchor="middle">Heading east (090°)</text>
+        <text class="lbl" x="400" y="390" text-anchor="middle" style="fill:#3fe08f">A — ACCELERATE → turn toward NORTH shown</text>
+        <text class="lbl" x="400" y="430" text-anchor="middle" style="fill:#ffb21f">D — DECELERATE → turn toward SOUTH shown</text>
+        <text class="lbl-lg" x="400" y="500" text-anchor="middle" style="fill:#ff4fd8">“ANDS”</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">The card is pendulous: its aft end tilts <b>up</b> when accelerating, <b>down</b> when decelerating.</li>
+        <li class="b">On <b>easterly or westerly</b> headings this appears as a false turn indication.</li>
+        <li class="b"><b>Oscillation</b> combines all the errors; when setting a heading indicator to the compass, use the <b>average</b> indication.</li>
+        <li class="b"><b>Variation</b> and <b>deviation</b> are the other two compass errors (previous slide).</li>
+      </ul>
+      <div class="call tip b"><span class="lbl">Fly it</span>Read the compass only in <b>straight, unaccelerated, wings-level</b> flight, after the card settles.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 8-24 to 8-27 (Figure 8-37) · animation by Savary Lesson Plans</div>
+  <aside class="notes"><p>Animation: on an east heading the card swings to show a heading toward north while accelerating (the window moves toward N), returns, then swings toward south while decelerating. The amount shown is illustrative.</p></aside>
+</section>
+
+<!-- 13 ROUTE TOPOGRAPHY CHECKPOINTS (FIG 16-25) -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · K4a · K4c</span>Topography · selection of appropriate route and checkpoints</div>
+  <h2 class="b sm">Study the route: airspace, terrain, tallest obstruction, checkpoints</h2>
+  <div class="row">
+    <figure class="fig b w40"><div class="im"><img src="img/phak-16-25.webp" alt="FAA sectional chart excerpt with a course line from Chickasha to Guthrie, Oklahoma, four numbered checkpoints, Class C and Class D airspace, the tallest obstruction and the highest elevation marked"></div>
+      <figcaption><b>Figure 16-25.</b> Sectional chart excerpt. PHAK p. 16-19</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Route:</b> center of departure airport to center of destination; not direct = straight segments.</li>
+        <li class="b"><b>Airspace:</b> the example passes through Class C (2,500–5,300 MSL) and near Class D (surface–3,800 MSL).</li>
+        <li class="b"><b>Topography:</b> highest elevation (2,900 MSL), tallest obstruction (2,749 MSL), rugged terrain to avoid. Stay 500 ft above the tallest antenna.</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">PHAK 2-9 · terrain</span>Determine safe altitudes in advance from VFR and IFR charts; use <b>maximum elevation figures (MEFs)</b> to minimize the chance of collision with terrain or obstacles.</div>
+      <div class="call pf b"><span class="lbl">Paragon · G3X terrain</span>“Maneuvers and navigation must not be based solely on the display of terrain or obstacles on the moving map terrain displays.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 2-9, 16-12, 16-18, 16-19, Figure 16-25 · Paragon P100i V1.6 p. 56</div>
+  <aside class="notes"><p>Walk the PHAK example: Checkpoint 1 a tower east of course with highway and railroad; 2 an obstruction just west of course with Will Rogers World Airport east; 3 Wiley Post Airport, overfly it; 4 a private non-surfaced airport west of course with railroad and highway east.</p><p>Also check NOTAMs, the Chart Supplement and the sectional chart bulletin: the chart may be up to 6 months old (PHAK 16-17).</p></aside>
+</section>
+
+<!-- 14 ALTITUDE SELECTION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K4b · K3</span>Selection of appropriate altitude(s)</div>
+  <h2 class="b">Clear the terrain, fit the airspace, follow the hemispheric rule</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <path d="M0 560L120 500L220 520L330 430L420 470L520 380L600 420L700 330L800 400L900 360V600H0z" class="ground"/>
+        <line x1="400" y1="462" x2="400" y2="350" stroke="#ff4d5e" stroke-width="4"/><path d="M388 462l12 -112 12 112" fill="none" stroke="#ff4d5e" stroke-width="2"/>
+        <text class="lbl b" x="420" y="380" data-d=".4" style="fill:#ff4d5e">TALLEST OBSTRUCTION</text>
+        <path class="draw" data-d=".6" d="M0 300H900" stroke="#ffb21f" stroke-width="3" stroke-dasharray="12 8" fill="none" data-keepdash/>
+        <text class="lbl b" x="300" y="290" data-d=".8" style="fill:#ffb21f">≈ 3,000 FT AGL</text>
+        <rect class="b" data-d="1" x="560" y="160" width="300" height="100" fill="rgba(91,140,255,.12)" stroke="#5b8cff" stroke-dasharray="8 6"/>
+        <text class="lbl b" x="575" y="215" data-d="1.1" style="fill:#5b8cff">AIRSPACE · stay above</text>
+        <path id="alt" class="path draw" data-d="1.4" data-dur="2.4" d="M0 540C120 520 160 300 260 120H900"/>
+        <text class="lbl b" x="420" y="100" data-d="2.4" style="fill:#ff4fd8">CRUISE: odd or even thousand + 500</text>
+        <use href="#ac-side" class="fly acft" data-path="#alt" data-side data-dur="6" data-d="1.4" data-scale="1.3" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Magnetic course (ground track)</th><th>&gt; 3,000 ft AGL, below 18,000 MSL</th></tr>
+        <tr><td class="k">0° – 179°</td><td>Odd thousands + 500 (3,500 · 5,500 · 7,500)</td></tr>
+        <tr><td class="k">180° – 359°</td><td>Even thousands + 500 (4,500 · 6,500 · 8,500)</td></tr>
+      </table>
+      <ul class="b">
+        <li class="b">Clear the <b>highest terrain and obstructions</b> on the route.</li>
+        <li class="b">Fit the <b>airspace</b> (PHAK example: 5,500 MSL clears the Class C and D).</li>
+        <li class="b">PHAK (choosing a diversion altitude): consider <b>cloud heights, winds, terrain</b> and <b>radio reception</b> (PHAK 16-35).</li>
+        <li class="b">Higher altitude: higher <b>TAS</b> at the same power (next slides), longer climb.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 3-1-5, Table 3-1-2 · PHAK FAA-H-8083-25C pp. 16-18, 16-20, 16-35 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The PHAK example chose 5,500 MSL: within the airplane's capability, above the Class C and D, clear of obstructions, and odd thousand plus 500 for a magnetic course between 0 and 179°.</p></aside>
+</section>
+
+<!-- 15 TIME SPEED DISTANCE FUEL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5c</span>Estimating time, speed, and distance</div>
+  <h2 class="b">Three formulas run the whole flight log</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="grid g3">
+        <div class="card b"><h3 class="cy mono">T = D ÷ GS</h3><p>210 NM at 140 kt = 1.5 h = <b>1:30</b></p></div>
+        <div class="card b"><h3 class="gr mono">D = GS × T</h3><p>120 kt for 1:45 = 120 × 1.75 = <b>210 NM</b></p></div>
+        <div class="card b"><h3 class="am mono">GS = D ÷ T</h3><p>270 NM in 3 h = <b>90 kt</b></p></div>
+      </div>
+      <ul class="b">
+        <li class="b">Minutes → hours: ÷ 60 (30 min = 0.5 h). Knots → mph: × 1.15.</li>
+        <li class="b"><b>Fuel</b> = time × burn rate. With wind, use <b>GS</b> for time: 400 NM at 100 kt = 4 h; at 5 gal/h = 20 gal.</li>
+        <li class="b">Add start/taxi, higher climb burn, slower climb GS, and a <b>reserve</b>.</li>
+      </ul>
+    </div>
+    <div class="draw-box col">
+      <svg class="dw" viewBox="0 0 860 520">
+        <line x1="40" y1="300" x2="820" y2="300" stroke="#1c2a44" stroke-width="6"/>
+        <g class="lbl"><text x="30" y="350">0</text><text x="200" y="350">10 NM</text><text x="400" y="350">20 NM</text><text x="600" y="350">30 NM</text><text x="770" y="350">40</text></g>
+        <g stroke="#2a3a58" stroke-width="3"><line x1="40" y1="285" x2="40" y2="315"/><line x1="235" y1="285" x2="235" y2="315"/><line x1="430" y1="285" x2="430" y2="315"/><line x1="625" y1="285" x2="625" y2="315"/><line x1="820" y1="285" x2="820" y2="315"/></g>
+        <path id="tsd" class="path draw" data-dur="4" d="M40 260H820"/>
+        <use href="#ac-top" class="fly acft" data-path="#tsd" data-dur="6" data-scale="1.3" data-loop data-ease="none"/>
+        <g class="b" data-d=".6"><text class="lbl-lg" x="40" y="120">GS 100 kt</text><text class="lbl" x="40" y="160">= 1 NM every 36 s</text></g>
+        <g class="b" data-d="1.2"><text class="lbl-lg" x="440" y="120" style="fill:#3fe08f">40 NM → 24 min</text><text class="lbl" x="440" y="160" style="fill:#3fe08f">T = 40 ÷ 100 = 0.4 h</text></g>
+        <g class="b" data-d="1.8"><text class="lbl-lg" x="40" y="450" style="fill:#ffb21f">× 10.5 gal/h → 4.2 gal</text><text class="lbl" x="40" y="490" style="fill:#ffb21f">Paragon 65% cruise planning rate</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 16-11, 16-12 · Paragon P100i V1.6 p. 97 (10.5 gal/h) · drawing values calculated</div>
+  <aside class="notes"><p>Drawing math (calculated): 40 NM ÷ 100 kt = 0.4 h × 60 = 24 min; 0.4 h × 10.5 gal/h = 4.2 gal. A 100 kt groundspeed is 100 NM per 60 minutes, so 1 NM per 0.6 minute (36 seconds).</p><p>PHAK 16-12: plan to be on the surface before the flight time exceeds what your preflight fuel allows, or before the fuel gauge indicates low fuel.</p></aside>
+</section>
+
+<!-- 16 TAS DENSITY ALTITUDE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5d</span>True airspeed and density altitude</div>
+  <h2 class="b">Plan with TAS: it grows as the air gets thinner</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 8-9 · TAS</span>CAS corrected for altitude and nonstandard temperature. For a given CAS, TAS increases as altitude increases. It is the speed used for flight planning and when filing a flight plan.</div>
+      <ul class="b">
+        <li class="b"><b>Most accurate:</b> flight computer with CAS, pressure altitude and temperature.</li>
+        <li class="b"><b>Rule of thumb:</b> add <b>2% to CAS per 1,000 ft</b> of altitude.</li>
+        <li class="b"><b>Density altitude</b> = pressure altitude corrected for nonstandard temperature. Thinner air reduces <b>power</b>, propeller <b>thrust</b> and <b>lift</b>.</li>
+      </ul>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 600">
+        <text class="lbl" x="20" y="36">P100i · 65% POWER · ISA −15 °C row (POH Figure 5-23)</text>
+        <g class="lbl"><text x="20" y="130">Sea level</text><text x="20" y="230">2,000 ft</text><text x="20" y="330">4,000 ft</text><text x="20" y="430">6,000 ft</text><text x="20" y="530">10,000 ft</text></g>
+        <g stroke-width="44">
+          <line class="draw" data-d=".2" x1="200" y1="120" x2="550" y2="120" stroke="#2ad8f0"/>
+          <line class="draw" data-d=".4" x1="200" y1="220" x2="570" y2="220" stroke="#2ad8f0"/>
+          <line class="draw" data-d=".6" x1="200" y1="320" x2="590" y2="320" stroke="#2ad8f0"/>
+          <line class="draw" data-d=".8" x1="200" y1="420" x2="610" y2="420" stroke="#2ad8f0"/>
+          <line class="draw" data-d="1" x1="200" y1="520" x2="630" y2="520" stroke="#3fe08f"/>
+        </g>
+        <g class="lbl b" data-d="1.4"><text x="565" y="128">110 KTAS</text><text x="585" y="228">111</text><text x="605" y="328">112</text><text x="625" y="428">113</text><text x="645" y="528" style="fill:#3fe08f">115</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 4-4, 8-9 · POH VB-2960 Figure 5-23 (p. 5-22, 65% power, 2,550 lb) · bar lengths illustrative, not to scale</div>
+  <aside class="notes"><p>POH Figure 5-23 values at 65% power, ISA −15 °C: 110 KTAS at sea level, 111 at 2,000, 112 at 4,000, 113 at 6,000, 115 at 10,000 ft. The RPM needed for 65% rises with altitude (2,385 at sea level to 2,495 at 10,000 ft in that row).</p><p>Have the student read today's cruise TAS from the chart for the planned altitude and temperature.</p></aside>
+</section>
+
+<!-- 17 POWER SETTING -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K6</span>Power setting selection</div>
+  <h2 class="b">Choose the power, then the airspeed and fuel flow come from the POH</h2>
+  <div class="row">
+    <div class="col w55">
+      <table class="t b">
+        <tr><th>POH cruise table</th><th>Fuel flow (best economy)</th><th>KTAS range in table</th></tr>
+        <tr><td class="k">55% · Figure 5-21</td><td class="n">8.2 gal/h</td><td class="n">102 – 105</td></tr>
+        <tr><td class="k">65% · Figure 5-23</td><td class="n">9.5 gal/h</td><td class="n">110 – 116</td></tr>
+        <tr><td class="k">75% · Figure 5-25</td><td class="n">11.0 gal/h</td><td class="n">116 – 125</td></tr>
+      </table>
+      <div class="call pf b"><span class="lbl">Paragon · planning rates</span>1.4 gal for start/taxi/run-up · <b>15 gal/h</b> for climbs (VX/VY/cruise climb) · <b>10.5 gal/h</b> for 65% power cruise with <b>best power mixture</b>.</div>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 4.5k · cruise</span>Power … SET PER POWER TABLE · MIXTURE … ADJUST. “The normal maximum cruising power is <b>75%</b> of the rated horsepower of the engine.” “The mixture should be leaned during cruising operation above 5000 ft. altitude and at pilot’s discretion at lower altitudes when 75% power or less is being used.”</div>
+      <ul class="b">
+        <li class="b"><b>Best economy</b>: lean to peak EGT.</li>
+        <li class="b"><b>Best power</b>: lean to peak EGT, then enrich until 100 °F rich of peak.</li>
+        <li class="b">The burn rate you plan must match the power and mixture you actually set, or the fuel plan is wrong (R3).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §4.5k (p. 4-18), Figures 5-21, 5-23, 5-25 (pp. 5-21 to 5-23) · Paragon P100i V1.6 p. 97</div>
+  <aside class="notes"><p>Why two fuel flows for 65%? The POH tables are for best economy mixture (9.5 gal/h); Paragon plans 10.5 gal/h because it uses best power mixture. Teach the Paragon planning rate for nav logs.</p></aside>
+</section>
+
+<!-- 18 FLIGHT LOG -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">S1 · K5</span>The flight log</div>
+  <h2 class="b sm">Every planned number lives on one sheet, with a column for the actual</h2>
+  <div class="row">
+    <figure class="fig b w60"><div class="im"><img src="img/phak-16-26.webp" alt="FAA pilot's planning sheet and visual flight log for Chickasha to Guthrie: TC 031, wind 360 at 10, 8,000 ft, WCA 3 left, TH 28, variation 7 east, MH 21, deviation +2, CH 23, 53 NM, GS 106 kt, 35 min, 8 gph, with four checkpoints and estimated and actual columns"></div>
+      <figcaption><b>Figure 16-26.</b> Pilot's planning sheet and visual flight log. PHAK p. 16-20</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Planning sheet</b>: TC, wind, altitude, WCA, TH, variation, MH, deviation, CH, distance, GS, time, fuel.</li>
+        <li class="b"><b>Leg by leg</b>: distance point to point and cumulative, estimated and <b>actual</b> time, GS and CH.</li>
+        <li class="b">PHAK example total: <b>35 min</b> (30 cruise + 5 climb), <b>4.7 gal</b>.</li>
+        <li class="b">In flight, note headings and times and adjust heading, GS and time.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 16-18 to 16-21, Figure 16-26 · ACS PA.VI.A.S1</div>
+  <aside class="notes"><p>Note the PHAK planning sheet lists 8,000 ft while the text chose 5,500 ft; teach the method, not that line. The ACS skill is to prepare AND use the log: the actual columns must be filled in during the flight.</p></aside>
+</section>
+
+<!-- 19 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Standard procedure</div>
+  <h2 class="b" style="font-size:100px">Flying the leg in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 20 PARAGON PLANNING -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon · Preflight planning</span>Before the airplane · S1 · R3</div>
+  <h2 class="b">Arrive with the nav log done and the fuel planned</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="call pf b"><span class="lbl">Paragon · preflight planning step 4</span>“Cross-Country planning: Complete all possible nav log information prior to arrival at the airport.”</div>
+      <ul class="b">
+        <li class="b">Weather reviewed first: is the flight suitable, which route is best.</li>
+        <li class="b">File a VFR flight plan, if appropriate.</li>
+        <li class="b">P100i usable fuel: <b>48 gal</b>.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="1.4">0</span><small>gal</small></div><div class="k">Start · taxi · run-up</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="15">0</span><small>gal/h</small></div><div class="k">Climb</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="10.5">0</span><small>gal/h</small></div><div class="k">65% cruise · best power</div></div>
+      </div>
+      <div class="card b" style="margin-top:20px"><h3 class="am">Applied to the PHAK 53 NM leg (calculated)</h3><p class="mono" style="font-size:24px;color:#eef2f8">1.4 + (5 min climb × 15 gal/h = 1.25) + (30 min cruise × 10.5 gal/h = 5.25) ≈ 7.9 gal + reserve</p></div>
+      <div class="draw-box" style="flex:0 0 260px">
+        <svg class="dw" viewBox="0 0 700 240">
+          <rect x="14" y="80" width="672" height="60" rx="8" fill="#111a2b" stroke="#2a3a58" stroke-width="3"/>
+          <line class="draw" data-d=".4" x1="14" y1="110" x2="33.6" y2="110" stroke="#5b8cff" stroke-width="56"/>
+          <line class="draw" data-d=".9" x1="33.6" y1="110" x2="51.1" y2="110" stroke="#ffb21f" stroke-width="56"/>
+          <line class="draw" data-d="1.4" x1="51.1" y1="110" x2="124.6" y2="110" stroke="#3fe08f" stroke-width="56"/>
+          <text class="lbl b" data-d="1.8" x="14" y="50">≈ 7.9 gal for the leg</text>
+          <text class="lbl b" data-d="1.8" x="686" y="50" text-anchor="end">48 gal usable</text>
+          <text class="lbl b" data-d="2" x="14" y="190"><tspan style="fill:#5b8cff">■ taxi 1.4</tspan>  <tspan style="fill:#ffb21f">■ climb 1.25</tspan>  <tspan style="fill:#3fe08f">■ cruise 5.25</tspan></text>
+          <text class="lbl b" data-d="2.2" x="14" y="225" style="fill:#8a98b0">the rest: reserve and margin (bar drawn to scale)</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 p. 97 (Preflight Planning steps 3, 4, 9) · POH VB-2960 p. 1-5 (usable fuel) · PHAK pp. 16-17, 16-20, 16-21 · fuel example calculated</div>
+  <aside class="notes"><p>Calculation: 5 min = 0.083 h × 15 = 1.25 gal; 30 min = 0.5 h × 10.5 = 5.25 gal; 1.4 + 1.25 + 5.25 = 7.9 gal, before reserve. The PHAK's own 8 gal/h airplane needed 4.7 gal for the same leg; the Paragon numbers are more conservative.</p></aside>
+</section>
+
+<!-- 21 PARAGON STEPS 1-6 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–6</span>Ground to top of climb</div>
+  <h2 class="b">Flight following, note the takeoff time, intercept the course</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Request flight following</b> with ground control prior to taxi.</div>
+      <div class="step">If requesting flight following, <b>enter altitude, squawk code, and departure frequency</b> assigned.</div>
+      <div class="step">Complete the <b>Before Takeoff Checklist</b>, <b>noting time at takeoff</b>.<span class="co">PARAGON STEP 3 · STARTS THE CLOCK FOR EVERY ETA</span></div>
+      <div class="step">Upon departure from the traffic pattern, <b>begin course intercept</b> if able, or fly the assigned heading.</div>
+      <div class="step">Complete the <b>climb checklist</b>.<span class="co">POH CLIMB: ENROUTE 87 KIAS</span></div>
+      <div class="step"><b>Establish position and charted Top of Climb (TOC)</b> using pilotage and radio navigation.</div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 600">
+        <rect x="40" y="500" width="180" height="22" fill="#2a3a58"/><text class="lbl" x="40" y="560">RUNWAY · T/O TIME</text>
+        <path id="dep" class="path draw" data-dur="3" d="M60 511H200C300 511 330 420 420 330S600 150 720 90"/>
+        <path class="ghost" d="M200 560L720 90"/><text class="lbl" x="560" y="420" style="fill:#2ad8f0">COURSE LINE</text>
+        <g class="b" data-d="2.2"><circle cx="560" cy="200" r="16" fill="none" stroke="#3fe08f" stroke-width="5"/><text class="lbl" x="320" y="190" style="fill:#3fe08f">6 · charted TOC</text></g>
+        <g class="b" data-d="1.4"><circle cx="330" cy="430" r="10" fill="#ffb21f"/><text class="lbl" x="350" y="470" style="fill:#ffb21f">4 · intercept</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#dep" data-dur="6" data-d=".4" data-scale="1.3" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 185, Pilotage and Dead Reckoning, steps 1–6 · POH VB-2960 §4.5j (p. 4-18) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The POH recommends 87 KIAS for an en route climb: better forward speed and better visibility over the nose. The TOC is planned on the chart from the climb time and distance (POH Figure 5-17) and confirmed in flight.</p></aside>
+</section>
+
+<!-- 22 PARAGON STEPS 7-13 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 7–13</span>En route · S2 · S3 · S6</div>
+  <h2 class="b">Level off, groundspeed check, new ETAs, keep correcting</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 6">
+      <div class="step"><b>Intercept and establish</b> the airplane on course by visual references.</div>
+      <div class="step">Contact <b>Flight Service (FSS)</b> to open the flight plan.</div>
+      <div class="step"><b>Level off</b> at the selected altitude.</div>
+      <div class="step">Complete the <b>Cruise Checklist</b> (power set, mixture adjusted).</div>
+      <div class="step">Complete a <b>groundspeed check</b>.<span class="co">PARAGON STEP 11 · ACS K7</span></div>
+      <div class="step">Calculate <b>Estimated Times of Arrival (ETA)</b>.<span class="co">PARAGON STEP 12 · ACS S6</span></div>
+      <div class="step">Maintain course by <b>pilotage, dead reckoning, and radio navigation</b>.</div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 620">
+        <path id="enr" class="path draw" data-dur="3" d="M40 560L720 60"/>
+        <g class="b" data-d=".6"><circle cx="176" cy="460" r="16" fill="none" stroke="#2ad8f0" stroke-width="5"/><text class="lbl" x="200" y="490" style="fill:#2ad8f0">7–10 · on course, level, cruise checklist</text></g>
+        <g class="b" data-d="1.2"><circle cx="330" cy="347" r="18" fill="none" stroke="#ffb21f" stroke-width="5"/><circle cx="465" cy="248" r="18" fill="none" stroke="#ffb21f" stroke-width="5"/>
+          <text class="lbl" x="440" y="410" style="fill:#ffb21f">11 · time between</text><text class="lbl" x="440" y="440" style="fill:#ffb21f">two checkpoints</text></g>
+        <g class="b" data-d="1.8"><text class="lbl" x="520" y="320" style="fill:#3fe08f">12 · revised ETAs</text></g>
+        <g class="b" data-d="2.4"><circle cx="720" cy="60" r="12" fill="#3fe08f"/><text class="lbl" x="240" y="60">13 · DESTINATION ESTIMATE</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#enr" data-dur="7" data-d=".4" data-scale="1.3" data-loop data-ease="none"/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 185, steps 7–13 · POH VB-2960 §4.5k · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon lists the FSS call before level-off. Remind the student to aviate first: if the workload is high, level off and trim, then open the flight plan.</p></aside>
+</section>
+
+<!-- 23 GS CHECK / PLANNED VS ACTUAL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">K7 · S6</span>Planned calculations versus actual results and required corrections</div>
+  <h2 class="b">Compare, compute a new groundspeed, revise every ETA</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <line x1="60" y1="200" x2="860" y2="200" stroke="#1c2a44" stroke-width="6"/>
+        <g class="b"><circle cx="60" cy="200" r="14" fill="#ffb21f"/><text class="lbl" x="20" y="160" style="fill:#ffb21f">CP 1 · 1412</text></g>
+        <g class="b" data-d=".3"><circle cx="300" cy="200" r="14" fill="#ffb21f"/><text class="lbl" x="250" y="160" style="fill:#ffb21f">CP 2 · 1418</text></g>
+        <circle cx="860" cy="200" r="14" fill="#3fe08f"/><text class="lbl" x="760" y="160" style="fill:#3fe08f">DEST</text>
+        <text class="lbl" x="130" y="250">10 NM</text><text class="lbl" x="520" y="250">32 NM to go</text>
+        <path id="gsc" class="path draw" data-dur="2" d="M60 200H300"/>
+        <use href="#ac-top" class="fly acft" data-path="#gsc" data-dur="2.5" data-scale="1.2"/>
+        <g class="step"><text class="lbl-lg" x="60" y="340" style="fill:#2ad8f0">GS = 10 NM ÷ 6 min × 60 = 100 kt</text>
+          <text class="lbl" x="60" y="375">planned 106 kt → slower than planned</text></g>
+        <g class="step"><text class="lbl-lg" x="60" y="440" style="fill:#3fe08f">32 NM ÷ 100 kt = 0.32 h ≈ 19 min</text>
+          <text class="lbl" x="60" y="475">new destination ETA 1418 + 19 = 1437</text></g>
+        <g class="step"><text class="lbl-lg" x="60" y="535" style="fill:#ffb21f">Fuel: 0.32 h × 10.5 gal/h ≈ 3.4 gal remaining leg</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 16-9</span>Groundspeed “can be computed by the time required to fly between two points a known distance apart.”</div>
+      <ul class="b">
+        <li class="b"><b>Off course?</b> The track between checkpoints shows the real drift: correct the heading to regain and hold the course.</li>
+        <li class="b"><b>Slower or faster?</b> Revise the ETAs (S6) and the fuel at destination (R3).</li>
+        <li class="b">In flight, use shortcuts and rule-of-thumb computations; attention is divided between flying, calculating and scanning.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 16-9, 16-21, 16-34 · Paragon P100i V1.6 p. 185 steps 11–12 · example numbers calculated</div>
+  <aside class="notes"><p>Worked example (calculated): 10 NM in 6 minutes = 10 ÷ 0.1 h = 100 kt. Remaining 32 NM ÷ 100 = 0.32 h = 19.2 min. Fuel 0.32 × 10.5 = 3.36 gal. Use the planned flight-log columns: write the actual time, then the revised estimates.</p></aside>
+</section>
+
+<!-- 24 TURNS TO HEADINGS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S4 · K2</span>Magnetic direction indicator</div>
+  <h2 class="b">Turns to headings: shallow bank, roll out early or late, confirm level</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="0,0;0,-15;0,-15;0,0;0,15;0,15;0,0" data-caps="WINGS LEVEL · READ COMPASS|SHALLOW LEFT TURN|TURNING NORTH · ROLL OUT EARLY|WINGS LEVEL · CARD SETTLES|SHALLOW RIGHT TURN|TURNING SOUTH · ROLL OUT LATE|WINGS LEVEL · VERIFY HEADING" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">P100i · POH</span>Equipment list: “<b>Non-stabilized Magnetic Compass</b>” (p. 2-17). Alternator failure, battery depleted: “The G5 standby heading will be inoperative requiring the pilot to use the non-stabilized magnetic compass.” (p. 3-23). ADAHRS failure: “Navigation … Use TRK Mode (external GPS), Nav 2 (VOR/LOC/ILS), or magnetic compass” (p. 3-28).<p class="dim" style="font-size:22px;margin-top:6px">The school calls this radio Nav 1 (GNC 255A).</p></div>
+      <ul class="b">
+        <li class="b">Use <b>shallow, coordinated</b> banks so the compass is readable.</li>
+        <li class="b">North: roll out <b>before</b> the heading. South: <b>after</b> it. (15° + ½ latitude)</li>
+        <li class="b">East/west: hold airspeed constant while reading (ANDS).</li>
+        <li class="b">Hold the heading <b>±15° (PVT) / ±10° (COMM)</b> once established.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>ACS PA.VI.A.S4, S7 · CA.VI.A.S4, S7 · PHAK pp. 8-26, 8-27 · POH VB-2960 pp. 2-17, 3-23, 3-28 · attitude indicator animation illustrative</div>
+  <aside class="notes"><p>The P100i equipment list shows the non-stabilized magnetic compass as required (POH p. 2-17). Practice: cover the G3X heading and fly turns to headings by the compass alone. The separate “Timed Turns to Magnetic Compass Headings” deck covers the instrument technique.</p><p>Nav label: the school calls the GNC 255A VOR/LOC receiver “Nav 1”. The POH ADAHRS-failure checklist (p. 3-28) calls it “Nav 2 (VOR/LOC/ILS)”, and POH p. 4-20 calls the CDI source “LOC2 (NAV2 source)” — same radio. Primary heading normally comes from the G3X.</p></aside>
+</section>
+
+<!-- 25 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Tolerances · risks · skills</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 26 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S5 · S6 · S7</span>Completion standards</div>
+  <h2 class="b">Commercial tightens every number</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v"><span class="count" data-to="3">0</span>/<span class="count" data-to="2">0</span><small>NM</small></div><div class="k">Position from route</div><div class="s2">PVT / COMM</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="5">0</span>/<span class="count" data-to="3">0</span><small>min</small></div><div class="k">Checkpoint vs ETA</div><div class="s2">PVT / COMM</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="200">0</span>/<span class="count" data-to="100">0</span><small>ft</small></div><div class="k">Altitude</div><div class="s2">PVT / COMM</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="15">0</span>/<span class="count" data-to="10">0</span><small>°</small></div><div class="k">Heading</div><div class="s2">PVT / COMM</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px">
+    <tr><th>Test</th><th>Task</th><th>S5 position</th><th>S6 ETA</th><th>S7 altitude / heading</th></tr>
+    <tr><td class="k">Private · ACS-6C</td><td class="mono">PA.VI.A</td><td class="n">within 3 NM</td><td class="n">within 5 min + destination estimate</td><td class="n">±200 ft / ±15°</td></tr>
+    <tr><td class="k">Commercial · ACS-7B</td><td class="mono">CA.VI.A</td><td class="n">within 2 NM</td><td class="n">within 3 min + destination estimate</td><td class="n">±100 ft / ±10°</td></tr>
+  </table>
+  <div class="call warn b" style="margin-top:20px"><span class="lbl">Note · Paragon vs ACS</span>Paragon's completion standard 5 lists 3 NM without a separate Commercial value. The Commercial ACS requires <b>2 NM</b>: fly to the ACS number on a Commercial checkride.</div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C pp. 38–39 · FAA-S-ACS-7B pp. 41–42 · Paragon P100i V1.6 p. 185 completion standards</div>
+</section>
+
+<!-- 27 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R3 · identify, assess, mitigate</div>
+  <h2 class="b sm">Three risks, and how to manage each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Collision hazards.</b><span class="why">Identify: eyes inside on charts and logs; traffic converges in the vicinity of VORs and airway intersections. Mitigate: scan movements of no more than 10°, each area observed at least 1 s; break long straight-and-level legs with clearing procedures; flight following (Paragon step 1); include the ADS-B In display in the scan, knowing not every aircraft shows on it (AIM 4-4-14, 4-4-15; PHAK 16-34).</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Identify: computing in flight, concentration on instruments or tablets, and passengers reduce scan time (AIM 4-4-15; PHAK 16-34). Mitigate: finish the log before the flight (Paragon), use shortcuts in flight, fly the airplane first, and if confused hold the heading (PHAK 16-12, 16-34).</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Unplanned fuel/power consumption, if applicable.</b><span class="why">Identify: stronger headwind, wrong power or mixture, longer climb. Mitigate: GS check and fuel recompute at each checkpoint; plan to land before the planned fuel time or a low fuel gauge (PHAK 16-12); switch tanks with the fuel pump ON, never run a tank dry (POH 4.5k).</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS PA.VI.A / CA.VI.A R1–R3 · AIM 4-4-14, 4-4-15 · PHAK pp. 16-12, 16-34 · POH VB-2960 §4.5k (p. 4-19) · Paragon P100i V1.6 pp. 97, 185</div>
+  <aside class="notes"><p>Each element has a hazard, its likelihood and severity, and a mitigation.</p></aside>
+</section>
+
+<!-- 28 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S7</div>
+  <h2 class="b sm">Skills the examiner will watch</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Prepare and use a flight log.</b><span class="why">Planning sheet + visual flight log, actual columns filled in flight.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Navigate by pilotage.</b><span class="why">Checkpoints and brackets on the sectional matched to the ground.</span></span></div>
+  <div class="el b"><span class="c cs">S3</span><span class="x"><b>Navigate by means of pre-computed headings, groundspeeds, elapsed time, and reference to landmarks or checkpoints.</b></span></div>
+  <div class="el b"><span class="c cs">S4</span><span class="x"><b>Use the magnetic direction indicator in navigation, including turns to headings.</b></span></div>
+  <div class="el b"><span class="c cs">S5</span><span class="x"><b>Verify position within three nautical miles</b> (Private) / <b>two nautical miles</b> (Commercial) <b>of the flight-planned route.</b></span></div>
+  <div class="el b"><span class="c cs">S6</span><span class="x"><b>Arrive at the en route checkpoints within five minutes</b> (Private) / <b>three minutes</b> (Commercial) <b>of the initial or revised estimated time of arrival (ETA) and provide a destination estimate.</b></span></div>
+  <div class="el b"><span class="c cs">S7</span><span class="x"><b>Maintain the selected altitude, ±200 feet and heading, ±15°</b> (Private) / <b>±100 feet and heading, ±10°</b> (Commercial).</span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C pp. 38–39 · FAA-S-ACS-7B pp. 41–42, Pilotage and Dead Reckoning skills elements</div>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

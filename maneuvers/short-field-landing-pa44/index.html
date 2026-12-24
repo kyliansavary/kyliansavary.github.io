@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Short-Field Approach and Landing (Seminole) · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+<style>
+.poh-list{font:500 21px/1.42 "B612 Mono",monospace;color:var(--ink2);display:flex;flex-direction:column}
+.poh-list div{display:flex;gap:10px;white-space:nowrap}
+.poh-list div span:first-child{flex:0 0 auto}
+.poh-list div i{flex:1;border-bottom:2px dotted rgba(133,146,168,.45);transform:translateY(-7px)}
+.poh-list div span:last-child{color:var(--ink);flex:0 0 auto}
+.poh-list h4{margin:0 0 6px;font:700 23px/1.2 Barlow,sans-serif;color:#9db8ff;white-space:normal}
+.mini{font-size:23px;line-height:1.38}
+.call.sm{font-size:23px;padding:14px 20px;line-height:1.36}
+.call.sm .lbl{margin-bottom:7px}
+ul.b.sm{font-size:25px;gap:12px}
+ul.b.sm>li{padding-left:38px}
+.proc.tight>div{padding:6px 0 10px 70px;font-size:25px}
+.proc.tight>div::before{width:44px;height:44px;font-size:21px;line-height:38px;left:-24px;top:2px}
+.proc.tight>div .co{font-size:18px}
+.el.sm{padding:10px 0}.el.sm .x{font-size:23px}.el.sm .x .why{font-size:20px}
+table.t.sm{font-size:22px}table.t.sm td{padding:10px 16px}table.t.sm th{padding:12px 16px;font-size:15px}
+table.t.sm td.n{font-size:24px}
+.er.sm{padding:14px 20px}.er.sm h4{font-size:25px;margin-bottom:6px}.er.sm p{font-size:20px}
+</style>
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Short-Field Approach and Landing (Seminole)","codes":["PA.IV.F","CA.IV.F","AI.VII.F"],"aircraft":"Piper Seminole · PA-44-180","back":"../../#maneuvers",
+"acs":{"PA.IV.F":["K1","K2","K3","R1","R2a","R2b","R2c","R2d","R2e","R3a","R3b","R4","R5","R6","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10","S11","S12","S13"],
+"CA.IV.F":["K1","K2","K3","R1","R2a","R2b","R2c","R2d","R2e","R3a","R3b","R4","R5","R6","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10","S11","S12","S13"],
+"AI.VII.F":["K1","K2","K3","K4","K5","R1","R2a","R2b","R2c","R2d","R2e","R3a","R3b","R4","R5","R6","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10","S11","S12","S13"]}}</script>
+<!-- original Seminole sprites drawn for this deck: top view (nose up), side view (nose right), front view; two nacelles, T-tail -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="pa-top" fill="currentColor"><path d="M0-34c2.8 0 4.2 4 4.2 10V17l-1.3 10h-5.8l-1.3-10V-24c0-6 1.4-10 4.2-10z"/><path d="M-50-7H50l-1.6 8.5H-48.4z"/><rect x="-20.5" y="-19" width="8" height="27" rx="3.6"/><rect x="12.5" y="-19" width="8" height="27" rx="3.6"/><path d="M-26.5-21.5h20M6.5-21.5h20" stroke="currentColor" stroke-width="1.8"/><path d="M-15 24h30v4.5h-30z"/><circle cy="-25" r="1.6" fill="#0b1424"/></g>
+<g id="pa-side" fill="currentColor"><path d="M-44-1L-33-4.5H12C23-4.5 32-2 38 1C32 4 23 5 12 5H-33L-44 2z"/><path d="M-44-1L-39-25H-33L-29-4.5z"/><path d="M-48-27.5H-25v3.2H-48z"/><path d="M4 1.5h21c4 0 6 1.3 6 2.8s-2 2.8-6 2.8H4z" opacity=".8"/><path d="M32-6v18" stroke="currentColor" stroke-width="1.4" opacity=".6"/><path d="M15-3.3h8v2.8h-8z" fill="#0b1424" opacity=".7"/><path d="M-2 5v4M27 5v4" stroke="currentColor" stroke-width="1.3"/><circle cx="-2" cy="10" r="2.3"/><circle cx="27" cy="10" r="2.3"/></g>
+<g id="pa-front" fill="currentColor"><path d="M-62-1H62v3.4H-62z"/><circle r="7.5"/><circle cx="-21" cy="2" r="5"/><circle cx="21" cy="2" r="5"/><path d="M-1.5-27h3v20h-3z"/><path d="M-13-29h26v3h-26z"/><path d="M-21-12v28M21-12v28" stroke="currentColor" stroke-width="1.3" opacity=".55"/></g>
+</defs></svg>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Takeoffs, landings &amp; go-arounds</span>Private · Commercial · CFI · AMEL</div>
+  <h1 class="b" style="margin-top:26px">Short-Field<br>Approach &amp;<br>Landing</h1>
+  <div class="sub b" style="max-width:760px">Piper Seminole PA-44-180 · flaps 40° · 75 KIAS at 3,800 lb · both throttles to idle over the runway</div>
+  <div class="codes b" style="max-width:900px"><span><b>PA.IV.F</b> Private ACS-6C</span><span><b>CA.IV.F</b> Commercial ACS-7B</span><span><b>AI.VII.F</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:110px;top:190px;width:860px;height:640px">
+    <svg class="dw" viewBox="0 0 1000 620">
+      <rect x="0" y="520" width="1000" height="100" class="ground"/>
+      <rect x="420" y="506" width="580" height="14" fill="#2a3346"/>
+      <g fill="#1d3a2a" stroke="#2f5a40" stroke-width="2"><path d="M300 520l26-96 26 96z"/><path d="M336 520l22-80 22 80z"/></g>
+      <path class="ghost" d="M20 120L470 486Q500 506 540 508H640"/>
+      <path id="hero" class="path draw" data-dur="3" d="M20 120L470 486Q500 506 540 508H640"/>
+      <path class="draw" data-d="3" d="M560 548H960" stroke="#3fe08f" stroke-width="4" marker-end="url(#arw-gr)" fill="none"/>
+      <text class="lbl b" x="40" y="96" data-d=".6">300 FT AGL · 75 KIAS · FLAPS 40°</text>
+      <text class="lbl b" x="380" y="400" data-d="1.4" style="fill:#ffb21f">CLEAR OF OBSTACLES:</text>
+      <text class="lbl b" x="380" y="428" data-d="1.4" style="fill:#ffb21f">BOTH THROTTLES TO IDLE</text>
+      <text class="lbl b" x="600" y="590" data-d="3.2" style="fill:#3fe08f">FLAPS UP · BRAKES</text>
+      <use href="#pa-side" class="fly acft" data-path="#hero" data-dur="6" data-scale="1.6" data-side data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers the short-field approach and landing for three tests, flown in the multiengine airplane: Private (PA.IV.F) and Commercial (CA.IV.F), both marked ASEL, AMEL in the ACS, and Flight Instructor (AI.VII.F). For a private or commercial applicant adding a multiengine land rating to a single-engine land certificate, Area IV Task F is one of the required tasks (Additional Rating Task Tables, ACS-6C p. 72, ACS-7B p. 72).</p><p>Airplane: Piper Seminole PA-44-180 with G1000. Numbers come from the Seminole POH (VB-2636) and the procedure from the Paragon PA-44 PTS REV 4.0, 08/2024 version, Task C (pp. 136–137). Confirm them against the POH in the airplane you fly.</p></aside>
+</section>
+
+<!-- 2 ROUTE -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from why to how the examiner grades it</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="560">objective · the twin difference</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="400" y="90">2 · Knowledge</text><text class="lbl" x="400" y="60">energy · speed · wind · runway · engine-out</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="800" y="490">3 · Seminole procedure</text><text class="lbl" x="800" y="520">Paragon Task C · POH checklists</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1190" y="70">4 · ACS standards</text><text class="lbl" x="1190" y="40">tolerances · risks · skills</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1470" y="380">5 · Common errors</text><text class="lbl" x="1470" y="410">AFH list · fix</text></g>
+      <use href="#pa-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.1"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS · AFH 9-20</span>Objective · AI K1</div>
+  <h2 class="b sm">Clear the obstacle, touch down on the point, stop in the shortest distance</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="call faa b sm"><span class="lbl">ACS objective · PA.IV.F / CA.IV.F</span>“…satisfactory knowledge, risk management, and skills associated with short-field approach and landing with emphasis on <b>proper use and coordination of flight controls</b>.”</div>
+      <div class="call b sm"><span class="lbl">CFI · AI.VII.F · K1</span>The CFI applicant “understands short-field approach and landing, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction,” and explains the <b>purpose of and procedures for</b> the task.</div>
+      <p class="lead b" style="font-size:28px">Purpose (AFH 9-20): fields with a <b class="cy">relatively short landing area</b>, or an approach <b class="cy">over obstacles</b> that limit the available landing area. The pilot needs precise, positive control of <b>rate of descent and airspeed</b>, little or no floating, and a stop in the <b>shortest possible distance</b>.</p>
+    </div>
+    <div class="col">
+      <figure class="fig b r"><div class="im"><img src="img/afh-9-20.webp" alt="FAA illustration: an airplane descends on a steep constant path over trees and a hill, touches down just past the runway numbers; the runway beyond is marked effective runway length"></div>
+        <figcaption><b>Figure 9-20.</b> Landing over an obstacle. AFH p. 9-21</figcaption></figure>
+      <div class="call poh b sm"><span class="lbl">Seminole · POH §4.5l</span>“For landings on short runways or runways with adjacent obstructions, a short field landing technique should be used in accordance with the charts in Section 5.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 24 · FAA-S-ACS-7B p. 24 · FAA-S-ACS-25 p. 41 · AFH FAA-H-8083-3C pp. 9-20, 9-21 · Seminole POH VB-2636 §4.5l (p. 4-24)</div>
+  <aside class="notes"><p>AFH 9-20: this low-speed type of power-on approach is closely related to the performance of flight near minimum controllable airspeeds.</p><p>The CFI applicant explains why the task exists: to land within a short field or a confined area, and to clear obstacles on the approach. In the Seminole the POH gives a separate short-field procedure and charts (Figure 5-35a for the school’s scimitar-blade propellers, Figure 5-37), so the AFH rule applies: use the AFM/POH procedure.</p></aside>
+</section>
+
+<!-- 4 THE TWIN DIFFERENCE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag">AFH 13-22</span>What changes in a twin · AI K1</div>
+  <h2 class="b sm">Same short-field elements, but two propellers blow over the wing</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 620">
+        <g transform="translate(380 330) scale(5.2)"><use href="#pa-top" class="acft"/></g>
+        <g stroke="#2ad8f0" stroke-width="5" fill="none" stroke-linecap="round" opacity=".9">
+          <path d="M296 180V420" stroke-dasharray="26 30"><animate attributeName="stroke-dashoffset" values="0;-56" dur=".7s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.55;.95;1" dur="8s" repeatCount="indefinite"/></path>
+          <path d="M464 180V420" stroke-dasharray="26 30"><animate attributeName="stroke-dashoffset" values="0;-56" dur=".7s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.55;.95;1" dur="8s" repeatCount="indefinite"/></path>
+        </g>
+        <text class="lbl b" x="20" y="60" style="fill:#2ad8f0">POWER ON: propeller blast over the wing</text>
+        <text class="lbl b" x="20" y="90" style="fill:#2ad8f0">adds some lift as well as thrust</text>
+        <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.5;.56;.94;1" dur="8s" repeatCount="indefinite"/>
+          <text class="lbl" x="20" y="560" style="fill:#ff4d5e">POWER CUT JUST AFTER THE OBSTACLE:</text>
+          <text class="lbl" x="20" y="590" style="fill:#ff4d5e">that lift is gone · sudden high sink rate</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b sm">
+        <li class="b">The primary elements <b>do not differ significantly</b> from a normal approach and landing.</li>
+        <li class="b">Emphasis: <b>full flaps</b>, a <b>stabilized approach with a constant angle of descent</b>, and <b>precise airspeed control</b>.</li>
+        <li class="b">Some AFM/POHs publish a slightly slower short-field speed. The Seminole does: <b class="cy">75 KIAS at maximum weight</b>, flaps 40°.</li>
+        <li class="b">Plan the approach so <b>no drastic power reductions</b> are needed after the obstacle; reduce power <b>smoothly to idle in the round out</b>.</li>
+      </ul>
+      <div class="call faa b sm"><span class="lbl">AFH 13-22</span>“Reducing power significantly, just after obstacle clearance, usually results in a sudden, high sink rate that may lead to a hard landing.”</div>
+      <div class="call faa b sm"><span class="lbl">AFH 13-20</span>With the higher wing loading and the drag from two windmilling propellers, <b>there is minimal float</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 13-20, 13-22 · Seminole POH VB-2636 §4.3(e), §4.5l · drawing by Savary Lesson Plans (original Seminole top view)</div>
+  <aside class="notes"><p>AFH 13-22: “Pilots should keep in mind that the propeller blast blows over the wings providing some lift in addition to thrust.” That is why the AFH wants the approach planned so that no drastic power reduction is needed after the obstacle.</p><p>AFH 13-20 adds that full stall landings are generally undesirable in twins: the airplane is held off as with a high performance single-engine model, touching down on the mains before a full stall. Note that the POH landing charts list “Touchdown: FULL STALL” as an associated condition of the published distances.</p></aside>
+</section>
+
+<!-- 5 SECTION KNOWLEDGE -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K1–K3 · AI K2–K4</div>
+  <h2 class="b" style="font-size:96px">Energy, speed, wind,<br>runway and the second engine</h2>
+</section>
+
+<!-- 6 STABILIZED APPROACH CONCEPT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · AI K2</span>Stabilized approach concept</div>
+  <h2 class="b">On a stable path the aiming point stops moving</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 600">
+        <rect x="0" y="500" width="960" height="100" class="ground"/>
+        <rect x="380" y="486" width="580" height="14" fill="#2a3346"/>
+        <line x1="20" y1="60" x2="960" y2="60" stroke="#1c2a44" stroke-width="2"/>
+        <text class="lbl" x="840" y="50">HORIZON</text>
+        <path class="ghost" d="M40 140L560 486"/>
+        <path id="ap" class="path draw" data-dur="2.4" d="M40 140L500 446Q540 476 600 482L680 484"/>
+        <circle class="pt" cx="560" cy="490" r="10"/>
+        <text class="lbl b" x="470" y="540" data-d="1" style="fill:#ffb21f">AIMING POINT</text>
+        <rect class="b" data-d="2.2" x="600" y="478" width="90" height="18" fill="rgba(63,224,143,.45)"/>
+        <text class="lbl b" x="640" y="580" data-d="2.4" style="fill:#3fe08f">TOUCHDOWN (after the round out)</text>
+        <path class="b" data-d="1.6" d="M150 60V214" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="8 6"/>
+        <path class="b" data-d="1.8" d="M330 60V334" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="8 6"/>
+        <text class="lbl b" x="350" y="120" data-d="1.8" style="fill:#2ad8f0">horizon-to-aim-point</text>
+        <text class="lbl b" x="350" y="148" data-d="1.8" style="fill:#2ad8f0">gap stays constant</text>
+        <use href="#pa-side" class="fly acft" data-side data-path="#ap" data-dur="5" data-d="2.4" data-scale="1.4" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b sm"><span class="lbl">AFH 9-4</span>“A stabilized approach is one in which the pilot establishes and maintains a constant-angle glide path towards a predetermined point on the landing runway.”</div>
+      <div class="call faa b sm"><span class="lbl">AFH 13-20 · multiengine</span>On final and within 500 feet AGL: <b>on speed, in trim, configured for landing</b>, tracking the extended centerline, in a <b>constant angle of descent</b> toward an aim point in the touchdown zone.</div>
+      <ul class="b sm">
+        <li class="b">The aiming point <b>does not move</b> in the windscreen; objects short of it move down, objects beyond it move up.</li>
+        <li class="b">Aim point moving <b>down</b> from the horizon: true aim point is <b>farther</b>. Moving <b>up</b>: it is <b>closer</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 9-4, 9-5, 13-20 · drawing by Savary Lesson Plans, not to scale</div>
+  <aside class="notes"><p>AFH 9-5: the aiming point is not where the airplane touches down; the round out carries it farther down the runway. In the Seminole the AFH notes minimal float (13-20), so the aiming point and the touchdown point sit close together on a well-flown short-field approach.</p><p>Scan (AFH 9-6): aiming point → horizon → objects along the runway → an area well short of the runway → back to the aiming point, with a periodic glance at the airspeed indicator.</p></aside>
+</section>
+
+<!-- 7 STABILIZED CRITERIA -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · AI K2 · S6</span>Stabilized criteria</div>
+  <h2 class="b sm">Seven elements make an approach stable; 300 ft AGL is the last gate</h2>
+  <div class="row">
+    <table class="t sm b col">
+      <tr><th>AFH element (typical piston)</th><th>Seminole short field</th></tr>
+      <tr><td class="k">1 · Glide path: constant, typically 3° (obstructions permitting)</td><td>Slightly steeper over an obstacle (AFH 9-21)</td></tr>
+      <tr><td class="k">2 · Heading: track the centerline; bank normally ≤ 15° on final</td><td>Crab on final, sideslip in the flare (Paragon 6)</td></tr>
+      <tr><td class="k">3 · Airspeed: +10/−5 of the AFM speed, 1.3 VSO, or placard</td><td class="n">75 KIAS at 3,800 lb</td></tr>
+      <tr><td class="k">4 · Configuration: flaps as required, gear down, in trim</td><td>Flaps 40°, three green, trimmed</td></tr>
+      <tr><td class="k">5 · Descent rate: generally 500–1,000 fpm; &gt; 500 fpm reduced before 300 ft</td><td>Steady, small corrections</td></tr>
+      <tr><td class="k">6 · Power: appropriate, not below the AFM approach minimum</td><td>Both throttles, used to hold the path</td></tr>
+      <tr><td class="k">7 · Briefings and checklists done before the approach</td><td>POH Approach and Landing checklist</td></tr>
+    </table>
+    <div class="col w40">
+      <div class="call pf b sm"><span class="lbl">Paragon · pp. 129, 136</span>Stabilized with all before-landing checks done <b class="wh">prior to 300 ft AGL</b>. Verbal final configuration check no later than 300 ft: <b class="wh">“GUMPS complete, Flaps (XX degrees), Stabilized.”</b> Then: <b class="wh">“Three green, no red, one in the mirror.”</b></div>
+      <div class="call pf b sm"><span class="lbl">Paragon p. 129</span>Pilots should not change aircraft configurations (flap settings) <b>below 300 feet AGL</b>.</div>
+      <div class="call warn b sm"><span class="lbl">AFH 9-6 · go-around gate</span>Go around if not stabilized by 500 ft above airport elevation in VMC; in the pattern, go around immediately if the approach becomes unstabilized below 300 ft AGL.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 9-6, 9-21 · Paragon PA-44 Supplement Rev 4.0 p. 129 (notes), p. 136 (Task C steps 4, 6) · Seminole POH VB-2636 §4.3(e), §4.5l</div>
+  <aside class="notes"><p>AFH 9-6: focus on the elements that lead to a stabilized approach rather than the order of the elements or the insistence on meeting every criterion.</p><p>GUMPS (Paragon p. 129): Gas, Undercarriage down, Mixture rich, Props full, Switches. “One in the mirror” refers to the nose gear seen in the mirror on the left engine nacelle (POH §4.5l).</p></aside>
+</section>
+
+<!-- 8 ENERGY AND PATH CORRECTIONS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · AI K2 · S6</span>Energy management</div>
+  <h2 class="b sm">Throttles set total energy; the stabilator shares it between height and speed</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <rect x="0" y="470" width="900" height="90" class="ground"/>
+        <rect x="540" y="456" width="360" height="14" fill="#2a3346"/>
+        <circle class="pt" cx="600" cy="463" r="9"/>
+        <text class="lbl" x="560" y="510" style="fill:#ffb21f">AIM POINT</text>
+        <path class="draw" d="M40 140L600 460" stroke="#3fe08f" stroke-width="6" fill="none"/>
+        <text class="lbl b" x="210" y="290" data-d=".6" style="fill:#3fe08f">ON PATH</text>
+        <path id="hi" class="draw" data-d="1" d="M40 40L300 160Q360 200 420 290L600 460" stroke="#ffb21f" stroke-width="4" stroke-dasharray="12 8" data-keepdash fill="none"/>
+        <text class="lbl b" x="330" y="140" data-d="1.4" style="fill:#ffb21f">HIGH: power ↓ · nose ↓</text>
+        <path id="lo" class="draw" data-d="1.8" d="M40 250L250 370Q300 395 360 392L420 392Q460 395 520 420L600 460" stroke="#2ad8f0" stroke-width="4" stroke-dasharray="12 8" data-keepdash fill="none"/>
+        <text class="lbl b" x="40" y="448" data-d="2.2" style="fill:#2ad8f0">LOW: power ↑ · nose ↑</text>
+        <use href="#pa-side" class="fly acft" data-side data-path="#hi" data-dur="5" data-d="2.4" data-scale="1.1" data-loop/>
+        <use href="#pa-side" class="fly acft" data-side data-path="#lo" data-dur="5" data-d="2.4" data-scale="1.1" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b sm"><span class="lbl">AFH 4-4</span>“The throttle then is the total energy controller.” … “Thus, the elevator is the energy distribution controller.”</div>
+      <ul class="b sm">
+        <li class="b"><b>Touchdown would be well beyond the aim point:</b> reduce power while lowering the pitch to steepen the path.</li>
+        <li class="b"><b>Obstacle clearance in doubt:</b> increase power while raising the pitch to shallow the path.</li>
+        <li class="b">At high AOA and low speed, <b class="am">more pitch alone increases the rate of descent</b>.</li>
+      </ul>
+      <div class="call warn b sm"><span class="lbl">AFH 9-4 · 9-6</span>Stretching the approach with pitch alone leads to an excessive descent rate or a low altitude stall. Retracting flaps to fix an undershoot risks a sudden loss of lift and an excessive sink rate.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 4-4, 9-4, 9-6, 9-22 · drawing by Savary Lesson Plans, not to scale</div>
+  <aside class="notes"><p>AFH 4-4: the throttle and elevator are energy state controls; neither controls altitude or airspeed independently. In the Seminole the stabilator plays the elevator's role and the two throttles are moved together.</p><p>AFH 9-6: correct deviations early so the corrections near the runway stay small. An airplane that is low and slow may be on the back side of the power curve and need a substantial increase in power to regain the path.</p><p>Paragon arrival step 12 (p. 133): “Use power to maintain glide path and use pitch to maintain airspeed making adjustments as necessary to maintain a stabilized approach.”</p></aside>
+</section>
+
+<!-- 9 RUNWAY SHAPE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">Sight picture · S5</span>Runway shape</div>
+  <h2 class="b">The runway's shape tells you high, low or on path</h2>
+  <figure class="fig b" style="max-width:1500px;margin:0 auto;flex:0 1 auto"><div class="im"><img src="img/afh-9-7.webp" alt="FAA illustration: three cockpit views of runway 25. Too high: the runway looks long and narrow. Proper descent angle. Too low: the runway looks short and wide"></div>
+    <figcaption><b>Figure 9-7.</b> Change in runway shape if approach becomes narrow or steep. AFH p. 9-6</figcaption></figure>
+  <div class="grid g3" style="margin-top:26px">
+    <div class="card b"><h3 class="am">Too high</h3><p>Approach steepens: the runway appears <b>longer and narrower</b>.</p></div>
+    <div class="card b"><h3 class="gr">On path</h3><p>Stabilized: the trapezoid <b>keeps its shape</b>, it just grows.</p></div>
+    <div class="card b"><h3 class="cy">Too low</h3><p>Approach shallows: the runway appears to <b>shorten and become wider</b>.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 9-5, 9-6 (Figure 9-7)</div>
+  <aside class="notes"><p>AFH 9-5: during a stabilized approach the runway shape does not change. Over an obstacle the Seminole picture is a little steeper than a normal approach; what matters is that the shape stays constant once the path is set.</p></aside>
+</section>
+
+<!-- 10 APPROACH SPEED -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · AI K3 · S7</span>Approach speed</div>
+  <h2 class="b sm">75 KIAS at 3,800 lb, slower when lighter, and well below the blue line</h2>
+  <div class="row">
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 560 640">
+        <rect x="200" y="20" width="160" height="600" rx="10" fill="#0b1424" stroke="#1c2a44" stroke-width="2"/>
+        <!-- scale: y = 620 - (kt-40)*10 ; 40 kt at 620, 100 kt at 20 -->
+        <rect x="200" y="20" width="14" height="450" fill="#f7f4ec"/>
+        <rect x="216" y="20" width="12" height="430" fill="#3fe08f" opacity=".85"/>
+        <g class="lbl" text-anchor="end"><text x="190" y="577">45</text><text x="190" y="527">50</text><text x="190" y="477">55</text><text x="190" y="427">60</text><text x="190" y="377">65</text><text x="190" y="327">70</text><text x="190" y="277">75</text><text x="190" y="227">80</text><text x="190" y="177">85</text><text x="190" y="127">90</text><text x="190" y="77">95</text></g>
+        <g stroke="#8592a8" stroke-width="2"><path d="M200 570h-12M200 520h-12M200 470h-12M200 420h-12M200 370h-12M200 320h-12M200 270h-12M200 220h-12M200 170h-12M200 120h-12M200 70h-12"/></g>
+        <path d="M200 460H360" stroke="#ff4d5e" stroke-width="5"/>
+        <text class="lbl" x="372" y="452" style="fill:#ff4d5e">56 red line · VMCA</text>
+        <path d="M200 140H360" stroke="#5b8cff" stroke-width="5"/>
+        <text class="lbl" x="372" y="148" style="fill:#5b8cff">88 blue line · VYSE</text>
+        <text class="lbl" x="372" y="500" style="fill:#f7f4ec">55 bottom of the</text>
+        <text class="lbl" x="372" y="526" style="fill:#f7f4ec">white band</text>
+        <g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 70;0 70;0 130;0 130;0 0" keyTimes="0;.2;.3;.5;.6;.85;1" dur="9s" repeatCount="indefinite"/>
+          <path d="M360 270l-26-14v28z" fill="#ff4fd8"/><path d="M200 270H360" stroke="#ff4fd8" stroke-width="3" stroke-dasharray="6 5"/>
+          <rect x="390" y="246" width="160" height="48" rx="6" fill="#03060c" stroke="#ff4fd8" stroke-width="2"/>
+          <text x="470" y="278" text-anchor="middle" style="fill:#ff4fd8;font-size:24px">BUG</text></g>
+        <text class="lbl" x="20" y="636">KIAS · drawn to scale</text>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t sm b">
+        <tr><th>Weight (lb)</th><th>Approach speed (KIAS)</th></tr>
+        <tr><td class="k">3,800 (maximum)</td><td class="n">75</td></tr>
+        <tr><td class="k">3,500</td><td class="n">72</td></tr>
+        <tr><td class="k">3,000</td><td class="n">67</td></tr>
+        <tr><td class="k">2,500</td><td class="n">62</td></tr>
+      </table>
+      <div class="call poh b sm"><span class="lbl">POH §4.3(e) · §2.3 · §2.5 · as printed</span>“Landing Final Approach Speed (Flaps 40 degrees) Short Field Effort … <b class="wh">75 KIAS</b>” · “Vmca for this airplane is defined by aerodynamic stall.” (Vmca <b class="wh">56 KIAS</b>) · “White Band (Flap Down) <b class="wh">55 KTS to 111 KTS</b>” · “Blue Line … <b class="wh">88 KTS</b>”</div>
+      <div class="call faa b sm"><span class="lbl">PHAK 11-17</span>“A ten percent excess landing speed causes at least a 21 percent increase in landing distance.”</div>
+      <div class="call warn b sm"><span class="lbl">Engine-out awareness · POH §3.3</span>75 KIAS with full flaps is below VXSE 82 and VYSE 88 KIAS: see the engine-failure slide before flying this final.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §2.3, §2.5 (p. 2-2), §3.3 (p. 3-7), §4.3 (p. 4-2), Figure 5-35a speed schedule (p. 5-33) · Paragon PA-44 Supplement Rev 4.0 p. 137 · PHAK FAA-H-8083-25C p. 11-17 · tape drawn by Savary Lesson Plans</div>
+  <aside class="notes"><p>The weight table is printed on the POH landing chart (Figure 5-35a) and reproduced by Paragon on p. 137 with the note “POH p. 5-33.” The POH chart example uses 68 KIAS at 3,107 lb. The magenta bug in the drawing moves 75 → 68 → 62 to show the speed coming down with weight.</p><p>The ACS 1.3 VSO rule applies only when the manufacturer publishes no approach speed; the Seminole POH publishes one. Calculated for perspective only: 1.3 × 55 = 71.5 KIAS.</p><p>AFH 13-20: when a manufacturer does not furnish a speed, a twin's final approach is flown no slower than VYSE until short final with the landing assured, and never below VMC. Here the POH does furnish the short-field speed.</p></aside>
+</section>
+
+<!-- 11 ATMOSPHERE WEIGHT WIND -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · AI K3 · R2c</span>Atmosphere, weight and wind</div>
+  <h2 class="b sm">Same indicated speed, different groundspeed: that changes the distance</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 560">
+        <text class="lbl-lg" x="20" y="40">75 KIAS on final · groundspeed</text>
+        <g class="lbl"><text x="20" y="150">10 kt headwind</text><text x="20" y="290">calm</text><text x="20" y="430">10 kt tailwind</text></g>
+        <path class="draw" data-d=".3" d="M290 140H550" stroke="#3fe08f" stroke-width="44" fill="none"/>
+        <path class="draw" data-d=".7" d="M290 280H590" stroke="#2ad8f0" stroke-width="44" fill="none"/>
+        <path class="draw" data-d="1.1" d="M290 420H630" stroke="#ff4d5e" stroke-width="44" fill="none"/>
+        <g class="b" data-d="1.3"><text class="lbl" x="564" y="148" style="fill:#3fe08f">≈ 65 kt</text><text class="lbl" x="604" y="288" style="fill:#2ad8f0">≈ 75 kt</text><text class="lbl" x="644" y="428" style="fill:#ff4d5e">≈ 85 kt</text></g>
+        <use href="#pa-top" class="acft" transform="translate(290 140) rotate(90) scale(.7)"/>
+        <use href="#pa-top" class="acft" transform="translate(290 280) rotate(90) scale(.7)"/>
+        <use href="#pa-top" class="acft" transform="translate(290 420) rotate(90) scale(.7)"/>
+        <text class="lbl b" x="20" y="520" data-d="1.6">groundspeed = calculated, sea level, wind straight down the runway</text>
+      </svg>
+    </div>
+    <table class="t sm b col">
+      <tr><th>Factor</th><th>Effect on minimum landing distance (PHAK)</th></tr>
+      <tr><td class="k">Density altitude</td><td>Same IAS, higher TAS: ≈ <b class="wh">3.5%</b> more per 1,000 ft; 5,000 ft is <b class="wh">16%</b> longer than sea level</td></tr>
+      <tr><td class="k">Gross weight</td><td>+10% weight → +5% landing velocity, <b class="wh">+10% distance</b></td></tr>
+      <tr><td class="k">Wind</td><td>The principal effect is the change in <b>groundspeed at touchdown</b></td></tr>
+      <tr><td class="k">Tailwind</td><td>10 kt tailwind → about <b class="am">21%</b> more distance</td></tr>
+      <tr><td class="k">Landing speed</td><td>+10% speed → <b class="am">20%</b> more distance</td></tr>
+      <tr><td class="k">Slope &amp; surface</td><td>Small correction for ordinary slope; <b>significant</b> effect of snow, ice or soft ground</td></tr>
+    </table>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C p. 11-17 · groundspeeds calculated (75 ± 10 kt) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>PHAK 11-17: the most critical landing conditions are combinations of high gross weight, high density altitude and unfavorable wind. The airplane lands at a particular airspeed independent of the wind, so the wind's main effect is on groundspeed at touchdown.</p><p>The PHAK gives two speed figures (“at least 21 percent” for 10% excess speed in the text, and “20 percent” in the summary). The point to teach: extra speed costs a disproportionate amount of runway.</p></aside>
+</section>
+
+<!-- 12 POH PERFORMANCE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">R1 · K2</span>Seminole landing performance</div>
+  <h2 class="b sm">The POH example needs 1,362 ft over a 50 ft obstacle, 542 ft of it on the ground</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 560">
+        <g stroke="#1c2a44" stroke-width="1.5"><line x1="200" y1="60" x2="200" y2="470"/><line x1="200" y1="470" x2="840" y2="470"/>
+          <line x1="440" y1="60" x2="440" y2="470"/><line x1="680" y1="60" x2="680" y2="470"/></g>
+        <g class="lbl"><text x="190" y="505">0</text><text x="400" y="505">600</text><text x="630" y="505">1,200 ft</text></g>
+        <text class="lbl" x="20" y="140">Air (50 ft</text><text class="lbl" x="20" y="166">→ touchdown)</text>
+        <text class="lbl" x="20" y="275">Ground roll</text>
+        <text class="lbl" x="20" y="400">Total over</text><text class="lbl" x="20" y="426">50 ft</text>
+        <path class="draw" data-d=".3" d="M200 145H528" stroke="#ff4fd8" stroke-width="56" fill="none"/>
+        <path class="draw" data-d=".9" d="M200 270H417" stroke="#2ad8f0" stroke-width="56" fill="none"/>
+        <path class="draw" data-d="1.5" d="M200 395H528" stroke="#ff4fd8" stroke-width="56" fill="none"/>
+        <path class="draw" data-d="2" d="M528 395H745" stroke="#2ad8f0" stroke-width="56" fill="none"/>
+        <text class="lbl b" x="542" y="154" data-d="1" style="fill:#ff4fd8">≈ 820 ft (calculated)</text>
+        <text class="lbl b" x="432" y="279" data-d="1.4" style="fill:#2ad8f0">542 ft</text>
+        <text class="lbl-lg b" x="745" y="352" text-anchor="end" data-d="2.6" style="fill:#f7f4ec">1,362 ft</text>
+        <text class="lbl" x="200" y="545">680 ft PA · 8 °C · 3,107 lb · 5 kt headwind · 68 KIAS</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b sm"><span class="lbl">POH Figure 5-35a · scimitar blade propellers · associated conditions as printed</span>Wing Flaps: <b class="wh">40°</b> · Power: IDLE · Runway: PAVED, LEVEL &amp; DRY · Touch Down: <b class="wh">FULL STALL</b> · Approach Speed: AS SCHEDULED. Chart example: <b class="wh">1,362 ft</b>.</div>
+      <div class="call pf b sm"><span class="lbl">Paragon p. 129</span>“Add 50% to landing distance for partial flap landings and contaminated surfaces.” Example: 1,362 × 1.5 ≈ <b class="wh">2,043 ft</b>. Both at once: add 50% twice, 1,362 × 2.25 ≈ <b class="wh">3,065 ft</b> (calculated).</div>
+      <div class="call warn b sm"><span class="lbl">POH §5.3 · warning</span>“Performance should not be extrapolated beyond the limits shown on the charts.”</div>
+      <ul class="b sm">
+        <li class="b">Compare the result with the runway left <b>after</b> any obstacle, displaced threshold or LAHSO point.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §5.3 (p. 5-2), Figure 5-35a (p. 5-33), Figure 5-37 (p. 5-34) chart examples · Paragon PA-44 Supplement Rev 4.0 p. 129 · air distance calculated: 1,362 − 542 = 820 ft · +50% values calculated (see notes)</div>
+  <aside class="notes"><p>Paragon +50% math (calculated): 1,362 × 1.5 = 2,043 ft. When partial flaps and a contaminated surface apply together, the 50% is added twice: 1,362 × 1.5 × 1.5 = 1,362 × 2.25 = 3,064.5 ≈ 3,065 ft. Air distance (calculated): 1,362 − 542 = 820 ft.</p><p>The school airplanes have Hartzell scimitar-blade propellers, so the landing chart is Figure 5-35a, titled “Scimitar Blade Propellers (see Section 1.7)” (p. 5-33); its example: 680 ft pressure altitude, 8 °C, 3,107 lb, 5 kt headwind, 68 KIAS, 1,362 ft. The ground roll chart (Figure 5-37) has no separate propeller version; its example is 542 ft.</p><p>Read the charts in order: outside air temperature → pressure altitude → reference line → weight → reference line → wind component → distance. The approach speed for the weight is read along the top of the weight section.</p></aside>
+</section>
+
+<!-- 13 GUSTS WIND SHEAR WAKE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · R2b · R2d</span>Gusts, wind shear and wake</div>
+  <h2 class="b sm">Add half the gust factor, expect shear, land beyond a larger aircraft's touchdown</h2>
+  <div class="row">
+    <div class="col w50">
+      <figure class="fig b"><div class="im"><img src="img/phak-12-17.webp" alt="FAA illustration of a microburst: a strong downdraft spreads into an outflow; an airplane first meets an increasing headwind, then the downdraft, then an increasing tailwind that pushes it below its intended path"></div>
+        <figcaption><b>Figure 12-17.</b> Effects of a microburst wind. PHAK p. 12-11</figcaption></figure>
+      <div class="call faa b sm"><span class="lbl">PHAK 12-11</span>An encounter during approach involves the same sequence of wind changes and “could force the plane to the ground short of the runway.”</div>
+    </div>
+    <div class="col">
+      <div class="card b" style="padding:20px 26px"><h3 class="cy">Gusts</h3><p class="mini">AFH 9-21: in gusty air, add <b>no more than one-half the gust factor</b>. Wind 10G20 → gust factor 10 → <b class="wh">75 + 5 = 80 KIAS</b> (calculated, at 3,800 lb).</p></div>
+      <div class="card b" style="padding:20px 26px"><h3 class="am">Wind shear</h3><p class="mini">A headwind changing to a tailwind <b>decreases airspeed and performance</b>; a tailwind changing to a headwind increases them. Be prepared to react immediately.</p></div>
+      <div class="card b" style="padding:20px 26px"><h3 class="rd">Wake turbulence</h3><p class="mini">Landing behind a larger aircraft on the same runway: <b>stay at or above its final approach flight path, note its touchdown point, land beyond it</b> (AIM 7-4-6).</p></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 9-21 · PHAK FAA-H-8083-25C p. 12-11 (Figure 12-17) · AIM 7-4-6 · gust example calculated</div>
+  <aside class="notes"><p>PHAK 12-11: low-level wind shear is commonly associated with passing frontal systems, thunderstorms, temperature inversions and strong upper level winds. Microburst activity may be shown by an intense rain shaft at the surface but virga at cloud base, and a ring of blowing dust is often the only visible clue. Many flights involve airports that lack microburst alerting equipment.</p><p>Wake versus short field: landing beyond a larger airplane's touchdown point may leave too little runway for the Seminole's planned distance. If the numbers do not work, ask for spacing, another runway, or go somewhere else (R1, R2d).</p></aside>
+</section>
+
+<!-- 14 CROSSWIND -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · AI K4 · R2a · S8</span>Wind correction techniques</div>
+  <h2 class="b sm">Crab on final, change to the sideslip in the flare: rudder for the nose, ailerons for drift</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 600">
+        <rect x="100" y="40" width="170" height="520" fill="#2a3346"/>
+        <path d="M185 60V540" stroke="#f7f4ec" stroke-width="4" stroke-dasharray="26 22"/>
+        <rect x="490" y="40" width="170" height="520" fill="#2a3346"/>
+        <path d="M575 60V540" stroke="#f7f4ec" stroke-width="4" stroke-dasharray="26 22"/>
+        <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -400" dur="5s" repeatCount="indefinite"/>
+          <use href="#pa-top" class="acft" transform="translate(185 500) rotate(-14) scale(1.25)"/></g>
+        <g><animateTransform attributeName="transform" type="translate" values="0 0;0 -400" dur="5s" repeatCount="indefinite"/>
+          <use href="#pa-top" class="acft" transform="translate(575 500) scale(1.25)"/></g>
+        <path class="draw" d="M10 300H90" stroke="#2ad8f0" stroke-width="6" marker-end="url(#arw-cy)" fill="none"/>
+        <text class="lbl b" x="10" y="280" data-d=".4" style="fill:#2ad8f0">WIND</text>
+        <path class="draw" d="M400 300H480" stroke="#2ad8f0" stroke-width="6" marker-end="url(#arw-cy)" fill="none"/>
+        <text class="lbl-lg b" x="120" y="595" data-d=".6" style="fill:#ffb21f">CRAB · final</text>
+        <text class="lbl-lg b" x="480" y="595" data-d=".8" style="fill:#3fe08f">SIDESLIP · flare</text>
+        <g transform="translate(690 120)"><circle r="62" fill="#03060c" stroke="#1c2a44" stroke-width="2"/>
+          <use href="#pa-front" class="acft" transform="rotate(-10) scale(.85)"/></g>
+        <text class="lbl" x="620" y="30">from behind</text>
+        <text class="lbl b" x="676" y="216" data-d="1.2">upwind</text><text class="lbl b" x="676" y="242" data-d="1.2">wing down</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b sm"><span class="lbl">Paragon Task C step 6</span>“While transitioning from approach pitch to landing pitch, the pilot must transition from the crab to the sideslip correcting for any crosswind encountered. The pilot must control the nose of the airplane with the rudder and the drift of the airplane with the ailerons.”</div>
+      <div class="call faa b sm"><span class="lbl">AFH 13-21</span>Touch down on the <b>upwind main first</b>, then the downwind main, then the nose gear; follow through with <b>increasing aileron into the wind</b> until full deflection.</div>
+      <div class="call poh b sm"><span class="lbl">POH §4.5l</span>“If a crosswind or high-wind landing is necessary, approach with higher than normal speed and with zero to 25 degrees of flaps.” … “Avoid prolonged side slips with a low fuel indication.” “The maximum demonstrated crosswind component during landing is <b class="wh">17 KTS</b>.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 Supplement Rev 4.0 p. 136 (step 6) · AFH FAA-H-8083-3C pp. 13-21, 13-22 · Seminole POH VB-2636 §4.3(g), §4.5l (p. 4-23) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 13-21: a multiengine airplane is often easier to land in a crosswind than a single because of its higher approach and landing speed; the principles are the same. Before touchdown the longitudinal axis must be aligned with the centerline to avoid side loads on the landing gear.</p><p>AFH 13-22: where to change from crab to sideslip depends on experience: skilled pilots in the round out, less experienced pilots farther out. Some airplanes limit slip duration (30 seconds is the AFH example) because fuel in the lowered wing flows away from the pickup. Some pilots use differential power to help; practice it with an instructor first.</p><p>Short field and crosswind conflict: the POH crosswind technique uses 0–25° of flaps and a higher speed, while the short-field technique uses full flaps and 75 KIAS. A partial-flap landing adds 50% to the planned distance (Paragon p. 129). Plan for it before choosing the runway (R1, R2a).</p></aside>
+</section>
+
+<!-- 15 ENGINE-OUT AWARENESS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag rd">Multiengine</span>Engine failure on a short-field final · R3a · R5</div>
+  <h2 class="b sm">Gear down, flaps 40°, 75 KIAS: on one engine you are committed to land</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 620">
+        <text class="lbl-lg" x="20" y="36">POH single-engine climb penalties</text>
+        <g class="lbl"><text x="20" y="104">Gear down, flaps up</text><text x="20" y="184">Flaps 25°, gear down</text><text x="20" y="264">Flaps full, gear down</text><text x="20" y="344">Prop windmilling</text><text x="20" y="370" style="font-size:20px">(gear and flaps up)</text></g>
+        <path class="draw" data-d=".2" d="M340 96H440" stroke="#ffb21f" stroke-width="40" fill="none"/>
+        <path class="draw" data-d=".5" d="M340 176H536" stroke="#ffb21f" stroke-width="40" fill="none"/>
+        <path class="draw" data-d=".8" d="M340 256H550" stroke="#ff4d5e" stroke-width="40" fill="none"/>
+        <path class="draw" data-d="1.1" d="M340 336H420" stroke="#ffb21f" stroke-width="40" fill="none"/>
+        <g class="lbl b" data-d="1.3"><text x="452" y="104">−250 fpm</text><text x="548" y="184">−490 fpm</text><text x="562" y="264" style="fill:#ff4d5e">−525 fpm</text><text x="432" y="344">−200 fpm</text></g>
+        <g transform="translate(380 500)">
+          <use href="#pa-top" class="acft" transform="scale(1.9)"/>
+          <path d="M-50-41h38" stroke="#ff4d5e" stroke-width="5"/>
+          <path d="M12-41h38" stroke="#3fe08f" stroke-width="5"><animateTransform attributeName="transform" type="rotate" values="0 31 -41;180 31 -41" dur=".25s" repeatCount="indefinite"/></path>
+          <path class="draw" data-d="1.6" d="M-30-90Q-90-110-120-70" stroke="#ff4d5e" stroke-width="4" fill="none" marker-end="url(#arw)" color="#ff4d5e"/>
+          <text class="lbl b" x="120" y="-10" data-d="1.8" style="fill:#ff4d5e">yaw and roll toward</text>
+          <text class="lbl b" x="120" y="16" data-d="1.8" style="fill:#ff4d5e">the failed engine</text>
+        </g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b sm"><span class="lbl">AFH 13-35</span>“…once the airplane is on final approach with landing gear and flaps extended, it is committed to land on the intended runway, on another runway, a taxiway, or grassy infield.” Altitude losses of <b>500 feet or more</b> while cleaning up at VYSE are not unusual.</div>
+      <div class="call warn b sm"><span class="lbl">POH §3.5a · warning / caution</span>“Under some conditions of loading and density altitude, aircraft single engine climb performance and obstacle clearance may make a one engine inoperative go-around impossible.” “A one engine inoperative go-around should be avoided if at all possible.”</div>
+      <div class="call faa b sm"><span class="lbl">AFH 13-1</span>Losing one engine loses 50 percent of the power and reduces climb performance <b>80 to 90 percent</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §3.5a (pp. 3-14 to 3-16) · AFH FAA-H-8083-3C pp. 13-1, 13-34, 13-35 · Paragon PA-44 Rev 4.0 p. 66 (yaw/roll) · drawing by Savary Lesson Plans (bars to scale)</div>
+  <aside class="notes"><p>The ACS does not add an engine-failure element to this task, but a short-field final in the Seminole is flown slower than VXSE (82 KIAS) and VYSE (88 KIAS), fully configured. The POH penalties show why the AFH treats a fully configured single-engine airplane on final as committed to land.</p><p>The planned one-engine-inoperative landing is a different procedure (POH §3.5a One Engine Inoperative Landing: flaps 25°, final approach speed 90 KIAS when landing is assured; Paragon Task D, p. 138). It is taught in the Approach and Landing with an Inoperative Engine deck.</p><p>AFH 13-34: an engine failure at low power in a descent can be deceiving: the dramatic yaw and performance loss are absent.</p></aside>
+</section>
+
+<!-- 16 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon PA-44 Rev 4.0</span>Task C · Short-Field Approach and Landing</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Seminole</h2>
+</section>
+
+<!-- 17 PATTERN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–2</span>Arrival and pattern · S1 · S2 · S3</div>
+  <h2 class="b sm">The pattern configures the airplane one step at a time</h2>
+  <div class="row">
+    <div class="col w50">
+      <figure class="fig b l"><div class="im"><img src="img/afh-13-10.webp" alt="FAA illustration of a twin flying a traffic pattern: approaching the pattern, descent checklist and slow down; downwind, flaps to approach position, gear down, before landing checklist; base leg, gear check and traffic check; final, gear check and landing flaps; airspeed 1.3 VSO or manufacturer's recommended"></div>
+        <figcaption><b>Figure 13-10.</b> Normal two-engine approach and landing. AFH p. 13-21</figcaption></figure>
+      <div class="call warn b sm"><span class="lbl">Paragon p. 129 · caution</span>Straight-in approaches to airports without an operating control tower are prohibited.</div>
+    </div>
+    <div class="proc tight col">
+      <div><b>Enter</b> at 45° to downwind, <b class="cy">110 KIAS</b> (about 20" MAP / 2,400 RPM); scan for traffic.<span class="co">PATTERN STEPS 2–5</span></div>
+      <div><b>Midfield, below 140 KIAS (VLO):</b> gear down; “3 green, no red, 1 in the mirror.”<span class="co">PATTERN STEP 6 · BEFORE LANDING CHECKLIST</span></div>
+      <div><b>Abeam the touchdown point:</b> power 15", flaps 10° (111 KIAS max), descend at <b class="cy">100 KIAS</b>.<span class="co">PATTERN STEPS 7–8</span></div>
+      <div><b>Base</b> (about 45° from the approach end): flaps 25°, <b class="cy">90 KIAS</b>, second GUMPS.<span class="co">PATTERN STEPS 9–10</span></div>
+      <div><b>Final:</b> ensure it is clear, turn to line up with the runway.<span class="co">PATTERN STEP 11 · ACS S3, S4</span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 Supplement Rev 4.0 pp. 128–129 (Traffic Pattern Operations, Task A, steps 2–11 and caution), pp. 132–133 (Arrival Procedures), p. 136 (Task C steps 1–2) · AFH FAA-H-8083-3C pp. 13-20, 13-21 (Figure 13-10)</div>
+  <aside class="notes"><p>Paragon Task C steps 1–2: ensure all necessary checklists are completed before landing, and fly the appropriate traffic pattern and arrival procedures as previously described. Task C then takes over on final (next slides).</p><p>AFH 13-20: the pattern is flown at higher indicated airspeeds than most singles; an early start on the before-landing checklist gives time for planning and spacing. Normally the gear is selected and confirmed down abeam the intended point of landing. Turn on landing and recognition lights below 10,000 ft, especially within 10 miles of an airport.</p><p>Radio calls (S2) at an airport without an operating control tower: 10 miles out, entering downwind, base, final, and leaving the runway (AIM 4-1-9, TBL 4-1-1).</p></aside>
+</section>
+
+<!-- 18 CHECKLISTS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">POH §4.5l</span>Checklists · S1 · S6 · S11</div>
+  <h2 class="b sm">Approach and Landing, then the Short Field Performance Landing items</h2>
+  <div class="row">
+    <div class="card b col" style="padding:22px 28px">
+      <div class="poh-list">
+        <h4>APPROACH AND LANDING</h4>
+        <div><span>Seat Backs</span><i></i><span>ERECT</span></div>
+        <div><span>Seat Belts, Harnesses</span><i></i><span>ADJUSTED</span></div>
+        <div><span>FUEL PUMPS</span><i></i><span>ON</span></div>
+        <div><span>FUEL Selectors</span><i></i><span>ON</span></div>
+        <div><span>GEAR (Below 140 KIAS)</span><i></i><span>DOWN</span></div>
+        <div><span>Gear Position Indications</span><i></i><span>3 GREEN</span></div>
+        <div><span>Nacelle Mirror</span><i></i><span>CHECK NOSE GEAR DOWN</span></div>
+        <div><span>MIXTURES</span><i></i><span>FULL RICH</span></div>
+        <div><span>PROPELLERS</span><i></i><span>FULL INCREASE</span></div>
+        <div><span>ALT-AIR</span><i></i><span>AS REQUIRED</span></div>
+        <div><span>Autopilot</span><i></i><span>Disconnect (above 200 FT AGL)</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card b" style="padding:22px 28px">
+        <div class="poh-list">
+          <h4>SHORT FIELD PERFORMANCE LANDING</h4>
+          <div><span>FLAPS (Below 111 KIAS)</span><i></i><span>FULL DOWN</span></div>
+          <div><span>Airspeed (At Max. Weight)</span><i></i><span>75 KIAS</span></div>
+          <div><span>Trim</span><i></i><span>AS REQUIRED</span></div>
+          <div><span>THROTTLES</span><i></i><span>IDLE</span></div>
+          <div><span>Touchdown</span><i></i><span>MAIN WHEELS</span></div>
+          <div><span>Braking</span><i></i><span>MAXIMUM without SKIDDING</span></div>
+        </div>
+      </div>
+      <div class="call poh b sm"><span class="lbl">POH §4.5l · G1000 gear alerts</span>“The mutable CHECK GEAR is triggered when the gear is not down and locked and manifold pressure(s) is less than 14 in Hg. The non-mutable CHECK GEAR is triggered when the landing gear is not down and locked and flaps are extended beyond the first notch.” “The landing gear is down and locked when <b class="wh">three solid green circles</b> are indicated on the MFD.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §4.5l Approach and Landing Checklist (pp. 4-22, 4-24), checklist text as printed · Paragon PA-44 Supplement Rev 4.0 p. 136 (step 1)</div>
+  <aside class="notes"><p>POH §4.5l also notes that the mirror on the left engine nacelle may be used to visually verify the nose gear position, and to operate the toe brakes to verify sufficient pressure for normal braking and confirm the parking brake is not set.</p><p>The CHECK GEAR CAS message is a caution above about 400 ft AGL and a warning below about 400 ft AGL (POH §4.5l; see Section 7). TAS aural alerts are muted when GPS altitude is lower than about 400 ft AGL.</p></aside>
+</section>
+
+<!-- 19 FINAL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 3–4</span>Final approach · S5 · S6 · S7</div>
+  <h2 class="b sm">From 90 to 75 KIAS with full flaps by ½ mile, stabilized before 300 ft</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 560">
+        <rect x="0" y="470" width="900" height="90" class="ground"/>
+        <rect x="640" y="456" width="260" height="14" fill="#2a3346"/>
+        <path id="fin" class="path draw" data-dur="2.6" d="M20 90L700 452"/>
+        <path d="M640 470V520M290 470V520" stroke="#8592a8" stroke-width="2"/>
+        <path class="draw" data-d="1" d="M300 505H630" stroke="#8592a8" stroke-width="2" marker-end="url(#arw)" fill="none"/>
+        <text class="lbl b" x="380" y="540" data-d="1.2">½ MILE</text>
+        <g class="b" data-d=".6"><circle cx="60" cy="111" r="9" fill="#2ad8f0"/><text class="lbl" x="80" y="100" style="fill:#2ad8f0">90 KIAS · flaps 25° (base)</text></g>
+        <g class="b" data-d="1.2"><circle cx="290" cy="234" r="10" fill="#ff4fd8"/><text class="lbl" x="310" y="214" style="fill:#ff4fd8">75 KIAS · flaps 40°</text></g>
+        <path class="b" data-d="1.6" d="M460 380H900" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="10 8"/>
+        <text class="lbl b" x="690" y="368" data-d="1.8" style="fill:#ff4d5e">300 FT AGL GATE</text>
+        <text class="lbl b" x="20" y="446" data-d="2" style="fill:#3fe08f">“GUMPS complete, Flaps 40, Stabilized”</text>
+        <use href="#pa-side" class="fly acft" data-side data-path="#fin" data-dur="6" data-d="2.6" data-scale="1.3" data-loop/>
+      </svg>
+    </div>
+    <div class="proc tight col" style="counter-reset:p 2">
+      <div><b>On final</b>, slow from <b class="cy">90 KIAS to 75 KIAS with full flaps</b> by <b>½ a mile</b> from the touchdown zone. <i>See POH 5-32.</i><span class="co">PARAGON STEP 3 · ACS S6, S7</span></div>
+      <div><b>Prior to 300 ft AGL</b>, stabilized with all before-landing checks completed (final configuration check). Verify: <b class="wh">“Three green, no red, one in the mirror.”</b><span class="co">PARAGON STEP 4 · ACS S1, S6</span></div>
+      <div class="call poh sm" style="margin:6px 0 0 24px"><span class="lbl">POH §4.5l</span>“The airplane should be flown down final with full flaps, at 75 KIAS (at maximum weight) so as to cross any obstructions with the throttles at idle.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 Supplement Rev 4.0 p. 136 (Task C steps 3–4), p. 129 (final configuration check), p. 137 (Figure 4d, redrawn) · Seminole POH VB-2636 §4.5l (p. 4-24) · drawing by Savary Lesson Plans, not to scale</div>
+  <aside class="notes"><p>Paragon Figure 4d (p. 137) marks “300' AGL 75 KIAS” on the final approach, then roundout, flare, touchdown point, and “retract the flaps, apply brakes.”</p><p>Touchdown point (S5): Paragon p. 129 says all training landings use an aim point about 500 ft beyond the threshold with the intent to land in a touchdown zone 1,000 ft beyond the threshold, and that the 1,000 ft markers (when available) will be utilized as “brick one” for short field landings. On a checkride the examiner may specify the point; the ACS measures touchdown from the specified point, threshold markings or runway numbers.</p><p>AFH 9-21: when safety and conditions permit, a wider-than-normal pattern with a longer final gives time to stabilize the descent angle after configuring and trimming.</p></aside>
+</section>
+
+<!-- 20 OVER THE RUNWAY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 5–6</span>Round out and flare · S8 · S9 · S10</div>
+  <h2 class="b sm">Clear of obstacles: both throttles evenly to idle as the pitch rotates into the flare</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 560">
+        <rect x="0" y="470" width="960" height="90" class="ground"/>
+        <rect x="360" y="456" width="600" height="14" fill="#2a3346"/>
+        <g fill="#1d3a2a" stroke="#2f5a40" stroke-width="2"><path d="M220 470l26-100 26 100z"/><path d="M256 470l22-84 22 84z"/></g>
+        <path class="ghost" d="M224 368H960"/><text class="lbl" x="40" y="362">50 FT OBSTACLE</text>
+        <path id="fl" class="path draw" data-dur="2.4" d="M20 210L440 430Q480 448 520 452L600 454"/>
+        <g class="b" data-d="1.2"><circle cx="440" cy="430" r="10" fill="#ffb21f"/><text class="lbl" x="300" y="300" style="fill:#ffb21f">over the runway, clear of obstacles:</text><text class="lbl" x="300" y="328" style="fill:#ffb21f">both throttles evenly to IDLE</text><path d="M440 340V416" stroke="#ffb21f" stroke-width="2" stroke-dasharray="6 6"/></g>
+        <g class="b" data-d="1.8"><circle cx="520" cy="452" r="9" fill="#3fe08f"/><text class="lbl" x="560" y="420" style="fill:#3fe08f">touchdown on the mains,</text><text class="lbl" x="560" y="446" style="fill:#3fe08f">minimum float</text></g>
+        <use href="#pa-side" class="fly acft" data-side data-path="#fl" data-dur="5" data-d="2.4" data-scale="1.4" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc tight" style="counter-reset:p 4">
+        <div>At the appropriate altitude <b>over the runway and clear of any obstacles</b>, reduce <b>both throttles evenly to idle</b> while simultaneously increasing the pitch into the flare and touchdown attitude.<span class="co">PARAGON STEP 5 · ACS S9</span></div>
+        <div>From approach pitch to landing pitch, <b>crab → sideslip</b>: rudder for the nose, ailerons for drift.<span class="co">PARAGON STEP 6 · ACS S8, S10</span></div>
+      </div>
+      <div class="call faa b sm"><span class="lbl">AFH 13-22 · power</span>“The power should be smoothly reduced to idle in the round out prior to touchdown.”</div>
+      <div class="call faa b sm"><span class="lbl">AFH 9-22 · judging the flare</span>Steep and close to stall speed: judge the round out accurately “to avoid flying into the ground or stalling prematurely and sinking rapidly.” A lack of floating verifies the approach speed was correct.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 Supplement Rev 4.0 p. 136 (Task C steps 5–6) · Seminole POH VB-2636 §4.5l · AFH FAA-H-8083-3C pp. 9-22, 13-22 · drawing by Savary Lesson Plans, not to scale</div>
+  <aside class="notes"><p>Three sources, three wordings of the power reduction. Paragon (the standard): idle at the appropriate altitude over the runway and clear of obstacles. POH §4.5l: fly final at 75 KIAS “so as to cross any obstructions with the throttles at idle.” AFH 13-22: plan so that no drastic power reductions are needed after the obstacles; reducing power significantly just after obstacle clearance usually causes a sudden, high sink rate. Teach the Paragon step; use the AFH caution to explain why a big power cut right over the trees is a hazard.</p><p>AFH 9-22: a small amount of power gives more airflow over the tail, and a windmilling propeller at low airspeed can block airflow and make it harder to flare.</p></aside>
+</section>
+
+<!-- 21 PITCH PICTURES -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Sight picture</span>Pitch pictures · S9 · S10</div>
+  <h2 class="b sm">Approach, flare, touchdown on the mains, then flaps up and brake</h2>
+  <div class="row c">
+    <div class="col w45" style="align-items:center">
+      <div class="ai b" data-seq="-3,0;-3,0;3,0;7,0;3,0;0,0" data-caps="FINAL · 75 KIAS · AIM POINT STEADY|300 FT · STABILIZED|THROTTLES IDLE · ROTATE INTO THE FLARE|TOUCHDOWN ATTITUDE · MAINS FIRST|FLAPS UP · BACK PRESSURE · MAX BRAKING|NOSE WHEEL DOWN · BRAKES" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col">
+      <div class="call poh b sm"><span class="lbl">POH §4.5l · Short Field Performance Landing · taught</span>Touchdown <b class="wh">MAIN WHEELS</b> · Braking <b class="wh">MAXIMUM without SKIDDING</b>. “Immediately after touch-down, raise the flaps and apply back pressure to the control wheel as maximum braking is applied.”</div>
+      <div class="call pf b sm"><span class="lbl">Paragon Task C step 7 · noted</span>Paragon holds the pitch attitude after touchdown “for as long as the stabilator remains effective” (aerodynamic braking). Taught here: the POH.</div>
+      <div class="call faa b sm"><span class="lbl">AFH 13-20</span>Full stall landings are generally undesirable in twins: hold the airplane off as with a high performance single, <b>main wheels touching before a full stall</b>.</div>
+      <div class="call faa b sm"><span class="lbl">AFH 13-21 · when runway is critical</span>If runway length is critical, with a strong crosswind, or on a contaminated surface, do not rely solely on aerodynamic braking: <b>put the full weight on the wheels as soon as practicable</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §4.5l (p. 4-24, Short Field Performance Landing) · Paragon PA-44 Supplement Rev 4.0 p. 136 (step 7) · AFH FAA-H-8083-3C pp. 13-20, 13-21 · attitude indicator by Savary Lesson Plans (pitch illustrative)</div>
+  <aside class="notes"><p>The attitude indicator shows the sequence only; the pitch values are illustrative. Learn the real pictures in the Seminole with the instructor.</p><p>Owner decision: the short-field rollout follows the POH (flaps up, back pressure, maximum braking without skidding, weight on the wheels), not Paragon step 7's held nose-high attitude. Paragon's wording is shown on the slide so the learner recognizes it.</p><p>AFH 13-21: under favorable wind and runway conditions, the nosewheel can be held off for best aerodynamic braking; even as it is lowered, continued back pressure greatly assists the wheel brakes. The wheel brakes are more effective than aerodynamic braking alone.</p></aside>
+</section>
+
+<!-- 22 AFTER TOUCHDOWN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">POH · Paragon 8</span>After touchdown · S9 · S11</div>
+  <h2 class="b sm">Throttles idle, brakes as conditions permit, flaps up: identify the handle first</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 520">
+        <rect x="0" y="380" width="900" height="140" class="ground"/>
+        <rect x="0" y="366" width="900" height="14" fill="#2a3346"/>
+        <g><animateTransform attributeName="transform" type="translate" values="0 0;520 0;600 0;600 0" keyTimes="0;.55;.75;1" dur="6s" repeatCount="indefinite"/>
+          <use href="#pa-side" class="acft" transform="translate(120 352) scale(2.4)"/>
+          <path d="M120 300V230" stroke="#3fe08f" stroke-width="5" marker-end="url(#arw-gr)" fill="none"/>
+          <text class="lbl" x="60" y="214" style="fill:#3fe08f">back pressure</text>
+          <path d="M90 410V470" stroke="#ff4fd8" stroke-width="5" marker-end="url(#arw-mg)" fill="none"/>
+          <text class="lbl" x="20" y="500" style="fill:#ff4fd8">weight on the wheels</text></g>
+        <text class="lbl-lg" x="20" y="60">Maximum stopping effort (AFH 13-22)</text>
+        <text class="lbl" x="20" y="100">retract flaps · back pressure · heavy braking</text>
+        <text class="lbl" x="20" y="130" style="fill:#ffb21f">POH: MAXIMUM without SKIDDING</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc tight" style="counter-reset:p 7">
+        <div>After touchdown, <b>verify throttles idle</b>, <b>apply brakes as conditions permit</b>, and <b>retract the flaps</b>.<span class="co">PARAGON STEP 8 · ACS S11</span></div>
+      </div>
+      <div class="call poh b sm"><span class="lbl">POH §4.5l · short field</span>“Immediately after touch-down, raise the flaps and apply back pressure to the control wheel as maximum braking is applied.”</div>
+      <div class="call warn b sm"><span class="lbl">AFH 13-22</span>“There is always a significant risk of retracting the landing gear instead of the wing flaps when flap retraction is attempted on the landing rollout.” Do it deliberately, with the flap handle <b>positively identified</b> before it is moved.</div>
+      <div class="call faa b sm"><span class="lbl">AFH 9-23 · braking</span>Best braking is with the wheels in an <b>incipient skid</b>; if the wheels lock, braking effectiveness drops dramatically and the tires could be damaged.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 Supplement Rev 4.0 p. 136 (Task C step 8) · Seminole POH VB-2636 §4.5l (pp. 4-23, 4-24) · AFH FAA-H-8083-3C pp. 9-23, 13-21, 13-22 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 13-22: landing conditions that involve a short field, high winds or strong crosswinds are about the only situations where flap retraction on the rollout should be considered. If runway length permits, leave the flaps extended until stopped clear of the runway.</p><p>POH §4.5l (normal landing text): maximum braking after touchdown is achieved by retracting the flaps, applying back pressure to the wheel and applying pressure on the brakes. Flap retraction puts more weight on the wheels (AFH 13-21).</p><p>After clearing the runway: POH After Landing checklist (flaps retract, cowl flaps full open, alt-air close, fuel pumps off, lights as required, pitot heat off). Runway incursion avoidance (S13): know the exit and any hold-short instruction before landing.</p></aside>
+</section>
+
+<!-- 23 GO-AROUND -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Task E</span>Rejected landing and go-around · R3a · S12</div>
+  <h2 class="b sm">Not stabilized by 300 ft, or in doubt: maximum power, 88 KIAS, clean up in order</h2>
+  <div class="row">
+    <div class="col w50">
+      <figure class="fig b l"><div class="im"><img src="img/afh-13-11.webp" alt="FAA illustration of a twin go-around: timely decision; apply maximum power and adjust pitch to arrest the sink rate; flaps to intermediate; positive rate of climb, retract gear, climb at VY; retract remaining flaps; cruise climb at 500 feet"></div>
+        <figcaption><b>Figure 13-11.</b> Go-around procedure. AFH p. 13-22</figcaption></figure>
+      <div class="call faa b sm"><span class="lbl">AFH 13-23</span>Expect strong <b>forward pressure</b> as the airplane accelerates in landing trim; trim at once. Re-accomplish the <b>entire before-landing checklist</b>: a go-around is a classic setup for a gear-up landing.</div>
+    </div>
+    <div class="proc tight col">
+      <div>Simultaneously apply <b>maximum power</b> and pitch up to maintain <b class="cy">88 KIAS (VY)</b>.<span class="co">PARAGON TASK E 1</span></div>
+      <div>Set the flaps to <b>25°</b> with the power, then retract them <b>in increments</b> to 0° once climbing.<span class="co">PARAGON FIGURE 4e · TASK E 2 · POH</span></div>
+      <div>Verify a <b>positive rate of climb</b>, below <b class="cy">109 KIAS</b>, then retract the gear (“Positive rate” … “Gear up”).<span class="co">PARAGON TASK E 3 · NOTE</span></div>
+      <div>Monitor the gear in transit until fully retracted and the pump off.<span class="co">PARAGON TASK E 4</span></div>
+      <div>At <b>1,000 ft AGL</b>, lower the nose and accelerate to cruise climb <b class="cy">105 KIAS</b>; go-around checklist.<span class="co">PARAGON TASK E 5–6</span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 Supplement Rev 4.0 p. 140 (Task E steps 1–6 and notes), p. 141 (Figure 4e: flaps 25° first) · Seminole POH VB-2636 §2.3 (109 KIAS gear retraction), §4.5m · AFH FAA-H-8083-3C pp. 13-22, 13-23 (Figure 13-11)</div>
+  <aside class="notes"><p>POH §4.5m Go-Around checklist: mixtures full rich, propellers full increase, throttles full open, control wheel back pressure to obtain positive climb attitude, flaps retract incrementally, gear up, cowl flaps as required. Warning: autopilot coupled go-around is not authorized during single engine operations.</p><p>AFH 13-22/13-23: initial target is VY, or VX if obstructions are present; flaps before gear because full flaps make more drag than the gear and the airplane may settle; keep the gear below its retraction speed. From a low airspeed (round out, bad bounce), first get adequate flying speed; a few moments of level flight may be needed.</p><p>Paragon note: with an aircraft on the runway you may need to sidestep left or right as directed by the tower. AFH 13-23: consider maneuvering to the side to keep conflicting traffic in sight.</p></aside>
+</section>
+
+<!-- 24 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Every element · common errors</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 25 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S7 · S10</span>Completion standards</div>
+  <h2 class="b">The speed band and the touchdown box tighten after Private</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v"><span class="count" data-to="75">0</span><small>KIAS</small></div><div class="k">Seminole at 3,800 lb</div><div class="s2">+ ½ gust factor · less when lighter</div></div>
+    <div class="stat b"><div class="v">+10/−<span class="count" data-to="5">0</span><small>kt</small></div><div class="k">Private</div><div class="s2">70–85 KIAS at 75 (calculated)</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="5">0</span><small>kt</small></div><div class="k">Commercial · CFI</div><div class="s2">70–80 KIAS at 75 (calculated)</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="200">0</span>/<span class="count" data-to="100">0</span><small>ft</small></div><div class="k">Touchdown beyond point</div><div class="s2">Private / Commercial · CFI</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px">
+    <tr><th>Test</th><th>Task</th><th>Airspeed (S7)</th><th>Touchdown (S10)</th><th>Also</th></tr>
+    <tr><td class="k">Private Pilot · ACS-6C</td><td class="mono">PA.IV.F</td><td class="n">+10/−5 kt</td><td>Within 200 ft beyond or on the point</td><td>S13 runway incursion avoidance</td></tr>
+    <tr><td class="k">Commercial Pilot · ACS-7B</td><td class="mono">CA.IV.F</td><td class="n">±5 kt</td><td>Within 100 ft beyond or on the point</td><td>S13 runway incursion avoidance</td></tr>
+    <tr><td class="k">Flight Instructor · ACS-25</td><td class="mono">AI.VII.F</td><td class="n">±5 kt</td><td>Within 100 ft beyond or on the point</td><td>Demonstrate and explain · S13 analyze and correct errors</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C pp. 25–26 · FAA-S-ACS-7B pp. 25–26 · FAA-S-ACS-25 p. 42 · Seminole POH VB-2636 §4.3(e) · speed bands calculated from 75 KIAS</div>
+  <aside class="notes"><p>The ACS speed is the manufacturer's published approach airspeed, or in its absence not more than 1.3 VSO, with the gust factor applied. For the Seminole that is 75 KIAS at maximum weight (POH §4.3, §4.5l), with lower speeds at lower weights on the POH chart.</p><p>The point can be a specified point, the threshold markings or the runway numbers. Touching down short of the point does not meet the standard: “within 200 (100) feet beyond or on.”</p><p>CFI (AI.VII.F): the evaluator selects at least two takeoff and two landing tasks from Area VII (ACS-25 p. 34).</p></aside>
+</section>
+
+<!-- 26 RISK 1 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1 · R2a–R2e · identify, assess, mitigate</div>
+  <h2 class="b sm">Choose the runway, then respect what wind and surface will do</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Selection of runway based on pilot capability, airplane performance and limitations, available distance, and wind.</b><span class="why">Mitigate: POH Figure 5-35a (scimitar) with today's weight, temperature, pressure altitude and wind; Paragon +50% for partial flaps or contaminated surfaces, applied twice (×2.25) when both apply; prefer the runway most into the wind.</span></span></div>
+  <div class="el b"><span class="c cr">R2a</span><span class="x"><b>Effects of: crosswind.</b><span class="why">Drift and side loads at touchdown; flaps give the wind more surface (AFH 12-4). Mitigate: crab then sideslip, 17 kt demonstrated (POH), another runway if control runs out.</span></span></div>
+  <div class="el b"><span class="c cr">R2b</span><span class="x"><b>Windshear.</b><span class="why">A headwind turning to tailwind drops airspeed and performance (PHAK 12-11). Mitigate: ½ gust factor, avoid convective weather, go around early.</span></span></div>
+  <div class="el b"><span class="c cr">R2c</span><span class="x"><b>Tailwind.</b><span class="why">Higher groundspeed: about 21% more landing distance for 10 kt (PHAK 11-17). Mitigate: land into the wind; read the chart's tailwind lines.</span></span></div>
+  <div class="el b"><span class="c cr">R2d</span><span class="x"><b>Wake turbulence.</b><span class="why">Mitigate: stay at or above a larger aircraft's path and land beyond its touchdown point (AIM 7-4-6), only if the runway remaining still fits the plan.</span></span></div>
+  <div class="el b"><span class="c cr">R2e</span><span class="x"><b>Landing surface/condition.</b><span class="why">Charts assume paved, level and dry. Wet: hydroplaning makes braking ineffective (PHAK 11-14, 11-17); contaminated: weight on the wheels early (AFH 13-21); Paragon +50%.</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS PA.IV.F / CA.IV.F / AI.VII.F R1, R2 · Seminole POH §4.3, Figure 5-35a · Paragon p. 129 · AFH pp. 12-4, 13-21 · PHAK pp. 11-14, 11-17, 12-11 · AIM 7-4-6</div>
+  <aside class="notes"><p>PHAK 11-14: minimum dynamic hydroplaning speed ≈ 9 × √(main gear tire pressure in psi). Once hydroplaning starts it can continue well below that speed; aerodynamic braking should be used to its fullest advantage. Landing faster than recommended raises the hydroplaning risk.</p><p>AFH 12-4: with flaps extended in a crosswind, the upwind wing is more affected; wind striking the deflected flap tends to yaw the airplane into the wind and raise the upwind wing. Hold ailerons into the wind; depending on the crosswind it may be necessary to retract flaps soon after touchdown.</p></aside>
+</section>
+
+<!-- 27 RISK 2 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R3a · R3b · R4 · R5 · R6</div>
+  <h2 class="b sm">Plan the go-around, LAHSO and the traffic before you need them</h2>
+  <div class="el b"><span class="c cr">R3a</span><span class="x"><b>Planning for: rejected landing and go-around.</b><span class="why">Brief it every time; 300 ft gate; Paragon Task E. On one engine, fully configured on final, a go-around may be impossible (POH §3.5a, AFH 13-35).</span></span></div>
+  <div class="el b"><span class="c cr">R3b</span><span class="x"><b>Land and hold short operations (LAHSO).</b><span class="why">Accept only if you can land and stop within the Available Landing Distance (ALD); the PIC may decline; student pilots should not participate (AIM 4-3-11).</span></span></div>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Collision hazards.</b><span class="why">Scan the runway and surroundings; radio calls; no straight-ins at non-towered airports (Paragon p. 129); landing and recognition lights within 10 miles of an airport (AFH 13-20).</span></span></div>
+  <div class="el b"><span class="c cr">R5</span><span class="x"><b>Low altitude maneuvering, including stall, spin, or controlled flight into terrain (CFIT).</b><span class="why">Slow, steep, near obstacles. Never stretch the glide with pitch (AFH 9-4); hold the scheduled speed; Seminole VMCA is defined by aerodynamic stall (POH §2.3).</span></span></div>
+  <div class="el b"><span class="c cr">R6</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Start the before-landing checklist early (AFH 13-20); one aim point, one speed, one 300 ft callout; never reach for a switch indiscriminately on the rollout (AFH 13-21).</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS PA.IV.F / CA.IV.F / AI.VII.F R3–R6 · AIM 4-3-11 (pp. 4-3-17, 4-3-18) · AFH pp. 9-4, 13-20, 13-21, 13-35 · Seminole POH §2.3, §3.5a · Paragon pp. 129, 140</div>
+  <aside class="notes"><p>AIM 4-3-11: ALD data are published in the Chart Supplement and the U.S. Terminal Procedures Publications, and controllers provide them on request. Pilots should know which LAHSO combinations work for their airplane's required landing distance as part of preflight planning.</p><p>AFH 13-21: the pilot should not indiscriminately reach out for any switch or control on the landing rollout; an inadvertent landing gear retraction while meaning to retract the flaps may result.</p></aside>
+</section>
+
+<!-- 28 SKILLS 1 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S7</div>
+  <h2 class="b sm">Skills the examiner will watch, from the checklist to the stabilized final</h2>
+  <div class="el sm b"><span class="c cs">S1</span><span class="x"><b>Complete the appropriate checklist(s).</b><span class="why">POH §4.5l Approach and Landing and Short Field Performance Landing; Paragon GUMPS twice and the 300 ft final configuration check.</span></span></div>
+  <div class="el sm b"><span class="c cs">S2</span><span class="x"><b>Make radio calls as appropriate.</b><span class="why">Non-towered: 10 miles out, downwind, base, final, leaving the runway (AIM 4-1-9, TBL 4-1-1); towered: follow ATC instructions.</span></span></div>
+  <div class="el sm b"><span class="c cs">S3</span><span class="x"><b>Ensure the airplane is aligned with the correct/assigned runway.</b><span class="why">Verify runway alignment and runway number on final; if in doubt, go around (AFH 9-4).</span></span></div>
+  <div class="el sm b"><span class="c cs">S4</span><span class="x"><b>Scan the landing runway and adjoining area for traffic and obstructions.</b><span class="why">Paragon pattern step 11: ensure final approach is clear before turning final.</span></span></div>
+  <div class="el sm b"><span class="c cs">S5</span><span class="x"><b>Select and aim for a suitable touchdown point considering the wind conditions, landing surface, and obstructions.</b><span class="why">The examiner's point, or Paragon's 1,000 ft markers (“brick one”).</span></span></div>
+  <div class="el sm b"><span class="c cs">S6</span><span class="x"><b>Establish the recommended approach and landing configuration, airspeed, and trim, and adjust pitch attitude and power as required to maintain a stabilized approach.</b><span class="why">Gear down, flaps 40°, 75 KIAS at 3,800 lb, trimmed, stabilized before 300 ft AGL.</span></span></div>
+  <div class="el sm b"><span class="c cs">S7</span><span class="x"><b>Maintain manufacturer's published approach airspeed or in its absence not more than 1.3 VSO, +10/−5 knots</b> (Private) / <b>1.3 times the stalling speed or the minimum steady flight speed in the landing configuration (VSO), ±5 knots</b> (Commercial, CFI) <b>with gust factor applied.</b></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 25 · FAA-S-ACS-7B p. 25 · FAA-S-ACS-25 p. 42 (skills elements, exact text) · AIM 4-1-9 · AFH p. 9-4 · Paragon pp. 129, 136 · Seminole POH §4.3, §4.5l</div>
+</section>
+
+<!-- 29 SKILLS 2 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S8–S13</div>
+  <h2 class="b sm">…through the touchdown, braking and the go-around decision</h2>
+  <div class="el b"><span class="c cs">S8</span><span class="x"><b>Maintain directional control and appropriate crosswind correction throughout the approach and landing.</b></span></div>
+  <div class="el b"><span class="c cs">S9</span><span class="x"><b>Make smooth, timely, and correct control application before, during, and after touchdown.</b></span></div>
+  <div class="el b"><span class="c cs">S10</span><span class="x"><b>Touch down at a proper pitch attitude within 200 feet</b> (Private) / <b>100 feet</b> (Commercial, CFI) <b>beyond or on the specified point, threshold markings, or runway numbers, with no side drift, minimum float, and with the airplane's longitudinal axis aligned with and over the runway centerline.</b></span></div>
+  <div class="el b"><span class="c cs">S11</span><span class="x"><b>Use manufacturer's recommended procedures for airplane configuration and braking.</b><span class="why">POH: flaps up immediately after touchdown, back pressure, maximum braking without skidding; Paragon step 8.</span></span></div>
+  <div class="el b"><span class="c cs">S12</span><span class="x"><b>Execute a timely go-around if the approach cannot be made within the tolerances specified above or for any other condition that may result in an unsafe approach or landing.</b></span></div>
+  <div class="el b"><span class="c cs">S13</span><span class="x"><b>Use runway incursion avoidance procedures, if applicable</b> (PA, CA). CFI AI.VII.F.S13: <b>Analyze and correct common errors related to this Task.</b><span class="why">PA/CA: communications, airport knowledge and flight deck procedures are the three major areas behind incursions (AFH 1-12). CFI: the errors slide that follows.</span></span></div>
+  <div class="call b sm" style="margin-top:12px"><span class="lbl">CFI · AI.VII.F</span>The CFI applicant “demonstrates and simultaneously explains how to” do each skill.</div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C pp. 25–26 · FAA-S-ACS-7B pp. 25–26 · FAA-S-ACS-25 p. 42 (exact text) · AFH FAA-H-8083-3C p. 1-12 · Seminole POH §4.5l · Paragon p. 136</div>
+</section>
+
+<!-- 30 ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">AFH 9-23</span>Common errors · AI K5 · AI S13</div>
+  <h2 class="b sm">The AFH's ten short-field errors and the fix the AFH gives for each</h2>
+  <div class="errs" style="gap:14px">
+    <div class="er sm b"><h4>1 · A final approach that necessitates an overly steep approach and high sink rate</h4><p><span class="lb fx">Fix</span>Start final at least 500 ft above the touchdown area; a wider pattern and longer final when safety permits (AFH 9-21); plan so no drastic power reduction is needed after the obstacle (AFH 13-22).</p></div>
+    <div class="er sm b"><h4>2 · Unstable approach · 3 · Undue delay in initiating glide path corrections</h4><p><span class="lb fx">Fix</span>Detect and correct deviations early so corrections stay small (AFH 9-6); adjust power and pitch together (AFH 9-22).</p></div>
+    <div class="er sm b"><h4>4 · Too low an airspeed on final resulting in inability to flare properly and landing hard</h4><p><span class="lb fx">Fix</span>Avoid excessively low airspeeds (AFH 9-22); fly the POH speed: <b>75 KIAS</b> at 3,800 lb, flaps 40° (POH §4.3(e)).</p></div>
+    <div class="er sm b"><h4>5 · Too high an airspeed resulting in floating on round out · 7 · Touchdown with excessive airspeed</h4><p><span class="lb fx">Fix</span>Add no more than ½ the gust factor (AFH 9-21); touch down at the minimum controllable airspeed (AFH 9-22).</p></div>
+    <div class="er sm b"><h4>6 · Prematurely reducing power to idle on round out resulting in hard landing</h4><p><span class="lb fx">Fix</span>Reduce power smoothly to idle in the round out prior to touchdown (AFH 13-22); avoid closing the throttle too rapidly (AFH 9-22).</p></div>
+    <div class="er sm b"><h4>8 · Excessive and/or unnecessary braking after touchdown</h4><p><span class="lb fx">Fix</span>Hold back pressure and apply brakes smoothly, best in an incipient skid; with the proper speed and minimum float, excessive braking should not be needed (AFH 9-23).</p></div>
+    <div class="er sm b"><h4>9 · Failure to maintain directional control</h4><p><span class="lb cz">Cause</span>Ground friction on the wheels upon and after touchdown (AFH 9-9).</p><p><span class="lb fx">Fix</span>Rudder, then nosewheel steering, brakes as an aid (AFH 9-9, 9-10); aileron into the wind until full deflection (AFH 13-21).</p></div>
+    <div class="er sm b"><h4>10 · Failure to recognize and abort a poor approach that cannot be completed safely</h4><p><span class="lb fx">Fix</span>When in doubt about the outcome, go around, evaluate, then decide: another approach or a more suitable landing area (AFH 9-22).</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 9-23 (common errors 1–10) · fixes: AFH pp. 9-6, 9-9, 9-10, 9-21, 9-22, 9-23, 13-21, 13-22 · Seminole speed: POH VB-2636 §4.3(e)</div>
+  <aside class="notes"><p>AFH p. 9-23 lists ten short-field errors; all are shown in the AFH's wording (2 and 3 share a card, as do 5 and 7). Each fix is the AFH text for that point; the only cause shown is the one the AFH states (directional control difficulties due to ground friction on the wheels, AFH 9-9). AFH Chapter 13 has no separate error list for the multiengine short-field landing.</p><p>CFI (AI.VII.F.K5, S13): analyze each error with the learner and correct it in flight.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Intercepting and Tracking Navigational Systems and DME Arcs · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Intercepting and Tracking Navigational Systems and DME Arcs","codes":["IR.V.A","CFII.VII.A"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"IR.V.A":["K1","K2","R1","R2","R3","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"],
+"CFII.VII.A":["1a","1b","1c","1d","1e","1f","1g","1h","2a","2b","2c","2d","3","4","5"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Navigation systems</span>Instrument · CFII</div>
+  <h1 class="b" style="margin-top:26px;font-size:118px">Intercept,<br>Track &amp;<br>Fly the Arc</h1>
+  <div class="sub b">VOR · GPS · DME arcs · instruments only</div>
+  <div class="codes b"><span><b>IR.V.A</b> Instrument ACS-8C</span><span><b>CFII.VII.A</b> CFII PTS 8081-9E</span></div>
+  <div style="position:absolute;right:70px;top:150px;width:760px;height:690px">
+    <svg class="dw" viewBox="0 0 1000 900">
+      <path class="ghost" d="M230 640L466.7 132.4"/>
+      <path class="ghost" d="M230 640L787.9 591.2"/>
+      <path class="draw" data-d=".2" data-dur="2.2" d="M466.7 132.4A560 560 0 0 1 787.9 591.2" stroke="#2ad8f0" stroke-width="3" fill="none" stroke-dasharray="14 10" data-keepdash/>
+      <path id="hero" class="path draw" data-dur="3.4" d="M268.0 558.4L449.8 168.7A40 40 0 0 1 502.9 149.4A560 560 0 0 1 790.0 645.8A40 40 0 0 1 746.5 685.2L299.7 646.1"/>
+      <g class="b" data-d=".3"><path d="M230 614l22 13v26l-22 13-22-13v-26z" fill="#0b1424" stroke="#f7f4ec" stroke-width="4"/><circle cx="230" cy="640" r="5" fill="#f7f4ec"/></g>
+      <text class="lbl b" x="120" y="720" data-d=".5">VOR/DME</text>
+      <g transform="rotate(-65 300 430)"><text class="lbl b" x="300" y="430" data-d="1" style="fill:#ff4fd8">R-025 OUTBOUND</text></g>
+      <text class="lbl b" x="720" y="200" data-d="1.6" style="fill:#2ad8f0">10 DME ARC</text>
+      <text class="lbl b" x="470" y="690" data-d="2.2" style="fill:#ff4fd8">INBOUND R-085</text>
+      <circle class="pt b" data-d="1.2" cx="449.8" cy="168.7" r="9"/><text class="lbl b" x="300" y="150" data-d="1.3" style="fill:#ffb21f">LEAD 0.5 NM</text>
+      <use href="#ac-top" class="fly acft" data-path="#hero" data-dur="10" data-scale="1.4" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers one Instrument Rating task (IR.V.A, FAA-S-ACS-8C) and the matching CFII task (VII.A, FAA-S-8081-9E). The instrument applicant must fly it; the CFII applicant must teach it, fly it while explaining it, and catch a student's errors.</p><p>Flown in the Piper Pilot 100i (Garmin G3X Touch, GNC 255A Nav/Com, GNX 375 WAAS GPS, GFC 500 autopilot) using the Paragon Standards Manual P100i V1.6 procedures. The drawing is not to scale.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Six legs: the systems, the procedures, then the standard</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 600">
+      <path id="route" class="path draw" data-dur="2.6" d="M60 470C220 470 220 150 400 150S600 440 760 440 940 140 1100 140 1260 430 1400 430 1560 250 1640 250"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="470" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="535">1 · Objective</text><text class="lbl" x="20" y="565">the task · the P100i radios</text></g>
+      <g class="b" data-d=".8"><circle cx="400" cy="150" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="300" y="95">2 · Ground-based</text><text class="lbl" x="300" y="62">VOR · DME · tests · rules</text></g>
+      <g class="b" data-d="1.2"><circle cx="760" cy="440" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="660" y="505">3 · Satellite-based</text><text class="lbl" x="660" y="535">GPS · RAIM · WAAS · database</text></g>
+      <g class="b" data-d="1.6"><circle cx="1100" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="990" y="85">4 · Intercept &amp; track</text><text class="lbl" x="990" y="52">Paragon steps · passage · failure</text></g>
+      <g class="b" data-d="2"><circle cx="1400" cy="430" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1240" y="500">5 · DME arcs</text><text class="lbl" x="1240" y="530">lead · fly · leave the arc</text></g>
+      <g class="b" data-d="2.4"><circle cx="1640" cy="250" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1380" y="190">6 · Standards &amp; errors</text><text class="lbl" x="1380" y="160">tolerances · risks · skills</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.8" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS-8C · PTS 8081-9E</span>Objective</div>
+  <h2 class="b sm">Find the course, get onto it, stay on it: radials, GPS tracks and arcs</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">IR.V.A · objective</span>“…knowledge, risk management, and skills associated with intercepting and tracking navigation aids and arcs <b>solely by reference to instruments</b>.”</div>
+      <div class="call faa b"><span class="lbl">CFII.VII.A · objective</span>Instructional knowledge of the elements and the common errors, <b>demonstrates and simultaneously explains</b>, and <b>analyzes and corrects</b> simulated common errors.</div>
+      <div class="call warn b"><span class="lbl">Notes in both standards</span>DME arcs may be selected only if <b>charted and available</b> (including RNAV substitution). CFII PTS: if the aircraft is not DME equipped, DME arcs are tested <b>orally</b>.</div>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/ifh-9-19.webp" alt="FAA approach chart excerpt: two DME arcs off the OMN VORTAC (16 and 18 DME) lead to the localizer, with lead radials LR-223 and LR-212 drawn before the final course"></div>
+      <figcaption><b>Figure 9-19</b> (excerpt). Intercepting the localizer from the 16 NM DME arc off ORM. IFH p. 9-20 · not for navigation</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 12 and Appendix 3 · FAA-S-8081-9E p. 38 (Area VII note, Task A) · IFH FAA-H-8083-15B p. 9-20</div>
+  <aside class="notes"><p>Read the ACS objective. The note says the evaluator should reference the manufacturer's equipment supplements as necessary: in the P100i that means the G3X and GNX 375 pilot's guides the POH requires on board (POH §2.25 a).</p><p>Why arcs matter: many approach procedures use a DME arc as the initial segment (IFH p. 9-17). The chart excerpt shows two arcs feeding the localizer and the lead radials that tell you when to turn inbound.</p></aside>
+</section>
+
+<!-- 4 P100i EQUIPMENT -->
+<section data-part="why">
+  <div class="kick b"><span class="tag">K1 · K2 · equipment</span>Piper Pilot 100i</div>
+  <h2 class="b sm">Two navigation sources feed one HSI; distance for an arc comes from the GPS</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 700">
+        <g class="b" data-d=".2"><rect x="10" y="40" width="420" height="150" rx="14" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="30" y="90">Nav 1 · GNC 255A</text><text class="lbl" x="30" y="125">VOR · LOC · GS receiver</text><text class="lbl" x="30" y="155">decodes Morse ID (OBS mode)</text></g>
+        <g class="b" data-d=".5"><rect x="10" y="250" width="420" height="150" rx="14" fill="#0b1424" stroke="#ff4fd8" stroke-width="3"/><text class="lbl-lg" x="30" y="300">GNX 375</text><text class="lbl" x="30" y="335">GPS/SBAS (WAAS) navigator</text><text class="lbl" x="30" y="365">TSO-C145c Class 3</text></g>
+        <g class="b" data-d=".8"><rect x="10" y="460" width="420" height="150" rx="14" fill="#0b1424" stroke="#ffb21f" stroke-width="3"/><text class="lbl-lg" x="30" y="510">G3X internal GPS</text><text class="lbl" x="30" y="545">“INT” + “VFR” on the HSI</text><text class="lbl" x="30" y="575" style="fill:#ff4d5e">VFR only</text></g>
+        <path class="draw" data-d="1" d="M430 115C500 115 500 300 560 300" stroke="#3fe08f" stroke-width="4" fill="none" marker-end="url(#arw-gr)"/>
+        <path class="draw" data-d="1.2" d="M430 325H560" stroke="#ff4fd8" stroke-width="4" fill="none" marker-end="url(#arw-mg)"/>
+        <path class="draw" data-d="1.4" d="M430 535C500 535 500 360 560 355" stroke="#ffb21f" stroke-width="4" fill="none" stroke-dasharray="10 8" marker-end="url(#arw-am)" data-keepdash/>
+        <g class="b" data-d="1.6"><circle cx="745" cy="330" r="170" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/><circle cx="745" cy="330" r="130" fill="none" stroke="#f7f4ec" stroke-width="2" opacity=".5"/>
+          <path d="M745 175V230M745 430V485" stroke="#ff4fd8" stroke-width="8" stroke-linecap="round"/><line x1="745" y1="250" x2="745" y2="410" stroke="#ff4fd8" stroke-width="8" stroke-linecap="round"/>
+          <path d="M745 230L680 300" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="700" y="560" text-anchor="middle">G3X HSI</text><text class="lbl" x="745" y="595" text-anchor="middle">CDI source · bearing pointers</text>
+          <use href="#ac-top" class="acft" transform="translate(745 330) scale(1.1)"/></g>
+        <g class="b" data-d="2"><rect x="590" y="625" width="370" height="60" rx="10" fill="#0b1424" stroke="#5b8cff" stroke-width="2"/><text class="lbl" x="605" y="664">G5 standby: backup CDI</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon p. 67 · HSI</span>CDI with course pointer, TO/FROM indicator and deviation bar. Bearing pointers show the <b>identifier, source and distance</b> of the station or waypoint.</div>
+      <div class="call pf b"><span class="lbl">Paragon p. 240 · arcs</span>Step 4: “Check the DME <b>(computed by the GPS)</b> readout frequently.”</div>
+      <div class="call poh b"><span class="lbl">POH §2.25 (b) · p. 2-8</span>“IFR Operations are prohibited if: • The G3X internal GPS is used as the primary navigation source. … • The GNX 375 moving map and CDI depiction are being used for course guidance.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 pp. 67, 74–76, 240 · POH VB-2960 §1.21 (p. 1-7), §2.25 (p. 2-8) · diagram by Savary Lesson Plans</div>
+  <aside class="notes"><p>Equipment is part of K1 and K2. The GNC 255A is the VHF Nav/Com (VOR, localizer, glideslope); Paragon p. 74 notes it decodes the Morse identifier, but only in OBS mode. The GNX 375 is the IFR-approved GPS/SBAS navigator. The G5 receives GPS and VOR/LOC/GS data and can give backup CDI guidance (Paragon p. 76).</p><p>The P100i has no separate DME receiver mentioned in Paragon or the POH equipment list: Paragon flies arcs using the DME distance computed by the GPS. That is RNAV substitution, covered later (AIM 1-2-3).</p><p>POH §2.25 (y) note 3: the GNX 375 is not required for IFR if a functional VHF Nav 2 source with acceptable signal reception is used for course guidance.</p><p>Naming: the school calls the GNC 255A VOR/LOC receiver “Nav 1” (as Paragon does: p. 187 Audio-page diagram “NAV 1”, p. 198 “Set Nav 1”). The POH calls the same receiver “Nav 2” and labels its HSI source NAV2/LOC2 (POH §4, p. 4-20: “CDI must be changed manually to LOC2 (NAV2 source)”). They are the same radio; on the slides it is Nav 1.</p></aside>
+</section>
+
+<!-- 5 SECTION GROUND -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">IR.V.A.K1</span>Ground-based navigation</div>
+  <h2 class="b" style="font-size:100px">VOR and DME: orientation,<br>course, equipment, tests, rules</h2>
+  <div class="lead b" style="max-width:1500px;margin-top:30px">K1 · “Ground-based navigation (orientation, course determination, equipment, tests, and regulations), including procedures for intercepting and tracking courses and arcs.”</div>
+</section>
+
+<!-- 6 VOR RADIALS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · orientation</span>VOR</div>
+  <h2 class="b">A radial is a magnetic line pointing away from the station</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="-380 -340 760 680">
+        <g stroke="#2a3a58" stroke-width="2">
+          <line class="draw" data-dur=".6" x1="0" y1="0" x2="0" y2="-300"/><line class="draw" data-dur=".6" data-d=".1" x1="0" y1="0" x2="212" y2="-212"/>
+          <line class="draw" data-dur=".6" data-d=".2" x1="0" y1="0" x2="300" y2="0"/><line class="draw" data-dur=".6" data-d=".3" x1="0" y1="0" x2="212" y2="212"/>
+          <line class="draw" data-dur=".6" data-d=".4" x1="0" y1="0" x2="0" y2="300"/><line class="draw" data-dur=".6" data-d=".5" x1="0" y1="0" x2="-212" y2="212"/>
+          <line class="draw" data-dur=".6" data-d=".6" x1="0" y1="0" x2="-300" y2="0"/><line class="draw" data-dur=".6" data-d=".7" x1="0" y1="0" x2="-212" y2="-212"/>
+        </g>
+        <g class="lbl b" data-d=".9" text-anchor="middle"><text y="-310">360</text><text x="236" y="-226">045</text><text x="338" y="8">090</text><text x="236" y="246">135</text><text y="330">180</text><text x="-236" y="246">225</text><text x="-338" y="8">270</text><text x="-236" y="-226">315</text></g>
+        <path class="draw" data-d="1" d="M0 0L260 -150" stroke="#ff4fd8" stroke-width="6" fill="none" marker-end="url(#arw-mg)"/>
+        <text class="lbl b" data-d="1.4" x="110" y="-200" style="fill:#ff4fd8">R-060 (FROM)</text>
+        <path class="draw" data-d="1.8" d="M180 -40L30 47" stroke="#2ad8f0" stroke-width="5" fill="none" marker-end="url(#arw-cy)"/>
+        <text class="lbl b" data-d="2.1" x="60" y="80" style="fill:#2ad8f0">course 240° TO</text>
+        <path d="M0 -26l22 13v26l-22 13-22-13v-26z" fill="#0b1424" stroke="#f7f4ec" stroke-width="4"/>
+        <g transform="translate(200 -116) rotate(240)"><use href="#ac-top" class="acft" transform="scale(1.3)"/></g>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">VORs operate on <b>108.0–117.95 MHz</b>, line of sight: range grows with altitude.</li>
+        <li class="b">A <b>radial</b> is named by its magnetic direction <b>from</b> the station. The <b>inbound course</b> is its reciprocal.</li>
+        <li class="b">One VOR gives a line (a radial). A <b>second NAVAID</b> is needed to fix a point on it.</li>
+        <li class="b">The airplane on <b class="mg">R-060</b> flies <b class="cy">240° TO</b> to reach the station.</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">AIM 1-1-3 · accuracy</span>Course alignment of the VOR is excellent, being generally <b>plus or minus 1 degree</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 1-1-3 a, e · IFH pp. 9-9 to 9-14 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Radial and course to the station are reciprocals: on the 060 radial, the course to the station is 240. Position (radial) and heading are independent: the airplane can be on R-060 pointed in any direction. IFH error #3 (turning the wrong way) comes from thinking heading instead of position.</p></aside>
+</section>
+
+<!-- 7 TUNE AND IDENTIFY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S1 · CFII 1a · 2a</span>1a · tuning and identification of a navigational facility</div>
+  <h2 class="b sm">Tune it, identify it, and only then believe the needle</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step">Find the frequency and identifier on the <b>current chart</b>. Tune it on <b>Nav 1</b> (GNC 255A).<span class="co">PARAGON STEP 1 · p. 187 DIAGRAM</span></div>
+      <div class="step">Select <b>OBS mode</b> on Nav 1 (GNC 255A), or select <b>NAV 1</b> under NAV Radios on the G3X <b>Audio</b> page, to monitor the identifier.<span class="co">PARAGON p. 187 · “TUNE, IDENTIFY, AND MONITOR”</span></div>
+      <div class="step">Compare the decoded or heard <b>Morse code</b> with the chart. No ident, or a <b>T-E-S-T</b> code: do not use it.<span class="co">AIM 1-1-3 c · 1-1-11</span></div>
+      <div class="step">Keep <b>monitoring</b>: the identifier can be removed while you fly the procedure.<span class="co">AIM 1-1-11 · ACS S7</span></div>
+    </div>
+    <div class="col w40">
+      <div class="call faa b"><span class="lbl">AIM 1-1-3 c</span>“The only positive method of identifying a VOR is by its <b>Morse Code identification</b> or by the recorded automatic voice identification.” Never rely on the FSS or approach voice.</div>
+      <div class="call pf b"><span class="lbl">Paragon p. 74 · Nav 1 (GNC 255A)</span>Automatic Morse decoding is only valid in <b>OBS mode</b>. AIM: if your equipment decodes the identifier, it is not necessary to listen to the audio.</div>
+      <div class="call warn b"><span class="lbl">AIM 1-1-11</span>Do NOT fly a procedure that is NOTAMed out of service, even if the identification is present.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 pp. 74, 187, 233 step 1, 240 step 1 · AIM 1-1-3 c, 1-1-11 · FAA-S-8081-9E VII.A 1a, 2a</div>
+  <aside class="notes"><p>CFII 2a lists “incorrect tuning and identification procedures” as a common error; IFH lists “careless tuning and identification of station” as pilot-induced error #1.</p><p>AIM 1-1-3 c also warns that some equipment only displays the expected identifier from the database (to help you compare with the audio tones), while other equipment really decodes it. Know which one you are looking at.</p></aside>
+</section>
+
+<!-- 8 ORIENTATION CDI -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">S2 · S3 · CFII 1b · 1c</span>1c · method for determining aircraft position relative to a facility</div>
+  <h2 class="b sm">Center the needle with FROM to find your radial; set TO to fly to the station</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/ifh-9-15.webp" alt="FAA illustration: an airplane north of the station on the 360 radial and one south of it on the 180 radial both show the CDI centered with 180 selected; the TO/FROM flag resolves which one is which"></div>
+      <figcaption><b>Figure 9-15.</b> CDI interpretation. IFH p. 9-13</figcaption></figure>
+    <div class="col">
+      <ol class="b">
+        <li class="step"><b>Where am I?</b> Rotate the OBS until <b class="cy">FROM</b> appears, then center the CDI. The index reads the <b>radial you are on</b>.</li>
+        <li class="step"><b>Which way to the station?</b> Rotate until <b class="cy">TO</b> appears and center: fly the course under the index.</li>
+        <li class="step"><b>Set the course you want</b>: Paragon, R-180 outbound → set <b>180 FROM</b>; R-180 inbound → set <b>360 TO</b>.</li>
+        <li class="step"><b>Rapid or fluctuating</b> needle near the station: station passage is coming, not a course change.</li>
+      </ol>
+      <div class="call warn b"><span class="lbl">Reverse sensing · IFH 9-14</span>If the OBS is set to the <b>reciprocal</b> of the intended course, the CDI reverse-senses: correcting toward the needle drives you away. Set the course to agree with where you are going.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH p. 9-13 (Figure 9-15), p. 9-14 · Paragon P100i V1.6 p. 233 steps 2–3 · FAA-S-ACS-8C IR.V.A.S2, S3</div>
+  <aside class="notes"><p>The figure shows the same CDI picture (180 selected, needle centered) for two airplanes: one north of the station on R-360 with TO, one south on R-180 with FROM. The CDI shows position relative to a course line, regardless of heading; only TO/FROM resolves the ambiguity.</p><p>IFH p. 9-14: with reverse sensing, “to correct for needle deflection, turn away from the needle.” The better fix is to avoid it: set the course to agree with the intended course. CFII 2b lists failure to set the navigation selector on the course to be intercepted as a common error.</p></aside>
+</section>
+
+<!-- 9 HSI + BEARING POINTER -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">S2 · CFII 1b · 1c</span>1b · the correct identification of a selected bearing on the RMI</div>
+  <h2 class="b sm">The bearing pointer's head is the course to the station; its tail is your radial</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 1000 640">
+        <g class="b" data-d=".2"><rect x="10" y="20" width="420" height="600" rx="14" fill="rgba(14,22,38,.6)" stroke="#1c2a44" stroke-width="2"/><text class="lbl" x="30" y="56">PLAN VIEW · NORTH UP</text></g>
+        <path class="draw" data-d=".4" d="M180 160L440 610" stroke="#ff4fd8" stroke-width="4" fill="none" stroke-dasharray="12 8" data-keepdash/>
+        <text class="lbl b" data-d=".8" x="300" y="590" style="fill:#ff4fd8">R-150</text>
+        <path class="draw" data-d="1.2" d="M330 420L195 186" stroke="#2ad8f0" stroke-width="4" fill="none" marker-end="url(#arw-cy)"/>
+        <text class="lbl b" data-d="1.5" x="40" y="330" style="fill:#2ad8f0">330° TO</text>
+        <path d="M180 134l22 13v26l-22 13-22-13v-26z" fill="#0b1424" stroke="#f7f4ec" stroke-width="4"/>
+        <text class="lbl" x="120" y="115">VOR</text>
+        <use href="#ac-top" class="acft" transform="translate(345 440) scale(1.3)"/>
+        <text class="lbl b" data-d=".6" x="230" y="510">HDG 360</text>
+        <g transform="translate(700 310)"><circle r="243" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/><g transform="rotate(0)"><line x1="0.0" y1="-225.0" x2="0.0" y2="-203.0" stroke="#f7f4ec" stroke-width="3"/><line x1="19.6" y1="-224.1" x2="18.6" y2="-212.2" stroke="#f7f4ec" stroke-width="2"/><line x1="39.1" y1="-221.6" x2="35.3" y2="-199.9" stroke="#f7f4ec" stroke-width="3"/><line x1="58.2" y1="-217.3" x2="55.1" y2="-205.7" stroke="#f7f4ec" stroke-width="2"/><line x1="77.0" y1="-211.4" x2="69.4" y2="-190.8" stroke="#f7f4ec" stroke-width="3"/><line x1="95.1" y1="-203.9" x2="90.0" y2="-193.0" stroke="#f7f4ec" stroke-width="2"/><line x1="112.5" y1="-194.9" x2="101.5" y2="-175.8" stroke="#f7f4ec" stroke-width="3"/><line x1="129.1" y1="-184.3" x2="122.2" y2="-174.5" stroke="#f7f4ec" stroke-width="2"/><line x1="144.6" y1="-172.4" x2="130.5" y2="-155.5" stroke="#f7f4ec" stroke-width="3"/><line x1="159.1" y1="-159.1" x2="150.6" y2="-150.6" stroke="#f7f4ec" stroke-width="2"/><line x1="172.4" y1="-144.6" x2="155.5" y2="-130.5" stroke="#f7f4ec" stroke-width="3"/><line x1="184.3" y1="-129.1" x2="174.5" y2="-122.2" stroke="#f7f4ec" stroke-width="2"/><line x1="194.9" y1="-112.5" x2="175.8" y2="-101.5" stroke="#f7f4ec" stroke-width="3"/><line x1="203.9" y1="-95.1" x2="193.0" y2="-90.0" stroke="#f7f4ec" stroke-width="2"/><line x1="211.4" y1="-77.0" x2="190.8" y2="-69.4" stroke="#f7f4ec" stroke-width="3"/><line x1="217.3" y1="-58.2" x2="205.7" y2="-55.1" stroke="#f7f4ec" stroke-width="2"/><line x1="221.6" y1="-39.1" x2="199.9" y2="-35.3" stroke="#f7f4ec" stroke-width="3"/><line x1="224.1" y1="-19.6" x2="212.2" y2="-18.6" stroke="#f7f4ec" stroke-width="2"/><line x1="225.0" y1="-0.0" x2="203.0" y2="-0.0" stroke="#f7f4ec" stroke-width="3"/><line x1="224.1" y1="19.6" x2="212.2" y2="18.6" stroke="#f7f4ec" stroke-width="2"/><line x1="221.6" y1="39.1" x2="199.9" y2="35.3" stroke="#f7f4ec" stroke-width="3"/><line x1="217.3" y1="58.2" x2="205.7" y2="55.1" stroke="#f7f4ec" stroke-width="2"/><line x1="211.4" y1="77.0" x2="190.8" y2="69.4" stroke="#f7f4ec" stroke-width="3"/><line x1="203.9" y1="95.1" x2="193.0" y2="90.0" stroke="#f7f4ec" stroke-width="2"/><line x1="194.9" y1="112.5" x2="175.8" y2="101.5" stroke="#f7f4ec" stroke-width="3"/><line x1="184.3" y1="129.1" x2="174.5" y2="122.2" stroke="#f7f4ec" stroke-width="2"/><line x1="172.4" y1="144.6" x2="155.5" y2="130.5" stroke="#f7f4ec" stroke-width="3"/><line x1="159.1" y1="159.1" x2="150.6" y2="150.6" stroke="#f7f4ec" stroke-width="2"/><line x1="144.6" y1="172.4" x2="130.5" y2="155.5" stroke="#f7f4ec" stroke-width="3"/><line x1="129.1" y1="184.3" x2="122.2" y2="174.5" stroke="#f7f4ec" stroke-width="2"/><line x1="112.5" y1="194.9" x2="101.5" y2="175.8" stroke="#f7f4ec" stroke-width="3"/><line x1="95.1" y1="203.9" x2="90.0" y2="193.0" stroke="#f7f4ec" stroke-width="2"/><line x1="77.0" y1="211.4" x2="69.4" y2="190.8" stroke="#f7f4ec" stroke-width="3"/><line x1="58.2" y1="217.3" x2="55.1" y2="205.7" stroke="#f7f4ec" stroke-width="2"/><line x1="39.1" y1="221.6" x2="35.3" y2="199.9" stroke="#f7f4ec" stroke-width="3"/><line x1="19.6" y1="224.1" x2="18.6" y2="212.2" stroke="#f7f4ec" stroke-width="2"/><line x1="0.0" y1="225.0" x2="0.0" y2="203.0" stroke="#f7f4ec" stroke-width="3"/><line x1="-19.6" y1="224.1" x2="-18.6" y2="212.2" stroke="#f7f4ec" stroke-width="2"/><line x1="-39.1" y1="221.6" x2="-35.3" y2="199.9" stroke="#f7f4ec" stroke-width="3"/><line x1="-58.2" y1="217.3" x2="-55.1" y2="205.7" stroke="#f7f4ec" stroke-width="2"/><line x1="-77.0" y1="211.4" x2="-69.4" y2="190.8" stroke="#f7f4ec" stroke-width="3"/><line x1="-95.1" y1="203.9" x2="-90.0" y2="193.0" stroke="#f7f4ec" stroke-width="2"/><line x1="-112.5" y1="194.9" x2="-101.5" y2="175.8" stroke="#f7f4ec" stroke-width="3"/><line x1="-129.1" y1="184.3" x2="-122.2" y2="174.5" stroke="#f7f4ec" stroke-width="2"/><line x1="-144.6" y1="172.4" x2="-130.5" y2="155.5" stroke="#f7f4ec" stroke-width="3"/><line x1="-159.1" y1="159.1" x2="-150.6" y2="150.6" stroke="#f7f4ec" stroke-width="2"/><line x1="-172.4" y1="144.6" x2="-155.5" y2="130.5" stroke="#f7f4ec" stroke-width="3"/><line x1="-184.3" y1="129.1" x2="-174.5" y2="122.2" stroke="#f7f4ec" stroke-width="2"/><line x1="-194.9" y1="112.5" x2="-175.8" y2="101.5" stroke="#f7f4ec" stroke-width="3"/><line x1="-203.9" y1="95.1" x2="-193.0" y2="90.0" stroke="#f7f4ec" stroke-width="2"/><line x1="-211.4" y1="77.0" x2="-190.8" y2="69.4" stroke="#f7f4ec" stroke-width="3"/><line x1="-217.3" y1="58.2" x2="-205.7" y2="55.1" stroke="#f7f4ec" stroke-width="2"/><line x1="-221.6" y1="39.1" x2="-199.9" y2="35.3" stroke="#f7f4ec" stroke-width="3"/><line x1="-224.1" y1="19.6" x2="-212.2" y2="18.6" stroke="#f7f4ec" stroke-width="2"/><line x1="-225.0" y1="0.0" x2="-203.0" y2="0.0" stroke="#f7f4ec" stroke-width="3"/><line x1="-224.1" y1="-19.6" x2="-212.2" y2="-18.6" stroke="#f7f4ec" stroke-width="2"/><line x1="-221.6" y1="-39.1" x2="-199.9" y2="-35.3" stroke="#f7f4ec" stroke-width="3"/><line x1="-217.3" y1="-58.2" x2="-205.7" y2="-55.1" stroke="#f7f4ec" stroke-width="2"/><line x1="-211.4" y1="-77.0" x2="-190.8" y2="-69.4" stroke="#f7f4ec" stroke-width="3"/><line x1="-203.9" y1="-95.1" x2="-193.0" y2="-90.0" stroke="#f7f4ec" stroke-width="2"/><line x1="-194.9" y1="-112.5" x2="-175.8" y2="-101.5" stroke="#f7f4ec" stroke-width="3"/><line x1="-184.3" y1="-129.1" x2="-174.5" y2="-122.2" stroke="#f7f4ec" stroke-width="2"/><line x1="-172.4" y1="-144.6" x2="-155.5" y2="-130.5" stroke="#f7f4ec" stroke-width="3"/><line x1="-159.1" y1="-159.1" x2="-150.6" y2="-150.6" stroke="#f7f4ec" stroke-width="2"/><line x1="-144.6" y1="-172.4" x2="-130.5" y2="-155.5" stroke="#f7f4ec" stroke-width="3"/><line x1="-129.1" y1="-184.3" x2="-122.2" y2="-174.5" stroke="#f7f4ec" stroke-width="2"/><line x1="-112.5" y1="-194.9" x2="-101.5" y2="-175.8" stroke="#f7f4ec" stroke-width="3"/><line x1="-95.1" y1="-203.9" x2="-90.0" y2="-193.0" stroke="#f7f4ec" stroke-width="2"/><line x1="-77.0" y1="-211.4" x2="-69.4" y2="-190.8" stroke="#f7f4ec" stroke-width="3"/><line x1="-58.2" y1="-217.3" x2="-55.1" y2="-205.7" stroke="#f7f4ec" stroke-width="2"/><line x1="-39.1" y1="-221.6" x2="-35.3" y2="-199.9" stroke="#f7f4ec" stroke-width="3"/><line x1="-19.6" y1="-224.1" x2="-18.6" y2="-212.2" stroke="#f7f4ec" stroke-width="2"/><text x="0.0" y="-170.0" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(0 0.0 -179.0)">N</text><text x="89.5" y="-146.0" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(30 89.5 -155.0)">3</text><text x="155.0" y="-80.5" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(60 155.0 -89.5)">6</text><text x="179.0" y="9.0" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(90 179.0 -0.0)">E</text><text x="155.0" y="98.5" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(120 155.0 89.5)">12</text><text x="89.5" y="164.0" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(150 89.5 155.0)">15</text><text x="0.0" y="188.0" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(180 0.0 179.0)">S</text><text x="-89.5" y="164.0" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(210 -89.5 155.0)">21</text><text x="-155.0" y="98.5" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(240 -155.0 89.5)">24</text><text x="-179.0" y="9.0" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(270 -179.0 0.0)">W</text><text x="-155.0" y="-80.5" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(300 -155.0 -89.5)">30</text><text x="-89.5" y="-146.0" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(330 -89.5 -155.0)">33</text></g><g transform="rotate(330)"><circle cx="-72.0" cy="0" r="6" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><circle cx="-36.0" cy="0" r="6" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><circle cx="36.0" cy="0" r="6" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><circle cx="72.0" cy="0" r="6" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><path d="M0 -199V-94.5M0 94.5V199" stroke="#ff4fd8" stroke-width="9" stroke-linecap="round"/><path d="M0 -207l-16 26h32z" fill="#ff4fd8"/><line class="cdi" x1="0.0" y1="-90.0" x2="0.0" y2="90.0" stroke="#ff4fd8" stroke-width="9" stroke-linecap="round"/><path d="M45.0 -67.5l-13 22h26z" fill="#f7f4ec"/></g><g transform="rotate(330)"><path class="draw" data-d="1.2" d="M0 217V-217" stroke="#2ad8f0" stroke-width="5" fill="none" marker-end="url(#arw-cy)"/></g><path d="M0 -241l-12 -16h24z" fill="#ffb21f"/><use href="#ac-top" class="acft" transform="scale(1.1)"/></g>
+        <text class="lbl b" data-d="1.6" x="700" y="632" text-anchor="middle">HDG 360 · CRS 330 · TO · CDI centered</text>
+        <text class="lbl b" data-d="1.8" x="560" y="40" style="fill:#2ad8f0">head 330 = bearing TO</text>
+        <text class="lbl b" data-d="2" x="790" y="600" style="fill:#2ad8f0">tail 150 = radial</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 9-4 · RMI / bearing pointer</span>“The needle points the bearing <b>TO</b> the station as read on the azimuth card. The <b>tail</b> of the needle points to the radial of the VOR the aircraft is currently on or crossing.”</div>
+      <ul class="b">
+        <li class="b">The bearing pointer works at any heading, with no OBS: one glance answers “where am I?” (S2).</li>
+        <li class="b">The CDI answers a different question: <b>left or right of the course I selected</b> (S3).</li>
+        <li class="b">On the G3X, set a bearing pointer to the VOR or GPS source; its window shows <b>identifier, source and distance</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH pp. 9-4, 9-10 to 9-14 · Paragon P100i V1.6 p. 67 (HSI with bearing pointers) · FAA-S-8081-9E VII.A 1b, 1c · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>CFII element 1b: “setting of a selected course on the navigation selector or the correct identification of a selected bearing on the RMI.” On the G3X the bearing pointer plays the RMI role: the head gives the magnetic bearing to the station (330°), the tail the radial (150°).</p><p>Teaching sequence: cover the HSI, show only the bearing pointer to read the radial and the course to the station; then show the CDI to read left or right of 330.</p></aside>
+</section>
+
+<!-- 10 VOR CHECKS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · tests &amp; regulations · S1</span>VOR receiver checks</div>
+  <h2 class="b sm">Before IFR on a VOR: a check within 30 days, inside the limits</h2>
+  <div class="row">
+    <div class="col w60">
+      <table class="t b">
+        <tr><th>Check</th><th>How</th><th>Limit</th></tr>
+        <tr><td class="k">VOT (108.0 MHz typical)</td><td>CDI centered: OBS <b>0° FROM</b> or <b>180° TO</b>; an RMI reads 180°</td><td class="dim">read as shown</td></tr>
+        <tr><td class="k">Certified ground checkpoint</td><td>Specified point on the airport surface</td><td class="n">±4°</td></tr>
+        <tr><td class="k">Certified airborne checkpoint</td><td>Over a landmark near the airport</td><td class="n">±6°</td></tr>
+        <tr><td class="k">Airway check</td><td>Prominent ground point on a VOR airway, preferably &gt; 20 NM from the VOR</td><td class="n">±6°</td></tr>
+        <tr><td class="k">Dual VOR</td><td>Both receivers on the same VOR: compare bearings</td><td class="n">4° between</td></tr>
+      </table>
+      <div class="call b"><span class="lbl">Sensitivity · IFH 9-16</span>Rotate the OBS from center to the last dot: the change should not exceed <b>10° or 12°</b> either side.</div>
+    </div>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="30">0</span><small>days</small></div><div class="k">VOR check before IFR</div><div class="s2">14 CFR part 91, as quoted in the IFH and AIM (91.171)</div></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AIM 1-1-4 f</span>Out of limits: IFR flight must not be attempted without first correcting the source of the error. No correction other than the manufacturer's correction card may be applied.</div>
+      <div class="call tip b"><span class="lbl">Record it</span>The check needs an appropriate endorsement (IFH 9-16). Locations of VOTs and checkpoints are in the Chart Supplement.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH pp. 9-16, 9-17 · AIM 1-1-4 (14 CFR 91.171 cited there) · FAA-S-ACS-8C IR.V.A.K1 (tests, regulations), S1 (verify system accuracy)</div>
+  <aside class="notes"><p>AIM 1-1-4 lists four means: VOT or a repair-station radiated test signal; certified airborne checkpoints and airways; certified ground checkpoints; and, if no airborne checkpoint is available, an established VOR airway over a prominent ground point preferably more than 20 NM from the VOR, at a reasonably low altitude. The airway check is an airborne check, so the ±6° airborne limit is shown.</p><p>AIM 1-1-4 c: yearly recalibration is recommended because a deteriorating receiver may read correctly close to a VOT and out of tolerance farther away.</p></aside>
+</section>
+
+<!-- 11 DME -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · equipment</span>Distance measuring equipment</div>
+  <h2 class="b sm">DME measures a slant line, and its identifier sounds once for every three or four VOR idents</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 640">
+        <rect x="0" y="520" width="900" height="120" class="ground"/>
+        <path d="M0 520H900" stroke="#2a4a33" stroke-width="2"/>
+        <path d="M630 520l14-40h12l14 40z" fill="#0b1424" stroke="#f7f4ec" stroke-width="3"/><text class="lbl" x="600" y="560">VORTAC</text>
+        <path id="dmep" d="M20 200H880" class="ghost"/>
+        <path class="draw" data-d=".4" d="M340 200L650 480" stroke="#3fe08f" stroke-width="5" fill="none"/>
+        <g transform="rotate(42 400 300)"><text class="lbl b" data-d=".8" x="400" y="300" style="fill:#3fe08f">SLANT RANGE = DME</text></g>
+        <path class="draw" data-d="1.2" d="M340 500H640" stroke="#ff4fd8" stroke-width="5" fill="none"/>
+        <text class="lbl b" data-d="1.4" x="200" y="560" style="fill:#ff4fd8">HORIZONTAL = GPS distance</text>
+        <path d="M340 200V520" class="ghost"/>
+        <path class="draw" data-d="1.8" d="M650 200V470" stroke="#ffb21f" stroke-width="4" fill="none" stroke-dasharray="10 8" data-keepdash/>
+        <text class="lbl b" data-d="2" x="670" y="300" style="fill:#ffb21f">overhead:</text><text class="lbl b" data-d="2" x="670" y="330" style="fill:#ffb21f">DME = height</text><text class="lbl b" data-d="2" x="670" y="360" style="fill:#ffb21f">above station</text>
+        <use href="#ac-side" class="fly acft" data-path="#dmep" data-dur="8" data-scale="1.6" data-side data-loop data-ease="none"/>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b" style="font-size:28px;gap:14px">
+        <li class="b">The airplane interrogates; the ground station replies; elapsed time → <b>distance in NM</b>.</li>
+        <li class="b">Line of sight, up to <b>199 NM</b>, accurate to <b>½ NM or 3%</b>, whichever is greater.</li>
+        <li class="b">Slant-range error is negligible <b>1 NM or more from the facility per 1,000 ft</b> above it.</li>
+        <li class="b">DME groundspeed is accurate only <b>directly to or from</b> the station.</li>
+      </ul>
+      <svg class="dw b" viewBox="0 0 760 120" style="height:120px;flex:0 0 auto">
+        <text class="lbl" x="0" y="20">IDENT</text>
+        <g fill="#2ad8f0"><rect x="0" y="70" width="140" height="18" rx="4"/><rect x="160" y="70" width="140" height="18" rx="4"/><rect x="320" y="70" width="140" height="18" rx="4"/></g>
+        <rect x="480" y="40" width="140" height="18" rx="4" fill="#ffb21f"/>
+        <text class="lbl" x="0" y="116" style="fill:#2ad8f0">VOR 1020 Hz</text><text class="lbl" x="480" y="30" style="fill:#ffb21f">DME 1350 Hz</text>
+      </svg>
+      <div class="call warn b"><span class="lbl">AIM 1-1-7 f</span>Only one identifier about every <b>30 seconds</b>: the DME works, the VOR does not.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 1-1-7 · IFH pp. 9-17, 9-19 · overhead example in notes calculated · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>IFH 9-19: slant range is greatest close to the facility, where the DME displays altitude in NM above the facility. Example (calculated): overhead at 6,000 ft above the station, 6,000 ÷ 6,076 ≈ 1.0 NM, so the DME shows about 1 NM while you are directly over it.</p><p>GPS distance is horizontal (IFH 9-19). In the P100i, Paragon flies arcs with the GPS-computed distance (Paragon p. 240 step 4).</p><p>AIM 1-1-7 g: disregard distance from automatically selected DME when the VOR or ILS you are using has no DME.</p></aside>
+</section>
+
+<!-- 12 SECTION SATELLITE -->
+<section class="section" data-tr="zoom" data-part="aero">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">IR.V.A.K2</span>Satellite-based navigation</div>
+  <h2 class="b" style="font-size:100px">GPS, RAIM, WAAS,<br>databases and interference</h2>
+  <div class="lead b" style="max-width:1500px;margin-top:30px">K2 · “Satellite-based navigation (orientation, course determination, equipment, tests, regulations, interference, appropriate use of databases, Receiver Autonomous Integrity Monitoring (RAIM), and Wide Area Augmentation System (WAAS)), including procedures for intercepting and tracking courses and arcs.”</div>
+</section>
+
+<!-- 13 GPS RAIM -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · RAIM</span>GPS integrity</div>
+  <h2 class="b sm">Four satellites give a position; one more lets the receiver check it</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 620">
+        <defs><g id="itd-sat"><rect x="-14" y="-11" width="28" height="22" rx="3" fill="#f7f4ec"/><rect x="-50" y="-7" width="32" height="14" fill="#2ad8f0"/><rect x="18" y="-7" width="32" height="14" fill="#2ad8f0"/></g></defs>
+        <path d="M0 610Q450 450 900 610" fill="#0e1a12" stroke="#2a4a33" stroke-width="3"/>
+        <use href="#ac-front" class="acft" transform="translate(450 470) scale(1.5)"/>
+        <g class="b" data-d=".2"><use href="#itd-sat" transform="translate(130 140)"/></g>
+        <g class="b" data-d=".4"><use href="#itd-sat" transform="translate(320 70)"/></g>
+        <g class="b" data-d=".6"><use href="#itd-sat" transform="translate(560 80)"/></g>
+        <g class="b" data-d=".8"><use href="#itd-sat" transform="translate(760 150)"/></g>
+        <g stroke="#2ad8f0" stroke-width="2.5" fill="none">
+          <path class="draw" data-d="1" d="M130 140L440 450"/><path class="draw" data-d="1.1" d="M320 70L445 445"/><path class="draw" data-d="1.2" d="M560 80L455 445"/><path class="draw" data-d="1.3" d="M760 150L460 450"/></g>
+        <text class="lbl b" data-d="1.5" x="20" y="40" style="fill:#2ad8f0">4 → 3-D position and time</text><text class="lbl b" data-d="3.4" x="450" y="585" text-anchor="middle">baro-aiding can stand in for one satellite</text>
+        <g class="b" data-d="2"><use href="#itd-sat" transform="translate(820 330)"/></g>
+        <path class="draw" data-d="2.2" d="M820 330L470 460" stroke="#3fe08f" stroke-width="2.5" fill="none"/>
+        <text class="lbl b" data-d="2.4" x="890" y="500" text-anchor="end" style="fill:#3fe08f">5 → RAIM detects</text>
+        <g class="b" data-d="2.8"><use href="#itd-sat" transform="translate(80 340)"/></g>
+        <path class="draw" data-d="3" d="M80 340L430 462" stroke="#ffb21f" stroke-width="2.5" fill="none"/>
+        <text class="lbl b" data-d="3.2" x="10" y="500" style="fill:#ffb21f">6 → FDE excludes</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 1-1-17 · RAIM</span>Two types of RAIM message: <b>not enough satellites</b> to monitor integrity, or <b>a potential error</b> exceeding the limit for the phase of flight. “Without RAIM, the pilot has no assurance of the GPS position integrity.”</div>
+      <div class="call poh b"><span class="lbl">POH §2.25 (d) · p. 2-10</span>“In areas where GPS SBAS coverage is not available, the pilot must verify <b>RAIM availability</b>.” … “In the event of a predicted continuous loss of RAIM of <b>more than five minutes</b> for any part of the intended route of flight, the flight should be delayed, canceled, or re-routed…”</div>
+      <div class="call tip b"><span class="lbl">AIM · un-augmented GPS</span>An alternate approved navigation means (for example VOR) is required; actively monitor it when RAIM is lost.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 1-1-17 a, b · IFH pp. 9-26, 9-31 · POH VB-2960 §2.25 (d) p. 2-10 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>RAIM needs at least one satellite in addition to those required for navigation: 5 satellites, or 4 plus barometric altimeter input (baro-aiding), to detect a bad satellite. Fault detection and exclusion (FDE) needs 6, or 5 with baro-aiding, to isolate the bad satellite and remove it from the solution (AIM 1-1-17).</p><p>AIM: when RAIM is predicted to be unavailable, the flight must rely on other approved navigation equipment, re-route where RAIM is available, delay departure or cancel. POH §2.25 (d) adds the P100i rule: when RAIM is required (no SBAS) in IMC, other non-GPS navigation equipment appropriate to the operation must be available.</p></aside>
+</section>
+
+<!-- 14 WAAS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · WAAS</span>Satellite-based augmentation</div>
+  <h2 class="b sm">WAAS checks every GPS satellite from the ground and broadcasts corrections from orbit</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 620">
+        <rect x="0" y="520" width="900" height="100" class="ground"/><path d="M0 520H900" stroke="#2a4a33" stroke-width="2"/>
+        <use href="#itd-sat" transform="translate(110 80)"/><use href="#itd-sat" transform="translate(290 50)"/>
+        <text class="lbl" x="60" y="35">GPS satellites</text>
+        <g transform="translate(770 80)"><circle r="22" fill="#ffb21f"/><rect x="-62" y="-8" width="36" height="16" fill="#2ad8f0"/><rect x="26" y="-8" width="36" height="16" fill="#2ad8f0"/></g>
+        <text class="lbl" x="660" y="50" style="fill:#ffb21f">GEO satellite</text>
+        <g fill="#0b1424" stroke="#3fe08f" stroke-width="3"><path d="M90 520l20-46 20 46z"/><path d="M260 520l20-46 20 46z"/></g>
+        <text class="lbl" x="40" y="580">reference stations</text>
+        <rect x="430" y="470" width="90" height="50" fill="#0b1424" stroke="#ff4fd8" stroke-width="3"/><text class="lbl" x="400" y="580" style="fill:#ff4fd8">master station</text>
+        <g fill="#0b1424" stroke="#ffb21f" stroke-width="3"><path d="M690 520v-30M670 470a20 20 0 0 0 40 0z"/></g><text class="lbl" x="640" y="580" style="fill:#ffb21f">uplink</text>
+        <use href="#ac-top" class="acft" transform="translate(560 260) rotate(90) scale(1.5)"/>
+        <g fill="none" stroke-width="3">
+          <path class="draw" data-d=".3" d="M110 95L110 470M290 65L280 470" stroke="#2ad8f0" marker-end="url(#arw-cy)"/>
+          <path class="draw" data-d="1" d="M130 500C250 430 330 440 425 490M300 495L425 495" stroke="#3fe08f" marker-end="url(#arw-gr)"/>
+          <path class="draw" data-d="1.6" d="M520 495H660" stroke="#ff4fd8" marker-end="url(#arw-mg)"/>
+          <path class="draw" data-d="2.1" d="M690 460L765 110" stroke="#ffb21f" marker-end="url(#arw-am)"/>
+          <path class="draw" data-d="2.6" d="M750 105L590 245" stroke="#ffb21f" stroke-dasharray="10 8" marker-end="url(#arw-am)" data-keepdash/>
+          <path class="draw" data-d="3" d="M300 70L530 240" stroke="#2ad8f0" stroke-dasharray="10 8" marker-end="url(#arw-cy)" data-keepdash/>
+        </g>
+        <text class="lbl b" data-d="3.2" x="440" y="340">GPS + correction + integrity</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b" style="font-size:28px;gap:14px">
+        <li class="b">Improves GPS <b>accuracy, integrity and availability</b>.</li>
+        <li class="b">The GEO signal acts as <b>an additional satellite</b>, and integrity is monitored in real time.</li>
+        <li class="b">Allows approaches with <b>vertical guidance</b> (LNAV/VNAV, LPV) without ground equipment at the airport.</li>
+      </ul>
+      <div class="call poh b"><span class="lbl">POH §1.21 · p. 1-7</span>“one <b>TSO-C145c Class 3</b> approved Garmin GNX 375 navigator” … “airworthiness approval for navigation using GPS and GPS/SBAS … for IFR en-route, terminal area, non-precision approach, and approach procedures with vertical guidance operations.”</div>
+      <div class="call faa b"><span class="lbl">AIM 1-1-18 · NOTAMs</span>The FAA issues WAAS NOTAMs when the expected level of service (LNAV/VNAV, LPV, LP) may not be available. Check them preflight.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH pp. 9-32, 9-33 (Figure 9-29 redrawn) · AIM 1-1-18 · POH VB-2960 §1.21 p. 1-7 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>IFH 9-32: reference stations monitor the GPS signals to determine satellite clock and ephemeris corrections, relay to a master station, which prepares a correction message uplinked to a geostationary satellite and broadcast on the GPS frequency to WAAS receivers.</p><p>AIM 1-2-3 d: the restriction that a required alternate must have a non-GPS approach does not apply to TSO-C145/-C146 (WAAS) equipment users; see AIM 1-1-18 for WAAS planning.</p></aside>
+</section>
+
+<!-- 15 DATABASE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · databases &amp; regulations</span>GNX 375</div>
+  <h2 class="b sm">Current database, approved equipment, NOTAMs checked: then the GPS is an IFR navigator</h2>
+  <div class="grid g2" style="gap:20px">
+    <div class="card b"><h3 class="cy">Database · POH §2.25 (c)</h3><p>“GPS/SBAS based IFR enroute, oceanic and terminal navigation predicated upon the Garmin GNX 375 GPS Receiver is prohibited unless the pilot uses a <b>valid, compatible, and current</b> navigation database or verifies each selected waypoint for accuracy by reference to current data.”</p></div>
+    <div class="card b"><h3 class="cy">Approaches · POH §2.25 (c)</h3><p>“…that approach procedure must be <b>loaded from the navigation database</b> into the GNX 375 system flight plan <b>by its name</b>. Pilots are prohibited from flying any approach path that contains manually entered waypoints.” “Database transfers or updates are prohibited in flight.”</p></div>
+    <div class="card b"><h3 class="am">Verify the database · AIM 1-1-17</h3><p>Preflight: issue date and <b>expiration</b> before the time of use; no provider notice limiting a waypoint or procedure. AIM 1-2-3: a chart amended on or after the database expiration means <b>do not use</b> the database for it.</p></div>
+    <div class="card b"><h3 class="am">Equipment · AIM 1-1-17</h3><p>VFR panel-mount and hand-held GPS are <b>not authorized</b> for IFR navigation. Before any GPS IFR operation, review the appropriate <b>NOTAMs</b>. If GPS avionics fail, advise ATC.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.25 (c) p. 2-9 · AIM 1-1-17 b, 1-2-3 a (note 4) · FAA-S-ACS-8C IR.V.A.K2 (appropriate use of databases, regulations)</div>
+  <aside class="notes"><p>K2 asks for “appropriate use of databases”. In the P100i that means: check the GNX 375 database cycle before IFR flight, and never build an approach from manual waypoints. AIM 1-1-17 adds that if the AIRAC cycle changes during the flight, procedures must ensure the data stays accurate.</p><p>AIM 1-1-17: aircraft using IFR-approved GPS are PBN aircraft and file the matching equipment suffix; if the GPS becomes inoperative, advise ATC and amend the suffix.</p></aside>
+</section>
+
+<!-- 16 INTERFERENCE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · interference · R3</span>Jamming and spoofing</div>
+  <h2 class="b sm">GPS signals are weak: cross-check against VOR or DME to catch a bad position</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 620">
+        <path d="M110 560l22 13v26l-22 13-22-13v-26z" transform="translate(0 -40)" fill="#0b1424" stroke="#f7f4ec" stroke-width="4"/>
+        <text class="lbl" x="40" y="610">VOR</text>
+        <path id="tru" class="draw" data-d=".2" d="M110 546L560 90" stroke="#2ad8f0" stroke-width="5" fill="none"/>
+        <g transform="rotate(-45 300 270)"><text class="lbl b" data-d=".6" x="300" y="270" style="fill:#2ad8f0">actual track on the radial</text></g>
+        <path class="draw" data-d="1.4" d="M330 323C400 260 520 230 690 170" stroke="#ff4fd8" stroke-width="5" fill="none" stroke-dasharray="12 9" data-keepdash/>
+        <text class="lbl b" data-d="1.8" x="470" y="300" style="fill:#ff4fd8">displayed GPS position</text>
+        <circle class="pt b" data-d="1.2" cx="330" cy="323" r="10"/><text class="lbl b" data-d="1.2" x="80" y="350" style="fill:#ffb21f">spoofing starts</text>
+        <use href="#ac-top" class="fly acft" data-path="#tru" data-dur="6" data-scale="1.3" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card b"><h3>Sources · AIM 1-2-4 b</h3><p>Radars, microwave links, ionosphere and solar activity, multipath, satellite communications, GPS repeaters, systems on board, and intentional <b>jammers or spoofers</b>.</p></div>
+      <div class="card b"><h3>Effects · AIM 1-2-4 c</h3><p>Inability to use GPS, inaccurate position on the moving map, loss of PBN capability, unreliable TAWS, erroneous ADS-B, <b>erroneous wind and groundspeed</b>.</p></div>
+      <div class="call tip b"><span class="lbl">Mitigate · AIM 1-2-4 d · 1-1-13</span>Routinely cross-check position against VOR or DME; transition to another source, request an amended clearance, and report the anomaly to ATC.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 1-2-4, 1-1-13 · IFH p. 9-31 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>IFH 9-31: signal loss may also occur in valleys with high terrain, and any time the GPS antenna is shadowed by the aircraft structure (for example when banked). Some VHF transmissions cause harmonic interference; relocating portable receivers, changing frequencies or turning off suspected causes can isolate it.</p><p>AIM 1-1-13 b: GPS re-radiator problems can produce unflagged erroneous positions that RAIM only partially detects; ATC may be the only means to notice.</p><p>Military GPS tests are published as GPS and WAAS NOTAMs (AIM 1-2-4 b note): check them for the route.</p></aside>
+</section>
+
+<!-- 17 CDI SCALING -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · K2 · course determination</span>VOR vs GPS needle</div>
+  <h2 class="b sm">A VOR needle shows degrees; a GPS needle shows miles</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 640">
+        <text class="lbl-lg b" x="20" y="40">VOR · angular</text>
+        <path d="M90 228l22 13v26l-22 13-22-13v-26z" fill="#0b1424" stroke="#f7f4ec" stroke-width="4"/>
+        <path class="draw" data-d=".3" d="M90 254L880 110.7M90 254L880 397.3" stroke="#2ad8f0" stroke-width="3" fill="none"/>
+        <path class="draw" data-d=".2" d="M90 254H880" stroke="#ff4fd8" stroke-width="4" fill="none"/>
+        <path d="M300 216V292M700 143V365" stroke="#ffb21f" stroke-width="3" stroke-dasharray="8 6"/>
+        <text class="lbl b" data-d=".9" x="250" y="330" style="fill:#ffb21f">narrow near</text><text class="lbl b" data-d=".9" x="640" y="400" style="fill:#ffb21f">wide far out</text>
+        <text class="lbl b" data-d="1" x="400" y="80" style="fill:#2ad8f0">full scale ≈ 10°–12° each side</text>
+        <text class="lbl-lg b" data-d="1.3" x="20" y="470">GPS · linear</text>
+        <path class="draw" data-d="1.5" d="M90 520H880M90 600H880" stroke="#3fe08f" stroke-width="3" fill="none"/>
+        <path class="draw" data-d="1.4" d="M90 560H880" stroke="#ff4fd8" stroke-width="4" fill="none"/>
+        <text class="lbl b" data-d="1.9" x="520" y="505" style="fill:#3fe08f">terminal: full scale ±1 NM</text>
+        <circle cx="90" cy="560" r="12" fill="none" stroke="#f7f4ec" stroke-width="4"/><text class="lbl" x="60" y="630">WPT</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b" style="font-size:28px;gap:14px">
+        <li class="b">GPS guidance is a <b>linear deviation</b> from the desired track between waypoints.</li>
+        <li class="b">GPS scale depends on the phase: <b>±1 NM terminal</b>, ramping to <b>±0.3 NM</b> at the final approach waypoint.</li>
+        <li class="b">GPS also shows the <b>actual track</b>: match track and bearing to the waypoint and you are going direct.</li>
+      </ul>
+      <div class="call pf b"><span class="lbl">Paragon p. 67 · GPS OBS course</span>A selectable GPS CDI course: go <b>Direct-To</b> a waypoint in the GNX 375 flight plan, select that waypoint again and choose <b>OBS</b>.</div>
+      <div class="call b"><span class="lbl">¾-scale standard · S6</span>The same tolerance is a different distance: ¾ of a VOR scale grows with distance from the station; ¾ of a GPS scale does not.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH pp. 9-16 (VOR sensitivity), 9-25, 9-29, 9-31 (GPS CDI) · Paragon P100i V1.6 p. 67 · FAA-S-ACS-8C IR.V.A.S6 · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>Teach the consequence: on a VOR course close to the station, a small heading change moves the needle quickly (IFH error #7, overcontrolling close to the station). On a GPS course the needle sensitivity stays the same until the CDI scale changes, for example when the approach mode becomes active 2 NM before the final approach waypoint (IFH 9-31).</p><p>IFH 9-27: when GPS is used as a substitute for DME or ADF, the CDI must be set to terminal sensitivity (1 NM) when tracking GPS course guidance.</p></aside>
+</section>
+
+<!-- 18 RNAV SUBSTITUTION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · arcs with GPS</span>RNAV substitution</div>
+  <h2 class="b sm">With an IFR-approved GPS, fly the DME arc on GPS distance from the arc's own facility</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Verify</b> GPS integrity monitoring is functioning and indicates satisfactory integrity.<span class="co">IFH 9-27 · TO FLY A DME ARC · 1</span></div>
+      <div class="step">Select from the database <b>the facility providing the DME arc</b> as the active waypoint. Only that facility is acceptable; not in the database = <b>not authorized</b>.<span class="co">IFH 9-27 · 2</span></div>
+      <div class="step">Maintain the arc using the <b>GPS distance</b> instead of a DME readout.<span class="co">IFH 9-27 · 3 · PARAGON p. 240 STEP 4</span></div>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">AIM 1-2-3 c</span>A suitable RNAV system may be used to “determine aircraft position relative to, or distance from a VOR…”, navigate to or from a VOR, hold, and <b>“fly an arc based upon DME.”</b></div>
+      <div class="call faa b"><span class="lbl">AIM 1-2-3 b · suitable RNAV system</span>“An RNAV system with TSO−C129/−C145/−C146 equipment … authorized for instrument flight rules (IFR) en route and terminal operations.” The P100i has “one TSO-C145c Class 3 approved Garmin GNX 375 navigator” (POH §1.21).</div>
+      <div class="call warn b"><span class="lbl">Limits · AIM 1-2-3</span>No substitution for the NAVAID that gives lateral guidance on the final approach segment, or on localizer courses without raw localizer data. Database must be current.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH p. 9-27 · AIM 1-2-3 b, c (notes 2, 4) · POH VB-2960 §1.21 p. 1-7 · Paragon P100i V1.6 p. 240 · FAA-S-8081-9E Area VII note (RNAV substitution)</div>
+  <aside class="notes"><p>IFH 9-27 restrictions on GPS substitution: installed and operated per the POH/AFM or supplement; integrity at least en route RAIM or equivalent; waypoints and facilities retrieved from a current database; procedures for RAIM outages; CDI at terminal sensitivity (1 NM) when tracking GPS course guidance.</p><p>AIM 1-2-3 note 3: pilots using RNAV instead of an out-of-service NAVAID may need to advise ATC. Note: the PTS and ACS allow the evaluator to select an arc only if it is charted and available, including RNAV substitution.</p></aside>
+</section>
+
+<!-- 19 LIMITATIONS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">R3</span>Limitations of the system in use</div>
+  <h2 class="b sm">Every navigation source has a blind spot: know it before it fools you</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 620">
+        <path d="M0 520L180 520L300 330L420 520H760V620H0z" class="ground"/>
+        <path d="M560 520l14-40h12l14 40z" fill="#0b1424" stroke="#f7f4ec" stroke-width="3"/>
+        <path class="draw" data-d=".3" d="M580 480L470 60M580 480L690 60" stroke="#ff4d5e" stroke-width="3" fill="none" stroke-dasharray="10 8" data-keepdash/>
+        <path d="M580 480L470 60L690 60z" fill="rgba(255,77,94,.10)"/>
+        <text class="lbl b" data-d=".8" x="480" y="40" style="fill:#ff4d5e">cone above: not usable</text>
+        <path class="draw" data-d="1.2" d="M580 480L300 330" stroke="#ffb21f" stroke-width="3" fill="none"/>
+        <path class="draw" data-d="1.4" d="M300 330L60 200" stroke="#ffb21f" stroke-width="3" fill="none" stroke-dasharray="8 8" data-keepdash/>
+        <use href="#ac-side" class="acft" transform="translate(70 380) scale(1.5)"/>
+        <text class="lbl b" data-d="1.8" x="20" y="440" style="fill:#ffb21f">low behind terrain:</text><text class="lbl b" data-d="1.8" x="20" y="470" style="fill:#ffb21f">no signal</text>
+        <use href="#ac-side" class="acft" transform="translate(120 190) scale(1.5)"/>
+        <text class="lbl b" data-d="2" x="20" y="140" style="fill:#3fe08f">higher: line of sight</text>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b" style="font-size:23px">
+        <tr><th>System</th><th>Limitation</th><th>Source</th></tr>
+        <tr><td class="k">VOR</td><td>Line of sight; service volume does not protect against terrain; cone above the station unusable; course roughness; certain prop RPM can swing the CDI up to ±6°</td><td class="dim">AIM 1-1-3, 1-1-8</td></tr>
+        <tr><td class="k">DME</td><td>Slant range; ½ NM or 3% accuracy; DME groundspeed only valid to or from the station</td><td class="dim">AIM 1-1-7 · IFH 9-17</td></tr>
+        <tr><td class="k">GPS</td><td>No RAIM = no integrity assurance; interference and spoofing; antenna shadowed in a bank; database currency</td><td class="dim">AIM 1-1-17, 1-2-4 · IFH 9-31</td></tr>
+        <tr><td class="k">G3X internal GPS</td><td>“only VFR operations are approved” (cyan ‘INT’, magenta ‘VFR’ on the HSI)</td><td class="dim">POH §1.21</td></tr>
+      </table>
+      <div class="call tip b"><span class="lbl">Mitigate · PHAK 2-31</span>“Make use of all onboard navigation equipment. For example, use VOR to back up GPS and vice versa.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 1-1-3 e, 1-1-7, 1-1-8, 1-1-17, 1-2-4 · IFH pp. 9-17, 9-31 · POH VB-2960 §1.21 · PHAK FAA-H-8083-25C p. 2-31 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AIM 1-1-8: the standard service volume ensures signal strength, course quality and freedom from interference, but “does not include potential blockage from terrain or obstructions”. A conical area directly above the NAVAID is generally not usable. Published procedures may use NAVAIDs beyond the SSV where an extended service volume is approved.</p><p>AIM 1-1-3 e: slight RPM changes normally smooth out prop-modulation roughness; check for it before reporting a VOR as unsatisfactory. VOR MON (AIM 1-1-3 f): a retained network of VORs to navigate through a GPS outage.</p></aside>
+</section>
+
+<!-- 20 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6 pp. 233–234</span>Intercepting and tracking</div>
+  <h2 class="b" style="font-size:100px">Intercept and track<br>in the Piper Pilot 100i</h2>
+</section>
+
+<!-- 21 STEPS 1-5 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–5 · S1–S4</span>1b · setting of a selected course on the navigation selector</div>
+  <h2 class="b sm">Tune, find yourself, set the course, pick the angle, read the heading</h2>
+  <div class="row">
+    <div class="proc col" style="gap:0">
+      <div class="step"><b>Tune and identify</b> the VOR/VORTAC.<span class="co">PARAGON STEP 1 · ACS S1</span></div>
+      <div class="step"><b>Determine position and distance</b> using all available equipment.<span class="co">PARAGON STEP 2 · ACS S2</span></div>
+      <div class="step"><b>Set the OBS</b>: R-180 outbound → <b>180 FROM</b>; R-180 inbound → <b>360 TO</b>.<span class="co">PARAGON STEP 3 · ACS S3</span></div>
+      <div class="step"><b>Intercept angle</b> from distance to the station, distance to the new course, and winds.<span class="co">PARAGON STEP 4 · MAX 90°</span></div>
+      <div class="step"><b>Intercept heading</b>: CDI deflection + angle. R-180 outbound, CDI right, 30° → <b class="cy">210°</b>.<span class="co">PARAGON STEP 5 · ACS S4</span></div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 960 700">
+        <path d="M300 44l22 13v26l-22 13-22-13v-26z" fill="#0b1424" stroke="#f7f4ec" stroke-width="4"/><text class="lbl" x="200" y="60">VOR</text>
+        <path class="draw" data-d=".3" d="M300 96V690" stroke="#ff4fd8" stroke-width="4" fill="none" stroke-dasharray="14 10" data-keepdash/>
+        <text class="lbl b" data-d=".6" x="150" y="620" style="fill:#ff4fd8">R-180</text>
+        <use href="#ac-top" class="acft" transform="translate(470 200) rotate(180) scale(1.4)"/>
+        <path class="draw" data-d="1.2" d="M470 240L400 361" stroke="#2ad8f0" stroke-width="5" fill="none" marker-end="url(#arw-cy)"/>
+        <text class="lbl b" data-d="1.5" x="330" y="420" style="fill:#2ad8f0">HDG 210</text>
+        <text class="lbl b" data-d="1.6" x="410" y="290" style="fill:#ffb21f">30°</text>
+        <path class="ghost" d="M470 240V420"/>
+        <g transform="translate(740 330)"><circle r="208" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/><g transform="rotate(-180)"><line x1="0.0" y1="-190.0" x2="0.0" y2="-168.0" stroke="#f7f4ec" stroke-width="3"/><line x1="16.6" y1="-189.3" x2="15.5" y2="-177.3" stroke="#f7f4ec" stroke-width="2"/><line x1="33.0" y1="-187.1" x2="29.2" y2="-165.4" stroke="#f7f4ec" stroke-width="3"/><line x1="49.2" y1="-183.5" x2="46.1" y2="-171.9" stroke="#f7f4ec" stroke-width="2"/><line x1="65.0" y1="-178.5" x2="57.5" y2="-157.9" stroke="#f7f4ec" stroke-width="3"/><line x1="80.3" y1="-172.2" x2="75.2" y2="-161.3" stroke="#f7f4ec" stroke-width="2"/><line x1="95.0" y1="-164.5" x2="84.0" y2="-145.5" stroke="#f7f4ec" stroke-width="3"/><line x1="109.0" y1="-155.6" x2="102.1" y2="-145.8" stroke="#f7f4ec" stroke-width="2"/><line x1="122.1" y1="-145.5" x2="108.0" y2="-128.7" stroke="#f7f4ec" stroke-width="3"/><line x1="134.4" y1="-134.4" x2="125.9" y2="-125.9" stroke="#f7f4ec" stroke-width="2"/><line x1="145.5" y1="-122.1" x2="128.7" y2="-108.0" stroke="#f7f4ec" stroke-width="3"/><line x1="155.6" y1="-109.0" x2="145.8" y2="-102.1" stroke="#f7f4ec" stroke-width="2"/><line x1="164.5" y1="-95.0" x2="145.5" y2="-84.0" stroke="#f7f4ec" stroke-width="3"/><line x1="172.2" y1="-80.3" x2="161.3" y2="-75.2" stroke="#f7f4ec" stroke-width="2"/><line x1="178.5" y1="-65.0" x2="157.9" y2="-57.5" stroke="#f7f4ec" stroke-width="3"/><line x1="183.5" y1="-49.2" x2="171.9" y2="-46.1" stroke="#f7f4ec" stroke-width="2"/><line x1="187.1" y1="-33.0" x2="165.4" y2="-29.2" stroke="#f7f4ec" stroke-width="3"/><line x1="189.3" y1="-16.6" x2="177.3" y2="-15.5" stroke="#f7f4ec" stroke-width="2"/><line x1="190.0" y1="-0.0" x2="168.0" y2="-0.0" stroke="#f7f4ec" stroke-width="3"/><line x1="189.3" y1="16.6" x2="177.3" y2="15.5" stroke="#f7f4ec" stroke-width="2"/><line x1="187.1" y1="33.0" x2="165.4" y2="29.2" stroke="#f7f4ec" stroke-width="3"/><line x1="183.5" y1="49.2" x2="171.9" y2="46.1" stroke="#f7f4ec" stroke-width="2"/><line x1="178.5" y1="65.0" x2="157.9" y2="57.5" stroke="#f7f4ec" stroke-width="3"/><line x1="172.2" y1="80.3" x2="161.3" y2="75.2" stroke="#f7f4ec" stroke-width="2"/><line x1="164.5" y1="95.0" x2="145.5" y2="84.0" stroke="#f7f4ec" stroke-width="3"/><line x1="155.6" y1="109.0" x2="145.8" y2="102.1" stroke="#f7f4ec" stroke-width="2"/><line x1="145.5" y1="122.1" x2="128.7" y2="108.0" stroke="#f7f4ec" stroke-width="3"/><line x1="134.4" y1="134.4" x2="125.9" y2="125.9" stroke="#f7f4ec" stroke-width="2"/><line x1="122.1" y1="145.5" x2="108.0" y2="128.7" stroke="#f7f4ec" stroke-width="3"/><line x1="109.0" y1="155.6" x2="102.1" y2="145.8" stroke="#f7f4ec" stroke-width="2"/><line x1="95.0" y1="164.5" x2="84.0" y2="145.5" stroke="#f7f4ec" stroke-width="3"/><line x1="80.3" y1="172.2" x2="75.2" y2="161.3" stroke="#f7f4ec" stroke-width="2"/><line x1="65.0" y1="178.5" x2="57.5" y2="157.9" stroke="#f7f4ec" stroke-width="3"/><line x1="49.2" y1="183.5" x2="46.1" y2="171.9" stroke="#f7f4ec" stroke-width="2"/><line x1="33.0" y1="187.1" x2="29.2" y2="165.4" stroke="#f7f4ec" stroke-width="3"/><line x1="16.6" y1="189.3" x2="15.5" y2="177.3" stroke="#f7f4ec" stroke-width="2"/><line x1="0.0" y1="190.0" x2="0.0" y2="168.0" stroke="#f7f4ec" stroke-width="3"/><line x1="-16.6" y1="189.3" x2="-15.5" y2="177.3" stroke="#f7f4ec" stroke-width="2"/><line x1="-33.0" y1="187.1" x2="-29.2" y2="165.4" stroke="#f7f4ec" stroke-width="3"/><line x1="-49.2" y1="183.5" x2="-46.1" y2="171.9" stroke="#f7f4ec" stroke-width="2"/><line x1="-65.0" y1="178.5" x2="-57.5" y2="157.9" stroke="#f7f4ec" stroke-width="3"/><line x1="-80.3" y1="172.2" x2="-75.2" y2="161.3" stroke="#f7f4ec" stroke-width="2"/><line x1="-95.0" y1="164.5" x2="-84.0" y2="145.5" stroke="#f7f4ec" stroke-width="3"/><line x1="-109.0" y1="155.6" x2="-102.1" y2="145.8" stroke="#f7f4ec" stroke-width="2"/><line x1="-122.1" y1="145.5" x2="-108.0" y2="128.7" stroke="#f7f4ec" stroke-width="3"/><line x1="-134.4" y1="134.4" x2="-125.9" y2="125.9" stroke="#f7f4ec" stroke-width="2"/><line x1="-145.5" y1="122.1" x2="-128.7" y2="108.0" stroke="#f7f4ec" stroke-width="3"/><line x1="-155.6" y1="109.0" x2="-145.8" y2="102.1" stroke="#f7f4ec" stroke-width="2"/><line x1="-164.5" y1="95.0" x2="-145.5" y2="84.0" stroke="#f7f4ec" stroke-width="3"/><line x1="-172.2" y1="80.3" x2="-161.3" y2="75.2" stroke="#f7f4ec" stroke-width="2"/><line x1="-178.5" y1="65.0" x2="-157.9" y2="57.5" stroke="#f7f4ec" stroke-width="3"/><line x1="-183.5" y1="49.2" x2="-171.9" y2="46.1" stroke="#f7f4ec" stroke-width="2"/><line x1="-187.1" y1="33.0" x2="-165.4" y2="29.2" stroke="#f7f4ec" stroke-width="3"/><line x1="-189.3" y1="16.6" x2="-177.3" y2="15.5" stroke="#f7f4ec" stroke-width="2"/><line x1="-190.0" y1="0.0" x2="-168.0" y2="0.0" stroke="#f7f4ec" stroke-width="3"/><line x1="-189.3" y1="-16.6" x2="-177.3" y2="-15.5" stroke="#f7f4ec" stroke-width="2"/><line x1="-187.1" y1="-33.0" x2="-165.4" y2="-29.2" stroke="#f7f4ec" stroke-width="3"/><line x1="-183.5" y1="-49.2" x2="-171.9" y2="-46.1" stroke="#f7f4ec" stroke-width="2"/><line x1="-178.5" y1="-65.0" x2="-157.9" y2="-57.5" stroke="#f7f4ec" stroke-width="3"/><line x1="-172.2" y1="-80.3" x2="-161.3" y2="-75.2" stroke="#f7f4ec" stroke-width="2"/><line x1="-164.5" y1="-95.0" x2="-145.5" y2="-84.0" stroke="#f7f4ec" stroke-width="3"/><line x1="-155.6" y1="-109.0" x2="-145.8" y2="-102.1" stroke="#f7f4ec" stroke-width="2"/><line x1="-145.5" y1="-122.1" x2="-128.7" y2="-108.0" stroke="#f7f4ec" stroke-width="3"/><line x1="-134.4" y1="-134.4" x2="-125.9" y2="-125.9" stroke="#f7f4ec" stroke-width="2"/><line x1="-122.1" y1="-145.5" x2="-108.0" y2="-128.7" stroke="#f7f4ec" stroke-width="3"/><line x1="-109.0" y1="-155.6" x2="-102.1" y2="-145.8" stroke="#f7f4ec" stroke-width="2"/><line x1="-95.0" y1="-164.5" x2="-84.0" y2="-145.5" stroke="#f7f4ec" stroke-width="3"/><line x1="-80.3" y1="-172.2" x2="-75.2" y2="-161.3" stroke="#f7f4ec" stroke-width="2"/><line x1="-65.0" y1="-178.5" x2="-57.5" y2="-157.9" stroke="#f7f4ec" stroke-width="3"/><line x1="-49.2" y1="-183.5" x2="-46.1" y2="-171.9" stroke="#f7f4ec" stroke-width="2"/><line x1="-33.0" y1="-187.1" x2="-29.2" y2="-165.4" stroke="#f7f4ec" stroke-width="3"/><line x1="-16.6" y1="-189.3" x2="-15.5" y2="-177.3" stroke="#f7f4ec" stroke-width="2"/><text x="0.0" y="-135.0" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(0 0.0 -144.0)">N</text><text x="72.0" y="-115.7" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(30 72.0 -124.7)">3</text><text x="124.7" y="-63.0" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(60 124.7 -72.0)">6</text><text x="144.0" y="9.0" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(90 144.0 -0.0)">E</text><text x="124.7" y="81.0" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(120 124.7 72.0)">12</text><text x="72.0" y="133.7" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(150 72.0 124.7)">15</text><text x="0.0" y="153.0" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(180 0.0 144.0)">S</text><text x="-72.0" y="133.7" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(210 -72.0 124.7)">21</text><text x="-124.7" y="81.0" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(240 -124.7 72.0)">24</text><text x="-144.0" y="9.0" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(270 -144.0 0.0)">W</text><text x="-124.7" y="-63.0" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(300 -124.7 -72.0)">30</text><text x="-72.0" y="-115.7" text-anchor="middle" font-size="26" style="fill:#f7f4ec" transform="rotate(330 -72.0 -124.7)">33</text></g><g transform="rotate(0)"><circle cx="-60.8" cy="0" r="6" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><circle cx="-30.4" cy="0" r="6" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><circle cx="30.4" cy="0" r="6" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><circle cx="60.8" cy="0" r="6" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><path d="M0 -164V-79.8M0 79.8V164" stroke="#ff4fd8" stroke-width="9" stroke-linecap="round"/><path d="M0 -172l-16 26h32z" fill="#ff4fd8"/><line class="cdi" x1="60.8" y1="-76.0" x2="60.8" y2="76.0" stroke="#ff4fd8" stroke-width="9" stroke-linecap="round"/><path d="M38.0 57.0l-13 -22h26z" fill="#f7f4ec"/></g><path d="M0 -206l-12 -16h24z" fill="#ffb21f"/><use href="#ac-top" class="acft" transform="scale(1.1)"/></g>
+        <text class="lbl b" data-d="1" x="780" y="610" text-anchor="middle">CRS 180 · FROM · CDI right</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 233, steps 1–5 and note (maximum intercept angle 90°) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Say it the Paragon way: “Needle right, course is to my right; outbound 180, add 30 to the right: 210.” Heading south, the right side is west, so the course line lies west of the airplane.</p><p>Choosing the angle (step 4): far from the station or far from the course, use a larger angle so the intercept does not take forever; close to the station, a smaller angle avoids flying through the course. A crosswind pushing you toward the course reduces the angle you need, and vice versa.</p></aside>
+</section>
+
+<!-- 22 FAA METHOD -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag wh">IFH 9-14</span>FAA technique beside Paragon · CFII 1d</div>
+  <h2 class="b sm">The IFH method: find the difference, double it, between 20° and 90°</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/ifh-9-16.webp" alt="FAA illustration: an airplane inbound on the 160 radial of VOR A turns to 295 to intercept the 205 radial inbound, leads the turn as the needle centers and tracks inbound on 025"></div>
+      <figcaption><b>Figure 9-16.</b> Course interception (VOR). IFH p. 9-15</figcaption></figure>
+    <div class="col">
+      <ol class="b" style="font-size:28px;gap:14px">
+        <li class="step"><b>Difference</b> between the radial to intercept and the radial you are on: 205° − 160° = <b>45°</b>.</li>
+        <li class="step"><b>Double it</b> for the interception angle, not less than <b>20°</b> nor more than <b>90°</b>: 45° × 2 = <b>90°</b>.</li>
+        <li class="step"><b>Rotate the OBS</b> to the desired radial or inbound course (025°).</li>
+        <li class="step"><b>Turn to the interception heading</b>: 205° + 90° = <b class="cy">295°</b>.</li>
+        <li class="step"><b>Hold it</b> until the CDI centers (with practice, lead the turn), then turn to <b>025°</b> and track.</li>
+      </ol>
+      <div class="call faa b"><span class="lbl">IFH error #5</span>Failure to parallel the desired radial on an interception problem: orienting to the radial first keeps left and right of course clear.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 9-14, 9-15 (Figure 9-16), 9-16 · Paragon P100i V1.6 p. 233 note (max 90°)</div>
+  <aside class="notes"><p>IFH: steps 1–3 may be omitted when turning directly to intercept the course without first turning to parallel it. Paragon's procedure is the direct method; the IFH method is the one to use when the student cannot picture where the course is: parallel first, then decide.</p><p>Both agree on the ceiling: 90° maximum intercept angle.</p></aside>
+</section>
+
+<!-- 23 STEPS 6-8 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 6–8</span>S4 · CFII 1d · 2c</div>
+  <h2 class="b sm">Turn the short way, prove the intercept is working, and lead the turn</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 5">
+      <div class="step"><b>Turn the shorter way</b> to the intercept heading; hold it.<span class="co">PARAGON STEP 6</span></div>
+      <div class="step">No needle movement in an appropriate time? <b>Verify</b> the heading, <b>verify</b> your position, then <b>increase</b> the angle if needed.<span class="co">PARAGON STEP 7 a–c</span></div>
+      <div class="step">As the CDI <b>begins to center</b>, lead with a turn to the course heading so you do not fly through it.<span class="co">PARAGON STEP 8 · ACS S4</span></div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 960 700">
+        <path d="M300 44l22 13v26l-22 13-22-13v-26z" fill="#0b1424" stroke="#f7f4ec" stroke-width="4"/>
+        <path d="M300 96V690" stroke="#ff4fd8" stroke-width="3" fill="none" stroke-dasharray="14 10" opacity=".7"/>
+        <path class="ghost" d="M312.1 458.2L212.1 631.4"/><text class="lbl b" data-d="1" x="60" y="685">overshoot</text>
+        <path id="icp" class="path draw" data-dur="2.4" d="M490 150L312.1 458.2A90 90 0 0 0 300 503.2L300 690"/>
+        <circle class="pt b" data-d="2" cx="312.1" cy="458.2" r="9"/><text class="lbl b" data-d="2" x="340" y="470" style="fill:#ffb21f">lead here</text>
+        <use href="#ac-top" class="fly acft" data-path="#icp" data-dur="6" data-d="2.4" data-scale="1.4" data-loop/>
+        <g class="b" data-d="2.6"><rect x="640" y="80" width="300" height="560" rx="14" fill="rgba(14,22,38,.7)" stroke="#1c2a44" stroke-width="2"/>
+          <text class="lbl" x="660" y="118">CDI</text>
+          <g transform="translate(790 200)"><circle cx="-90" r="7" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><circle cx="-45" r="7" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><circle cx="45" r="7" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><circle cx="90" r="7" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><line x1="118" y1="-40" x2="118" y2="40" stroke="#ff4fd8" stroke-width="9" stroke-linecap="round"/></g>
+          <text class="lbl" x="660" y="275">full scale · hold heading</text>
+          <g transform="translate(790 360)"><circle cx="-90" r="7" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><circle cx="-45" r="7" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><circle cx="45" r="7" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><circle cx="90" r="7" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><line x1="70" y1="-40" x2="70" y2="40" stroke="#ff4fd8" stroke-width="9" stroke-linecap="round"/></g>
+          <text class="lbl" x="660" y="435" style="fill:#ffb21f">moving · start the turn</text>
+          <g transform="translate(790 520)"><circle cx="-90" r="7" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><circle cx="-45" r="7" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><circle cx="45" r="7" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><circle cx="90" r="7" fill="none" stroke="#f7f4ec" stroke-width="2.5"/><line x1="0" y1="-40" x2="0" y2="40" stroke="#ff4fd8" stroke-width="9" stroke-linecap="round"/></g>
+          <text class="lbl" x="660" y="595" style="fill:#3fe08f">centered · on course</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 233, steps 6–8 · IFH p. 9-14 (lead the turn), p. 9-16 (error #6) · drawing by Savary Lesson Plans (CDI pictures illustrative)</div>
+  <aside class="notes"><p>Step 7 is the quality check the CFII should insist on: a needle that does not move after a reasonable time means the heading is wrong, the airplane is somewhere else than you think, or the angle is too small for the wind and distance.</p><p>The amount of lead depends on the intercept angle, groundspeed and distance from the station: close in, the needle moves fast; far out, slowly (angular VOR display). IFH error #6: overshooting and undershooting radials on interception problems.</p></aside>
+</section>
+
+<!-- 24 STEPS 9-12 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 9–12 · S6</span>1d · procedure for intercepting and maintaining a selected course</div>
+  <h2 class="b sm">Fly headings, not the needle: 20° to re-intercept, take out half, find the one that holds</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 8">
+      <div class="step"><b>Track</b> by holding the appropriate heading.<span class="co">PARAGON STEP 9</span></div>
+      <div class="step">CDI off center? Set a <b>20° intercept angle</b> back toward the course.<span class="co">PARAGON STEP 10</span></div>
+      <div class="step">As it re-centers, <b>take out half</b> (10°) and hold that reference heading.<span class="co">PARAGON STEP 11</span></div>
+      <div class="step">Repeat until <b>one heading</b> holds the course: the wind correction heading.<span class="co">PARAGON STEP 12 · ACS S6 ¾ SCALE</span></div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 700">
+        <path d="M380 690V20" stroke="#ff4fd8" stroke-width="3" stroke-dasharray="14 10" opacity=".8"/>
+        <path d="M230 690V20M530 690V20" stroke="#ff4d5e" stroke-width="2" stroke-dasharray="6 10" opacity=".6"/>
+        <text class="lbl" x="120" y="30" style="fill:#ff4d5e">¾ scale</text>
+        <path id="brk" class="path draw" data-dur="2.6" d="M380 680C380 630 350 590 322 520C312 492 318 470 332 452L370 392C380 376 380 366 380 340L380 30"/>
+        <use href="#ac-top" class="fly acft" data-path="#brk" data-dur="7" data-d="2.6" data-scale="1.3" data-loop/>
+        <g class="b" data-d=".6"><path d="M720 300h-90" class="wind"/><text class="lbl" x="620" y="285">WIND</text></g>
+        <text class="lbl b" data-d="1" x="400" y="620">HDG 360: drifting left</text>
+        <text class="lbl b" data-d="1.4" x="40" y="480" style="fill:#2ad8f0">HDG 020</text><text class="lbl b" data-d="1.4" x="40" y="510" style="fill:#2ad8f0">re-intercept</text>
+        <text class="lbl b" data-d="1.8" x="400" y="360" style="fill:#3fe08f">HDG 010: holds</text><text class="lbl b" data-d="1.8" x="400" y="390" style="fill:#3fe08f">= wind correction heading</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 pp. 233–234, steps 9–12 · IFH p. 9-14 (tracking), p. 9-16 (error #9) · drawing by Savary Lesson Plans (example headings)</div>
+  <aside class="notes"><p>IFH 9-14, tracking to the station: if the CDI moves off center to the left, follow the needle by correcting to the left, beginning with a 20° correction; when it re-centers, decrease the correction by half. Further movements should be slower, and smaller corrections follow.</p><p>IFH error #9: chasing the CDI, resulting in homing instead of tracking. Careless heading control and failure to bracket wind corrections make it common. Hold each heading long enough to see what it does.</p></aside>
+</section>
+
+<!-- 25 PASSAGE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">CFII 1g</span>recognition of navigation facility or waypoint passage</div>
+  <h2 class="b sm">Station passage is the TO/FROM flip, not the first wiggle of the needle</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <rect x="0" y="500" width="900" height="100" class="ground"/><path d="M0 500H900" stroke="#2a4a33" stroke-width="2"/>
+        <path d="M450 500l14-40h12l14 40z" transform="translate(-20 0)" fill="#0b1424" stroke="#f7f4ec" stroke-width="3"/>
+        <path d="M450 470L330 40H570z" fill="rgba(255,77,94,.10)"/><path d="M450 470L330 40M450 470L570 40" stroke="#ff4d5e" stroke-width="2" stroke-dasharray="8 8"/>
+        <text class="lbl" x="470" y="470">VOR</text><text class="lbl" x="372" y="30" style="fill:#ff4d5e">zone of confusion</text>
+        <path id="psg" d="M30 200H880" class="ghost"/>
+        <use href="#ac-side" class="fly acft" data-path="#psg" data-dur="8" data-scale="1.6" data-side data-ease="none"/>
+        <g class="b" data-d=".4"><rect x="40" y="250" width="230" height="90" rx="10" fill="#0b1424" stroke="#2ad8f0" stroke-width="2"/><text class="lbl-lg" x="60" y="295" style="fill:#2ad8f0">TO ▲</text><text class="lbl" x="60" y="325">needle steady</text></g>
+        <g class="b" data-d="1.8"><rect x="335" y="250" width="230" height="90" rx="10" fill="#0b1424" stroke="#ffb21f" stroke-width="2"/><text class="lbl-lg" x="355" y="295" style="fill:#ffb21f">needle swings</text><text class="lbl" x="355" y="325">flag may flicker</text></g>
+        <g class="b" data-d="2.6"><rect x="630" y="250" width="230" height="90" rx="10" fill="#0b1424" stroke="#3fe08f" stroke-width="2"/><text class="lbl-lg" x="650" y="295" style="fill:#3fe08f">FROM ▼</text><text class="lbl" x="650" y="325">passage complete</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b" style="font-size:28px;gap:14px">
+        <li class="b"><b>VOR:</b> rapid or fluctuating needle = impending passage; the <b>TO/FROM reversal</b> marks it. Use TO/FROM for positive passage.</li>
+        <li class="b"><b>GPS:</b> you are over the fix when the GPS indicates arrival at the active waypoint, then it sequences to the next leg.</li>
+        <li class="b"><b>Then work:</b> the Paragon 5 T's at the fix: <b>Turn, Time, Twist, Throttle, Talk</b>.</li>
+      </ul>
+      <div class="call err b"><span class="lbl">IFH error #8</span>A voice transmission on the NAV/COM in use can cause the same TO/FROM fluctuation. Read the whole receiver (TO/FROM, CDI, OBS); do not use a VOR reading seen while transmitting.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH pp. 9-14, 9-16, 9-27 · AIM 1-1-3 e, 1-1-8 (cone above the NAVAID) · Paragon P100i V1.6 p. 200 (fix/crossing check) · drawing by Savary Lesson Plans (cone not to scale)</div>
+  <aside class="notes"><p>IFH 9-14: the CDI deviates side to side as the aircraft passes over or nearly over the station because of the zone of confusion above it: little signal directly overhead and a resultant of the opposing signals that is small and changing.</p><p>Paragon 5 T's (p. 200): Turn: verify the heading change is selected and bugged in the G3X. Time: note the time or start the timer. Twist: verify the course. Throttle: verify the power setting. Talk: verify the frequency and make mandatory ATC reports.</p></aside>
+</section>
+
+<!-- 26 FAILURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag rd">S7 · CFII 1h</span>recognition of navigation receiver or facility failure</div>
+  <h2 class="b sm">A flag, a missing ident or a GPS alert: fly, switch sources, then tell ATC</h2>
+  <div class="row">
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 640 700">
+        <g class="b" data-d=".2"><rect x="120" y="20" width="400" height="100" rx="14" fill="#0b1424" stroke="#ff4d5e" stroke-width="3"/><text class="lbl-lg" x="320" y="65" text-anchor="middle" style="fill:#ff4d5e">RECOGNIZE</text><text class="lbl" x="320" y="98" text-anchor="middle">flag · ident · GPS alert</text></g>
+        <path class="draw" data-d=".6" d="M320 120V180" stroke="#f7f4ec" stroke-width="4" marker-end="url(#arw-wh)"/>
+        <g class="b" data-d=".8"><rect x="120" y="190" width="400" height="100" rx="14" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="320" y="235" text-anchor="middle" style="fill:#3fe08f">FLY</text><text class="lbl" x="320" y="268" text-anchor="middle">attitude · heading · alt.</text></g>
+        <path class="draw" data-d="1.2" d="M320 290V350" stroke="#f7f4ec" stroke-width="4" marker-end="url(#arw-wh)"/>
+        <g class="b" data-d="1.4"><rect x="120" y="360" width="400" height="100" rx="14" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl-lg" x="320" y="405" text-anchor="middle" style="fill:#2ad8f0">SWITCH</text><text class="lbl" x="320" y="438" text-anchor="middle">VOR ↔ GPS · cross-check</text></g>
+        <path class="draw" data-d="1.8" d="M320 460V520" stroke="#f7f4ec" stroke-width="4" marker-end="url(#arw-wh)"/>
+        <g class="b" data-d="2"><rect x="120" y="530" width="400" height="100" rx="14" fill="#0b1424" stroke="#ffb21f" stroke-width="3"/><text class="lbl-lg" x="320" y="575" text-anchor="middle" style="fill:#ffb21f">TELL ATC</text><text class="lbl" x="320" y="608" text-anchor="middle">equipment · help needed</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b" style="font-size:20px">
+        <tr><th>What you see</th><th>Meaning</th></tr>
+        <tr><td class="k">CDI not displayed</td><td>Course deviation data not valid (Paragon p. 67)</td></tr>
+        <tr><td class="k">Erratic needle, flag, garbled or missing ident</td><td>NAVAID malfunction or maintenance (AIM 1-1-13, 1-1-11)</td></tr>
+        <tr><td class="k">RAIM / integrity message</td><td>GPS position not assured (AIM 1-1-17)</td></tr>
+        <tr><td class="k">REV and VFR</td><td>“GPS navigation limited to VFR operations only.” Cause: “External GPS navigator has failed.” (POH 3.1)</td></tr>
+        <tr><td class="k">“VFR”</td><td>“VOR/LOC/ILS navigation is unavailable and GPS navigation is limited to VFR operations only.” (POH 3.1)</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">AIM 5-3-3 · 1-1-13 e (14 CFR 91.187)</span>Report any loss of VOR, ILS or GPS capability in controlled airspace: <b>aircraft ID, equipment affected, degree IFR capability is impaired, and assistance desired</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 p. 67 · AIM 1-1-11, 1-1-13, 1-1-17, 5-3-3 · POH VB-2960 §3.1 pp. 3-8, 3-9 · FAA-S-ACS-8C IR.V.A.S7 · FAA-S-8081-9E VII.A 1h</div>
+  <aside class="notes"><p>AIM 1-1-13 a lists characteristics of malfunction to report: erratic course or bearing indications; intermittent or full flag alarm; garbled, missing or obviously improper coded identification; poor communications reception; an audible hum or tone with interference. AIM 1-1-13 c: transition to another source of navigation and request amended clearances as necessary.</p><p>Simulated failures in training: the CFII can fail the VOR by detuning or the GPS by changing the CDI source; the student must notice it from the instruments, not from the instructor's hands.</p></aside>
+</section>
+
+<!-- 27 SECTION ARCS -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">05</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6 pp. 240–241</span>CFII 1e · 1f</div>
+  <h2 class="b" style="font-size:100px">Intercepting and<br>tracking DME arcs</h2>
+</section>
+
+<!-- 28 ARC GEOMETRY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">CFII 1e · K1</span>Arc geometry</div>
+  <h2 class="b sm">An arc is a course at a constant distance: lead the turn onto it by about half a mile</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/ifh-9-17.webp" alt="FAA illustration: inbound on the OKT 325 radial the turn to the 10 DME arc starts at 10.5 NM; outbound it starts at 9.5 NM; the airplane rolls out on 055 on the arc"></div>
+      <figcaption><b>Figure 9-17.</b> DME arc interception. IFH p. 9-18</figcaption></figure>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="0.5">0</span><small>NM</small></div><div class="k">Lead · 150 kt or less</div><div class="s2">IFH: inbound 10.5, outbound 9.5 for a 10 DME arc</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="90">0</span><small>°</small></div><div class="k">Turn onto the arc</div><div class="s2">Roll out about 90° from the radial</div></div>
+      </div>
+      <div class="call pf b"><span class="lbl">Paragon p. 240 · lead rule</span>Lead = 50% of groundspeed ÷ 100. Groundspeed <b>100 kt</b>: 100 × 0.5 = 50, ÷ 100 = <b>0.5 NM</b>.</div>
+      <div class="call tip b"><span class="lbl">Why ½ NM works · calculated</span>A standard-rate turn takes 2 minutes for 360°. At 100 kt the circle is 3.33 NM around, a radius of about <b>0.53 NM</b>: the turn needs about half a mile to finish.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH pp. 9-17, 9-18 (Figure 9-17) · Paragon Standards Manual P100i V1.6 p. 240 step 5 · radius calculated: 100 kt × 2 min ÷ 60 = 3.33 NM; ÷ 2π = 0.53 NM</div>
+  <aside class="notes"><p>IFH 9-17: “A 0.5 NM lead is satisfactory for groundspeeds of 150 knots or less… At higher groundspeeds, use a proportionately greater lead.” Paragon's formula scales the lead with groundspeed (calculated): 90 kt gives 0.45 NM, 120 kt gives 0.6 NM.</p><p>IFH 9-17 step 4: during the last part of the turn, monitor the DME. If the arc is being overshot (more than 1.0 NM), continue through the planned roll-out heading; if undershot, roll out early.</p></aside>
+</section>
+
+<!-- 29 ARC ENTRY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–6 · CFII 1e</span>procedure for intercepting and maintaining a DME arc</div>
+  <h2 class="b sm">Track the radial, watch the distance, turn at the lead point, roll out 90° to the radial</h2>
+  <div class="row">
+    <div class="proc col" style="gap:0">
+      <div class="step"><b>Tune and identify</b> the VOR or VORTAC.<span class="co">PARAGON STEP 1</span></div>
+      <div class="step"><b>Position and distance</b> from all available equipment.<span class="co">PARAGON STEP 2</span></div>
+      <div class="step"><b>Track</b> inbound or outbound on the radial, or follow ATC vectors.<span class="co">PARAGON STEP 3</span></div>
+      <div class="step">Check the <b>DME (computed by the GPS)</b> frequently.<span class="co">PARAGON STEP 4</span></div>
+      <div class="step">Within <b>0.5 NM</b> of the arc: <b>standard-rate turn</b> in the direction of the arc.<span class="co">PARAGON STEP 5</span></div>
+      <div class="step">Turn to a heading <b>90° from the radial</b>; put the bearing pointer 90° off the nose.<span class="co">PARAGON STEP 6</span></div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 760 720">
+        <path d="M188.1 246.8A450 450 0 0 1 560 690L660 690A550 550 0 0 0 205.5 148.4Z" fill="rgba(63,224,143,.08)"/>
+        <path class="draw" data-d=".2" d="M153.6 191.9A500 500 0 0 1 609.7 707.4" stroke="#2ad8f0" stroke-width="3" fill="none" stroke-dasharray="14 10" data-keepdash/>
+        <text class="lbl b" data-d=".6" x="440" y="260" style="fill:#2ad8f0">10 DME ARC</text>
+        <text class="lbl b" data-d=".8" x="560" y="470" style="fill:#3fe08f">±1 NM</text>
+        <path class="ghost" d="M110 690L315 127"/>
+        <path id="ent" class="path draw" data-d=".6" data-dur="2.4" d="M130.5 633.6L271.9 245.1A26.5 26.5 0 0 1 305.9 229.2A500 500 0 0 1 608.1 646.4"/>
+        <path d="M110 664l22 13v26l-22 13-22-13v-26z" fill="#0b1424" stroke="#f7f4ec" stroke-width="4" transform="translate(0 -13)"/>
+        <text class="lbl" x="140" y="700">VORTAC</text>
+        <g transform="rotate(-70 150 520)"><text class="lbl b" data-d="1" x="150" y="520" style="fill:#ff4fd8">R-020 OUTBOUND</text></g>
+        <circle class="pt b" data-d="1.4" cx="271.9" cy="245.1" r="9"/>
+        <text class="lbl b" data-d="1.4" x="20" y="275" style="fill:#ffb21f">9.5 DME: turn</text>
+        <text class="lbl b" data-d="1.8" x="330" y="190" style="fill:#ff4fd8">HDG 110</text>
+        <use href="#ac-top" class="fly acft" data-path="#ent" data-dur="7" data-d="3" data-scale="1.3" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 240 steps 1–6, Figure 3-46 (redrawn) · IFH p. 9-17 · ACS S6 arc ±1 NM · drawing by Savary Lesson Plans (example radial)</div>
+  <aside class="notes"><p>Paragon step 6 note: the turn may not always be 90° from the current heading (for example when vectored onto the arc). The rule that always works: place the bearing pointer 90° off the aircraft heading (on the wingtip), as in Paragon Figure 3-47.</p><p>Example in the drawing: outbound on R-020 to a 10 DME arc flown clockwise, start the standard-rate right turn at 9.5 DME, roll out heading 110 (020 + 90).</p></aside>
+</section>
+
+<!-- 30 FLY THE ARC -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 7–10</span>On the arc · S6 · CFII 1e</div>
+  <h2 class="b sm">Twist the OBS 10° ahead; each time the CDI centers, turn 10° toward the station</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 6">
+      <div class="step"><b>Twist the OBS</b> 10° ahead of your position, with a <b>FROM</b> indication.<span class="co">PARAGON STEP 7</span></div>
+      <div class="step"><b>Monitor the DME</b>: increasing → turn <b>into</b> the arc 10°; decreasing → turn <b>out</b>.<span class="co">PARAGON STEP 8 · ACS S6 ±1 NM</span></div>
+      <div class="step">Established: turn <b>10° toward the inside</b> each time the CDI centers.<span class="co">PARAGON STEP 9</span></div>
+      <div class="step">While turning, set the <b>next 10° course</b> ahead of your position.<span class="co">PARAGON STEP 10</span></div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 770">
+        <path d="M92.5 185.3A900 900 0 0 1 543.3 762.3L737.3 713.9A1100 1100 0 0 0 186.4 8.8Z" fill="rgba(63,224,143,.07)"/>
+        <path class="draw" d="M139.5 97.1A1000 1000 0 0 1 640.3 738.1" stroke="#2ad8f0" stroke-width="3" fill="none" stroke-dasharray="14 10" data-keepdash/>
+        <g stroke="#f7f4ec" stroke-width="2" opacity=".45"><line x1="130.0" y1="183.3" x2="210.0" y2="44.7"/><line x1="261.4" y1="275.2" x2="364.2" y2="152.7"/><line x1="374.8" y1="388.6" x2="497.3" y2="285.8"/><line x1="466.7" y1="520.0" x2="605.3" y2="440.0"/><line x1="534.5" y1="665.3" x2="684.9" y2="610.6"/></g>
+        <g class="lbl"><text x="221.0" y="36.0">OBS 030</text><text x="376.6" y="145.0">OBS 040</text><text x="511.0" y="279.4">OBS 050</text><text x="620.0" y="435.0">OBS 060</text><text x="700.3" y="607.2">OBS 070</text></g>
+        <path id="legs" class="path draw" data-d=".4" data-dur="2.6" d="M139.5 97.1L170.0 114.0L312.8 214.0L436.0 337.2L536.0 480.0L609.7 638.0L640.3 738.1"/>
+        <g class="lbl b" data-d="1.2" style="fill:#ff4fd8"><text x="153.4" y="218.2">HDG 125</text><text x="277.6" y="322.4">HDG 135</text><text x="381.8" y="446.6">HDG 145</text><text x="462.9" y="587.0">HDG 155</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#legs" data-dur="8" data-d="3" data-scale="1.3" data-loop data-ease="none"/>
+        <path class="b" data-d="1.6" d="M330 600l-110 70" stroke="#f7f4ec" stroke-width="3" marker-end="url(#arw-wh)"/>
+        <text class="lbl b" data-d="1.6" x="20" y="720">to the VORTAC · 10 NM</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 240 steps 7–10 · IFH p. 9-18 (series of short legs; keep slightly inside the curve) · drawing by Savary Lesson Plans (arc segment R-030 to R-070, example headings)</div>
+  <aside class="notes"><p>Each straight leg is a chord of the circle, so it dips slightly inside the arc: IFH 9-18 says maintaining the arc is simplified by keeping slightly inside the curve, because the arc then turns toward the aircraft; outside, it turns away and needs a larger correction.</p><p>IFH alternative with the CDI: center the CDI after the 90° turn, note the primary heading at the wingtip reference, and re-center the CDI and note the new heading whenever it gets 2°–4° from center.</p></aside>
+</section>
+
+<!-- 31 CORRECTIONS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 10 note · IFH 9-18</span>Wind and distance corrections · S6</div>
+  <h2 class="b sm">Off the arc? Correct 10°–20° for each half mile, then hold a crab heading</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/ifh-9-18.webp" alt="FAA illustration: on a 10 DME arc around the 005 radial, an airplane at 10.5 DME turns 20 degrees toward the station and one at 9.5 DME turns 10 degrees away; RMI pictures show the bearing pointer ahead of or behind the wingtip"></div>
+      <figcaption><b>Figure 9-18.</b> Using DME and RMI to maintain an arc. IFH p. 9-19</figcaption></figure>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon p. 240 · wind</span>Adjust heading for any change in wind. Correct with <b>10°–20° of heading change for each 0.5 NM</b> deviation from the arc. Re-established: use the appropriate <b>“crab” heading</b>.</div>
+      <ul class="b" style="font-size:27px;gap:12px">
+        <li class="b"><b>Outside</b> the arc (DME rising): turn toward the station; the pointer goes <b>ahead</b> of the wingtip.</li>
+        <li class="b"><b>Inside</b> (DME falling): turn away; the pointer goes <b>behind</b> the wingtip.</li>
+        <li class="b">The wind correction <b>changes all the way around</b> the arc: keep a picture of the wind.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 240 (step 10 note), p. 241 Figure 3-47 · IFH pp. 9-18, 9-19 (Figure 9-18)</div>
+  <aside class="notes"><p>IFH 9-18, RMI method: hold a constant heading and let the bearing pointer move 5°–10° behind the wingtip (range increases slightly), then turn toward the facility to put it 5°–10° ahead, and repeat. Example: in no wind, ½ to 1 mile outside the arc with the pointer on the wingtip, turn 20° toward the facility to return.</p><p>IFH: when flying an arc with wind, the drift correction is constantly changing; in some cases the wind can be used to return to the arc. Higher airspeeds require more attention.</p></aside>
+</section>
+
+<!-- 32 LEAVE THE ARC -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 11 · CFII 1f</span>procedure for intercepting a course or localizer from a DME arc</div>
+  <h2 class="b sm">Set the final course early; at the lead radial, turn inbound</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 -30 1000 760">
+        <path d="M150 394l22 13v26l-22 13-22-13v-26z" fill="#0b1424" stroke="#f7f4ec" stroke-width="4" transform="translate(0 0)"/>
+        <text class="lbl" x="90" y="480">VOR/DME</text>
+        <path class="draw" data-dur="1.6" d="M459.7 -22.3A540 540 0 0 1 617.7 690" stroke="#2ad8f0" stroke-width="3" fill="none" stroke-dasharray="14 10" data-keepdash/>
+        <path d="M150 420H900" stroke="#ff4fd8" stroke-width="3" stroke-dasharray="14 10" opacity=".8"/>
+        <text class="lbl b" data-d=".5" x="720" y="460" style="fill:#ff4fd8">R-090 · inbound 270</text>
+        <path class="draw" data-d=".8" d="M150 420L800 305.4" stroke="#f7f4ec" stroke-width="2" fill="none" stroke-dasharray="6 8" data-keepdash/>
+        <text class="lbl b" data-d="1" x="740" y="290">R-080: set the course</text>
+        <path class="draw" data-d="1.2" d="M150 420L840 383" stroke="#ffb21f" stroke-width="3" fill="none"/>
+        <text class="lbl b" data-d="1.4" x="760" y="368" style="fill:#ffb21f">lead radial</text>
+        <path id="lv" class="path draw" data-d="1.6" data-dur="2.4" d="M497.1 6.3A540 540 0 0 1 689.2 390.5A28 28 0 0 1 661.2 420.0L220.0 420.0"/>
+        <use href="#ac-top" class="fly acft" data-path="#lv" data-dur="7" data-d="4" data-scale="1.3" data-loop/>
+        <text class="lbl b" data-d="1.8" x="640" y="80" style="fill:#2ad8f0">10 DME arc</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon step 11</span>Arcs usually end on an inbound or outbound course. Within <b>10°</b> of the final radial, <b>set the desired course</b> and prepare to turn to intercept.</div>
+      <div class="call faa b"><span class="lbl">IFH 9-18 · lead radial</span>The radial where the turn inbound starts. At 150 kt or less on most charted arcs, the lead is <b>under 5°</b>. Intercepting from an arc is the same as from a straight course.</div>
+      <div class="call faa b"><span class="lbl">IFH 9-19 · localizer from an arc</span>At the charted lead radial (LR-223, LR-212 in Figure 9-19) tune the localizer. Those lead radials give <b>7° of lead</b>: use a <b>half-standard-rate</b> turn until the LOC needle starts to move.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 240 step 11 · IFH pp. 9-18, 9-19 · lead ≈ 3° calculated for a 10 DME arc at 100 kt (0.53 NM ÷ 10 NM rad) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Lead calculated: the standard-rate turn radius at 100 kt is about 0.53 NM; on a 10 NM arc that subtends 0.53 ÷ 10 = 0.053 rad ≈ 3°. That matches the IFH statement that the lead is under 5° at 150 kt or less.</p><p>CFII element 2d: improper procedures for intercepting a course or localizer from a DME arc. Typical: course not set early, so the turn starts late and overshoots; or the localizer not tuned and identified before the lead radial. With one VOR/LOC receiver, IFH: set it to the localizer at the lead radial; with two, use one for azimuth and the other for the localizer.</p></aside>
+</section>
+
+<!-- 33 AUTOPILOT -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S9 · R1</span>GFC 500 autopilot</div>
+  <h2 class="b sm">Let the autopilot fly the intercept, but say out loud what mode it is in and what comes next</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 640">
+        <g class="b" data-d=".2"><rect x="20" y="40" width="380" height="140" rx="14" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl-lg" x="40" y="95" style="fill:#2ad8f0">HDG</text><text class="lbl" x="40" y="130">heading select mode</text><text class="lbl" x="40" y="160">flies the heading bug</text></g>
+        <path class="draw" data-d=".7" d="M400 110H490" stroke="#f7f4ec" stroke-width="4" marker-end="url(#arw-wh)"/>
+        <g class="b" data-d=".9"><rect x="500" y="40" width="380" height="140" rx="14" fill="#0b1424" stroke="#ff4fd8" stroke-width="3"/><text class="lbl-lg" x="520" y="95" style="fill:#ff4fd8">NAV</text><text class="lbl" x="520" y="130">navigation mode</text><text class="lbl" x="520" y="160">follows the CDI source</text></g>
+        <g class="b" data-d="1.4"><rect x="20" y="250" width="860" height="150" rx="14" fill="rgba(255,77,94,.08)" stroke="#ff4d5e" stroke-width="3"/><text class="lbl-lg" x="40" y="300" style="fill:#ff4d5e">CDI source changed GPS → VOR?</text><text class="lbl" x="40" y="340">with some autopilots NAV disengages and lateral</text><text class="lbl" x="40" y="370">control defaults to ROL (wings level) · PHAK 2-31</text></g>
+        <g class="b" data-d="1.9"><rect x="20" y="460" width="860" height="150" rx="14" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="40" y="510" style="fill:#3fe08f">Verify on the G3X</text><text class="lbl" x="40" y="550">AFCS status box: active modes · HSI: course, source</text><text class="lbl" x="40" y="580">disconnect: A/P DISC button or AP key</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon p. 81 · GMC 507 keys</span><b>HDG</b> selects or deselects heading select mode; <b>NAV</b> selects or deselects navigation mode; <b>AP</b> engages or disengages the autopilot.</div>
+      <div class="call faa b"><span class="lbl">PHAK 2-31 · automation management</span>“The pilot must know how to manage the <b>course deviation indicator (CDI), the navigation source, and the autopilot</b>.”</div>
+      <div class="call warn b"><span class="lbl">R1 · humans are poor monitors</span>“The more reliable the system, the poorer the human performance.” Keep scanning the raw needle and distance.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 pp. 79–83 (GFC 500, GMC 507) · PHAK FAA-H-8083-25C p. 2-31 · FAA-S-ACS-8C IR.V.A.S9 (at the discretion of the evaluator), R1 · diagram by Savary Lesson Plans</div>
+  <aside class="notes"><p>S9: “At the discretion of the evaluator, use the autopilot to make appropriate course intercepts, if installed.” Typical flow: set the CDI source and course, fly the intercept heading in HDG, select NAV, then confirm on the AFCS status box that the autopilot is doing what you expect.</p><p>Paragon p. 82: normal disconnects are the A/P DISC / TRIM INTER button on the control wheel, both halves of the electric trim switch, or the AP key on the mode controller or G3X; the abnormal method is pulling the AUTOPILOT circuit breaker. Disconnects are annunciated in the Autopilot Status Box.</p></aside>
+</section>
+
+<!-- 34 MFD AND SRM -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S8 · S10 · CFII 5</span>uses of the MFD and other graphical navigational displays · SRM</div>
+  <h2 class="b sm">Use the map to see drift and the big picture; steer by the CDI</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 640">
+        <rect x="10" y="10" width="740" height="620" rx="18" fill="#0d1a2c" stroke="#2a3a58" stroke-width="4"/>
+        <path d="M80 600L640 60" stroke="#ff4fd8" stroke-width="6"/>
+        <circle cx="640" cy="60" r="12" fill="none" stroke="#f7f4ec" stroke-width="4"/><text class="lbl" x="560" y="110">WPT</text>
+        <g transform="translate(300 388) rotate(44)"><use href="#ac-top" class="acft" transform="scale(1.6)"/></g>
+        <path class="draw" data-d=".6" d="M300 388L493 155" stroke="#3fe08f" stroke-width="4" fill="none" stroke-dasharray="12 8" data-keepdash/>
+        <text class="lbl b" data-d="1" x="440" y="300" style="fill:#3fe08f">track line</text>
+        <path class="draw" data-d="1.2" d="M300 388L460 230" stroke="#2ad8f0" stroke-width="3" fill="none"/>
+        <text class="lbl b" data-d="1.4" x="80" y="260" style="fill:#2ad8f0">heading 044</text>
+        <g class="b" data-d="1.8"><path d="M250 140h-110" class="wind"/><text class="lbl" x="150" y="120">WIND</text></g>
+        <text class="lbl b" data-d="2.2" x="200" y="600">track ≠ heading: that gap is the drift</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 9-29 · GPS track</span>The pilot knows the aircraft's <b>actual track over the ground</b>. As long as track and bearing to the waypoint match, the aircraft is going directly to it.</div>
+      <div class="call poh b"><span class="lbl">POH §2.25 (b) · p. 2-8</span>“IFR Operations are prohibited if: … • The <b>GNX 375 moving map and CDI depiction</b> are being used for course guidance.”</div>
+      <div class="call tip b"><span class="lbl">SRM · PHAK 2-4, 2-31</span>SRM covers ADM, risk, task and automation management, CFIT awareness and situational awareness. Verify all programming and waypoints; use VOR to back up GPS and vice versa.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH p. 9-29 · POH VB-2960 §2.25 (b) p. 2-8 · PHAK FAA-H-8083-25C pp. 2-4, 2-31 · FAA-S-8081-9E VII.A 5 · drawing by Savary Lesson Plans (illustrative map)</div>
+  <aside class="notes"><p>CFII element 5, as written in the PTS: “Exhibits instructional knowledge on the uses of the MFD and other graphical navigational displays, if installed, to monitor position in relation to the desired flightpath during holding.” Teach the same use here: the map shows where the airplane is relative to the course and how the wind is pushing it; the HSI is the guidance.</p><p>S10 (SRM): brief the intercept before you start, verbalize the 5 T's at each fix, and keep task priority: aviate (attitude, altitude, airspeed), navigate, communicate.</p></aside>
+</section>
+
+<!-- 35 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">06</div>
+  <div class="kick b"><span class="tag gr">ACS · PTS</span>Tolerances · risks · skills · errors</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 36 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S5 · S6</span>Completion standards</div>
+  <h2 class="b">Five numbers, while you tune, turn and talk</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>kt</small></div><div class="k">Airspeed</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="100">0</span><small>ft</small></div><div class="k">Altitude</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="5">0</span><small>°</small></div><div class="k">Selected headings</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="0.75">0</span><small>scale</small></div><div class="k">CDI deflection max</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="1">0</span><small>NM</small></div><div class="k">DME arc</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px">
+    <tr><th>Test</th><th>Task</th><th>Standard</th><th>Notes</th></tr>
+    <tr><td class="k">Instrument Rating · ACS-8C</td><td class="mono">IR.V.A</td><td>S5 and S6 tolerances above; Paragon completion standards repeat ±10 kt, ±100 ft, ±5°, ¾ scale</td><td>Arc only if charted and available (Appendix 3)</td></tr>
+    <tr><td class="k">CFII · PTS 8081-9E</td><td class="mono">VII.A</td><td>Tolerances come from the listed references (FAA-S-ACS-8)</td><td>No DME aboard: arcs tested orally</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 12 (S5, S6), p. 34 (Appendix 3) · FAA-S-8081-9E pp. 8, 38 · Paragon P100i V1.6 pp. 234, 240–241 completion standards</div>
+  <aside class="notes"><p>The CFII PTS introduction (p. 8): descriptions of tasks and maneuver tolerances are not included because they can be found in the listed references; VII.A lists FAA-S-ACS-8 among its references.</p><p>Paragon's completion standards for both procedures (pp. 234 and 240–241) closely follow ACS S1–S9, including ±10 kt, ±100 ft, ±5° headings and ¾-scale CDI. Paragon's list does not repeat the arc tolerance: the ±1 NM arc tolerance comes from ACS S6.</p></aside>
+</section>
+
+<!-- 37 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R3 · identify, assess, mitigate</div>
+  <h2 class="b sm">Three risks, and the habit that manages each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Management of automated navigation and autoflight systems.</b><span class="why">Identify: wrong CDI source, wrong mode, unnoticed mode change. Mitigate: verify source and course on the HSI and the active mode in the AFCS status box after every change; be ready to hand-fly (PHAK 2-31).</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Identify: head down tuning or programming while the attitude wanders. Mitigate: set up early, keep the attitude indicator in the scan, use the 5 T's at each fix, state position (“on R-180, 12 DME”) aloud.</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Limitations of the navigation system in use.</b><span class="why">Identify: service volume, cone above the station, slant range, RAIM, interference, database currency, internal VFR-only GPS. Mitigate: identify every NAVAID, check NOTAMs and the database, cross-check VOR against GPS.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C IR.V.A R1–R3 · PHAK pp. 2-4, 2-31 · AIM 1-1-8, 1-1-17, 1-2-4 · Paragon P100i V1.6 p. 200 · POH VB-2960 §1.21, §2.25</div>
+  <aside class="notes"><p>Use one real example of each risk from the last flight and assess how likely and how bad it is. A wrong CDI source on an arc in IMC near terrain is a much bigger hazard than the same error en route in VMC.</p></aside>
+</section>
+
+<!-- 38 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S10</div>
+  <h2 class="b sm" style="margin-bottom:14px">Ten skills the examiner will watch</h2>
+  <div class="grid g2" style="gap:0 40px">
+    <div class="el b"><span class="c cs">S1</span><span class="x" style="font-size:22px"><b>Tune and identify the navigation facility/program the navigation system and verify system accuracy…</b></span></div>
+    <div class="el b"><span class="c cs">S6</span><span class="x" style="font-size:22px"><b>Apply proper correction to maintain a course, allowing no more than ¾-scale deflection of the CDI. If a DME arc is selected, maintain that arc ±1 nautical mile.</b></span></div>
+    <div class="el b"><span class="c cs">S2</span><span class="x" style="font-size:22px"><b>Determine aircraft position relative to the navigational facility or waypoint.</b></span></div>
+    <div class="el b"><span class="c cs">S7</span><span class="x" style="font-size:22px"><b>Recognize navigational system or facility failure, and when required, report the failure to ATC.</b></span></div>
+    <div class="el b"><span class="c cs">S3</span><span class="x" style="font-size:22px"><b>Set and orient to the course to be intercepted.</b></span></div>
+    <div class="el b"><span class="c cs">S8</span><span class="x" style="font-size:22px"><b>Use a multi-function display (MFD) and other graphical navigation displays, if installed, to monitor position, track wind drift, and to maintain situational awareness.</b></span></div>
+    <div class="el b"><span class="c cs">S4</span><span class="x" style="font-size:22px"><b>Intercept the specified course at appropriate angle, inbound to or outbound from a navigational facility or waypoint.</b></span></div>
+    <div class="el b"><span class="c cs">S9</span><span class="x" style="font-size:22px"><b>At the discretion of the evaluator, use the autopilot to make appropriate course intercepts, if installed.</b></span></div>
+    <div class="el b"><span class="c cs">S5</span><span class="x" style="font-size:22px"><b>Maintain airspeed ±10 knots, altitude ±100 feet, and selected headings ±5°.</b></span></div>
+    <div class="el b"><span class="c cs">S10</span><span class="x" style="font-size:22px"><b>Use single-pilot resource management (SRM) or crew resource management (CRM), as appropriate.</b></span></div>
+  </div>
+  <div class="call b" style="margin-top:16px;font-size:24px"><span class="lbl">CFII · VII.A 3 and 4</span>The CFII applicant <b>demonstrates and simultaneously explains</b> the task from an instructional standpoint, and <b>analyzes and corrects simulated common errors</b> (next slide).</div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 12, IR.V.A S1–S10 · FAA-S-8081-9E p. 38, VII.A 3, 4</div>
+  <aside class="notes"><p>For the CFII demonstration, narrate each Paragon step while flying it: “Tuned and identified, I'm on the 150 radial at 12 DME, course set 180 FROM, needle right, 30° intercept: heading 210.” Then let the student fly and introduce one error at a time (wrong course set, late lead, chasing the needle) for the applicant to catch and correct.</p></aside>
+</section>
+
+<!-- 39 ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">IFH 9-14, 9-16 · CFII PTS VII.A 2a–2d</span>Common errors · CFII 4</div>
+  <h2 class="b sm">Common errors, and the fix the FAA gives for each</h2>
+  <div class="errs" style="gap:16px">
+    <div class="er b" style="padding:16px 24px"><h4>IFH 1 · Careless tuning and identification of station <span style="color:var(--ink2);font-weight:500">(CFII 2a)</span></h4><p><span class="lb fx">Fix</span>“The only positive method of identifying a VOR is by its Morse Code identification or by the recorded automatic voice identification.” <i>AIM 1-1-3 c, p.&nbsp;1‑1‑1</i></p></div>
+    <div class="er b" style="padding:16px 24px"><h4>CFII 2b · Failure to properly set the navigation selector on the course to be intercepted</h4><p><span class="lb fx">Fix</span>“Rotate the OBS to the desired radial or inbound course.” “To avoid this reverse sensing situation, set the VOR to agree with the intended course.” <i>IFH p. 9-14</i></p></div>
+    <div class="er b" style="padding:16px 24px"><h4>IFH 3 · Turning in the wrong direction during an orientation</h4><p><span class="lb cz">Cause</span>“This error is common until visualizing position rather than heading.” <i>IFH p. 9-14</i></p><p><span class="lb fx">Fix</span>“First orient the aircraft’s position with respect to the VOR station and the course to be flown, and then establish an intercept heading.” <i>IFH p. 9-14</i></p></div>
+    <div class="er b" style="padding:16px 24px"><h4>IFH 6 · Overshooting and undershooting radials on interception problems · IFH 9 · Chasing the CDI, resulting in homing instead of tracking</h4><p><span class="lb cz">Cause</span>(9) “Careless heading control and failure to bracket wind corrections make this error common.” <i>IFH p. 9-16</i></p><p><span class="lb fx">Fix</span>Hold the intercept heading until the CDI centers; “learn to lead the turn to prevent overshooting the course.” Correct 20°, then “decrease the … correction by half.” <i>IFH p. 9-14</i></p></div>
+    <div class="er b" style="padding:16px 24px"><h4>CFII 2c · Failure to use proper procedures for course or DME arc interception and tracking</h4><p><span class="lb fx">Fix</span>0.5 NM lead at 150 knots or less; arc overshot (more than 1.0 NM): continue through the roll-out heading, undershot: roll out early. Recenter the CDI when it is 2°–4° from center. <i>IFH pp. 9-17, 9-18</i></p></div>
+    <div class="er b" style="padding:16px 24px"><h4>CFII 2d · Improper procedures for intercepting a course or localizer from a DME arc</h4><p><span class="lb fx">Fix</span>“Set the course of the radial to be intercepted as soon as possible and determine the approximate lead.” At the lead radial set the localizer; half-standard rate turn until the LOC needle moves. <i>IFH pp. 9-18, 9-19</i></p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 9-14 (VOR operational errors 1–4), p. 9-16 (5–9) · fixes: IFH pp. 9-14, 9-16 to 9-19, AIM 1-1-3 c (p. 1-1-1) · FAA-S-8081-9E p. 38, VII.A 2a–2d</div>
+  <aside class="notes"><p>The error titles are the FAA wording: IFH “VOR Operational Errors” numbers 1, 3, 6 and 9 (IFH pp. 9-14, 9-16), and the CFII PTS VII.A element 2 items a–d (FAA-S-8081-9E p. 38). Causes are shown only where the IFH states one (error 3 and error 9).</p><p>IFH errors not on the cards, with the FAA text that goes with them: (2) failure to check receiver for accuracy/sensitivity: IFH p. 9-16 VOR receiver accuracy check (course selected should not exceed 10° or 12° either side; VOT, certified ground and airborne checkpoints). (4) failure to check the ambiguity (TO/FROM) indicator, particularly during course reversals, resulting in reverse sensing and corrections in the wrong direction: “set the VOR to agree with the intended course” (IFH p. 9-14). (5) failure to parallel the desired radial on a track interception problem: “aligning the aircraft position to the radial/course is essential” (IFH p. 9-16). (7) overcontrolling corrections during tracking, especially close to the station. (8) misinterpretation of station passage: “Read the whole receiver—TO/FROM, CDI, and OBS—before you make a decision. Do not utilize a VOR reading observed while transmitting” (IFH p. 9-16).</p><p>AIM 1-1-3 c (p. 1-1-2) adds: never identify an omnirange by listening to FSS voice transmissions; if the equipment automatically decodes the identifier, it is not necessary to listen to the audio identification. Paragon p. 74: the GNC 255A decodes the identifier only in OBS mode.</p><p>CFII element 4: introduce these as simulated errors and have the applicant analyze and correct them.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

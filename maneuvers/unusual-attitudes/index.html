@@ -1,0 +1,786 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recovery from Unusual Flight Attitudes · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Recovery from Unusual Flight Attitudes","codes":["PA.VIII.E","IR.IV.B","AI.XI.E","CFII.VI.H"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"PA.VIII.E":["K1","K2","K3","K4","R1","R3","R4","R5","R7","R8","R9","R10","S1","S2"],
+"IR.IV.B":["K1","K2","K3","K4","R1","R3","R4","R5","R6","R7","R8","R9","S1","S2"],
+"AI.XI.E":["K1","K2","K3","K4","K5","R1","R2","R3","R4","R5","R6","R7","R8","S1","S2","S3"],
+"CFII.VI.H":["1a","1b","2a","2b","3","4"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Basic instrument maneuver</span>Private · Instrument · CFI · CFII</div>
+  <h1 class="b" style="margin-top:26px">Unusual<br>Attitudes</h1>
+  <div class="sub b">Recognize nose-high or nose-low<br>recover in the right order · instruments only</div>
+  <div class="codes b"><span><b>PA.VIII.E</b> Private ACS-6C</span><span><b>IR.IV.B</b> Instrument ACS-8C</span><span><b>AI.XI.E</b> CFI ACS-25</span><span><b>CFII.VI.H</b> CFII PTS 8081-9E</span></div>
+  <div style="position:absolute;right:100px;top:120px;width:760px;height:640px">
+    <svg class="dw" viewBox="0 0 1000 860">
+      <path class="ghost" d="M40 560H600"/>
+      <path id="hero" class="path draw" data-dur="3.4" d="M40 560H230C330 560 380 420 450 300S600 170 680 230S760 470 820 560S900 610 980 600"/>
+      <g class="b" data-d="1"><circle class="pt" cx="450" cy="300" r="9"/><text class="lbl" x="250" y="250" style="fill:#ffb21f">NOSE HIGH · SLOWING</text></g>
+      <g class="b" data-d="1.5"><circle class="pt" cx="760" cy="420" r="9"/><text class="lbl" x="790" y="400" style="fill:#ff4fd8">NOSE LOW</text><text class="lbl" x="790" y="430" style="fill:#ff4fd8">SPEEDING UP</text></g>
+      <g class="b" data-d="2"><circle cx="960" cy="600" r="9" fill="#3fe08f"/><text class="lbl" x="770" y="660" style="fill:#3fe08f">STABILIZED LEVEL FLIGHT</text></g>
+      <use href="#ac-side" class="fly acft" data-path="#hero" data-dur="8" data-scale="1.6" data-side data-loop data-ease="none"/>
+      <g class="b" data-d="2.4"><g transform="translate(140 760)">
+        <rect x="-100" y="-60" width="820" height="110" rx="12" fill="rgba(14,22,38,.72)" stroke="#1c2a44"/>
+        <text class="lbl-lg" x="-70" y="5" style="fill:#2ad8f0">READ</text><text class="lbl" x="-70" y="34">airspeed trend</text>
+        <path d="M60 -5h70" stroke="#4a5670" stroke-width="3" marker-end="url(#arw)"/>
+        <text class="lbl-lg" x="160" y="5" style="fill:#ffb21f">NAME</text><text class="lbl" x="160" y="34">high or low</text>
+        <path d="M300 -5h70" stroke="#4a5670" stroke-width="3" marker-end="url(#arw)"/>
+        <text class="lbl-lg" x="400" y="5" style="fill:#3fe08f">RECOVER</text><text class="lbl" x="400" y="34">power · pitch · bank</text>
+      </g></g>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers recovery from unusual flight attitudes for four tests: Private (PA.VIII.E), Instrument (IR.IV.B), Flight Instructor (AI.XI.E) and Flight Instructor Instrument (CFII PTS Area VI Task H). The recovery is the same; the CFI and CFII add instructional knowledge, common errors and demonstrate-and-explain.</p><p>Flown in the Piper Pilot 100i using the Paragon Standards Manual P100i V1.6 procedure (Recovery from Unusual Flight Attitude, Tasks A and B). Airplane numbers come from the PA-28-181 POH VB-2960.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs: why it happens, how to read it, how to recover</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="560">objective · unusual attitude vs upset</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="380" y="90">2 · How pilots get there</text><text class="lbl" x="380" y="60">causes · disorientation · failures · prevention</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="760" y="490">3 · Recognize and recover</text><text class="lbl" x="760" y="520">instrument picture · Paragon Tasks A and B</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1130" y="70">4 · Automation and IIMC</text><text class="lbl" x="1130" y="40">ESP · Level Mode · regain VMC</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1400" y="380">5 · Standards and errors</text><text class="lbl" x="1400" y="410">ACS elements · error → fix</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS · PTS</span>Objective</div>
+  <h2 class="b sm">Recover from unusual attitudes solely by reference to instruments</h2>
+  <div class="row">
+    <div class="col w55">
+      <table class="t b">
+        <tr><th>Test</th><th>Task</th><th>The objective adds</th></tr>
+        <tr><td class="k">Private · ACS-6C</td><td class="mono">PA.VIII.E</td><td>Attitude instrument flying while recovering from unusual attitudes solely by reference to instruments</td></tr>
+        <tr><td class="k">Instrument · ACS-8C</td><td class="mono">IR.IV.B</td><td>Same task, same skills, as part of flight by reference to instruments</td></tr>
+        <tr><td class="k">CFI · ACS-25</td><td class="mono">AI.XI.E</td><td>“…and provide effective instruction, solely by reference to instruments”</td></tr>
+        <tr><td class="k">CFII · 8081-9E</td><td class="mono">VI.H</td><td>Full and partial panel; “demonstrates and simultaneously explains… from an instructional standpoint”</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 7-26 · definition</span>“An unusual attitude is an airplane attitude not normally required for instrument flight.”</div>
+      <div class="call faa b"><span class="lbl">IFH 7-27 · the priority</span>“…the immediate problem is not how the airplane got there, but what it is doing and how to get it back to straight-and-level flight as quickly as possible.”</div>
+      <div class="call b"><span class="lbl">On the test</span>Flown with a view-limiting device that blocks outside reference but not the evaluator's view of traffic.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 49, p. 77 · FAA-S-ACS-8C p. 10 · FAA-S-ACS-25 p. 78 · FAA-S-8081-9E pp. 10, 37 · IFH FAA-H-8083-15B pp. 7-26, 7-27</div>
+  <aside class="notes"><p>Read the objective aloud. Point out that the Private pilot sees this task too: it is the skill that keeps a VFR pilot alive after inadvertent IMC. The CFII PTS (p. 10) says the applicant uses a view-limiting device for Area VI Task H, and that unusual attitudes are normally demonstrated after the scenario portion of the test.</p></aside>
+</section>
+
+<!-- 4 UA VS UPSET -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 5-1 · 5-2</span>Unusual attitude vs upset</div>
+  <h2 class="b">Training starts with unusual attitudes so pilots never meet an upset</h2>
+  <div class="row">
+    <div class="col w50">
+      <p class="lead b" style="font-size:30px">The FAA calls an <b class="wh">upset</b> an event that <b>unintentionally exceeds</b> the parameters normally experienced in flight or training:</p>
+      <div class="stats">
+        <div class="stat b"><div class="v">&gt;<span class="count" data-to="25">0</span><small>°</small></div><div class="k">Pitch nose up</div></div>
+        <div class="stat b"><div class="v">&gt;<span class="count" data-to="10">0</span><small>°</small></div><div class="k">Pitch nose down</div></div>
+        <div class="stat b"><div class="v">&gt;<span class="count" data-to="45">0</span><small>°</small></div><div class="k">Bank angle</div></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 5-1</span>…or within those parameters but flying at <b>airspeeds inappropriate for the conditions</b>. An upset includes stalls and overspeeds.</div>
+    </div>
+    <div class="col" style="align-items:center">
+      <div class="ai b" style="max-width:380px" data-seq="0,0;15,30;15,30;0,0" data-caps="STRAIGHT AND LEVEL|INSTRUCTOR SETS 15° UP · 30° BANK|AN UNUSUAL ATTITUDE, NOT AN UPSET|RECOVERED" data-loop data-hold="1.6"></div>
+      <div class="call tip b" style="margin-top:50px"><span class="lbl">AFH 5-2 · surprise</span>In unusual attitude training the pilot is often told to close their eyes, so the element of surprise disappears. Real upsets add startle.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 5-1, 5-2 (AFH example: 30° bank with 15° nose-up is an unusual attitude, not an upset) · animated attitude indicator by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 5-1: upset prevention and recovery training (UPRT) should include slow flight, stalls, spins and unusual attitudes. Unusual attitudes are introduced in student pilot training and tested again for the instrument rating, type ratings and the ATP.</p><p>The four top causal factors that lead to upsets (AFH 5-2) are next: environmental, mechanical, human and stall-related.</p></aside>
+</section>
+
+<!-- 5 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>PA K1 · IR K2 · AI K1 · CFII 1a · Risk R1</div>
+  <h2 class="b" style="font-size:100px">How a normal flight<br>becomes an unusual attitude</h2>
+</section>
+
+<!-- 6 CAUSES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PA K1 · IR K2 · AI K1 · CFII 1a</span>Causes</div>
+  <h2 class="b sm">Flight causal, physiological, environmental, and system failures</h2>
+  <div class="grid g4" style="margin-bottom:22px">
+    <div class="card b"><h3 class="am">Environmental</h3><p>Turbulence, wind shear, mountain waves, thunderstorms, wake turbulence. Icing destroys smooth airflow and can lead to a stall.</p></div>
+    <div class="card b"><h3 class="rd">Mechanical / systems</h3><p>Binding controls, runaway trim, autopilot malfunction or misuse, instrument failures that demand partial panel.</p></div>
+    <div class="card b"><h3 class="cy">Human</h3><p>VMC into IMC, diversion of attention, task saturation, sensory overload, spatial disorientation, startle.</p></div>
+    <div class="card b"><h3 class="mg">Stall-related</h3><p>An upset includes stall events. A stall is caused by angle of attack, not airspeed.</p></div>
+  </div>
+  <div class="call faa b"><span class="lbl">IFH 7-26 · conditions that cause unusual attitudes</span>Turbulence · disorientation · instrument failure · confusion · preoccupation with flight deck duties · carelessness in cross-checking · errors in instrument interpretation · lack of proficiency in aircraft control.</div>
+  <div style="margin-top:22px"><div class="el b"><span class="c ck">K1</span><span class="x"><b>Prevention of unusual attitudes, including flight causal, physiological, and environmental factors, and system and equipment failures.</b><span class="why">PA.VIII.E.K1 · IR.IV.B.K2 · AI.XI.E.K1 · prevention continues on the next slides (drift, disorientation, P100i failures, prevention)</span></span></div></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 49 · FAA-S-ACS-8C p. 10 · FAA-S-ACS-25 p. 78 · AFH FAA-H-8083-3C pp. 5-1 to 5-3 (four causal and contributing factors) · IFH FAA-H-8083-15B p. 7-26</div>
+  <aside class="notes"><p>Map the ACS wording to these boxes. “Flight causal” = what the pilot does with the airplane (distraction, poor trim, poor scan). “Physiological” = spatial disorientation, fatigue, stress. “Environmental” = turbulence, icing, loss of the horizon. “System and equipment failures” = AHRS, air data, autopilot, trim.</p><p>AFH 5-2: “Advanced automation may tend to mask the cause of the anomaly.” We come back to that under automation (K4).</p></aside>
+</section>
+
+<!-- 7 DRIFT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">R1 · R4</span>Distraction and drift</div>
+  <h2 class="b sm">Look away from an out-of-trim airplane and it quietly rolls into a spiral</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <path id="drift" class="path draw" data-dur="4" d="M40.0 120.0 L46.4 120.0 L52.8 120.0 L59.2 120.0 L65.6 120.0 L72.0 120.0 L78.4 120.0 L84.8 120.0 L91.2 120.0 L97.6 120.0 L104.0 120.0 L110.4 120.0 L116.8 120.0 L123.2 120.0 L129.6 120.0 L136.0 120.0 L142.4 120.0 L148.8 120.0 L155.2 120.0 L161.6 120.0 L168.0 120.0 L174.4 120.0 L180.8 120.0 L187.2 120.0 L193.6 120.0 L200.0 120.0 L206.4 120.0 L212.8 120.0 L219.2 120.0 L225.6 120.0 L232.0 120.0 L238.4 120.0 L244.8 120.0 L251.2 120.0 L257.6 120.0 L264.0 120.1 L270.4 120.1 L276.8 120.2 L283.2 120.3 L289.6 120.5 L296.0 120.6 L302.4 120.8 L308.8 121.0 L315.2 121.3 L321.6 121.6 L328.0 122.0 L334.4 122.4 L340.7 122.8 L347.1 123.3 L353.5 123.9 L359.9 124.5 L366.2 125.2 L372.6 125.9 L378.9 126.7 L385.3 127.6 L391.6 128.6 L397.9 129.6 L404.2 130.7 L410.5 131.8 L416.8 133.1 L423.0 134.4 L429.3 135.9 L435.5 137.4 L441.7 139.0 L447.9 140.7 L454.0 142.5 L460.1 144.4 L466.2 146.4 L472.2 148.5 L478.3 150.7 L484.2 153.0 L490.1 155.5 L496.0 158.0 L501.8 160.6 L507.6 163.4 L513.3 166.3 L519.0 169.3 L524.6 172.4 L530.1 175.6 L535.6 178.9 L540.9 182.4 L546.2 186.0 L551.5 189.7 L556.6 193.6 L561.6 197.5 L566.6 201.6 L571.4 205.8 L576.1 210.1 L580.7 214.5 L585.2 219.1 L589.6 223.8 L593.8 228.6 L597.9 233.5 L601.9 238.5 L605.7 243.6 L609.4 248.9 L612.9 254.2 L616.3 259.7 L619.5 265.2 L622.5 270.8 L625.3 276.6 L628.0 282.4 L630.5 288.3 L632.8 294.3 L634.9 300.3 L636.8 306.4 L638.4 312.6 L639.9 318.8 L641.2 325.1 L642.2 331.4 L643.0 337.8 L643.6 344.1 L643.9 350.5 L644.0 356.9 L643.9 363.3 L643.6 369.7 L643.0 376.1 L642.1 382.4 L641.0 388.7 L639.7 395.0 L638.1 401.2 L636.2 407.3 L634.1 413.4 L631.8 419.3 L629.2 425.2 L626.4 430.9 L623.3 436.6 L620.0 442.0 L616.5 447.4 L612.7 452.5 L608.7 457.5 L604.5 462.4 L600.1 467.0 L595.5 471.4 L590.7 475.6 L585.6 479.6 L580.4 483.3 L575.1 486.8 L569.5 490.0 L563.9 493.0 L558.1 495.7 L552.1 498.0 L546.1 500.1 L539.9 501.9 L533.7 503.4 L527.4 504.6 L521.1 505.4 L514.7 505.9 L508.3 506.1 L501.9 505.9 L495.5 505.4 L489.2 504.6 L482.9 503.4 L476.7 501.9 L470.5 500.0 L464.5 497.8 L458.6 495.3 L452.9 492.4 L447.4 489.3 L442.0 485.8 L436.8 482.0 L431.9 477.9 L427.2 473.6 L422.8 469.0 L418.6 464.1 L414.8 459.0 L411.2 453.6 L408.0 448.1 L405.2 442.4 L402.7 436.5 L400.5 430.5 L398.8 424.3 L397.4 418.1 L396.4 411.7 L395.8 405.4 L395.7 399.0"/>
+        <g class="b" data-d=".6"><circle class="pt" cx="243" cy="120" r="9"/><text class="lbl" x="60" y="80" style="fill:#ffb21f">1 · head down: chart, avionics</text></g>
+        <g class="b" data-d="1.6"><circle class="pt" cx="486" cy="154" r="9"/><text class="lbl" x="470" y="115" style="fill:#ffb21f">2 · out of trim: a wing drops</text></g>
+        <g class="b" data-d="2.4"><circle class="pt" cx="637" cy="308" r="9"/><text class="lbl" x="180" y="300" style="fill:#ffb21f">3 · bank grows below</text><text class="lbl" x="180" y="328" style="fill:#ffb21f">2°/s: no feeling</text><line x1="440" y1="308" x2="620" y2="308" stroke="#ffb21f" stroke-width="2" stroke-dasharray="6 6"/></g>
+        <g class="b" data-d="3.2"><circle cx="557" cy="496" r="10" fill="#ff4d5e"/><text class="lbl" x="200" y="540" style="fill:#ff4d5e">4 · nose low, speed up, altitude down</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#drift" data-dur="7" data-d="1" data-scale="1.2" data-loop/>
+        <text class="lbl dim" x="40" y="200">top view · illustrative</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 7-58 · improper trimming</span>A failure to keep the aircraft trimmed for level flight at all times can turn a momentary distraction into an emergency situation if the pilot stops cross-checking.</div>
+      <div class="call faa b"><span class="lbl">IFH 7-28 · disorganized flight deck</span>Hunting for charts, logs, computers, etc., can seriously distract attention from the instruments.</div>
+      <div class="call faa b"><span class="lbl">PHAK 17-7</span>A rotational acceleration of 2° per second or lower is below the detection threshold of the semicircular canals.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-28, 7-58 · PHAK FAA-H-8083-25C p. 17-7 · AFH p. 5-26 (spiral dive) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>This is the most common real-world path into a nose-low unusual attitude. AFH 5-26: a pilot distracted by other sensations can easily enter a slightly nose-low, wing-low, descending turn and at first fail to recognize it; in IMC it may be only the sound of increasing speed that makes the pilot aware.</p><p>Prevention: trim for hands-off flight, organize the flight deck before entering IMC, and keep the scan going while doing any other task.</p></aside>
+</section>
+
+<!-- 8 SPATIAL DISORIENTATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">Physiological factors</span>Spatial disorientation · R1</div>
+  <h2 class="b sm">Without a horizon, the inner ear stops telling the truth</h2>
+  <div class="row">
+    <div class="col w55">
+      <figure class="fig b"><div class="im"><img src="img/phak-17-4.webp" alt="FAA illustration of a semicircular canal in four states: no turning and no sensation; start of turn with sensation of turning; constant rate turn with no sensation once the fluid moves with the tube; turn stopped with a sensation of turning in the opposite direction"></div>
+        <figcaption><b>Figure 17-4.</b> Human sensation of angular acceleration. PHAK p. 17-7</figcaption></figure>
+      <div class="call faa b"><span class="lbl">PHAK 17-6</span>The body cannot distinguish between acceleration forces due to gravity and those resulting from maneuvering the aircraft.</div>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Three systems sense orientation: <b>vestibular</b> (inner ear), <b>somatosensory</b> (“seat of the pants”), <b>visual</b>.</li>
+        <li class="b">In VMC the <b>eyes win</b>. In IMC false sensations can disorient a pilot quickly.</li>
+        <li class="b">A <b>constant-rate turn</b> feels like no turn at all; stopping it feels like turning the other way.</li>
+        <li class="b">AFH 5-3: nearly <b>200 accidents</b> (2008–2013) involved spatial disorientation, more than <b>70% fatal</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 17-6, 17-7, Figure 17-4 · AFH FAA-H-8083-3C p. 5-3</div>
+  <aside class="notes"><p>AFH 5-3 describes three ways a pilot may perceive spatial disorientation: recognized (the pilot notices and corrects), unrecognized (the pilot is unaware and takes no action), and incapacitating (the pilot cannot recover, from not understanding, lacking skills, or exceeding psychological or physiological ability to cope).</p><p>The goal of this lesson is to turn every case into the first kind: recognized, then corrected by the instruments.</p></aside>
+</section>
+
+<!-- 9 ILLUSIONS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PHAK 17-7 · 17-8</span>Vestibular illusions</div>
+  <h2 class="b sm">Each illusion pushes the pilot toward a specific unusual attitude</h2>
+  <table class="t b">
+    <tr><th>Illusion</th><th>What starts it</th><th>What the pilot feels</th><th>What the pilot may do</th></tr>
+    <tr><td class="k">The leans</td><td>Abrupt return to level after a gradual, unnoticed turn</td><td>Banking the other way</td><td>Lean or roll back toward the original turn</td></tr>
+    <tr><td class="k">Coriolis</td><td>Head movement in another plane during a prolonged turn</td><td>Turning or accelerating on another axis</td><td>Maneuver into a dangerous attitude</td></tr>
+    <tr><td class="k">Graveyard spiral</td><td>Prolonged coordinated constant-rate turn</td><td>Wings level, but descending</td><td>Pull back: the spiral tightens</td></tr>
+    <tr><td class="k">Somatogravic</td><td>Rapid acceleration (or deceleration)</td><td>Nose-up (or nose-down)</td><td>Push into a dive (or pull toward a stall)</td></tr>
+    <tr><td class="k">Inversion</td><td>Abrupt change from climb to level</td><td>Tumbling backward</td><td>Push abruptly nose-low</td></tr>
+    <tr><td class="k">Elevator</td><td>Updraft (or downdraft)</td><td>Climbing (or descending)</td><td>Push nose-low (or pull nose-up)</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 17-7, 17-8 · AIM 8-1-5</div>
+  <aside class="notes"><p>PHAK 17-7: to avoid the coriolis illusion, develop a scan with minimal head movement; if something is dropped, retrieve it with minimal head movement. That ties directly to the “disorganized flight deck” error.</p><p>PHAK also lists visual illusions (false horizon, autokinesis) that can place a pilot in a dangerous attitude.</p></aside>
+</section>
+
+<!-- 10 GRAVEYARD SPIRAL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">Graveyard spiral · spiral dive</span>R1 · R8</div>
+  <h2 class="b sm">Pulling back in a banked descent only tightens the spiral</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 640">
+        <path class="ghost" d="M320 40V600"/>
+        <path id="hx" class="path draw" data-dur="4" d="M320.0 60.0 L332.5 60.2 L345.0 60.7 L357.3 61.3 L369.5 62.2 L381.4 63.3 L393.1 64.6 L404.4 66.1 L415.4 67.8 L426.0 69.7 L436.1 71.7 L445.7 73.9 L454.9 76.3 L463.4 78.8 L471.4 81.4 L478.8 84.2 L485.5 87.1 L491.5 90.1 L496.9 93.2 L501.5 96.4 L505.5 99.7 L508.6 103.0 L511.1 106.4 L512.7 109.8 L513.6 113.3 L513.8 116.7 L513.1 120.2 L511.7 123.6 L509.6 127.0 L506.7 130.4 L503.1 133.8 L498.7 137.1 L493.7 140.3 L488.0 143.4 L481.7 146.4 L474.7 149.4 L467.2 152.2 L459.1 154.9 L450.4 157.5 L441.3 160.0 L431.7 162.3 L421.7 164.4 L411.3 166.4 L400.6 168.3 L389.6 169.9 L378.3 171.4 L366.9 172.7 L355.3 173.9 L343.6 174.9 L331.8 175.6 L320.0 176.3 L308.2 176.7 L296.6 176.9 L285.0 177.0 L273.6 176.9 L262.4 176.6 L251.5 176.1 L240.9 175.5 L230.6 174.8 L220.7 173.8 L211.3 172.8 L202.2 171.5 L193.7 170.2 L185.7 168.7 L178.2 167.1 L171.3 165.5 L165.1 163.7 L159.4 161.8 L154.4 159.8 L150.1 157.8 L146.4 155.7 L143.5 153.6 L141.2 151.5 L139.7 149.3 L138.9 147.1 L138.8 144.9 L139.4 142.7 L140.7 140.6 L142.7 138.5 L145.4 136.4 L148.8 134.4 L152.9 132.4 L157.6 130.5 L162.9 128.8 L168.9 127.1 L175.4 125.5 L182.5 124.0 L190.1 122.7 L198.2 121.5 L206.7 120.4 L215.7 119.4 L225.0 118.7 L234.7 118.0 L244.7 117.6 L255.0 117.3 L265.5 117.2 L276.2 117.2 L287.1 117.5 L298.0 117.9 L309.0 118.5 L320.0 119.2 L331.0 120.2 L341.9 121.3 L352.7 122.6 L363.3 124.1 L373.7 125.8 L383.9 127.6 L393.8 129.6 L403.3 131.7 L412.6 134.0 L421.4 136.5 L429.8 139.0 L437.7 141.8 L445.2 144.6 L452.1 147.5 L458.5 150.6 L464.4 153.8 L469.6 157.0 L474.3 160.4 L478.3 163.8 L481.7 167.2 L484.4 170.8 L486.5 174.3 L487.9 177.9 L488.7 181.5 L488.8 185.1 L488.2 188.7 L486.9 192.3 L485.0 195.9 L482.5 199.4 L479.3 202.9 L475.5 206.3 L471.1 209.7 L466.1 213.0 L460.6 216.2 L454.5 219.3 L447.9 222.4 L440.8 225.3 L433.3 228.1 L425.3 230.7 L417.0 233.3 L408.3 235.7 L399.2 237.9 L389.9 240.0 L380.4 242.0 L370.6 243.8 L360.7 245.5 L350.6 247.0 L340.4 248.3 L330.2 249.5 L320.0 250.5 L309.8 251.3 L299.7 252.0 L289.7 252.6 L279.8 252.9 L270.2 253.2 L260.7 253.2 L251.6 253.2 L242.7 252.9 L234.1 252.6 L226.0 252.1 L218.2 251.5 L210.8 250.8 L203.9 249.9 L197.5 249.0 L191.6 248.0 L186.2 246.9 L181.3 245.7 L177.0 244.4 L173.3 243.1 L170.2 241.7 L167.7 240.3 L165.8 238.8 L164.5 237.4 L163.8 235.9 L163.8 234.4 L164.3 233.0 L165.5 231.5 L167.3 230.1 L169.6 228.7 L172.6 227.4 L176.1 226.1 L180.2 224.9 L184.8 223.8 L190.0 222.8 L195.6 221.8 L201.7 221.0 L208.3 220.3 L215.3 219.6 L222.6 219.1 L230.4 218.8 L238.4 218.5 L246.8 218.4 L255.4 218.5 L264.2 218.7 L273.3 219.0 L282.4 219.5 L291.8 220.1 L301.1 221.0 L310.6 221.9 L320.0 223.0 L329.4 224.3 L338.7 225.7 L348.0 227.3 L357.1 229.0 L366.0 230.9 L374.7 233.0 L383.1 235.1 L391.3 237.4 L399.2 239.9 L406.7 242.5 L413.9 245.2 L420.6 248.0 L427.0 250.9 L432.9 253.9 L438.3 257.0 L443.3 260.2 L447.7 263.5 L451.7 266.8 L455.1 270.2 L457.9 273.7 L460.2 277.2 L461.9 280.7 L463.1 284.3 L463.7 287.8 L463.8 291.4 L463.2 295.0 L462.1 298.5 L460.5 302.1 L458.3 305.6 L455.5 309.0 L452.3 312.4 L448.5 315.8 L444.2 319.1 L439.5 322.3 L434.3 325.4 L428.6 328.5 L422.6 331.4 L416.2 334.3 L409.4 337.0 L402.3 339.6 L394.9 342.1 L387.2 344.5 L379.3 346.8 L371.2 348.9 L362.9 350.9 L354.4 352.7 L345.9 354.4 L337.3 356.0 L328.6 357.4 L320.0 358.7 L311.4 359.9 L302.8 360.9 L294.4 361.7 L286.1 362.5 L277.9 363.1 L269.9 363.6 L262.2 363.9 L254.7 364.1 L247.5 364.2 L240.6 364.2 L234.1 364.1 L227.9 363.9 L222.1 363.6 L216.8 363.2 L211.8 362.7 L207.3 362.1 L203.2 361.5 L199.7 360.8 L196.6 360.1 L194.0 359.3 L191.9 358.5 L190.3 357.7 L189.3 356.8 L188.8 356.0 L188.8 355.1 L189.3 354.3 L190.3 353.4 L191.8 352.6 L193.8 351.9 L196.4 351.1 L199.4 350.5 L202.8 349.9 L206.7 349.3 L211.1 348.8 L215.8 348.4 L221.0 348.1 L226.5 347.9 L232.4 347.8 L238.6 347.8 L245.1 347.9 L251.8 348.1 L258.8 348.5 L266.0 348.9 L273.4 349.5 L281.0 350.2 L288.7 351.1 L296.4 352.0 L304.3 353.2 L312.1 354.4 L320.0 355.8 L327.8 357.3 L335.6 359.0 L343.3 360.7 L350.8 362.7 L358.2 364.7 L365.5 366.9 L372.5 369.2 L379.3 371.6 L385.8 374.1 L392.0 376.7 L397.9 379.4 L403.5 382.3 L408.8 385.2 L413.6 388.2 L418.1 391.3 L422.2 394.5 L425.8 397.7 L429.0 401.0 L431.8 404.3 L434.1 407.7 L436.0 411.1 L437.4 414.5 L438.3 418.0 L438.8 421.4 L438.8 424.9 L438.3 428.4 L437.3 431.8 L435.9 435.3 L434.1 438.7 L431.7 442.1 L429.0 445.4 L425.9 448.7 L422.3 451.9 L418.4 455.0 L414.0 458.1 L409.4 461.1 L404.4 464.1 L399.1 466.9 L393.5 469.6 L387.6 472.3 L381.5 474.8 L375.2 477.3 L368.6 479.6 L362.0 481.8 L355.2 483.9 L348.2 485.9 L341.2 487.8 L334.2 489.6 L327.1 491.2 L320.0 492.7 L313.0 494.1 L306.0 495.4 L299.1 496.5 L292.3 497.6 L285.6 498.5 L279.1 499.3 L272.8 500.0 L266.8 500.6 L260.9 501.2 L255.3 501.6 L250.0 501.9 L245.0 502.1 L240.4 502.3 L236.0 502.4 L232.0 502.4 L228.4 502.4 L225.1 502.3 L222.3 502.1 L219.8 501.9 L217.8 501.7 L216.1 501.5 L214.9 501.2 L214.1 500.9 L213.7 500.6 L213.8 500.3 L214.2 500.0 L215.1 499.8 L216.4 499.5 L218.1 499.3 L220.1 499.2 L222.6 499.0 L225.4 499.0 L228.6 498.9 L232.2 499.0 L236.1 499.1 L240.3 499.3 L244.7 499.6 L249.5 499.9 L254.5 500.3 L259.8 500.9 L265.2 501.5 L270.9 502.2 L276.7 503.1 L282.6 504.0 L288.7 505.1 L294.9 506.2 L301.1 507.5 L307.4 508.9 L313.7 510.4 L320.0 512.0"/>
+        <use href="#ac-top" class="fly acft" data-path="#hx" data-dur="8" data-scale="1.1" data-loop data-ease="none"/>
+        <g class="b" data-d="1"><text class="lbl" x="560" y="80" style="fill:#2ad8f0">feels like</text><text class="lbl" x="560" y="108" style="fill:#2ad8f0">wings level</text></g>
+        <g class="b" data-d="2"><text class="lbl" x="560" y="300" style="fill:#ffb21f">altitude drops,</text><text class="lbl" x="560" y="328" style="fill:#ffb21f">pilot pulls back</text></g>
+        <g class="b" data-d="3"><text class="lbl" x="560" y="520" style="fill:#ff4d5e">tighter, faster,</text><text class="lbl" x="560" y="548" style="fill:#ff4d5e">more G</text></g>
+        <text class="lbl dim" x="40" y="620">illustrative</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 17-7 · graveyard spiral</span>The absence of any sensation of turning creates the illusion of being in a level descent. The pilot may pull back on the controls… This action tightens the spiral and increases the loss of altitude.</div>
+      <div class="call faa b"><span class="lbl">AFH 5-26 · spiral dive</span>A descending turn during which airspeed and G-load can increase rapidly… Pilots typically get into a spiral dive during an inadvertent IMC encounter, most often when the pilot relies on kinesthetic sensations rather than on the flight instruments.</div>
+      <div class="call warn b"><span class="lbl">AFH 5-26 · the startled reaction</span>Pulling back rapidly while simultaneously rolling wings level can create loads capable of structural damage or failure.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C p. 17-7 · AFH FAA-H-8083-3C p. 5-26 · AIM 8-1-5 b 2 (c) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>This is why the nose-low recovery levels the wings before raising the nose. With the wings banked, back pressure mainly tightens the turn. We draw the lift vector in the procedure section.</p></aside>
+</section>
+
+<!-- 11 P100i FAILURES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">System and equipment failures</span>P100i · G3X · G5</div>
+  <h2 class="b sm">In the P100i, an attitude failure is a red X and a switch to the G5</h2>
+  <div class="grid g2">
+    <div class="card b"><h3 class="rd">AHRS fails</h3><p>Red-X and amber <b>ATTITUDE FAIL</b>. After a brief delay the G3X shows attitude from the <b>G5 standby</b>. Heading is lost on both: use the magnetic compass. Checklist: aircraft control, use standby instrument.</p></div>
+    <div class="card b"><h3 class="am">MISCOMP</h3><p>Amber <b>ATT, IAS or ALT MISCOMP</b>: the two sources disagree. Crosscheck the affected indication with other sources to decide which is correct.</p></div>
+    <div class="card b"><h3 class="am">AHRS ALIGN</h3><p>Fly manually and crosscheck with the standby attitude indicator. If it reads <b>ALIGNING KEEP WINGS LEVEL</b>, limit attitude to <b>±10° bank and ±5° pitch</b>.</p></div>
+    <div class="card b"><h3 class="mg">Autopilot or ESP malfunction</h3><p>Unexpected roll or pitch deviation. Grasp the wheel firmly, press and hold A/P DISC, regain control on the attitude indicators. <b>Do not press LVL</b> if a malfunction is suspected.</p></div>
+  </div>
+  <div class="call warn b" style="margin-top:22px"><span class="lbl">POH 7-37 · environmental trap</span>Anti-collision (strobe) lights should not be operating when flying through cloud, fog or haze, since the reflected light can produce spatial disorientation.</div>
+  <div class="src"><b>SOURCE</b>PA-28-181 POH VB-2960 pp. 3-8, 3-28, 3-29, 3-34, 7-11, 7-37</div>
+  <aside class="notes"><p>POH 3-28: ADAHRS failure checklist: Aircraft Control, use standby instrument; Navigation, use TRK mode (external GPS), Nav 2 (VOR/LOC/ILS) or magnetic compass (the POH's "Nav 2" is the GNC 255A VOR/LOC receiver, which our school calls Nav 1); reset the ADAHRS breaker; if data is still invalid, exit and avoid IFR conditions as soon as practical. The autopilot disconnects without a tone but can be re-engaged using the G5 as its source.</p><p>POH 2-15: synthetic vision alone may not be used for aircraft control without reference to the primary flight instruments or the standby instrument.</p></aside>
+</section>
+
+<!-- 12 PREVENTION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag gr">Prevention</span>PA K1 · IR K2 · AI K1 · R1</div>
+  <h2 class="b sm">The best recovery is the one you never need: prevent it on the ground and in the scan</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3 class="gr">Before the flight</h3><p>Get and understand a preflight weather briefing. Do not fly into adverse weather, dusk or darkness unless proficient on instruments. Be rested and fit: illness, medication, alcohol, fatigue and mild hypoxia increase susceptibility to disorientation.</p></div>
+      <div class="card b"><h3 class="gr">In the airplane</h3><p>Keep the airplane trimmed. Organize the flight deck before you need it. Use a scan with minimal head movement. Trust the instruments and disregard sensory perceptions.</p></div>
+    </div>
+    <div class="col">
+      <div class="card b"><h3 class="cy">Prevention in minutes and hours</h3><p>ADM and risk management: recognize conditions too severe and avoid them (AFH 5-6).</p></div>
+      <div class="card b"><h3 class="cy">Prevention in seconds</h3><p><b>Proportional counter-response:</b> catch a developing deviation early and correct it before it becomes a fully developed upset (AFH 5-6).</p></div>
+      <div class="call faa b"><span class="lbl">IFH 7-60</span>Pilots should avoid flying in IMC if they are not proficient, and seek a qualified instructor before entry into IMC.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 17-9, 17-10 (coping with spatial disorientation) · AFH FAA-H-8083-3C p. 5-6 · IFH FAA-H-8083-15B pp. 7-58, 7-60</div>
+  <aside class="notes"><p>PHAK 17-9 also suggests experiencing disorientation illusions in a ground device (Barany chair, Vertigon, or virtual reality demonstrator) and, before flying in marginal visibility (less than 3 miles) or with no visible horizon, getting training and maintaining instrument proficiency.</p></aside>
+</section>
+
+<!-- 13 SECTION RECOGNIZE AND RECOVER -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Recognize · assess · recover</div>
+  <h2 class="b" style="font-size:100px">Read the instruments,<br>name it, then recover</h2>
+</section>
+
+<!-- 14 RECOGNITION -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">R5 · R9 · AI R2 · R6</span>Recognize and assess</div>
+  <h2 class="b sm">An unexpected trend on any instrument means: assume an unusual attitude</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <g class="b"><rect x="230" y="20" width="440" height="100" rx="14" fill="rgba(14,22,38,.85)" stroke="#2ad8f0" stroke-width="3"/>
+          <text class="lbl-lg" x="450" y="62" text-anchor="middle">Rate or indication not normal?</text><text class="lbl" x="450" y="96" text-anchor="middle" style="fill:#2ad8f0">speed up the cross-check</text></g>
+        <path class="draw" data-d=".6" d="M450 120V170" stroke="#8592a8" stroke-width="3" marker-end="url(#arw)" fill="none"/>
+        <g class="b" data-d=".8"><rect x="230" y="180" width="440" height="80" rx="14" fill="rgba(14,22,38,.85)" stroke="#f7f4ec" stroke-width="2"/>
+          <text class="lbl-lg" x="450" y="232" text-anchor="middle">What is the airspeed doing?</text></g>
+        <path class="draw" data-d="1.2" d="M330 260L210 340" stroke="#ffb21f" stroke-width="3" marker-end="url(#arw-am)" fill="none"/>
+        <path class="draw" data-d="1.2" d="M570 260L690 340" stroke="#ff4fd8" stroke-width="3" marker-end="url(#arw-mg)" fill="none"/>
+        <g class="b" data-d="1.5"><rect x="20" y="350" width="390" height="210" rx="14" fill="rgba(255,178,31,.08)" stroke="#ffb21f" stroke-width="3"/>
+          <text class="lbl-lg" x="215" y="395" text-anchor="middle" style="fill:#ffb21f">NOSE HIGH</text>
+          <text class="lbl" x="45" y="435">airspeed falling or low</text><text class="lbl" x="45" y="467">altimeter climbing</text><text class="lbl" x="45" y="499">VSI up</text>
+          <text class="lbl" x="45" y="539" style="fill:#2ad8f0">→ Paragon Task A</text></g>
+        <g class="b" data-d="1.8"><rect x="490" y="350" width="390" height="210" rx="14" fill="rgba(255,79,216,.08)" stroke="#ff4fd8" stroke-width="3"/>
+          <text class="lbl-lg" x="685" y="395" text-anchor="middle" style="fill:#ff4fd8">NOSE LOW</text>
+          <text class="lbl" x="515" y="435">airspeed rising or high</text><text class="lbl" x="515" y="467">altimeter unwinding</text><text class="lbl" x="515" y="499">VSI down</text>
+          <text class="lbl" x="515" y="539" style="fill:#2ad8f0">→ Paragon Task B</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 7-27</span>“…any time an instrument rate of movement or indication other than those associated with the basic instrument flight maneuvers is noted, assume an unusual attitude and increase the speed of cross-check to confirm the attitude, instrument error, or instrument malfunction.”</div>
+      <ul class="b">
+        <li class="b">The <b>airspeed trend</b> chooses the procedure: Paragon titles them “lower than desired or rapidly decreasing airspeed” and “higher than desired or rapidly increasing airspeed.”</li>
+        <li class="b">The <b>attitude indicator and turn coordinator</b> give the bank and its direction.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 7-27 · Paragon Standards Manual P100i V1.6 pp. 231–232 (task headings) · AFH p. 5-5 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 5-5 says the same for upsets: any time visual cues or instrument indications differ from basic flight maneuver expectations, assume an upset and cross-check to confirm the attitude, instrument error or instrument malfunction.</p><p>Teach the student to say it out loud: “Airspeed decreasing, altimeter increasing, right bank: nose high, right turn.” That is the assessment the ACS calls R9 (AI R2).</p></aside>
+</section>
+
+<!-- 15 NOSE HIGH PICTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag wh">IFH 7-27</span>Interpreting the instruments · nose high</div>
+  <h2 class="b sm">Nose high: gaining altitude, climbing turn, airspeed decreasing</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/ifh-7-39.webp" alt="FAA illustration of an analog six-pack panel in a nose-high unusual attitude: airspeed decreasing, attitude indicator showing a climbing right turn, altimeter gaining altitude, turn coordinator showing a right turn, vertical speed indicator showing a climb"></div>
+      <figcaption><b>Figure 7-39.</b> Unusual attitude—nose-high. IFH p. 7-27</figcaption></figure>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Instrument</th><th>Reads</th><th>Tells you</th></tr>
+        <tr><td class="k">Airspeed</td><td>Decreasing</td><td>Nose high, heading for a stall</td></tr>
+        <tr><td class="k">Altimeter</td><td>Increasing</td><td>Climbing</td></tr>
+        <tr><td class="k">VSI</td><td>Climb</td><td>Climbing (rate)</td></tr>
+        <tr><td class="k">Attitude</td><td>Above horizon, right bank</td><td>Climbing right turn</td></tr>
+        <tr><td class="k">Turn coordinator</td><td>Right</td><td>Turning right</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">IFH 7-27</span>Nose-high attitudes are shown by the rate and direction of movement of the altimeter, vertical speed and airspeed, as well as the attitude indicator (except in extreme attitudes).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 7-27, Figure 7-39</div>
+  <aside class="notes"><p>Point at each gauge in the figure and have the student call it. The figure uses analog instruments; the same logic applies to the G3X tapes and trend vectors (IFH 7-56: trend indicators show where airspeed and altitude will be in 6 seconds).</p></aside>
+</section>
+
+<!-- 16 NOSE LOW PICTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag wh">IFH 7-27 · 7-28</span>Interpreting the instruments · nose low</div>
+  <h2 class="b sm">Nose low: losing altitude, diving turn, airspeed increasing</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/ifh-7-40.webp" alt="FAA illustration of an analog six-pack panel in a nose-low unusual attitude: airspeed increasing, attitude indicator showing a diving left turn, altimeter losing altitude, turn coordinator showing a left turn, vertical speed indicator showing a descent"></div>
+      <figcaption><b>Figure 7-40.</b> Unusual attitude—nose-low. IFH p. 7-28</figcaption></figure>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Instrument</th><th>Reads</th><th>Tells you</th></tr>
+        <tr><td class="k">Airspeed</td><td>Increasing</td><td>Nose low, heading for overspeed</td></tr>
+        <tr><td class="k">Altimeter</td><td>Decreasing</td><td>Descending</td></tr>
+        <tr><td class="k">VSI</td><td>Descent</td><td>Descending (rate)</td></tr>
+        <tr><td class="k">Attitude</td><td>Below horizon, left bank</td><td>Diving left turn</td></tr>
+        <tr><td class="k">Turn coordinator</td><td>Left</td><td>Turning left</td></tr>
+      </table>
+      <div class="call warn b"><span class="lbl">IFH 7-28</span>“A very important point to remember is that the instinctive reaction to a nose-down attitude is to pull back on the elevator control.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-27, 7-28, Figure 7-40</div>
+  <aside class="notes"><p>CFII 2a, “incorrect interpretation of the flight instruments”: the classic mistake is to see the nose low and pull first. Make the student name the attitude, then say the sequence, before touching the controls.</p></aside>
+</section>
+
+<!-- 17 GLASS PFD -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag wh">IFH 7-55 to 7-57</span>Electronic displays · R5</div>
+  <h2 class="b sm">On a glass PFD, red chevrons point back to the horizon</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/ifh-7-72.webp" alt="FAA illustration of a Garmin primary flight display in a steep nose-high attitude with red chevrons on the attitude indicator pointing down toward the horizon, only a sliver of brown ground visible at the bottom"></div>
+      <figcaption><b>Figure 7-72.</b> Unusual attitude protection with valid AHRS. IFH p. 7-57</figcaption></figure>
+    <div class="col">
+      <ul class="b" style="font-size:27px;gap:14px">
+        <li class="b">The display always keeps <b>some sky and some ground</b> visible, showing the quickest way back to level.</li>
+        <li class="b">The <b>white line</b> is the horizon; the blue/brown break is only a reference.</li>
+        <li class="b">IFH example PFD: chevrons near <b>30° nose up</b> or past <b>15° nose down</b>; past <b>60° of bank</b> the roll index extends toward wings level; the screen declutters.</li>
+        <li class="b"><b>AHRS failure</b> removes all unusual attitude protection.</li>
+      </ul>
+      <div class="call poh b"><span class="lbl">POH 7-8 · note</span>“The G3X Touch Pilot’s Guide for Certified Aircraft … contains additional information regarding G3X Touch system description, control, and function.”<br><i style="font-size:.9em">The IFH thresholds above describe the IFH example PFD; learn the P100i display in the airplane.</i></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-55 to 7-57, Figure 7-72 · POH VB-2960 p. 7-8</div>
+  <aside class="notes"><p>IFH 7-56 thresholds for its example display: chevrons appear approaching 30° nose-up, declutter returns below 25°; nose-down chevrons past 15°, declutter at 20°; bank beyond 60° extends the roll index, declutter at 65°. The horizon line starts moving at about 47° nose-up and 27° nose-down so some sky or ground stays visible.</p><p>R5 / AI R6 “interpreting flight instruments” includes knowing what your display does and does not show when the AHRS fails.</p></aside>
+</section>
+
+<!-- 18 SETUP -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–2</span>Setting up the practice · S2 · R3</div>
+  <h2 class="b sm">Checklist, clearing turns, a clear control exchange, then eyes closed</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Perform the pre-maneuver checklist</b> (CHEAPS): Clearing turns · Heading bug · ESP (in)active · Altitude bug · Power setting(s) · Systems/Switches.<span class="co">PARAGON STEP 1 · P. 137</span></div>
+      <div class="step"><b>Perform clearing turns</b>: medium bank, scan above, below and ahead; roll level after 90°, then repeat.<span class="co">PARAGON STEP 2 · P. 138 · PA R3 COLLISION</span></div>
+      <div class="step">The <b>CFI takes the controls</b> while you put your <b>head down and close your eyes</b>. The CFI puts the airplane into an unusual attitude, then tells you to recover.<span class="co">PARAGON · AFH 1-16 POSITIVE EXCHANGE</span></div>
+    </div>
+    <div class="col w40">
+      <div class="call faa b"><span class="lbl">AFH 1-16 · exchange of controls</span>“You have the flight controls.” · “I have the flight controls.” · “You have the flight controls.” There should never be any doubt as to who is flying.</div>
+      <div class="call poh b"><span class="lbl">POH 7-24 · ESP</span>“At any time (usually for training reasons), the ESP function may be disabled by deselecting ESP on the AFCS page of the G3X Touch display.” “If enabled, ESP will automatically arm when the aircraft is above 500 feet AGL and the autopilot is not engaged …”</div>
+      <div class="call warn b"><span class="lbl">PHAK 17-9</span>Do not attempt disorientation maneuvers at low altitude or without an instructor or safety pilot.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 pp. 137, 138, 231–232 · AFH FAA-H-8083-3C p. 1-16 · POH VB-2960 p. 7-24 · PHAK p. 17-9</div>
+  <aside class="notes"><p>Brief on the ground: who flies, how the controls are exchanged, what attitudes the CFI will use, and that the student recovers only when told “recover.” Decide whether ESP will be active or inactive (CHEAPS “E”): with ESP enabled, the servos nudge the airplane back past 45° of bank or past +20°/−15° of pitch, and ESP can trigger Level Mode.</p><p>Paragon does not give an altitude for this task; choose one with room for the recovery, and keep scanning for traffic during the CFI's setup (the student cannot).</p></aside>
+</section>
+
+<!-- 19 NOSE HIGH RECOVERY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Task A · 3–6</span>Nose-high recovery · S1</div>
+  <h2 class="b sm">Nose high, airspeed decaying: power, then nose down, wings level</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 2">
+      <div class="step"><b>Increase power</b> in proportion to the observed speed deceleration.<span class="co">PARAGON STEP 3 · POWER</span></div>
+      <div class="step"><b>Apply forward elevator</b> to lower the nose to level pitch attitude as indicated on the <b>attitude indicator</b>.<span class="co">PARAGON STEP 4 · PITCH · PREVENTS THE STALL</span></div>
+      <div class="step"><b>Simultaneously level the wings</b> with coordinated aileron and rudder as indicated on the <b>turn coordinator</b>.<span class="co">PARAGON STEP 5 · BANK · BALL CENTERED</span></div>
+      <div class="step"><b>Continue cross-checking</b> flight instruments to stabilize flight attitude.<span class="co">PARAGON STEP 6 · STABILIZE</span></div>
+    </div>
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" style="max-width:400px" data-seq="0,0;15,30;15,30;3,20;0,0;0,0" data-caps="EYES CLOSED · CFI FLYING|NOSE HIGH · CLIMBING RIGHT TURN|3 · POWER IN|4–5 · NOSE DOWN · WINGS LEVELING|LEVEL PITCH · WINGS LEVEL|6 · CROSS-CHECK · STABILIZE" data-loop data-hold="1.5"></div>
+      <div class="call faa b" style="margin-top:56px"><span class="lbl">IFH 7-27</span>The corrective control applications are made <b>almost simultaneously</b>, but in the sequence given.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 231, Task A steps 3–6 · IFH FAA-H-8083-15B p. 7-27 · attitude indicator by Savary Lesson Plans (pitch and bank illustrative)</div>
+  <aside class="notes"><p>IFH 7-27 wording: if the airspeed is decreasing or below the desired airspeed, increase power (as necessary in proportion to the observed deceleration), apply forward elevator pressure to lower the nose and prevent a stall, and correct the bank with coordinated aileron and rudder to level the miniature aircraft and center the ball. Paragon's steps match this order.</p><p>Why power first: the airplane is slowing; power stops the deceleration while the nose comes down. Why forward elevator next: the threat in a nose-high attitude is the stall, so angle of attack must come down.</p></aside>
+</section>
+
+<!-- 20 WHEN IS IT LEVEL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">IFH 7-27 · 7-28</span>Finding level pitch · R10</div>
+  <h2 class="b sm">Level pitch is where the airspeed and altimeter stop and reverse</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <g stroke="#1c2a44" stroke-width="1.5"><line x1="90" y1="500" x2="860" y2="500"/><line x1="90" y1="40" x2="90" y2="500"/></g>
+        <text class="lbl" x="700" y="540">TIME</text>
+        <rect class="b" data-d=".2" x="300" y="40" width="4" height="460" fill="#2ad8f0" opacity=".6"/>
+        <text class="lbl b" data-d=".3" x="310" y="70" style="fill:#2ad8f0">recovery starts</text>
+        <path class="draw" data-dur="2.4" d="M90 140C180 170 250 230 300 270S380 330 430 340S520 330 560 320S700 300 860 300" stroke="#ffb21f" stroke-width="6" fill="none"/>
+        <text class="lbl-lg b" data-d="1" x="110" y="128" style="fill:#ffb21f">Airspeed</text>
+        <path class="draw" data-d=".4" data-dur="2.4" d="M90 460C200 430 270 380 330 345S420 300 450 296S600 296 860 296" stroke="#3fe08f" stroke-width="6" fill="none"/>
+        <text class="lbl-lg b" data-d="1.4" x="160" y="488" style="fill:#3fe08f">Altitude</text>
+        <g class="b" data-d="2.6"><circle cx="440" cy="340" r="12" fill="none" stroke="#ff4fd8" stroke-width="4"/><circle cx="450" cy="296" r="12" fill="none" stroke="#ff4fd8" stroke-width="4"/>
+          <path d="M445 360V420" stroke="#ff4fd8" stroke-width="3" marker-end="url(#arw-mg)"/>
+          <text class="lbl" x="350" y="455" style="fill:#ff4fd8">needles stop and reverse:</text><text class="lbl" x="350" y="483" style="fill:#ff4fd8">passing through level pitch</text></g>
+        <g class="b" data-d="3.2"><text class="lbl" x="540" y="200" style="fill:#3fe08f">stabilized → bring the</text><text class="lbl" x="540" y="228" style="fill:#3fe08f">attitude indicator back in</text></g>
+        <text class="lbl dim" x="100" y="30">nose-high recovery · illustrative</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 7-27 · 7-28</span>A level pitch attitude is indicated by the <b>reversal and stabilization</b> of the airspeed and altimeter. Straight coordinated flight is the level miniature aircraft and centered ball of the turn coordinator.</div>
+      <div class="call faa b"><span class="lbl">IFH 7-28</span>After initial control is applied, continue with a <b>fast cross-check for overcontrolling</b>: the initial control pressures may be large. As the indications stabilize, incorporate the attitude indicator into the cross-check.</div>
+      <div class="call tip b"><span class="lbl">Return to altitude</span>If the unusual attitude began from an assigned altitude (instructor or ATC), return to it after stabilizing in straight-and-level flight.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-27, 7-28 · Paragon P100i V1.6 p. 232 (Task B step 5) · graph by Savary Lesson Plans, not to scale</div>
+  <aside class="notes"><p>This is the key partial-panel idea: you do not need the attitude indicator to find level pitch. When the airspeed stops falling (or rising) and the altimeter stops moving, the nose is passing through level. Paragon Task B step 5 uses exactly this cue: raise the nose to level pitch “as indicated by the reversal and stabilization of the airspeed indicator.”</p></aside>
+</section>
+
+<!-- 21 NOSE LOW RECOVERY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Task B · 3–6</span>Nose-low recovery · S1</div>
+  <h2 class="b sm">Nose low, airspeed building: power off, wings level, then the nose</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 2">
+      <div class="step"><b>Reduce power</b> in proportion to the observed speed acceleration.<span class="co">PARAGON STEP 3 · POWER · PREVENTS OVERSPEED</span></div>
+      <div class="step"><b>Level the wings</b> with coordinated aileron and rudder as indicated on the <b>turn coordinator</b>, then…<span class="co">PARAGON STEP 4 · BANK FIRST</span></div>
+      <div class="step"><b>Apply back elevator</b> to raise the nose to level pitch as indicated by the <b>reversal and stabilization of the airspeed indicator</b>.<span class="co">PARAGON STEP 5 · PITCH · SMOOTH</span></div>
+      <div class="step"><b>Continue cross-checking</b> flight indicators to stabilize flight attitude.<span class="co">PARAGON STEP 6 · STABILIZE</span></div>
+    </div>
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" style="max-width:400px" data-seq="0,0;-15,-40;-15,-40;-12,0;0,0;0,0" data-caps="EYES CLOSED · CFI FLYING|NOSE LOW · DIVING LEFT TURN|3 · POWER OFF|4 · WINGS LEVEL FIRST|5 · NOSE UP AS SPEED REVERSES|6 · CROSS-CHECK · STABILIZE" data-loop data-hold="1.5"></div>
+      <div class="call faa b" style="margin-top:56px"><span class="lbl">IFH 7-28</span>During initial training, recover <b>by the numbers</b>, in sequence; with skill, all controls change together smoothly.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 232, Task B steps 3–6 · IFH FAA-H-8083-15B p. 7-28 · attitude indicator by Savary Lesson Plans (pitch and bank illustrative)</div>
+  <aside class="notes"><p>IFH 7-28: if the airspeed is increasing or above the desired airspeed, reduce power to prevent excessive airspeed and loss of altitude; correct the bank with coordinated aileron and rudder by referring to the turn coordinator; raise the nose to level flight by applying smooth back elevator pressure.</p><p>Check the ball: if it is not centered, skidding and slipping sensations can aggravate disorientation and slow the recovery.</p></aside>
+</section>
+
+<!-- 22 WHY WINGS FIRST -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">R7 · R8 · AI R3</span>Why bank before pitch when nose low</div>
+  <h2 class="b sm">With the wings banked, back pressure turns the airplane instead of raising the nose</h2>
+  <div class="row c">
+    <div class="draw-box w60">
+      <svg class="dw" viewBox="0 0 1000 600">
+        <line x1="20" y1="490" x2="980" y2="490" stroke="#1c2a44" stroke-width="2"/>
+        <text class="lbl-lg" x="80" y="40" style="fill:#ff4d5e">Pull while banked 60°</text>
+        <g transform="translate(250 320) rotate(60)"><use href="#ac-front" class="acft" transform="scale(3.4)"/></g>
+        <path class="draw" data-d=".3" d="M250 320L380 245" stroke="#3fe08f" stroke-width="7" marker-end="url(#arw-gr)" fill="none"/>
+        <g class="step"><path class="draw" d="M380 245L466 195" stroke="#ff4fd8" stroke-width="7" marker-end="url(#arw-mg)" fill="none"/><text class="lbl" x="420" y="160" style="fill:#ff4fd8">+ back pressure</text></g>
+        <path class="ghost" d="M250 320V195"/>
+        <text class="lbl b" data-d=".8" x="40" y="540" style="fill:#3fe08f">lift mostly sideways</text>
+        <text class="lbl b" data-d="1" x="40" y="570">vertical part ≈ half (cos 60°)</text>
+        <text class="lbl-lg" x="610" y="40" style="fill:#3fe08f">Wings level, then pull</text>
+        <g transform="translate(760 320)"><use href="#ac-front" class="acft" transform="scale(3.4)"/></g>
+        <path class="draw" data-d="1.4" d="M760 320V170" stroke="#3fe08f" stroke-width="7" marker-end="url(#arw-gr)" fill="none"/>
+        <text class="lbl b" data-d="1.8" x="610" y="540" style="fill:#3fe08f">all lift raises the nose</text>
+        <text class="lbl b" data-d="2" x="610" y="570">no tightening turn</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b" style="font-size:28px">
+        <li class="b">In a bank, lift tilts with the wings. Pulling adds lift mostly in the <b>direction of the turn</b>: a tighter, faster spiral.</li>
+        <li class="b">Level the wings first, so back pressure acts <b>vertically</b> and actually stops the descent.</li>
+        <li class="b">Unload and roll before you pull: AFH spiral recovery is power idle, unload, roll level, then raise the nose gently.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">AFH 5-26</span>The design limit is exceeded more easily during a <b>rolling pullout</b>; control inputs near VNE must be slow and gentle.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 5-26, 5-27 · PHAK p. 17-7 · vertical lift fraction = cos(bank), calculated · drawing by Savary Lesson Plans (press → to show the pull)</div>
+  <aside class="notes"><p>Math: at 60° of bank the vertical component of lift is cos 60° = 0.5 of total lift. Any extra lift from back pressure goes the same way the lift vector points, so at least as much goes into turning as into stopping the descent. That is the graveyard spiral mechanism the PHAK describes.</p><p>AFH 5-27 spiral dive errors include: attempting to pull out without rolling wings level, and simultaneously pulling out while rolling wings level.</p></aside>
+</section>
+
+<!-- 23 SEQUENCES COMPARED -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">K2 · CFII 1b</span>Paragon, IFH and the AFH upset template</div>
+  <h2 class="b sm">Two training sequences to know cold, and the general upset template</h2>
+  <div class="row">
+    <div class="col w55">
+      <table class="t b">
+        <tr><th></th><th>Nose high (Task A)</th><th>Nose low (Task B)</th></tr>
+        <tr><td class="k">1</td><td><b class="am">Power</b> up, in proportion to deceleration</td><td><b class="mg">Power</b> down, in proportion to acceleration</td></tr>
+        <tr><td class="k">2</td><td><b>Pitch</b>: forward elevator to level on the attitude indicator</td><td><b>Bank</b>: level the wings on the turn coordinator</td></tr>
+        <tr><td class="k">3</td><td><b>Bank</b>: simultaneously level the wings</td><td><b>Pitch</b>: back elevator until the airspeed reverses and stabilizes</td></tr>
+        <tr><td class="k">4</td><td colspan="2">Cross-check and stabilize · return to the assigned altitude</td></tr>
+      </table>
+      <div class="call pf b"><span class="lbl">Paragon = IFH</span>Paragon's order matches the IFH for both attitudes. Teach and test the Paragon order.</div>
+      <div class="el b"><span class="c ck">K2</span><span class="x"><b>Procedures for recovery from unusual attitudes in flight.</b><span class="why">PA.VIII.E.K2 · IR.IV.B.K1 · AI.XI.E.K2 · CFII 1b</span></span></div>
+    </div>
+    <div class="col">
+      <figure class="fig b r"><div class="im"><img src="img/afh-5-3.webp" alt="FAA table titled Upset Recovery Template: 1 disconnect the wing leveler or autopilot, 2 apply forward column or stick pressure to unload the airplane, 3 aggressively roll the wings to the nearest horizon, 4 adjust power as necessary by monitoring airspeed, 5 return to level flight"></div>
+        <figcaption><b>Figure 5-3.</b> Upset recovery template. AFH p. 5-6</figcaption></figure>
+      <div class="call faa b"><span class="lbl">AFH 5-6</span>To recover, follow the procedures recommended in the AFM/POH. Figure 5-3 summarizes upset recovery in general.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 pp. 231–232 · IFH FAA-H-8083-15B pp. 7-27, 7-28 · AFH FAA-H-8083-3C p. 5-6, Figure 5-3 · ACS-6C p. 49</div>
+  <aside class="notes"><p>The P100i POH has no unusual-attitude recovery checklist; IFH 7-27 says that when the POH/AFM has none, recover by reference to the ASI, altimeter, VSI and turn coordinator. Paragon's Tasks A and B are the school standard.</p><p>The AFH template is written for upsets (including large airplanes and automation): disconnect the autopilot, unload, roll to the nearest horizon, then power. Teach it as the broader picture; the order of power differs from the instrument-training sequence, so do not mix them on a checkride.</p></aside>
+</section>
+
+<!-- 24 PARTIAL PANEL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">CFII 1b · R10 · AI R7</span>Partial panel</div>
+  <h2 class="b sm">No attitude indicator? Recover on airspeed, altimeter, VSI and turn coordinator</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 560">
+        <g class="b"><rect x="20" y="40" width="760" height="420" rx="18" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/></g>
+        <g class="b" data-d=".3"><rect x="50" y="70" width="140" height="360" rx="8" fill="#11203a" stroke="#2a3a58"/><text class="lbl" x="70" y="60">ASI</text>
+          <rect x="50" y="230" width="140" height="50" fill="#03060c" stroke="#eef2f8"/><text x="120" y="266" text-anchor="middle" font-size="32" font-weight="700" fill="#eef2f8">120<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.4;.41;1" dur="8s" repeatCount="indefinite"/></text><text x="120" y="266" text-anchor="middle" font-size="32" font-weight="700" fill="#3fe08f" opacity="0">128<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.4;.41;1" dur="8s" repeatCount="indefinite"/></text>
+          <rect x="170" y="255" width="14" height="10" fill="#ff4fd8"><animate attributeName="y" values="245;135;245;255;255" keyTimes="0;.2;.45;.6;1" dur="8s" repeatCount="indefinite"/><animate attributeName="height" values="10;120;10;0;0" keyTimes="0;.2;.45;.6;1" dur="8s" repeatCount="indefinite"/></rect></g>
+        <g class="b" data-d=".5"><rect x="270" y="70" width="260" height="250" rx="8" fill="#2a3346"/>
+          <path d="M300 100L500 290M500 100L300 290" stroke="#ff4d5e" stroke-width="8"/><text class="lbl" x="320" y="345" style="fill:#ff4d5e">ATTITUDE FAIL</text>
+          <circle cx="400" cy="400" r="40" fill="#11203a" stroke="#2a3a58"/><circle cx="400" cy="408" r="9" fill="#eef2f8"/><text class="lbl" x="300" y="455">turn coordinator (IFH)</text></g>
+        <g class="b" data-d=".7"><rect x="610" y="70" width="140" height="360" rx="8" fill="#11203a" stroke="#2a3a58"/><text class="lbl" x="630" y="60">ALT</text>
+          <rect x="610" y="230" width="140" height="50" fill="#03060c" stroke="#eef2f8"/><text x="680" y="266" text-anchor="middle" font-size="30" font-weight="700" fill="#eef2f8">4620<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.4;.41;1" dur="8s" repeatCount="indefinite"/></text><text x="680" y="266" text-anchor="middle" font-size="30" font-weight="700" fill="#3fe08f" opacity="0">4480<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.4;.41;1" dur="8s" repeatCount="indefinite"/></text>
+          <rect x="616" y="280" width="14" height="10" fill="#ff4fd8"><animate attributeName="height" values="10;120;10;0;0" keyTimes="0;.2;.45;.6;1" dur="8s" repeatCount="indefinite"/></rect></g>
+        <text class="lbl-lg" x="40" y="520" style="fill:#2ad8f0">Trend vectors shrink to zero = level pitch<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.45;.46;1" dur="8s" repeatCount="indefinite"/></text>
+        <text class="lbl-lg" x="40" y="520" style="fill:#ff4fd8">Nose low: speed rising, altitude falling<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.45;.46;1" dur="8s" repeatCount="indefinite"/></text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 7-27</span>Do not depend on the attitude indicator if its limits may have been exceeded or it has failed. With no POH/AFM procedure, recover by reference to the <b>ASI, altimeter, VSI and turn coordinator</b>.</div>
+      <ul class="b" style="font-size:28px">
+        <li class="b"><b>Pitch:</b> airspeed and altimeter trends; level when they stop and reverse.</li>
+        <li class="b"><b>Bank:</b> turn coordinator (IFH); in the P100i the G5 standby is the backup attitude source.</li>
+        <li class="b"><b>Small, smooth inputs:</b> abrupt changes on partial panel cause oscillation and fixation (IFH 7-36).</li>
+      </ul>
+      <div class="call poh b"><span class="lbl">POH 7-11 · AHRS</span>“After a brief delay, the G3X will automatically display attitude information from the G5 standby instrument. The G3X and G5 standby heading will be inoperative requiring the pilot to use the non-stabilized magnetic compass.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-27, 7-36, 11-8 · POH VB-2960 pp. 3-28, 7-11 · FAA-S-8081-9E p. 37 (1b) · animated tapes by Savary Lesson Plans (numbers illustrative)</div>
+  <aside class="notes"><p>CFII 1b requires the procedure “using full panel and partial panel for recovery from nose-high and nose-low unusual flight attitudes.” In the P100i, simulate partial panel by covering the G3X attitude display (and the G5 attitude when you want a true no-attitude recovery). Brief which instruments are “failed” before covering them.</p><p>IFH 11-8: a vacuum or attitude failure can lead the unsuspecting pilot into a dangerous unusual attitude that requires a partial panel recovery; practice flying without the attitude and heading indicators.</p></aside>
+</section>
+
+<!-- 25 OPERATING ENVELOPE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">PA R7 · IR R3 · AI R8</span>Operating envelope considerations</div>
+  <h2 class="b sm">Recover inside the P100i's limits: no stall, no overspeed, no overstress</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v"><span class="count" data-to="154">0</span><small>KIAS</small></div><div class="k">VNE red line</div><div class="s2">Do not exceed in any operation</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="125">0</span><small>KIAS</small></div><div class="k">VNO · yellow arc 125–154</div><div class="s2">Smooth air only, with caution</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="113">0</span><small>KIAS</small></div><div class="k">VO at 2,550 lb</div><div class="s2">98 KIAS at 1,917 lb · no full or abrupt inputs above</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="50">0</span><small>KIAS</small></div><div class="k">Stall · 2,550 lb · flaps 0°</div><div class="s2">Higher in a bank or a pull</div></div>
+    <div class="stat b"><div class="v">+<span class="count" data-to="3.8">0</span><small>G</small></div><div class="k">Positive limit</div><div class="s2">−1.5 G negative · no acrobatics or spins</div></div>
+  </div>
+  <div class="row" style="margin-top:26px;flex:0 0 auto;align-items:flex-start">
+    <div class="call warn b col"><span class="lbl">Nose high threat</span>Stall. Power in and angle of attack down before the airspeed decays further (IFH 7-27).</div>
+    <div class="call warn b col"><span class="lbl">Nose low threat</span>Overspeed and overstress. Power out early; pull smoothly once the wings are level (IFH 7-28, AFH 5-26).</div>
+    <div class="call faa b col"><span class="lbl">AFH 5-4 · proportional inputs</span>Control and power inputs in direct proportion to the rates of change, so as to avoid overstressing the airplane unless ground contact is imminent.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 pp. 2-1, 2-2 (§2.3, §2.5), 2-6 (§2.17, §2.19), 3-11 (§3.3) · AFH FAA-H-8083-3C pp. 5-4, 5-26 · IFH pp. 7-27, 7-28</div>
+  <aside class="notes"><p>POH §4.9: in turbulence, slow to the maneuvering speed to reduce structural loads from gusts and to allow for inadvertent speed build-ups. POH VO decreases at lighter weights; linear interpolation may be used.</p><p>Instructors: pick training attitudes that stay well inside these numbers. The aircraft is normal category: all acrobatic maneuvers including spins are prohibited and no inverted maneuvers are approved.</p></aside>
+</section>
+
+<!-- 26 SECTION AUTOMATION / IIMC -->
+<section class="section" data-tr="zoom" data-part="aero">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag">K3 · K4</span>Automation · inadvertent IMC</div>
+  <h2 class="b" style="font-size:100px">Use the autopilot wisely,<br>and get back to VMC</h2>
+</section>
+
+<!-- 27 ESP AND LVL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K4 · POH 7-23 · 7-24</span>Appropriate use of automation</div>
+  <h2 class="b sm">ESP nudges the P100i back inside its envelope; Level Mode flies it level</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <g stroke="#1c2a44" stroke-width="1.5"><line x1="75" y1="300" x2="825" y2="300"/><line x1="450" y1="50" x2="450" y2="550"/></g>
+        <g class="lbl"><text x="60" y="330">75° L</text><text x="760" y="330">75° R</text><text x="460" y="45">PITCH UP</text><text x="460" y="575">PITCH DOWN</text></g>
+        <rect class="draw" data-dur="1.4" x="225" y="140" width="450" height="280" fill="rgba(63,224,143,.07)" stroke="#3fe08f" stroke-width="4"/>
+        <g class="b" data-d="1"><text class="lbl" x="232" y="130" style="fill:#3fe08f">+20°</text><text class="lbl" x="232" y="448" style="fill:#3fe08f">−15°</text><text class="lbl" x="150" y="290" style="fill:#3fe08f">45°</text><text class="lbl" x="690" y="290" style="fill:#3fe08f">45°</text>
+          <text class="lbl-lg" x="250" y="180" style="fill:#3fe08f">ESP envelope</text><text class="lbl" x="250" y="210" style="fill:#3fe08f">also: above VNE · below ~55 kt</text></g>
+        <g class="b" data-d="1.4">
+          <circle r="13" fill="#ff4fd8"><animateMotion dur="8s" repeatCount="indefinite" keyTimes="0;.3;.45;.55;.85;1" keyPoints="0;.42;.42;.52;1;1" calcMode="linear" path="M450 300L720 470L675 420L450 300"/></circle>
+          <path d="M720 470L680 428" stroke="#ffb21f" stroke-width="4" marker-end="url(#arw-am)"/>
+          <text class="lbl" x="560" y="510" style="fill:#ffb21f">servos nudge back</text>
+          <path d="M640 400L480 312" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="8 8" marker-end="url(#arw-cy)"/>
+          <text class="lbl" x="240" y="395" style="fill:#2ad8f0">LVL: wings level, 0 fpm</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card b"><h3 class="gr">ESP</h3><p>Works only when the autopilot is operable but <b>disengaged</b>. The pilot can easily overpower it, or interrupt it with A/P DISC. Arms above 500 ft AGL, disarms below 200 ft AGL.</p></div>
+      <div class="card b"><h3 class="cy">Level Mode (blue LVL)</h3><p>Commands <b>wings level and zero vertical speed</b>, autopilot engaged or not. Engages automatically if ESP is active more than 10 s in any 20 s, with the voice “Engaging Autopilot.”</p></div>
+      <div class="call warn b"><span class="lbl">POH 7-23 · warning</span>“Do not press the LVL switch if an autopilot or pitch trim malfunction is suspected.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PA-28-181 POH VB-2960 pp. 7-23, 7-24, 3-38 · drawing by Savary Lesson Plans (envelope limits from POH 7-24, path illustrative)</div>
+  <aside class="notes"><p>POH 7-24 NOTE: the ESP resistive forces may be difficult to detect when stall buffet and stall speed are close to 55 knots. POH 3-38 ESP Activation checklist: Power as required; Aircraft Attitude and Airspeed, maintain/regain aircraft control. ESP can be disabled by pressing and holding A/P DISC / TRIM INT.</p><p>Training point: LVL is a powerful tool for an IIMC encounter or disorientation, but the instrument and private applicant must still show they can recover by hand. Brief ESP status in CHEAPS.</p></aside>
+</section>
+
+<!-- 28 AUTOPILOT HELPER OR CAUSE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K4 · AI R3</span>Automation: helper or the cause</div>
+  <h2 class="b sm">The autopilot cuts workload, but a malfunction can create the upset</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3 class="gr">Helper</h3><p>Using the autopilot reduces workload, gives more time to monitor, and decreases the chance of entering an unusual attitude (IFH 7-58). For a VFR pilot in IMC, use any available aid such as an autopilot or wing leveler (AFH 18-18).</p></div>
+      <div class="card b"><h3 class="rd">Cause</h3><p>Upsets can occur from malfunction or misuse of the autoflight system, and automation may mask the cause. Disengaging lets the pilot control the airplane directly (AFH 5-2). Template step 1: disconnect the wing leveler or autopilot (AFH 5-6).</p></div>
+      <div class="el b"><span class="c ck">K4</span><span class="x"><b>Appropriate use of automation, if applicable.</b><span class="why">PA.VIII.E.K4 · IR.IV.B.K4 · AI.XI.E.K4 · ESP and Level Mode on the previous slide</span></span></div>
+    </div>
+    <div class="col w45">
+      <table class="t b">
+        <tr><th>GFC 500 limit</th><th>P100i</th></tr>
+        <tr><td class="k">Engagement pitch</td><td class="n">±50°</td></tr>
+        <tr><td class="k">Engagement roll</td><td class="n">±75°</td></tr>
+        <tr><td class="k">Engagement speed</td><td class="n">65–140 KIAS</td></tr>
+        <tr><td class="k">Min. engagement height</td><td class="n">800 ft AGL</td></tr>
+      </table>
+      <div class="call warn b"><span class="lbl">POH 3-34 · warning</span>“While in flight, do not overpower the autopilot. The trim will operate in the direction opposing the overpower force, which will result in large out-of-trim forces.” A/P DISC Button … DEPRESS and HOLD · AUTOPILOT Circuit Breaker … PULL · Autopilot … DO NOT RE-ENGAGE</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 7-58 · AFH FAA-H-8083-3C pp. 5-2, 5-6, 18-18 · POH VB-2960 pp. 2-18 (§2.27), 3-34 · ACS-6C p. 49</div>
+  <aside class="notes"><p>POH 2-18: minimum engagement heights are 800 ft AGL except approach (200 ft AGL during approach operations). If engaged beyond the autopilot's command limits but within the engagement envelope, the airplane is pitched or rolled back to the command limits (POH 7-24).</p><p>AFH 5-2: pilots should maintain proficiency to manually fly the airplane in all flight conditions without the autopilot.</p></aside>
+</section>
+
+<!-- 29 IIMC CONTROL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · AFH 18-17 to 18-21</span>Inadvertent IMC · keep control</div>
+  <h2 class="b sm">VFR into IMC: accept it, keep the wings level, change attitude in small steps</h2>
+  <div class="row">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" style="max-width:400px" data-seq="0,0;0,-10;0,-10;0,0;3,0;0,0;-3,0;0,0" data-caps="TRIMMED · WINGS LEVEL|TURN · NO MORE THAN 10°|HEADING CHANGE IN SMALL STEPS|WINGS LEVEL AGAIN|CLIMB · ONE BAR WIDTH, ADD POWER|LEVEL|DESCENT · ONE BAR · MAX 500 FPM|LEVEL" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col">
+      <ol class="b" style="font-size:28px;gap:16px">
+        <li class="b"><b>Recognize</b> and accept the seriousness: unable to control attitude by the natural horizon is IMC, an emergency.</li>
+        <li class="b"><b>Maintain control:</b> do not panic, trust the instruments, keep the wings level, fingertip pressure on a trimmed airplane.</li>
+        <li class="b"><b>Obtain assistance</b> to get the airplane safely on the ground.</li>
+      </ol>
+      <div class="call faa b"><span class="lbl">AFH 18-17</span>A pilot untrained in attitude instrument flying, or whose skills have eroded, loses control in about <b>10 minutes</b> once forced to rely solely on instrument references.</div>
+      <div class="el b"><span class="c ck">K3</span><span class="x"><b>Procedures available to safely regain visual meteorological conditions (VMC) after flight into inadvertent instrument meteorological conditions or unintended instrument meteorological conditions (IIMC)/(UIMC).</b><span class="why">PA.VIII.E.K3 · IR.IV.B.K3 · AI.XI.E.K3 · continued on the next slide</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 18-17 to 18-21 · attitude indicator by Savary Lesson Plans (one bar width shown as about 3°, illustrative) · ACS-6C p. 49</div>
+  <aside class="notes"><p>AFH 18-19: turns are the most dangerous maneuver for the untrained instrument pilot; use the smallest practical bank, never more than 10°. For a large heading change, turn a few degrees, return to level, and repeat. AFH 18-20: climbs one bar width up and add power, accept the speed; descents in 100 rpm steps, no more than 500 fpm, no more than one bar width below level. AFH 18-21: avoid combined maneuvers such as climbing or descending turns.</p><p>If ATC is helping and seems urgent, it is reasonable to ask the controller to slow down (AFH 18-21).</p></aside>
+</section>
+
+<!-- 30 REGAIN VMC -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · AIM 6-1-2 · 6-3</span>Regain VMC</div>
+  <h2 class="b sm">Ask for help early: ATC, radar and 121.5 MHz turn an emergency into a plan</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 560">
+        <path d="M120 80c60-50 150-50 200 0c50-50 170-40 190 20c70 0 110 80 60 130c50 50 0 140-80 120c-30 60-150 60-190 10c-60 40-170 20-180-60c-80-20-80-170 0-220z" fill="rgba(198,207,221,.12)" stroke="rgba(198,207,221,.35)" stroke-width="3"/>
+        <text class="lbl" x="330" y="170">IMC</text>
+        <path id="vmc" class="path draw" data-dur="3" d="M40 470C120 400 160 330 240 300S330 280 360 300S420 380 470 420S600 470 760 470"/>
+        <use href="#ac-top" class="fly acft" data-path="#vmc" data-dur="7" data-scale="1.1" data-loop/>
+        <g class="b" data-d="1"><circle class="pt" cx="240" cy="300" r="9"/><text class="lbl" x="130" y="250" style="fill:#ffb21f">recognize,</text><text class="lbl" x="130" y="278" style="fill:#ffb21f">wings level</text></g>
+        <g class="b" data-d="1.6"><circle class="pt" cx="360" cy="300" r="9"/><text class="lbl" x="390" y="270" style="fill:#2ad8f0">call ATC · PAN-PAN / MAYDAY</text></g>
+        <g class="b" data-d="2.2"><circle cx="700" cy="470" r="10" fill="#3fe08f"/><text class="lbl" x="560" y="520" style="fill:#3fe08f">VMC · take time to reorient</text></g>
+        <text class="lbl dim" x="40" y="550">top view · ≤10° bank turns · illustrative</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 6-1-2</span>An aircraft is in at least an <b>urgency condition</b> the moment the pilot becomes doubtful about position, fuel, <b>weather</b>, or any condition that could affect safety. That is the time to ask for help.</div>
+      <ul class="b" style="font-size:27px;gap:14px">
+        <li class="b">Contact the facility you are working, or <b>121.5 MHz</b>; squawk <b>7700</b> if you cannot reach anyone (AIM 6-3-1, 6-3-2).</li>
+        <li class="b">Climb if possible for better radio and radar coverage (AIM 6-3-2).</li>
+        <li class="b">On breaking out, allow time to acclimatize and get oriented before an approach (AFH 18-22).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-1-2, 6-3-1, 6-3-2 · AFH FAA-H-8083-3C pp. 18-17, 18-21, 18-22 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AIM 6-3-2: the distress or urgency message includes MAYDAY or PAN-PAN (three times), station addressed, aircraft identification and type, nature of the emergency, weather, intentions and request, position and heading, altitude, fuel remaining in minutes, persons on board. Cooperate, comply with advice, and ask questions if you do not understand.</p><p>AIM 6-3-2 cautions that an unauthorized climb or descent under IFR in controlled airspace is prohibited except under the PIC emergency authority of 14 CFR 91.3(b).</p></aside>
+</section>
+
+<!-- 31 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">05</div>
+  <div class="kick b"><span class="tag gr">ACS · PTS</span>Every element · common errors</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 32 COMPLETION STANDARDS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S1 · Paragon completion standard</span>Standards</div>
+  <h2 class="b sm">No numeric tolerance: correct identification, correct sequence, stabilized level flight</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v" style="color:var(--am)">IDENTIFY</div><div class="k">Cross-check and interpret</div><div class="s2">Nose high or nose low, and which bank</div></div>
+    <div class="stat b"><div class="v" style="color:var(--cy)">SEQUENCE</div><div class="k">Control · power · configuration</div><div class="s2">In the correct order for that attitude</div></div>
+    <div class="stat b"><div class="v">STABILIZE</div><div class="k">Level flight attitude</div><div class="s2">Then return to the assigned altitude</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px">
+    <tr><th>Test</th><th>Task</th><th>Skills</th><th>Extra</th></tr>
+    <tr><td class="k">Private · ACS-6C</td><td class="mono">PA.VIII.E</td><td>S1 identify and recover · S2 SRM/CRM</td><td>View-limiting device</td></tr>
+    <tr><td class="k">Instrument · ACS-8C</td><td class="mono">IR.IV.B</td><td>S1 identify and recover · S2 SRM/CRM</td><td>View-limiting device</td></tr>
+    <tr><td class="k">CFI · ACS-25</td><td class="mono">AI.XI.E</td><td>S1, S2 + S3 analyze and correct common errors</td><td>Demonstrate and simultaneously explain</td></tr>
+    <tr><td class="k">CFII · 8081-9E</td><td class="mono">VI.H</td><td>Items 3 and 4</td><td>Full and partial panel · view-limiting device</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C pp. 49–50, 77 · FAA-S-ACS-8C pp. 10–11 · FAA-S-ACS-25 pp. 78–79 · FAA-S-8081-9E pp. 10, 37 · Paragon P100i V1.6 p. 232 completion standards · IFH p. 7-28</div>
+  <aside class="notes"><p>Paragon completion standard (p. 232): use proper instrument cross-check and interpretation to identify the unusual attitude (including both nose-high and nose-low), and apply the appropriate pitch, bank, and power corrections, in the correct sequence, to return to a stabilized level flight attitude.</p><p>ACS S1 lists flight control, power input, and aircraft configuration “in the correct sequence”; Paragon's Tasks A and B give the power, pitch and bank steps for each attitude.</p></aside>
+</section>
+
+<!-- 33 INSTRUCTOR ELEMENTS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">AI.XI.E · CFII VI.H</span>Instructor elements</div>
+  <h2 class="b sm">The CFI and CFII teach it, demonstrate it, and fix simulated errors</h2>
+  <div class="row">
+    <div class="col">
+      <div class="el b"><span class="c ck">1a</span><span class="x"><b>Conditions or situations which contribute to the development of unusual flight attitudes.</b><span class="why">Turbulence, disorientation, instrument failure, confusion, preoccupation, careless cross-check, misinterpretation, lack of proficiency (IFH 7-26).</span></span></div>
+      <div class="el b"><span class="c ck">1b</span><span class="x"><b>Procedure using full panel and partial panel for recovery from nose-high and nose-low unusual flight attitudes.</b><span class="why">Full panel: Paragon Tasks A and B. Partial panel: ASI, altimeter, VSI and turn coordinator (IFH 7-27).</span></span></div>
+      <div class="el b"><span class="c ck">2a</span><span class="x"><b>Incorrect interpretation of the flight instruments.</b><span class="why">Misreading the trend, fixating on one instrument, believing sensations over the instruments.</span></span></div>
+      <div class="el b"><span class="c ck">2b</span><span class="x"><b>Inappropriate application of controls.</b><span class="why">Pulling in a nose-low bank, power the wrong way, abrupt or overcontrolled inputs.</span></span></div>
+    </div>
+    <div class="col">
+      <div class="el b"><span class="c cs">3</span><span class="x"><b>Demonstrates and simultaneously explains recovery… solely by reference to instruments, from an instructional standpoint.</b><span class="why">Fly Task A and Task B while calling each step aloud.</span></span></div>
+      <div class="el b"><span class="c cs">4</span><span class="x"><b>Analyzes and corrects simulated common errors related to recovery from unusual flight attitudes.</b><span class="why">Also AI.XI.E.S3 “analyze and correct common errors.”</span></span></div>
+      <div class="el b"><span class="c ck">AI K5</span><span class="x"><b>Common errors related to this Task.</b><span class="why">IFH 7-28 list; AFH 5-7 upset recovery and 5-27 spiral dive lists.</span></span></div>
+      <div class="call tip b"><span class="lbl">Teaching sequence · IFH 7-28</span>By the numbers first, in sequence; blend the controls into one smooth recovery as skill grows.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-8081-9E p. 37 (Area VI Task H, items 1a–4) · FAA-S-ACS-25 pp. 78–79 (AI.XI.E.K5, S3) · IFH FAA-H-8083-15B p. 7-28</div>
+  <aside class="notes"><p>CFII numbering in this deck: 1a, 1b (instructional knowledge of conditions and procedures), 2a, 2b (instructional knowledge of common errors), 3 (demonstrate and simultaneously explain), 4 (analyze and correct simulated errors).</p><p>AFH 5-5: UPRT should be conducted in both visual and simulated instrument conditions so pilots practice recognition and recovery under both.</p></aside>
+</section>
+
+<!-- 35 RISK 1 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>Identify · assess · mitigate (1 of 2)</div>
+  <h2 class="b sm">Risk elements, and how to manage each one</h2>
+  <div class="el b"><span class="c cr">PA R1</span><span class="x"><b>Situations that could lead to loss of control in-flight (LOC-I) or unusual attitudes in-flight (e.g., stress, task saturation, inadequate instrument scan distractions, and spatial disorientation).</b><span class="why">IR R1 · AI R1 · Mitigate: weather and personal-minimums decisions, trim, organized flight deck, continuous scan, trust the instruments.</span></span></div>
+  <div class="el b"><span class="c cr">PA R9</span><span class="x"><b>Assessment of the unusual attitude.</b><span class="why">IR R5 · AI R2 · Mitigate: airspeed trend first, then altimeter/VSI, then bank; name the attitude before moving the controls.</span></span></div>
+  <div class="el b"><span class="c cr">PA R8</span><span class="x"><b>Control input errors, inducing undesired aircraft attitudes.</b><span class="why">IR R6 · AI R3 · Mitigate: Paragon sequence; never pull in a nose-low bank; proportional, smooth inputs.</span></span></div>
+  <div class="el b"><span class="c cr">PA R3</span><span class="x"><b>Collision hazards.</b><span class="why">IR R8 · AI R4 · Mitigate: clearing turns (Paragon step 2); the instructor or safety pilot keeps scanning while the student is under the view-limiting device.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 49 · FAA-S-ACS-8C p. 11 · FAA-S-ACS-25 p. 79 · IFH pp. 7-27, 7-28 · AFH pp. 5-4, 5-6 · Paragon P100i V1.6 pp. 138, 231</div>
+</section>
+
+<!-- 36 RISK 2 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>Identify · assess · mitigate (2 of 2)</div>
+  <h2 class="b sm">Risk elements, and how to manage each one</h2>
+  <div class="el b"><span class="c cr">PA R4</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">IR R9 · AI R5 · Mitigate: aviate first; minimal head movement; if disoriented, wings level on the instruments or use LVL when no malfunction is suspected.</span></span></div>
+  <div class="el b"><span class="c cr">PA R5</span><span class="x"><b>Interpreting flight instruments.</b><span class="why">IR R4 · AI R6 · Mitigate: cross-check several instruments for corroboration; know the red-X, MISCOMP and G5 reversion indications.</span></span></div>
+  <div class="el b"><span class="c cr">PA R10</span><span class="x"><b>Control application solely by reference to instruments.</b><span class="why">IR R7 · AI R7 · Mitigate: fingertip control, fast cross-check for overcontrolling, partial panel practice.</span></span></div>
+  <div class="el b"><span class="c cr">PA R7</span><span class="x"><b>Operating envelope considerations.</b><span class="why">IR R3 · AI R8 · Mitigate: power in early when slow, out early when fast; VNE 154, VNO 125, VO 113 at gross, +3.8 G.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 49 · FAA-S-ACS-8C p. 11 · FAA-S-ACS-25 p. 79 · IFH pp. 7-28, 7-60 · PHAK p. 17-7 · POH VB-2960 pp. 2-1, 2-2, 2-6, 7-23</div>
+</section>
+
+<!-- 37 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>PA · IR S1–S2 · AI S1–S3</div>
+  <h2 class="b sm">Skills the examiner will watch</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Use proper instrument cross-check and interpretation to identify an unusual attitude (including both nose-high and nose-low) in flight, and apply the appropriate flight control, power input, and aircraft configuration in the correct sequence, to return to a stabilized level flight attitude.</b><span class="why">Paragon Task A (nose high): power, pitch, bank. Task B (nose low): power, bank, pitch.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Use single-pilot resource management (SRM) or crew resource management (CRM), as appropriate.</b><span class="why">Positive exchange of controls, brief before the maneuver, organized flight deck, ask ATC for help early.</span></span></div>
+  <div class="el b"><span class="c cs">AI S3</span><span class="x"><b>Analyze and correct common errors related to this Task.</b><span class="why">CFI only; CFII item 4 is the same for simulated errors.</span></span></div>
+  <div class="call b" style="margin-top:20px"><span class="lbl">CFI · AI.XI.E</span>The CFI applicant “demonstrates and simultaneously explains how to” do each skill: fly it and teach it at the same time.</div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 50 · FAA-S-ACS-8C p. 11 · FAA-S-ACS-25 p. 79 · Paragon P100i V1.6 pp. 231–232 · AFH p. 1-16 · IFH p. 7-58</div>
+</section>
+
+<!-- 38 COMMON ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">IFH 7-28 · AFH 5-27</span>Common errors · AI K5 · CFII 2a 2b</div>
+  <h2 class="b sm">The IFH unusual-attitude faults and the AFH spiral-dive pull, each with the FAA fix</h2>
+  <div class="errs">
+    <div class="er b"><h4>IFH 1 · Failure to keep the airplane properly trimmed</h4><p><span class="lb fx">Fix</span>Keep the aircraft trimmed for level flight at all times (IFH 7-58): correctly trimmed means the desired attitude is held with all control pressures neutralized (IFH 6-8).</p></div>
+    <div class="er b"><h4>IFH 2 · Disorganized flight deck</h4><p><span class="lb fx">Fix</span>“Items that are being utilized for the flight portion should be neatly arranged for easy access” (IFH 7-58).</p></div>
+    <div class="er b"><h4>IFH 3 · Slow cross-check and fixations</h4><p><span class="lb cz">Cause</span>The impulse to stop and stare at an instrument discrepancy, unless trained for immediate recognition (IFH 7-28).</p><p><span class="lb fx">Fix</span>Cross-check several instruments for corroboration rather than a single one (IFH 7-60); speed up the cross-check (IFH 7-27).</p></div>
+    <div class="er b"><h4>IFH 4 · Attempting to recover by sensory sensations other than sight</h4><p><span class="lb fx">Fix</span>Trust the instruments (IFH 7-29); recovery by instinct almost always leads to erroneous corrections (IFH 7-60).</p></div>
+    <div class="er b"><h4>IFH 5 · Failure to practice basic instrument skills</h4><p><span class="lb fx">Fix</span>Master the elementary skills (IFH 7-29); if not proficient, avoid IMC and get additional instruction from a qualified instructor first (IFH 7-60).</p></div>
+    <div class="er b"><h4>AFH 5-27 · 3 · Attempting to pull out of dive without rolling wings level</h4><p><span class="lb cz">Cause</span>The instinctive reaction to a nose-down attitude is to pull back (IFH&nbsp;7&#8209;28).</p><p><span class="lb fx">Fix</span>Power to idle, unload, roll wings level, then gently raise the nose (AFH 5-26).</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 7-28, 7-29 (Common Errors in Unusual Attitudes, faults 1–5) · fixes IFH pp. 6-8, 7-27, 7-29, 7-58, 7-60 · AFH FAA-H-8083-3C p. 5-27 (spiral dive error 3), fix p. 5-26</div>
+  <aside class="notes"><p>Cards 1–5 are the IFH 7-28/7-29 list “Common Errors in Unusual Attitudes” in its own wording. The sixth card is error 3 of the AFH 5-27 list “Common errors in the recovery from spiral dives.” A cause is shown only where an FAA text states it.</p><p>IFH 7-58/7-60 (EFD unusual attitudes) repeats the list with more detail: improper trimming can turn a momentary distraction into an emergency if the pilot stops cross-checking; a disorganized flight deck can distract the pilot long enough to enter an unusual attitude; fixation is focusing far too much attention on one instrument; pilots who have not flown basic attitude instrument maneuvers for long periods lose skill.</p><p>Other FAA lists for reference: AFH 5-7 upset recovery errors (incorrect assessment of the upset, failure to disconnect the wing leveler or autopilot, failure to unload if necessary, failure to roll in the correct direction, inappropriate airspeed management). AFH 5-27 spiral dive errors (failure to reduce power first, mistakenly adding power, pulling out without rolling wings level, pulling while rolling wings level, not unloading the Gs before rolling level, not adding power once the climb is established).</p><p>AFH 5-26 spiral dive recovery: reduce power to idle; apply some forward elevator to unload to about +1G; roll wings level with coordinated aileron and rudder; gently raise the nose (the airplane may be at or beyond VNE); at VY apply climb power. For CFI S3 / CFII 4, simulate an error and have the applicant analyze and correct it.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

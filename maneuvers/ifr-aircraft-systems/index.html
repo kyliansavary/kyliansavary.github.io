@@ -1,0 +1,750 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aircraft Systems Related to IFR Operations · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Aircraft Systems Related to IFR Operations","codes":["IR.II.A"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"IR.II.A":["K1","K2","R1","R2","R3","S1","S2"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Instrument rating · preflight procedures</span>Knowledge · risk · skill</div>
+  <h1 class="b" style="margin-top:26px;font-size:124px">Aircraft Systems<br>for IFR</h1>
+  <div class="sub b">Ice protection · flight controls<br>GFC 500 autopilot · Piper Pilot 100i</div>
+  <div class="codes b"><span><b>IR.II.A</b> Instrument ACS-8C</span><span><b>K1 K2 · R1–R3 · S1 S2</b></span></div>
+  <div style="position:absolute;right:100px;top:170px;width:780px;height:660px">
+    <svg class="dw" viewBox="0 0 1000 840">
+      <path d="M40 300C120 220 220 250 280 210C360 150 470 190 540 160C640 120 760 170 840 150C920 135 980 190 990 240L990 520C900 560 780 520 680 545C560 575 450 530 350 560C240 590 130 545 40 560Z" fill="rgba(198,207,221,.10)" stroke="rgba(198,207,221,.25)" stroke-width="2"/>
+      <line class="draw" data-d=".3" x1="20" y1="430" x2="990" y2="430" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="14 10" data-keepdash/>
+      <text class="lbl b" x="30" y="418" data-d=".6" style="fill:#2ad8f0">FREEZING LEVEL 0 °C</text>
+      <text class="lbl b" x="380" y="330" data-d=".9" style="fill:#c6cfdd">VISIBLE MOISTURE BELOW 0 °C = ICING</text>
+      <g class="b" data-d="1.1"><circle cx="330" cy="370" r="6" fill="#9fe6ff"/><circle cx="480" cy="390" r="5" fill="#9fe6ff"/><circle cx="560" cy="350" r="6" fill="#9fe6ff"/><circle cx="420" cy="410" r="4" fill="#9fe6ff"/><circle cx="640" cy="395" r="5" fill="#9fe6ff"/></g>
+      <path id="hero" class="path draw" data-dur="3" d="M20 380H330C420 380 470 380 520 400C600 432 640 500 720 640C770 720 860 730 990 730"/>
+      <text class="lbl b" x="350" y="470" data-d="1.6" style="fill:#ff4fd8">ICE FOUND → EXIT</text>
+      <text class="lbl b" x="760" y="790" data-d="2.2" style="fill:#3fe08f">ABOVE FREEZING · ICE SHEDS</text>
+      <text class="lbl-lg b" x="40" y="120" data-d="2.4">P100i: approved IFR, non-icing</text>
+      <text class="lbl b" x="40" y="160" data-d="2.6">POH 2.21 · plan to avoid, act to exit</text>
+      <use href="#ac-side" class="fly acft" data-path="#hero" data-dur="8" data-scale="2.4" data-side data-loop/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers Instrument Rating ACS task IR.II.A, Aircraft Systems Related to IFR Operations, for the Piper Pilot 100i (PA-28-181, Garmin G3X Touch, G5 standby, optional GFC 500 autopilot).</p><p>It is a knowledge and preflight task: there is no maneuver to fly for the examiner. The applicant shows understanding of anti-ice and deice systems, flight control systems, the risks of icing and automation, and familiarity with the manufacturer's procedures for this airplane.</p><p>Airplane numbers come from the PA-28-181 POH VB-2960; procedures from the Paragon Standards Manual P100i V1.6. Confirm against the POH in the airplane you fly.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Four legs, from what the examiner asks to the risks and skills you must show</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C300 460 320 140 600 140S880 420 1120 420 1380 140 1640 140"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Objective</text><text class="lbl" x="20" y="560">the task · what the P100i has</text></g>
+      <g class="b" data-d=".8"><circle cx="600" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="500" y="90">2 · Ice and ice protection</text><text class="lbl" x="500" y="60">airframe · prop · intake · fuel · pitot-static</text></g>
+      <g class="b" data-d="1.2"><circle cx="1120" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1000" y="490">3 · Flight controls and AFCS</text><text class="lbl" x="1000" y="520">stabilator · trim · GFC 500 · automation</text></g>
+      <g class="b" data-d="1.6"><circle cx="1640" cy="140" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1440" y="90">4 · ACS standards</text><text class="lbl" x="1440" y="60">risks · skills</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS-8C p. 6</span>Objective · IR.II.A</div>
+  <h2 class="b">The examiner wants ice protection and the autopilot, for this airplane</h2>
+  <div class="row">
+    <div class="col w50">
+      <div class="call faa b"><span class="lbl">Instrument ACS · objective</span>To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with <b class="wh">anti-icing or deicing systems, and other systems related to IFR flight.</b></div>
+      <div class="el b"><span class="c ck">K1</span><span class="x"><b>Anti-icing and deicing systems</b><span class="why">airframe · propeller · intake · fuel · pitot-static</span></span></div>
+      <div class="el b"><span class="c ck">K2</span><span class="x"><b>Flight control systems</b><span class="why">stabilator, trim, flaps, autopilot servos</span></span></div>
+    </div>
+    <div class="col">
+      <div class="el b"><span class="c cr">R1–R3</span><span class="x"><b>Icing operations · limits of ice protection · automation in IMC</b></span></div>
+      <div class="el b"><span class="c cs">S1</span><span class="x"><b>The manufacturer's anti- or de-icing procedures</b> for the airplane on the test</span></div>
+      <div class="el b"><span class="c cs">S2</span><span class="x"><b>The manufacturer's AFCS procedures</b>, if applicable</span></div>
+      <div class="call b"><span class="lbl">ACS references for the task</span>14 CFR part 91 · AC 91-74 · FAA-H-8083-2, -3, -15, -25 · POH/AFM</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C, Area of Operation II, Task A, p. 6</div>
+  <aside class="notes"><p>Read the objective aloud. The two skill elements say "specific to the aircraft used on the practical test": the examiner will ask about the Pilot 100i, not about airplanes in general. Have the POH open to Sections 2, 3, 4 and 7 during this ground lesson.</p><p>The ACS lists AC 91-74; the current edition is AC 91-74B, Pilot Guide: Flight in Icing Conditions (10/8/15), which cancelled AC 91-74A and AC 91-51A.</p></aside>
+</section>
+
+<!-- 4 WHAT THE P100i HAS -->
+<section data-part="why">
+  <div class="kick b"><span class="tag">POH 2.21 · 7.7 · 7.25 · 7.27</span>Your airplane</div>
+  <h2 class="b sm">The P100i protects the pitot and the induction air, not the wing, tail or propeller</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <g transform="translate(450 320) scale(9)"><use href="#ac-top" class="acft" style="color:#46536e"/></g>
+        <path class="draw" data-d=".4" d="M176 256L418 254M482 254L724 256" stroke="#ff4d5e" stroke-width="7" fill="none" stroke-dasharray="14 10" data-keepdash/>
+        <path class="draw" data-d=".8" d="M340 472H560" stroke="#ff4d5e" stroke-width="7" fill="none" stroke-dasharray="14 10" data-keepdash/>
+        <path class="draw" data-d=".6" d="M415 40H485" stroke="#ff4d5e" stroke-width="7" fill="none" stroke-dasharray="10 8" data-keepdash/>
+        <text class="lbl b" x="40" y="234" data-d="1" style="fill:#ff4d5e">wing: no protection</text>
+        <text class="lbl b" x="580" y="520" data-d="1.2" style="fill:#ff4d5e">tail: no protection</text>
+        <text class="lbl b" x="510" y="34" data-d="1.3" style="fill:#ff4d5e">propeller: no protection</text>
+        <g class="b" data-d="1.5"><circle cx="300" cy="300" r="12" fill="#3fe08f"><animate attributeName="r" values="9;18;9" dur="1.6s" repeatCount="indefinite"/></circle>
+          <path d="M300 312L220 400" stroke="#3fe08f" stroke-width="2"/>
+          <text class="lbl" x="60" y="428" style="fill:#3fe08f">heated pitot head</text><text class="lbl" x="60" y="454" style="fill:#3fe08f">(under left wing)</text></g>
+        <g class="b" data-d="1.9"><circle cx="450" cy="92" r="12" fill="#3fe08f"><animate attributeName="r" values="9;18;9" dur="1.6s" begin=".4s" repeatCount="indefinite"/></circle>
+          <text class="lbl" x="490" y="100" style="fill:#3fe08f">ALT. AIR: heated alternate air</text></g>
+        <g class="b" data-d="2.3"><circle cx="450" cy="160" r="11" fill="#2ad8f0"><animate attributeName="r" values="8;16;8" dur="1.6s" begin=".8s" repeatCount="indefinite"/></circle>
+          <text class="lbl" x="490" y="168" style="fill:#2ad8f0">defroster (cabin heat)</text></g>
+        <g class="b" data-d="2.7"><circle cx="450" cy="215" r="11" fill="#2ad8f0"><animate attributeName="r" values="8;16;8" dur="1.6s" begin="1.2s" repeatCount="indefinite"/></circle>
+          <text class="lbl" x="490" y="222" style="fill:#2ad8f0">alternate static (cabin air)</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH 2.21 · types of operation</span>Day VFR · Night VFR · Day IFR · Night IFR · <b class="wh">Non Icing</b></div>
+      <ul class="b">
+        <li class="b"><b>Heated pitot head</b> “alleviates problems with icing and heavy rain” (POH 7-40).</li>
+        <li class="b"><b>ALT. AIR</b> is heated and “will also provide induction system icing protection” (POH 7-2).</li>
+        <li class="b"><b>Alternate static source</b> and a <b>defroster</b> from the exhaust heater muff.</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">PHAK 7-40</span>Most light aircraft have only a heated pitot tube and are not certified for flight in icing. Noncertificated aircraft must exit icing conditions immediately.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.21 p. 2-6, §7.7 p. 7-2, §7.25 p. 7-40, §7.27 p. 7-42 · PHAK FAA-H-8083-25C p. 7-40 · wing, tail, propeller: POH Section 7 lists no ice protection for them · drawing by Savary Lesson Plans (locations simplified)</div>
+  <aside class="notes"><p>This is the single most important point of the task for this airplane: the P100i is approved for IFR, but only in non-icing conditions. Everything that follows about boots, weeping wings and heated propellers is knowledge the ACS requires, but the P100i answer is always: avoid, and exit immediately.</p><p>Protected items to locate on the walk-around: pitot head under the left wing, ALT. AIR lever right of the quadrant, alternate static valve below the left side of the panel, heat/defrost levers on the far right of the panel.</p></aside>
+</section>
+
+<!-- 5 SECTION ICE -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Ice and ice protection</span>K1 · R1 · R2 · S1</div>
+  <h2 class="b" style="font-size:100px">What ice does,<br>and what protects against it</h2>
+</section>
+
+<!-- 6 FORMS OF ICE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IFH 4-13</span>Forms of icing</div>
+  <h2 class="b sm">Structural ice forms on the airplane, induction ice forms in the engine's air</h2>
+  <div class="row">
+    <figure class="fig b l"><div class="im"><img src="img/ifh-4-18.webp" alt="FAA illustration of a wing section with glossy clear ice building up on the leading edge into horns"></div>
+      <figcaption><b>Figure 4-18.</b> Clear ice buildup with horns. IFH p. 4-14</figcaption></figure>
+    <figure class="fig b"><div class="im"><img src="img/ifh-4-19.webp" alt="FAA illustration of a wing section with white, rough rime ice forming a streamlined extension of the leading edge"></div>
+      <figcaption><b>Figure 4-19.</b> Rime ice. IFH p. 4-14</figcaption></figure>
+    <div class="col w40">
+      <div class="card b"><h3 class="cy">Clear ice</h3><p>Glossy, hard, slow freezing. Near 0 °C, lots of liquid water, large drops. Can form <b>horns</b>.</p></div>
+      <div class="card b"><h3>Rime ice</h3><p>Rough, milky, brittle, instant freezing. Colder, less water, small drops.</p></div>
+      <div class="card b"><h3 class="am">Mixed · induction</h3><p>Mixed = clear + rime. Induction ice reduces the air available for combustion.</p></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 4-13, 4-14 · AC 91-74B ¶3-1, pp. 15–16</div>
+  <aside class="notes"><p>AC 91-74B ¶3-1a: small or narrow objects collect drops best and ice up fastest. That is why a small protuberance in sight of the pilot works as an ice evidence probe, and why the tailplane collects ice better than the wing.</p><p>It is the location, size, shape and roughness of the ice that matter most aerodynamically, not its name (AC 91-74B p. 16).</p></aside>
+</section>
+
+<!-- 7 AERO EFFECTS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IFH 4-14 · AC 91-74B ¶3-2</span>Aerodynamic effects · R1</div>
+  <h2 class="b sm">Ice lowers the stall angle, raises the stall speed and multiplies drag</h2>
+  <div class="row">
+    <div class="col w55">
+      <figure class="fig b"><div class="im"><img src="img/ifh-4-20.webp" alt="FAA graphs: the lift curve of an airfoil with ice peaks much lower and at a smaller angle of attack than the clean airfoil; the drag curve of the iced airfoil rises far above the clean one at every angle of attack"></div>
+        <figcaption><b>Figure 4-20.</b> Aerodynamic effects of icing. IFH p. 4-14</figcaption></figure>
+      <div class="call faa b"><span class="lbl">IFH 11-2</span>The effects of ice are cumulative: thrust is reduced, drag increases, lift lessens, and weight increases.</div>
+    </div>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v">−<span class="count" data-to="30">0</span><small>%</small></div><div class="k">CL-max, not unusual</div><div class="s2">40–50% with large horns</div></div>
+        <div class="stat b"><div class="v">+<span class="count" data-to="100">0</span><small>%</small></div><div class="k">Airfoil drag, not unusual</div><div class="s2">200% or more with large horns</div></div>
+      </div>
+      <ul class="b">
+        <li class="b">At cruise AOA the ice may barely change lift. <b>Slow down for the approach</b> and the same ice stalls the wing at a <b>lower AOA and higher speed</b>.</li>
+        <li class="b">Even a <b>thin, rough</b> layer on the leading edge can raise the stall speed significantly.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 4-14, 4-15, 11-2 · AC 91-74B ¶3-2, pp. 17–18</div>
+  <aside class="notes"><p>Point at the lift curve: the iced airfoil follows the clean one at low AOA, then peaks early and low. That is why a pilot can feel fine in cruise and stall on short final.</p><p>AC 91-74B ¶3-3: on an unprotected wing the drag increase shows up as a loss of airspeed or more power for the same speed. With limited power, as in most airplanes without ice protection, the airplane may soon approach stall speed.</p></aside>
+</section>
+
+<!-- 8 TAILPLANE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IFH 4-15 · 4-16</span>Tailplane icing · R1</div>
+  <h2 class="b sm">Ice on the tail can stall it when the flaps come down: the nose pitches down</h2>
+  <div class="row">
+    <div class="col w45">
+      <figure class="fig b l"><div class="im"><img src="img/ifh-4-23.webp" alt="FAA illustration of a single-engine airplane with icing marked on the tail; with the tail's downward force lost, the aircraft nose pitches down"></div>
+        <figcaption><b>Figure 4-23.</b> Ice on the tailplane. IFH p. 4-16</figcaption></figure>
+      <div class="call faa b"><span class="lbl">Why the tail</span>The tailplane is thinner than the wing, so it collects ice better, and the pilot usually cannot see it.</div>
+    </div>
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="am">Symptoms</h3><p>Elevator pulsing or vibration · abnormal nose-down trim change · pitch anomalies or PIO · loss of elevator effectiveness · sudden nose-down elevator force · uncommanded nose-down pitch</p></div>
+        <div class="card b"><h3 class="gr">Recovery</h3><p>Retract flaps to the previous setting with nose-up pressure · increase airspeed for the reduced flap setting · sufficient power · nose-down changes slowly</p></div>
+      </div>
+      <div class="call warn b"><span class="lbl">IFH 4-16</span>Once a tailplane stall is encountered, the stall condition tends to worsen with increased airspeed. It may occur at speeds less than VFE.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 4-15, 4-16 · AC 91-74B ¶3-7, pp. 22–23</div>
+  <aside class="notes"><p>The tail normally makes a downward force to balance the nose-down moment of the wing (CG ahead of the center of lift). Flaps and higher speed increase the tail's negative AOA. A contaminated tail can then stall: the down force disappears and the nose drops.</p><p>The IFH case study: a PA-34-200T at Des Moines, January 1996, pitched down when 25° of flaps were lowered over the threshold; about one-half inch of rime ice was found on the stabilizers. Compare with wing-stall recovery, which is the opposite (lower the nose). That is why recognizing which surface is stalling matters.</p></aside>
+</section>
+
+<!-- 9 ANTI VS DEICE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">PHAK 7-40 · AC 91-74B ¶3-4 · 3-5</span>K1 · general operating characteristics</div>
+  <h2 class="b sm">Anti-ice prevents ice and goes on first; deice removes ice after it forms</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 760 680">
+        <text class="lbl-lg b" x="30" y="40">ANTI-ICE</text><text class="lbl b" x="30" y="72" style="fill:#3fe08f">on before icing · surface stays clean</text>
+        <g transform="translate(110 200) scale(1.3)">
+          <path d="M0 0C0 -70 90 -90 200 -80L360 -55L200 -25C90 -16 0 70 0 0Z" fill="#46536e" stroke="#c6cfdd" stroke-width="2"/>
+          <path d="M6 -25C10 -62 60 -78 110 -80" stroke="#ff4d5e" stroke-width="9" fill="none" stroke-linecap="round"><animate attributeName="stroke-opacity" values=".35;1;.35" dur="1.4s" repeatCount="indefinite"/></path>
+          <g fill="#9fe6ff"><circle r="4" cy="-40"><animate attributeName="cx" values="-80;-2" dur="1.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="1.8s" repeatCount="indefinite"/></circle>
+            <circle r="3.5" cy="-8"><animate attributeName="cx" values="-80;2" dur="1.8s" begin=".6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="1.8s" begin=".6s" repeatCount="indefinite"/></circle>
+            <circle r="4" cy="-60"><animate attributeName="cx" values="-80;10" dur="1.8s" begin="1.2s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;0" keyTimes="0;.85;1" dur="1.8s" begin="1.2s" repeatCount="indefinite"/></circle></g>
+        </g>
+        <text class="lbl b" x="30" y="300" data-d=".5">heat (bleed air, electric) or fluid</text>
+        <line x1="20" y1="335" x2="620" y2="335" stroke="#1c2a44" stroke-width="2"/>
+        <text class="lbl-lg b" x="30" y="385" data-d=".8">DEICE</text><text class="lbl b" x="30" y="417" data-d=".8" style="fill:#ffb21f">on at first sign of ice · ice cracks off</text>
+        <g transform="translate(110 545) scale(1.3)">
+          <path d="M0 0C0 -70 90 -90 200 -80L360 -55L200 -25C90 -16 0 70 0 0Z" fill="#46536e" stroke="#c6cfdd" stroke-width="2"/>
+          <path d="M4 -10C4 -55 50 -78 110 -82" stroke="#2a3a58" stroke-width="10" fill="none" stroke-linecap="round"><animate attributeName="stroke-width" values="10;10;22;10" keyTimes="0;.5;.7;1" dur="3s" repeatCount="indefinite"/></path>
+          <path d="M-8 2C-14 -60 40 -92 112 -96" stroke="#d8f6ff" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="34 7"><animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.55;.72;.95;1" dur="3s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-34 -10;-34 -10;0 0" keyTimes="0;.55;.75;.95;1" dur="3s" repeatCount="indefinite"/></path>
+        </g>
+        <text class="lbl b" x="30" y="650" data-d="1.1">boots inflate · some ice remains</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 7-40</span>Anti-icing equipment is designed to prevent the formation of ice, while deicing equipment is designed to remove ice once it has formed.</div>
+      <ul class="b">
+        <li class="b"><b>Anti-ice:</b> designed to be turned on <b>before</b> icing; operating it as deice equipment may cause failure or damage (AC ¶3-5).</li>
+        <li class="b"><b>Deice:</b> FAA recommends activation at the <b>first indication of icing</b>; the wing is never entirely clean (AC ¶3-4).</li>
+        <li class="b">Protected items can include leading edges, pitot and static ports, <b>fuel tank vents</b>, stall warning devices, windshields and propellers.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C p. 7-40 · AC 91-74B ¶3-4 pp. 19–20, ¶3-5 p. 21 · animated drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AC 91-74B rule of thumb (p. 22): while the AFM/POH is the authority, activate anti-icing systems at the first signs of visible moisture in conditions conducive to icing.</p><p>Ice "bridging" from cycling boots too early: AC 91-74B and PHAK both say there are few if any documented cases on modern boots. Pilots can cycle boots as soon as ice is observed.</p></aside>
+</section>
+
+<!-- 10 AIRFRAME AND PROPELLER SYSTEMS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">PHAK 7-40 · 7-41</span>K1 airframe · propeller · R2 limitations</div>
+  <h2 class="b sm">Each system works one way and has one weakness to know</h2>
+  <div class="row">
+    <figure class="fig b l" style="flex:0 0 27%"><div class="im"><img src="img/phak-6-48.webp" alt="FAA photos and cutaway of a pneumatic deicing boot on a wing leading edge, shown with tubes deflated and inflated"></div>
+      <figcaption><b>Figure 6-48</b> (as printed). Deicing boots on the leading edge of the wing. PHAK p. 7-40</figcaption></figure>
+    <div class="col">
+      <table class="t b">
+        <tr><th>System</th><th>How it works</th><th>Limitation to know</th></tr>
+        <tr><td class="k">Pneumatic boots</td><td>Rubber tubes inflate to crack ice</td><td>Residual and intercycle ice; damaged by pinholes and tears</td></tr>
+        <tr><td class="k">Thermal / electrothermal</td><td>Bleed air or electric heat on leading edges</td><td>Runback ice behind the protected area</td></tr>
+        <tr><td class="k">Weeping wing (fluid)</td><td>Antifreeze weeps out of leading-edge holes</td><td>Running wet: can form runback ice</td></tr>
+        <tr><td class="k">Propeller</td><td>Alcohol slinger or heated boots, inboard then outboard</td><td>One blade not heating = unequal ice, severe vibration</td></tr>
+        <tr><td class="k">Windshield</td><td>Alcohol, or heated plate or wires</td><td>Heated shield can cause compass errors up to 40°</td></tr>
+      </table>
+      <div class="call warn b"><span class="lbl">PHAK 7-41 · R2</span>Anti-icing and deicing equipment are not intended to sustain long-term flight in icing conditions. Check operation before encountering icing.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 7-40, 7-41 · AC 91-74B ¶3-4, ¶3-5, ¶3-14, pp. 19–22, 28–29</div>
+  <aside class="notes"><p>None of these are installed on the P100i. The ACS still asks for the general operating characteristics and limitations of each, so a student flying a deice-equipped airplane later understands its philosophy.</p><p>AC 91-74B ¶3-8: ice collects mostly on the spinner and inner part of the propeller; a propeller with ice loses thrust for the same reasons a wing loses lift. ¶3-12d(4): on older part 23 airplanes approved before 1973, the ice protection should be considered a means to help exit icing.</p></aside>
+</section>
+
+<!-- 11 INDUCTION AND FUEL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">POH 7.7 · AC 91-74B ¶3-1b · PHAK 7-28</span>K1 intake and fuel</div>
+  <h2 class="b sm">Fuel injection resists induction ice, but a blocked air source needs ALT. AIR</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 600">
+        <rect x="40" y="150" width="130" height="120" rx="10" fill="#11203a" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="58" y="140">FILTER</text>
+        <g class="b" data-d="1.2"><path d="M50 160h110v100H50z" fill="rgba(217,246,255,.75)"/><text class="lbl" x="40" y="310" style="fill:#9fe6ff">ice blocks the filter</text></g>
+        <path class="draw" data-dur="1" d="M-20 210H40" stroke="#c6cfdd" stroke-width="6" fill="none" marker-end="url(#arw-wh)"/>
+        <path d="M170 210H420" stroke="#2a3a58" stroke-width="40" fill="none"/>
+        <rect x="420" y="150" width="160" height="200" rx="12" fill="#11203a" stroke="#c6cfdd" stroke-width="3"/><text class="lbl" x="432" y="140">AIRBOX</text>
+        <path d="M580 250H700" stroke="#2a3a58" stroke-width="40" fill="none"/>
+        <rect x="700" y="200" width="100" height="110" rx="10" fill="#11203a" stroke="#c6cfdd" stroke-width="3"/><text class="lbl" x="700" y="190">ENGINE</text>
+        <path d="M500 350V470H250" stroke="#2a3a58" stroke-width="40" fill="none"/>
+        <text class="lbl" x="150" y="520" style="fill:#ff4fd8">heated, unfiltered</text><text class="lbl" x="150" y="548" style="fill:#ff4fd8">alternate air (POH 7-2)</text>
+        <g class="step"><path class="draw" data-dur="1.6" d="M240 470H500V260H700" stroke="#ff4fd8" stroke-width="7" fill="none" stroke-dasharray="18 10" data-keepdash marker-end="url(#arw-mg)"><animate attributeName="stroke-dashoffset" values="56;0" dur=".8s" repeatCount="indefinite"/></path>
+          <text class="lbl" x="600" y="440" style="fill:#ff4fd8">ALT. AIR OPEN</text><text class="lbl" x="600" y="468" style="fill:#ff4fd8">valve in the airbox</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Intake:</b> fuel-injected engines are less vulnerable to icing, but still affected if the <b>air source becomes blocked with ice</b> (AC ¶3-1b).</li>
+        <li class="b">P100i: the airbox valve opens to <b>heated, unfiltered</b> alternate air. Primary air for takeoff; ALT. AIR checked for an RPM drop at runup.</li>
+        <li class="b"><b>Fuel:</b> water in the fuel can freeze and block screens, strainers and filters. Drain the sumps before every flight (PHAK 7-28).</li>
+      </ul>
+      <div class="call poh b"><span class="lbl">POH 4-21 · caution</span>ALT. AIR should be closed unless there is an indication of induction system icing: it reduces power, critical in a go-around. Full throttle with ALT. AIR OPEN can cause detonation.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §7.7 p. 7-2, §7.9 p. 7-3, pp. 4-15, 4-21 · AC 91-74B ¶3-1b p. 16, App. 2 p. 2 · PHAK FAA-H-8083-25C p. 7-28 · drawing by Savary Lesson Plans (simplified)</div>
+  <aside class="notes"><p>Press → to show the alternate air path. ALT. AIR control: lever right of the engine control quadrant, two positions, Open (down) and Closed (up) (POH 7-3).</p><p>AC 91-74B Appendix 2 (piston aircraft): during flight monitor RPM; a drop in RPM or manifold pressure may indicate induction ice; apply carburetor heat or alternate air as required. The POH engine roughness procedure (p. 3-51) also moves ALT. AIR to OPEN.</p><p>Fuel system icing (PHAK 7-28): entrained water freezes in mid-fuel and can block screens and filters. Anti-icing additives are approved for some aircraft only and are no substitute for carburetor heat.</p></aside>
+</section>
+
+<!-- 12 PITOT-STATIC ICING -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AC 91-74B ¶3-11 · IFH 5-3</span>K1 pitot-static</div>
+  <h2 class="b sm">Even light icing can block the pitot entry hole: know each failure by its pattern</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 720 600">
+        <path d="M60 220H420V260H60z" fill="#46536e" stroke="#c6cfdd" stroke-width="2"/>
+        <path d="M420 230H520V250H420z" fill="#46536e" stroke="#c6cfdd" stroke-width="2"/>
+        <circle cx="380" cy="270" r="5" fill="#03060c" stroke="#c6cfdd" stroke-width="2"/><text class="lbl" x="300" y="310">drain hole</text>
+        <path d="M520 240h0" stroke="#d8f6ff" stroke-width="30" stroke-linecap="round"><animate attributeName="d" values="M520 240h0;M520 240h0;M520 240h14;M520 240h14" keyTimes="0;.3;.55;1" dur="6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.3;.35;1" dur="6s" repeatCount="indefinite"/></path>
+        <g fill="#9fe6ff"><circle r="5" cy="240"><animate attributeName="cx" values="700;530" dur="1.4s" repeatCount="indefinite"/></circle><circle r="4" cy="232"><animate attributeName="cx" values="700;530" dur="1.4s" begin=".7s" repeatCount="indefinite"/></circle></g>
+        <text class="lbl" x="560" y="200" style="fill:#9fe6ff">ice</text>
+        <rect x="120" y="370" width="200" height="140" rx="10" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <text class="lbl" x="135" y="400">AIRSPEED</text>
+        <text class="lbl-lg" x="150" y="470" style="font-size:56px;fill:#3fe08f">105<animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.45;.46;1" dur="6s" repeatCount="indefinite"/></text>
+        <text class="lbl-lg" x="150" y="470" style="font-size:56px;fill:#ffb21f" opacity="0">62<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.46;.47;.66;.67;1" dur="6s" repeatCount="indefinite"/></text>
+        <text class="lbl-lg" x="170" y="470" style="font-size:56px;fill:#ff4d5e" opacity="0">0<animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.67;.68;1" dur="6s" repeatCount="indefinite"/></text>
+        <text class="lbl" x="350" y="440">pitot blocked,</text><text class="lbl" x="350" y="468">drain open:</text><text class="lbl" x="350" y="496" style="fill:#ff4d5e">IAS drops to zero</text>
+        <text class="lbl" x="40" y="580" style="fill:#8592a8">illustrative numbers</text>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Blockage</th><th>What the pilot sees</th></tr>
+        <tr><td class="k">Pitot, drain open</td><td>Airspeed decreases to zero</td></tr>
+        <tr><td class="k">Pitot and drain</td><td>Airspeed acts like an altimeter: higher in a climb, lower in a descent</td></tr>
+        <tr><td class="k">Static</td><td>Altimeter frozen, VSI at zero, airspeed low above / high below the blockage altitude</td></tr>
+        <tr><td class="k">Alternate static (cabin)</td><td>Altimeter reads higher, airspeed greater, VSI momentary climb</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">AC 91-74B ¶3-11a</span>The pitot tube is particularly vulnerable to icing because even light icing can block the entry hole where ram air enters the system.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AC 91-74B ¶3-11a–b, pp. 24–25 · IFH FAA-H-8083-15B p. 5-3 · animated drawing by Savary Lesson Plans (airspeed values illustrative)</div>
+  <aside class="notes"><p>The P100i's pitot head supplies both total and static pressure from a single head under the left wing (next slide), so ice on that head can affect both the pitot and the static readings, on both the G3X and the G5.</p><p>The danger is that a slowly blocking pitot can look believable: crosscheck attitude and power against the airspeed. A frozen altimeter with a zero VSI while pitch and power have changed points to static blockage.</p></aside>
+</section>
+
+<!-- 13 P100i PITOT HEAT -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">POH 7.25 · 3.5f · Paragon p. 28</span>S1 · manufacturer's procedures</div>
+  <h2 class="b sm">One heated pitot head feeds both the G3X and the G5: protect it, check it, watch it</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 720 620">
+        <rect x="40" y="440" width="180" height="70" rx="10" fill="#11203a" stroke="#3fe08f" stroke-width="3"/><text class="lbl" x="58" y="484">PITOT HEAD</text>
+        <text class="lbl" x="40" y="540" style="fill:#3fe08f">total + static · heated</text>
+        <rect x="470" y="70" width="210" height="80" rx="10" fill="#11203a" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="490" y="118">G3X ADAHRS</text>
+        <rect x="470" y="250" width="210" height="80" rx="10" fill="#11203a" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="490" y="298">G5 STANDBY</text>
+        <path class="draw" data-d=".3" d="M200 450V110H470" stroke="#ff4fd8" stroke-width="5" fill="none"/>
+        <path class="draw" data-d=".6" d="M170 440V140H300V290H470" stroke="#2ad8f0" stroke-width="5" fill="none"/>
+        <text class="lbl b" x="215" y="96" data-d="1" style="fill:#ff4fd8">pitot line</text><text class="lbl b" x="310" y="200" data-d="1.1" style="fill:#2ad8f0">static line</text>
+        <rect x="420" y="430" width="270" height="80" rx="10" fill="#11203a" stroke="#ffb21f" stroke-width="3"/><text class="lbl" x="436" y="466" style="fill:#ffb21f">ALT STATIC VALVE</text><text class="lbl" x="436" y="494" style="fill:#ffb21f">cabin air</text>
+        <g class="step"><path class="draw" d="M545 430V380H360V290" stroke="#ffb21f" stroke-width="5" fill="none" stroke-dasharray="12 8" data-keepdash/>
+          <text class="lbl" x="250" y="570" style="fill:#ffb21f">vent fan OFF · vents CLOSED</text><text class="lbl" x="250" y="600" style="fill:#ffb21f">heater + defroster ON</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Preflight:</b> PITOT HEAT ON, <b>P HEAT OFF</b> extinguished; head <b>CHECK – WARM</b>; then OFF, P HEAT OFF illuminated. Ground operation limited to <b>3 minutes</b>.<span class="co">POH 4-3 · 4-4</span></div>
+        <div class="step"><b>Walk-around:</b> pitot cover removed, holes clear; drain pitot and static systems.<span class="co">POH 4-4 · 4-7 · 7-40</span></div>
+        <div class="step"><b>P HEAT FAIL:</b> switch OFF · PITOT HEAT breaker (Row 2, Col 8) RESET · switch ON. Still inoperative: <b class="rd">exit and avoid IFR conditions.</b><span class="co">POH 3.5F · 3-47</span></div>
+        <div class="step"><b>Alternate static:</b> altimeter error &lt; 50 ft unless placarded. Before flight verify it closed.<span class="co">POH 7-40 · PARAGON P. 197</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 pp. 3-47, 4-3, 4-4, 4-7, §7.25 pp. 7-40, 7-41 (Figure 7-21) · Paragon P100i V1.6 pp. 28, 197 · drawing by Savary Lesson Plans (redrawn, simplified)</div>
+  <aside class="notes"><p>POH 7-40: independent pressure lines run from the pitot mast through the wing and fuselage to the Garmin ADAHRS behind the panel and to the G5 standby. Ice on the single head can therefore affect the primary and the standby at the same time: the standby is not an independent air-data source.</p><p>Electrical tie-in (POH 3-23): after an alternator failure, to ensure 30 minutes of battery the POH limits pitot heat to 14 minutes of use. Plan that into an alternator failure in IMC with any chance of ice.</p><p>Press → to show the alternate static path and its required configuration.</p></aside>
+</section>
+
+<!-- 14 OTHER CRITICAL SYSTEMS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AC 91-74B ¶3-9 · 3-11</span>K1 · other systems ice affects</div>
+  <h2 class="b sm">Ice also silences the stall warning, blinds the windshield and breaks antennas</h2>
+  <div class="grid g3" style="margin-top:10px">
+    <div class="card b"><h3 class="am">Stall warning</h3><p>A stall switch can freeze and give no warning. Even a working system may be ineffective: the iced wing stalls at a lower AOA, before the warning.</p><p style="margin-top:12px;color:#9db8ff">P100i: lift detector on the left wing leading edge, tone 5–10 kt above the stall (POH 7-46).</p></div>
+    <div class="card b"><h3 class="cy">Windshield</h3><p>Ice can severely restrict visibility. Without windshield protection, turn the defroster on high and leave it on (AC ¶5-5d).</p><p style="margin-top:12px;color:#9db8ff">P100i: defroster air from the exhaust heater muff (POH 7-42).</p></div>
+    <div class="card b"><h3 class="mg">Antennas</h3><p>Ice on antennas can vibrate them (a “howl”), distort radio signals, or break them off: a com or nav failure. Consider a backup transceiver (AC ¶5-4a(6)).</p></div>
+  </div>
+  <div class="call warn b" style="margin-top:26px"><span class="lbl">AC 91-74B ¶6-4</span>Monitor airspeed, pitch attitude, and do not rely on the airplane's autopilot or stall warning system in icing conditions.</div>
+  <div class="src"><b>SOURCE</b>AC 91-74B ¶3-9 p. 24, ¶3-11c–d pp. 25–26, ¶5-4a(6) p. 42, ¶5-5d p. 43, ¶6-4 p. 51 · IFH p. 4-17 · POH VB-2960 §7.27 p. 7-42, §7.31 p. 7-46</div>
+  <aside class="notes"><p>The P100i stall warning is a lift detector switch on the left wing leading edge with a Sonalert tone. The POH does not describe it as heated. AC 91-74B: aircraft that use a stall horn connected to a stall warning switch may not give any indication of stall if the opening or switch becomes frozen.</p><p>Also: the stall warning is inoperative if battery power is depleted (POH 3-22).</p></aside>
+</section>
+
+<!-- 15 CERTIFICATION -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">AC 91-74B ¶3-13 · 5-2</span>R1 · R2 · not certificated for icing</div>
+  <h2 class="b sm">Not certificated means not tested: avoid icing, and exit immediately if you find it</h2>
+  <div class="row">
+    <div class="col">
+      <ul class="b">
+        <li class="b">All aircraft must have ice protection for their <b>propulsion</b> systems for an inadvertent encounter; nearly all have <b>pitot heat and an alternate static source</b>.</li>
+        <li class="b">Airplanes not certificated for icing are <b>not tested for inadvertent encounters</b>: performance unknown, stall warning likely late or absent, controls may jam.</li>
+        <li class="b">Myth: thick GA airfoils tolerate ice. Small amounts raise the stall speed (late or no warning) or prevent climbing.</li>
+        <li class="b">Part 91 general aviation: no specific icing rule, but <b>§ 91.9</b> requires compliance with the POH limitations, and the P100i limitation is <b>Non Icing</b>.</li>
+      </ul>
+    </div>
+    <div class="col w40">
+      <div class="call faa b"><span class="lbl">AC 91-74B ¶5-2b · ATC</span>If an aircraft that is not certificated for flight in icing conditions inadvertently encounters ice, exit icing conditions as expeditiously as possible and declare an emergency to ATC.</div>
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="75">0</span>–80<small>KIAS</small></div><div class="k">1.5–1.6 × VS clean</div><div class="s2">Margin AC 91-74B recommends in icing (calculated)</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AC 91-74B ¶3-13 pp. 28–29, ¶5-2 pp. 39–40, ¶5-7a p. 44 · POH VB-2960 §2.21 p. 2-6, §2.5 p. 2-2 · PHAK p. 8-9 · margin calculated: green arc lower limit 50 KIAS (VS1) × 1.5–1.6</div>
+  <aside class="notes"><p>Math: the POH airspeed indicator green band starts at 50 KIAS; PHAK 8-9 defines the lower limit of the green arc as VS1. 50 × 1.5 = 75 KIAS; 50 × 1.6 = 80 KIAS. AC 91-74B ¶5-2b: do not accept an ATC airspeed inconsistent with the manufacturer's recommended speed or, if none is given for icing, with a 50–60% margin above VS. ¶5-7a says to add this margin in a clean configuration as a minimum.</p><p>AC 91-74B ¶3-12c tells how to know whether a small airplane is certificated for icing: the AFM references part 25 appendix C or § 23.1419 at Amendment 23-14 or later, or the TCDS certification basis does.</p></aside>
+</section>
+
+<!-- 16 EXIT STRATEGY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">IFH 11-2 · AC 91-74B ¶5-4</span>R1 · operations in icing conditions</div>
+  <h2 class="b sm">Build the exit before takeoff: warmer air, out of the precipitation, or land</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <path d="M60 160C140 100 260 120 330 90C430 50 560 90 650 70C760 50 860 110 880 160V380C780 410 640 380 540 400C420 425 300 390 200 410C120 425 60 400 60 380Z" fill="rgba(198,207,221,.10)" stroke="rgba(198,207,221,.25)" stroke-width="2"/>
+        <line x1="20" y1="300" x2="890" y2="300" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="14 10"/>
+        <text class="lbl" x="660" y="290" style="fill:#2ad8f0">0 °C · freezing level</text>
+        <text class="lbl" x="660" y="330" style="fill:#3fe08f">warmer below</text>
+        <path id="ex0" class="path draw" data-dur="1.4" d="M20 220H360"/>
+        <circle class="pt b" cx="360" cy="220" r="10" data-d="1.4"/><text class="lbl b" x="300" y="200" data-d="1.4" style="fill:#ffb21f">ice!</text>
+        <g class="step"><path id="ex1" class="path draw" d="M360 220C470 220 520 440 640 480H880" style="stroke:#3fe08f"/>
+          <text class="lbl" x="400" y="560" style="fill:#3fe08f">1 · descend to warmer air (check MEA)</text>
+          <use href="#ac-side" class="fly acft" data-path="#ex1" data-dur="4" data-scale="2" data-side/></g>
+        <g class="step"><path class="path draw" d="M360 220C440 220 480 40 560 30H880" style="stroke:#2ad8f0"/>
+          <text class="lbl" x="560" y="0" style="fill:#2ad8f0">2 · climb on top, if able</text></g>
+        <g class="step"><path class="path draw" d="M360 220C460 220 500 230 500 270S420 330 300 330H40" style="stroke:#ff4fd8"/>
+          <text class="lbl" x="40" y="370" style="fill:#ff4fd8">3 · 180° back to known clear air</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 11-2</span>Expect icing in visible precipitation (rain or cloud droplets) between +2 and −10 °C. Leave the precipitation or go to an altitude above freezing; the “warmer” altitude may not always be lower.</div>
+      <ul class="b">
+        <li class="b">If neither works: <b>immediate landing</b> at the nearest suitable airport.</li>
+        <li class="b">Report icing to ATC: your <b>aircraft type</b> and the <b>intensity term</b> (next slide); request new routing or altitude.</li>
+        <li class="b">Preflight: freezing levels, tops, PIREPs, airports along the route, <b>climb performance</b> and terrain (AC ¶5-4a).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 11-2 · AC 91-74B ¶5-4a pp. 41–42, App. 2 p. 1 · animated drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Press → three times to reveal each exit. Before each flight in cold weather, know the freezing level, the tops, the MEA, and the way out. AC 91-74B App. 2: always know how to escape icing conditions (climb or descend to warmer areas, make a 180-degree turn, etc.).</p><p>At night, use a flashlight to check for ice on the wings (IFH 11-2). In the P100i, any ice at all means exit now.</p></aside>
+</section>
+
+<!-- 17 INTENSITY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">IFH 11-2</span>R1 · R2 · icing intensity</div>
+  <h2 class="b sm">Report the intensity in ATC's words, and know which level outruns the equipment</h2>
+  <table class="t b">
+    <tr><th>Intensity</th><th>Definition (IFH)</th><th>Ice protection</th></tr>
+    <tr><td class="k gr">Trace</td><td>Ice becomes perceptible; accumulation slightly greater than sublimation</td><td>Not used unless encountered for an extended period (over 1 hour)</td></tr>
+    <tr><td class="k cy">Light</td><td>May create a problem if flight is prolonged (over 1 hour)</td><td>Occasional use removes or prevents accumulation</td></tr>
+    <tr><td class="k am">Moderate</td><td>Even short encounters become potentially hazardous</td><td>Equipment or flight diversion is necessary</td></tr>
+    <tr><td class="k rd">Severe</td><td>Equipment fails to reduce or control the hazard</td><td>Immediate flight diversion is necessary</td></tr>
+  </table>
+  <div class="row" style="margin-top:26px;flex:0 0 auto">
+    <div class="call warn b col"><span class="lbl">IFH 11-2 · R2</span>Even with anti-icing or deicing equipment, it is not designed to operate indefinitely in icing. It gives the pilot more time to get out.</div>
+    <div class="call poh b col"><span class="lbl">P100i</span>No ice protection equipment: every intensity, including trace, means exit (POH 2.21 Non Icing).</div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 11-2 · AC 91-74B ¶3-13 p. 28 · POH VB-2960 §2.21 p. 2-6</div>
+  <aside class="notes"><p>The table definitions are written for aircraft that have ice protection. The column on equipment is the R2 point: even certificated equipment has limits, and severe icing is outside every certification envelope (IFH 4-15; AC 91-74B ¶5-2 caution).</p><p>AC 91-74B ¶3-12: freezing drizzle and freezing rain are not part of known-icing certification either.</p></aside>
+</section>
+
+<!-- 18 SECTION CONTROLS -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Flight controls and automation</span>K2 · R3 · S2</div>
+  <h2 class="b" style="font-size:100px">Cables, a stabilator,<br>and a two-axis autopilot</h2>
+</section>
+
+<!-- 19 FLIGHT CONTROLS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">POH 7.11 · PHAK 6-2</span>K2 · flight control systems</div>
+  <h2 class="b sm">Primary controls move by cable; trim and flaps are the secondary system</h2>
+  <div class="row">
+    <div class="col w45">
+      <figure class="fig b l"><div class="im"><img src="img/phak-6-13.webp" alt="FAA illustration of a one-piece stabilator pivoting about a central hinge, with an antiservo tab across the trailing edge and a balance weight ahead of the pivot"></div>
+        <figcaption><b>Figure 6-13.</b> The stabilator is a one-piece horizontal tail surface that pivots about a central hinge point. PHAK p. 6-7</figcaption></figure>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>P100i</th><th>System</th></tr>
+        <tr><td class="k">Primary</td><td>Dual controls, <b>cable system</b> to ailerons, all-movable <b>stabilator</b>, rudder</td></tr>
+        <tr><td class="k">Pitch trim</td><td>Tab on the stabilator trailing edge: trim wheel between the seats, or electric trim switch on the yoke</td></tr>
+        <tr><td class="k">Rudder trim</td><td>Spring device in the rudder pedal torque tube, adjuster on the pedestal</td></tr>
+        <tr><td class="k">Flaps</td><td>Manual, spring-loaded up: 10°, 25°, 40°</td></tr>
+        <tr><td class="k">AFCS</td><td>GFC 500 pitch and roll servos (optional), pitch auto-trim</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">PHAK 6-2</span>Ailerons, elevator (or stabilator) and rudder are the primary system; flaps, leading edge devices, spoilers and trim are the secondary system.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §7.11 p. 7-5, §7.13 p. 7-6, p. 7-20 · Paragon P100i V1.6 p. 20 · PHAK FAA-H-8083-25C pp. 6-1, 6-2, 6-7</div>
+  <aside class="notes"><p>Paragon p. 20 calls the stabilator tab an anti-servo trim tab, actuated by the floor trim wheel or the electric trim switch on the yoke; the POH calls it a trim tab. The PHAK explains the anti-servo function on the next slide.</p><p>Mechanical flight control systems use rods, cables, pulleys and sometimes chains and are still used in small aircraft where aerodynamic forces are not excessive (PHAK 6-1). AC 91-74B ¶5-7e: with nonboosted controls, ice can build forces beyond the autopilot servo's power, and the autopilot disconnects abruptly.</p></aside>
+</section>
+
+<!-- 20 ANTISERVO -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">PHAK 6-7 · 6-11</span>K2 · stabilator and antiservo tab</div>
+  <h2 class="b sm">The tab follows the stabilator, adding feel so the pilot does not overcontrol</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="120 40 720 470">
+        <text class="lbl" x="140" y="80">airflow</text>
+        <path d="M140 110H300" stroke="#c6cfdd" stroke-width="3" marker-end="url(#arw-wh)"/>
+        <g transform="translate(450 260)">
+          <g><animateTransform attributeName="transform" type="rotate" values="0;-10;-10;0;8;8;0" keyTimes="0;.15;.4;.5;.65;.9;1" dur="7s" repeatCount="indefinite"/>
+            <path d="M-260 0C-260 -22 -200 -30 -100 -26L180 -6V6L-100 26C-200 30 -260 22 -260 0Z" fill="#46536e" stroke="#c6cfdd" stroke-width="2"/>
+            <circle cx="-120" r="10" fill="#ffb21f"/>
+            <g transform="translate(180 0)"><animateTransform attributeName="transform" type="rotate" values="0;-14;-14;0;12;12;0" keyTimes="0;.15;.4;.5;.65;.9;1" dur="7s" repeatCount="indefinite" additive="sum"/>
+              <path d="M0 -6L90 -2V2L0 6Z" fill="#ff4fd8" stroke="#ff4fd8" stroke-width="2"/></g>
+          </g>
+        </g>
+        <text class="lbl" x="300" y="330" style="fill:#ffb21f">pivot</text>
+        <text class="lbl" x="600" y="340" style="fill:#ff4fd8">antiservo tab</text>
+        <text class="lbl-lg" x="140" y="430">Trailing edge up → tab up</text>
+        <text class="lbl" x="140" y="472">tab moves the same way · opposes pilot force</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">A stabilator pivots as one piece, so it is <b>extremely sensitive</b> to control inputs and aerodynamic loads.</li>
+        <li class="b">The antiservo tab deflects in the <b>same direction</b> as the stabilator trailing edge, increasing the force required and reducing pilot-induced overcontrol.</li>
+        <li class="b">It is also the <b>trim device</b>: it relieves control pressure and holds the stabilator in place.</li>
+      </ul>
+      <div class="call tip b"><span class="lbl">Instrument flying</span>Set pitch and power first, then trim off the pressure. A trimmed airplane holds altitude while you copy a clearance or brief an approach.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 6-7, 6-10, 6-11 (Figures 6-13, 6-21) · animated drawing by Savary Lesson Plans (deflections exaggerated)</div>
+  <aside class="notes"><p>PHAK 6-10: pilots normally establish the desired power, pitch attitude and configuration first, then trim to relieve control pressures; as power, pitch or configuration changes, retrimming is necessary.</p><p>Icing tie-in (AC 91-74B ¶3-6, ¶3-7): ice ahead of a control surface changes the pressure over it and can affect the surface even before a stall. A heavy, unusual trim requirement in visible moisture is a clue.</p></aside>
+</section>
+
+<!-- 21 GFC 500 -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">POH 7-20 · Paragon pp. 79–81</span>K2 · S2 · GFC 500 AFCS</div>
+  <h2 class="b sm">A two-axis autopilot and flight director, driven by the G3X sensors</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <rect x="20" y="40" width="300" height="90" rx="12" fill="#11203a" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="38" y="80">G3X · ADAHRS</text><text class="lbl" x="38" y="108" style="fill:#8592a8">attitude, rates</text>
+        <rect x="20" y="200" width="300" height="90" rx="12" fill="#11203a" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="38" y="240">IAS · VS · ALT</text><text class="lbl" x="38" y="268" style="fill:#8592a8">GPS (GNX 375)</text>
+        <rect x="570" y="20" width="320" height="70" rx="12" fill="#11203a" stroke="#3fe08f" stroke-width="3"/><text class="lbl" x="586" y="64">PITCH SERVO + TRIM</text>
+        <rect x="570" y="120" width="320" height="70" rx="12" fill="#11203a" stroke="#3fe08f" stroke-width="3"/><text class="lbl" x="586" y="164">ROLL SERVO</text>
+        <rect x="370" y="220" width="200" height="70" rx="12" fill="#11203a" stroke="#ffb21f" stroke-width="3"/><text class="lbl" x="388" y="264">GMC 507</text>
+        <path class="draw" data-d=".4" d="M320 70H570M450 70V155H570" stroke="#2ad8f0" stroke-width="4" fill="none" marker-end="url(#arw-cy)"/>
+        <path class="draw" data-d=".8" d="M320 245H370" stroke="#2ad8f0" stroke-width="4" fill="none" marker-end="url(#arw-cy)"/>
+        <!-- mode controller drawing -->
+        <g transform="translate(60 340)">
+          <rect width="780" height="220" rx="16" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+          <g font-family="B612 Mono" font-size="20" fill="#c6cfdd" text-anchor="middle">
+            <circle cx="70" cy="70" r="34" fill="#1c2a44"/><text x="70" y="128" font-size="15">HDG/TRK</text>
+            <rect x="130" y="40" width="80" height="44" rx="6" fill="#1c2a44"/><text x="170" y="69">APR</text>
+            <rect x="130" y="100" width="80" height="44" rx="6" fill="#1c2a44"/><text x="170" y="129">NAV</text>
+            <rect x="30" y="155" width="80" height="44" rx="6" fill="#1c2a44"/><text x="70" y="184">HDG</text>
+            <rect x="130" y="155" width="80" height="44" rx="6" fill="#1c2a44"/><text x="170" y="184">TRK</text>
+            <rect x="260" y="60" width="80" height="44" rx="6" fill="#1c2a44"/><text x="300" y="89">AP</text>
+            <rect x="360" y="60" width="80" height="44" rx="6" fill="#1a3d66" stroke="#2ad8f0" stroke-width="2"/><text x="400" y="89" fill="#2ad8f0">LVL</text>
+            <rect x="260" y="140" width="80" height="44" rx="6" fill="#1c2a44"/><text x="300" y="169">FD</text>
+            <rect x="360" y="140" width="80" height="44" rx="6" fill="#1c2a44" opacity=".5"/><text x="400" y="169" opacity=".5">YD</text>
+            <rect x="470" y="40" width="34" height="150" rx="8" fill="#1c2a44"/><text x="487" y="210" font-size="14">UP/DN</text>
+            <rect x="530" y="40" width="80" height="44" rx="6" fill="#1c2a44"/><text x="570" y="69">IAS</text>
+            <rect x="530" y="100" width="80" height="44" rx="6" fill="#1c2a44"/><text x="570" y="129">VNAV</text>
+            <rect x="530" y="155" width="80" height="44" rx="6" fill="#1c2a44"/><text x="570" y="184">VS</text>
+            <circle cx="700" cy="70" r="34" fill="#1c2a44"/><text x="700" y="128" font-size="15">ALT SEL</text>
+            <rect x="660" y="155" width="80" height="44" rx="6" fill="#1c2a44"/><text x="700" y="184">ALT</text>
+          </g>
+          <g fill="#3fe08f"><path d="M163 34l7-8 7 8z"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.2;.25;.6;.65" dur="8s" repeatCount="indefinite"/></path>
+            <path d="M293 54l7-8 7 8z"><animate attributeName="opacity" values="0;1;1;1" keyTimes="0;.05;.9;1" dur="8s" repeatCount="indefinite"/></path>
+            <path d="M693 149l7-8 7 8z"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.1;.15;.6;.65" dur="8s" repeatCount="indefinite"/></path>
+            <path d="M163 94l7-8 7 8z"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.65;.7;1" dur="8s" repeatCount="indefinite"/></path>
+            <path d="M563 34l7-8 7 8z"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;.65;.7;1" dur="8s" repeatCount="indefinite"/></path></g>
+        </g>
+        <text class="lbl" x="60" y="595" style="fill:#8592a8">GMC 507 redrawn · green light = active key · YD button inoperative in the P100i</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">The G3X sends <b>attitude, rate and acceleration</b> straight to the pitch and roll servos; <b>IAS, VS, pressure altitude and GPS</b> go to the mode controller.</li>
+        <li class="b"><b>Flight director</b> computes the commands; the <b>autopilot</b> servos fly them; pitch <b>auto-trim</b> relieves the pitch servo.</li>
+        <li class="b">Active and armed modes show in the <b>status box</b> on the G3X and on the G5.</li>
+        <li class="b"><b>LVL</b> (blue key): wings level, zero vertical speed, autopilot on or off.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 pp. 7-20, 7-23 · Paragon P100i V1.6 pp. 79–81 (GMC 507 key functions) · drawing by Savary Lesson Plans (redrawn from the Paragon key layout)</div>
+  <aside class="notes"><p>The animation lights AP, then ALT and APR in turn, then NAV and IAS, to show that the lights tell you which modes are active. The status box on the PFD is the authority: always read the annunciation, not the button you pressed.</p><p>Paragon p. 81: NAV cancels GS mode if LOC is active or armed, and GP mode if GPS is active or armed. FD key: pressing once turns on the director in the default modes; pressing again removes the command bars; disabled while the autopilot is engaged.</p></aside>
+</section>
+
+<!-- 22 LIMITATIONS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag">POH 2.27</span>S2 · AFCS limitations</div>
+  <h2 class="b sm">The autopilot works inside a speed band, above a height, and only after its self-test</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v"><span class="count" data-to="65">0</span>–140<small>KIAS</small></div><div class="k">Engagement speeds</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="800">0</span><small>ft AGL</small></div><div class="k">Minimum engagement height</div><div class="s2">all operations except approach</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="200">0</span><small>ft AGL</small></div><div class="k">Approach operations</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="10">0</span><small>gal</small></div><div class="k">Max fuel imbalance</div></div>
+  </div>
+  <table class="t b" style="margin-top:26px">
+    <tr><th>Limitation</th><th>POH 2.27</th></tr>
+    <tr><td class="k">Takeoff and landing</td><td>Autopilot must be disengaged</td></tr>
+    <tr><td class="k">Preflight test</td><td>Must complete successfully before using the autopilot, flight director or manual electric trim</td></tr>
+    <tr><td class="k">Approaches</td><td>Approved for Category 1 precision and non-precision approaches only</td></tr>
+    <tr><td class="k">Engagement limits</td><td>Pitch up 50° · pitch down 50° · roll ±75°</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.27 GFC 500 Automatic Flight Control System limitations, p. 2-18</div>
+  <aside class="notes"><p>Tie the 200 ft AGL approach limit to the POH approach checklist: autopilot DISCONNECT (above 200 ft AGL) (POH 4-21).</p><p>The engagement limits apply to the optional expanded engagement envelope (POH 7-24): if engaged beyond the normal command limits, the autopilot pitches or rolls the airplane back to its maximum command limits.</p></aside>
+</section>
+
+<!-- 23 PROTECTIONS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">POH 7-22 – 7-24 · Paragon pp. 83–84</span>S2 · protections</div>
+  <h2 class="b sm">ESP nudges, LVL rescues, and the speed protections stop at 65 and 140 KIAS</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="0,0;4,-45;4,-48;0,0;0,0" data-caps="HAND FLYING · ESP ARMED|ROLL PAST 45° · ESP NUDGES|ESP > 10 s IN 20 s|LVL · WINGS LEVEL · 0 FPM|AUTOPILOT ENGAGED" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col">
+      <div class="card b"><h3 class="cy">ESP · autopilot off</h3><p>Servos push back beyond <b>pitch +20° / −15°</b>, <b>roll 45°</b>, above VNE, below about 55 kt. Arms above 500 ft AGL, disarms below 200 ft. Active more than 10 s in any 20 s: “Engaging Autopilot”, LVL mode.</p></div>
+      <div class="grid g2">
+        <div class="card b"><h3 class="am">Overspeed</h3><p>Pitch-up command to hold <b>140 KIAS</b>, amber MAX SPEED. Not active in ALT or GS.</p></div>
+        <div class="card b"><h3 class="am">Underspeed</h3><p>Nose lowers to hold <b>65 KIAS</b>, amber MIN SPEED, AIRSPEED..AIRSPEED.</p></div>
+      </div>
+      <div class="call warn b"><span class="lbl">POH 7-23 · warning</span>Do not press the LVL switch if an autopilot or pitch trim malfunction is suspected.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 pp. 3-38 – 3-40, 7-22 – 7-24 · Paragon P100i V1.6 pp. 83–84 · animated attitude indicator by Savary Lesson Plans (attitudes illustrative)</div>
+  <aside class="notes"><p>ESP can be overpowered and interrupted with the A/P DISC button; it can be disabled on the AFCS page (usually for training, e.g. steep turns or stalls). Its status after each power cycle is preset by maintenance. POH note: ESP resistive forces may be hard to detect when stall buffet or stall speed is close to 55 knots.</p><p>Overspeed and underspeed recovery checklists (POH 3-39, 3-40): reduce or increase power, monitor attitude and altitude, then reselect the vertical and lateral modes. The overspeed pitch-up command will not exceed that for level flight.</p></aside>
+</section>
+
+<!-- 24 PREFLIGHT AND DISCONNECT -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">POH 4-13 · 4-15 · 7-21 · Paragon p. 85</span>S2 · AFCS checks and disconnects</div>
+  <h2 class="b sm">Test it, overpower it on the ground, and know every way to turn it off</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>BATTERY MASTER ON:</b> white boxed <b>PFT</b> on the G3X and G5 until the self-test completes. Fail = yellow AP with a red X.<span class="co">POH 7-21</span></div>
+      <div class="step"><b>Before taxi:</b> verify the preflight self-test (PFT) completed.<span class="co">POH 4-13</span></div>
+      <div class="step"><b>Ground check:</b> engage; verify the autopilot <b>can be overpowered</b> in pitch and roll; note the force needed.<span class="co">POH 4-15 · PARAGON P. 85</span></div>
+      <div class="step"><b>A/P DISC:</b> press, verify the autopilot disengages and the <b>aural alert</b> is heard.<span class="co">POH 4-15</span></div>
+    </div>
+    <div class="col w45">
+      <div class="card b"><h3 class="gr">Normal disconnects</h3><p>A/P DISC / TRIM INTER button on the yoke · both halves of the manual electric trim switch · AP key on the GMC 507 or G3X. Tone stops by itself.</p></div>
+      <div class="card b"><h3 class="rd">Abnormal disconnect</h3><p>Pulling the AUTOPILOT circuit breaker. Tone continues until the red A/P annunciation is touched.</p></div>
+      <div class="call pf b"><span class="lbl">Paragon p. 85</span>In flight, even a small force on the pitch controls makes the auto-trim run out of trim: avoid any pressure on the controls with the autopilot engaged.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 pp. 4-13, 4-15, 7-21 · Paragon P100i V1.6 pp. 82, 85</div>
+  <aside class="notes"><p>Why overpower on the ground but never in flight: on the ground you confirm the servo clutches slip so you can always override a failure. In flight, overpowering in pitch makes the auto-trim run against you and can drive the trim to the stop, leaving large forces when the autopilot disconnects (Paragon p. 85; POH 3-34 warning).</p><p>Preflight test failure (POH 3-43): AUTOPILOT and PITCH TRIM breakers pull, then reset simultaneously; one attempt allowed. The autopilot, ESP and electric trim are inoperative until it passes.</p></aside>
+</section>
+
+<!-- 25 MALFUNCTIONS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">POH 3.5e</span>S2 · AFCS abnormal procedures</div>
+  <h2 class="b sm">Malfunction: grasp the yoke, hold A/P DISC, fly, then pull the breaker</h2>
+  <div class="row">
+    <div class="proc col" style="flex:0 0 44%">
+      <div class="step"><b>Control wheel</b> GRASP FIRMLY.</div>
+      <div class="step"><b>A/P DISC</b> DEPRESS and HOLD; be prepared for high control forces.</div>
+      <div class="step"><b>Attitude indicators</b> CROSSCHECK; maintain or regain control.</div>
+      <div class="step"><b>Pitch trim</b> RETRIM as necessary.</div>
+      <div class="step"><b>AUTOPILOT breaker</b> (Row 2, Col 1) PULL, then release A/P DISC. <b class="rd">Do not re-engage.</b></div>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Annunciation</th><th>What the AFCS does · action</th></tr>
+        <tr><td class="k">TRIM UP / TRIM DOWN</td><td>Autopilot holding a force. Grasp with both hands, expect force in the annunciated direction, disconnect, PITCH TRIM breaker</td></tr>
+        <tr><td class="k">Red PTRIM</td><td>Trim servo lost; AP stays on. Disconnect, trim with the wheel</td></tr>
+        <tr><td class="k">Nav flashes (GPS VOR LOC)</td><td>Wings level, ROL mode. HDG, valid source, NAV; on an approach consider the missed</td></tr>
+        <tr><td class="k">Red X airspeed</td><td>PIT mode, AP cannot re-engage, no IAS mode. Disconnect, fly manually</td></tr>
+        <tr><td class="k">GPS lost on a GPS approach</td><td>ROL mode. Disconnect and continue manually, or fly the missed</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.5e pp. 3-34 – 3-37, 3-41, 3-42, 3-44 – 3-46</div>
+  <aside class="notes"><p>Autopilot or ESP malfunction indication: an unexpected roll or pitch deviation while using autopilot or flight director commands. ESP is inoperative after an autopilot failure (POH 3-34).</p><p>Abnormal flight director mode transitions flash amber for 10 seconds and revert to ROL or PIT; on an approach, disconnect if coupled and continue manually or fly the missed (POH 3-42). Electric pitch trim runaway: same grasp and hold, PITCH TRIM breaker (Row 2, Col 2), retrim manually (POH 3-37).</p></aside>
+</section>
+
+<!-- 26 AUTOMATION IN IMC -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">PHAK 2-27 · 2-31 · Paragon pp. 244, 248</span>R3 · automation in instrument conditions</div>
+  <h2 class="b sm">Know what is active, what is armed, and catch the capture: call it out</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <line x1="20" y1="500" x2="880" y2="500" stroke="#2a4a33" stroke-width="3"/><rect x="780" y="494" width="100" height="12" fill="#4a5568"/>
+        <path id="apr" class="path draw" data-dur="2.4" d="M20 120H300L780 494"/>
+        <circle class="pt" cx="300" cy="120" r="9"/><text class="lbl" x="230" y="160" style="fill:#ffb21f">FAF</text>
+        <g class="b" data-d=".4"><rect x="30" y="30" width="230" height="40" rx="6" fill="#0b1424" stroke="#2a3a58"/><text class="lbl" x="44" y="58"><tspan fill="#3fe08f">GPS</tspan>  <tspan fill="#3fe08f">ALT</tspan>  <tspan fill="#c6cfdd">GP</tspan></text></g>
+        <text class="lbl b" x="30" y="100" data-d=".5" style="fill:#8592a8">green active · white armed</text>
+        <g class="b" data-d="1.2"><rect x="30" y="220" width="230" height="40" rx="6" fill="#0b1424" stroke="#2a3a58"/><text class="lbl" x="44" y="248"><tspan fill="#3fe08f">GPS</tspan>  <tspan fill="#3fe08f">GP</tspan></text>
+          <text class="lbl" x="30" y="295" style="fill:#2ad8f0">“Glidepath captured”</text><text class="lbl" x="30" y="323" style="fill:#2ad8f0">bug the missed approach altitude</text></g>
+        <g class="b" data-d="2.2"><text class="lbl" x="250" y="470" style="fill:#ffb21f">DA · AP off above 200 ft AGL</text></g>
+        <path class="draw" data-d="2.6" d="M690 425C720 330 760 260 860 210" stroke="#ff4fd8" stroke-width="4" fill="none" stroke-dasharray="12 8" data-keepdash marker-end="url(#arw-mg)"/>
+        <g class="b" data-d="3"><rect x="660" y="80" width="200" height="40" rx="6" fill="#0b1424" stroke="#2a3a58"/><text class="lbl" x="676" y="108"><tspan fill="#3fe08f">GA</tspan>  <tspan fill="#3fe08f">GA</tspan></text><text class="lbl" x="660" y="70" style="fill:#8592a8">TO/GA switch pressed</text></g>
+        <use href="#ac-side" class="fly acft" data-path="#apr" data-dur="5" data-d="1" data-scale="2" data-side data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Managing the autopilot means knowing <b>which modes are engaged and which are armed</b>, and verifying armed modes engage on time.</li>
+        <li class="b">With some autopilots, changing the nav source with NAV engaged drops it to <b>ROL</b>.</li>
+        <li class="b">Humans are poor monitors of automation; occasionally <b>hand fly</b> to keep the skill.</li>
+        <li class="b">Plan before departure how an <b>autopilot failure</b> will be handled.</li>
+      </ul>
+      <div class="call pf b"><span class="lbl">Paragon · non-precision</span>Level off at the MDA with <b>ALT (not LVL)</b> just before reaching it.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 2-26 – 2-31 · Paragon P100i V1.6 pp. 244, 248, 253 · POH VB-2960 pp. 2-18, 4-21, 7-22 · drawing by Savary Lesson Plans (annunciations simplified)</div>
+  <aside class="notes"><p>Paragon techniques: precision approach on the autopilot, set the missed approach altitude in the altitude bug once established on the glidepath (APR mode active); go-around or missed: TOGA on the throttle for an AFCS climb, then at a safe altitude and airspeed unsuspend the missed approach and resume modes (p. 244, p. 253). Non-precision: bug the missed approach altitude; level at MDA with ALT, not LVL (p. 248).</p><p>PHAK 2-27: an inoperative autopilot known before departure changes the risk of a night approach to minimums; a failure at a high-workload moment can turn into an emergency. PHAK 2-31: risk increases when the pilot believes the gadgets compensate for a lack of skill, and when the pilot fails to monitor the systems.</p><p>POH 4-22 caution: an autopilot coupled go-around may give less climb performance than the POH chart; large differences between airspeed and the IAS target can produce high pitch attitudes.</p></aside>
+</section>
+
+<!-- 27 AUTOPILOT IN ICING -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag wh">AC 91-74B ¶5-6 · 5-7</span>R1 · R3 · autopilot in icing</div>
+  <h2 class="b sm">In ice the autopilot hides the warning signs and holds the climb until the stall</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 560">
+        <path id="vsc" class="path draw" data-dur="3" d="M40 480C200 430 360 340 520 250C600 205 640 190 690 200C730 210 750 260 770 330"/>
+        <g class="b" data-d=".6"><text class="lbl" x="60" y="440" style="fill:#3fe08f">VS +500 · 85 KIAS</text></g>
+        <g class="b" data-d="1.4"><text class="lbl" x="330" y="410" style="fill:#ffb21f">VS +500 · 74 KIAS</text><text class="lbl" x="330" y="438" style="fill:#9fe6ff">ice building</text></g>
+        <g class="b" data-d="2.2"><text class="lbl" x="440" y="190" style="fill:#ff4d5e">VS +500 · stall</text></g>
+        <g class="b" data-d="2.8"><text class="lbl" x="560" y="490" style="fill:#ff4d5e">abrupt disconnect,</text><text class="lbl" x="560" y="518" style="fill:#ff4d5e">unexpected forces</text></g>
+        <text class="lbl" x="40" y="540" style="fill:#8592a8">illustrative numbers</text>
+        <use href="#ac-side" class="fly acft" data-path="#vsc" data-dur="5" data-scale="2" data-side data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">The autopilot can <b>mask</b> handling changes the pilot would feel hand flying.</li>
+        <li class="b">In <b>VS mode</b> it keeps the rate until stall; without autothrottle it holds altitude <b>without regard for airspeed</b>.</li>
+        <li class="b">Preferred vertical mode: <b>airspeed hold</b> (IAS); least desirable: VS.</li>
+        <li class="b">If workload permits, <b>periodically disengage and hand fly</b>; expect unusual forces at disconnect.</li>
+      </ul>
+      <div class="call poh b"><span class="lbl">P100i · reasoning from POH 7-23 + AC ¶3-2, ¶3-11c</span>Underspeed protection lowers the nose at 65 KIAS, but the iced wing may stall above that speed, before the stall warning.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AC 91-74B ¶5-6c–d p. 44, ¶5-7e–g p. 45, ¶5-8c p. 46, App. 2 p. 2 · POH VB-2960 p. 7-23 · animated drawing by Savary Lesson Plans (speeds illustrative)</div>
+  <aside class="notes"><p>AC 91-74B ¶5-6c: climbing in vertical speed mode in icing conditions is highly discouraged. ¶5-8c: when leveling off with the autopilot engaged, ensure enough power to keep the proper airspeed.</p><p>The P100i statement on the slide is reasoning from two sources, not a POH statement: underspeed protection acts at 65 KIAS (POH 7-23), and AC 91-74B ¶3-2 and ¶3-11c say ice raises the stall speed and can make stall warning ineffective. The P100i is not approved for icing in any case.</p></aside>
+</section>
+
+<!-- 28 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Risk · skills</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 29 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R3 · identify, assess, mitigate</div>
+  <h2 class="b sm">Three risks, and how to manage each one in the P100i</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Operations in icing conditions.</b><span class="why">Identify: visible moisture at +2 to −10 °C, freezing levels, PIREPs, AIRMETs for icing. Assess: P100i is non-icing, not tested for inadvertent encounters. Mitigate: route and altitude with a pre-planned exit, pitot heat on in visible moisture, exit at the first sign of ice and declare an emergency if needed.</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Limitations of anti-icing and deicing systems.</b><span class="why">Identify: P100i has only pitot heat and heated alternate air. Assess: protected airplanes still carry residual and runback ice, and no system sustains long-term icing. Mitigate: treat ice protection as time to exit; P HEAT FAIL in IMC = exit and avoid IFR conditions.</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Use of automated systems in instrument conditions.</b><span class="why">Identify: mode confusion, complacency, failure at high workload. Assess: humans monitor automation poorly. Mitigate: verbal callouts of active and armed modes, AFCS limits and self-test, hand-fly proficiency, autopilot-failure plan before departure, IAS not VS in any ice.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 6 (IR.II.A R1–R3) · IFH p. 11-2 · AC 91-74B ¶3-13, ¶5-2, ¶5-7 · PHAK pp. 2-27, 2-31, 7-41 · POH VB-2960 pp. 2-6, 3-47</div>
+  <aside class="notes"><p>Run each risk through identify, assess, mitigate using today's weather. If the forecast has icing anywhere along the route at the planned altitudes and there is no warm layer or VFR exit, the answer for the P100i is to not go or to change the plan.</p></aside>
+</section>
+
+<!-- 30 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1 · S2 · knowledge K1 · K2</div>
+  <h2 class="b sm">Show the examiner the P100i's own procedures, from the POH</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Demonstrate familiarity with anti- or de-icing procedures or information published by the manufacturer specific to the aircraft used on the practical test.</b><span class="why">POH 2.21 Non Icing · pitot heat preflight check and 3-minute ground limit · P HEAT FAIL checklist · ALT. AIR use and cautions · alternate static configuration · defroster.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Demonstrate familiarity with the automatic flight control system (AFCS) procedures or information published by the manufacturer specific to the aircraft used on the practical test, if applicable.</b><span class="why">POH 2.27 limits · PFT and ground check · disconnect methods · ESP, LVL, over- and underspeed · Section 3 AFCS abnormal checklists.</span></span></div>
+  <div class="el b"><span class="c ck">K1</span><span class="x"><b>The general operational characteristics and limitations of applicable anti-icing and deicing systems, including airframe, propeller, intake, fuel, and pitot-static systems.</b></span></div>
+  <div class="el b"><span class="c ck">K2</span><span class="x"><b>Flight control systems.</b></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C, Area of Operation II, Task A, p. 6 · POH VB-2960 Sections 2, 3, 4, 7</div>
+  <aside class="notes"><p>The ACS sets no numeric tolerances for this task. The standard is accurate knowledge and the ability to find and explain the manufacturer's information for this airplane. Practice finding, in the POH and without help, the pitot heat failure checklist and the autopilot limitations.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emergency Descent · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+<style>table.t.tc{font-size:23px}table.t.tc td{padding:10px 18px}table.t.tc td.n{font-size:26px}</style>
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Emergency Descent","codes":["PA.IX.A","CA.IX.A","AI.XII.A"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"PA.IX.A":["K1","K2","K3","K4","R1","R2","R3","R4","S1","S2","S3","S4","S5","S6","S7","S8"],
+"CA.IX.A":["K1","K2","K3","K4","R1","R2","R3","R4","S1","S2","S3","S4","S5","S6","S7"],
+"AI.XII.A":["K1","K2","K3","K4","K5","K6","R1","R2","R3","R4","S1","S2","S3","S4","S5","S6","S7"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag rd">Emergency operations</span>Private · Commercial · CFI</div>
+  <h1 class="b" style="margin-top:26px">Emergency<br>Descent</h1>
+  <div class="sub b">Idle · 30°–45° bank · 125 KIAS · level off ±100 ft</div>
+  <div class="codes b"><span><b>PA.IX.A</b> Private ACS-6C</span><span><b>CA.IX.A</b> Commercial ACS-7B</span><span><b>AI.XII.A</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:110px;top:120px;width:800px;height:660px">
+    <svg class="dw" viewBox="0 0 1000 820">
+      <path d="M380 720H1000" stroke="#2a4a33" stroke-width="3"/>
+      <path class="ghost" d="M40 150H250C320 150 330 175 360 215L640 575C670 612 690 620 740 620H980"/>
+      <path id="hero" class="path draw" data-dur="3" d="M40 150H250C320 150 330 175 360 215L640 575C670 612 690 620 740 620H980"/>
+      <circle class="pt b" cx="250" cy="150" r="9" data-d=".8"/>
+      <text class="lbl b" x="60" y="110" data-d=".9">CLEAR · IDLE · RICH</text>
+      <text class="lbl b" x="520" y="330" data-d="1.3" style="fill:#ff4fd8">BANK 30°–45° · 125 KIAS</text>
+      <circle class="pt b" cx="610" cy="536" r="9" data-d="1.7"/>
+      <text class="lbl b" x="300" y="560" data-d="1.8" style="fill:#ffb21f">LEAD LEVEL-OFF 200 FT</text>
+      <text class="lbl b" x="740" y="670" data-d="2.2" style="fill:#3fe08f">2,300 RPM · CRUISE</text>
+      <use href="#ac-side" class="fly acft" data-path="#hero" data-dur="7" data-scale="2" data-side data-loop/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers the emergency descent for three tests: Private (PA.IX.A), Commercial (CA.IX.A) and Flight Instructor (AI.XII.A). The maneuver and tolerances are the same; the CFI adds teaching and common-error analysis.</p><p>Procedure: Paragon Standards Manual P100i V1.6, Emergency Descent (pp. 141–142). Airplane numbers: PA-28-181 Pilot POH VB-2960. The Pilot 100i POH has no separate emergency-descent checklist; it calls for an emergency descent inside the Electrical Fire In Flight checklist, so the Paragon procedure is the standard we fly.</p></aside>
+</section>
+
+<!-- 2 ROUTE -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Four legs, from why we dive to what the examiner checks</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M80 120C320 120 380 460 600 460S860 140 1100 140 1340 460 1560 460"/>
+      <g class="b" data-d=".4"><circle cx="80" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="40" y="60">1 · Why</text><text class="lbl" x="40" y="30">fire · smoke · decompression</text></g>
+      <g class="b" data-d=".8"><circle cx="600" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="520" y="520">2 · Knowledge</text><text class="lbl" x="520" y="550">limits · load factor · glide</text></g>
+      <g class="b" data-d="1.2"><circle cx="1100" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1020" y="80">3 · P100i procedure</text><text class="lbl" x="1020" y="50">Paragon steps · sight picture</text></g>
+      <g class="b" data-d="1.6"><circle cx="1560" cy="460" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1330" y="520">4 · ACS standards</text><text class="lbl" x="1330" y="550">tolerances · risks · skills</text></g>
+            <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 18-8</span>Objective · AI.XII.A.K1</div>
+  <h2 class="b">Get down as soon and as fast as possible, without exceeding a structural limit</h2>
+  <div class="row">
+    <div class="col w40">
+      <p class="lead b">An emergency descent is a maneuver for descending as rapidly as possible to a lower altitude or to the ground for an emergency landing.</p>
+      <ul class="b">
+        <li class="b">Objective: descend <b>as soon and as rapidly as possible</b> while <b>not exceeding any structural limitations</b>.</li>
+        <li class="b">Simulated descents are flown <b>in a turn</b>: to check for traffic below and to look for an emergency landing area.</li>
+        <li class="b">The AFH describes it as a <b>high drag, high airspeed</b> procedure with a specific configuration and airspeed from the AFM/POH.</li>
+      </ul>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/afh-18-6.webp" alt="FAA illustration of a single-engine airplane in a steep descending turn, its orange flight path curving down toward farmland and a road"></div>
+      <figcaption><b>Figure 18-6.</b> Emergency descent. Airplane Flying Handbook, FAA-H-8083-3C, p. 18-9</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 18-8, 18-9 and p. 3-21 · CFI ACS-25 AI.XII.A.K1 (purpose of and procedures for emergency descent)</div>
+  <aside class="notes"><p>Read the definition aloud. Purpose (AI.XII.A.K1): when staying airborne at altitude is the danger (fire, smoke, loss of pressurization or oxygen), altitude becomes something to get rid of quickly but safely.</p><p>AFH p. 3-21 adds: emergency descent procedures are “high drag, high airspeed procedures” and “often include turns.”</p></aside>
+</section>
+
+<!-- 4 SITUATIONS -->
+<section data-part="why">
+  <div class="kick b"><span class="tag">PA/CA K1 · AI K2</span>Situations that require it</div>
+  <h2 class="b">Fire, smoke, or air you can no longer breathe: the reasons to dive</h2>
+  <div class="grid g3">
+    <div class="card b"><h3 class="rd">Fire</h3><p>AFH: the need may result from an <b>uncontrollable fire</b>. The P100i Electrical Fire In Flight checklist ends with <b>“Emergency Descent (if needed) … to a safe altitude consistent with terrain. Land as soon as possible.”</b></p></div>
+    <div class="card b"><h3 class="am">Smoke</h3><p>AFH: if cabin smoke is severe in an unpressurized airplane, occupants use oxygen masks if available and the pilot should <b>initiate an immediate descent</b>.</p></div>
+    <div class="card b"><h3 class="cy">Depressurization</h3><p>AFH: a <b>sudden loss of cabin pressurization</b>. PHAK: for altitude-induced decompression sickness, put on oxygen and <b>begin an emergency descent</b> and land as soon as possible.</p></div>
+  </div>
+  <div class="row" style="margin-top:26px;align-items:flex-start">
+    <div class="call faa b" style="flex:1"><span class="lbl">AFH 18-8</span>“…or any other situation demanding an immediate and rapid descent.”</div>
+    <div class="call tip b" style="flex:1"><span class="lbl">P100i context</span>The Pilot 100i is not pressurized, so in this airplane fire and smoke are the realistic triggers. Pressurization and oxygen scenarios still appear on the test as knowledge.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 18-8, 18-10 · POH VB-2960 §3.5a p. 3-13 (Electrical Fire In Flight) · PHAK FAA-H-8083-25C p. 17-18 · ACS PA.IX.A.K1, CA.IX.A.K1, AI.XII.A.K2</div>
+  <aside class="notes"><p>Reasons to be on the ground within two minutes include fire, smoke, an incapacitated passenger and hypoxia symptoms. The FAA examples in the ACS are depressurization, smoke and engine fire.</p></aside>
+</section>
+
+<!-- 5 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K1–K4 · AI K1–K6</div>
+  <h2 class="b" style="font-size:100px">What drives the descent:<br>emergencies and limits</h2>
+</section>
+
+<!-- 6 ENGINE FIRE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag rd">K1 · K2</span>Engine fire in flight</div>
+  <h2 class="b">Engine fire: shut off the fuel, then choose speed with the structure in mind</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="card b"><h3>P100i · Engine Fire in Flight</h3>
+        <table class="t">
+          <tr><td class="k">FUEL Selector</td><td class="n">OFF</td></tr>
+          <tr><td class="k">THROTTLE</td><td class="n">CLOSED</td></tr>
+          <tr><td class="k">MIXTURE</td><td class="n">IDLE CUT-OFF</td></tr>
+          <tr><td class="k">FUEL PUMP</td><td class="n">OFF</td></tr>
+          <tr><td class="k">HEAT/DEF (Defroster)</td><td class="n">OFF</td></tr>
+          <tr><td class="k">If fire persists: Airspeed</td><td class="n">INCREASE</td></tr>
+        </table>
+        <p style="margin-top:12px">…in attempt to blow out fire. Proceed with <b>POWER OFF LANDING</b> procedure.</p></div>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 18-8 · the trade-off</span>“In the case of an engine fire, a high airspeed descent could blow out the fire. However, the weakening of the airplane structure is a major concern and descent at low airspeed would place less stress on the airplane.”</div>
+      <div class="call faa b"><span class="lbl">AFH 18-10 · keep in mind</span>The airplane may be severely structurally damaged, may still be on fire, and <b>is expendable</b>: the only thing that matters is the safety of those on board.</div>
+      <div class="call tip b"><span class="lbl">Teaching point</span>Fuel-fed fires show bright orange flames; oil-fed fires show thick black smoke (AFH 18-9). Fires that seem out can rekindle with changes in airflow and airspeed.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.5a p. 3-12 · AFH FAA-H-8083-3C pp. 18-8, 18-9, 18-10</div>
+  <aside class="notes"><p>Point out the conflict on purpose: the POH says increase airspeed to blow out the fire; the AFH warns the structure may be weakened. Both are true. This is why ACS S2 says “appropriate to the scenario specified by the evaluator.” Whatever speed is chosen, it never exceeds a limit.</p><p>In the P100i the engine fire checklist leads to a power-off landing, so the descent becomes the first part of an emergency approach (PA.IX.B).</p></aside>
+</section>
+
+<!-- 7 ELECTRICAL FIRE / SMOKE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">K1 · K2</span>Electrical fire and cabin smoke</div>
+  <h2 class="b">Electrical fire: the P100i checklist itself calls for the emergency descent</h2>
+  <div class="row">
+    <div class="col w50">
+      <div class="card b"><h3>P100i · Electrical Fire In Flight</h3>
+        <table class="t" style="font-size:22px">
+          <tr><td class="k">BATTERY MASTER Switch</td><td class="n">OFF</td></tr>
+          <tr><td class="k">ALTR Switch</td><td class="n">OFF</td></tr>
+          <tr><td class="k">Vents</td><td class="n">OPEN</td></tr>
+          <tr><td class="k">HEAT/DEF (Defroster)</td><td class="n">OFF</td></tr>
+          <tr><td class="k">Fire</td><td class="n">EXTINGUISH</td></tr>
+          <tr><td class="k">Emergency Descent (If needed)</td><td class="n" style="white-space:normal;font-size:24px">TO A SAFE ALTITUDE CONSISTENT WITH TERRAIN</td></tr>
+        </table>
+        <p style="margin-top:8px"><b>Land as soon as possible.</b></p></div>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">First sign of an electrical fire: the <b>distinct odor of burning insulation</b> (AFH).</li>
+        <li class="b">Cabin smoke: open vents <b>after</b> the extinguisher is used; if smoke <b>increases</b>, close them immediately (AFH).</li>
+        <li class="b">Severe smoke: oxygen masks if available, and <b>initiate an immediate descent</b> (AFH).</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">Master switch OFF = quiet airplane</span>The AFH notes that turning off the electrical system prevents radio distress calls and makes ATC lose the transponder return. Make the call before the master goes off if you can.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.5a p. 3-13 · AFH pp. 18-9, 18-10</div>
+  <aside class="notes"><p>This is the one place in the P100i POH where the words “Emergency Descent” appear. Use it to connect the maneuver to a real checklist: the descent is a tool you pick up inside an emergency procedure.</p></aside>
+</section>
+
+<!-- 8 HYPOXIA / DECOMPRESSION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag cy">K1</span>Depressurization and hypoxia</div>
+  <h2 class="b">At altitude, the clock is the time of useful consciousness</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/phak-17-1.webp" alt="FAA table of time of useful consciousness: 45,000 ft 9 to 15 seconds down to 20,000 ft 30 minutes or more"></div>
+      <figcaption><b>Figure 17-1.</b> Time of useful consciousness. PHAK p. 17-4</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Time of useful consciousness:</b> the maximum time to make rational, life-saving decisions and carry them out without supplemental oxygen.</li>
+        <li class="b"><b>Rapid decompression</b> reduces the pilot's effective performance time to <b>one-third to one-fourth</b> of normal.</li>
+        <li class="b">Hypoxia treatment: <b>fly at lower altitudes</b> and/or use supplemental oxygen.</li>
+        <li class="b">Hypoxia gives a <b>false sense of security</b>. Act on the first symptom.</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">PHAK 17-18 · decompression sickness</span>Put on oxygen mask immediately… Begin an emergency descent and land as soon as possible.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C p. 7-36 (decompression), p. 17-4 (hypoxia, Figure 17-1), p. 17-18 (DCS)</div>
+  <aside class="notes"><p>Explosive decompression: faster than the lungs can decompress (PHAK says any decompression in less than 0.5 seconds is considered explosive). Rapid decompression: the lungs decompress faster than the cabin.</p><p>CO poisoning (PHAK 17-12) is another hypoxia source in piston singles: CO attaches to hemoglobin about 200 times more easily than oxygen. Descending and landing is part of the cure.</p></aside>
+</section>
+
+<!-- 9 IMMEDIATE ACTION / CHECKLIST -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · AI K3 · S6</span>Immediate action items</div>
+  <h2 class="b">Memory items first, airplane under control, then read the checklist</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 140 900 360">
+        <path id="flow" class="ghost" d="M70 400H830"/>
+        <g class="b" data-d=".2"><rect x="30" y="170" width="230" height="180" rx="16" fill="rgba(255,77,94,.12)" stroke="#ff4d5e" stroke-width="3"/><text class="lbl-lg" x="145" y="235" text-anchor="middle" style="fill:#ff4d5e">MEMORY</text><text class="lbl" x="145" y="275" text-anchor="middle">idle · fuel</text><text class="lbl" x="145" y="305" text-anchor="middle">rich · bank</text></g>
+        <path class="draw" data-d=".6" d="M265 260H330" stroke="#f7f4ec" stroke-width="4" marker-end="url(#arw-wh)" fill="none"/>
+        <g class="b" data-d=".9"><rect x="340" y="170" width="230" height="180" rx="16" fill="rgba(42,216,240,.10)" stroke="#2ad8f0" stroke-width="3"/><text class="lbl-lg" x="455" y="235" text-anchor="middle" style="fill:#2ad8f0">FLY</text><text class="lbl" x="455" y="275" text-anchor="middle">125 · scan</text><text class="lbl" x="455" y="305" text-anchor="middle">call · squawk</text></g>
+        <path class="draw" data-d="1.3" d="M575 260H640" stroke="#f7f4ec" stroke-width="4" marker-end="url(#arw-wh)" fill="none"/>
+        <g class="b" data-d="1.6"><rect x="650" y="170" width="230" height="180" rx="16" fill="rgba(63,224,143,.10)" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="765" y="235" text-anchor="middle" style="fill:#3fe08f">CHECKLIST</text><text class="lbl" x="765" y="275" text-anchor="middle">review once</text><text class="lbl" x="765" y="305" text-anchor="middle">able</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#flow" data-dur="4" data-d="2" data-scale="1.1" data-loop/>
+        <text class="lbl b" x="450" y="470" text-anchor="middle" data-d="2.2">fly first, then verify with the checklist</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">ACS Appendix 2 · Use of Checklists</span>“In some situations, reading the actual checklist may be impractical or unsafe. In such cases, the evaluator should assess the applicant's performance of published or recommended immediate action ‘memory’ items along with their review of the appropriate checklist once conditions permit.”</div>
+      <div class="call faa b"><span class="lbl">AFH 18-1</span>If any generic guidance conflicts with the manufacturer's procedures for a particular airplane, the <b>manufacturer's recommended procedures take precedence</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C Appendix 2 p. 75 (same text in ACS-7B, ACS-25) · AFH p. 18-1 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The immediate actions in the drawing follow Paragon steps 1–4 (next section); Paragon does not call them memory items, but they are flown before any checklist is read. The checklists to review afterwards are the POH emergency checklist that started the descent (fire, smoke) and, after level-off, the cruise checklist (Paragon step 8).</p></aside>
+</section>
+
+<!-- 10 AIRSPEED LIMITATIONS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · AI K5</span>Airspeed limitations</div>
+  <h2 class="b">Know every colored arc: the descent lives at the top of the green</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/phak-8-8.webp" alt="FAA airspeed indicator with labels for VNE red line, yellow arc, VNO, green arc, VS1, VS0, white arc and VFE"></div>
+      <figcaption><b>Figure 8-8.</b> Single engine airspeed indicator (ASI). PHAK p. 8-9</figcaption></figure>
+    <div class="col">
+      <table class="t b tc">
+        <tr><th>P100i limit</th><th>KIAS</th><th>Meaning</th></tr>
+        <tr><td class="k">VNE · red line</td><td class="n">154</td><td>Do not exceed in any operation</td></tr>
+        <tr><td class="k">VNO · top of green</td><td class="n">125</td><td>Do not exceed except in smooth air, and then only with caution</td></tr>
+        <tr><td class="k">Yellow arc</td><td class="n">125–154</td><td>Caution range, smooth air only</td></tr>
+        <tr><td class="k">VO 2,550 / 1,917 lb</td><td class="n">113 / 98</td><td>No full or abrupt control movements above</td></tr>
+        <tr><td class="k">VFE · top of white</td><td class="n">102</td><td>Do not exceed with flaps extended</td></tr>
+        <tr><td class="k">VS1 / VSO</td><td class="n">50 / 45</td><td>Bottom of green / bottom of white</td></tr>
+      </table>
+      <div class="call warn b"><span class="lbl">PHAK 8-9</span>If the needle is in the yellow arc and rapidly approaching the red line, the immediate reaction should be to reduce airspeed.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK pp. 8-9 · POH VB-2960 §2.3, §2.5 pp. 2-1, 2-2</div>
+  <aside class="notes"><p>The AFH says the descent should be made at the maximum allowable airspeed consistent with the procedure, never past VNE, VLE or VFE as applicable (the P100i has fixed gear, so VLE does not apply). Paragon picks VNO, 125 KIAS: the fastest speed that is not restricted to smooth air.</p></aside>
+</section>
+
+<!-- 11 AIRSPEED WINDOW -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag gr">S5 · K3</span>The +0/−10 window</div>
+  <h2 class="b">Target 125 KIAS: the tolerance only goes down, to 115</h2>
+  <div class="draw-box" style="flex:0 0 520px">
+    <svg class="dw" viewBox="0 0 1700 520">
+      <g class="lbl" text-anchor="middle"><text x="225" y="330">50</text><text x="475" y="330">70</text><text x="725" y="330">90</text><text x="975" y="330">110</text><text x="1225" y="330">130</text><text x="1475" y="330">150</text></g>
+      <rect class="b" x="162" y="250" width="712" height="18" fill="#f7f4ec" data-d=".2"/>
+      <rect class="b" x="225" y="220" width="937" height="26" fill="#3fe08f" data-d=".4"/>
+      <rect class="b" x="1162" y="220" width="363" height="26" fill="#ffb21f" data-d=".6"/>
+      <rect class="b" x="1520" y="190" width="10" height="90" fill="#ff4d5e" data-d=".8"/>
+      <text class="lbl b" x="1480" y="170" data-d=".8" style="fill:#ff4d5e">VNE 154</text>
+      <text class="lbl b" x="760" y="300" data-d=".3" style="fill:#f7f4ec">white 45–102 (VFE)</text>
+      <text class="lbl b" x="250" y="205" data-d=".4" style="fill:#3fe08f">green 50–125</text>
+      <text class="lbl b" x="1240" y="205" data-d=".6" style="fill:#ffb21f">yellow 125–154</text>
+      <g class="b" data-d="1"><line x1="825" y1="140" x2="825" y2="250" stroke="#ffb21f" stroke-width="3" stroke-dasharray="8 6"/><text class="lbl" x="700" y="128" style="fill:#ffb21f">VO 98 @ 1,917 lb</text>
+        <line x1="1012" y1="90" x2="1012" y2="250" stroke="#ffb21f" stroke-width="3" stroke-dasharray="8 6"/><text class="lbl" x="900" y="78" style="fill:#ffb21f">VO 113 @ 2,550 lb</text></g>
+      <rect class="b" x="1037" y="350" width="125" height="70" rx="8" fill="rgba(255,79,216,.18)" stroke="#ff4fd8" stroke-width="3" data-d="1.3"/>
+      <text class="lbl-lg b" x="1100" y="470" text-anchor="middle" data-d="1.4" style="fill:#ff4fd8">115–125</text>
+      <text class="lbl b" x="1100" y="505" text-anchor="middle" data-d="1.4" style="fill:#ff4fd8">ACS +0/−10 at Paragon 125</text>
+      <g class="b" data-d="1.6"><path d="M0 0l-16-34h32z" fill="#2ad8f0"><animateTransform attributeName="transform" type="translate" values="725 345;1150 345;1120 345;1150 345;1135 345;1150 345" keyTimes="0;.45;.6;.75;.88;1" dur="6s" repeatCount="indefinite"/></path></g>
+      <text class="lbl b" x="100" y="400" data-d="1.8">needle (illustrative)</text>
+    </svg>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <div class="call pf b" style="flex:1"><span class="lbl">Paragon step 5</span>Aim for an airspeed of 125 (VNO).</div>
+    <div class="call faa b" style="flex:1"><span class="lbl">AFH 18-8 · turbulence</span>If the descent is conducted in turbulent conditions, the pilot also needs to comply with the design maneuvering speed (VA) limitations.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>ACS PA.IX.A.S5 / CA.IX.A.S5 / AI.XII.A.S5 · Paragon P100i V1.6 Emergency Descent step 5 · POH VB-2960 §2.3, §2.5 · AFH p. 18-8 · drawing by Savary Lesson Plans (scale: 12.5 px per knot)</div>
+  <aside class="notes"><p>+0/−10 means any speed above the target is out of tolerance, and the target here is already the top of the green arc. Fly the needle just under 125 and trim if needed.</p><p>Turbulence: POH §4.9 recommends reducing to VO when turbulence is encountered or expected. At most training weights VO is between 98 and 113 KIAS, so in rough air the evaluator may specify a lower target.</p></aside>
+</section>
+
+<!-- 12 VG DIAGRAM -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PA/CA K4 · AI K4</span>Performance and limitations</div>
+  <h2 class="b">Stay inside the envelope: speed limit on one axis, G limit on the other</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/phak-5-55.webp" alt="FAA V-g diagram showing load factor versus indicated airspeed with normal operating range, caution range, accelerated stall line, maneuvering speed, structural damage and structural failure regions"></div>
+      <figcaption><b>Figure 5-55.</b> Typical Vg diagram. PHAK p. 5-38</figcaption></figure>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v">+<span class="count" data-to="3.8">0</span><small>G</small></div><div class="k">P100i positive limit</div></div>
+        <div class="stat b"><div class="v">−<span class="count" data-to="1.5">0</span><small>G</small></div><div class="k">P100i negative limit</div><div class="s2">No inverted maneuvers</div></div>
+      </div>
+      <ul class="b" style="margin-top:20px">
+        <li class="b">Any maneuver, gust, or gust plus maneuver outside the envelope can cause <b>structural damage</b> (PHAK).</li>
+        <li class="b">In the <b>caution range</b> (VNO–VNE) a gust or an abrupt pull is what breaks things.</li>
+        <li class="b">A fast dive followed by a hard pull-up stacks <b>speed and G together</b>: recover smoothly.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK p. 5-38 · POH VB-2960 §2.17, §2.19 p. 2-6</div>
+  <aside class="notes"><p>The PHAK figure is a typical airplane in mph, not the P100i. Map the P100i numbers onto it: green arc top 125 KIAS = maximum structural cruise line; red line 154 KIAS; limit load +3.8/−1.5 G; normal category, acrobatic maneuvers including spins prohibited.</p></aside>
+</section>
+
+<!-- 13 POSITIVE G -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">S4 · K4</span>Why bank 30°–45°</div>
+  <h2 class="b">Roll in first, then let the nose fall: the wing stays loaded</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <text class="lbl-lg" x="30" y="50" style="fill:#ff4d5e">A · straight push-over</text>
+        <path id="push" class="draw" d="M40 140H170C260 140 320 200 360 320L380 380" stroke="#ff4d5e" stroke-width="5" stroke-dasharray="14 10" fill="none" data-keepdash/>
+        <use href="#ac-side" class="fly acft" data-path="#push" data-dur="3.4" data-side data-scale="1.5" data-loop style="color:#ff4d5e"/>
+        <text class="lbl b" x="40" y="450" data-d=".8" style="fill:#ff4d5e">push-over unloads</text>
+        <text class="lbl b" x="40" y="480" data-d=".8" style="fill:#ff4d5e">the wing: below 1 G</text>
+        <line x1="450" y1="30" x2="450" y2="570" stroke="#1c2a44" stroke-width="2"/>
+        <text class="lbl-lg" x="480" y="50" style="fill:#3fe08f">B · bank, then descend</text>
+        <g transform="translate(680 230)">
+          <g><animateTransform attributeName="transform" type="rotate" values="0;-40;-40;0" keyTimes="0;.3;.8;1" dur="5s" repeatCount="indefinite"/>
+            <use href="#ac-front" class="acft" transform="scale(3)"/>
+            <path d="M0 0V-150" stroke="#3fe08f" stroke-width="7" marker-end="url(#arw-gr)"/>
+            <text class="lbl" x="14" y="-130" style="fill:#3fe08f">lift</text></g>
+          <path d="M0 0V150" stroke="#f7f4ec" stroke-width="5" marker-end="url(#arw-wh)"/>
+          <text class="lbl" x="14" y="150">weight</text>
+        </g>
+        <text class="lbl b" x="480" y="450" data-d="1" style="fill:#3fe08f">lift tilts: less vertical</text>
+        <text class="lbl b" x="480" y="480" data-d="1" style="fill:#3fe08f">lift, nose drops,</text>
+        <text class="lbl b" x="480" y="510" data-d="1" style="fill:#3fe08f">G stays positive</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 18-8</span>“When initiating the descent, a bank of approximately 30 to 45° should be established to maintain positive load factors (G forces) on the airplane.”</div>
+      <ul class="b">
+        <li class="b">Forward elevator <b>reduces the G-load</b> (“unload the wing”, AFH 5-26). A bare push-over trades altitude for less-than-1-G flight.</li>
+        <li class="b">Banking tilts the lift: with less <b>vertical component</b>, the airplane descends while the wing still carries a positive load.</li>
+        <li class="b">The turn also lets you <b>see below</b> for traffic and a landing area.</li>
+        <li class="b">Paragon step 4: <b>“Push down and bank (no more than 45°)”</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 18-8, 5-26 (unloading with forward elevator), 3-12 (vertical component of lift) · Paragon P100i V1.6 step 4 · ACS S4 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Demonstrate the difference on the ground with a model. In flight, the student should feel the seat stay firm as the nose comes down in the bank.</p><p>The 45° upper limit also protects against the overbanking tendency and the steep descending turn becoming a spiral dive (slide 16).</p></aside>
+</section>
+
+<!-- 14 GLIDE RANGE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K4 · R1</span>Gliding distance</div>
+  <h2 class="b">Altitude is glide distance: terrain elevation eats it first</h2>
+  <div class="draw-box" style="flex:0 0 560px">
+    <svg class="dw" viewBox="0 0 1500 560">
+      <line x1="100" y1="500" x2="1340" y2="500" stroke="#1c2a44" stroke-width="2"/>
+      <line x1="100" y1="80" x2="100" y2="500" stroke="#1c2a44" stroke-width="2"/>
+      <g class="lbl"><text x="20" y="92">6,000</text><text x="20" y="324">2,600</text><text x="60" y="510">0</text>
+        <text x="90" y="540">0</text><text x="590" y="540">5</text><text x="1090" y="540">10 NM</text><text x="1150" y="60">PRESSURE ALT (FT)</text></g>
+      <path d="M560 500V318H1340V500Z" class="ground" opacity=".9"/>
+      <text class="lbl" x="1000" y="420">terrain 2,600 ft above sea level</text>
+      <path class="ghost" d="M100 80L1220 500"/>
+      <path id="gl" class="path draw" data-dur="2.4" d="M100 80L740 320"/>
+      <use href="#ac-side" class="fly acft" data-path="#gl" data-dur="5" data-d="2.4" data-side data-scale="1.6" data-loop/>
+      <g class="b" data-d="2.6"><circle cx="740" cy="320" r="10" fill="#ffb21f"/><text class="lbl-lg" x="660" y="280" style="fill:#ffb21f">6.4 NM</text></g>
+      <g class="b" data-d="3"><circle cx="1220" cy="500" r="10" fill="#2ad8f0"/><text class="lbl" x="1100" y="470" style="fill:#2ad8f0">11.2 NM to sea level</text></g>
+    </svg>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <div class="call poh b" style="flex:1"><span class="lbl">POH Figure 5-39 example · power off, flaps up, 76 KIAS, 2,250 lb, no wind</span>From 6,000 ft: 11.2 NM. From 2,600 ft terrain: 4.8 NM. Glide over that terrain: 11.2 − 4.8 = <b>6.4 NM</b>.</div>
+    <div class="call warn b" style="flex:1"><span class="lbl">POH 2.25 (p) · G3X</span>The Glide Range Ring must not be used to determine gliding distance; use the POH Section 5 data.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 Figure 5-39 p. 5-31 (redrawn, example values) and §2.25(p) · ACS R1 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Why this matters for an emergency descent: the descent is fast at 125 KIAS, but the destination is usually a landing. Before you pull the power, know what you can still reach. The POH chart is for no wind; a headwind shortens the glide over the ground.</p><p>AFH 18-4: the choice of emergency landing sites is governed by the route selected during preflight planning, the height above the ground, and excess airspeed (which can be converted into distance and/or altitude).</p></aside>
+</section>
+
+<!-- 15 ENGINE CONSIDERATIONS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K4 · R3</span>Engine at idle</div>
+  <h2 class="b">Idle at high speed cools the cylinders: stop the practice once stabilized</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 18-9</span>“When the descent is established and stabilized during training and practice, the descent should be terminated. In airplanes with piston engines, prolonged practice of emergency descents should be avoided to prevent excessive cooling of the engine cylinders.”</div>
+      <div class="call poh b"><span class="lbl">POH 4.5l · Power Off Descent</span>THROTTLE … CLOSED · Airspeed … AS REQUIRED · MIXTURE … AS REQUIRED · Power … VERIFY WITH THROTTLE EVERY 30 SECONDS</div>
+      <div class="call faa b"><span class="lbl">AFH 18-8 · configuration</span>Except when prohibited by the manufacturer, power is reduced to idle. Gear and flaps are extended <b>as recommended by the manufacturer</b> for maximum drag without excessive airspeed.</div>
+    </div>
+    <div class="col w40">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="2700">0</span><small>RPM</small></div><div class="k">Tachometer red line</div><div class="s2">POH §2.9</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="2300">0</span><small>RPM</small></div><div class="k">Paragon recovery power</div><div class="s2">step 7, cruise setting</div></div>
+      </div>
+      <div class="call tip b" style="margin-top:20px"><span class="lbl">P100i configuration</span>Fixed gear, fixed-pitch propeller. The POH has no flap recommendation for an emergency descent and VFE is 102 KIAS, so the Paragon descent at 125 KIAS is flown <b>flaps up</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 18-8, 18-9 · POH VB-2960 §2.9 p. 2-4, §4.5l p. 4-19, §2.3 · Paragon P100i V1.6 steps 1, 7</div>
+  <aside class="notes"><p>The AFH paragraph on propeller control (low pitch / high RPM as an aerodynamic brake) applies to constant-speed propellers; the P100i's propeller is fixed pitch, so there is no propeller control to move.</p><p>Keep the tachometer below its red line, 2,700 RPM (POH §2.9), in the descent and when power comes back in at the level-off.</p></aside>
+</section>
+
+<!-- 16 SPIRAL DIVE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag rd">R4 · S3</span>When the bank gets away</div>
+  <h2 class="b">A steep, fast, descending turn can become a spiral dive</h2>
+  <div class="row">
+    <div class="col w45">
+      <figure class="fig b l"><div class="im"><img src="img/afh-5-18.webp" alt="FAA spiral dive recovery template: 1 reduce power to idle, 2 apply some forward elevator, 3 roll wings level, 4 gently raise the nose to level flight, 5 increase power to climb power"></div>
+        <figcaption><b>Figure 5-18.</b> Spiral dive recovery template. AFH p. 5-27</figcaption></figure>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 5-26</span>A spiral dive is a descending turn during which <b>airspeed and G-load can increase rapidly</b>. The startled pilot may pull back rapidly while rolling wings level, creating loads capable of structural damage or failure.</div>
+      <ul class="b">
+        <li class="b">The emergency descent <b>starts</b> where a spiral dive lives: idle, nose low, banked, fast.</li>
+        <li class="b">Hold the bank at <b>30°–45°</b>, crosscheck the airspeed against <b>125</b>, keep the ball centered.</li>
+        <li class="b">If the speed runs away: <b>unload, roll level, then raise the nose gently</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 5-26, 5-27, Figure 5-18 · ACS S3, S4, R4</div>
+  <aside class="notes"><p>The AFH common errors in spiral dive recovery: failure to reduce power first, mistakenly adding power, pulling out without rolling wings level, pulling while rolling, not unloading the Gs before rolling level, not adding power once climb is established. In the emergency descent the power is already at idle, so the key is the order: unload, roll, then pull gently.</p></aside>
+</section>
+
+<!-- 17 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Standard procedure</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 18 SET UP -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S1 · R2</span>Before the descent</div>
+  <h2 class="b">Pre-maneuver checklist and clearing turns come first</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="card b"><h3 class="mg">CHEAPS · Paragon pre-maneuver</h3>
+        <p><b>C</b> Clearing turns · <b>H</b> Heading bug · <b>E</b> ESP (in)active · <b>A</b> Altitude bug · <b>P</b> Power setting(s) · <b>S</b> Systems / Switches</p>
+        <ul class="b" style="margin-top:10px">
+          <li>Fuel pump ON for full power and low-altitude (&lt;1,500 ft AGL) maneuvers</li>
+          <li>Mixture <b>RICH</b></li>
+          <li>Landing light <b>ON</b>; beacon/strobe verified <b>ON</b></li>
+        </ul></div>
+      <div class="call tip b"><span class="lbl">Altitude bug</span>Set the bug to the level-off altitude the evaluator gives you. It becomes the ±100 ft target.</div>
+    </div>
+    <div class="draw-box col">
+      <svg class="dw" viewBox="0 0 800 560">
+        <path class="ghost" d="M110 500H360A180 180 0 0 0 540 320V300A180 180 0 0 0 360 120H200"/>
+        <path id="clr" class="path draw" data-dur="2.4" d="M110 500H360A180 180 0 0 0 540 320V300A180 180 0 0 0 360 120H200"/>
+        <use href="#ac-top" class="fly acft" data-path="#clr" data-dur="6" data-scale="1.3" data-loop/>
+        <path class="b" data-d="1" d="M540 310m-120 0a120 120 0 0 1 240 0" fill="none" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="6 8"/>
+        <text class="lbl b" x="200" y="290" data-d="1" style="fill:#2ad8f0">scan above,</text>
+        <text class="lbl b" x="200" y="320" data-d="1" style="fill:#2ad8f0">below, ahead</text>
+        <text class="lbl b" x="120" y="540" data-d=".6">90° medium-bank turn</text>
+        <text class="lbl b" x="120" y="60" data-d="1.6">second 90° · then begin immediately</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Pre-Maneuver Checklist p. 137, Clearing Turns p. 138 · AFH p. 1-12 · ACS S1, R2 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon clearing turns: visually scan left and right, enter a medium-banked turn, continuously scan above, below and ahead, roll level after 90°, repeat, then immediately begin the maneuver. Turning maneuvers should be made in the direction of the last area cleared.</p><p>AFH 1-12: proper clearing procedures combined with proper visual scanning are the most effective strategy for collision avoidance.</p></aside>
+</section>
+
+<!-- 19 STEPS 1-3 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–3</span>Engine controls · S2</div>
+  <h2 class="b">Idle, fuel selector as appropriate, mixture full rich</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Power to idle</b> if it isn't already.<span class="co">PARAGON STEP 1 · AFH: IDLE UNLESS PROHIBITED</span></div>
+      <div class="step"><b>Fuel selector</b> as appropriate.<span class="co">PARAGON STEP 2 · ENGINE FIRE: OFF (POH 3.5a)</span></div>
+      <div class="step"><b>Mixture full rich.</b><span class="co">PARAGON STEP 3 · READY FOR RECOVERY POWER</span></div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 700 560">
+        <rect x="120" y="60" width="300" height="420" rx="18" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <rect x="190" y="90" width="20" height="360" rx="10" fill="#03060c"/><rect x="330" y="90" width="20" height="360" rx="10" fill="#03060c"/>
+        <g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 300;0 300" keyTimes="0;.15;.4;1" dur="6s" repeatCount="indefinite"/>
+          <rect x="165" y="86" width="70" height="44" rx="10" fill="#f7f4ec"/></g>
+        <g><rect x="305" y="86" width="70" height="44" rx="22" fill="#ff4d5e"/></g>
+        <text class="lbl" x="150" y="520" text-anchor="middle">THROTTLE</text><text class="lbl" x="340" y="520" text-anchor="middle" style="fill:#ff4d5e">MIXTURE</text>
+        <text class="lbl" x="440" y="110" style="fill:#3fe08f">FULL / RICH</text><text class="lbl" x="440" y="440" style="fill:#ffb21f">IDLE / CUT-OFF</text>
+        <circle cx="580" cy="250" r="80" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <path d="M580 250V180" stroke="#2ad8f0" stroke-width="12" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 580 250;0 580 250;-60 580 250;-60 580 250;0 580 250" keyTimes="0;.45;.6;.85;1" dur="6s" repeatCount="indefinite"/></path>
+        <text class="lbl" x="580" y="365" text-anchor="middle">FUEL SELECTOR</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Emergency Descent steps 1–3 p. 141 · AFH p. 18-8 · POH VB-2960 §3.5a · generic drawing by Savary Lesson Plans, not the P100i quadrant layout</div>
+  <aside class="notes"><p>“As appropriate” depends on the scenario: the POH Engine Fire in Flight checklist puts the fuel selector OFF and mixture to idle cut-off; the POH Electrical Fire In Flight checklist does not touch the fuel selector, so the engine keeps running on the selected tank. In a training descent, leave the selector on a tank containing fuel.</p><p>Mixture rich prepares the engine for the 2,300 RPM recovery (Paragon step 7) and matches the POH descent checklist (Normal Descent: mixture RICH).</p></aside>
+</section>
+
+<!-- 20 STEPS 4-5 SIGHT PICTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 4–5</span>Bank and speed · S2 · S4</div>
+  <h2 class="b">Push down and bank, no more than 45°, and aim for 125</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="0,0;-2,-35;-10,-40;-10,-40;-4,-10;0,0" data-caps="CLEARED · IDLE · RICH|ROLL IN|NOSE DOWN · 30°–45°|HOLD 125 KIAS|LEAD 200 FT · ROLL OUT|LEVEL · 2,300 RPM" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col"><div class="proc" style="counter-reset:p 3">
+      <div class="step"><b>Push down and bank</b> (no more than 45°).<span class="co">PARAGON STEP 4 · ACS S4 BANK 30°–45°</span></div>
+      <div class="step"><b>Aim for an airspeed of 125 (VNO).</b><span class="co">PARAGON STEP 5 · ACS S5 +0/−10 KT</span></div>
+    </div>
+      <div class="call tip b" style="margin-top:14px"><span class="lbl">While descending · ACS S3</span>Hold the bank with <b>coordinated</b> aileron and rudder; crosscheck <b>airspeed, altimeter, bank</b>; keep scanning <b>outside and below</b>.</div></div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 steps 4–5 · ACS S3–S5 · AFH p. 18-8 · animated attitude indicator by Savary Lesson Plans (pitch shown is illustrative; learn the real picture in the airplane)</div>
+  <aside class="notes"><p>The nose-down pitch needed for 125 KIAS at idle depends on weight and bank; don't memorize a number from this drawing. Set the attitude, let the speed settle, adjust pitch a little at a time, trim.</p><p>In a turn, pick a landing area and an outside reference so you know which way the airplane is pointing at all times (orientation, S3).</p></aside>
+</section>
+
+<!-- 21 PROFILE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon Figure 3-21</span>Profile view</div>
+  <h2 class="b">The whole maneuver in one picture</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 600">
+      <path d="M0 560H1700" stroke="#2a4a33" stroke-width="3"/>
+      <path class="ghost" d="M80 130H380C450 130 470 150 500 190L900 440C940 470 970 470 1020 470H1640"/>
+      <path id="prof" class="path draw" data-dur="3" d="M80 130H380C450 130 470 150 500 190L900 440C940 470 970 470 1020 470H1640"/>
+      <use href="#ac-side" class="fly acft" data-path="#prof" data-dur="8" data-d="3" data-side data-scale="2" data-loop/>
+      <g class="b" data-d=".5"><circle class="pt" cx="160" cy="130" r="10"/><text class="lbl" x="90" y="60">PRE-MANEUVER CHECKLIST</text><text class="lbl" x="90" y="90">&amp; CLEARING TURNS COMPLETE</text></g>
+      <g class="b" data-d="1"><circle class="pt" cx="380" cy="130" r="10"/><text class="lbl" x="240" y="230" style="fill:#ff4fd8">REDUCE POWER TO IDLE</text><text class="lbl" x="240" y="260" style="fill:#ff4fd8">PITCH DOWN FOR 125 KIAS</text></g>
+      <g class="b" data-d="1.5"><circle class="pt" cx="660" cy="290" r="10"/><text class="lbl" x="700" y="270">ESTABLISH 125 KIAS · BANK 30°–45°</text></g>
+      <g class="b" data-d="2"><line x1="860" y1="415" x2="1100" y2="415" stroke="#ffb21f" stroke-width="3" stroke-dasharray="8 6"/><text class="lbl" x="1110" y="422" style="fill:#ffb21f">200 FT ABOVE TARGET: START LEVEL-OFF</text></g>
+      <g class="b" data-d="2.5"><circle class="pt" cx="960" cy="466" r="10"/><text class="lbl" x="560" y="520">SMOOTHLY INCREASE PITCH · 2,300 RPM</text></g>
+      <g class="b" data-d="3"><circle class="pt" cx="1400" cy="470" r="10"/><text class="lbl" x="1280" y="520" style="fill:#3fe08f">RESUME CRUISE · CHECKLIST</text></g>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Emergency Descent, Figure 3-21 p. 142 (redrawn, not to scale) and steps 1–8 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Walk the profile left to right with the student before every flight that includes this maneuver: checklist and clearing, idle and pitch down, establish 125, lead the level-off, power, cruise checklist.</p><p>The profile is a side view; the real descent is also a turn (next slide).</p></aside>
+</section>
+
+<!-- 22 TOP VIEW -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">R1 · R2 · S3</span>Top view</div>
+  <h2 class="b">Turn over the area you are going to land in, and look below</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 620">
+        <rect x="330" y="250" width="240" height="110" rx="6" fill="rgba(63,224,143,.14)" stroke="#3fe08f" stroke-width="3"/>
+        <text class="lbl" x="450" y="312" text-anchor="middle" style="fill:#3fe08f">LANDING AREA</text>
+        <path d="M80 560L820 520" class="road" stroke="#55627a" stroke-width="14"/>
+        <path class="ghost" d="M60 80H450A220 220 0 1 1 230 300A220 220 0 0 1 450 80"/>
+        <path id="tv" class="path draw" data-dur="2.6" d="M60 80H450A220 220 0 1 1 230 300A220 220 0 0 1 450 80"/>
+        <use href="#ac-top" class="fly acft" data-path="#tv" data-dur="9" data-d="2.6" data-scale="1.4" data-loop/>
+        <g class="b" data-d="1.4"><use href="#ac-top" transform="translate(760 250) rotate(200) scale(1)" style="color:#ffb21f"/><text class="lbl" x="700" y="310" style="fill:#ffb21f">traffic below?</text></g>
+        <text class="lbl b" x="110" y="140" data-d=".6">entry · idle · roll in</text>
+        <text class="lbl b" x="640" y="470" data-d="1">descending turn 30°–45°</text>
+        <g class="b" data-d="1.8"><path d="M860 40v60M845 85l15 20 15-20" stroke="#2ad8f0" stroke-width="4" fill="none"/><text class="lbl" x="770" y="130" style="fill:#2ad8f0">wind</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Collision:</b> simulated descents are made in a turn to check for traffic below (AFH 18-8).</li>
+        <li class="b"><b>Landing area:</b> look around for a possible emergency landing area during the turn (AFH 18-8).</li>
+        <li class="b"><b>Approach planning:</b> wind direction and velocity, dimensions and slope of the field, obstacles in the final approach path (AFH 18-4).</li>
+        <li class="b"><b>From altitude:</b> select the general area first, then the specific spot; terrain appearances from altitude can mislead (AFH 18-4).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 18-4, 18-8 · ACS R1, R2, S3 · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>Turning over the chosen area keeps the field in sight and the descent close to where you will land. Wind direction can be read from smoke, water or the G3X wind vector during the turn.</p></aside>
+</section>
+
+<!-- 23 LEVEL OFF -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 6–8</span>Recovery · S3 · S5 · S6</div>
+  <h2 class="b">Lead the level-off by 200 ft, set 2,300 RPM, run the cruise checklist</h2>
+  <div class="row">
+    <div class="col"><div class="proc" style="counter-reset:p 5">
+      <div class="step"><b>Anticipate level off 200 ft</b> above level-off altitude. Smoothly increase the pitch attitude.<span class="co">PARAGON STEP 6 · ACS S5 ±100 FT</span></div>
+      <div class="step"><b>Add cruise power setting of 2,300 RPM.</b><span class="co">PARAGON STEP 7</span></div>
+      <div class="step"><b>Execute cruise checklist.</b> POH: power set per power table, mixture adjust.<span class="co">PARAGON STEP 8 · ACS S6</span></div>
+    </div>
+      <div class="call faa b" style="margin-top:10px"><span class="lbl">AFH 3-21 · technique</span>Use about 10% of the descent rate as the lead: at 1,000 fpm, begin 100 ft above. At 2,000 fpm the same rule gives 200 ft (calculated).</div></div>
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 560 620">
+        <rect x="200" y="30" width="160" height="560" rx="10" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <g class="lbl" text-anchor="end"><text x="190" y="92">4,100</text><text x="190" y="212">3,900</text><text x="190" y="332">3,700</text><text x="190" y="452">3,500</text><text x="190" y="572">3,300</text></g>
+        <rect x="200" y="384" width="160" height="120" fill="rgba(63,224,143,.16)"/>
+        <text class="lbl" x="372" y="400" style="fill:#3fe08f">+100</text><text class="lbl" x="372" y="508" style="fill:#3fe08f">−100</text>
+        <line x1="200" y1="324" x2="360" y2="324" stroke="#ffb21f" stroke-width="4" stroke-dasharray="10 6"/>
+        <text class="lbl" x="372" y="320" style="fill:#ffb21f">LEAD</text><text class="lbl" x="372" y="348" style="fill:#ffb21f">200 FT</text>
+        <line x1="200" y1="444" x2="360" y2="444" stroke="#ff4fd8" stroke-width="4"/><text class="lbl" x="372" y="452" style="fill:#ff4fd8">TARGET</text>
+        <g><animateTransform attributeName="transform" type="translate" values="0 -360;0 0;0 0;0 -360" keyTimes="0;.55;.9;1" calcMode="spline" keySplines=".2 0 .4 1;0 0 1 1;0 0 1 1" dur="6s" repeatCount="indefinite"/>
+          <path d="M205 444l-30-18v36z" fill="#2ad8f0"/><line x1="205" y1="444" x2="355" y2="444" stroke="#2ad8f0" stroke-width="2"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 steps 6–8 and Figure 3-21 · POH VB-2960 §4.5k p. 4-18 · AFH p. 3-21 · altitudes in the drawing are an example (target 3,500 ft)</div>
+  <aside class="notes"><p>The pointer in the drawing slows as it nears the target: that is the smooth recovery the ACS asks for (S3). A late, abrupt pull at 125 KIAS adds G at the top of the green arc.</p><p>After level-off: fuel selector and pump as the scenario requires, mixture per POH cruise checklist, landing light per Paragon “re-adjust aircraft configuration” at the end of the maneuver.</p></aside>
+</section>
+
+<!-- 24 RADIO + SRM -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">PA S7 · S8 · CA S7</span>Radio calls and SRM</div>
+  <h2 class="b">Tell someone, use every resource, and keep flying the airplane</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3 class="am">Training descent</h3><p>“A radio call announcing descent intentions may be appropriate to alert other aircraft in the area” (AFH 18-8): position, altitude, descending turn, on the practice-area or CTAF frequency.</p></div>
+      <div class="card b" style="margin-top:18px"><h3 class="rd">Real distress · AIM 6-3</h3><p><b>MAYDAY ×3</b>, station, aircraft ID and type, nature of distress, weather, intentions, position and heading, altitude, fuel in minutes, people on board. Frequency in use, or <b>121.5 MHz</b>. If no contact, squawk <b>7700</b>.</p></div>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 2-13 · SRM</span>SRM is about how to gather information, analyze it, and make decisions.</div>
+      <div class="call faa b"><span class="lbl">ACS Appendix 2</span>SRM specifically refers to the management of all resources onboard the aircraft, as well as outside resources available to the single pilot.</div>
+      <div class="call tip b"><span class="lbl">Resources in a P100i descent</span>ATC and flight following, the passenger as a lookout, the G3X traffic display (an aid to visual acquisition only) and terrain display (never the sole basis for maneuvering), the POH checklist.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 18-8 · AIM 6-3-1, 6-3-2 · PHAK p. 2-13 · FAA-S-ACS-6C Appendix 2 p. 76 · POH VB-2960 §2.25(k), (m) pp. 2-14, 2-15</div>
+  <aside class="notes"><p>The radio-call skill element is in the Private ACS only (PA.IX.A.S7). SRM is PA.IX.A.S8 and CA.IX.A.S7. The CFI ACS has no radio or SRM skill element for this task, but the CFI teaches both.</p><p>AIM 6-3-1: distress communications have absolute priority; MAYDAY commands radio silence on the frequency. AIM 6-3-2: continue squawking the assigned code when in contact with ATC unless told otherwise.</p></aside>
+</section>
+
+<!-- 25 SCENARIOS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S2 · R3</span>Configuring the airplane</div>
+  <h2 class="b sm">The evaluator's scenario sets the airspeed and configuration</h2>
+  <table class="t b">
+    <tr><th>Scenario</th><th>Airspeed</th><th>Configuration / actions</th><th>Source</th></tr>
+    <tr><td class="k">Standard maneuver</td><td class="n">125 KIAS (VNO)</td><td>Idle, mixture rich, flaps up, bank 30°–45°</td><td class="dim">Paragon 1–5</td></tr>
+    <tr><td class="k">Turbulence</td><td class="n">≤ VO (98–113)</td><td>Comply with maneuvering speed; no abrupt control movements</td><td class="dim">AFH 18-8 · POH 2.3, 4.9</td></tr>
+    <tr><td class="k">Engine fire</td><td class="n">Increase if fire persists</td><td>Fuel OFF, throttle closed, mixture ICO, pump OFF, heat/def OFF; weigh structural damage</td><td class="dim">POH 3.5a · AFH 18-8</td></tr>
+    <tr><td class="k">Electrical fire / smoke</td><td class="n">Within limits</td><td>Master and ALTR OFF, vents open, heat/def OFF, descend to a safe altitude, land ASAP</td><td class="dim">POH 3.5a · AFH 18-10</td></tr>
+    <tr><td class="k">Flaps specified</td><td class="n">≤ VFE 102</td><td>Never exceed VFE with flaps extended</td><td class="dim">AFH 18-8 · POH 2.3</td></tr>
+  </table>
+  <div class="call warn b" style="margin-top:22px"><span class="lbl">R3 · configuring the airplane</span>Extending flaps above VFE, or adding speed into the yellow arc in rough air, trades one emergency for another. Configure first, then accelerate to the limit for that configuration.</div>
+  <div class="src"><b>SOURCE</b>ACS S2, R3 · Paragon P100i V1.6 · POH VB-2960 §2.3, §3.5a, §4.9 · AFH pp. 18-8, 18-10</div>
+  <aside class="notes"><p>ACS S2 says “appropriate to the scenario specified by the evaluator and as covered in POH/AFM.” The P100i POH has no flap setting for an emergency descent; if an evaluator specifies flaps, the only POH number that applies is VFE 102 KIAS.</p></aside>
+</section>
+
+<!-- 26 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Tolerances · risks · skills</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 27 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S4 · S5</span>Completion standards</div>
+  <h2 class="b">Three numbers: 30°–45° of bank, +0/−10 kt, ±100 ft</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v"><span class="count" data-to="30">0</span>–<span class="count" data-to="45">0</span><small>°</small></div><div class="k">Bank during the descent</div><div class="s2">positive load factors</div></div>
+    <div class="stat b"><div class="v">+0/−<span class="count" data-to="10">0</span><small>kt</small></div><div class="k">Airspeed</div><div class="s2">P100i: 115–125 KIAS</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="100">0</span><small>ft</small></div><div class="k">Level-off altitude</div><div class="s2">specified altitude</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px">
+    <tr><th>Test</th><th>Task</th><th>Skills</th><th>Differs by</th></tr>
+    <tr><td class="k">Private Pilot · ACS-6C</td><td class="mono">PA.IX.A</td><td class="n">S1–S8</td><td>S7 radio calls · S8 SRM/CRM</td></tr>
+    <tr><td class="k">Commercial Pilot · ACS-7B</td><td class="mono">CA.IX.A</td><td class="n">S1–S7</td><td>S7 SRM/CRM (no radio element)</td></tr>
+    <tr><td class="k">Flight Instructor · ACS-25</td><td class="mono">AI.XII.A</td><td class="n">S1–S7</td><td>Demonstrate and simultaneously explain · S7 analyze and correct common errors</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 51 · FAA-S-ACS-7B p. 52 · FAA-S-ACS-25 p. 80 · Paragon P100i V1.6 completion standards p. 141</div>
+</section>
+
+<!-- 29 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R4 · identify, assess, mitigate</div>
+  <h2 class="b sm">Four risks, and how to manage each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Altitude, wind, terrain, obstructions, gliding distance, and available landing distance considerations.</b><span class="why">Assess: terrain elevation shortens the glide (POH Fig. 5-39). Mitigate: turn over a landing area, plan for wind, field size and obstacles (AFH 18-4), start recovery high enough (AFH 18-8).</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Collision hazards.</b><span class="why">Identify: a fast descent into airspace below you cannot see. Mitigate: clearing turns, descend in a turn to look below, landing light and strobes, radio call (Paragon, AFH 18-8).</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Configuring the airplane.</b><span class="why">Assess: flaps above VFE, yellow arc in turbulence. Mitigate: configuration per POH and scenario, 125 KIAS clean, ≤ VO in rough air.</span></span></div>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Identify: fire, smoke and checklists pull eyes inside. Mitigate: memory items, fly first, checklist when conditions permit (ACS App. 2); bank ≤ 45° to avoid a spiral dive (AFH 5-26).</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS PA.IX.A / CA.IX.A / AI.XII.A R1–R4 · AFH pp. 5-26, 18-4, 18-8 · POH VB-2960 · Paragon P100i V1.6</div>
+  <aside class="notes"><p>The CFI ACS words this as “explains and teaches how to identify and manage risk.” Have the CFI applicant give one real example for each risk, then the mitigation.</p><p>PHAK 2-24: a contributing factor in many accidents is a distraction that diverts the pilot's attention from monitoring the instruments or scanning outside the aircraft.</p></aside>
+</section>
+
+<!-- 30 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S6 · all three tests</div>
+  <h2 class="b sm">Skills the examiner will watch</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Clear the area.</b><span class="why">Paragon clearing turns + pre-maneuver checklist.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Establish and maintain the appropriate airspeed and configuration appropriate to the scenario specified by the evaluator and as covered in POH/AFM for the emergency descent.</b><span class="why">P100i standard: idle, rich, flaps up, 125 KIAS.</span></span></div>
+  <div class="el b"><span class="c cs">S3</span><span class="x"><b>Maintain orientation, divide attention appropriately, and plan and execute a smooth recovery.</b></span></div>
+  <div class="el b"><span class="c cs">S4</span><span class="x"><b>Use bank angle between 30° and 45° to maintain positive load factors during the descent.</b></span></div>
+  <div class="el b"><span class="c cs">S5</span><span class="x"><b>Maintain appropriate airspeed +0/-10 knots, and level off at a specified altitude ±100 feet.</b></span></div>
+  <div class="el b"><span class="c cs">S6</span><span class="x"><b>Complete the appropriate checklist(s).</b><span class="why">POH emergency checklist for the scenario, then the cruise checklist (Paragon step 8).</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 51 · FAA-S-ACS-7B p. 52 · FAA-S-ACS-25 p. 80 (S1–S6 identical text)</div>
+</section>
+
+<!-- 31 SKILLS 2 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>The last elements differ by certificate</div>
+  <h2 class="b sm">Private adds the radio, Commercial adds SRM, the CFI teaches it</h2>
+  <div class="el b"><span class="c cs">PA S7</span><span class="x"><b>Make radio calls as appropriate.</b><span class="why">AFH 18-8 descent announcement in training; AIM 6-3 MAYDAY, 121.5, 7700 for a real emergency.</span></span></div>
+  <div class="el b"><span class="c cs">PA S8 · CA S7</span><span class="x"><b>Use single-pilot resource management (SRM) or crew resource management (CRM), as appropriate.</b><span class="why">ATC, passengers as lookouts, checklists, G3X traffic and terrain as supplements.</span></span></div>
+  <div class="el b"><span class="c ck">AI K6</span><span class="x"><b>Common errors related to this Task.</b><span class="why">CFI knowledge element: covered verbally by the instructor.</span></span></div>
+  <div class="el b"><span class="c cs">AI S7</span><span class="x"><b>Analyze and correct common errors related to this Task.</b><span class="why">CFI skill element: covered verbally by the instructor.</span></span></div>
+  <div class="call b" style="margin-top:20px"><span class="lbl">CFI · AI.XII.A</span>The CFI applicant “demonstrates and simultaneously explains how to” do each skill, and the objective adds “provide effective instruction.”</div>
+  <div class="call warn b"><span class="lbl">ACS Appendix 2 · safety of flight</span>If performing aspects of a maneuver such as emergency procedures would jeopardize safety, the evaluator will ask the applicant to simulate that portion.</div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C pp. 51, 75 · FAA-S-ACS-7B p. 52 · FAA-S-ACS-25 p. 80 · AFH p. 18-8 · AIM 6-3-1, 6-3-2</div>
+  <aside class="notes"><p>Simulated items in the P100i: the fire checklist actions (fuel selector OFF, mixture idle cut-off, master OFF) are touched and called out, not performed. The descent itself is flown for real and terminated once stabilized (AFH 18-9).</p><p>AI K6 / AI S7: the FAA handbooks (AFH Chapter 18) give no common-errors list for the emergency descent, so this deck has no errors slide. The CFI covers common errors verbally.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

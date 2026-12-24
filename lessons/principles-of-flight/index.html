@@ -1,0 +1,1060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Principles of Flight · Knowledge Lesson</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<link rel="stylesheet" href="../../maneuvers/_deck/deck.css">
+<style>
+.t.ss{font-size:50px;margin:14px 0 16px;max-width:1700px}
+.why{font-size:21px;line-height:1.35;color:#ffd790;margin:0;display:flex;gap:12px;align-items:baseline}
+.why b{flex:none;font:700 14px "B612 Mono",monospace;letter-spacing:.14em;color:#1a1000;background:var(--am);padding:4px 8px;border-radius:4px}
+ol.ws{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;counter-reset:w}
+ol.ws li{counter-increment:w;font:400 20px/1.35 "B612 Mono",monospace;color:#dfe6ee;padding-left:44px;position:relative}
+ol.ws li::before{content:counter(w);position:absolute;left:0;top:-1px;width:30px;height:30px;border-radius:50%;background:#062a31;border:1px solid #26dcf266;color:var(--cy);font-size:16px;text-align:center;line-height:29px}
+ol.ws li b{color:#fff}
+.eqn{font:700 38px "B612 Mono",monospace;color:#fff;letter-spacing:.01em}
+.lnk{display:inline-flex;align-items:center;gap:10px;font-size:19px;color:var(--cy);border:1.5px solid #26dcf288;border-radius:10px;padding:8px 14px;text-decoration:none;background:#000;align-self:flex-start}
+.lnk:hover{background:#062a31}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font:700 17px "B612 Mono",monospace}
+.legend span::before{content:"";display:inline-block;width:26px;height:6px;border-radius:3px;margin-right:8px;vertical-align:middle;background:currentColor}
+.fig.dgw{min-height:0}
+svg.dg text{font-family:B612,system-ui,sans-serif;font-size:21px;fill:#cfd8e2}
+svg.dg .sm{font-size:17px}svg.dg .lg{font-size:27px;font-weight:700}svg.dg .mo{font-family:"B612 Mono",monospace}
+svg.dg .tc{fill:#26dcf2}svg.dg .tm{fill:#ff4fd8}svg.dg .ta{fill:#ffb21e}svg.dg .tg{fill:#3dff8f}svg.dg .ts{fill:#8fb7ff}svg.dg .tr{fill:#ff5a5a}svg.dg .td{fill:#8d9aab}svg.dg .tw{fill:#fff}
+svg.dg .v{fill:none;stroke-width:8;stroke-linecap:round}
+svg.dg .vc{stroke:#26dcf2;marker-end:url(#pm-cy)}svg.dg .vm{stroke:#ff4fd8;marker-end:url(#pm-mg)}svg.dg .va{stroke:#ffb21e;marker-end:url(#pm-am)}
+svg.dg .vg{stroke:#3dff8f;marker-end:url(#pm-gn)}svg.dg .vs{stroke:#8fb7ff;marker-end:url(#pm-sk)}svg.dg .vw{stroke:#fff;marker-end:url(#pm-wh)}svg.dg .vr{stroke:#ff5a5a;marker-end:url(#pm-rd)}
+svg.dg .th{stroke-width:4}svg.dg .dsh{stroke-dasharray:12 10}
+svg.dg .gl{fill:none;stroke:#5b6878;stroke-width:2;stroke-dasharray:8 8}
+svg.dg .ax{fill:none;stroke:#5b6878;stroke-width:2}
+svg.dg .af{fill:#16222f;stroke:#cfd8e2;stroke-width:3}
+svg.dg .bx{fill:#0b1017;stroke:#2a3646;stroke-width:2}
+.myth{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+.myth .card{padding:16px 20px}.myth .card h3{font-size:24px;color:#ff9a9a;margin-bottom:8px}.myth .card p{font-size:21px}
+.myth .card p b{color:var(--gn)}
+.lx{display:grid;grid-template-columns:44% 1fr;gap:34px;flex:1;min-height:0}
+.lx .ro{display:flex;gap:16px}.lx .ro .card{flex:1;text-align:center;padding:12px}
+.lx .ro small{display:block;font-size:15px;color:var(--dim);letter-spacing:.1em}
+.lx .ro b{font:700 46px "B612 Mono",monospace;color:#fff}
+.lx .math{font:400 19px/1.55 "B612 Mono",monospace;color:#dfe6ee}
+.lx .msg{font-size:21px;color:#ffd790;min-height:58px;margin:0}
+.lx .gauge{height:26px;border-radius:13px;background:#1b2633;position:relative;overflow:hidden}
+.lx .gauge i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3dff8f,#ffb21e,#ff4545)}
+.lx .gauge s{position:absolute;top:0;bottom:0;width:3px;background:#fff}
+.lx .svgw{position:relative;min-height:0}.lx .svgw svg{position:absolute;inset:0;width:100%;height:100%}
+.route-l{list-style:none;margin:0;padding:0;counter-reset:r;display:flex;flex-direction:column;gap:10px}
+.route-l li{counter-increment:r;display:flex;align-items:center;gap:16px;background:#0b1017e8;border:1px solid var(--ln);border-radius:12px;padding:12px 18px;font-size:23px}
+.route-l li::before{content:counter(r,decimal-leading-zero);font:700 20px "B612 Mono",monospace;color:var(--cy);min-width:34px}
+.route-l li b{flex:1;color:#fff;font-weight:600}.route-l li span{font:700 17px "B612 Mono",monospace;color:var(--gn);border:1.5px solid #3dff8f88;border-radius:5px;padding:3px 8px}
+.tb td.grp{font:600 17px "Chakra Petch",sans-serif;color:var(--cy);letter-spacing:.03em;background:#26dcf20d;padding:7px 12px}
+.pf{margin:0;display:flex;flex-direction:column;min-height:0}
+.pf .im{background:#fff;border-radius:12px;padding:8px;display:flex;justify-content:center;min-height:0}
+.pf img{display:block;max-width:100%;max-height:100%;object-fit:contain}
+.pf figcaption{font-size:17px;color:var(--dim);margin-top:8px}.pf figcaption b{color:#cfd8e2}
+.dq{font-size:20px;line-height:1.4;color:#dfe6ee;margin:0}.dq2{font-size:19px;line-height:1.4;color:#dfe6ee;margin:0}
+.card p.dsrc,.dsrc{font:400 14px "B612 Mono",monospace;color:var(--dim);margin:10px 0 0;letter-spacing:.04em}
+.wk>div{background:#0b1017e8;border:1px solid var(--ln);border-left:3px solid var(--gn);border-radius:10px;padding:10px 14px;font-size:17px;line-height:1.35;color:#dfe6ee}
+.wk>div b{display:block;color:#fff;font-size:18px;margin-bottom:3px}
+</style>
+</head>
+<body>
+<a href='/#cfi' id='lib-back' style='position:fixed;left:10px;top:10px;z-index:2147483647;font:600 14px/1 system-ui,sans-serif;color:#fff;background:rgba(10,14,22,.72);padding:10px 14px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.25)'>&larr; All lessons</a>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+<defs>
+<marker id="pm-cy" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#26dcf2"/></marker>
+<marker id="pm-mg" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff4fd8"/></marker>
+<marker id="pm-am" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffb21e"/></marker>
+<marker id="pm-gn" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#3dff8f"/></marker>
+<marker id="pm-sk" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8fb7ff"/></marker>
+<marker id="pm-wh" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
+<marker id="pm-rd" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="3.2" markerHeight="3.2" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff5a5a"/></marker>
+<g id="pSide"><path d="M30 0 C30-4 24-7 14-7 L4-8 L-2-15 L-8-15 L-6-7 L-26-6 L-34-18 L-40-18 L-37-3 C-37 2 -30 3 -20 3 L16 4 C25 4 30 3 30 0Z" fill="currentColor" stroke="#000" stroke-width="1.2"/><path d="M8-6 L-8-5" stroke="#26dcf2" stroke-width="2.5"/><rect x="28" y="-9" width="3" height="18" fill="#8d9aab"/></g>
+<g id="pRear"><path d="M-112 -4 L-14 6 L14 6 L112 -4 L112 2 L14 13 L-14 13 L-112 2Z" fill="currentColor" stroke="#000" stroke-width="1.2"/><path d="M-38 -14 L38 -14 L38 -9 L-38 -9Z" fill="currentColor" stroke="#000" stroke-width="1"/><path d="M-3 -16 L-2 -50 L3 -50 L3 -16Z" fill="currentColor" stroke="#000" stroke-width="1"/><circle r="17" fill="currentColor" stroke="#000" stroke-width="1.2"/></g>
+<g id="pTop"><path d="M0-26 C3-26 4-20 4-12 L4-4 L30 4 L30 10 L4 7 L3 20 L11 25 L11 29 L0 27 L-11 29 L-11 25 L-3 20 L-4 7 L-30 10 L-30 4 L-4 -4 L-4-12 C-4-20 -3-26 0-26Z" fill="currentColor" stroke="#000" stroke-width="1.2"/></g>
+<path id="pAF" d="M0 0 C-6 -24 -60 -44 -150 -44 C-250 -42 -350 -20 -420 0 C-340 4 -220 12 -120 13 C-50 13 -8 9 0 0Z"/>
+</defs>
+</svg>
+<div id="vp"><div id="stage">
+<canvas id="sky"></canvas><div id="veil"></div>
+<div id="hud"><i></i><i></i><i></i><i></i><b>PRINCIPLES OF FLIGHT · PA-28-181 PILOT 100i</b></div>
+
+<section class="s" data-title="Principles of Flight" data-tr="zoom">
+  <div class="row" style="height:100%;align-items:center;gap:60px">
+    <div class="col w50">
+      <div class="kick in"><span class="el gn">CFI AI.II.D</span><span class="el pt">TECHNICAL SUBJECT AREAS</span></div>
+      <h1 class="t xl in d1">Principles<br>of Flight</h1>
+      <p class="lead in d2">Why the Pilot 100i flies, stalls, turns and yaws the way it does, and how to teach it so it sticks.</p>
+      <div class="certs in d3">
+        <div class="cert"><small>Stall, flaps up, 2,550 lb</small><b>50</b><span class="dim"> KIAS</span></div>
+        <div class="cert"><small>Load factor limits</small><b>+3.8 / −1.5</b><span class="dim"> G</span></div>
+        <div class="cert"><small>VO 2,550 / 1,917 lb</small><b>113 / 98</b><span class="dim"> KIAS</span></div>
+      </div>
+      <p class="src in d4">FAA-S-ACS-25 AI.II.D K1 to K6, R1, S1 · POH VB-2960 §2.3, §2.19, §3.3</p>
+    </div>
+    <div class="col w45 hero inZ d2" style="right:40px">
+      <div class="fig fp" data-dur="14" data-glyph="side" data-scale="2.2">
+        <svg viewBox="0 0 800 800" class="dg" role="img" aria-label="Airplane climbing, cruising and descending, with the force that changes in each phase">
+          <path d="M40 700 L760 700" class="ax"/>
+          <path class="route" d="M60 650 L300 430 L520 430 L760 600"/>
+          <g class="cue" data-at=".05"><text x="70" y="560" class="lg tg">CLIMB</text><text x="70" y="592" class="sm">thrust exceeds drag</text></g>
+          <g class="cue" data-at=".45"><text x="330" y="380" class="lg tc">CRUISE</text><text x="330" y="412" class="sm">all four forces balance</text></g>
+          <g class="cue" data-at=".8"><text x="560" y="470" class="lg ta">DESCENT</text><text x="560" y="502" class="sm">weight pulls you along the path</text></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <aside class="notes"><p>Attention getter: what makes a wing stall is always the angle of attack, at any airspeed (AFH p. 5-9); the critical AOA slide makes the point.</p><p>Every number in this lesson comes from the Pilot 100i POH (VB-2960), PHAK FAA-H-8083-25C, AFH FAA-H-8083-3C, the AIM, or the ACS, and each slide names its source.</p></aside>
+</section>
+
+<section class="s" data-title="Objective and lesson route">
+  <div class="kick in"><span class="el gn">AI.II.D</span><span class="el pt">OBJECTIVE</span></div>
+  <h2 class="t ss in d1">Explain the aerodynamics, manage its risks, and teach it well</h2>
+  <div class="row" style="gap:44px;flex:none">
+    <div class="col w50">
+      <div class="quote inL d2" style="font-size:25px">To determine the applicant understands aerodynamics appropriate to the desired instructor certificate, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.<cite>FAA-S-ACS-25, Area II, Task D, Objective (exact)</cite></div>
+      <p class="figcap in d3" style="font-size:19px">ACS references for the task: FAA-H-8083-2, FAA-H-8083-3, FAA-H-8083-9, FAA-H-8083-23, FAA-H-8083-25; POH/AFM.</p>
+      <p class="figcap in d3" style="font-size:19px;margin-top:4px">Colour code on every diagram:</p>
+      <div class="legend in d4"><span class="c">LIFT</span><span class="a">WEIGHT</span><span class="g">THRUST</span><span class="m">DRAG</span><span style="color:#8fb7ff">RELATIVE WIND</span></div>
+    </div>
+    <div class="col w50 in d3">
+      <ol class="route-l">
+        <li><b>The four forces</b><span>K4</span></li>
+        <li><b>Airfoils, lift and the stall</b><span>K1</span></li>
+        <li><b>Drag, wingtip vortices, wake precautions</b><span>K4 · K6</span></li>
+        <li><b>Stability, maneuverability, controllability</b><span>K2</span></li>
+        <li><b>Turns, load factors in airplane design</b><span>K5</span></li>
+        <li><b>Turning tendency</b><span>K3</span></li>
+        <li><b>Risk management and instruction</b><span>R1 · S1</span></li>
+      </ol>
+    </div>
+  </div>
+  <p class="src">FAA-S-ACS-25 Flight Instructor Airplane ACS, Area II Task D, p. 11</p>
+  <aside class="notes"><p>The order follows the building-block idea from the Aviation Instructor's Handbook (FAA-H-8083-9B p. 3-40): forces first, then lift, then drag, then stability, then turns and load factor, then the propeller's turning tendency. Each later section reuses the earlier diagrams.</p><p>Airplane numbers come from the Piper PA-28-181 Pilot POH (VB-2960). Any number marked "calculated" is worked from a POH or FAA value; the arithmetic is in the notes of that slide.</p></aside>
+</section>
+
+<section class="s" data-title="ACS elements">
+  <div class="kick in"><span class="el gn">STANDARDS</span><span class="el pt">AI.II.D</span></div>
+  <h2 class="t ss in d1">Every element of the task, in the ACS words, and where it is taught</h2>
+  <table class="tb sm in d2" style="font-size:20px">
+    <tr><th style="width:9%">Code</th><th>Element (FAA-S-ACS-25, exact text)</th><th style="width:30%">Where in this lesson</th></tr>
+    <tr><td colspan="3" class="grp">Knowledge: the applicant demonstrates instructional knowledge by describing and explaining:</td></tr>
+    <tr><td>K1</td><td>Airfoil design characteristics.</td><td>Airfoils and lift · wing design</td></tr>
+    <tr><td>K2</td><td>Airplane stability, maneuverability and controllability.</td><td>Stability section</td></tr>
+    <tr><td>K3</td><td>Turning tendency (e.g., torque, p-factor, spiraling slipstream, and gyroscopic precession).</td><td>Turning tendency</td></tr>
+    <tr><td>K4</td><td>Forces acting on an airplane.</td><td>The four forces · drag</td></tr>
+    <tr><td>K5</td><td>Load factors in airplane design.</td><td>Turns, load factor, V-g diagram</td></tr>
+    <tr><td>K6</td><td>Wingtip vortices and appropriate precautions.</td><td>Wingtip vortices · wake precautions</td></tr>
+    <tr><td colspan="3" class="grp">Risk management: the applicant explains and teaches how to identify and manage risk associated with:</td></tr>
+    <tr class="hl"><td>R1</td><td>The basic aerodynamic principles of flight.</td><td>Risk management slide</td></tr>
+    <tr><td colspan="3" class="grp">Skills: the applicant demonstrates how to:</td></tr>
+    <tr class="hl"><td>S1</td><td>Deliver instruction on principles of flight, including at least three of the elements listed in K1 through K6.</td><td>Instruction slide · the whole lesson</td></tr>
+  </table>
+  <p class="src">FAA-S-ACS-25 Area II Task D, pp. 11 to 12 (element codes and wording exact) · Area II note</p>
+  <aside class="notes"><p>ACS Area II note: "The evaluator must select Tasks C, K, and at least one other Task from this Area of Operation." Task D may or may not be selected. If it is, S1 requires the applicant to deliver instruction that includes at least three of K1 through K6.</p></aside>
+</section>
+
+<section class="s" data-title="Four forces: level flight">
+  <div class="kick in"><span class="el gn">AI.II.D.K4</span><span class="el pt">THE FOUR FORCES</span></div>
+  <h2 class="t ss in d1">In steady flight, the four forces cancel out</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>In steady cruise nothing changes, because nothing is out of balance.</p>
+      <ul class="pts sm">
+        <li><b class="c">Lift</b>: produced by the air acting on the wing.</li>
+        <li><b class="a">Weight</b>: gravity, acting through the CG.</li>
+        <li><b class="g">Thrust</b>: the forward force from engine and propeller.</li>
+        <li><b class="m">Drag</b>: the rearward force from disrupted airflow.</li>
+        <li>Steady flight: the sum of the forces is <b>zero</b>.</li>
+      </ul>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 620" class="dg" role="img" aria-label="Side view of the airplane with lift up, weight down, thrust forward and drag rearward, equal pairs">
+        <use href="#pSide" transform="translate(440 320) scale(4.2)" color="#fff"/>
+        <path class="v vc" d="M440 290 L440 80"/><text x="462" y="100" class="lg tc">LIFT</text>
+        <path class="v va" d="M440 352 L440 560"/><text x="462" y="556" class="lg ta">WEIGHT</text>
+        <path class="v vg" d="M575 320 L800 320"/><text x="640" y="296" class="lg tg">THRUST</text>
+        <path class="v vm" d="M265 320 L70 320"/><text x="110" y="296" class="lg tm">DRAG</text>
+        <text x="440" y="608" text-anchor="middle" class="mo"><tspan class="tc">LIFT</tspan> = <tspan class="ta">WEIGHT</tspan>   ·   <tspan class="tg">THRUST</tspan> = <tspan class="tm">DRAG</tspan></text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C p. 5-2, Forces Acting on the Aircraft</p>
+  <aside class="notes"><p>PHAK definitions: thrust is the forward force produced by the powerplant and propeller; drag is a rearward, retarding force caused by disruption of airflow by the wing, fuselage and other protruding objects; weight pulls the aircraft downward because of gravity; lift is produced by the dynamic effect of the air acting on the airfoil. In steady flight the sum of these opposing forces is always zero.</p><p>Teaching point: "balanced" means unaccelerated, not slow or level. A steady climb and a steady descent are balanced too, as the next slide shows.</p><p>Add 200 RPM at cruise and hold altitude: thrust exceeds drag, so the airplane accelerates until drag, growing with speed, equals thrust again; lower the nose (less AOA) to keep lift equal to weight.</p></aside>
+</section>
+
+<section class="s" data-title="Four forces: climb and descent">
+  <div class="kick in"><span class="el gn">AI.II.D.K4</span><span class="el pt">THE FOUR FORCES</span></div>
+  <h2 class="t ss in d1">In a climb the engine lifts you; in a glide, weight pulls you along</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>On a full-power climb, it is thrust, not extra lift, that gains the altitude.</p>
+      <ol class="ws">
+        <li>Climb path 10°, weight 2,550 lb.</li>
+        <li>Weight component along the path: 2,550 × sin 10° = 2,550 × 0.174 ≈ <b>443 lb</b>, pulling rearward.</li>
+        <li>So thrust must equal <b>drag + 443 lb</b> (PHAK: drag + 17 percent of weight).</li>
+        <li>In a glide, that same component points forward and replaces thrust.</li>
+      </ol>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 600" class="dg" role="img" aria-label="Climb and descent force diagrams with weight split into components along and across the flight path">
+        <text x="30" y="60" class="lg tw">CLIMB</text><text x="470" y="60" class="lg tw">DESCENT · GLIDE</text>
+        <path d="M440 40 L440 580" class="gl"/>
+        <use href="#pSide" transform="translate(210 330) rotate(-12) scale(2.6)" color="#fff"/>
+        <path class="v vc" d="M210 310 L174.6 163.7"/><text x="80" y="150" class="tc">LIFT ⟂ path</text>
+        <path class="v vg" d="M293 312 L381 294"/><text x="300" y="276" class="tg">THRUST</text>
+        <path class="v vm" d="M102 353 L28 369"/><text x="24" y="406" class="tm">DRAG</text>
+        <path class="v va" d="M210 340 L210 500"/><text x="222" y="530" class="ta">WEIGHT</text>
+        <path class="v va th dsh" d="M210 330 L170 338.5"/><text x="24" y="460" class="sm ta">part of weight acts</text><text x="24" y="482" class="sm ta">like drag</text>
+        <use href="#pSide" transform="translate(650 330) rotate(12) scale(2.6)" color="#fff"/>
+        <path class="v vc" d="M650 310 L685.4 163.7"/><text x="700" y="160" class="tc">LIFT</text>
+        <path class="v vm" d="M542 307 L464 290.5"/><text x="456" y="272" class="tm">DRAG</text>
+        <path class="v va" d="M650 340 L650 500"/><text x="662" y="530" class="ta">WEIGHT</text>
+        <path class="v va th dsh" d="M650 330 L694 339.4"/><text x="680" y="430" class="sm ta">part of weight</text><text x="680" y="452" class="sm ta">acts like thrust</text>
+        <path class="v vg th" d="M735 348 L760 353"/><text x="742" y="384" class="sm tg">idle</text>
+        <text x="440" y="590" text-anchor="middle" class="sm td">path angles exaggerated for clarity</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C p. 5-24 (climb components; "a 10° climb would require thrust to equal drag plus 17 percent of weight") · calculated</p>
+  <aside class="notes"><p>PHAK: in climbs and slow flight a portion of thrust is directed upward and acts as if it were lift, and a component of weight acts in the same direction as, and parallel to, total drag. The wing's lift in a steady normal climb is the same as in steady level flight at the same airspeed. Strictly, lift equals weight times the cosine of the path angle, which is 98.5 percent of weight at 10°.</p><p>Arithmetic: sin 10° = 0.1736; 2,550 × 0.1736 = 442.7, about 443 lb. PHAK rounds this to 17 percent of weight.</p></aside>
+</section>
+
+<section class="s" data-title="Four forces: the turn">
+  <div class="kick in"><span class="el gn">AI.II.D.K4</span><span class="el pt">THE FOUR FORCES</span></div>
+  <h2 class="t ss in d1">Bank tilts lift: part holds you up, part turns you</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>Every turn in the pattern splits your lift in two.</p>
+      <ul class="pts sm">
+        <li>Lift always acts perpendicular to the wings.</li>
+        <li>Its <b>vertical component</b> must still equal weight.</li>
+        <li>Its <b>horizontal component</b> pulls you toward the center of the turn.</li>
+        <li>So total lift must grow: more AOA, which is back pressure. The turns section puts numbers on it.</li>
+      </ul>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 620" class="dg" role="img" aria-label="Rear view of the airplane banked 30 degrees right with total lift split into vertical and horizontal components">
+        <text x="20" y="40" class="sm td mo">VIEW FROM BEHIND · 30° BANK RIGHT</text>
+        <text x="860" y="40" text-anchor="end" class="sm tc mo">CENTER OF TURN →</text>
+        <path d="M440 152 L560 152 L560 360" class="gl"/>
+        <use href="#pRear" transform="translate(440 360) rotate(30) scale(1.6)" color="#fff"/>
+        <path class="v vc" d="M440 360 L560 152"/><text x="575" y="148" class="lg tc">TOTAL LIFT</text>
+        <path class="v vc th dsh" d="M440 360 L440 160"/><text x="425" y="230" text-anchor="end" class="tc">VERTICAL</text><text x="425" y="256" text-anchor="end" class="tc">= weight</text>
+        <path class="v vc th dsh" d="M440 360 L552 360"/><text x="580" y="350" class="tc">HORIZONTAL</text><text x="580" y="376" class="tc">turns you</text>
+        <path class="v va" d="M440 380 L440 568"/><text x="455" y="575" class="lg ta">WEIGHT</text>
+        <path d="M440 300 A60 60 0 0 1 470 308" fill="none" stroke="#fff" stroke-width="3"/><text x="478" y="290" class="tw">30°</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C ch. 5, Forces in Turns · AFH FAA-H-8083-3C ch. 3</p>
+  <aside class="notes"><p>PHAK: when the airplane banks, lift is divided into a vertical component that opposes weight and a horizontal component that opposes centrifugal force; the horizontal component is what turns the airplane. Coordinated, the ball is centered. A slip is too much bank for the rate of turn (ball to the inside); a skid is too much rate of turn for the bank, usually too much rudder (ball to the outside).</p><p>This slide sets up load factor in the turns section; refer back to this picture there.</p><p>Roll into 30° of bank with no back pressure and the vertical component becomes smaller than weight, so the airplane starts to descend.</p></aside>
+</section>
+
+<section class="s" data-title="Angle of attack is not pitch attitude">
+  <div class="kick in"><span class="el gn">AI.II.D.K1</span><span class="el pt">AIRFOILS AND LIFT</span></div>
+  <h2 class="t ss in d1">Angle of attack is measured from the relative wind, not the horizon</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>The attitude indicator shows pitch, not AOA: the same AOA can look very different out the window.</p>
+      <ul class="pts sm">
+        <li><b>Chord line</b>: straight line from leading edge to trailing edge.</li>
+        <li><b style="color:#8fb7ff">Relative wind</b>: parallel to and opposite the flight path.</li>
+        <li><b>AOA</b>: the acute angle between chord line and relative wind.</li>
+        <li><b>Pitch</b>: the nose against the horizon. Pitch ≈ path angle + AOA (ignoring incidence).</li>
+      </ul>
+      <figure class="pf" style="margin-top:18px;max-width:520px"><div class="im"><img src="img/airfoil-section.webp" alt="PHAK typical airfoil section labelling leading edge, trailing edge, chord line, mean camber line, and camber of the upper and lower surfaces"></div><figcaption><b>Figure 4-5.</b> Typical airfoil section. PHAK p. 4-7</figcaption></figure>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 620" class="dg" role="img" aria-label="Airfoil in a climb showing chord line, relative wind, horizon, angle of attack and pitch angle">
+        <path d="M60 340 L870 340" class="gl"/><text x="70" y="328" class="sm td mo">HORIZON</text>
+        <g transform="translate(540 340) rotate(-18)">
+          <path d="M-470 0 L330 0" stroke="#fff" stroke-width="2.5" stroke-dasharray="14 10"/>
+          <use href="#pAF" class="af"/>
+        </g>
+        <path d="M540 340 L866.8 294" stroke="#8fb7ff" stroke-width="2.5" stroke-dasharray="6 8"/>
+        <path class="v vs th" d="M868 375 L749 391"/><path class="v vs th" d="M878 444 L759 461"/>
+        <text x="860" y="505" class="ts" text-anchor="end">RELATIVE WIND</text><text x="860" y="530" class="sm td" text-anchor="end">opposite the flight path</text>
+        <text x="110" y="530" class="tw">CHORD LINE</text>
+        <path d="M787.6 305.2 A250 250 0 0 0 777.8 262.7" fill="none" stroke="#3dff8f" stroke-width="5"/>
+        <text x="790" y="262" class="lg tg">AOA</text>
+        <path d="M690 340 A150 150 0 0 0 682.7 293.6" fill="none" stroke="#ffd790" stroke-width="4"/>
+        <text x="610" y="380" class="sm" style="fill:#ffd790">PITCH</text>
+        <path class="v vc" d="M440 372 L409 160"/><text x="250" y="150" class="tc">LIFT ⟂ relative wind</text>
+        <text x="40" y="60" class="sm td">Climbing: path 8°, AOA 10°, pitch 18° (exaggerated)</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C p. 4-7, Fig. 4-5 (chord line) and ch. 5 (AOA, relative wind) · AFH FAA-H-8083-3C p. 5-9</p>
+  <aside class="notes"><p>PHAK ch. 4: the chord line is a straight line drawn through the profile connecting the extremities of the leading and trailing edges. PHAK ch. 5: AOA is the acute angle between the chord line of the airfoil and the direction of the relative wind. Relative wind is parallel to and opposite the flight path.</p><p>Illustrative example (not POH data; the POH publishes no AOA values): a climb at a 5° path angle and 6° AOA puts the nose about 11° up, ignoring the wing's angle of incidence. In a glide at the same AOA, the nose sits lower than level. Same AOA, very different pictures out the window: that is why attitude alone cannot tell you how close you are to a stall.</p><p>The wing can be at the critical AOA with the nose below the horizon: a stall can occur at any airspeed, attitude and power setting, for example pulling hard out of a dive (AFH 3C p. 5-9).</p></aside>
+</section>
+
+<section class="s" data-title="How a wing makes lift">
+  <div class="kick in"><span class="el gn">AI.II.D.K1</span><span class="el pt">AIRFOILS AND LIFT</span></div>
+  <h2 class="t ss in d1">The wing turns the air: Bernoulli and Newton describe the same flow</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>One clear picture beats two competing stories when a student asks "but how?"</p>
+      <ul class="pts sm">
+        <li><b>Bernoulli</b>: as the air speeds up, its pressure drops. Faster above, lower pressure.</li>
+        <li><b>Newton's third law</b>: the wing pushes air down (downwash); the air pushes the wing up.</li>
+        <li>PHAK: both are in operation whenever an airfoil produces lift.</li>
+      </ul>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 600" class="dg" role="img" aria-label="Airflow over a wing: faster low pressure air above, slower higher pressure below, downwash behind, lift as the reaction">
+        <g fill="none" stroke="#8fb7ff" stroke-width="3" marker-end="url(#pm-sk)">
+          <path d="M860 180 C720 180 640 172 520 178 C380 186 260 230 140 280 L50 318"/>
+          <path d="M860 250 C740 250 680 236 560 240 C420 246 300 300 180 350 L60 396"/>
+          <path d="M860 410 C740 410 640 404 520 404 C400 404 300 404 180 418 L60 446"/>
+          <path d="M860 480 C700 480 500 478 380 480 C280 482 200 490 60 510"/>
+        </g>
+        <g transform="translate(640 330) rotate(-5) scale(1.05)"><use href="#pAF" class="af"/></g>
+        <text x="420" y="262" class="lg tc">−</text><text x="500" y="254" class="lg tc">−</text><text x="580" y="262" class="lg tc">−</text>
+        <text x="410" y="398" class="lg tw">+</text><text x="510" y="394" class="lg tw">+</text>
+        <text x="600" y="140" class="tc">faster air, lower pressure</text>
+        <text x="560" y="540" class="tw">slower air, higher pressure</text>
+        <text x="40" y="560" class="ts">DOWNWASH: air turned down (action)</text>
+        <path class="v vc" d="M470 300 L470 80"/><text x="490" y="96" class="lg tc">LIFT (reaction)</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C ch. 4 (Bernoulli's principle, Newton's laws, "Both ... are in operation whenever lift is being generated")</p>
+  <aside class="notes"><p>PHAK ch. 4: as the velocity of a fluid increases, its internal pressure decreases (Bernoulli). The downward, backward flow from the top surface creates a downwash; by Newton's third law its reaction is an upward, forward force on the airfoil. The pressure difference between the upper and lower surfaces alone does not account for the total lift force produced. Both Bernoulli's principle and Newton's laws are in operation whenever lift is generated.</p><p>Teach it as one event seen two ways: the wing changes the speed and direction of the air; the pressure pattern and the downwash are two descriptions of that same change.</p><p>A symmetrical airfoil, with equal path lengths top and bottom, still makes lift at a positive AOA (PHAK ch. 4). Path length is not what makes lift; turning the flow is.</p></aside>
+</section>
+
+<section class="s" data-title="The lift equation as a concept">
+  <div class="kick in"><span class="el gn">AI.II.D.K1</span><span class="el pt">AIRFOILS AND LIFT</span></div>
+  <h2 class="t ss in d1">Slow down and the wing must work at a higher angle of attack</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>Slow flight and the flare are high-AOA moments for exactly this reason.</p>
+      <div class="eqn">L = C<sub>L</sub> × ½ρV² × S</div>
+      <ul class="pts sm">
+        <li><b>C<sub>L</sub></b>: set mostly by AOA, which you control with the elevator.</li>
+        <li><b>ρ</b>: air density (density altitude).</li>
+        <li><b>V²</b>: airspeed, squared. Halve it and that term drops to a quarter.</li>
+        <li><b>S</b>: wing area.</li>
+      </ul>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 600" class="dg" role="img" aria-label="Cause and effect chain from slower airspeed to higher angle of attack">
+        <g>
+          <rect x="160" y="20" width="560" height="76" rx="12" class="bx"/><text x="440" y="66" text-anchor="middle" class="tw">Airspeed falls (V ↓)</text>
+          <rect x="160" y="132" width="560" height="76" rx="12" class="bx"/><text x="440" y="168" text-anchor="middle">½ρV² falls with the square</text><text x="440" y="194" text-anchor="middle" class="sm td">half the speed, a quarter of the push</text>
+          <rect x="160" y="244" width="560" height="76" rx="12" class="bx" style="stroke:#26dcf2"/><text x="440" y="290" text-anchor="middle" class="tc">Lift must still equal weight</text>
+          <rect x="160" y="356" width="560" height="76" rx="12" class="bx"/><text x="440" y="392" text-anchor="middle">So C<tspan baseline-shift="sub" font-size="15">L</tspan> must rise:</text><text x="440" y="418" text-anchor="middle" class="sm td">the pilot raises AOA with back pressure</text>
+          <rect x="160" y="468" width="560" height="76" rx="12" class="bx" style="stroke:#ff5a5a"/><text x="440" y="514" text-anchor="middle" class="tr">Closer to the critical AOA</text>
+        </g>
+        <path class="v vw th" d="M440 98 L440 124"/><path class="v vw th" d="M440 210 L440 236"/><path class="v vw th" d="M440 322 L440 348"/><path class="v vw th" d="M440 434 L440 460"/>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C ch. 5, lift equation (L = C<sub>L</sub> · ρ · V² · S ÷ 2; ρ in slugs/ft³, V in ft/s, S in ft²)</p>
+  <aside class="notes"><p>PHAK ch. 5 gives the lift equation with L in pounds, ρ in slugs per cubic foot, V in feet per second and S in square feet. The pilot controls two terms directly: AOA, through C<sub>L</sub>, and airspeed. Flaps change the wing's shape and C<sub>L</sub> available. Density changes with density altitude, which is why true airspeed rises at altitude for the same indicated airspeed.</p><p>If airspeed halves in level flight, V² falls to one quarter, so C<sub>L</sub> must be four times larger, if the wing can make it.</p></aside>
+</section>
+
+<section class="s" data-title="Worked example: the lift equation">
+  <div class="kick in"><span class="el gn">AI.II.D.K1</span><span class="el pt">WORKED EXAMPLE</span></div>
+  <h2 class="t ss in d1">Same 2,550 lb of lift at 100 kt and at 60 kt</h2>
+  <p class="lead in d2" style="font-size:22px;max-width:1700px">Given: W = 2,550 lb · S = 2,550 ÷ 15.0 lb/ft² = 170 ft² (POH wing loading) · ρ = 0.002377 slug/ft³ (sea level, standard, where true = calibrated airspeed) · 1 kt = 1.688 ft/s · L = W.</p>
+  <div class="row" style="gap:34px;margin-top:18px;align-items:flex-start">
+    <div class="card cy in d3" style="flex:1"><h3 class="c">At 100 kt</h3>
+      <ol class="ws">
+        <li>V = 100 × 1.688 = 168.8 ft/s</li>
+        <li>V² = 28,493</li>
+        <li>½ρV² = 0.0011885 × 28,493 = 33.86</li>
+        <li>× S: 33.86 × 170 = 5,757 lb</li>
+        <li>C<sub>L</sub> = 2,550 ÷ 5,757 = <b>0.44</b></li>
+      </ol></div>
+    <div class="card am in d4" style="flex:1"><h3 class="a">At 60 kt</h3>
+      <ol class="ws">
+        <li>V = 60 × 1.688 = 101.3 ft/s</li>
+        <li>V² = 10,258</li>
+        <li>½ρV² = 0.0011885 × 10,258 = 12.19</li>
+        <li>× S: 12.19 × 170 = 2,072 lb</li>
+        <li>C<sub>L</sub> = 2,550 ÷ 2,072 = <b>1.23</b></li>
+      </ol></div>
+    <div class="col in d5" style="width:30%;flex:none">
+      <div class="card rd"><h3 class="r">Where it stops</h3><p>The POH clean stall, 50 KIAS, is about 56 KCAS (Fig. 5-3): 94.5 ft/s. C<sub>Lmax</sub> = 2,550 ÷ (0.0011885 × 94.5² × 170) ≈ <b class="w">1.41</b>, the most this wing gives clean.</p></div>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C p. 5-5 lift equation · calculated · S 170 ft² derived from POH VB-2960 §1.19 (15.0 lb/ft² at 2,550 lb) · POH §3.3 (50 KIAS, 0° flaps, 2,550 lb), Fig. 5-3 (≈ 56 KCAS) · C<sub>Lmax</sub> derived</p>
+  <aside class="notes"><p>Wing area: POH §1.19 lists a wing loading of 15.0 lb/ft² at the 2,550 lb maximum weight, so S = 2,550 ÷ 15.0 = 170 ft². This is derived from the POH; the POH does not print the area itself.</p><p>100 kt: 168.8² = 28,493; × 0.0011885 = 33.86; × 170 = 5,757 lb; 2,550 ÷ 5,757 = 0.443. 60 kt: 101.3² = 10,258; × 0.0011885 = 12.19; × 170 = 2,072 lb; 2,550 ÷ 2,072 = 1.231. Ratio 1.231 ÷ 0.443 = 2.78 = (100 ÷ 60)².</p><p>Maximum C<sub>L</sub>: the equation needs true airspeed, which equals calibrated airspeed at sea level, standard. The airspeed indicator reads low near the stall: POH Fig. 5-3 puts 50 KIAS at about 56 KCAS (the chart reads 55 to 57). 56 × 1.688 = 94.5 ft/s; 94.5² = 8,930; × 0.0011885 = 10.61; × 170 = 1,804 lb; 2,550 ÷ 1,804 = 1.41. With 55 or 57 KCAS it is 1.46 or 1.36, so call it about 1.4. Check backward: V = √(2W ÷ ρSC<sub>Lmax</sub>) = √(5,100 ÷ (0.002377 × 170 × 1.41)) = √(5,100 ÷ 0.5698) = √8,951 = 94.6 ft/s = 56 KCAS. The lesson: 40 percent less speed needs almost three times the lift coefficient.</p></aside>
+</section>
+
+<section class="s" data-title="Try it: airspeed and AOA">
+  <div class="kick in"><span class="el gn">AI.II.D.K1</span><span class="el pt">TRY YOUR OWN NUMBERS</span></div>
+  <h2 class="t ss in d1">Drag the airspeed: watch what the wing must do to hold 2,550 lb</h2>
+  <div class="liftx in d2" style="flex:1;display:flex;min-height:0"></div>
+  <p class="src">Same wing as the worked slide (S 170 ft² from POH §1.19 wing loading, sea level, speeds in KCAS, C<sub>Lmax</sub> ≈ 1.41 from the POH stall speed) · AOA scale illustrative (linear lift curve, critical ≈ 16°); the POH does not publish AOA</p>
+  <aside class="notes"><p>Demonstrate at 80 kt: C<sub>L</sub> 0.69 (135.0² = 18,236; × 0.0011885 × 170 = 3,685; 2,550 ÷ 3,685). Then slide down to where the wing runs out of C<sub>L</sub> (below 56 KCAS, the POH 50 KIAS stall). Point out that the lift arrow never grows: lift stays equal to weight the whole time, and the wing simply works harder until it cannot.</p></aside>
+</section>
+
+<section class="s" data-title="Critical AOA and the stall">
+  <div class="kick in"><span class="el gn">AI.II.D.K1</span><span class="el pt">AIRFOILS AND LIFT</span></div>
+  <h2 class="t ss in d1">Past the critical AOA the flow separates and lift falls: a stall</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>The stall warning tone sounds 5 to 10 kt above the stall (POH 4.7): a warning that the wing is near its critical AOA.</p>
+      <ul class="pts sm">
+        <li>A given airplane always stalls at the same AOA, whatever its airspeed, weight, load factor or density altitude (PHAK).</li>
+        <li>Pilot 100i, 2,550 lb: 50 KIAS clean, 45 KIAS full flaps (POH §3.3).</li>
+        <li><b>Recovery: reduce AOA first</b>, then roll level, then add power (AFH).</li>
+      </ul>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 620" class="dg" role="img" aria-label="Lift coefficient rising with angle of attack to a peak at the critical angle, then falling in the stall region">
+        <rect x="628" y="70" width="210" height="490" fill="#ff45451a"/>
+        <text x="690" y="330" class="tr mo sm">STALL</text><text x="690" y="352" class="tr sm">flow separated</text>
+        <path d="M100 560 L840 560 M100 560 L100 70" class="ax"/>
+        <g class="sm td"><text x="100" y="588" text-anchor="middle">0°</text><text x="232" y="588" text-anchor="middle">4°</text><text x="364" y="588" text-anchor="middle">8°</text><text x="496" y="588" text-anchor="middle">12°</text><text x="628" y="588" text-anchor="middle">16°</text><text x="760" y="588" text-anchor="middle">20°</text>
+        <text x="88" y="430" text-anchor="end">0.5</text><text x="88" y="295" text-anchor="end">1.0</text><text x="88" y="160" text-anchor="end">1.5</text></g>
+        <text x="470" y="614" text-anchor="middle" class="sm mo td">ANGLE OF ATTACK</text><text x="30" y="60" class="sm mo td">C<tspan baseline-shift="sub" font-size="13">L</tspan></text>
+        <path d="M100 538.4 L595 201.8 C612 186 620 179.3 628 179.3 C640 179.3 650 195 661 211.7 L694 249.5 L760 287.3 L826 308.9" fill="none" stroke="#26dcf2" stroke-width="6"/>
+        <circle cx="244.1" cy="440.4" r="10" fill="#fff"/><text x="260" y="474" class="tw">100 kt: C<tspan baseline-shift="sub" font-size="15">L</tspan> 0.44</text>
+        <circle cx="557" cy="227.6" r="10" fill="#ffb21e"/><text x="330" y="222" class="ta">60 kt: C<tspan baseline-shift="sub" font-size="15">L</tspan> 1.23</text>
+        <circle cx="628" cy="179.3" r="11" fill="#ff5a5a"/><text x="470" y="160" class="tr">critical AOA, C<tspan baseline-shift="sub" font-size="15">L</tspan> ≈ 1.41</text>
+        <text x="300" y="530" class="sm td">illustrative curve, same example wing</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C ch. 5 · AFH FAA-H-8083-3C pp. 5-9, 5-15, 5-16 · POH VB-2960 §3.3, §4.7</p>
+  <aside class="notes"><p>PHAK: a given aircraft always stalls at the same AOA regardless of airspeed, weight, load factor or density altitude; speed by itself is not a reliable parameter to avoid a stall. AFH 3C: a stall is the result of exceeding the critical AOA, not of insufficient airspeed; it is possible to stall the wing at any airspeed, at any flight attitude and at any power setting.</p><p>AFH stall recovery (p. 5-16): disconnect the autopilot; pitch nose-down to reduce the AOA below critical; trim as needed; roll wings level; add thrust as needed; return to the desired flight path. "It is important not to be tempted to control the bank angle prior to reducing AOA."</p><p>POH 4.7: the stall warning tone activates between five and ten knots above stall speed; altitude loss in stalls varies from 100 to 350 ft depending on configuration and power. The points on this curve are the same wing as the lift equation slide (S 170 ft² from the POH wing loading, C<sub>Lmax</sub> about 1.41 from the POH stall speed); the shape and the 16° critical angle are illustrative.</p></aside>
+</section>
+
+<section class="s" data-title="Wing design characteristics">
+  <div class="kick in"><span class="el gn">AI.II.D.K1</span><span class="el pt">AIRFOIL DESIGN</span></div>
+  <h2 class="t ss in d1">Shape decides how much lift, how much drag, and where the stall starts</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>Wing design decides where the stall begins, and whether the ailerons keep working when it does.</p>
+      <ul class="pts sm">
+        <li><b>Camber</b>: curvature of the surfaces; the upper surface is more curved than the lower.</li>
+        <li><b>Aspect ratio</b>: span ÷ chord. Higher means less drag, especially at high AOA.</li>
+        <li><b>Wing twist</b>: the root sits at a higher AOA than the tip, so the root stalls first.</li>
+        <li><b>Incidence</b>: chord line vs longitudinal axis. Fixed when built; not AOA.</li>
+      </ul>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 620" class="dg" role="img" aria-label="Cambered and symmetrical airfoils, high and low aspect ratio wings, and washout from root to tip">
+        <text x="20" y="34" class="sm mo td">CAMBER</text>
+        <g transform="translate(420 110) scale(.75)"><use href="#pAF" class="af"/><path d="M0 0 C-60 -18 -250 -18 -420 0" fill="none" stroke="#ffd790" stroke-width="3" stroke-dasharray="8 6"/></g>
+        <text x="460" y="104" class="tw">Cambered</text><text x="460" y="128" class="sm td">mean camber line curved</text>
+        <g transform="translate(420 210) scale(.75)"><path d="M0 0 C-6 -22 -60 -34 -150 -34 C-250 -32 -350 -14 -420 0 C-350 14 -250 32 -150 34 C-60 34 -6 22 0 0Z" class="af"/></g>
+        <text x="460" y="204" class="tw">Symmetrical</text><text x="460" y="228" class="sm td">lifts only at a positive AOA</text>
+        <path d="M20 280 L860 280" class="gl"/>
+        <text x="20" y="318" class="sm mo td">ASPECT RATIO (TOP VIEW)</text>
+        <rect x="40" y="345" width="360" height="34" rx="6" fill="#26dcf2" fill-opacity=".25" stroke="#26dcf2"/><text x="40" y="408" class="sm">High: long, slender, less drag</text>
+        <rect x="130" y="440" width="180" height="70" rx="8" fill="#ff4fd8" fill-opacity=".2" stroke="#ff4fd8"/><text x="40" y="540" class="sm">Low: short, wide chord, more drag</text>
+        <text x="460" y="318" class="sm mo td">WING TWIST (ROOT TO TIP)</text>
+        <g transform="translate(840 390) rotate(-10) scale(.35)"><use href="#pAF" class="af" style="stroke:#ff5a5a"/></g><text x="460" y="390" class="tr">Root: higher AOA,</text><text x="460" y="414" class="tr">stalls first</text>
+        <g transform="translate(840 510) rotate(-3) scale(.35)"><use href="#pAF" class="af" style="stroke:#3dff8f"/></g><text x="460" y="508" class="tg">Tip: lower AOA,</text><text x="460" y="532" class="tg">ailerons work</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C pp. 4-6 to 4-7 (camber, chord, mean camber line), pp. 5-20 to 5-22 (aspect ratio, planform), p. 5-25 (wing twist) · AFH FAA-H-8083-3C glossary (angle of incidence)</p>
+  <aside class="notes"><p>PHAK ch. 4: the mean camber line is equidistant at all points from the upper and lower surfaces; symmetrical airfoils are used on high-speed aircraft and helicopter rotor blades, and they lift only when set at an angle to the airstream. PHAK ch. 5: aspect ratio is the ratio of wing span to wing chord; an increase in aspect ratio at constant velocity decreases drag, especially at high AOA, at the cost of a longer, heavier span (p. 5-21). Training airplanes operate at high lift coefficients and so use comparatively high aspect ratios (p. 5-22). Wing twist puts the root at a higher AOA so the stall begins at the root (p. 5-25). AFH glossary: angle of incidence is the angle between the chord line of the wing and a line parallel to the longitudinal axis of the airplane.</p><p>Other planform terms if asked (PHAK pp. 5-20 to 5-22): taper (a decrease in chord or thickness from root to tip), sweepback (the rearward slant of a wing), elliptical planform (minimum induced drag for a given aspect ratio, but little advance warning of a complete stall); the rectangular wing tends to stall first at the root and gives adequate warning.</p><p>Designers want the root to stall first: flow over the ailerons near the tips stays attached, so the pilot keeps roll control and gets buffet as a warning.</p></aside>
+</section>
+
+<section class="s" data-title="Parasite and induced drag">
+  <div class="kick in"><span class="el gn">AI.II.D.K4</span><span class="el pt">DRAG</span></div>
+  <h2 class="t ss in d1">Parasite drag grows with speed; induced drag is the price of lift</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>Slow flight needs power for a reason that has nothing to do with the airframe's shape.</p>
+      <ul class="pts sm">
+        <li><b class="m">Parasite</b>: drag not associated with lift. Form, interference, skin friction.</li>
+        <li>Parasite drag increases as the <b>square</b> of airspeed.</li>
+        <li><b class="m">Induced</b>: a result of making lift. Downwash tilts lift rearward.</li>
+        <li>Induced drag varies <b>inversely</b> with the square of airspeed.</li>
+      </ul>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 620" class="dg" role="img" aria-label="Parasite drag sources on the airframe and induced drag from a rearward tilted lift vector">
+        <text x="20" y="36" class="sm mo tm">PARASITE</text>
+        <use href="#pSide" transform="translate(230 200) scale(3)" color="#fff"/>
+        <path class="v vm" d="M100 200 L30 200"/>
+        <path d="M320 200 L350 130" class="gl"/><text x="300" y="118" class="sm">Form: the shape</text>
+        <path d="M250 212 L270 270" class="gl"/><text x="180" y="292" class="sm">Skin friction: surface</text>
+        <path d="M215 182 L170 110" class="gl"/><text x="40" y="96" class="sm">Interference: joints</text>
+        <path d="M40 560 L400 560 M40 560 L40 380" class="ax"/><path d="M40 550 C160 540 280 500 400 390" fill="none" stroke="#ff4fd8" stroke-width="5"/><text x="60" y="600" class="sm td">airspeed → · grows with V²</text>
+        <path d="M440 30 L440 600" class="gl"/>
+        <text x="470" y="36" class="sm mo tm">INDUCED</text>
+        <g transform="translate(820 260) rotate(-6) scale(.5)"><use href="#pAF" class="af"/></g>
+        <path class="v vc th dsh" d="M760 250 L760 110"/><text x="770" y="150" class="sm tc">⟂ free</text><text x="770" y="172" class="sm tc">stream</text>
+        <path class="v vc" d="M760 250 L712 112"/><text x="560" y="190" class="sm tc">actual lift,</text><text x="560" y="212" class="sm tc">tilted back</text>
+        <path class="v vm" d="M760 100 L700 100"/><text x="520" y="92" class="sm tm">induced drag</text>
+        <path class="v vs th" d="M610 290 L530 330"/><text x="480" y="360" class="sm ts">downwash</text>
+        <path d="M480 560 L840 560 M480 560 L480 380" class="ax"/><path d="M480 390 C600 500 720 540 840 550" fill="none" stroke="#ff4fd8" stroke-width="5"/><text x="500" y="600" class="sm td">airspeed → · falls with 1 ÷ V²</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C ch. 5, Drag (parasite: form, interference, skin friction; induced)</p>
+  <aside class="notes"><p>PHAK: parasite drag is drag not associated with the production of lift. Form drag is generated by the aircraft's shape and the airflow around it; interference drag comes from the intersection of airstreams that creates eddy currents, turbulence or restricts smooth airflow; skin friction is the aerodynamic resistance due to the contact of moving air with the surface. Induced drag is a result of an airfoil developing lift: downwash points the relative wind downward and tilts lift rearward. Parasite drag increases as the square of the airspeed; induced drag varies inversely with the square of the airspeed.</p><p>In slow flight (55 KIAS) induced drag dominates: slow means high AOA, strong downwash and vortices.</p></aside>
+</section>
+
+<section class="s" data-title="Total drag and L/D max">
+  <div class="kick in"><span class="el gn">AI.II.D.K4</span><span class="el pt">DRAG</span></div>
+  <h2 class="t ss in d1">Total drag is lowest at L/D max, and that is your best glide speed</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>Engine quits: hold the POH power-off glide speed, 76 KIAS, for the most distance.</p>
+      <ul class="pts sm">
+        <li>Total drag = parasite + induced.</li>
+        <li>The bottom of the curve is <b>L/D max</b>: the most lift for the least drag.</li>
+        <li>Best glide: farthest for the altitude lost; it occurs at the highest L/D (AFH). Pilot 100i POH power-off glide speed: <b>76 KIAS</b>, 2,550 lb, 0° flaps.</li>
+        <li>Faster or slower than that, drag rises and the glide shortens.</li>
+      </ul>
+      <a class='lnk' href='/maneuvers/emergency-approach-landing/'>Fly it: Emergency Approach and Landing →</a>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 620" class="dg" role="img" aria-label="Drag curves: parasite rising, induced falling, total drag with its minimum at L/D max">
+        <path d="M110 560 L830 560 M110 560 L110 110" class="ax"/>
+        <text x="470" y="600" text-anchor="middle" class="sm mo td">INDICATED AIRSPEED →</text><text x="30" y="100" class="sm mo td">DRAG</text>
+        <path d="M110.0 519.7 L139.6 512.2 L169.2 504.1 L198.8 495.3 L228.4 485.9 L258.0 475.9 L287.6 465.2 L317.2 453.9 L346.8 442.0 L376.4 429.4 L406.0 416.2 L435.6 402.3 L465.2 387.8 L494.8 372.7 L524.4 356.9 L554.0 340.5 L583.6 323.4 L613.2 305.8 L642.8 287.5 L672.4 268.5 L702.0 248.9 L731.6 228.7 L761.2 207.8 L790.8 186.3 L805.6 175.3" fill="none" stroke="#ff4fd8" stroke-width="3" stroke-dasharray="10 8"/>
+        <path d="M110.0 232.0 L139.6 283.3 L169.2 323.5 L198.8 355.6 L228.4 381.5 L258.0 402.8 L287.6 420.5 L317.2 435.4 L346.8 448.0 L376.4 458.8 L406.0 468.1 L435.6 476.1 L465.2 483.2 L494.8 489.4 L524.4 494.9 L554.0 499.8 L583.6 504.1 L613.2 508.0 L642.8 511.5 L672.4 514.6 L702.0 517.5 L731.6 520.1 L761.2 522.4 L790.8 524.6 L805.6 525.6" fill="none" stroke="#c98bff" stroke-width="3" stroke-dasharray="4 6"/>
+        <path d="M110.0 191.7 L139.6 235.5 L169.2 267.6 L198.8 290.9 L228.4 307.4 L258.0 318.7 L287.6 325.7 L317.2 329.3 L346.8 329.9 L376.4 328.1 L406.0 324.2 L435.6 318.4 L465.2 311.0 L494.8 302.1 L524.4 291.8 L554.0 280.2 L583.6 267.5 L613.2 253.7 L642.8 238.9 L672.4 223.1 L702.0 206.4 L731.6 188.8 L761.2 170.3 L790.8 150.9 L805.6 140.9" fill="none" stroke="#ff4fd8" stroke-width="7"/>
+        <text x="700" y="128" class="tm">TOTAL</text><text x="740" y="262" class="sm tm">parasite</text><text x="130" y="210" class="sm" style="fill:#c98bff">induced</text>
+        <circle cx="339.4" cy="330" r="12" fill="#3dff8f"/><path d="M339.4 342 L339.4 560" class="gl"/>
+        <text x="300" y="296" class="tg">L/D MAX</text>
+        <text x="339.4" y="586" text-anchor="middle" class="tg mo">76</text>
+        <text x="370" y="380" class="sm tg">best glide: 76 KIAS,</text><text x="370" y="402" class="sm tg">2,550 lb, flaps up</text>
+        <text x="130" y="470" class="sm td">slower: induced climbs</text><text x="560" y="470" class="sm td">faster: parasite climbs</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C p. 5-5 (L/D, Fig. 5-6 drag versus speed), p. 5-8 (parasite and induced drag vs airspeed) · AFH FAA-H-8083-3C p. 3-22, glossary (best glide) · POH VB-2960 §3.3 (76 KIAS) · curve shape illustrative</p>
+  <aside class="notes"><p>AFH 3C glossary: best glide is the airspeed in which the aircraft glides the furthest for the least altitude lost when in non-powered flight. PHAK p. 5-5: in steady flight at L/D max, total drag is at a minimum. In a steady glide the glide ratio equals L/D, so the farthest glide comes at L/D max. The curve is drawn so parasite and induced drag are equal at 76 KIAS; the real curve's exact shape is not published in the POH.</p><p>Extension for advanced students (IFH 15B p. 4-7): the region of reversed command exists at speeds slower than the minimum drag point (L/D max), where more power is needed to hold a slower speed. AFH 3C p. 5-10 says the same for slow flight: below L/D max, more power is required to fly even slower.</p><p>Gliding at 90 KIAS "to be safe" costs more parasite drag, a steeper glide and less distance than at 76 KIAS.</p></aside>
+</section>
+
+<section class="s" data-title="Wingtip vortices and wake turbulence">
+  <div class="kick in"><span class="el gn">AI.II.D.K6</span><span class="el pt">WINGTIP VORTICES</span></div>
+  <h2 class="t ss in d1">Vortices sink behind the airplane: stay above the path and land beyond</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>Any runway you share with larger airplanes.</p>
+      <ul class="pts sm">
+        <li>Every wing making lift spills air around its tips: vortices.</li>
+        <li>Strongest behind an airplane that is <b>heavy, clean and slow</b>.</li>
+        <li><b>Landing behind</b>: at or above its path, touch down beyond its touchdown point.</li>
+        <li><b>Departing behind</b>: rotate before its rotation point, climb above its path.</li>
+      </ul>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 580" class="dg" role="img" aria-label="Profile view: a heavy airplane's vortices sinking below its approach path; a light airplane stays above and lands beyond its touchdown point">
+        <rect x="380" y="470" width="480" height="12" fill="#1a2029" stroke="#5b6878"/>
+        <path d="M30 180 L560 470" stroke="#ff5a5a" stroke-width="3" stroke-dasharray="10 8" fill="none"/>
+        <path d="M30 120 L720 470" stroke="#3dff8f" stroke-width="3" fill="none"/>
+        <use href="#pSide" transform="translate(120 229) rotate(28.7) scale(2.4)" color="#ff7a7a"/>
+        <use href="#pSide" transform="translate(300 257) rotate(26.9) scale(1.5)" color="#fff"/>
+        <g fill="none" stroke="#ff5a5a" stroke-width="3" stroke-dasharray="12 7"><circle cx="230" cy="313" r="18"/><circle cx="340" cy="394" r="22"/><circle cx="450" cy="452" r="16"/></g>
+        <text x="560" y="510" text-anchor="middle" class="tr">their touchdown</text>
+        <text x="740" y="510" text-anchor="middle" class="tg">yours: beyond it</text>
+        <circle cx="560" cy="470" r="8" fill="#ff5a5a"/><circle cx="720" cy="470" r="8" fill="#3dff8f"/>
+        <text x="380" y="250" class="tg">stay at or above their path</text>
+        <text x="40" y="430" class="tr">vortices sink below the path</text>
+        <text x="40" y="560" class="sm td">profile view, not to scale</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">AIM 7-4-3, 7-4-4, 7-4-6 (wake turbulence) · PHAK FAA-H-8083-25C p. 5-9 (wingtip vortices)</p>
+  <aside class="notes"><p>AIM 7-4-3: the greatest vortex strength occurs when the generating aircraft is heavy, clean and slow. AIM 7-4-4: vortices from larger aircraft sink at several hundred feet per minute and, when within about 100 to 200 ft of the ground, move laterally at about 2 or 3 knots. A light crosswind of 1 to 5 knots can keep the upwind vortex in the touchdown zone; a light quartering tailwind requires maximum caution because it can move vortices forward into the touchdown zone. AIM 7-4-6: landing behind a larger aircraft on the same runway, stay at or above its final approach path and land beyond its touchdown point; departing behind one, rotate prior to its rotation point and climb above its climb path.</p><p>PHAK ch. 5: whenever an airfoil is producing lift, induced drag occurs and wingtip vortices are created; avoid following another aircraft on a similar flight path at an altitude within 1,000 ft. This is the same air spill that causes induced drag on the last slide: K6 and induced drag are one mechanism.</p></aside>
+</section>
+
+<section class="s" data-title="Wake turbulence precautions">
+  <div class="kick in"><span class="el gn">AI.II.D.K6</span><span class="el pt">APPROPRIATE PRECAUTIONS</span></div>
+  <h2 class="t ss in d1">Know where the wake begins and ends, and stay above and out of it</h2>
+  <figure class="pf in d2" style="flex:none;max-width:1100px;margin:0 auto 14px"><div class="im"><img src="img/wake-rotation-touchdown.webp" alt="PHAK figure: a jet's wake begins at its rotation point on takeoff and ends at its touchdown point on landing"></div><figcaption><b>Figure 5-14.</b> Avoid turbulence from another aircraft. PHAK p. 5-10</figcaption></figure>
+  <div class="grid3 in d3 wk" style="gap:12px 18px">
+    <div><b>Landing behind, same runway</b>Stay at or above its final approach path, note its touchdown point, land beyond it.</div>
+    <div><b>Parallel runway closer than 2,500 ft</b>Consider drift to your runway; stay at or above its path, note its touchdown point.</div>
+    <div><b>Crossing runway</b>Cross above the larger aircraft's flight path.</div>
+    <div><b>Behind a departing aircraft, same runway</b>Note its rotation point; land well prior to it.</div>
+    <div><b>Departing behind</b>Rotate prior to its rotation point; climb above its path until turning clear of its wake.</div>
+    <div><b>After a low approach, missed approach or touch-and-go</b>Allow at least 2 minutes before your takeoff or landing.</div>
+    <div><b>En route VFR</b>Avoid flight below and behind a large aircraft's path; if it is above on the same track, move laterally, preferably upwind.</div>
+    <div><b>Helicopters</b>Stay more than three rotor diameters from a slow hover taxi or hover; use caution behind landing and departing helicopters (AIM 7-4-7).</div>
+    <div><b>Following visually</b>Accepting a clearance to visually follow a preceding aircraft means you accept responsibility for separation and wake turbulence avoidance.</div>
+  </div>
+  <p class="src">AIM 7-4-6 (vortex avoidance procedures), 7-4-7 (helicopters) · PHAK FAA-H-8083-25C pp. 5-9 to 5-10</p>
+  <aside class="notes"><p>AIM 7-4-6a: whether or not a warning or information has been given, the pilot is expected to adjust aircraft operations and flight path as necessary to preclude serious wake encounters. Controllers issue "CAUTION, WAKE TURBULENCE" to VFR aircraft they talk to when, in the tower's opinion, a larger aircraft may affect them.</p><p>AIM 7-4-6b items 5 and 7 in full: landing behind a departing larger aircraft on a crossing runway, note its rotation point; if past the intersection, continue and land prior to the intersection; if it rotates prior to the intersection, avoid flight below its path and abandon the approach unless a landing is ensured well before the intersection. Intersection takeoffs on the same runway: be alert to adjacent larger aircraft operations, particularly upwind, and avoid subsequent headings that cross below a larger aircraft's path.</p><p>AIM 7-4-5c: be particularly alert in calm wind and where vortices could remain in the touchdown area, drift from a nearby runway, sink into the path from a crossing runway, sink into the traffic pattern, or sink into the path of VFR aircraft 500 ft below. PHAK p. 5-9 adds: avoid following another aircraft on a similar flight path at an altitude within 1,000 feet; a hovering helicopter should be avoided by at least three rotor disc diameters.</p><p>AIM 7-4-8e for visual approaches behind heavier aircraft: fly on or above the glidepath, pick a landing point no less than 1,000 ft from the arrival end, keep the line of sight to it above and ahead of the heavier aircraft, and land beyond its touchdown point. Report wake encounters to ATC (AIM 7-4-8g).</p></aside>
+</section>
+
+<section class="s" data-title="Ground effect">
+  <div class="kick in"><span class="el gn">AI.II.D.K4</span><span class="el pt">DRAG</span></div>
+  <h2 class="t ss in d1">Near the ground the vortices shrink and induced drag drops</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>That long float in the flare, and the soft-field lift-off below normal speed.</p>
+      <ul class="pts sm">
+        <li>Felt within about one wingspan of the surface.</li>
+        <li>Lower induced drag: the airplane <b>floats</b> if you carry extra speed.</li>
+        <li>Takeoff: it may fly below the recommended speed, then <b>settle</b> as it climbs out of ground effect.</li>
+      </ul>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 600" class="dg" role="img" aria-label="Wing at one span, one quarter span and one tenth span above the ground, with induced drag reductions of 1.4, 23.5 and 47.6 percent">
+        <path d="M20 520 L860 520" stroke="#8c5a2c" stroke-width="6"/>
+        <g>
+          <path d="M60 320 L240 320" stroke="#fff" stroke-width="8"/><circle cx="60" cy="334" r="34" fill="none" stroke="#8fb7ff" stroke-width="4" stroke-dasharray="12 6"/><circle cx="240" cy="334" r="34" fill="none" stroke="#8fb7ff" stroke-width="4" stroke-dasharray="12 6"/>
+          <path d="M150 326 L150 516" class="gl"/><text x="150" y="300" text-anchor="middle" class="sm">height = 1 span</text>
+          <text x="150" y="570" text-anchor="middle" class="lg tg">1.4%</text>
+        </g>
+        <g>
+          <path d="M350 470 L530 470" stroke="#fff" stroke-width="8"/><circle cx="350" cy="482" r="20" fill="none" stroke="#8fb7ff" stroke-width="4" stroke-dasharray="10 6"/><circle cx="530" cy="482" r="20" fill="none" stroke="#8fb7ff" stroke-width="4" stroke-dasharray="10 6"/>
+          <text x="440" y="440" text-anchor="middle" class="sm">¼ span</text>
+          <text x="440" y="570" text-anchor="middle" class="lg tg">23.5%</text>
+        </g>
+        <g>
+          <path d="M640 502 L820 502" stroke="#fff" stroke-width="8"/><circle cx="640" cy="508" r="10" fill="none" stroke="#8fb7ff" stroke-width="3"/><circle cx="820" cy="508" r="10" fill="none" stroke="#8fb7ff" stroke-width="3"/>
+          <text x="730" y="476" text-anchor="middle" class="sm">⅒ span</text>
+          <text x="730" y="570" text-anchor="middle" class="lg tg">47.6%</text>
+        </g>
+        <text x="440" y="60" text-anchor="middle" class="mo">reduction in induced drag (PHAK)</text>
+        <text x="440" y="90" text-anchor="middle" class="sm td">front view, wing drawn level, heights not to scale</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C pp. 5-11 to 5-12, Ground Effect (1.4%, 23.5%, 47.6%)</p>
+  <aside class="notes"><p>PHAK: ground effect is most realized at altitudes less than the wingspan. When the wing is at a height equal to its span, induced drag is reduced only 1.4 percent; at one-fourth of the span, 23.5 percent; at one-tenth of the span, 47.6 percent. On takeoff the aircraft may seem capable of flight well below the recommended speed; on landing a floating effect may occur and a reduction of power is needed to offset the increase in lift. Ground effect is used on purpose in the soft-field takeoff.</p><p>Lifting off in ground effect at 45 KIAS and pulling up to climb is a risk: induced drag returns on leaving ground effect, and the airplane can sink back or stall. Accelerate in ground effect first.</p></aside>
+</section>
+
+<section class="s" data-title="Static and dynamic stability">
+  <div class="kick in"><span class="el gn">AI.II.D.K2</span><span class="el pt">STABILITY</span></div>
+  <h2 class="t ss in d1">Static stability is the first reaction; dynamic is what happens over time</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>Trimmed for cruise, a stable airplane settles back by itself after a bump.</p>
+      <ul class="pts sm">
+        <li><b>Stability</b>: the inherent quality to correct for disturbances to equilibrium.</li>
+        <li><b>Static</b>: the initial tendency: return (positive), stay (neutral), diverge (negative).</li>
+        <li><b>Dynamic</b>: the response over time: oscillations shrink, hold, or grow.</li>
+      </ul>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 600" class="dg" role="img" aria-label="Ball in a bowl, on a flat surface and on a hill for static stability; damped, constant and growing oscillations for dynamic stability">
+        <text x="20" y="34" class="sm mo td">STATIC · INITIAL TENDENCY</text>
+        <path d="M50 120 Q150 260 250 120" fill="none" stroke="#5b6878" stroke-width="5"/><circle cx="95" cy="160" r="16" fill="#fff"/><path class="v vg th" d="M115 175 L140 188"/><text x="150" y="250" text-anchor="middle" class="tg">POSITIVE</text><text x="150" y="274" text-anchor="middle" class="sm">returns</text>
+        <path d="M340 200 L540 200" stroke="#5b6878" stroke-width="5"/><circle cx="470" cy="183" r="16" fill="#fff"/><text x="440" y="250" text-anchor="middle" class="ta">NEUTRAL</text><text x="440" y="274" text-anchor="middle" class="sm">stays</text>
+        <path d="M630 220 Q730 80 830 220" fill="none" stroke="#5b6878" stroke-width="5"/><circle cx="755" cy="130" r="16" fill="#fff"/><path class="v vr th" d="M775 142 L800 165"/><text x="730" y="250" text-anchor="middle" class="tr">NEGATIVE</text><text x="730" y="274" text-anchor="middle" class="sm">keeps going</text>
+        <path d="M20 310 L860 310" class="gl"/>
+        <text x="20" y="346" class="sm mo td">DYNAMIC · OVER TIME</text>
+        <path d="M40 450 L280 450 M330 450 L570 450 M620 450 L860 450" stroke="#2a3646" stroke-width="2"/>
+        <path d="M40.0 450.0 L48.0 411.8 L56.0 392.5 L64.0 396.6 L72.0 419.3 L80.0 450.0 L88.0 476.5 L96.0 489.8 L104.0 487.0 L112.0 471.3 L120.0 450.0 L128.0 431.6 L136.0 422.4 L144.0 424.3 L152.0 435.3 L160.0 450.0 L168.0 462.7 L176.0 469.1 L184.0 467.8 L192.0 460.2 L200.0 450.0 L208.0 441.2 L216.0 436.7 L224.0 437.7 L232.0 442.9 L240.0 450.0 L248.0 456.1 L256.0 459.2 L264.0 458.5 L272.0 454.9 L280.0 450.0" fill="none" stroke="#3dff8f" stroke-width="4"/>
+        <path d="M330.0 450.0 L338.0 423.5 L346.0 407.2 L354.0 407.2 L362.0 423.5 L370.0 450.0 L378.0 476.5 L386.0 492.8 L394.0 492.8 L402.0 476.5 L410.0 450.0 L418.0 423.5 L426.0 407.2 L434.0 407.2 L442.0 423.5 L450.0 450.0 L458.0 476.5 L466.0 492.8 L474.0 492.8 L482.0 476.5 L490.0 450.0 L498.0 423.5 L506.0 407.2 L514.0 407.2 L522.0 423.5 L530.0 450.0 L538.0 476.5 L546.0 492.8 L554.0 492.8 L562.0 476.5 L570.0 450.0" fill="none" stroke="#ffb21e" stroke-width="4"/>
+        <path d="M620.0 450.0 L628.0 438.9 L636.0 431.2 L644.0 430.3 L652.0 437.2 L660.0 450.0 L668.0 464.0 L676.0 473.7 L684.0 474.9 L692.0 466.1 L700.0 450.0 L708.0 432.3 L716.0 420.0 L724.0 418.6 L732.0 429.7 L740.0 450.0 L748.0 472.3 L756.0 487.8 L764.0 489.7 L772.0 475.7 L780.0 450.0 L788.0 421.8 L796.0 402.2 L804.0 399.9 L812.0 417.6 L820.0 450.0 L828.0 485.6 L836.0 510.4 L844.0 513.2 L852.0 490.9 L860.0 450.0" fill="none" stroke="#ff5a5a" stroke-width="4"/>
+        <text x="160" y="560" text-anchor="middle" class="tg">damps out</text><text x="450" y="560" text-anchor="middle" class="ta">continues</text><text x="740" y="560" text-anchor="middle" class="tr">grows</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C pp. 5-14 to 5-15, Stability (static and dynamic)</p>
+  <aside class="notes"><p>PHAK: stability is the inherent quality of an aircraft to correct for conditions that may disturb its equilibrium. Positive static stability is the initial tendency to return to the original state of equilibrium after being disturbed; neutral is the initial tendency to remain in the new condition; negative is the initial tendency to continue away. Dynamic stability refers to the aircraft response over time when disturbed from a given pitch, yaw or bank.</p><p>K2 also names two related qualities. Maneuverability: the quality that permits the aircraft to be maneuvered easily and to withstand the stresses imposed by maneuvers. Controllability: the capability to respond to the pilot's control, especially in flight path and attitude. </p><p>An airplane can be statically stable but dynamically unstable: it starts back toward trim but overshoots more each time, so the oscillation grows.</p></aside>
+</section>
+
+<section class="s" data-title="Maneuverability and controllability">
+  <div class="kick in"><span class="el gn">AI.II.D.K2</span><span class="el pt">STABILITY · MANEUVERABILITY · CONTROLLABILITY</span></div>
+  <h2 class="t ss in d1">Stability, maneuverability and controllability are three different qualities</h2>
+  <div class="grid3 in d2" style="gap:22px">
+    <div class="card cy"><h3 class="c">Stability</h3><p class="dq">"The inherent quality of an aircraft to correct for conditions that may disturb its equilibrium and to return to or to continue on the original flight path. It is primarily an aircraft design characteristic."</p><p class="dsrc">PHAK p. 5-14</p></div>
+    <div class="card gn"><h3 class="g">Maneuverability</h3><p class="dq">"The quality of an aircraft that permits it to be maneuvered easily and to withstand the stresses imposed by maneuvers. It is governed by the aircraft's weight, inertia, size and location of flight controls, structural strength, and powerplant."</p><p class="dsrc">PHAK p. 5-15</p></div>
+    <div class="card mg"><h3 class="m">Controllability</h3><p class="dq">"The capability of an aircraft to respond to the pilot's control, especially with regard to flight path and attitude … regardless of its stability characteristics."</p><p class="dsrc">PHAK p. 5-15</p></div>
+  </div>
+  <div class="row in d3" style="gap:22px;flex:none;margin-top:22px">
+    <div class="card" style="flex:1"><h3>Designed in</h3><p class="dq2">"Each aircraft handles somewhat differently because each resists or responds to control pressures in its own way." A training aircraft is quick to respond to control applications; a transport aircraft feels heavy on the controls and responds more slowly.</p><p class="dsrc">PHAK p. 5-14, Aircraft Design Characteristics</p></div>
+    <div class="card am" style="flex:1"><h3 class="a">Loading changes it</h3><p class="dq2">"Generally, an aircraft becomes less controllable, especially at slow flight speeds, as the CG is moved further aft." Stall recovery "becomes progressively more difficult as its CG moves aft."</p><p class="dsrc">PHAK p. 5-43, Effect of Weight on Stability and Controllability</p></div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C pp. 5-14, 5-15 (definitions), p. 5-43 (CG and controllability)</p>
+  <aside class="notes"><p>K2 names three qualities. Stability is what the airplane does on its own after a disturbance; maneuverability is how easily it can be maneuvered and how well it withstands the stresses; controllability is how it answers the pilot's control inputs, whatever its stability.</p><p>PHAK p. 5-14: the flight paths and attitudes an aircraft flies are limited by its aerodynamic characteristics, its propulsion system and its structural strength; if the aircraft is to provide maximum utility it must be safely controllable to the full extent of these limits without exceeding the pilot's strength or requiring exceptional flying ability.</p><p>The next slides take stability axis by axis: static and dynamic, then pitch, then roll and yaw.</p></aside>
+</section>
+
+<section class="s" data-title="Longitudinal stability: CG and tail">
+  <div class="kick in"><span class="el gn">AI.II.D.K2</span><span class="el pt">STABILITY</span></div>
+  <h2 class="t ss in d1">A nose-heavy airplane with tail down-force corrects itself in pitch</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>Where you load the bags changes how the airplane flies.</p>
+      <ul class="pts sm">
+        <li>The CG sits <b>ahead of</b> the center of lift: the nose wants to drop.</li>
+        <li>The tail pushes <b>down</b> to balance it.</li>
+        <li>Slow down, tail force weakens, nose drops, speed returns: self-correcting.</li>
+        <li><b>Forward CG</b>: more stable, higher stall speed. <b>Aft CG</b>: less stable, lower stall speed, harder stall recovery.</li>
+      </ul>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 620" class="dg" role="img" aria-label="Side view: CG ahead of the center of lift, weight down at the CG, lift up behind it, tail down-force at the tail">
+        <use href="#pSide" transform="translate(440 330) scale(5)" color="#fff"/>
+        <path class="v vc" d="M490 300 L490 90"/><text x="508" y="100" class="lg tc">LIFT</text><text x="508" y="128" class="sm tc">center of lift (pressure)</text>
+        <circle cx="430" cy="330" r="15" fill="#000" stroke="#ffb21e" stroke-width="4"/><path d="M430 315 L430 345 M415 330 L445 330" stroke="#ffb21e" stroke-width="3"/>
+        <path class="v va" d="M430 352 L430 570"/><text x="300" y="566" class="lg ta">WEIGHT</text><text x="300" y="592" class="sm ta">at the CG</text>
+        <path class="v vc" d="M262 170 L262 280"/><text x="120" y="150" class="tc">TAIL DOWN-FORCE</text>
+        <path d="M640 240 A90 90 0 0 1 680 330" fill="none" stroke="#ffb21e" stroke-width="5" marker-end="url(#pm-am)"/><text x="660" y="220" class="sm ta">nose-down tendency</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C pp. 5-15 to 5-17 (longitudinal stability), pp. 5-43 to 5-44 (CG effects on stall speed, stability and recovery)</p>
+  <aside class="notes"><p>PHAK: static longitudinal stability depends on three factors: the location of the wing with respect to the CG, the location of the horizontal tail surfaces with respect to the CG, and the area or size of the tail surfaces. With the CG forward of the center of lift and an aerodynamic tail-down force, the aircraft usually returns to a safe flying attitude. When speed decreases, downwash on the stabilizer decreases, the nose-heavy tendency wins, the nose pitches down and speed increases again, a damped oscillation. Power can be destabilizing: adding power tends to raise the nose.</p><p>PHAK: the aircraft stalls at a higher speed with a forward CG; it cruises faster with an aft CG, but becomes less stable as the CG moves rearward, and stall and spin recovery become more difficult.</p><p>A forward CG raises the stall speed because more tail down-force adds to the load the wing must carry, so it needs a higher AOA at each speed.</p></aside>
+</section>
+
+<section class="s" data-title="Worked example: the CG envelope">
+  <div class="kick in"><span class="el gn">AI.II.D.K2</span><span class="el pt">WORKED EXAMPLE</span></div>
+  <h2 class="t ss in d1">At 2,550 lb the whole legal CG range is 4.4 inches long</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>Small loading changes move you across the entire stability range.</p>
+      <ol class="ws">
+        <li>Datum: 78.4 in ahead of the wing leading edge (POH §2.15).</li>
+        <li>Forward limit at 2,550 lb: 88.6 in. 88.6 − 78.4 = <b>10.2 in</b> aft of the leading edge.</li>
+        <li>Aft limit: 93.0 in. 93.0 − 78.4 = <b>14.6 in</b> aft.</li>
+        <li>Range: 93.0 − 88.6 = <b>4.4 in</b>. At 2,050 lb or less it opens to 82.0 to 93.0.</li>
+      </ol>
+      <a class='lnk' href='/lessons/performance-limitations/'>Compute a real load: Performance and Limitations →</a>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 600" class="dg" role="img" aria-label="Ruler of inches aft of datum from 70 to 100 with wing leading edge at 78.4 and CG limits 82.0, 88.6 and 93.0">
+        <path d="M60 300 L810 300" stroke="#cfd8e2" stroke-width="3"/>
+        <g stroke="#5b6878" stroke-width="2"><path d="M60 290 L60 310 M185 290 L185 310 M310 290 L310 310 M435 290 L435 310 M560 290 L560 310 M685 290 L685 310 M810 290 L810 310"/></g>
+        <g class="sm td" text-anchor="middle"><text x="60" y="336">70</text><text x="185" y="336">75</text><text x="310" y="336">80</text><text x="435" y="336">85</text><text x="560" y="336">90</text><text x="685" y="336">95</text><text x="810" y="336">100</text></g>
+        <text x="440" y="372" text-anchor="middle" class="sm mo td">INCHES AFT OF DATUM</text>
+        <path d="M270 120 L270 300" stroke="#fff" stroke-width="3"/><text x="282" y="118" class="tw">wing leading edge 78.4</text>
+        <path class="v vw th" d="M120 50 L40 50"/><text x="130" y="56" class="sm td">datum is 78.4 in forward of the leading edge</text>
+        <rect x="525" y="220" width="110" height="50" rx="6" fill="#3dff8f" fill-opacity=".3" stroke="#3dff8f" stroke-width="2"/>
+        <text x="520" y="210" text-anchor="end" class="tg">2,550 lb</text>
+        <text x="525" y="292" text-anchor="middle" class="sm tg">88.6</text><text x="635" y="292" text-anchor="middle" class="sm tg">93.0</text>
+        <rect x="360" y="420" width="275" height="50" rx="6" fill="#3dff8f" fill-opacity=".14" stroke="#3dff8f" stroke-width="2" stroke-dasharray="8 6"/>
+        <text x="360" y="500" text-anchor="middle" class="sm tg">82.0</text><text x="635" y="500" text-anchor="middle" class="sm tg">93.0</text>
+        <text x="350" y="452" text-anchor="end" class="tg">2,050 lb or less</text>
+        <path d="M525 190 L635 190" stroke="#ffb21e" stroke-width="3" marker-start="url(#pm-am)" marker-end="url(#pm-am)"/><text x="580" y="178" text-anchor="middle" class="ta">4.4 in</text>
+        <text x="650" y="236" class="sm">← fwd: more stable</text><text x="650" y="260" class="sm">aft: less stable →</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">POH VB-2960 §2.15 Center of Gravity Limits (normal category; straight-line variation between points)</p>
+  <aside class="notes"><p>POH §2.15: at 2,550 lb the forward limit is 88.6 in and the rearward limit 93.0 in aft of datum; at 2,050 lb and less, 82.0 and 93.0; straight-line variation between the points. The datum is 78.4 in ahead of the wing leading edge at the inboard intersection of the straight and tapered section.</p><p>This slide is about what the limits mean aerodynamically. Computing weight, moment and CG for a real load, and correcting an out-of-limits load, is taught in the Performance and Limitations lesson; send the student there rather than repeating it here.</p><p>A load that puts the CG at 93.4 in is aft of the limit: light in pitch, less stable, harder stall recovery. Not legal; move weight forward.</p></aside>
+</section>
+
+<section class="s" data-title="Lateral and directional stability">
+  <div class="kick in"><span class="el gn">AI.II.D.K2</span><span class="el pt">STABILITY</span></div>
+  <h2 class="t ss in d1">Dihedral levels the wings; the fin points the nose into the wind</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>Dihedral and the fin are why a disturbed airplane rolls and yaws back toward where it was.</p>
+      <ul class="pts sm">
+        <li><b>Lateral</b> (roll): in a sideslip, the low wing meets the air at a higher AOA, lifts more and rolls the airplane back. Sweepback and (in high wings) keel effect also help.</li>
+        <li><b>Directional</b> (yaw): the fin and fuselage side area behind the CG act like a weathervane.</li>
+      </ul>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 620" class="dg" role="img" aria-label="Rear view of a sideslip where the low wing gains lift, and top view of the fin turning the nose back into the relative wind">
+        <text x="20" y="36" class="sm mo td">LATERAL · REAR VIEW, SLIPPING RIGHT</text>
+        <use href="#pRear" transform="translate(215 330) rotate(15) scale(1.5)" color="#fff"/>
+        <path class="v vs th" d="M430 250 L370 250"/><path class="v vs th" d="M430 310 L370 310"/><text x="330" y="226" class="sm ts">sideslip air</text>
+        <path class="v vc" d="M302 323 L333 207"/><text x="250" y="180" class="sm tc">low wing: more AOA, more lift</text>
+        <path class="v vc th" d="M128 277 L141 228"/><text x="40" y="210" class="sm tc">high wing: less</text>
+        <path d="M120 450 A120 120 0 0 0 320 450" fill="none" stroke="#fff" stroke-width="4" marker-start="url(#pm-wh)"/><text x="130" y="520" class="sm">rolls back toward level</text>
+        <path d="M440 30 L440 600" class="gl"/>
+        <text x="470" y="36" class="sm mo td">DIRECTIONAL · TOP VIEW</text>
+        <path class="v vs th" d="M540 70 L540 150"/><path class="v vs th" d="M790 70 L790 150"/><text x="560" y="100" class="sm ts">relative wind</text>
+        <use href="#pTop" transform="translate(665 320) rotate(20) scale(3.5)" color="#fff"/>
+        <path class="v vw" d="M628 410 L700 410"/><text x="560" y="470" class="sm">air on the fin pushes the tail</text>
+        <path d="M720 190 A70 70 0 0 0 650 210" fill="none" stroke="#3dff8f" stroke-width="4" marker-end="url(#pm-gn)"/><text x="720" y="250" class="sm tg">nose swings back</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C pp. 5-17 to 5-20 (lateral stability: dihedral, sweepback, keel effect; directional stability)</p>
+  <aside class="notes"><p>PHAK: when the relative wind comes from the side, the wing slipping into the wind is subject to an increase in AOA and develops more lift, while the other wing loses AOA and lift; the result is a rolling moment back toward level. Sweepback presents the low wing's leading edge more perpendicular to the airflow, so it also gains lift. Keel effect, mainly on high-wing airplanes: the keel area and weight below the wing help roll the airplane back toward level. Directional stability: the area of the vertical fin and the sides of the fuselage aft of the CG are the prime contributors, like a weathervane.</p><p>Coupled effects if asked: Dutch roll is a coupled lateral and directional oscillation, usually dynamically stable but unsafe because of its oscillatory nature; spiral instability exists when static directional stability is very strong compared with the dihedral effect, so a slow spiral can develop unless the pilot corrects it.</p><p>Axes: lateral stability acts about the longitudinal axis (roll); directional about the vertical axis (yaw); longitudinal about the lateral axis (pitch).</p></aside>
+</section>
+
+<section class="s" data-title="Load factor in a level turn">
+  <div class="kick in"><span class="el gn">AI.II.D.K5</span><span class="el pt">TURNS AND LOAD FACTOR</span></div>
+  <h2 class="t ss in d1">To hold altitude in a turn, total lift must exceed weight</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>A 45° steep turn over the practice area means a 41 percent heavier load on the wing.</p>
+      <p style="margin:0;font-size:22px">Load factor n = total lift ÷ weight. Weight 2,500 lb; you want 1,500 lb of horizontal lift to turn.</p>
+      <ol class="ws">
+        <li>Vertical must equal weight: 2,500 lb.</li>
+        <li>Total = √(1,500² + 2,500²) = √8,500,000 = <b>2,915 lb</b></li>
+        <li>n = 2,915 ÷ 2,500 = <b>1.166 G</b></li>
+        <li>Bank: cos⁻¹(1 ÷ 1.166) = cos⁻¹(0.858) ≈ <b>31°</b></li>
+      </ol>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 620" class="dg" role="img" aria-label="Lift vector triangle: 2,500 pounds vertical, 1,500 pounds horizontal, 2,915 pounds total at 31 degrees">
+        <path d="M260 290 L410 290 L410 540" class="gl"/>
+        <use href="#pRear" transform="translate(260 540) rotate(31) scale(.9)" color="#5b6878"/>
+        <path class="v vc th dsh" d="M260 540 L260 300"/><text x="245" y="400" text-anchor="end" class="tc">2,500 lb</text><text x="245" y="426" text-anchor="end" class="sm tc">vertical = weight</text>
+        <path class="v vc th dsh" d="M260 540 L400 540"/><text x="430" y="548" class="tc">1,500 lb horizontal</text>
+        <path class="v vc" d="M260 540 L405 295"/><text x="430" y="290" class="lg tc">2,915 lb total</text>
+        <path d="M260 460 A80 80 0 0 1 301 471" fill="none" stroke="#fff" stroke-width="3"/><text x="300" y="440" class="tw">31°</text>
+        <text x="430" y="380" class="mo tw">n = 2,915 ÷ 2,500</text><text x="430" y="414" class="mo lg tw">= 1.166 G</text>
+        <text x="40" y="600" class="sm td">scale: 0.1 px per lb</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C pp. 5-33 to 5-34, Load Factors · IFH FAA-H-8083-15B ch. 4 (lift components in a turn) · calculated</p>
+  <aside class="notes"><p>Arithmetic: 1,500² = 2,250,000; 2,500² = 6,250,000; sum 8,500,000; square root 2,915.5. 2,915.5 ÷ 2,500 = 1.166. 1 ÷ 1.166 = 0.8576; the angle whose cosine is 0.8576 is 30.96°, about 31°.</p><p>PHAK: a load factor of 3 means the total load on the structure is three times its weight. This example uses 2,500 lb for round numbers; the next slide uses the Pilot 100i's own stall speed.</p><p>Steps 2 to 4 prove n = 1 ÷ cos(bank), for a level, coordinated turn.</p></aside>
+</section>
+
+<section class="s" data-title="Load factors in airplane design">
+  <div class="kick in"><span class="el gn">AI.II.D.K5</span><span class="el pt">LOAD FACTORS IN AIRPLANE DESIGN</span></div>
+  <h2 class="t ss in d1">The structure is built for a limit load factor, plus a 1.5 factor of safety</h2>
+  <div class="row" style="gap:40px">
+    <div class="col w55 in d2" style="gap:16px">
+      <ul class="pts xs">
+        <li><b>Limit load factors</b>: the highest load factors expected in normal operation; the airplane must withstand them "without any structural damage."</li>
+        <li><b>Factor of safety</b>: the structure must support "one and one-half times these limit load factors without failure", though parts may bend or twist.</li>
+        <li><b>Gusts</b>: "Generally, the gust load factors control the design of aircraft which are intended for strictly nonacrobatic usage."</li>
+      </ul>
+      <table class="tb sm" style="font-size:20px">
+        <tr><th>Category</th><th>Limit load factor</th></tr>
+        <tr class="hl"><td>Normal</td><td class="v">3.8 to −1.52</td></tr>
+        <tr><td>Utility (mild acrobatics, including spins)</td><td class="v">4.4 to −1.76</td></tr>
+        <tr><td>Acrobatic</td><td class="v">6.0 to −3.00</td></tr>
+      </table>
+      <div class="card cy" style="padding:14px 20px"><p style="font-size:20px;margin:0"><b>Pilot 100i</b>: normal category. Flight load factors <b>+3.8 G / −1.5 G</b>; no inverted maneuvers approved; all acrobatic maneuvers including spins prohibited (POH §2.17, §2.19).</p></div>
+    </div>
+    <figure class="pf in d3 w45"><div class="im"><img src="img/load-factor-bank.webp" alt="PHAK graph of load factor in G units against bank angle in level flight: about 1 G at 0 degrees, 2 G at 60 degrees, rising steeply past 70 degrees"></div><figcaption><b>Figure 5-53.</b> Angle of bank changes load factor in level flight. PHAK p. 5-34</figcaption></figure>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C pp. 5-33 to 5-34, Load Factors in Aircraft Design · POH VB-2960 §2.17, §2.19</p>
+  <aside class="notes"><p>PHAK p. 5-33: the problem of load factors in aircraft design is how to determine the highest load factors that can be expected in normal operation under various operational situations; these are the limit load factors. The CFR requires the structure to support one and one-half times the limit load factors without failure; this 1.5 is the factor of safety, a strength reserve for unexpected conditions that pilots should not willfully abuse.</p><p>PHAK p. 5-34 table footnote: for aircraft with gross weight of more than 4,000 pounds, the limit load factor is reduced. Aircraft designed under the category system are identified by a placard in the flight deck stating the operational category.</p><p>PHAK p. 5-34: in a coordinated level turn at 60° the load factor is 2 G; at 80°, 5.76 G. The figure shows why: the curve is nearly flat to about 45° and climbs at a terrific rate after 45° or 50°.</p><p>PHAK p. 5-37 adds the two design load terms: the limit load (beyond it the structure bends and does not return to its original shape) and the ultimate load (beyond it the structure fails).</p></aside>
+</section>
+
+<section class="s" data-title="Bank, load factor and stall speed">
+  <div class="kick in"><span class="el gn">AI.II.D.K5</span><span class="el pt">TURNS AND LOAD FACTOR</span></div>
+  <h2 class="t ss in d1">Stall speed rises with the square root of the load factor</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>A steep, slow base-to-final turn stalls well above 50 KIAS.</p>
+      <table class="tb sm" style="font-size:20px">
+        <tr><th>Bank</th><th>n = 1 ÷ cos</th><th>√n</th><th>50 × √n</th></tr>
+        <tr><td>0°</td><td class="v">1.00</td><td class="v">1.00</td><td class="v">50 KIAS</td></tr>
+        <tr><td>30°</td><td class="v">1.15</td><td class="v">1.07</td><td class="v">54 KIAS</td></tr>
+        <tr><td>45°</td><td class="v">1.41</td><td class="v">1.19</td><td class="v">59 KIAS</td></tr>
+        <tr class="hl"><td>60°</td><td class="v">2.00</td><td class="v">1.41</td><td class="v">71 KIAS</td></tr>
+      </table>
+      <p style="margin:0;font-size:19px;color:#c4cfdb">Clean, 2,550 lb, from the POH 50 KIAS stall. POH Fig. 5-5 charts stall speed by weight, flaps and bank.</p>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 600" class="dg" role="img" aria-label="Load factor against bank angle, rising steeply past 60 degrees and reaching the 3.8 G limit near 75 degrees">
+        <path d="M80 520 L820 520 M80 520 L80 60" class="ax"/>
+        <g class="sm td"><text x="80" y="550" text-anchor="middle">0°</text><text x="260" y="550" text-anchor="middle">20°</text><text x="440" y="550" text-anchor="middle">40°</text><text x="620" y="550" text-anchor="middle">60°</text><text x="800" y="550" text-anchor="middle">80°</text>
+        <text x="66" y="451" text-anchor="end">1</text><text x="66" y="376" text-anchor="end">2</text><text x="66" y="301" text-anchor="end">3</text><text x="66" y="226" text-anchor="end">4</text><text x="66" y="151" text-anchor="end">5</text><text x="66" y="76" text-anchor="end">6</text></g>
+        <text x="450" y="586" text-anchor="middle" class="sm mo td">BANK ANGLE</text><text x="20" y="44" class="sm mo td">G</text>
+        <path d="M80 235 L820 235" stroke="#ff5a5a" stroke-width="3" stroke-dasharray="12 8"/><text x="100" y="222" class="tr">+3.8 G limit (POH §2.19)</text>
+        <path d="M80.0 445.0 L116.0 444.8 L152.0 444.3 L188.0 443.3 L224.0 442.0 L260.0 440.2 L296.0 437.9 L332.0 435.1 L368.0 431.6 L404.0 427.3 L440.0 422.1 L476.0 415.7 L512.0 407.9 L548.0 398.2 L584.0 385.9 L620.0 370.0 L656.0 348.9 L692.0 319.8 L728.0 277.3 L746.0 247.9 L764.0 210.0 L782.0 159.3 L800.0 88.1" fill="none" stroke="#26dcf2" stroke-width="6"/>
+        <circle cx="350" cy="433.4" r="9" fill="#fff"/><text x="350" y="410" text-anchor="middle" class="sm">30°: 1.15</text>
+        <circle cx="485" cy="414" r="9" fill="#fff"/><text x="485" y="392" text-anchor="middle" class="sm">45°: 1.41</text>
+        <circle cx="620" cy="370" r="9" fill="#ffb21e"/><text x="600" y="346" text-anchor="end" class="sm ta">60°: 2.00</text>
+        <circle cx="752.7" cy="235" r="10" fill="#ff5a5a"/><text x="775" y="262" class="sm tr">≈ 75°</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C pp. 5-34 to 5-35 (stall speed ∝ √load factor; 2 G at 60°) · AFH FAA-H-8083-3C p. 5-9 (41 percent at 60°) · POH VB-2960 §3.3, §2.19, Fig. 5-5 · stall speeds calculated</p>
+  <aside class="notes"><p>Arithmetic: cos 30° = 0.866, n = 1.155, √n = 1.075, 50 × 1.075 = 53.7, about 54. cos 45° = 0.707, n = 1.414, √n = 1.189, 50 × 1.189 = 59.5, about 59. cos 60° = 0.5, n = 2, √n = 1.414, 50 × 1.414 = 70.7, about 71. Percent increases: 7, 19 and 41 percent. AFH 3C p. 5-9: in a level 60° bank the load factor is 2 G and the stall speed is 41 percent higher than the 1 G stall speed.</p><p>The 50 × √n figures are estimates from the POH 50 KIAS clean stall at 2,550 lb. POH Fig. 5-5 (p. 5-13) is the chart to use for actual values; its own printed example is 2,350 lb, 40° bank, flaps up: 56 KIAS. The +3.8 G limit is reached at about 74.7° of bank: cos⁻¹(1 ÷ 3.8).</p></aside>
+</section>
+
+<section class="s" data-title="Try it: bank and load factor">
+  <div class="kick in"><span class="el gn">AI.II.D.K5</span><span class="el pt">TRY YOUR OWN NUMBERS</span></div>
+  <h2 class="t ss in d1">Roll in and watch the load and the stall speed climb</h2>
+  <div class="bankx in d2" style="flex:1;display:flex;min-height:0"></div>
+  <p class="src">n = 1 ÷ cos(bank), level coordinated turn · stall estimate 50 KIAS × √n (POH §3.3, clean, 2,550 lb) · limit +3.8 G (POH §2.19)</p>
+  <aside class="notes"><p>Demonstrate the bank where stall speed passes 60 KIAS (about 46°, calculated: 60 ÷ 50 = 1.2, n = 1.44, cos⁻¹(1 ÷ 1.44) ≈ 46°), then where the load factor reaches 2 G (60°). Point out how flat the curve is to 30° and how steep it gets past 60°: that is why the AFH says a pilot should be reluctant to use bank angles greater than 30° in the base-to-final turn at low altitude (AFH p. 5-20).</p></aside>
+</section>
+
+<section class="s" data-title="Maneuvering speed and weight">
+  <div class="kick in"><span class="el gn">AI.II.D.K5</span><span class="el pt">MANEUVERING SPEED</span></div>
+  <h2 class="t ss in d1">Maneuvering speed goes down as the airplane gets lighter</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>Light, and in turbulence: 113 KIAS is too fast (POH §2.3, §4.9).</p>
+      <ul class="pts xs">
+        <li><b>Concept (PHAK)</b>: below it, one full deflection, one time, one axis, smooth air, without damage.</li>
+        <li><b>Lighter</b>: the POH: maneuvering speed decreases at lighter weight &ldquo;as the effects of aerodynamic forces become more pronounced.&rdquo;</li>
+        <li>The POH calls it <b>VO</b>: 113 KIAS at 2,550 lb, 98 KIAS at 1,917 lb.</li>
+      </ul>
+      <ol class="ws">
+        <li>VO new = 113 × √(1,917 ÷ 2,550)</li>
+        <li>= 113 × √0.752 = 113 × 0.867</li>
+        <li>= <b>98 KIAS</b>, matching the POH</li>
+      </ol>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 620" class="dg" role="img" aria-label="Two stall curves meeting the 3.8 G limit: heavy at 113 knots and light at 98 knots">
+        <path d="M40 520 L840 520 M40 520 L40 60" class="ax"/>
+        <path d="M40 140 L840 140" stroke="#ff5a5a" stroke-width="3" stroke-dasharray="12 8"/><text x="620" y="126" class="tr">+3.8 G limit</text>
+        <path d="M40.0 520.0 L80.0 518.1 L120.0 512.4 L160.0 502.9 L200.0 489.5 L240.0 472.4 L280.0 451.4 L320.0 426.7 L360.0 398.1 L400.0 365.7 L440.0 329.5 L480.0 289.5 L520.0 245.7 L560.0 198.1 L600.0 146.7 L605.0 140.0" fill="none" stroke="#26dcf2" stroke-width="5"/>
+        <path d="M40.0 520.0 L80.0 517.5 L120.0 509.9 L160.0 497.2 L200.0 479.5 L240.0 456.7 L280.0 428.8 L320.0 395.9 L360.0 357.9 L400.0 314.9 L440.0 266.8 L480.0 213.6 L520.0 155.4 L530.0 140.0" fill="none" stroke="#3dff8f" stroke-width="5"/>
+        <circle cx="605" cy="140" r="11" fill="#26dcf2"/><circle cx="530" cy="140" r="11" fill="#3dff8f"/>
+        <path d="M605 152 L605 520" class="gl"/><path d="M530 152 L530 520" class="gl"/>
+        <text x="612" y="556" class="tc mo">113</text><text x="470" y="556" class="tg mo">98</text>
+        <text x="618" y="330" class="tc">2,550 lb</text><text x="380" y="210" class="tg">1,917 lb</text>
+        <text x="60" y="90" class="sm">stall line: most G the wing can make</text>
+        <text x="440" y="600" text-anchor="middle" class="sm mo td">KIAS →   (concept sketch)</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C p. 5-35 (design maneuvering speed), pp. 5-34 to 5-35 (stall speed and √ load factor) · POH VB-2960 §2.3 (VO 113 KIAS at 2,550 lb, 98 at 1,917; linear interpolation allowed)</p>
+  <aside class="notes"><p>PHAK: design maneuvering speed is the speed below which you can move a single flight control, one time, to its full deflection, for one axis of airplane rotation only, in smooth air, without risk of damage. Rule of thumb for older GA airplanes: about 1.7 times the normal stall speed. The POH lists VO, maximum operating maneuvering speed, defined under FAR 23 Amendment 45: the maximum speed at which application of full available aerodynamic control will not overstress the airplane. POH §2.3 caution: maneuvering speed decreases at lighter weight; linear interpolation may be used for intermediate weights; do not exceed it in rough air.</p><p>Arithmetic: 1,917 ÷ 2,550 = 0.7518; √0.7518 = 0.8671; 113 × 0.8671 = 97.98, about 98. Interpolation for 2,200 lb: 98 + (2,200 − 1,917) ÷ (2,550 − 1,917) × 15 = 98 + 0.447 × 15 = 104.7. Why the square root works: stall speed varies with the square root of weight (lift equation, PHAK p. 5-5), and the corner where the stall line meets the G limit is that stall speed × √3.8, so the corner moves with √weight too. The POH's own pair, 113 and 98 KIAS, fits it exactly.</p><p>The square-root check at 2,200 lb, 113 × √(2,200 ÷ 2,550) = 113 × 0.929, also gives about 105 KIAS.</p></aside>
+</section>
+
+<section class="s" data-title="The V-g diagram">
+  <div class="kick in"><span class="el gn">AI.II.D.K5</span><span class="el pt">LOAD FACTORS IN DESIGN</span></div>
+  <h2 class="t ss in d1">The V-g diagram is the airplane's safe box of speed and G</h2>
+  <div class="row">
+    <div class="col w40 in d2">
+      <p class="why"><b>WHY</b>It shows why VO, VNO and VNE are where they are.</p>
+      <ul class="pts xs">
+        <li><b>Curved line</b>: the most G the wing can make; above it, it stalls first.</li>
+        <li><b>Limit lines</b>: +3.8 / −1.5 G (POH). Beyond: damage; beyond ultimate load: failure.</li>
+        <li><b>Corner</b>: where the curve meets +3.8. Slower, the wing stalls before it breaks.</li>
+        <li>Diagram in KCAS: the 50 KIAS stall reads about 56 KCAS on POH Fig. 5-3; 56 × √3.8 ≈ 109 KCAS, within about 2 kt of VO's 111 KCAS.</li>
+      </ul>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 600" class="dg" role="img" aria-label="V-g diagram for the Pilot 100i in knots calibrated airspeed with stall curve, plus 3.8 and minus 1.5 G limits, VNO and VNE">
+        <path d="M90 330 L559.4 94.4 L726.4 94.4 L726.4 423 L455.5 423 Z" fill="#3dff8f" fill-opacity=".05"/>
+        <rect x="610.3" y="94.4" width="116.1" height="328.6" fill="#ffb21e" fill-opacity=".14"/>
+        <rect x="90" y="40" width="636.4" height="54.4" fill="#ff4545" fill-opacity=".1"/>
+        <path d="M90 520 L860 520" class="ax"/><path d="M90 40 L90 540" class="ax"/><path d="M90 330 L860 330" stroke="#2a3646" stroke-width="2"/>
+        <g class="sm td"><text x="76" y="98" text-anchor="end">+3.8</text><text x="76" y="268" text-anchor="end">+1</text><text x="76" y="336" text-anchor="end">0</text><text x="76" y="428" text-anchor="end">−1.5</text>
+        <text x="305" y="546" text-anchor="middle">50</text><text x="520" y="546" text-anchor="middle">100</text><text x="735" y="546" text-anchor="middle">150</text></g>
+        <text x="470" y="580" text-anchor="middle" class="sm mo td">CALIBRATED AIRSPEED (KCAS)</text><text x="20" y="30" class="sm mo td">LOAD FACTOR (G)</text>
+        <path d="M90.0 330.0 L124.4 328.7 L158.8 324.9 L193.2 318.6 L227.6 309.8 L262.0 298.4 L296.4 284.4 L330.8 268.0 L365.2 249.0 L399.6 227.5 L434.0 203.5 L468.4 176.9 L502.8 147.8 L537.2 116.2 L559.4 94.4" fill="none" stroke="#26dcf2" stroke-width="5"/>
+        <path d="M90.0 330.0 L141.6 331.9 L193.2 337.4 L244.8 346.7 L296.4 359.7 L348.0 376.3 L399.6 396.7 L455.5 423.0" fill="none" stroke="#26dcf2" stroke-width="4" stroke-dasharray="10 8"/>
+        <path d="M559.4 94.4 L726.4 94.4" stroke="#ff5a5a" stroke-width="5"/><path d="M455.5 423 L726.4 423" stroke="#ff5a5a" stroke-width="5"/>
+        <path d="M726.4 94.4 L726.4 423" stroke="#ff5a5a" stroke-width="5"/><path d="M610.3 94.4 L610.3 423" stroke="#ffb21e" stroke-width="3" stroke-dasharray="8 6"/>
+        <circle cx="559.4" cy="94.4" r="10" fill="#fff"/><text x="575" y="80" class="sm tw">corner ≈ 109</text>
+        <path d="M567.3 520 L559 540 L575.6 540Z" fill="#26dcf2"/><text x="555" y="500" text-anchor="end" class="sm tc">VO 111 (113 KIAS)</text>
+        <text x="617" y="300" class="sm ta">VNO 121</text><text x="617" y="322" class="sm ta">(125 KIAS)</text>
+        <text x="736" y="280" class="sm tr">VNE 148</text><text x="736" y="302" class="sm tr">(154 KIAS)</text>
+        <text x="616" y="380" class="sm ta">caution:</text><text x="616" y="400" class="sm ta">smooth air</text>
+        <text x="180" y="200" class="sm tc">stall line</text><text x="160" y="452" class="sm tc">negative stall (shape illustrative)</text>
+        <text x="110" y="72" class="sm tr">above +3.8: structural damage</text>
+        <text x="330" y="300" class="sm tg">normal operating</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C p. 5-37 (V-g diagram) · POH VB-2960 §2.3 (KIAS and KCAS), §2.5, §2.19 (+3.8 / −1.5 G), Fig. 5-3 (calibration, chart reading) · corner speed calculated</p>
+  <aside class="notes"><p>PHAK: the V-g diagram shows the flight operating strength of the airplane. The lines of maximum lift capability show the load factor available aerodynamically: any load factor above this line is unavailable aerodynamically. Exceeding the positive limit load factor risks structural damage; beyond the ultimate load the structure fails. PHAK p. 5-34 lists normal category limit load factors of 3.8 to −1.52; the Pilot 100i POH lists +3.8 and −1.5 G.</p><p>Why VO is 113 KIAS and not 50 × √3.8 = 97: This diagram is drawn in KCAS because the POH gives VO, VNO and VNE in both KIAS and KCAS, and the airspeed system reads low near the stall (the PHAK's typical V-g diagram, Fig. 5-55, uses indicated airspeed in mph). POH Fig. 5-3 (2,550 lb, 0° flaps): the 0° flap line starts at 50 KIAS at about 56 KCAS (the chart reads 55 to 57). 56 × √3.8 = 56 × 1.949 = 109 KCAS; with 55 or 57 it is 107 or 111. POH §2.3 lists VO as 113 KIAS = 111 KCAS: the same corner within chart-reading accuracy. The certified number always governs. Speeds on the diagram are the POH KCAS values: VNO 125 KIAS = 121 KCAS, VNE 154 KIAS = 148 KCAS. The negative stall curve is drawn for shape only; the POH does not publish an inverted stall speed.</p><p>135 KIAS is in the caution range (125 to 154 KIAS): smooth air only. In turbulence, slow down below VO.</p></aside>
+</section>
+
+<section class="s" data-title="Torque and P-factor">
+  <div class="kick in"><span class="el gn">AI.II.D.K3</span><span class="el pt">LEFT-TURNING TENDENCIES</span></div>
+  <h2 class="t ss in d1">Torque rolls you left; P-factor yaws you left at high AOA</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>Full power on the takeoff roll, the nose wants to go left.</p>
+      <ul class="pts sm">
+        <li><b>Torque</b>: most US-built engines turn the propeller clockwise as seen from the pilot's seat; the airplane reacts the other way. On the takeoff roll, the left tire is loaded more, adding left yaw.</li>
+        <li><b>P-factor</b>: at high AOA the descending (right) blade takes a bigger bite, so thrust shifts right.</li>
+        <li><b>Worst</b>: high power, low airspeed, high AOA. <b>Fix</b>: right rudder.</li>
+      </ul>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 620" class="dg" role="img" aria-label="Torque: propeller clockwise and airplane rolling left. P-factor: descending right blade making more thrust at high angle of attack">
+        <text x="20" y="36" class="sm mo td">TORQUE · VIEW FROM BEHIND</text>
+        <use href="#pRear" transform="translate(215 330) scale(1.6)" color="#fff"/>
+        <circle cx="215" cy="330" r="82" fill="none" stroke="#5b6878" stroke-width="3" stroke-dasharray="8 8"/>
+        <path d="M215 228 A102 102 0 0 1 317 330" fill="none" stroke="#3dff8f" stroke-width="5" marker-end="url(#pm-gn)"/><text x="250" y="210" class="sm tg">prop: clockwise</text>
+        <path class="v vw" d="M45 330 L45 420"/><path class="v vw" d="M385 330 L385 250"/>
+        <text x="40" y="470" class="sm">airplane rolls left</text><text x="40" y="494" class="sm">(the reaction)</text>
+        <path d="M440 30 L440 600" class="gl"/>
+        <text x="470" y="36" class="sm mo td">P-FACTOR · COCKPIT VIEW</text>
+        <circle cx="665" cy="300" r="150" fill="none" stroke="#5b6878" stroke-width="3" stroke-dasharray="8 8"/>
+        <rect x="657" y="150" width="16" height="300" rx="8" fill="#8d9aab"/><circle cx="665" cy="300" r="20" fill="#cfd8e2"/>
+        <path class="v vg" d="M780 210 L780 390"/><text x="800" y="230" class="sm tg">down</text>
+        <path class="v vg th" d="M550 390 L550 220"/><text x="480" y="230" class="sm tg">up</text>
+        <circle cx="715" cy="300" r="12" fill="#ff5a5a"/><text x="470" y="480" class="sm tr">red dot: thrust center, shifted right</text>
+        <text x="730" y="440" class="sm tg">bigger bite</text><text x="480" y="440" class="sm tg">smaller bite</text>
+        <path class="v vw" d="M780 530 L560 530"/><text x="670" y="570" text-anchor="middle" class="sm">nose yaws left</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C ch. 5, Left Turning Tendencies pp. 5-31 to 5-33 (clockwise rotation: PHAK note, p. 5-31) · AFH FAA-H-8083-3C p. 3-19 · POH VB-2960 §1.7 (fixed-pitch propeller), §2.7 (IO-360-B4A)</p>
+  <aside class="notes"><p>PHAK: torque reaction follows Newton's third law; the engine and propeller rotate one way, the airplane tends to roll the other. On the ground during takeoff, the additional weight on the left main gear causes more ground friction on the left tire, a left yawing moment. P-factor (asymmetric loading): when the aircraft is flying at a high AOA, the bite of the downward moving blade is greater than that of the upward moving blade, moving the center of thrust to the right and yawing the nose left. For torque and P-factor the fix is right rudder to keep the ball centered (AFH 3C p. 3-19: torque and P-factor cause the airplane to roll and yaw left; counteract with right rudder and aileron).</p><p>Both are strongest at high power and low airspeed: takeoff, climb, power-on stalls and slow flight.</p><p>At a 110 KIAS cruise P-factor is small: at low AOA both blades meet the air at nearly the same angle.</p></aside>
+</section>
+
+<section class="s" data-title="Spiraling slipstream and gyroscopic precession">
+  <div class="kick in"><span class="el gn">AI.II.D.K3</span><span class="el pt">LEFT-TURNING TENDENCIES</span></div>
+  <h2 class="t ss in d1">The slipstream hits the fin; a spinning prop answers 90° later</h2>
+  <div class="row">
+    <div class="col w45 in d2">
+      <p class="why"><b>WHY</b>On the takeoff roll and in a power-on stall, your right foot is working for these.</p>
+      <ul class="pts sm">
+        <li><b>Spiraling slipstream</b>: the corkscrew of air strikes the left side of the fin. Strongest at high power, low speed; it stretches out and weakens as speed rises.</li>
+        <li><b>Gyroscopic precession</b>: a force on the propeller disc takes effect 90° ahead in the direction of rotation. Most noticeable when a tailwheel airplane's tail is raised; any pitching moment of the propeller disc causes a yawing moment.</li>
+      </ul>
+    </div>
+    <div class="fig in d3">
+      <svg viewBox="0 0 880 620" class="dg" role="img" aria-label="Top view of slipstream spiraling to the left side of the fin; propeller disc with a force at the top felt 90 degrees later at the right side">
+        <text x="20" y="36" class="sm mo td">SLIPSTREAM · TOP VIEW</text>
+        <use href="#pTop" transform="translate(215 330) scale(4)" color="#fff"/>
+        <path d="M215 220 C290 250 290 280 215 300 C140 320 140 350 215 370 C290 390 290 410 225 435" fill="none" stroke="#8fb7ff" stroke-width="4" stroke-dasharray="10 6" marker-end="url(#pm-sk)"/>
+        <text x="40" y="200" class="sm ts">slipstream</text>
+        <text x="20" y="520" class="sm">strikes the LEFT side of the fin</text>
+        <path class="v vw" d="M225 470 L290 470"/><text x="300" y="476" class="sm">tail right</text>
+        <path d="M250 150 A60 60 0 0 0 180 150" fill="none" stroke="#3dff8f" stroke-width="4" marker-end="url(#pm-gn)"/><text x="150" y="120" class="sm tg">nose left</text>
+        <path d="M440 30 L440 600" class="gl"/>
+        <text x="470" y="36" class="sm mo td">PRECESSION · DISC FROM THE COCKPIT</text>
+        <circle cx="665" cy="320" r="140" fill="#8d9aab" fill-opacity=".1" stroke="#8d9aab" stroke-width="4"/>
+        <path d="M665 140 A180 180 0 0 1 845 320" fill="none" stroke="#3dff8f" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#pm-gn)"/>
+        <text x="770" y="150" class="sm tg">rotation, 90°</text>
+        <circle cx="665" cy="180" r="14" fill="#8fb7ff"/><text x="480" y="130" class="sm ts">applied: top pushed</text><text x="480" y="152" class="sm ts">forward (tail rising)</text>
+        <circle cx="805" cy="320" r="14" fill="#ff5a5a"/><text x="480" y="520" class="sm tr">felt at the red dot, 90° later: right side</text><text x="480" y="544" class="sm tr">moves forward, nose yaws left</text>
+      </svg>
+    </div>
+  </div>
+  <p class="src">PHAK FAA-H-8083-25C pp. 5-31 to 5-32, Left Turning Tendencies (corkscrew effect, gyroscopic action), glossary (spiraling slipstream: left side of the fin)</p>
+  <aside class="notes"><p>PHAK: the high-speed rotation of the propeller gives a corkscrew or spiraling rotation to the slipstream. At high propeller speed and low forward speed (takeoff, power-on stall approaches) the spiral is very compact and exerts a strong sideward force on the vertical tail, yawing the airplane left; as forward speed increases the spiral elongates and becomes less effective. Gyroscopic action: when a force is applied to deflect the propeller out of its plane of rotation, the resulting force takes effect 90° ahead of and in the direction of rotation. Most noticeable on takeoff in tailwheel aircraft when the tail is raised.</p><p>Recap for the section: torque, the spiraling slipstream and P-factor all yaw the nose left and are strongest at high power and low airspeed; the fix is right rudder to keep the ball centered. Precession acts only while the propeller disc is being pitched or yawed, and its direction depends on where the force is applied: raising a tailwheel airplane's tail yaws the nose left. PHAK: use elevator and rudder to prevent the undesired pitching and yawing. Note also that the corkscrew flow gives a rolling moment to the right, opposite to the torque roll (PHAK p. 5-31).</p><p>In a nosewheel trainer gyroscopic precession matters least of the four tendencies: the pitch changes are small and slow compared with raising a tailwheel's tail.</p></aside>
+</section>
+
+<section class="s" data-title="Risk management (R1)">
+  <div class="kick in"><span class="el gn">AI.II.D.R1</span><span class="el pt">RISK MANAGEMENT</span></div>
+  <h2 class="t ss in d1">Each aerodynamic principle is a hazard to identify and a risk to manage</h2>
+  <p class="lead in d2" style="font-size:22px;margin:0 0 12px">RMH: "a hazard is a condition that could cause an accident." The risk is the probability and predicted severity of its consequences. Identify, analyze, respond.</p>
+  <table class="tb sm in d3" style="font-size:19px">
+    <tr><th style="width:24%">Hazard (principle)</th><th>How to manage it</th><th style="width:20%">Source</th></tr>
+    <tr><td>Exceeding the critical AOA</td><td>A stall can occur at any airspeed, attitude and power setting. Recover by reducing AOA first; do not control bank before reducing AOA.</td><td>AFH pp. 5-9, 5-16</td></tr>
+    <tr><td>Load factor in turns</td><td>Stall speed rises with √load factor. Base-to-final at low altitude: be reluctant to use more than 30° of bank; no skidding turns.</td><td>PHAK p. 5-34 · AFH p. 5-20</td></tr>
+    <tr><td>Overstressing the structure</td><td>Stay within +3.8 / −1.5 G. Full or abrupt inputs only below VO for the weight; even below VA, multiple or combined full inputs are not protected.</td><td>POH §2.3, §2.19 · PHAK pp. 5-35, 5-36</td></tr>
+    <tr><td>Turbulence</td><td>Reduce airspeed to VO when turbulence is encountered or expected; the yellow arc (125 to 154 KIAS) is smooth air only.</td><td>POH §4.9, §2.5</td></tr>
+    <tr><td>Turning tendency</td><td>Strongest at high power, low airspeed, high AOA: right rudder to keep the ball centered.</td><td>PHAK pp. 5-31 to 5-33</td></tr>
+    <tr><td>Wingtip vortices</td><td>Note rotation and touchdown points; stay at or above the larger aircraft's path; 2 minutes after a low approach.</td><td>AIM 7-4-6</td></tr>
+    <tr><td>CG near or past the aft limit</td><td>Less stable and less controllable; harder stall and spin recovery. Load within POH CG limits.</td><td>PHAK pp. 5-43, 5-44 · POH §2.15</td></tr>
+  </table>
+  <p class="src">RMH FAA-H-8083-2A ch. 3 (hazard, risk) · AFH FAA-H-8083-3C ch. 5 · PHAK FAA-H-8083-25C ch. 5 · POH VB-2960 · AIM 7-4-6</p>
+  <aside class="notes"><p>R1 asks the applicant to explain and teach how to identify and manage risk associated with the basic aerodynamic principles of flight. Teach it as a hazard list the student can recognize in flight: each row is a principle from this lesson and what to do about it.</p><p>RMH ch. 3 quotes 14 CFR 5.5: a hazard is a condition that could foreseeably cause or contribute to an aircraft accident; risk is the composite of predicted severity and likelihood of the potential effect of a hazard. PHAK p. 5-36: a thorough knowledge of load factors and VA aids in preventing two of the most serious types of accidents: stalls from steep turns or excessive maneuvering near the ground, and structural failures during acrobatics or other violent maneuvers resulting from loss of control.</p><p>PHAK p. 5-36 also warns: avoid rapid and large alternating control inputs, especially combined with large changes in pitch, roll or yaw, as they may result in structural failures at any speed, including below VA.</p></aside>
+</section>
+
+<section class="s" data-title="Delivering the instruction (S1)">
+  <div class="kick in"><span class="el gn">AI.II.D.S1</span><span class="el pt">INSTRUCTION</span></div>
+  <h2 class="t ss in d1">S1: teach at least three of K1 to K6, block by block</h2>
+  <div class="quote in d2" style="font-size:23px;max-width:1700px">Deliver instruction on principles of flight, including at least three of the elements listed in K1 through K6.<cite>FAA-S-ACS-25, AI.II.D.S1 (exact)</cite></div>
+  <div class="grid2 in d3" style="gap:22px;margin-top:18px">
+    <div class="card cy"><h3>Organize the development</h3><p style="font-size:21px">AIH: the instructor organizes the material logically to show the relationships of the main points, "from past to present, simple to complex, known to unknown, and most frequently used to least used."</p><p class="dsrc">AIH FAA-H-8083-9B p. 5-10</p></div>
+    <div class="card gn"><h3>Build on what they know</h3><p style="font-size:21px">AIH: aviation training "has traditionally followed a building block concept. This means new learning and habit patterns are based on a solid foundation of experience and/or old learning."</p><p class="dsrc">AIH FAA-H-8083-9B p. 3-40</p></div>
+    <div class="card mg" style="grid-column:1/-1"><h3>One way to choose three or more elements in this lesson</h3><p style="font-size:21px"><b>K4</b> forces (climb and turn diagrams) → <b>K5</b> load factor (bank table, V-g diagram) → <b>K3</b> turning tendency (right rudder at high power, low airspeed). Each one builds on the slide before it.</p><p class="dsrc">This lesson, sections 1, 5 and 6</p></div>
+  </div>
+  <p class="src">FAA-S-ACS-25 AI.II.D.S1 · AIH FAA-H-8083-9B pp. 3-40, 5-10</p>
+  <aside class="notes"><p>The ACS does not prescribe which three elements to choose; the K4, K5, K3 path is only one option. Any three of K1 to K6, taught clearly with the diagrams in this lesson, meets the wording of S1.</p></aside>
+</section>
+
+</div></div>
+<div id="bar"><div id="barf"></div></div>
+<div id="nav">
+  <button class="nv" id="bPrev" aria-label="Previous">‹</button>
+  <button class="nv" id="bReplay" aria-label="Replay animation">↻</button>
+  <button class="nv" id="bNotes" aria-label="Speaker notes">N</button>
+  <button class="nv" id="bOv" aria-label="All slides">▦</button>
+  <button class="nv" id="bNext" aria-label="Next">›</button>
+</div>
+<div id="notesp"></div>
+<div id="ov"><h2>All slides</h2><div id="ovg"></div><button class="nv" id="ovClose" aria-label="Close">×</button></div>
+<div id="help">← → move · N notes · O overview · R replay · F fullscreen</div>
+<script src="../../maneuvers/_deck/deck.js"></script>
+<script src="extra.js"></script>
+</body>
+</html>

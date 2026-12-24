@@ -1,0 +1,608 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Engine Failure During Takeoff Before VMC (Simulated) · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Engine Failure During Takeoff Before VMC (Simulated)","codes":["PA.IX.E","CA.IX.E","AI.XII.E"],"aircraft":"Piper Seminole · PA-44-180","back":"../../#maneuvers",
+"acs":{"PA.IX.E":["K1","K2","K3","R1","R2","R3","S1","S2"],
+"CA.IX.E":["K1","K2","K3","R1","R2","R3","S1","S2"],
+"AI.XII.E":["K1","K2","K3","K4","R1","R2","R3","S1","S2","S3"]}}</script>
+<!-- Twin (PA-44 style) top-view sprite, nose up, drawn for this deck. The engine's #ac-* sprites are single-engine. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="tw-top" fill="currentColor">
+  <path d="M-38-4h76v7h-76z"/>
+  <path d="M-17.5-11c0-4.5 2-7 4.5-7s4.5 2.5 4.5 7V9h-9z"/>
+  <path d="M8.5-11c0-4.5 2-7 4.5-7s4.5 2.5 4.5 7V9h-9z"/>
+  <path d="M0-31c2.9 0 4.4 4 4.4 10V15l-1.8 10h-5.2l-1.8-10V-21c0-6 1.5-10 4.4-10z"/>
+  <path d="M-12.5 21h25v4h-25z"/>
+  <path d="M-21-19.6h16M5-19.6h16" stroke="currentColor" stroke-width="1.6" opacity=".75"/>
+  <circle cy="-22" r="1.6" fill="#0b1424"/>
+</g>
+</defs></svg>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Multiengine · AMEL</span>Private · Commercial · CFI</div>
+  <h1 class="b" style="margin-top:26px">Engine Failure<br>Before V<sub style="font-size:.5em">MC</sub></h1>
+  <div class="sub b">Simulated · on the takeoff roll · close both throttles · keep it straight</div>
+  <div class="codes b"><span><b>PA.IX.E</b> Private ACS-6C</span><span><b>CA.IX.E</b> Commercial ACS-7B</span><span><b>AI.XII.E</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:110px;top:140px;width:860px;height:520px">
+    <svg class="dw" viewBox="0 0 1000 600">
+      <rect x="30" y="200" width="940" height="190" rx="6" fill="#141c2a" stroke="#2a3a58" stroke-width="3"/>
+      <path d="M50 295H950" stroke="#f7f4ec" stroke-width="4" stroke-dasharray="34 26" opacity=".55"/>
+      <path class="ghost" d="M90 295H860"/>
+      <path id="hero" class="path draw" data-dur="2.4" d="M90 295H420C470 295 505 272 545 266C585 260 620 280 655 288C695 296 740 295 820 295"/>
+      <g class="b" data-d=".6"><circle class="pt" cx="90" cy="295" r="10"/><text class="lbl" x="40" y="170">BRAKE RELEASE</text></g>
+      <g class="b" data-d="1.1"><circle cx="420" cy="295" r="12" fill="#ff4d5e"/><text class="lbl" x="320" y="440" style="fill:#ff4d5e">ENGINE CUT</text><text class="lbl" x="320" y="470" style="fill:#ff4d5e">≤ 50% OF V<tspan font-size="15" dy="5">MC</tspan></text></g>
+      <g class="b" data-d="1.5"><text class="lbl" x="440" y="120" style="fill:#ffb21f">BOTH THROTTLES CLOSED</text><path d="M548 130V240" stroke="#ffb21f" stroke-width="3" marker-end="url(#arw-am)"/></g>
+      <g class="b" data-d="1.9"><circle class="pt" cx="820" cy="295" r="10" style="fill:#3fe08f"/><text class="lbl" x="660" y="440" style="fill:#3fe08f">STOPPED, UNDER</text><text class="lbl" x="660" y="470" style="fill:#3fe08f">CONTROL, ON CENTERLINE</text></g>
+      <use href="#tw-top" class="fly acft" data-path="#hero" data-dur="6" data-scale="2.6" data-loop/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers one multiengine task for three tests: Private (PA.IX.E), Commercial (CA.IX.E) and Flight Instructor (AI.XII.E). The airplane is the Piper Seminole PA-44-180 with Garmin G1000. Airplane numbers come from the Seminole POH (VB-2636); the standard procedure comes from the Paragon PA-44 Pilot Training Supplement (PTS REV 4.0, 08/2024 version), Task D, Engine Failure During Takeoff Below VMC (Rejected Takeoff), p. 91.</p><p>The hero drawing: both engines at takeoff power, the evaluator simulates a failure early in the roll (before 50 percent of the calculated VMC), the airplane yaws toward the failed side, the pilot closes both throttles and keeps the airplane straight with rudder and brakes. The twin is drawn from the top for this deck; the size of the swerve is drawn for illustration only.</p></aside>
+</section>
+
+<!-- 2 ROUTE -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Four legs: why, the knowledge, the Seminole procedure, the standard</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M80 440C300 440 300 150 560 150S840 420 1100 420 1380 160 1620 180"/>
+      <g class="b" data-d=".4"><circle cx="80" cy="440" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="40" y="510">1 · Why</text><text class="lbl" x="40" y="542">objective · below V<tspan font-size="15" dy="5">MC</tspan></text></g>
+      <g class="b" data-d=".8"><circle cx="560" cy="150" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="470" y="90">2 · Knowledge K1–K3</text><text class="lbl" x="470" y="56">V<tspan font-size="15" dy="5">MC</tspan><tspan dy="-5"> factors · red and blue line · accelerate-stop</tspan></text></g>
+      <g class="b" data-d="1.2"><circle cx="1100" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="980" y="490">3 · Seminole procedure</text><text class="lbl" x="980" y="522">Paragon Task D · POH checklist</text></g>
+      <g class="b" data-d="1.6"><circle cx="1620" cy="180" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1340" y="110">4 · Standards</text><text class="lbl" x="1340" y="76">R1–R3 · S1–S2 · teaching it</text></g>
+      <use href="#tw-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.5"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>The deck ends on the teaching slide. The FAA handbooks give no common-errors list for this task, so per the owner's rule there is no errors slide; the CFI covers AI.XII.E.K4 and S3 verbally.</p></aside>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS</span>Objective · PA.IX.E · CA.IX.E · AI.XII.E</div>
+  <h2 class="b">The test: knowledge, risk and skill for an engine failure before V<sub style="font-size:.55em">MC</sub></h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">Private and Commercial · objective</span>“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with engine failure during takeoff before minimum controllable airspeed (V<sub>MC</sub>).”</div>
+      <div class="call faa b"><span class="lbl">CFI AI.XII.E · objective</span>“To determine the applicant understands engine failure during takeoff, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.”</div>
+      <div class="call b"><span class="lbl">Task note · all three</span>“See Appendix 2: Safety of Flight and Appendix 3: Aircraft, Equipment, and Operational Requirements &amp; Limitations for information related to this Task.”</div>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/afh-13-18.webp" alt="FAA illustration of a twin on a runway: if the engine fails at or before lift-off, abort the takeoff; callout 2, if the engine fails after lift-off: 1. maintain directional control, 2. close both throttles; the path continues down the runway and off its far end"></div>
+      <figcaption><b>Figure 13-18.</b> Engine failure on takeoff, landing gear down. AFH p. 13-30</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 54 · FAA-S-ACS-7B p. 55 · FAA-S-ACS-25 p. 83 · AFH FAA-H-8083-3C Figure 13-18, p. 13-30</div>
+  <aside class="notes"><p>Read both objectives. The CFI objective adds “provide effective instruction”: the CFI applicant flies the task and teaches it at the same time.</p><p>The task is tagged AMEL and AMES. Seaplane (AMES) material is skipped by the owner's decision; this deck teaches the land airplane (AMEL), where S2 says “apply brakes”.</p><p>Figure 13-18 is the AFH picture of the first takeoff scenario: callout 1 is this task (failure at or before lift-off: abort). Callout 2 belongs to the Engine Failure After Liftoff task.</p></aside>
+</section>
+
+<!-- 4 WHY -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 13-1 · 13-15</span>Why it matters</div>
+  <h2 class="b">Below V<sub style="font-size:.55em">MC</sub> on the runway there is only one answer: reject the takeoff</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 13-15 · on the ground</span>“If an engine fails below V<sub>MC</sub> while the airplane is on the ground, the takeoff needs to be rejected. Directional control can only be maintained by promptly closing both throttles and using rudder and brakes as required.”</div>
+      <div class="call faa b"><span class="lbl">AFH 13-15 · airborne</span>“If an engine fails below V<sub>MC</sub> while airborne, directional control is not possible with the remaining engine producing takeoff power. On takeoffs, therefore, the airplane should never be airborne before the airspeed exceeds V<sub>MC</sub>.”</div>
+    </div>
+    <div class="col w40">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="50">0</span><small>%</small></div><div class="k">Power lost with one engine</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="80">0</span>–<span class="count" data-to="90">0</span><small>%</small></div><div class="k">Climb performance lost</div><div class="s2">AFH 13-1</div></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 13-1</span>“In a multiengine airplane, loss of thrust from one engine affects both performance and control.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 13-1, 13-15</div>
+  <aside class="notes"><p>Two ideas: performance and control. Below VMC, control is the whole problem. With one engine at takeoff power and the airplane slower than VMC, the rudder cannot overcome the yaw; the only way to remove the yaw is to remove the thrust, which means closing both throttles.</p><p>AFH 13-15 also says pilots should use the manufacturer's recommended rotation speed; if none is published, a minimum of VMC plus 5 knots is used for VR. The Seminole POH gives 75 KIAS for a normal takeoff.</p></aside>
+</section>
+
+<!-- 5 SECTION KNOWLEDGE -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K1 · K2 · K3 · AI K1–K3</div>
+  <h2 class="b" style="font-size:100px">V<sub style="font-size:.55em">MC</sub>, the red and blue lines,<br>and the runway you need</h2>
+</section>
+
+<!-- 6 VMC DEFINITION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · K2</span>What VMC is, and what it is not</div>
+  <h2 class="b sm">V<sub style="font-size:.55em">MC</sub> is about directional control only, never about climb</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3>Current rule · 14 CFR 23.2135(c), as quoted in the AFH</h3><p>V<sub>MC</sub> is “the calibrated airspeed at which, following the sudden critical loss of thrust, it is possible to maintain control of the airplane.”</p></div>
+      <div class="card b"><h3>Historical rule · 14 CFR 23.149 (still applies to airplanes certified under it)</h3><p>“…when the critical engine is suddenly made inoperative, it is possible to maintain control of the airplane with that engine still inoperative, and thereafter maintain straight flight at the same speed with an angle of bank of not more than 5 degrees.”</p></div>
+      <div class="call faa b"><span class="lbl">AFH 13-2</span>“There is no requirement under either determination that the airplane be capable of climbing at this airspeed. V<sub>MC</sub> only addresses directional control.”</div>
+    </div>
+    <div class="col w40">
+      <div class="call poh b"><span class="lbl">Seminole POH 1.23 · Vmca</span>“Air Minimum Control Speed is the minimum flight speed at which the airplane is directionally controllable as determined in accordance with Federal Aviation Regulations. Airplane certification conditions include one engine becoming inoperative and windmilling. not more than a 5º bank towards the operative engine, takeoff power on operative engine, landing gear up, flaps in takeoff position, and most rearward C.G.”</div>
+      <div class="call poh b"><span class="lbl">Seminole POH 2.3 · note</span>“Vmca for this airplane is defined by aerodynamic stall.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 13-2 (14 CFR 23.2135(c), 23.149) · Seminole POH VB-2636 pp. 1-11, 2-2</div>
+  <aside class="notes"><p>The POH text is quoted word for word, including its punctuation (“windmilling. not more than”).</p><p>The POH note matters for teaching: the published Vmca of 56 KIAS is set by the aerodynamic stall, not by running out of rudder. The AFH (p. 13-27) explains that a VMC demonstration may not be possible in airplanes whose VMC is equal to or less than VS. This task never gets near that region, because the simulated failure comes at half of VMC or less, on the ground.</p></aside>
+</section>
+
+<!-- 7 ASYMMETRIC THRUST / CRITICAL ENGINE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1</span>Asymmetric thrust and the critical engine</div>
+  <h2 class="b sm">The Seminole's counter-rotating propellers remove the critical engine</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/afh-13-12.webp" alt="FAA illustration of two twins seen from above: with conventional rotation, the descending blade of the right engine is farther from the centerline than the left engine's, so losing the left engine (the critical engine) leaves the longer thrust arm"></div>
+      <figcaption><b>Figure 13-12.</b> Forces created during single-engine operation. AFH p. 13-24</figcaption></figure>
+    <div class="col">
+      <div class="draw-box" style="flex:0 0 400px">
+        <svg class="dw" viewBox="0 0 900 340">
+          <use href="#tw-top" class="acft" transform="translate(450 180) scale(5)"/>
+          <path class="draw" data-d=".4" d="M387 68A46 14 0 1 1 381 96" stroke="#ffb21f" stroke-width="4" fill="none" marker-end="url(#arw-am)"/>
+          <path class="draw" data-d=".6" d="M513 68A46 14 0 1 0 519 96" stroke="#ffb21f" stroke-width="4" fill="none" marker-end="url(#arw-am)"/>
+          <text class="lbl b" x="120" y="60" data-d=".8" style="fill:#ffb21f">LEFT: clockwise</text>
+          <text class="lbl b" x="560" y="60" data-d=".8" style="fill:#ffb21f">RIGHT: counterclockwise</text>
+          <path class="draw" data-d="1.2" d="M408 150V90" stroke="#2ad8f0" stroke-width="5" marker-end="url(#arw-cy)"/>
+          <path class="draw" data-d="1.2" d="M492 150V90" stroke="#2ad8f0" stroke-width="5" marker-end="url(#arw-cy)"/>
+          <text class="lbl b" x="40" y="320" data-d="1.6" style="fill:#2ad8f0">Descending blades both inboard: equal arms</text>
+        </svg>
+      </div>
+      <div class="call poh b"><span class="lbl">Seminole POH 7.5</span>“Asymmetric thrust during takeoff and climb is eliminated by the counter-rotation of the engines: the left engine rotates in a clockwise direction when viewed from the cockpit, and the right engine rotates counterclockwise.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-23, 13-24, Figure 13-12 · Seminole POH VB-2636 pp. 7-2, 7-3 · drawing by Savary Lesson Plans (blade geometry derived from the rotation directions)</div>
+  <aside class="notes"><p>AFH 13-24: with a counter-rotating right engine, “the degree of asymmetrical thrust is the same with either engine inoperative. No engine is more critical than the other, and a VMC demonstration may be performed with either engine windmilling.”</p><p>AFH 13-23: on twins whose engines both turn clockwise as seen from the pilot's seat, the left engine is critical. P-factor makes the descending blade produce more thrust; the right engine's descending blade is farther from the CG, so losing the left engine leaves the larger yawing moment.</p><p>POH 7-3: “Counter-rotating propellers provide balanced thrust during takeoff and climb which eliminates the critical engine factor in single-engine flight.” The POH still uses the phrase “asymmetric thrust … is eliminated” about normal two-engine operation; with one engine failed the thrust is of course asymmetric, just equally so on either side.</p><p>How the drawing was made: left engine clockwise from behind means its right-side (inboard) blade is descending; the right engine turning counterclockwise has its left-side (inboard) blade descending. Both thrust lines sit inboard, at equal distances.</p></aside>
+</section>
+
+<!-- 8 FACTORS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · AI K1</span>Factors affecting VMC</div>
+  <h2 class="b sm">V<sub style="font-size:.55em">MC</sub> is a fixed number only under its certification conditions</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 700">
+        <g class="lbl" style="font-size:24px">
+          <text x="10" y="60">More power on the operating engine</text>
+          <text x="10" y="130">Lower density altitude (sea level, cold)</text>
+          <text x="10" y="200">Windmilling propeller, low pitch</text>
+          <text x="10" y="270">CG moved aft</text>
+          <text x="10" y="340">Lighter weight</text>
+          <text x="10" y="410">Landing gear retracted</text>
+          <text x="10" y="480">Less bank toward the good engine</text>
+          <text x="10" y="550">Flaps extended <tspan style="fill:#2ad8f0">(Paragon)</tspan></text>
+          <text x="10" y="620">In ground effect <tspan style="fill:#2ad8f0">(Paragon)</tspan></text>
+        </g>
+        <g stroke-width="6" fill="none">
+          <path class="draw" data-d=".3" d="M760 72V30" stroke="#ff4d5e" marker-end="url(#arw-rd)"/>
+          <path class="draw" data-d=".5" d="M760 142V100" stroke="#ff4d5e" marker-end="url(#arw-rd)"/>
+          <path class="draw" data-d=".7" d="M760 212V170" stroke="#ff4d5e" marker-end="url(#arw-rd)"/>
+          <path class="draw" data-d=".9" d="M760 282V240" stroke="#ff4d5e" marker-end="url(#arw-rd)"/>
+          <path class="draw" data-d="1.1" d="M760 352V310" stroke="#ff4d5e" marker-end="url(#arw-rd)"/>
+          <path class="draw" data-d="1.3" d="M760 422V380" stroke="#ff4d5e" marker-end="url(#arw-rd)"/>
+          <path class="draw" data-d="1.5" d="M760 492V450" stroke="#ff4d5e" marker-end="url(#arw-rd)"/>
+          <path class="draw" data-d="1.7" d="M760 520V562" stroke="#3fe08f" marker-end="url(#arw-gr)"/>
+          <path class="draw" data-d="1.9" d="M760 632V590" stroke="#ff4d5e" marker-end="url(#arw-rd)"/>
+        </g>
+        <g class="lbl"><text x="800" y="60" style="fill:#ff4d5e">V<tspan font-size="15" dy="5">MC</tspan><tspan dy="-5"> ↑</tspan></text><text x="800" y="550" style="fill:#3fe08f">V<tspan font-size="15" dy="5">MC</tspan><tspan dy="-5"> ↓</tspan></text></g>
+        <text class="lbl b" x="10" y="690" data-d="2.2" style="fill:#8592a8">Red = raises V<tspan font-size="15" dy="5">MC</tspan><tspan dy="-5"> (less margin) · green = lowers it</tspan></text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 13-23</span>“V<sub>MC</sub> is a fixed airspeed only for the very specific set of circumstances under which it was determined during aircraft certification… The V<sub>MC</sub> noted in practice and demonstration, or in actual OEI operation, could be less or even greater than the published value, depending on conditions and pilot technique.”</div>
+      <div class="call pf b"><span class="lbl">Memory aid · Paragon p. 79 · STRAWFLOP</span><b>S</b>tandard day at sea level · <b>T</b>akeoff power · <b>R</b>oll into the good engine (up to 5°) · <b>A</b>ft CG · <b>W</b>eight (most unfavorable, light) · <b>F</b>laps in takeoff position · <b>L</b>anding gear retracted · <b>O</b>ut of ground effect · <b>P</b>ropeller windmilling</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-23 to 13-25 · Paragon PA-44 PTS pp. 79–82 (flaps, ground effect) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 13-24/25 (historical 14 CFR 23.149 conditions): maximum available takeoff power (VMC rises as power on the operating engine increases; with normally aspirated engines it is highest at takeoff power and sea level and decreases with altitude); propeller controls in the takeoff position (VMC is highest with the critical engine windmilling at low pitch, high rpm); most unfavorable weight and CG (VMC rises as the CG moves aft because the rudder's arm shrinks; VMC rises as weight is reduced); landing gear retracted (extended gear aids directional stability, which tends to decrease VMC); flaps in the takeoff position (for most twins 0°); trimmed for takeoff; airborne with ground effect negligible; up to 5° of bank.</p><p>The AFH states no direction for flaps or ground effect. Those two arrows come from Paragon (p. 81: flaps add drag and a stabilizing effect which reduce VMC; p. 82: in ground effect the extra thrust available increases VMC). Paragon also notes the Seminole flaps takeoff position is 0°.</p><p>STRAWFLOP is Paragon's memory aid, not an FAA term.</p></aside>
+</section>
+
+<!-- 9 CG AND BANK -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1</span>CG and bank angle</div>
+  <h2 class="b sm">An aft CG shortens the rudder's arm; wings level costs about 3 knots a degree</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/afh-13-13.webp" alt="FAA illustration: two twins with one engine inoperative; moving the CG aft shortens arm B from the CG to the rudder, so the rudder force R must be larger to balance thrust T times arm A"></div>
+      <figcaption><b>Figure 13-13.</b> Effect of CG location on yaw. AFH p. 13-25</figcaption></figure>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 13-24 · CG</span>“V<sub>MC</sub> increases as the center-of-gravity (CG) is moved aft. The moment arm of the rudder is reduced and therefore its effectivity is reduced as the CG is moved aft.”</div>
+      <div class="stats">
+        <div class="stat b"><div class="v">&gt;<span class="count" data-to="3">0</span><small>kt</small></div><div class="k">Per degree, 5° to wings level</div></div>
+        <div class="stat b"><div class="v">≈<span class="count" data-to="20">0</span><small>kt</small></div><div class="k">Above published V<sub>MC</sub></div><div class="s2">wings held level</div></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 13-25 · bank</span>“V<sub>MC</sub> increases as bank angle decreases… loss of directional control may be experienced at speeds almost 20 knots above published V<sub>MC</sub> when the wings are held level.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 13-24, 13-25, Figure 13-13</div>
+  <aside class="notes"><p>In the figure, B × R = A × T: the rudder force R times its arm B must balance the thrust T times its arm A. Move the CG aft and B gets shorter, so R must grow; the speed at which full rudder is just enough therefore rises.</p><p>On the runway the airplane is wings level, with the wheels on the ground: these are not the conditions behind the published number, which assumes up to 5° of bank and an airborne airplane with ground effect negligible (AFH 13-24, 13-25).</p></aside>
+</section>
+
+<!-- 10 RED LINE BLUE LINE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · AI K2</span>Red line and blue line</div>
+  <h2 class="b sm">Two radial lines on the airspeed indicator: red for control, blue for climb</h2>
+  <div class="row">
+    <figure class="fig b l" style="flex:0 0 36%"><div class="im"><img src="img/afh-13-1.webp" alt="FAA airspeed indicator for a multiengine airplane with a red radial line at the low end (VMC) and a blue radial line (VYSE) within the green arc"></div>
+      <figcaption><b>Figure 13-1.</b> Airspeed indicator markings for a multiengine airplane. AFH p. 13-2</figcaption></figure>
+    <div class="col">
+      <div class="draw-box" style="flex:0 0 200px">
+        <svg class="dw" viewBox="0 0 1000 250">
+          <line x1="40" y1="130" x2="960" y2="130" stroke="#2a3a58" stroke-width="16" stroke-linecap="round"/>
+          <path class="draw" data-dur="2.2" d="M40 130H960" stroke="#c6cfdd" stroke-width="6"/>
+          <g class="lbl" style="font-size:20px" fill="#8592a8"><text x="30" y="180">0</text><text x="470" y="180">50</text><text x="930" y="180">100</text></g>
+          <g class="b" data-d=".5"><line x1="298" y1="96" x2="298" y2="164" stroke="#ffb21f" stroke-width="6"/><text class="lbl" x="200" y="80" style="fill:#ffb21f">28 · ½ V<tspan font-size="15" dy="5">MC</tspan></text></g>
+          <g class="b" data-d=".9"><line x1="555" y1="90" x2="555" y2="170" stroke="#ff4d5e" stroke-width="10"/><text class="lbl" x="500" y="222" style="fill:#ff4d5e">56 red</text></g>
+          <g class="b" data-d="1.3"><line x1="730" y1="96" x2="730" y2="164" stroke="#f7f4ec" stroke-width="5"/><text class="lbl" x="660" y="80">75 V<tspan font-size="15" dy="5">R</tspan></text></g>
+          <g class="b" data-d="1.7"><line x1="849" y1="90" x2="849" y2="170" stroke="#2ad8f0" stroke-width="10"/><text class="lbl" x="800" y="222" style="fill:#2ad8f0">88 blue</text></g>
+        </svg>
+      </div>
+      <table class="t b">
+        <tr><th>Seminole marking</th><th>Meaning (POH 2.5)</th><th>KIAS</th></tr>
+        <tr><td class="k" style="color:#ff4d5e">Red line</td><td>One Engine Inoperative Air Minimum Control Speed</td><td class="n">56</td></tr>
+        <tr><td class="k" style="color:#2ad8f0">Blue line</td><td>One Engine Inoperative Best Rate of Climb Speed</td><td class="n">88</td></tr>
+        <tr><td class="k">V<sub>XSE</sub></td><td>One engine inoperative best angle of climb (POH 3.3)</td><td class="n">82</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">AFH 13-1</span>V<sub>YSE</sub>: “best rate of climb speed with OEI.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-1, 13-2, Figure 13-1 · Seminole POH VB-2636 pp. 2-2, 3-7, 4-17 · 28 KIAS = 50% × 56 KIAS (calculated) · scale drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The G1000 shows these speeds on the PFD airspeed tape; the FAA figure shows a round-dial indicator with the same two radial lines.</p><p>AFH 13-1 in full: VYSE is the “best rate of climb speed with OEI. Marked with a blue radial line on most airspeed indicators.” Above the single-engine absolute ceiling, VYSE yields the minimum rate of sink. Paragon p. 13 repeats the POH markings: blue line 88 KTS, red line 56 KTS.</p><p>Calculated: 50 percent of the published 56 KIAS is 28 KIAS. The ACS says the simulated failure should come “prior to reaching 50 percent of the calculated VMC”.</p><p>VR 75 KIAS is from the POH normal takeoff checklist (p. 4-17) and Paragon Task A step 8.</p></aside>
+</section>
+
+<!-- 11 ACCELERATE-STOP -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · AI K3</span>Accelerate-stop distance</div>
+  <h2 class="b sm">Accelerate-stop: speed up to V<sub style="font-size:.55em">R</sub>, lose an engine, and stop</h2>
+  <figure class="fig b" style="flex:0 0 430px"><div class="im"><img src="img/afh-13-5a.webp" alt="FAA illustration: from brake release a twin accelerates to VR or VLOF; the accelerate-stop distance continues from there to a full stop on the runway, while the accelerate-go distance continues the takeoff to 50 feet"></div>
+    <figcaption><b>Figure 13-5A.</b> Accelerate-stop distance and accelerate-go distance. AFH p. 13-10</figcaption></figure>
+  <div class="row" style="margin-top:22px">
+    <div class="call faa b"><span class="lbl">AFH 13-10</span>“Accelerate-stop distance is the runway length required to accelerate to a specified speed (either V<sub>R</sub> or V<sub>LOF</sub>, as specified by the manufacturer), experience an engine failure, and bring the airplane to a complete stop.”</div>
+    <div class="call poh b"><span class="lbl">Seminole POH 1.23</span>“Accelerate-stop Distance: The distance required to accelerate an airplane to a specified speed and, assuming failure of an engine at the instant that speed is attained; to bring the airplane to a stop.”</div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 13-10, Figure 13-5A · Seminole POH VB-2636 p. 1-13</div>
+  <aside class="notes"><p>Accelerate-go distance (Figure 13-5A, upper part) belongs to the next task, Engine Failure After Liftoff (K3 there is “accelerate/stop and accelerate/go distances”). In this task only accelerate-stop is tested.</p><p>Point out the red mark at VR/VLOF: the accelerate-stop number assumes the failure at that speed. This task's simulated failure comes much earlier, at half of VMC or less, so the airplane stops well inside the charted distance; the chart tells you whether the runway is long enough for the worst case.</p></aside>
+</section>
+
+<!-- 12 SEMINOLE ACCELERATE-STOP -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3</span>The Seminole chart · POH Figure 5-11</div>
+  <h2 class="b sm">Read the Seminole chart, then insist on at least that much runway</h2>
+  <div class="row">
+    <div class="col">
+      <table class="t b">
+        <tr><th>Chart conditions (POH Figure 5-11)</th></tr>
+        <tr><td>BOTH ENGINES 2700 RPM &amp; FULL THROTTLE · MIXTURE FULL RICH</td></tr>
+        <tr><td>WING FLAPS 0° · ABORT SPEED AT SCHEDULED ROTATION SPEED</td></tr>
+        <tr><td>COWL FLAPS OPEN · PAVED LEVEL DRY RUNWAY · MAXIMUM BRAKING</td></tr>
+      </table>
+      <div class="draw-box" style="flex:0 0 250px">
+        <svg class="dw" viewBox="0 0 900 250">
+          <rect x="20" y="40" width="860" height="70" rx="6" fill="#141c2a" stroke="#2a3a58" stroke-width="3"/>
+          <path d="M40 75H860" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="26 20" opacity=".5"/>
+          <path class="draw" data-dur="1.6" d="M40 160H470" stroke="#3fe08f" stroke-width="12"/>
+          <path class="draw" data-d="1.6" data-dur="1" d="M470 160H640" stroke="#ff4d5e" stroke-width="12"/>
+          <text class="lbl b" x="40" y="205" data-d=".4" style="fill:#3fe08f">accelerate to abort speed</text>
+          <text class="lbl b" x="480" y="205" data-d="1.8" style="fill:#ff4d5e">stop</text>
+          <text class="lbl b" x="40" y="242" data-d="2.4">POH example total: 1,750 ft</text>
+          <use href="#tw-top" class="acft" transform="translate(70 75) rotate(90) scale(1.4)"/>
+        </svg>
+      </div>
+      <div class="call poh b"><span class="lbl">POH Figure 5-11 · chart example</span>Airport press. alt.: 680 ft · Outside air temp.: 8°C · Weight: 3430 lbs. · Wind component: 5 kts. headwind · Accelerate &amp; stop distance: 1750 ft.</div>
+    </div>
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">AFH 13-12</span>“Most AFM/POHs publish accelerate-stop distances only as an advisory… Experienced multiengine pilots, however, recognize the safety margin of runway lengths in excess of the bare minimum required for normal takeoff, and they insist on runway lengths of at least accelerate-stop distance as a matter of safety and good operating practice.”</div>
+      <div class="call faa b"><span class="lbl">AFH 13-15 · a planning check</span>Add the takeoff distance to 50 ft AGL and the stopping distance from 50 ft AGL. “If the runway is no longer than the total value, the odds are very good that if anything fails, it will be an off-runway landing at the least.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 p. 5-16, Figure 5-11 (text and example only) · AFH pp. 13-12, 13-15 · bars illustrative, not to scale</div>
+  <aside class="notes"><p>The chart title is “Short Field Accelerate and Stop Distance” (Accelerate And Stop Distance - Short Field Effort). Its inputs are pressure altitude, outside air temperature, weight and wind component. Work today's numbers in the POH with the student; the chart picture is not shown here because only FAA pictures may be reproduced.</p><p>The AFH also says the regulations do not specifically require runway length to be at least the accelerate-stop distance; it becomes a limitation only when published in the limitations section of the AFM/POH.</p><p>The POH takeoff checklist adds: performance shown on the charts will be reduced by uphill gradient, tailwind component, soft, wet, rough or grassy surface, or poor pilot technique (POH p. 4-17).</p></aside>
+</section>
+
+<!-- 13 DECISION / BRIEF -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">R1</span>Plan the takeoff decision before the roll</div>
+  <h2 class="b sm">Decide on the ground what you will do at every point of the takeoff</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 13-11</span>“The pilot should be thoroughly familiar with the airplane's performance capabilities and limitations in order to make an informed takeoff decision as part of the preflight planning. That decision should be reviewed as the last item of the ‘before takeoff’ checklist.”</div>
+      <div class="call faa b"><span class="lbl">AFH 13-12</span>“The prudent multiengine pilot should pick a decision point in the takeoff and climb sequence in advance. If an engine fails before this point, the takeoff should be rejected, even if airborne, for a landing on whatever runway or surface lies essentially ahead.”</div>
+      <div class="call faa b"><span class="lbl">AFH 13-12 · pre-takeoff safety brief</span>“Even if operating the aircraft alone, the pilot should review and be familiar with takeoff emergency considerations. Indecision at the moment an emergency occurs degrades reaction time and the ability to make a proper response.”</div>
+    </div>
+    <div class="col w40">
+      <div class="card b"><h3>AFH 13-11 · takeoff planning factors</h3><ul class="b" style="font-size:26px"><li>Weight and balance</li><li>Airplane performance, single and multiengine</li><li>Runway length, slope and contamination</li><li>Terrain and obstacles</li><li>Weather conditions</li><li>Pilot proficiency</li></ul></div>
+      <div class="call poh b"><span class="lbl">Seminole POH 3.5a · general fact 1</span>“Discontinuing a takeoff upon engine failure is advisable under most circumstances.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 13-11, 13-12 · Seminole POH VB-2636 p. 3-17</div>
+  <aside class="notes"><p>The Paragon supplement gives no takeoff-briefing wording for the Seminole. Have the student brief, from the AFH and POH facts: the accelerate-stop distance against the runway, the abort rule (POH: any failure on the takeoff roll, or after liftoff below 75 KIAS or with the gear down), and who does what.</p><p>AFH 13-30: “An emergency contingency plan and safety brief should be clearly understood well before the takeoff roll commences. An engine failure before a predetermined airspeed or point results in an aborted takeoff.”</p></aside>
+</section>
+
+<!-- 14 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon PA-44 · Task D</span>Standard procedure</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Seminole</h2>
+</section>
+
+<!-- 15 CONFIGURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">R2 · Paragon Task A 1–4</span>Configuring the airplane</div>
+  <h2 class="b sm">Line up configured exactly as the POH and Paragon say</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step">Ensure all <b>before takeoff checklists</b> are completed prior to calling tower and requesting takeoff.<span class="co">PARAGON TASK A STEP 1</span></div>
+      <div class="step">Verify <b>flaps are set at 0°</b>.<span class="co">PARAGON STEP 2 · POH ALLOWS 0° TO 10°</span></div>
+      <div class="step">Once cleared, ensure final is clear, taxi onto the <b>centerline</b>, verify the correct runway by heading and runway markings.<span class="co">PARAGON STEP 3</span></div>
+      <div class="step"><b>LIGHTS, CAMERA, ACTION:</b> landing, recognition and strobe lights on · squawk code entered, ALT mode active · fuel pumps on, mixture rich.<span class="co">PARAGON STEP 4</span></div>
+    </div>
+    <div class="col w45">
+      <div class="call poh b"><span class="lbl">Seminole POH 4.5g · Before Takeoff (extract, word for word)</span>PROPELLERS ...... FULL INCREASE<br>MIXTURES ...... FULL RICH<br>ALT-AIR ...... CLOSE<br>COWL FLAPS ...... OPEN<br>FLAPS ...... CHECK &amp; SET<br>Stabilator and Rudder Trims ...... SET<br>FUEL Selectors ...... ON<br>FUEL PUMPS ...... ON</div>
+      <div class="call poh b"><span class="lbl">Seminole POH 4.5h · caution</span>“Fast taxi turns immediately prior to takeoff should be avoided to prevent unporting fuel feed lines.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 PTS p. 87 (Task A steps 1–4) · Seminole POH VB-2636 pp. 4-16, 4-17 · ACS PA/CA.IX.E.R2, AI.XII.E.R2</div>
+  <aside class="notes"><p>R2 is “configuring the airplane.” For this task that means: takeoff flaps (Paragon 0°), both propellers full increase and mixtures full rich so both engines make full rated power, fuel selectors on and fuel pumps on, cowl flaps open, trims set. Paragon p. 81 notes that the Seminole's flaps takeoff position for VMC is 0°.</p><p>AFH 13-15 also warns that sharp turns onto the runway combined with a rolling takeoff may be prohibited due to the possibility of “unporting” a fuel tank pickup.</p><p>Do not retract the gear early to “configure”: the AFH (p. 13-33) says the gear should remain selected down as long as there is usable runway or overrun available to land on; Paragon's takeoff note says the same.</p></aside>
+</section>
+
+<!-- 16 TAKEOFF ROLL -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">R1 · Paragon Task A 5–6</span>The takeoff roll</div>
+  <h2 class="b sm">Full power, then a purposeful scan: both engines matched</h2>
+  <div class="row">
+    <div class="col">
+      <div class="proc" style="counter-reset:p 4">
+        <div class="step"><b>Smoothly apply full power.</b><span class="co">PARAGON STEP 5</span></div>
+        <div class="step">Check engine instruments: all display an appropriate reading and the engines are producing <b class="cy">2700 RPM and 29" MP at sea level</b>.<span class="co">PARAGON STEP 6</span></div>
+      </div>
+      <div class="call pf b"><span class="lbl">Paragon Task D · note</span>“The pilot will abort a takeoff anytime abnormalities are noticed in the engine instruments, or if any problem develops that may affect safety of flight.”</div>
+      <div class="call faa b"><span class="lbl">AFH 13-15</span>“Many novice multiengine pilots tend to fixate on the airspeed indicator just as soon as the airplane begins its takeoff roll. Instead, the pilot should confirm that both engines are developing full-rated manifold pressure and rpm…”</div>
+    </div>
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 640 600">
+        <g class="lbl" text-anchor="middle"><text x="140" y="40">MAP</text><text x="460" y="40">RPM</text></g>
+        <rect x="60" y="70" width="60" height="420" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/><rect x="160" y="70" width="60" height="420" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <rect x="380" y="70" width="60" height="420" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/><rect x="480" y="70" width="60" height="420" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <path class="draw" data-dur="1.4" d="M90 486V120" stroke="#3fe08f" stroke-width="48"/><path class="draw" data-dur="1.4" d="M190 486V120" stroke="#3fe08f" stroke-width="48"/>
+        <path class="draw" data-dur="1.4" d="M410 486V110" stroke="#3fe08f" stroke-width="48"/><path class="draw" data-dur="1.4" d="M510 486V110" stroke="#3fe08f" stroke-width="48"/>
+        <g class="lbl" text-anchor="middle"><text x="90" y="525">L</text><text x="190" y="525">R</text><text x="410" y="525">L</text><text x="510" y="525">R</text></g>
+        <text class="lbl b" x="140" y="575" data-d="1.6" text-anchor="middle" style="fill:#3fe08f">29"</text><text class="lbl b" x="460" y="575" data-d="1.6" text-anchor="middle" style="fill:#3fe08f">2700</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 PTS pp. 87 (steps 5–6), 91 (Task D note) · AFH p. 13-15 · gauges illustrative (G1000 engine display)</div>
+  <aside class="notes"><p>AFH 13-15 continues: the pilot confirms “that as the fuel flows, fuel pressures, exhaust gas temperatures (EGTs), and oil pressures are matched in their normal ranges. A directed and purposeful scan of the engine gauges can be accomplished well before the airplane approaches rotation speed.”</p><p>The 2700 RPM and 29 inches are Paragon's sea level values; at higher elevations manifold pressure will be lower. AFH 13-15: “Full rated takeoff power should be used for every takeoff. Partial power takeoffs are not recommended.”</p></aside>
+</section>
+
+<!-- 17 WHAT THE FAILURE DOES -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">K1 · S2</span>What an engine failure does on the runway</div>
+  <h2 class="b sm">One engine pulls, the dead one drags: the nose swings toward the dead engine</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 640">
+        <rect x="250" y="0" width="400" height="640" fill="#141c2a"/>
+        <path d="M450 0V640" stroke="#f7f4ec" stroke-width="4" stroke-dasharray="34 26" opacity=".45"/>
+        <use href="#tw-top" class="acft" transform="translate(450 330) scale(7)"/>
+        <g class="b" data-d=".3"><path d="M296 193H436" stroke="#ff4d5e" stroke-width="9"/><text class="lbl" x="20" y="170" style="fill:#ff4d5e">LEFT ENGINE</text><text class="lbl" x="20" y="198" style="fill:#ff4d5e">FAILED</text></g>
+        <path class="draw" data-d=".7" d="M541 180V40" stroke="#2ad8f0" stroke-width="8" marker-end="url(#arw-cy)"/>
+        <text class="lbl b" x="580" y="80" data-d="1" style="fill:#2ad8f0">THRUST, RIGHT ENGINE</text>
+        <path class="draw" data-d="1" d="M359 210V320" stroke="#ffb21f" stroke-width="8" marker-end="url(#arw-am)"/>
+        <text class="lbl b" x="20" y="300" data-d="1.2" style="fill:#ffb21f">DRAG, WINDMILLING</text>
+        <path class="draw" data-d="1.6" d="M520 110A120 120 0 0 0 370 110" stroke="#ff4fd8" stroke-width="7" fill="none" marker-end="url(#arw-mg)"/>
+        <text class="lbl b" x="270" y="40" data-d="1.9" style="fill:#ff4fd8">YAW LEFT</text>
+        <g class="step"><path class="draw" d="M450 520H350" stroke="#3fe08f" stroke-width="8" marker-end="url(#arw-gr)"/><text class="lbl" x="470" y="530" style="fill:#3fe08f">RIGHT RUDDER: tail pushed left</text>
+          <text class="lbl" x="470" y="600" style="fill:#3fe08f">+ steering and brakes</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">The <b>operating engine</b> keeps pulling at takeoff power on one side.</li>
+        <li class="b">The failed engine's propeller, <b>windmilling at low pitch</b>, adds drag on the other side.</li>
+        <li class="b">The airplane <b>yaws toward the failed engine</b>; on the runway it heads for the side.</li>
+        <li class="b">Below V<sub>MC</sub>, rudder alone cannot win: <b>close both throttles</b> and the yaw goes away.</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">AFH 13-30</span>“Depending upon how quickly the pilot reacts to the sudden yaw, the airplane may run off the side of the runway by the time action is taken.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 13-3, 13-15, 13-24, 13-30 · drawing by Savary Lesson Plans (left engine failed as an example)</div>
+  <aside class="notes"><p>Press → to reveal the correction. AFH 13-3: a propeller windmilling at high speed in the low range of blade angles can produce parasite drag as great as the parasite drag of the entire airframe. AFH 13-24: VMC is highest when the critical engine propeller is windmilling at the low pitch, high rpm blade angle.</p><p>AFH 13-17 lists the tools for directional control in a rejected takeoff: rudder, nose-wheel steering, and brakes. With both throttles closed there is no asymmetric thrust left to fight.</p></aside>
+</section>
+
+<!-- 18 PARAGON PROCEDURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">POH 3.5a · AFH 13-17 · S1 · S2</span>Rejected takeoff</div>
+  <h2 class="b">Throttles closed first, then rudder and brakes</h2>
+  <div class="row">
+    <div class="col"><div class="proc">
+      <div class="step"><b>THROTTLES (both): IMMEDIATELY CLOSE</b>, and announce <b>“Abort, abort.”</b><span class="co">POH 3-8 · AFH 13-17 · ACS S1 · PARAGON STEPS 3, 1</span></div>
+      <div class="step"><b>Directional control: MAINTAIN</b> with rudder and nose-wheel steering.<span class="co">POH 3-8 · AFH 13-17 · PARAGON STEP 2 · ACS S2</span></div>
+      <div class="step"><b>Brakes: AS REQUIRED.</b><span class="co">POH 3-8 · PARAGON STEP 4 · ACS S2 (AMEL)</span></div>
+      </div>
+      <div class="call pf b" style="margin-top:18px"><span class="lbl">Paragon Task D · its order, p. 91</span>“1. Announce the abort. 2. Use rudders to maintain directional control. 3. Immediately reduce throttles to CLOSE. 4. Apply brakes as required.”</div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 640">
+        <rect x="300" y="0" width="260" height="640" fill="#141c2a" stroke="#2a3a58" stroke-width="3"/>
+        <path d="M430 0V640" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="30 24" opacity=".45"/>
+        <path id="rto" class="path draw" data-dur="2.2" d="M430 610V430C430 400 418 382 405 372C392 362 410 330 424 310C432 298 430 280 430 250V150"/>
+        <g class="b" data-d=".5"><circle cx="430" cy="430" r="11" fill="#ff4d5e"/><text class="lbl" x="580" y="438" style="fill:#ff4d5e">engine cut</text></g>
+        <g class="b" data-d=".9"><circle class="pt" cx="405" cy="372" r="9"/><text class="lbl" x="20" y="380" style="fill:#ffb21f">1 · throttles CLOSE</text><text class="lbl" x="20" y="410" style="fill:#ffb21f">“Abort, abort”</text></g>
+        <g class="b" data-d="1.3"><circle class="pt" cx="424" cy="310" r="9"/><text class="lbl" x="580" y="318" style="fill:#ffb21f">2 · rudder</text></g>
+        <g class="b" data-d="1.7"><circle class="pt" cx="430" cy="230" r="9"/><text class="lbl" x="580" y="238" style="fill:#ffb21f">3 · brakes</text></g>
+        <g class="b" data-d="2.1"><circle class="pt" cx="430" cy="150" r="9" style="fill:#3fe08f"/><text class="lbl" x="580" y="158" style="fill:#3fe08f">stopped</text></g>
+        <use href="#tw-top" class="fly acft" data-path="#rto" data-dur="6" data-d="2.2" data-scale="2.2" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 p. 3-8 · AFH FAA-H-8083-3C p. 13-17 · Paragon PA-44 PTS REV 4.0, 08/2024 version p. 91 Task D · “Abort, abort”: school callout · drawing illustrative</div>
+  <aside class="notes"><p>Owner decision: teach the POH/AFH order. POH 3-8 (Engine Failure During Takeoff, Speed Below 75 KIAS or Gear Down): THROTTLES IMMEDIATELY CLOSE, Brakes (or land and brake) AS REQUIRED, Directional Control MAINTAIN. AFH 13-17: “promptly close both throttles and maintain directional control with the rudder, nose-wheel steering, and brakes.” In practice the hands close the throttles while the feet hold the centerline.</p><p>Paragon's order is shown on the slide for reference: “In the event a takeoff is aborted, the pilot in command will: 1. Announce the abort. 2. Use rudders to maintain directional control. 3. Immediately reduce throttles to CLOSE. 4. Apply brakes as required.” Paragon gives no exact phrase for the announcement; the school callout is “Abort, abort.”</p></aside>
+</section>
+
+<!-- 19 THROTTLES -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag gr">S1</span>Close the throttles</div>
+  <h2 class="b sm">Both throttles, smoothly and promptly, all the way to the stop</h2>
+  <div class="row">
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 560 620">
+        <rect x="90" y="60" width="380" height="500" rx="18" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/>
+        <line x1="210" y1="110" x2="210" y2="500" stroke="#2a3a58" stroke-width="10" stroke-linecap="round"/>
+        <line x1="350" y1="110" x2="350" y2="500" stroke="#2a3a58" stroke-width="10" stroke-linecap="round"/>
+        <text class="lbl" x="30" y="125">FULL</text><text class="lbl" x="30" y="505">IDLE</text>
+        <g><rect x="180" y="100" width="60" height="44" rx="8" fill="#f7f4ec"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 376;0 376;0 0" keyTimes="0;.35;.5;.9;1" dur="5s" repeatCount="indefinite"/></g>
+        <g><rect x="320" y="100" width="60" height="44" rx="8" fill="#f7f4ec"/><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 376;0 376;0 0" keyTimes="0;.35;.5;.9;1" dur="5s" repeatCount="indefinite"/></g>
+        <text class="lbl" x="150" y="600">THROTTLES (L · R)</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="el b"><span class="c cs">S1</span><span class="x"><b>Close the throttles smoothly and promptly when a simulated engine failure occurs.</b><span class="why">PA.IX.E.S1 · CA.IX.E.S1 · AI.XII.E.S1</span></span></div>
+      <div class="call poh b"><span class="lbl">Seminole POH · checklist line</span>THROTTLES ...... IMMEDIATELY CLOSE</div>
+      <div class="call faa b"><span class="lbl">AFH 13-17</span>“Aggressive use of rudder, nose-wheel steering, and brakes may be required to keep the airplane on the runway, particularly if an engine failure is not immediately recognized and accompanied by prompt closure of both throttles.”</div>
+      <div class="call warn b"><span class="lbl">Real failure vs. training · POH · Paragon</span>Real failure: IMMEDIATELY CLOSE (POH 3-8). Training: “smoothly and promptly” (ACS S1); never full throttle to idle in less than 2 seconds (POH 4-29, Paragon p. 93 caution).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>ACS PA/CA.IX.E.S1, AI.XII.E.S1 · Seminole POH pp. 3-8, 4-29 · AFH p. 13-17 · Paragon PA-44 PTS REV 4.0, 08/2024 version p. 93 · drawing illustrative</div>
+  <aside class="notes"><p>Both throttles, not just the one that seems to have failed: with one engine still at takeoff power the yaw continues. Closing both removes the asymmetric thrust.</p><p>Owner decision: for a real failure the throttles close immediately, as the POH checklist says. In training the ACS standard is “smoothly and promptly,” and the POH (4.5s caution, p. 4-29; also 10.3(k), p. 10-2) and Paragon (p. 93) caution that full throttle to idle in less than 2 seconds may be harmful to the engine.</p></aside>
+</section>
+
+<!-- 20 POH CHECKLIST -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">POH 3.5a</span>The emergency checklist</div>
+  <h2 class="b sm">The POH checklist: what to do, and what to add if the runway runs out</h2>
+  <div class="row">
+    <div class="call poh b col w55" style="font-family:'B612 Mono',monospace;font-size:22px;line-height:1.5"><span class="lbl">Seminole POH 3.5a · word for word</span><b style="color:#eef2f8">Engine Failure During Takeoff<br>(Speed Below 75 KIAS or Gear Down)</b><br>THROTTLES ........ IMMEDIATELY CLOSE<br>Brakes (or land and brake) ........ AS REQUIRED<br>Directional Control ........ MAINTAIN<br><b style="color:#eef2f8">If insufficient runway remains for a complete stop:</b><br>Brakes ........ APPLY MAXIMUM BRAKING<br>MIXTURES ........ CUT-OFF<br>FUEL Selectors ........ OFF<br>MAG LEFT/RIGHT Switches ........ OFF<br>BATT MASTR Switch ........ OFF<br>Directional Control ........ MAINTAIN and AVOID OBSTACLES</div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">Seminole POH 3.5a · below the checklist</span>“If engine failure occurs during the takeoff roll, the takeoff MUST be aborted. If failure occurs after liftoff but before 75 KIAS is achieved or before the landing gear is retracted, the takeoff should also be aborted.”</div>
+      <div class="call tip b"><span class="lbl">In this task</span>The simulated failure comes on the roll before 28 KIAS (50% of 56 KIAS, calculated): the first three lines are the procedure practiced. The “insufficient runway” lines are for an actual failure.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 p. 3-8 · 28 KIAS = 50% × 56 KIAS (calculated) · ACS Appendix 2/3 (50 percent of the calculated VMC)</div>
+  <aside class="notes"><p>The callout is copied word for word, including capitalization, from POH p. 3-8.</p><p>The second half of the checklist (maximum braking, mixtures cut-off, fuel selectors off, magnetos off, battery master off) is for an actual failure where the remaining runway is not enough. Never move these controls in a simulated rejected takeoff; brief and talk through them instead.</p></aside>
+</section>
+
+<!-- 21 DIRECTIONAL CONTROL AND BRAKES -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag gr">S2</span>Directional control and brakes</div>
+  <h2 class="b sm">The goal is control while slowing, not the shortest possible stop</h2>
+  <div class="row">
+    <div class="col">
+      <div class="el b"><span class="c cs">S2</span><span class="x"><b>Maintain directional control and apply brakes (AMEL), or flight controls (AMES), as necessary.</b><span class="why">PA.IX.E.S2 · CA.IX.E.S2 · AI.XII.E.S2 · AMEL in the Seminole</span></span></div>
+      <div class="call faa b"><span class="lbl">AFH 13-17 · rejected takeoff</span>“Once the decision to reject a takeoff is made, the pilot should promptly close both throttles and maintain directional control with the rudder, nose-wheel steering, and brakes… However, the primary objective is not necessarily to stop the airplane in the shortest distance, but to maintain control of the airplane as it decelerates.”</div>
+      <div class="call faa b"><span class="lbl">AFH 13-17</span>“In some situations, it may be preferable to continue into the overrun area under control, rather than risk directional control loss, landing gear collapse, or tire/brake failure in an attempt to stop the airplane in the shortest possible distance.”</div>
+    </div>
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 600 620">
+        <g class="lbl"><text x="20" y="40">SPEED</text><text x="440" y="600">DISTANCE</text></g>
+        <line x1="60" y1="60" x2="60" y2="560" stroke="#2a3a58" stroke-width="3"/><line x1="60" y1="560" x2="580" y2="560" stroke="#2a3a58" stroke-width="3"/>
+        <path class="draw" data-dur="1.4" d="M60 560C140 470 200 410 250 380" stroke="#3fe08f" stroke-width="6" fill="none"/>
+        <g class="b" data-d="1.3"><circle cx="250" cy="380" r="10" fill="#ff4d5e"/><text class="lbl" x="200" y="350" style="fill:#ff4d5e">cut</text></g>
+        <path class="draw" data-d="1.5" data-dur="1.4" d="M250 380C320 400 400 470 470 560" stroke="#2ad8f0" stroke-width="6" fill="none"/>
+        <text class="lbl b" x="330" y="300" data-d="2.4" style="fill:#2ad8f0">throttles closed,</text><text class="lbl b" x="330" y="328" data-d="2.4" style="fill:#2ad8f0">brakes as required</text>
+        <text class="lbl b" x="80" y="180" data-d="2.8" style="fill:#8592a8">shape illustrative</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>ACS PA/CA.IX.E.S2, AI.XII.E.S2 · AFH FAA-H-8083-3C p. 13-17 · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>“As necessary” matters: the ACS grades directional control and brakes as necessary, and the AFH says the primary objective is control as the airplane decelerates, not the shortest stop.</p><p>The AFH describes rudder, nose-wheel steering and brakes in general terms; use the Seminole POH checklist wording above for the airplane.</p></aside>
+</section>
+
+<!-- 22 WHERE THE TASK ENDS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Context</span>Where this task ends in the Seminole</div>
+  <h2 class="b sm">Below 75 KIAS or with the gear down, the POH answer is still: abort</h2>
+  <div class="draw-box" style="flex:0 0 330px">
+    <svg class="dw" viewBox="0 0 1700 330">
+      <line x1="60" y1="170" x2="1640" y2="170" stroke="#2a3a58" stroke-width="14" stroke-linecap="round"/>
+      <path class="draw" data-dur="1.4" d="M60 170H520" stroke="#ffb21f" stroke-width="14"/>
+      <path class="draw" data-d="1.2" data-dur="1.4" d="M520 170H1180" stroke="#ff4d5e" stroke-width="14"/>
+      <path class="draw" data-d="2.4" data-dur="1" d="M1180 170H1640" stroke="#2ad8f0" stroke-width="14"/>
+      <g class="b" data-d=".3"><text class="lbl-lg" x="60" y="120" style="fill:#ffb21f">THIS TASK</text><text class="lbl" x="60" y="230">practice cut ≤ 28 KIAS</text><text class="lbl" x="60" y="262">(calculated) · abort</text></g>
+      <g class="b" data-d="1.4"><line x1="520" y1="130" x2="520" y2="210" stroke="#f7f4ec" stroke-width="4"/><text class="lbl-lg" x="560" y="120" style="fill:#ff4d5e">POH: STILL ABORT</text><text class="lbl" x="560" y="230">roll, or after liftoff</text><text class="lbl" x="560" y="262">below 75 KIAS or gear down</text></g>
+      <g class="b" data-d="2.6"><line x1="1180" y1="130" x2="1180" y2="210" stroke="#f7f4ec" stroke-width="4"/><text class="lbl-lg" x="1210" y="120" style="fill:#2ad8f0">NEXT TASK</text><text class="lbl" x="1200" y="230">above 75 KIAS, gear up</text><text class="lbl" x="1200" y="262">Engine Failure After Liftoff</text></g>
+    </svg>
+  </div>
+  <div class="row" style="margin-top:20px;align-items:flex-start">
+    <div class="call poh b"><span class="lbl">Seminole POH 3.5a · general fact 1</span>“Continuing the takeoff, if engine failure occurs prior to reaching obstacle speed and gear retraction, is not advisable.”</div>
+    <div class="call faa b"><span class="lbl">AFH 13-12</span>“As a general recommendation, if the landing gear has not been selected up, the takeoff should be rejected, even if airborne.”</div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH pp. 3-8, 3-9, 3-17 · AFH p. 13-12 · Paragon PA-44 PTS p. 88 · timeline by Savary Lesson Plans, not to scale</div>
+  <aside class="notes"><p>This slide keeps the boundary clear. PA.IX.E is the ground-roll case. PA.IX.F (Engine Failure After Liftoff) is a separate deck with its own Paragon Task E procedure.</p><p>Paragon p. 88: “Retracting the landing gear should only be accomplished when there is no more usable runway available in the event of an emergency.”</p><p>Above 75 KIAS the POH (p. 3-9, Engine Failure During Takeoff, Speed Above 75 KIAS) still says, if sufficient runway remains for a complete stop: GEAR VERIFY DOWN, land STRAIGHT AHEAD, directional control MAINTAIN, THROTTLES CLOSE, brakes AS REQUIRED. Continuing applies only if the gear is in transit or up and the decision is made to continue.</p></aside>
+</section>
+
+<!-- 23 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Every element · how it is tested and taught</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 24 HOW IT IS TESTED -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">ACS Appendix 2 · 3</span>How the failure is simulated</div>
+  <h2 class="b sm">The simulated failure comes before half of V<sub style="font-size:.55em">MC</sub>, on the ground</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v"><span class="count" data-to="56">0</span><small>KIAS</small></div><div class="k">Seminole V<sub>MCA</sub> (red line)</div></div>
+    <div class="stat b"><div class="v">≤<span class="count" data-to="28">0</span><small>KIAS</small></div><div class="k">50% of V<sub>MC</sub> · calculated</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="75">0</span><small>KIAS</small></div><div class="k">V<sub>R</sub> · POH abort limit</div></div>
+  </div>
+  <div class="row" style="margin-top:26px;align-items:flex-start">
+    <div class="call faa b"><span class="lbl">ACS · Appendix 2 and Appendix 3</span>“Engine failure (simulated) during takeoff should be accomplished prior to reaching 50 percent of the calculated V<sub>MC</sub>.”</div>
+    <div class="call pf b"><span class="lbl">Paragon p. 93 · caution</span>“Engine failures below 3000' AGL should only be simulated by retarding the throttle.” The instructor reduces one throttle; the mixture is not used.</div>
+    <div class="call poh b"><span class="lbl">Seminole POH 10.3(k)</span>“…the training advantage gained by pulling a mixture control or turning off the fuel to simulate engine failure at low altitude is not worth the risk assumed…”</div>
+  </div>
+  <div class="src"><b>SOURCE</b>ACS-6C pp. 76, 78 · ACS-7B pp. 76, 79 · ACS-25 pp. 101, 104 · Paragon PA-44 PTS REV 4.0, 08/2024 version p. 93 · Seminole POH VB-2636 pp. 2-2, 3-8, 4-17, 10-2 · AFH p. 13-35 · 28 = 0.5 × 56 (calculated)</div>
+  <aside class="notes"><p>The task has no altitude, airspeed or heading tolerances. The standard is the skill elements: throttles closed smoothly and promptly, directional control and brakes as necessary.</p><p>Owner decision: the takeoff-roll failure is simulated by throttle reduction only (Paragon p. 93: below 3,000 ft AGL, only by retarding the throttle). The POH agrees (10.3(k), p. 10-2: retard the throttle slowly to idle instead of pulling a mixture or turning off the fuel). The AFH (13-35) also describes a mixture-control method for the ground roll; it is not taught for training here.</p><p>Cue: before 28 KIAS (50% of the published 56 KIAS, calculated). AFH 13-35: the simulated failure should be introduced at a speed no greater than 50 percent of VMC.</p></aside>
+</section>
+
+<!-- 25 KNOWLEDGE ELEMENTS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Knowledge</span>K1–K3 · AI K1–K4</div>
+  <h2 class="b sm">Knowledge elements, word for word</h2>
+  <div class="el b"><span class="c ck">K1</span><span class="x"><b>PA: “Factors affecting minimum control airspeed with an inoperative engine (VMC).” · CA and AI: “Factors affecting minimum controllable speed (VMC).”</b><span class="why">Slides 6–9 and 17: definition, critical engine and counter-rotation, the AFH factor list, CG and bank, what the yaw does on the runway.</span></span></div>
+  <div class="el b"><span class="c ck">K2</span><span class="x"><b>“VMC (red line) and best single-engine rate of climb airspeed (VYSE) (blue line).”</b><span class="why">Slides 6 and 10: Seminole red line 56 KIAS, blue line 88 KIAS (POH 2.5).</span></span></div>
+  <div class="el b"><span class="c ck">K3</span><span class="x"><b>“Accelerate/stop distance.”</b><span class="why">Slides 11–12: AFH and POH definitions, POH Figure 5-11 conditions and example, runway planning.</span></span></div>
+  <div class="el b"><span class="c ck">AI K4</span><span class="x"><b>“Common errors related to this Task.”</b><span class="why">The FAA handbooks give no common-errors list for this task. The CFI covers it verbally (owner rule); no errors slide.</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS-6C p. 54 · ACS-7B p. 55 · ACS-25 p. 83 · PA/CA “demonstrates understanding of” · AI “demonstrates instructional knowledge by describing and explaining”</div>
+  <aside class="notes"><p>Note the small wording difference in K1: the Private ACS says “minimum control airspeed with an inoperative engine (VMC)”; the Commercial and CFI ACS say “minimum controllable speed (VMC).” Both point to the same knowledge.</p></aside>
+</section>
+
+<!-- 26 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R3 · identify, assess, mitigate · AI: explains and teaches</div>
+  <h2 class="b sm">Three risks, and how to manage each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>“Potential engine failure during takeoff.”</b><span class="why">Identify: an engine can fail at any point of the roll. Assess: below V<sub>MC</sub> control is only possible with both throttles closed (AFH 13-15). Mitigate: accelerate-stop distance versus runway (AFH 13-12), a decision point and safety brief (AFH 13-12), matched engine gauges on the roll (Paragon step 6, AFH 13-15).</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>“Configuring the airplane.”</b><span class="why">Identify: wrong flaps, props, mixtures, fuel or trim. Assess: the POH charts and V<sub>MC</sub> assume a set configuration. Mitigate: POH Before Takeoff checklist, Paragon flaps 0°, LIGHTS CAMERA ACTION; gear stays down while runway remains (AFH 13-33).</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>“Distractions, task prioritization, loss of situational awareness, or disorientation.”</b><span class="why">Identify: fixation on the airspeed indicator (AFH 13-15), indecision (AFH 13-12). Assess: a distraction that diverts attention from the instruments or the outside is a factor in many accidents (PHAK 2-24). Mitigate: a pre-takeoff safety brief so the actions are decided in advance (AFH 13-12); the immediate action items committed to memory, then compared with the checklist as workload permits (AFH 13-35).</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS PA/CA.IX.E, AI.XII.E R1–R3 · AFH pp. 13-12, 13-15, 13-33 · PHAK FAA-H-8083-25C p. 2-24 · AFH p. 13-35</div>
+  <aside class="notes"><p>PHAK 2-24: “Situational awareness is the accurate perception and understanding of all the factors and conditions within the five fundamental risk elements (flight, pilot, aircraft, environment, and type of operation…) that affect safety before, during, and after the flight.” And: “When a pilot becomes task saturated, there is no awareness of input from various sources, so decisions may be made on incomplete information and the possibility of error increases.”</p><p>For the CFI applicant, each risk is explained and taught, not just managed.</p></aside>
+</section>
+
+<!-- 27 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S2 · AI S1–S3</div>
+  <h2 class="b sm">Skills the examiner will watch</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>“Close the throttles smoothly and promptly when a simulated engine failure occurs.”</b><span class="why">Paragon step 3 · POH: THROTTLES IMMEDIATELY CLOSE.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>“Maintain directional control and apply brakes (AMEL), or flight controls (AMES), as necessary.”</b><span class="why">Paragon steps 2 and 4 · AFH 13-17: control while decelerating is the primary objective.</span></span></div>
+  <div class="el b"><span class="c cs">AI S3</span><span class="x"><b>“Analyze and correct common errors related to this Task.”</b><span class="why">No FAA common-errors list for this task; the CFI analyzes the learner's actual performance against S1 and S2 and the Paragon steps.</span></span></div>
+  <div class="call b" style="margin-top:20px"><span class="lbl">CFI · AI.XII.E</span>The CFI applicant “demonstrates and simultaneously explains how to” do each skill: fly the rejected takeoff and teach it at the same time.</div>
+  <div class="src"><b>SOURCE</b>ACS-6C p. 55 · ACS-7B p. 56 · ACS-25 p. 84 · Paragon PA-44 PTS p. 91 · Seminole POH p. 3-8 · AFH p. 13-17</div>
+</section>
+
+<!-- 28 TEACHING -->
+<section data-part="teach">
+  <div class="kick b"><span class="tag wh">AFH 13-35</span>Teaching it · AI objective</div>
+  <h2 class="b sm">Brief it, rehearse it on the ground, then practice it on the runway</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3>AFH 13-35 · before the flight</h3><ul class="b" style="font-size:26px"><li>Brief the objectives, maneuvers, expected learner actions and completion standards.</li><li>Agree on how simulated emergencies will be introduced and what action the learner is expected to take.</li></ul></div>
+      <div class="call faa b"><span class="lbl">AFH 13-35</span>“Surprising a multiengine learner with an emergency without a thorough briefing beforehand creates a hazardous condition.”</div>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 13-35 · procedures trainer</span>“Many normal, abnormal, and emergency procedures can be introduced and practiced in the airplane as it sits on the ground without the engines running.”</div>
+      <div class="call faa b"><span class="lbl">AFH 13-35 · memory items</span>“Certain immediate action items (such as a response to an engine failure in a critical phase of flight) are best committed to memory. After they are accomplished, and as work load permits, the pilot can compare the action taken with a checklist.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 13-35 · FAA-S-ACS-25 AI.XII.E objective (“provide effective instruction”), p. 83</div>
+  <aside class="notes"><p>A practical sequence from the AFH guidance: on the ground, engines off, the learner touches each control while saying the POH checklist lines (throttles close with “Abort, abort”, directional control, brakes; Paragon's order is noted on slide 18). In the run-up area, brief exactly how the instructor will simulate the failure and the speed limit (no more than 50 percent of VMC). Then practice on a long runway.</p><p>AFH 13-35 also: “Upon completion of a training session, care should be taken to restore items to their proper positions.”</p><p>This is the last slide. The FAA handbooks give no common-errors list for this task, so the deck ends here without an errors slide (owner rule). AI.XII.E.K4 and S3 are covered verbally.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

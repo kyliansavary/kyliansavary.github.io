@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Go-Around / Rejected Landing · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+<style>table.t.tight td{padding:9px 18px;font-size:22px}table.t.tight th{padding:12px 18px}table.t.tight td.n{font-size:24px}.errs.cmp .er{padding:14px 22px}.errs.cmp .er h4{font-size:26px;margin-bottom:8px}.errs.cmp .er p{font-size:21px;line-height:1.32}.errs.cmp .er p+p{margin-top:5px}.errs.cmp .er .lb{font-size:13px}</style>
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Go-Around / Rejected Landing","codes":["PA.IV.N","CA.IV.N","AI.VII.N"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"PA.IV.N":["K1","K2","K3","R1","R2","R3","R4","R5","R6","R7","R8","R9","S1","S2","S3","S4","S5","S6","S7","S8","S9"],
+"CA.IV.N":["K1","K2","K3","K4","R1","R2","R3","R4","R5","R6","R7","R8","R9","S1","S2","S3","S4","S5","S6","S7","S8","S9"],
+"AI.VII.N":["K1","K2","K3","K4","K5","R1","R2","R3","R4","R5","R6","R7","R8","R9","S1","S2","S3","S4","S5","S6","S7","S8","S9"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Takeoffs, landings &amp; go-arounds</span>Private · Commercial · CFI</div>
+  <h1 class="b" style="margin-top:26px">Go-Around /<br>Rejected<br>Landing</h1>
+  <div class="sub b">Decide early · power · attitude · configuration</div>
+  <div class="codes b"><span><b>PA.IV.N</b> Private ACS-6C</span><span><b>CA.IV.N</b> Commercial ACS-7B</span><span><b>AI.VII.N</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:110px;top:150px;width:780px;height:600px">
+    <svg class="dw" viewBox="0 0 1000 770">
+      <path d="M300 640H1000" class="road" style="stroke-width:16"/>
+      <path d="M320 640H990" stroke="#f7f4ec" stroke-width="2" stroke-dasharray="26 22" fill="none"/>
+      <path class="ghost" d="M20 240L420 610"/>
+      <path id="hero" class="path draw" data-dur="3" d="M20 240L410 600Q460 640 530 622L990 300"/>
+      <circle class="pt b" data-d="1.4" cx="410" cy="600" r="10"/>
+      <text class="lbl b" x="40" y="560" data-d="1.5" style="fill:#ffb21f">DECIDE · FULL POWER</text>
+      <text class="lbl b" x="560" y="700" data-d="1.9" style="fill:#2ad8f0">CLIMB ATTITUDE · FLAPS 25</text>
+      <text class="lbl b" x="420" y="440" data-d="2.3" style="fill:#3fe08f">64 KIAS → FLAPS UP</text>
+      <text class="lbl b" x="640" y="290" data-d="2.7" style="fill:#ff4fd8">VY 76 KIAS</text>
+      <use href="#ac-side" class="fly acft" data-path="#hero" data-side data-dur="8" data-d="1" data-scale="1.8" data-loop/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers the go-around / rejected landing for three tests: Private (PA.IV.N), Commercial (CA.IV.N) and Flight Instructor (AI.VII.N). The maneuver is the same; the airspeed tolerance and the depth of knowledge change.</p><p>Flown in the Piper Pilot 100i using the Paragon Standards Manual P100i V1.6 procedure (Landings, Task D). Airplane numbers come from the PA-28-181 POH (VB-2960).</p></aside>
+</section>
+
+<!-- 2 ROUTE -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs: why we go around, what drives it, how to fly it</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="560">reasons · decision · delay</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="380" y="90">2 · Knowledge</text><text class="lbl" x="380" y="60">stabilized · energy · ground effect · wind</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="800" y="490">3 · P100i procedure</text><text class="lbl" x="800" y="520">Paragon steps · sight picture</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1190" y="70">4 · ACS standards</text><text class="lbl" x="1190" y="40">tolerances · risks · skills</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1470" y="380">5 · Common errors</text><text class="lbl" x="1470" y="410">error → AFH fix</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS · AFH 9-10</span>Objective · AI.VII.N.K1</div>
+  <h2 class="b">A go-around is a normal maneuver, not an admission of failure</h2>
+  <div class="row c">
+    <div class="col w40">
+      <p class="lead b" style="font-size:29px">The ACS tests go-around/rejected landing “with emphasis on factors that contribute to landing conditions that may require a go-around.”</p>
+      <div class="call faa b"><span class="lbl">AFH 9-10</span>“A go-around is a normal maneuver that is used when approach and landing parameters deviate from expectations or when it is hazardous to continue.”</div>
+      <div class="call tip b"><span class="lbl">CFI emphasis · AFH 9-11</span>The flight instructor should emphasize early on that any approach or landing may result in a go-around. Like any other normal maneuver, it should be practiced and perfected.</div>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/afh-9-12.webp" alt="FAA illustration of a go-around sequence: timely decision, apply max power and adjust pitch, assume climb attitude with flaps to intermediate, positive rate of climb and climb at VY, retract remaining flaps, 500 feet cruise climb"></div>
+      <figcaption><b>Figure 9-12.</b> Go-around procedure. Airplane Flying Handbook, FAA-H-8083-3C, p. 9-11</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C / 7B Task IV.N and ACS-25 Task VII.N objectives · AFH FAA-H-8083-3C pp. 9-10, 9-11</div>
+  <aside class="notes"><p>Figure 9-12 shows a twin with retractable gear. In the P100i there is no gear step: the sequence is power, attitude, flaps 25, then the remaining flaps.</p><p>The CFI objective adds: can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.</p></aside>
+</section>
+
+<!-- 4 REASONS -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 9-10 · 9-4</span>Why go around · S3</div>
+  <h2 class="b">Many triggers have nothing to do with pilot skill</h2>
+  <div class="grid g4" style="margin-top:6px">
+    <div class="card b"><h3 class="cy">ATC</h3><p>Instructions or requirements from the controller.</p></div>
+    <div class="card b"><h3 class="am">Runway hazard</h3><p>Unexpected appearance of hazards on the runway.</p></div>
+    <div class="card b"><h3 class="cy">Overtaking</h3><p>Closing on another airplane on final; an overly steep turn to final to avoid it.</p></div>
+    <div class="card b"><h3 class="rd">Wind shear</h3><p>Sudden change in wind speed or direction close to the ground.</p></div>
+    <div class="card b"><h3 class="rd">Wake turbulence</h3><p>Behind a larger airplane landing or departing ahead.</p></div>
+    <div class="card b"><h3 class="am">Mechanical failure</h3><p>Anything that makes continuing the landing hazardous.</p></div>
+    <div class="card b"><h3 class="mg">Unstable approach</h3><p>High, low, fast, slow, misaligned, or not configured.</p></div>
+    <div class="card b"><h3 class="wh">Wrong surface doubt</h3><p>“If there is a doubt over the landing surface, the pilot should go around.”</p></div>
+  </div>
+  <div class="call faa b" style="margin-top:26px"><span class="lbl">AFH 9-11</span>“The assumption that an aborted landing is invariably the consequence of a poor approach, which in turn is due to insufficient experience or skill, is a fallacy.”</div>
+  <div class="src"><b>SOURCE</b>AFH pp. 9-10, 9-11 (reasons to discontinue), p. 9-4 (wrong surface landing avoidance), p. 8-4 (overtaking on final)</div>
+  <aside class="notes"><p>Point out that four of the eight are outside the pilot's control. That is the point of the AFH line: going around is a decision tool, not a grade.</p><p>Wrong surface: on every final, verify runway number and alignment, and use the moving map as a crosscheck.</p></aside>
+</section>
+
+<!-- 5 DECISION / DELAY -->
+<section data-part="why">
+  <div class="kick b"><span class="tag am">R1 · R2 · CA K4 · S3</span>…the importance of a timely decision</div>
+  <h2 class="b sm">The lower the decision, the less room is left for the climb</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 620">
+        <rect x="0" y="540" width="900" height="80" class="ground"/>
+        <path d="M640 540H900" class="road" style="stroke-width:12"/>
+        <line x1="20" y1="190" x2="880" y2="190" stroke="#3fe08f" stroke-width="2" stroke-dasharray="10 8"/>
+        <text class="lbl b" x="470" y="222" data-d=".3" style="fill:#3fe08f">500 FT · stabilized by here (VMC)</text>
+        <line x1="20" y1="330" x2="880" y2="330" stroke="#ffb21f" stroke-width="2" stroke-dasharray="10 8"/>
+        <text class="lbl b" x="420" y="318" data-d=".5" style="fill:#ffb21f">300 FT · unstabilized → go around now</text>
+        <path id="gs" class="ref draw" data-dur="1.6" d="M40 120L680 540"/>
+        <path id="ga1" class="path draw" data-d="1.7" data-dur="1.4" d="M147 190Q200 228 280 200L560 90"/>
+        <path id="ga3" class="path draw" data-d="2.6" data-dur="1.6" d="M640 514Q675 538 720 532L880 440" style="stroke:#ff4d5e"/>
+        <g class="b" data-d="1.9"><circle cx="147" cy="190" r="10" fill="#3fe08f"/><text class="lbl" x="580" y="70" style="fill:#3fe08f">EARLY: altitude to spare</text></g>
+        <g class="b" data-d="2.9"><circle cx="640" cy="514" r="10" fill="#ff4d5e"/><text class="lbl" x="700" y="400" style="fill:#ff4d5e">IN THE FLARE:</text><text class="lbl" x="700" y="428" style="fill:#ff4d5e">most critical</text></g>
+        <use href="#ac-side" class="fly acft" data-path="#gs" data-side data-dur="4" data-d="3.6" data-scale="1.3" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 9-11</span>“The go-around maneuver is not inherently dangerous in itself. It becomes dangerous only when delayed unduly or executed improperly.”</div>
+      <div class="card b"><h3>Delay normally stems from two sources</h3><p><b class="am">1 · Landing expectancy or set</b>: the belief that conditions are not as threatening as they are and the approach is sure to end in a safe landing.<br><b class="am">2 · Pride</b>: the mistaken belief that going around is an admission of failure.</p></div>
+      <div class="call warn b"><span class="lbl">AFH 9-6 gates</span>Go around if not stabilized by 500 ft above airport elevation in VMC (1,000 ft in IMC). In a typical GA piston airplane in the pattern, go around immediately if the approach becomes unstabilized below 300 ft AGL.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 9-6, 9-11 · drawing by Savary Lesson Plans (vertical scale schematic)</div>
+  <aside class="notes"><p>AFH: “Although the need to discontinue a landing may arise at any point in the landing process, the most critical go-around is one started when very close to the ground.”</p><p>Teach the decision as a rule decided on the ground: “If I am not stabilized at 300 ft, I go around, no discussion.” That removes landing expectancy and pride from the moment (R1, R2).</p></aside>
+</section>
+
+<!-- 6 SECTION KNOWLEDGE -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K1–K3 · CA K4 · AI K1–K4</div>
+  <h2 class="b" style="font-size:100px">What decides the go-around<br>and what makes it work</h2>
+</section>
+
+<!-- 7 STABILIZED APPROACH CONCEPT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · AI K2</span>A stabilized approach, including energy management concepts</div>
+  <h2 class="b sm">A stabilized approach is a constant-angle path to a point that does not move</h2>
+  <figure class="fig b" style="flex:0 1 auto;min-height:0"><div class="im" style="max-height:430px"><img style="max-height:394px" src="img/afh-9-7.webp" alt="FAA illustration of three views of runway 25 over the glareshield: too high shows a long narrow runway, proper descent angle, too low shows a short wide runway"></div>
+    <figcaption><b>Figure 9-7.</b> Change in runway shape if approach becomes narrow or steep. AFH p. 9-6</figcaption></figure>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card b"><h3 class="cy">Aiming point</h3><p>It does not move under the nose or away from you; its distance to the horizon stays constant.</p></div>
+    <div class="card b"><h3 class="cy">Runway shape</h3><p>Stable: the trapezoid only grows. Shallow: shorter and wider. Steep: longer and narrower.</p></div>
+    <div class="card b"><h3 class="am">Correct early</h3><p>Very high or very low: a stabilized approach may not be possible. Go around.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 9-4, 9-5, 9-6 (Stabilized Approach Concept, Figures 9-5 to 9-7)</div>
+  <aside class="notes"><p>AFH 9-4: a stabilized approach “depends on maintaining a constant final descent airspeed and configuration.” Aiming point moving down away from the horizon: the true aiming point is farther down the runway (overshoot). Moving up toward the horizon: it is closer (undershoot).</p><p>AFH 9-6: retracting flaps to correct an undershoot creates an unnecessary risk: sudden decrease in lift, excessive sink rate.</p></aside>
+</section>
+
+<!-- 8 STABILIZED CRITERIA -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · AI K2 · R1</span>Stabilized criteria in the P100i</div>
+  <h2 class="b sm">Seven things that must be true on final, or you go around</h2>
+  <div class="row">
+    <div class="col">
+      <table class="t tight b">
+        <tr><th>AFH element</th><th>Typical piston criterion (AFH)</th><th>P100i · Paragon / POH</th></tr>
+        <tr><td class="k">1 · Glide path</td><td>Constant ≈ 3° to the touchdown zone</td><td>Aimpoint ≈ 500 ft beyond threshold</td></tr>
+        <tr><td class="k">2 · Heading</td><td>Tracks centerline; bank normally ≤ 15° on final</td><td>—</td></tr>
+        <tr><td class="k">3 · Airspeed</td><td>+10/−5 KIAS of recommended landing speed</td><td class="n">66 KIAS +10/−5</td></tr>
+        <tr><td class="k">4 · Configuration</td><td>Landing configuration, flaps as required, in trim</td><td>Final flaps set before 300 ft AGL</td></tr>
+        <tr><td class="k">5 · Descent rate</td><td>Generally 500–1,000 fpm; if &gt; 500, reduce before 300 ft AGL</td><td>—</td></tr>
+        <tr><td class="k">6 · Power</td><td>Appropriate for configuration, not below AFM minimum</td><td>—</td></tr>
+        <tr><td class="k">7 · Briefings / checklists</td><td>Done before the approach (except landing checklist)</td><td>Approach &amp; Landing checklist (POH 4.5m)</td></tr>
+      </table>
+    </div>
+    <div class="col w40">
+      <div class="call pf b"><span class="lbl">Paragon · final configuration check</span>No later than 300 ft AGL, verbalize: <b class="wh">“GUMPS complete, Flaps (XX degrees), Stabilized.”</b> Pilots should not change configuration (flap settings) below 300 ft AGL.</div>
+      <div class="call poh b"><span class="lbl">POH 4.5m · why mixture rich</span>Mixture full RICH ensures maximum acceleration if the throttle must be opened again; ALT AIR closed, since alternate air reduces power, which may be critical in a go-around.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 9-6 (stabilized criteria) · Paragon P100i V1.6 pp. 105, 118 (Traffic Pattern notes, Normal Landing) · POH VB-2960 §4.5m p. 4-21</div>
+  <aside class="notes"><p>AFH: focus on the elements that lead to a stabilized approach rather than the order of the elements or the insistence on meeting every criterion. Paragon turns that into a single verbal check at 300 ft AGL.</p><p>Paragon: a constant final descent airspeed in the P100i is 66 KIAS (+10/−5 with gust factor applied). The POH final approach speed with flaps 40° is 66 KIAS.</p></aside>
+</section>
+
+<!-- 9 ENERGY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · AI K2</span>Energy management</div>
+  <h2 class="b sm">The throttle adds energy; the elevator decides where it goes</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 600">
+        <rect x="300" y="20" width="200" height="60" rx="10" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/>
+        <text class="lbl-lg" x="400" y="60" text-anchor="middle" style="fill:#3fe08f">THROTTLE</text>
+        <path class="draw" d="M400 80V170" stroke="#3fe08f" stroke-width="8" fill="none" marker-end="url(#arw-gr)"/>
+        <text class="lbl b" x="420" y="135" data-d=".6" style="fill:#3fe08f">T − D &gt; 0: total energy ↑</text>
+        <rect x="280" y="180" width="240" height="60" rx="10" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/>
+        <text class="lbl-lg" x="400" y="220" text-anchor="middle" style="fill:#2ad8f0">ELEVATOR</text>
+        <path class="draw" data-d=".8" d="M330 240L190 330" stroke="#2ad8f0" stroke-width="6" fill="none" marker-end="url(#arw-cy)"/>
+        <path class="draw" data-d=".8" d="M470 240L610 330" stroke="#2ad8f0" stroke-width="6" fill="none" marker-end="url(#arw-cy)"/>
+        <rect x="90" y="340" width="200" height="220" rx="12" fill="none" stroke="#c6cfdd" stroke-width="3"/>
+        <rect x="510" y="340" width="200" height="220" rx="12" fill="none" stroke="#c6cfdd" stroke-width="3"/>
+        <rect x="96" y="470" width="188" height="84" rx="8" fill="#ff4fd8" opacity=".55"><animate attributeName="y" values="470;470;420;380;380" keyTimes="0;.35;.6;.85;1" dur="7s" repeatCount="indefinite"/><animate attributeName="height" values="84;84;134;174;174" keyTimes="0;.35;.6;.85;1" dur="7s" repeatCount="indefinite"/></rect>
+        <rect x="516" y="500" width="188" height="54" rx="8" fill="#2ad8f0" opacity=".55"><animate attributeName="y" values="500;440;430;430;430" keyTimes="0;.35;.6;.85;1" dur="7s" repeatCount="indefinite"/><animate attributeName="height" values="54;114;124;124;124" keyTimes="0;.35;.6;.85;1" dur="7s" repeatCount="indefinite"/></rect>
+        <text class="lbl-lg" x="190" y="590" text-anchor="middle">ALTITUDE</text>
+        <text class="lbl-lg" x="610" y="590" text-anchor="middle">AIRSPEED</text>
+        <text class="lbl b" x="30" y="300" data-d="1.4" style="fill:#ff4fd8">then climb</text>
+        <text class="lbl b" x="620" y="300" data-d="1.4" style="fill:#2ad8f0">first: speed</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 4-4</span>“The throttle then is the total energy controller… the elevator is the energy distribution controller.” Neither controls altitude or airspeed alone.</div>
+      <ul class="b">
+        <li class="b">On final the airplane is <b>slow, draggy and descending</b>: little energy to spare.</li>
+        <li class="b">Full power makes <b>thrust exceed drag</b>: total energy starts to rise.</li>
+        <li class="b">The elevator first <b>stops the descent</b> and lets airspeed build, then puts the surplus into <b>climb</b>.</li>
+        <li class="b">Pulling first, before energy is added, only <b>trades away airspeed</b> the airplane does not have.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH Chapter 4 pp. 4-1 to 4-4 (energy balance, reservoir analogy Figure 4-3) · AFH p. 9-11 · drawing by Savary Lesson Plans (tank levels illustrative)</div>
+  <aside class="notes"><p>AFH 4-1: mismanagement of altitude and airspeed contributes to the three most common fatal accident types: loss of control inflight, CFIT, and approach-and-landing accidents. A go-around is an energy problem: add energy with the throttle, then distribute it with the elevator.</p><p>AFH 9-11: “An airplane that is settling toward the ground has inertia that needs to be overcome, and sufficient power is needed to stop the descent.”</p></aside>
+</section>
+
+<!-- 10 POWER CURVE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">CA K4 · R6</span>Attitude and airspeed</div>
+  <h2 class="b sm">An airplane cannot climb below its minimum power required speed</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <g stroke="#1c2a44" stroke-width="2"><line x1="90" y1="540" x2="860" y2="540"/><line x1="90" y1="40" x2="90" y2="540"/></g>
+        <text class="lbl" x="20" y="30">POWER</text><text class="lbl" x="640" y="580">AIRSPEED →</text>
+        <rect x="100" y="60" width="315" height="470" fill="rgba(255,77,94,.08)"/>
+        <text class="lbl b" x="110" y="470" data-d="2" style="fill:#ff4d5e">BACKSIDE</text>
+        <path class="draw" data-d=".2" d="M100 360C250 220 450 175 860 160" stroke="#3fe08f" stroke-width="4" fill="none"/>
+        <text class="lbl b" x="570" y="122" data-d=".6" style="fill:#3fe08f">Power available</text>
+        <text class="lbl b" x="570" y="148" data-d=".6" style="fill:#3fe08f">(full throttle)</text>
+        <path class="path draw" data-d=".6" data-dur="1.8" d="M150 90C210 330 290 440 420 450S640 420 720 330 820 160 850 90"/>
+        <text class="lbl b" x="640" y="460" data-d="1.4" style="fill:#ff4fd8">Power required</text>
+        <line class="b" data-d="2.4" x1="520" y1="192" x2="520" y2="442" stroke="#2ad8f0" stroke-width="6" marker-start="url(#arw-cy)" marker-end="url(#arw-cy)"/>
+        <text class="lbl b" x="505" y="300" data-d="2.6" text-anchor="end" style="fill:#2ad8f0">Most excess power</text>
+        <text class="lbl b" x="505" y="326" data-d="2.6" text-anchor="end" style="fill:#2ad8f0">→ best rate (VY)</text>
+        <line class="b" data-d="3" x1="236" y1="270" x2="236" y2="316" stroke="#ff4d5e" stroke-width="6"/>
+        <circle class="b" data-d="3" cx="214" cy="279" r="9" fill="#ff4d5e"/>
+        <text class="lbl b" x="110" y="505" data-d="3.2" style="fill:#ff4d5e">Slower: little or</text>
+        <text class="lbl b" x="110" y="531" data-d="3.2" style="fill:#ff4d5e">no excess, no climb</text>
+        <circle class="b" data-d="2" cx="415" cy="450" r="10" fill="#ffb21f"/>
+        <text class="lbl b" x="420" y="505" data-d="2.2" style="fill:#ffb21f">Min. power required</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 9-11 · Attitude</span>“The pilot should resist any impulse to pitch-up for a climb if airspeed is insufficient. In some circumstances, it may be desirable to lower the nose briefly to gain airspeed and not be on the backside of the power curve.”</div>
+      <ul class="b">
+        <li class="b">Rate of climb depends on <b>excess power</b>; maximum rate of climb is at the speed with the most excess power (VY).</li>
+        <li class="b">Lowering the flaps reduces excess power; that is why flap retraction is part of the climb.</li>
+        <li class="b">P100i targets: <b class="cy">VX 64 KIAS</b>, <b class="cy">VY 76 KIAS</b> (flaps up).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 4-5 (Figure 4-4 power curve), 9-11 · PHAK FAA-H-8083-25C pp. 11-7, 11-8 · POH VB-2960 §4.3 · curve schematic, not to scale</div>
+  <aside class="notes"><p>PHAK 11-8: an increase in weight, an increase in altitude, lowering the landing gear, or lowering the flaps all decrease both excess thrust and excess power. So a go-around at full flaps, high and heavy is the worst case.</p><p>AFH 4-5: on the backside, pushing forward briefly accelerates the airplane toward the bottom of the curve, which creates excess power to climb.</p></aside>
+</section>
+
+<!-- 11 GROUND EFFECT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">AFH 9-12 · PHAK 5-11</span>Ground effect · R6</div>
+  <h2 class="b sm">Ground effect is borrowed performance, repaid when you climb out of it</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <rect x="0" y="470" width="900" height="90" class="ground"/>
+        <path d="M0 470H900" class="road" style="stroke-width:12"/>
+        <rect x="0" y="380" width="900" height="88" fill="rgba(42,216,240,.10)"/>
+        <line x1="0" y1="380" x2="900" y2="380" stroke="#2ad8f0" stroke-width="2" stroke-dasharray="10 8"/>
+        <text class="lbl" x="500" y="548" style="fill:#2ad8f0">band ≈ one wingspan high</text>
+        <path id="ge" class="path draw" data-dur="2.4" d="M20 300Q120 430 200 440L470 440Q560 438 640 360L880 150"/>
+        <path id="ge2" class="draw" data-d="2.6" data-dur="1.4" d="M200 440Q260 420 330 300" stroke="#ff4d5e" stroke-width="4" fill="none" stroke-dasharray="10 8" data-keepdash/>
+        <text class="lbl b" x="345" y="305" data-d="3" style="fill:#ff4d5e">premature climb</text><text class="lbl b" x="345" y="331" data-d="3" style="fill:#ff4d5e">sinks back</text>
+        <text class="lbl b" x="200" y="515" data-d="1.6" style="fill:#3fe08f">↑ accelerate in ground effect</text>
+        <text class="lbl b" x="560" y="200" data-d="2" style="fill:#ff4fd8">climb at VX / VY</text>
+        <use href="#ac-side" class="fly acft" data-path="#ge" data-side data-dur="6" data-d="2.4" data-scale="1.5" data-loop/>
+        <g class="b" data-d="1"><text class="lbl" x="20" y="40">INDUCED DRAG REDUCTION (PHAK)</text>
+          <rect x="20" y="60" width="14" height="22" fill="#2ad8f0"/><text class="lbl" x="44" y="80">1.4% at one span</text>
+          <rect x="20" y="96" width="94" height="22" fill="#2ad8f0"/><text class="lbl" x="124" y="116">23.5% at ¼ span</text>
+          <rect x="20" y="132" width="190" height="22" fill="#2ad8f0"/><text class="lbl" x="220" y="152">47.6% at 1/10 span</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 9-12</span>The “cushion of air” is imaginary: the apparent increase in performance is a reduction in induced drag. “An attempt to climb prematurely may result in the airplane not being able to climb or even maintain altitude at full power.”</div>
+      <ul class="b">
+        <li class="b">Leaving ground effect the airplane <b>needs more AOA</b>, has <b>more induced drag</b>, less stability and a <b>nose-up</b> change in moment.</li>
+        <li class="b">An extremely low go-around may <b>touch the runway</b>: keep it straight and hold a safe pitch attitude; power cushions it.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 9-12 · PHAK pp. 5-11, 5-12 (ground effect, induced drag percentages) · drawing by Savary Lesson Plans (bars and heights schematic)</div>
+  <aside class="notes"><p>PHAK 5-12: never retract the landing gear or flaps prior to establishing a positive rate of climb and only after achieving a safe altitude. That is the aerodynamic reason behind ACS S5: configure after a positive rate of climb is verified.</p><p>AFH 9-12: the bounce during an extremely low go-around “is not particularly dangerous provided the airplane is kept straight and a constant, safe pitch attitude is maintained.”</p></aside>
+</section>
+
+<!-- 12 POWER PITCH UP -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">R3 · Power application</span>Trim, flaps and power</div>
+  <h2 class="b sm">Full power on a nose-up trim pitches the nose up and yaws it left</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/afh-12-5.webp" alt="FAA illustration: with flaps extended the center of pressure moves aft, producing a nose-down pitching moment that requires more tail-down force"></div>
+      <figcaption><b>Figure 12-5.</b> Flaps extended pitching moment. AFH p. 12-5</figcaption></figure>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 9-11 · Power</span>“The instant a pilot decides to go around, full or maximum allowable takeoff power should be applied smoothly, without hesitation, and held until flying speed and controllability are restored.”</div>
+      <ul class="b">
+        <li class="b">Flaps make a nose-down moment, so the airplane is <b>trimmed nose-up</b> for the approach.</li>
+        <li class="b">Full power adds airflow over the tail: the nose <b>rises</b> and <b>yaws left</b>. Hold <b>considerable forward pressure</b> and <b>right rudder</b>.</li>
+        <li class="b">Smooth, positive throttle (abrupt movements can make some engines falter), then <b>rough trim</b>.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">Elevator trim stall · AFH 5-20</span>Full power for a go-around without positive control: the nose rises sharply and turns left, toward a stall.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 9-11, 12-4, 12-5 (Figure 12-5), 5-20, 5-21 (elevator trim stall)</div>
+  <aside class="notes"><p>AFH 12-4: “The pitch-up tendency does not diminish completely with flap retraction because of the trim setting… the pilot should be prepared for rapid changes in pitch forces.”</p><p>AFH 9-11: “Allowing the nose to rise too early could result in an unrecoverable stall when the go-around occurs at a low altitude.” CFIs: Paragon has an elevator trim stall procedure (CFI only) that demonstrates this at a safe altitude.</p></aside>
+</section>
+
+<!-- 13 FLAPS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">R4 · Configuring</span>Flap retraction · S5</div>
+  <h2 class="b sm">Retract flaps in steps, after the descent has stopped</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 540">
+        <path d="M60 230C60 175 170 150 330 160L560 182Q590 190 590 215Q560 232 330 250C170 262 60 260 60 230Z" fill="#c6cfdd" opacity=".9"/>
+        <g transform="translate(596 214)">
+          <rect x="0" y="-9" width="130" height="18" rx="9" fill="#ff4fd8">
+            <animateTransform attributeName="transform" type="rotate" values="40;40;25;25;10;10;0;0" keyTimes="0;.12;.25;.45;.58;.72;.85;1" dur="8s" repeatCount="indefinite"/>
+          </rect>
+        </g>
+        <g class="lbl">
+          <text x="60" y="380" style="fill:#ff4d5e">40° · final, high drag</text>
+          <text x="60" y="420" style="fill:#ffb21f">25° · if full flaps, hold climb pitch</text>
+          <text x="60" y="460" style="fill:#2ad8f0">10° · safe altitude, above 64 KIAS</text>
+          <text x="60" y="500" style="fill:#3fe08f">0° · incrementally, then VY 76</text>
+        </g>
+        <text class="lbl" x="60" y="70">P100i flaps: manual, spring-loaded up</text><text class="lbl" x="60" y="100">positions 10° · 25° · 40°</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 9-11 · Configuration</span>“A sudden and complete retraction of the flaps could cause a loss of lift resulting in the airplane settling into the ground.” Retract intermittently in small increments so the airplane can accelerate.</div>
+      <ul class="b">
+        <li class="b"><b>ACS S5:</b> configure after a <b>positive rate of climb</b> has been verified, or per the manufacturer.</li>
+        <li class="b"><b>POH:</b> flaps “RETRACT INCREMENTALLY.”</li>
+        <li class="b"><b>AFH 12-5:</b> use the same flaps at the same point in every pattern, so the go-around sequence is preplanned and familiar.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 9-11, 12-5 · POH VB-2960 §4.5n p. 4-22, §7 p. 7-5 (flap system) · Paragon P100i V1.6 p. 129 steps 2–3 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 9-11: “On airplanes that produce high control pressures when using maximum power on go-arounds, the pilot should use caution when reaching for the flap handle. Airplane control is the first consideration.” Fly first, reach second.</p><p>AFH 12-4: flap extension, particularly beyond 30°, results in significant levels of drag. Paragon's first step, 40° to 25°, takes that away while the climb pitch is held.</p></aside>
+</section>
+
+<!-- 14 DENSITY ALTITUDE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · AI K3</span>Effects of atmospheric conditions, including wind and density altitude, on a go-around…</div>
+  <h2 class="b sm">High, hot and heavy: the same full throttle buys a smaller climb</h2>
+  <div class="row">
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="487">0</span><small>fpm</small></div><div class="k">POH Figure 5-15 example</div><div class="s2">4,000 ft pressure altitude, 19 °C, 2,550 lb, full throttle, 76 KIAS, flaps up</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="14085">0</span><small>ft</small></div><div class="k">Service ceiling</div><div class="s2">Where the airplane can no longer climb more than 100 fpm (POH Figure 5-15, 2,550 lb)</div></div>
+      </div>
+      <ul class="b" style="margin-top:10px">
+        <li class="b">High density altitude <b>reduces engine and propeller performance</b> and <b>decreases climb performance</b>.</li>
+        <li class="b">Higher altitude increases power required and decreases power available: <b>less excess power</b>.</li>
+        <li class="b">Expect a <b>lower climb pitch</b> when heavy or power-limited by density altitude.</li>
+      </ul>
+    </div>
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 640 520">
+        <rect x="0" y="440" width="640" height="80" class="ground"/>
+        <path d="M40 440H600" class="road" style="stroke-width:10"/>
+        <path id="dl" class="draw" data-dur="1.6" d="M60 430L600 120" stroke="#3fe08f" stroke-width="5" fill="none"/>
+        <path id="dh" class="draw" data-d=".6" data-dur="1.6" d="M60 430L600 300" stroke="#ff4d5e" stroke-width="5" fill="none"/>
+        <text class="lbl b" x="120" y="250" data-d="1" style="fill:#3fe08f">cool, low, light</text>
+        <text class="lbl b" x="330" y="405" data-d="1.4" style="fill:#ff4d5e">hot, high, heavy</text>
+        <use href="#ac-side" class="fly acft" data-path="#dl" data-side data-dur="4" data-d="1.6" data-scale="1.3" data-loop/>
+        <use href="#ac-side" class="fly acft" data-path="#dh" data-side data-dur="4" data-d="1.6" data-scale="1.3" data-loop style="color:#ff4d5e"/>
+        <text class="lbl" x="60" y="40">same full throttle, same VY</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 Figure 5-15 p. 5-18 (example and ceilings) · AFH pp. 6-1, 6-5 · PHAK p. 11-8 (service ceiling) · drawing schematic, not to scale</div>
+  <aside class="notes"><p>Read Figure 5-15 for today's pressure altitude and temperature before a hot-day flight. The chart's associated conditions are full throttle, 76 KIAS, flaps up, 2,550 lb: a go-around with flaps still down will do worse until they are retracted.</p><p>The POH go-around checklist calls for mixture FULL RICH; the approach checklist already set it.</p></aside>
+</section>
+
+<!-- 15 WIND AND WINDSHEAR -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · AI K3</span>Effects of atmospheric conditions… wind</div>
+  <h2 class="b sm">Wind shapes the climb path; wind shear can take the climb away</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/phak-12-17.webp" alt="FAA illustration of an airplane flying through a microburst: increasing headwind, then strong downdraft, then increasing tailwind forcing it below the intended path toward the ground"></div>
+      <figcaption><b>Figure 12-17.</b> Effects of a microburst wind. PHAK p. 12-11</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Climb gradient</b> improves with a headwind and is reduced with a tailwind. Rate of climb is not affected by wind.</li>
+        <li class="b">Headwind changing to tailwind: <b>airspeed and performance drop</b>. React immediately.</li>
+        <li class="b">On approach, a microburst can force the airplane to the ground <b>short of the runway</b>.</li>
+        <li class="b">Gusts: apply a gust factor; IAS should not decay below the recommended landing speed.</li>
+      </ul>
+      <div class="call pf b"><span class="lbl">Paragon · normal landing note</span>Slightly higher approach speeds should be used under turbulent air conditions.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK p. 12-11 (low-level wind shear, Figure 12-17) · AFH pp. 13-10 (climb gradient and wind), 9-6 (gust factor) · Paragon P100i V1.6 p. 118</div>
+  <aside class="notes"><p>PHAK 12-11: low-level wind shear is commonly associated with passing frontal systems, thunderstorms, temperature inversions, and strong upper level winds (greater than 25 knots). A typical microburst has a diameter of 1–2 miles and can produce downdrafts up to 6,000 fpm.</p><p>Wind shear and wake turbulence are both on the AFH list of reasons to discontinue an approach.</p></aside>
+</section>
+
+<!-- 16 WIND CORRECTION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · AI K4 · S8</span>Wind correction techniques on takeoff/departure and approach/landing</div>
+  <h2 class="b sm">Keep the wind correction in the climb, or the wind drifts you off the runway</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <rect x="160" y="250" width="620" height="70" rx="4" fill="#1a2233" stroke="#4a5568" stroke-width="2"/>
+        <path d="M180 285H760" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="26 20"/>
+        <path class="wind draw" d="M450 40V140"/><path class="wind draw" d="M560 40V140"/><path class="wind draw" d="M340 40V140"/>
+        <text class="lbl" x="600" y="80">WIND</text>
+        <path class="draw" data-d="1.4" data-dur="2" d="M20 285C300 285 500 300 880 470" stroke="#ffb21f" stroke-width="4" fill="none" stroke-dasharray="12 10" data-keepdash/>
+        <text class="lbl b" x="420" y="530" data-d="2.4" style="fill:#ffb21f">no correction: drifts downwind</text>
+        <path id="xw" class="path draw" data-dur="2" d="M20 285H880"/>
+        <text class="lbl b" x="40" y="230" data-d=".8" style="fill:#ff4fd8">track centerline and extended centerline</text>
+        <use href="#ac-top" class="fly acft" data-path="#xw" data-dur="6" data-d="1.8" data-scale="1.5" data-rot="70" data-ease="none" data-loop/>
+        <text class="lbl b" x="40" y="380" data-d="2" style="fill:#2ad8f0">nose turned into the wind (crab)</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card b"><h3>On the approach</h3><p><b>Crab</b> (heading into the wind) or <b>wing-low</b> (sideslip). The AFH recommends wing-low in most cases; learn both.</p></div>
+      <div class="card b"><h3>In the go-around climb</h3><p>Once a climb is established, turn the nose into the wind, wings level, and adjust rudder to stay over the runway and its extended centerline. Check the ground track often: wind can change within a few hundred feet.</p></div>
+      <div class="call pf b"><span class="lbl">Paragon · crosswind climb</span>Sideslip into the wind until a positive rate of climb, then crab to maintain runway alignment.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 9-15 (crab and wing-low), 6-8 (crosswind initial climb, Figure 6-6) · Paragon P100i V1.6 p. 111 step 5 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The ACS ties K3 (wind correction on takeoff/departure and approach/landing) to S8 (directional control and proper wind-drift correction throughout the climb). A go-around is a departure that starts from a landing: approach correction becomes departure correction.</p><p>AFH 12-4: with flaps extended in a crosswind, the upwind wing is more affected than the downwind wing; lateral control becomes more difficult as flap extension reaches maximum.</p></aside>
+</section>
+
+<!-- 17 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Landings · Task D</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 18 P100i NUMBERS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">CA K4 · POH VB-2960</span>Go-around/rejected landing procedures… and appropriate airspeeds for the maneuver</div>
+  <h2 class="b sm">Four airspeeds carry the whole go-around</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v"><span class="count" data-to="66">0</span><small>KIAS</small></div><div class="k">Final approach, flaps 40°</div><div class="s2">Where the go-around begins</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="64">0</span><small>KIAS</small></div><div class="k">VX · best angle</div><div class="s2">Paragon: above 64 before the remaining flaps</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="76">0</span><small>KIAS</small></div><div class="k">VY · best rate</div><div class="s2">Climb to a safe maneuvering altitude</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="102">0</span><small>KIAS</small></div><div class="k">VFE · flaps extended</div><div class="s2">Do not exceed with any flaps out</div></div>
+  </div>
+  <table class="t b" style="margin-top:28px">
+    <tr><th>Item</th><th>P100i value</th><th>Source</th></tr>
+    <tr><td class="k">Stall speed, 2,550 lb</td><td class="n">50 KIAS flaps 0° · 45 KIAS full flaps</td><td>POH §3.3 p. 3-11</td></tr>
+    <tr><td class="k">Flap positions</td><td class="n">10° · 25° · 40°</td><td>POH §7 p. 7-5 (manual, spring-loaded to up)</td></tr>
+    <tr><td class="k">Enroute climb</td><td class="n">87 KIAS</td><td>POH §4.5j Climb checklist</td></tr>
+    <tr><td class="k">Max demonstrated crosswind</td><td class="n">17 KT</td><td>POH §4.3</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>PA-28-181 POH VB-2960 §2.3 p. 2-2, §3.3, §4.3 p. 4-2, §4.5j p. 4-18, §4.5m p. 4-21 · Paragon P100i V1.6 p. 129</div>
+  <aside class="notes"><p>CA.IV.N.K4 asks for “appropriate airspeeds for the maneuver.” The P100i answer: start at 66, keep flying above stall while the flaps are still out, 64 (VX) if there is an obstacle, then 76 (VY) clean.</p><p>POH: demonstrated crosswind values are NOT limitations. The number still frames K3 and the go-around decision in gusty crosswinds.</p></aside>
+</section>
+
+<!-- 19 PARAGON STEP 1 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon step 1</span>Decide, then power and pitch together · S3 · S4</div>
+  <h2 class="b sm">One decision, then full throttle and climb attitude at the same time</h2>
+  <div class="row">
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Decide</b> to go around: timely, once, no second-guessing.<span class="co">ACS S3 · AFH ERRORS 1–3</span></div>
+        <div class="step">Upon the decision, <b>simultaneously</b> apply <b>takeoff power (full throttle)</b> and establish a <b>VX or VY (as appropriate) pitch attitude</b>.<span class="co">PARAGON STEP 1 · ACS S4</span></div>
+        <div class="step">Check <b>mixture FULL RICH</b>, <b>throttle FULL OPEN</b>; back pressure to obtain a <b>positive climb attitude</b>, right rudder for left yaw.<span class="co">POH 4.5n GO-AROUND CHECKLIST</span></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 9-11 · three cardinal principles</span><b class="wh">1 Power · 2 Attitude · 3 Configuration</b>, in that order.</div>
+    </div>
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 600">
+        <rect x="0" y="520" width="860" height="80" class="ground"/>
+        <path d="M280 520H860" class="road" style="stroke-width:12"/>
+        <path id="p1" class="path draw" data-dur="2.4" d="M20 250L360 492Q400 515 450 505L840 300"/>
+        <circle class="pt b" data-d=".8" cx="360" cy="492" r="10"/>
+        <text class="lbl b" x="150" y="472" data-d=".9" style="fill:#ffb21f">DECIDE</text>
+        <text class="lbl b" x="30" y="502" data-d="1" style="fill:#ffb21f">FULL THROTTLE + PITCH</text>
+        <text class="lbl b" x="380" y="568" data-d="1.6" style="fill:#3fe08f">stop the sink</text>
+        <text class="lbl b" x="600" y="300" data-d="2" style="fill:#ff4fd8">positive rate</text>
+        <use href="#ac-side" class="fly acft" data-path="#p1" data-side data-dur="6" data-d="2.4" data-scale="1.6" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 129 step 1 · POH VB-2960 §4.5n p. 4-22 · AFH pp. 9-11, 9-12 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The P100i has a fuel-injected Lycoming IO-360-B4A, so there is no carburetor heat to remove (AFH: “carburetor heat is turned off… as applicable”). The POH equivalent is ALT AIR: closed unless there is induction icing.</p></aside>
+</section>
+
+<!-- 20 PARAGON STEPS 2-4 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon steps 2–4</span>Clean up and climb · S5 · S7</div>
+  <h2 class="b sm">Flaps 25, then above 64 KIAS the rest, then VY 76 KIAS</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 1;flex:0 0 40%">
+      <div class="step">Retract wing flaps to <b class="cy">25°</b>, if full flaps were used, while <b>maintaining a climb pitch attitude</b>.<span class="co">PARAGON STEP 2 · ACS R4</span></div>
+      <div class="step">When at a <b>safe altitude</b> and above <b class="cy">64 KIAS</b>, <b>incrementally retract</b> the remaining flaps.<span class="co">PARAGON STEP 3 · ACS S5</span></div>
+      <div class="step">Establish and maintain <b class="cy">VY (76 KIAS)</b> and <b>track the appropriate traffic pattern</b>.<span class="co">PARAGON STEP 4 · ACS S7</span></div>
+    </div>
+    <div class="draw-box">
+      <svg class="dw" viewBox="0 0 1000 620">
+        <rect x="0" y="540" width="1000" height="80" class="ground"/>
+        <path d="M200 540H1000" class="road" style="stroke-width:12"/>
+        <path d="M220 540H990" stroke="#f7f4ec" stroke-width="2" stroke-dasharray="24 20" fill="none"/>
+        <path id="p2" class="path draw" data-dur="3" d="M20 360L240 512Q280 534 330 522L600 380Q700 330 980 150"/>
+        <g class="b" data-d=".6"><circle class="pt" cx="240" cy="512" r="10"/><line x1="240" y1="512" x2="240" y2="550" stroke="#ffb21f" stroke-width="2"/><rect x="20" y="548" width="300" height="68" rx="8" fill="#0b1424" stroke="#ffb21f" stroke-width="2"/><text class="lbl" x="34" y="576" style="fill:#ffb21f">FULL POWER · PITCH</text><text class="lbl" x="34" y="604" style="fill:#ffb21f">VX / VY · FLAPS 25</text></g>
+        <g class="b" data-d="1.4"><circle class="pt" cx="470" cy="449" r="10"/><rect x="300" y="260" width="370" height="78" rx="8" fill="#0b1424" stroke="#2ad8f0" stroke-width="2"/><text class="lbl" x="314" y="292" style="fill:#2ad8f0">POSITIVE RATE · SAFE ALT</text><text class="lbl" x="314" y="322" style="fill:#2ad8f0">ABOVE 64 → FLAPS UP</text><line x1="470" y1="338" x2="470" y2="440" stroke="#2ad8f0" stroke-width="2"/></g>
+        <g class="b" data-d="2.2"><circle class="pt" cx="800" cy="267" r="10"/><rect x="640" y="60" width="300" height="78" rx="8" fill="#0b1424" stroke="#3fe08f" stroke-width="2"/><text class="lbl" x="654" y="92" style="fill:#3fe08f">VY 76 KIAS · TRIM</text><text class="lbl" x="654" y="122" style="fill:#3fe08f">TRACK THE PATTERN</text><line x1="800" y1="138" x2="800" y2="258" stroke="#3fe08f" stroke-width="2"/></g>
+        <use href="#ac-side" class="fly acft" data-path="#p2" data-side data-dur="7" data-d="3" data-scale="1.6" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 129 steps 2–4 and p. 130 Figure 3-18 (redrawn) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon's Figure 3-18 labels the middle point “Positive climb rate, establish 64 KIAS, retract flaps 10” and the last point “Retract final flaps, pitch for 76 KIAS.” The written steps say the same thing in fewer words: above 64 KIAS and at a safe altitude, retract the rest incrementally.</p><p>Trim after each change: the trim set for 66 KIAS with flaps 40° is far nose-up for a clean VY climb.</p></aside>
+</section>
+
+<!-- 21 SIGHT PICTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Sight picture</span>Attitude first, then airspeed</div>
+  <h2 class="b sm">Stop the descent, set the climb attitude, then let the airspeed confirm it</h2>
+  <div class="row c">
+    <div class="col w45" style="align-items:center">
+      <div class="ai b" data-seq="-3,0;0,0;7.5,0;7.5,0;6,0" data-caps="FINAL · 66 KIAS · FLAPS 40|FULL POWER · STOP THE SINK|CLIMB ATTITUDE · FLAPS 25|ABOVE 64 · FLAPS UP|VY 76 · TRIM" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon · VY pitch</span>A VY pitch attitude is the <b class="wh">spinner on the horizon</b> (Paragon power-on stall recovery).</div>
+      <div class="call poh b"><span class="lbl">POH 7-22 · G3X / GFC 500</span>Pressing <b>TO/GA</b> in flight gives a flight director cue of <b class="wh">wings level and 7.5° nose up</b>, “GA” in the AFCS status box.</div>
+      <ul class="b">
+        <li class="b">Set the attitude on the <b>horizon</b>, hold it, then glance at the airspeed. Adjust and repeat.</li>
+        <li class="b">If airspeed is low, <b>do not pull</b>: hold or briefly lower the nose until it builds.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 p. 147 step 10 · POH VB-2960 p. 7-22 (Go-Around Mode) · AFH pp. 6-5, 9-11 · animated attitude indicator by Savary Lesson Plans (pitch shown illustrative except the 7.5° GA cue)</div>
+  <aside class="notes"><p>AFH 6-5 (climb technique, same principle): make the pitch change on the natural horizon, hold it momentarily, then glance at the airspeed. Because of inertia, airspeed takes time to change.</p><p>The FD 7.5° GA cue is a reference, not a substitute for the airspeed: at high density altitude or heavy weight the right pitch for VY is lower (AFH 6-5).</p></aside>
+</section>
+
+<!-- 22 SIDE STEP -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon step 5</span>Traffic on the runway · S6 · R5</div>
+  <h2 class="b sm">Runway clear: climb over it. Traffic on it: alter course to the right</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <rect x="150" y="110" width="600" height="56" rx="4" fill="#1a2233" stroke="#4a5568" stroke-width="2" opacity=".6"/>
+        <text class="lbl" x="160" y="96" style="fill:#ff4d5e">PARALLEL RWY (LEFT): ONLY IF ATC AUTHORIZES</text>
+        <rect x="150" y="250" width="600" height="70" rx="4" fill="#1a2233" stroke="#4a5568" stroke-width="2"/>
+        <path d="M170 285H730" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="26 20"/>
+        <path id="dep" d="M380 285H880" stroke="none" fill="none"/>
+        <use href="#ac-top" class="fly acft" data-path="#dep" data-dur="6" data-d=".2" data-scale="1.1" data-ease="none" data-loop style="color:#ffb21f"/>
+        <text class="lbl" x="390" y="240" style="fill:#ffb21f">DEPARTING TRAFFIC</text>
+        <path class="ghost" d="M130 285H880"/>
+        <path id="ss" class="path draw" data-d=".6" data-dur="2.4" d="M20 285H130Q260 285 330 360L380 400H880"/>
+        <text class="lbl b" x="420" y="470" data-d="1.6" style="fill:#ff4fd8">offset right, keep it in sight</text>
+        <use href="#ac-top" class="fly acft" data-path="#ss" data-dur="6" data-d="1" data-scale="1.4" data-loop/>
+        <text class="lbl" x="30" y="560">TOP VIEW · landing toward the east →</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon step 5</span>If no aircraft is on the runway or taking off, <b class="wh">climb straight out over the runway</b>. If an aircraft is on the runway or taking off, <b class="wh">alter course to the right</b> while climbing (or as directed by ATC) and <b class="wh">keep the departing aircraft in sight</b>, maneuvering to stay clear.</div>
+      <div class="call warn b"><span class="lbl">Paragon note</span>At an airport with parallel runways, do not alter course toward the parallel runway unless authorized by ATC.</div>
+      <div class="call faa b"><span class="lbl">AFH 8-4 · upwind leg</span>At a safe altitude, a shallow-bank turn to the upwind side of the airport allows better visibility of the runway for departing aircraft.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 129 step 5 and note · AFH p. 8-4 · drawing by Savary Lesson Plans (right-side offset shown for this runway layout)</div>
+  <aside class="notes"><p>The drawing shows the offset to the right. Paragon's “right” assumes nothing else is there; the note about parallel runways overrides it. If the parallel runway is on the right, do not alter course toward it unless ATC authorizes it, and keep the traffic in sight.</p><p>R5 collision hazards: the point of the side-step is to keep the departing aircraft in sight and stay clear of it (Paragon step 5).</p></aside>
+</section>
+
+<!-- 23 MEMORY AID / CHECKLIST -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S1 · checklists</span>Paragon memory aid and POH checklist</div>
+  <h2 class="b sm">Fly it from memory, then confirm it with the POH checklist</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3 class="mg">Paragon memory aid: 5 C's</h3>
+        <ol class="b" style="font-size:29px;gap:14px;margin-top:8px">
+          <li><b>Cram</b>: power and mixture</li>
+          <li><b>Climb</b>: VY</li>
+          <li><b>Clean</b>: flaps up</li>
+          <li><b>Cool</b>: cowl flaps. <b>Does not apply to the P100i</b> (no cowl flaps)</li>
+          <li><b>Call</b>: radio call</li>
+        </ol>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card b"><h3 style="color:#5b8cff">POH 4.5n Go-Around checklist</h3>
+        <table class="t" style="margin-top:8px">
+          <tr><td class="k">Mixture</td><td class="n">FULL RICH</td></tr>
+          <tr><td class="k">Throttle</td><td class="n">FULL OPEN</td></tr>
+          <tr><td class="k">Control wheel</td><td>Back pressure to obtain positive climb attitude</td></tr>
+          <tr><td class="k">Flaps</td><td class="n">RETRACT INCREMENTALLY</td></tr>
+        </table>
+      </div>
+      <div class="call tip b"><span class="lbl">P100i note</span>The P100i has no cowl flaps, so “Cool” does not apply. The POH go-around checklist has no cowl flap item.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 130 (memory aid) · POH VB-2960 §4.5n p. 4-22</div>
+  <aside class="notes"><p>ACS S1 is “complete the appropriate checklist(s).” During a go-around the flow comes first and the checklist is the follow-up: Go-Around checklist, then the Climb checklist (POH 4.5j: 76 KIAS best rate, 64 best angle, 87 enroute, fuel pump OFF at desired altitude), then Before Landing for the next approach.</p></aside>
+</section>
+
+<!-- 24 TOGA / AUTOPILOT -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">G3X · GFC 500</span>TO/GA and the coupled go-around</div>
+  <h2 class="b sm">TO/GA gives a pitch cue; the pilot still adds the power and cleans up</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3 class="cy">Go-Around mode (hand-flown)</h3><p>Press the <b>TO/GA switch on the throttle lever</b> in flight. The flight director shows <b>wings level and 7.5° nose up</b>; “GA” appears as the lateral and vertical modes. The pilot follows the command bars manually.</p></div>
+      <div class="card b"><h3 class="cy">Coupled go-around (autopilot on)</h3>
+        <table class="t" style="margin-top:6px">
+          <tr><td class="k">Mixture</td><td class="n">FULL RICH</td></tr>
+          <tr><td class="k">Throttle</td><td class="n">TO/GA · FULL OPEN</td></tr>
+          <tr><td class="k">Flaps</td><td class="n">RETRACT INCREMENTALLY</td></tr>
+          <tr><td class="k">Stabilized in climb</td><td>Flight director modes: RESELECT as required</td></tr>
+        </table></div>
+    </div>
+    <div class="col w40">
+      <div class="call warn b"><span class="lbl">POH caution</span>The autopilot coupled go-around may produce climb performance less than that shown in Figure 5-15.</div>
+      <div class="call warn b"><span class="lbl">POH caution</span>Large deviations between the current airspeed and the IAS target airspeed could produce high pitch attitudes while capturing the airspeed target.</div>
+      <div class="call poh b"><span class="lbl">POH 4.5m</span>The Approach and Landing checklist calls for autopilot DISCONNECT (above 200 ft AGL): a go-around from the landing flare is hand-flown.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §4.5n p. 4-22 (Autopilot Coupled Go-Around), §4.5m p. 4-21, p. 7-22 (Go-Around Mode) · Paragon P100i V1.6 p. 83</div>
+  <aside class="notes"><p>During a coupled go-around the autopilot remains engaged and the pilot must add power and reduce drag according to the checklist. Pressing TO/GA does not move the throttle.</p><p>The POH approach checklist item is “Autopilot (if installed) … DISCONNECT (Above 200 FT AGL).”</p></aside>
+</section>
+
+<!-- 25 RADIO / AFTER -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S2 · S7 · R7</span>Radio calls and what comes next</div>
+  <h2 class="b sm">Aviate first, then tell people, then fly the next pattern</h2>
+  <div class="row">
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Aviate:</b> power, attitude, configuration, VY. The radio call never delays the go-around.<span class="co">AFH 9-11 · AIRPLANE CONTROL FIRST</span></div>
+        <div class="step"><b>Towered:</b> go around and inform the controller; follow ATC instructions.<span class="co">AFH 8-4 · PARAGON STEP 5</span></div>
+        <div class="step"><b>Non-towered:</b> use the CTAF to self-announce your position or intentions.<span class="co">AIM 4-1-9</span></div>
+        <div class="step"><b>Climb checklist</b>, then fly the <b>upwind leg</b> and track the traffic pattern for the next approach.<span class="co">POH 4.5j · AFH 8-4 · PARAGON STEP 4</span></div>
+      </div>
+    </div>
+    <div class="col w40">
+      <div class="call faa b"><span class="lbl">AFH 8-4</span>“If it appears that there may be a conflict, an early go-around may be in order. A pilot may go around and inform the controller.”</div>
+      <div class="call faa b"><span class="lbl">AIM 4-3-12 · low approach</span>Unless otherwise authorized by ATC, a low approach is made straight ahead, with no turns or climb until a thorough visual check for other aircraft.</div>      <div class="draw-box">
+        <svg class="dw" viewBox="0 0 700 330">
+          <rect x="120" y="250" width="340" height="40" rx="3" fill="#1a2233" stroke="#4a5568" stroke-width="2"/>
+          <path d="M135 270H445" stroke="#f7f4ec" stroke-width="2" stroke-dasharray="18 14"/>
+          <path id="pat" class="path draw" data-dur="2.6" d="M20 270H520Q600 270 600 190V120Q600 50 520 50H140"/>
+          <text class="lbl" x="130" y="320">go-around over the runway →</text>
+          <text class="lbl" x="470" y="245" style="fill:#2ad8f0">UPWIND</text>
+          <text class="lbl" x="440" y="140" style="fill:#2ad8f0">CROSSWIND</text>
+          <text class="lbl" x="250" y="95" style="fill:#2ad8f0">DOWNWIND</text>
+          <use href="#ac-top" class="fly acft" data-path="#pat" data-dur="6" data-d="1" data-scale="1.1" data-loop/>
+        </svg>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 8-4, 9-11 · AIM (Chg 3) 4-1-9 p. 4-1-6, 4-3-12 · POH VB-2960 §4.5j · Paragon P100i V1.6 p. 129 steps 4–5 · drawing by Savary Lesson Plans (left traffic shown)</div>
+  <aside class="notes"><p>R7 (distractions, task prioritization): the go-around is the highest workload moment of the pattern. Teach the order: fly, navigate (where is the traffic, which side), then communicate.</p><p>AIM 4-3-12: in Class B, C or D surface areas, a pilot intending a low approach should contact the tower for approval before starting the final approach.</p></aside>
+</section>
+
+<!-- 26 LAHSO -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">PA/CA R9 · AI R8</span>Go-around after accepting LAHSO</div>
+  <h2 class="b sm">A LAHSO clearance does not preclude a rejected landing</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/aim-4-3-8.webp" alt="AIM diagram of two intersecting runways: one aircraft cleared to land using the full length of its runway, another cleared to land and hold short of the intersection, with hold-short markings and signs"></div>
+      <figcaption><b>FIG 4-3-8.</b> Land and hold short of an intersecting runway. AIM p. 4-3-18</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">The PIC has final authority to <b>accept or decline</b>; student pilots or pilots not familiar with LAHSO should not participate.</li>
+        <li class="b">Once accepted, LAHSO must be adhered to like any clearance, unless amended or an emergency occurs.</li>
+        <li class="b">If a rejected landing becomes necessary: <b>maintain safe separation</b> from other aircraft or vehicles and <b>promptly notify the controller</b>.</li>
+        <li class="b">Plan it before: know the <b>ALD</b> and whether your landing distance fits; minimum 1,000 ft ceiling and 3 SM visibility.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">The hazard · AIM 4-3-11</span>LAHSO exists to increase airport capacity, so the crossing runway or taxiway is in use: a rejected landing can put you near other aircraft or vehicles. Maintain safe separation and promptly notify the controller.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM (Chg 3, 7/9/26) 4-3-11, pp. 4-3-17 to 4-3-20, FIG 4-3-8</div>
+  <aside class="notes"><p>AIM 4-3-11 b.6: a pilot who accepts LAHSO should exit at the first convenient taxiway before the hold-short point, or stop and hold at it. Read back the clearance including the words “hold short of (runway/taxiway/point).”</p><p>AIM 4-3-11 b.5: a pilot who wants to land full length or decline LAHSO is expected to promptly inform air traffic, ideally even before the clearance is issued.</p></aside>
+</section>
+
+<!-- 27 RUNWAY INCURSION -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">PA/CA R8 · S9 · AI R9</span>Runway incursion</div>
+  <h2 class="b sm">Never land on an occupied runway, even with a landing clearance</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 1-12 · definition</span>A runway incursion is “any occurrence at an airport involving an aircraft, vehicle, person, or object on the ground that creates a collision hazard or results in a loss of separation with an aircraft taking off, landing, or intending to land.”</div>
+      <div class="call faa b"><span class="lbl">AIM 5-2-5</span>“Never land on a runway that is occupied by another aircraft, even if a landing clearance was issued. Do not hesitate to ask the controller about the traffic on the runway and be prepared to execute a go-around.”</div>
+    </div>
+    <div class="col">
+      <div class="card b"><h3 class="am">Avoidance procedures on final (S9)</h3>
+        <ul class="b" style="font-size:27px;gap:14px">
+          <li>Verify the <b>correct runway</b>: number and alignment, moving map as a crosscheck.</li>
+          <li>Listen for <b>line up and wait</b> or crossing clearances to the same runway.</li>
+          <li>Scan the <b>full runway</b> and intersections for aircraft and vehicles.</li>
+          <li>Any doubt about the surface or the traffic: <b>go around</b>.</li>
+        </ul></div>
+      <div class="call tip b"><span class="lbl">Three areas · AFH 1-12</span>Communications, airport knowledge, and flight deck procedures for maintaining orientation.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 1-12, 8-4, 9-4 (wrong surface landing avoidance) · AIM (Chg 3) 5-2-5 p. 5-2-3</div>
+  <aside class="notes"><p>AIM 5-2-5: if landing traffic is a factor during line up and wait, ATC informs the aircraft in position of the closest traffic within 6 flying miles; landing clearance is normally withheld while another aircraft is in position. If you are on final and see an airplane in position, ask, and be ready to go around.</p><p>AFH 8-4: on final, verify the correct landing surface and avoid lining up with the wrong runway, an airport road, or a taxiway.</p></aside>
+</section>
+
+<!-- 28 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Every element · common errors</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 29 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S4 · S7</span>Completion standards</div>
+  <h2 class="b sm">One airspeed tolerance per certificate, held from climb attitude to a safe altitude</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v">+<span class="count" data-to="10">0</span>/−<span class="count" data-to="5">0</span><small>kt</small></div><div class="k">Private · VX/VY and VY</div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="5">0</span><small>kt</small></div><div class="k">Commercial · CFI</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="76">0</span><small>KIAS</small></div><div class="k">P100i VY target</div><div class="s2">Private 71–86 · Commercial/CFI 71–81 (calculated)</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px">
+    <tr><th>Test</th><th>Task</th><th>S4 / S7 airspeed</th><th>Differences</th></tr>
+    <tr><td class="k">Private Pilot · ACS-6C</td><td class="mono">PA.IV.N</td><td class="n">+10/−5 kt</td><td>K1–K3 · S9 runway incursion avoidance</td></tr>
+    <tr><td class="k">Commercial Pilot · ACS-7B</td><td class="mono">CA.IV.N</td><td class="n">±5 kt</td><td>Same elements as Private, plus K4: procedures, timely decision, appropriate airspeeds</td></tr>
+    <tr><td class="k">Flight Instructor · ACS-25</td><td class="mono">AI.VII.N</td><td class="n">±5 kt</td><td>K1 purpose, K5 common errors · demonstrate and simultaneously explain · S9 analyze and correct errors</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C pp. 34–35 · FAA-S-ACS-7B pp. 34–35 · FAA-S-ACS-25 p. 52 · Paragon P100i V1.6 p. 129 completion standards · POH §4.3 · ranges calculated from 76 KIAS</div>
+  <aside class="notes"><p>Math: Private 76 + 10 = 86, 76 − 5 = 71 KIAS. Commercial/CFI 76 ± 5 = 71–81 KIAS. If VX is appropriate (obstacle), the same tolerances apply to 64 KIAS: Private 59–74, Commercial/CFI 59–69.</p><p>Paragon's completion standards repeat the ACS skills with the same tolerances: +10/−5 (PVT), ±5 (COMM).</p></aside>
+</section>
+
+<!-- 30 RISK 1 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R5 · identify, assess, mitigate</div>
+  <h2 class="b sm">Risks of the decision, the power and the configuration</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Delayed recognition of the need for a go-around/rejected landing.</b><span class="why">Identify: landing expectancy, fixation on the touchdown point. Mitigate: AFH stabilized criteria, Paragon verbal check by 300 ft AGL, scan the runway every final.</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Delayed performance of a go-around at low altitude.</b><span class="why">Assess: the most critical go-around is close to the ground. Mitigate: decide once, act immediately; pre-brief “unstable below 300 ft = go around.”</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Power application.</b><span class="why">Hazard: too slow (sink continues) or abrupt (engine falters), nose-up pitch and left yaw. Mitigate: smooth full throttle, forward pressure, right rudder, rough trim.</span></span></div>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Configuring the airplane.</b><span class="why">Hazard: flaps raised all at once or too early → settling. Mitigate: flaps 25 first, rest only after positive rate, safe altitude and above 64 KIAS, incrementally.</span></span></div>
+  <div class="el b"><span class="c cr">R5</span><span class="x"><b>Collision hazards.</b><span class="why">Mitigate: side-step right to keep departing traffic in sight (Paragon step 5), parallel runways only with ATC, scan during the climb.</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS PA.IV.N / CA.IV.N / AI.VII.N R1–R5 · AFH pp. 9-6, 9-11, 9-12 · Paragon P100i V1.6 pp. 105, 129</div>
+  <aside class="notes"><p>Numbering is identical for R1–R7 in all three tests. From R8 on, the CFI ACS swaps the order: AI R8 is LAHSO and AI R9 is runway incursion.</p></aside>
+</section>
+
+<!-- 31 RISK 2 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R6–R9</div>
+  <h2 class="b sm">Risks of low altitude, workload and the runway environment</h2>
+  <div class="el b"><span class="c cr">R6</span><span class="x"><b>Low altitude maneuvering, including stall, spin, or controlled flight into terrain (CFIT).</b><span class="why">Hazard: nose allowed to rise on a nose-up trim (elevator trim stall), climbing out of ground effect too soon, turning low and slow. Mitigate: pitch for VX/VY, coordinated, no turns until safe altitude.</span></span></div>
+  <div class="el b"><span class="c cr">R7</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Mitigate: aviate, navigate, communicate; the radio call waits until the airplane is climbing and configured.</span></span></div>
+  <div class="el b"><span class="c cr">R8 · AI R9</span><span class="x"><b>Runway incursion.</b><span class="why">Mitigate: verify the runway, watch for aircraft in position or crossing, never land on an occupied runway (AIM 5-2-5).</span></span></div>
+  <div class="el b"><span class="c cr">R9 · AI R8</span><span class="x"><b>Managing a go-around/rejected landing after accepting a LAHSO clearance.</b><span class="why">Mitigate: decide before accepting LAHSO; if rejecting, maintain separation from crossing traffic and promptly notify ATC (AIM 4-3-11).</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS PA.IV.N / CA.IV.N R6–R9 · AI.VII.N R6–R9 · AFH pp. 5-20, 9-11, 9-12 · AIM 4-3-11, 5-2-5</div>
+</section>
+
+<!-- 32 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S9</div>
+  <h2 class="b sm">Skills the examiner will watch</h2>
+  <div class="grid g2" style="gap:0 50px">
+    <div>
+      <div class="el b"><span class="c cs">S1</span><span class="x"><b>Complete the appropriate checklist(s).</b><span class="why">POH Go-Around, then Climb checklist.</span></span></div>
+      <div class="el b"><span class="c cs">S2</span><span class="x"><b>Make radio calls as appropriate.</b></span></div>
+      <div class="el b"><span class="c cs">S3</span><span class="x"><b>Make a timely decision to discontinue the approach to landing.</b></span></div>
+      <div class="el b"><span class="c cs">S4</span><span class="x"><b>Apply takeoff power immediately and transition to climb pitch attitude for VX or VY as appropriate</b> +10/−5 kt (PA) · ±5 kt (CA, AI).</span></div>
+      <div class="el b"><span class="c cs">S5</span><span class="x"><b>Configure the airplane after a positive rate of climb has been verified or in accordance with airplane manufacturer's instructions.</b></span></div>
+    </div>
+    <div>
+      <div class="el b"><span class="c cs">S6</span><span class="x"><b>Maneuver to the side of the runway/landing area when necessary to clear and avoid conflicting traffic.</b></span></div>
+      <div class="el b"><span class="c cs">S7</span><span class="x"><b>Maintain VY</b> +10/−5 kt (PA) · ±5 kt (CA, AI) <b>to a safe maneuvering altitude.</b></span></div>
+      <div class="el b"><span class="c cs">S8</span><span class="x"><b>Maintain directional control and proper wind-drift correction throughout the climb.</b></span></div>
+      <div class="el b"><span class="c cs">S9</span><span class="x"><b>PA/CA: Use runway incursion avoidance procedures, if applicable.</b><span class="why">AI S9: Analyze and correct common errors related to this Task.</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 35 · FAA-S-ACS-7B p. 35 · FAA-S-ACS-25 p. 52 · Task IV.N / VII.N skills elements</div>
+  <aside class="notes"><p>CFI applicants “demonstrate and simultaneously explain how to” do each skill: fly the go-around while teaching it.</p></aside>
+</section>
+
+<!-- 33 CFI -->
+<section data-part="teach">
+  <div class="kick b"><span class="tag mg">AI.VII.N</span>Instructor knowledge · K1 · K5 · S9</div>
+  <h2 class="b sm">The CFI teaches the decision as much as the flying</h2>
+  <div class="row">
+    <div class="col">
+      <div class="el b"><span class="c ck">K1</span><span class="x"><b>Purpose of and procedures for go-around or rejected landing.</b><span class="why">Purpose: AFH reasons to discontinue (slide 4). Procedure: Paragon steps 1–5 and POH checklist (slides 19–23).</span></span></div>
+      <div class="el b"><span class="c ck">K2–K4</span><span class="x"><b>Stabilized approach and energy · atmospheric conditions · wind correction.</b><span class="why">Slides 7–9, 14–16.</span></span></div>
+      <div class="el b"><span class="c ck">K5</span><span class="x"><b>Common errors related to this Task.</b><span class="why">AFH list of ten, next slide.</span></span></div>
+      <div class="el b"><span class="c cs">S9</span><span class="x"><b>Analyze and correct common errors related to this Task.</b><span class="why">Name the error, its cause, and the fix in flight.</span></span></div>
+    </div>
+    <div class="col w45">
+      <div class="call tip b"><span class="lbl">Teach it early · AFH 9-10, 9-11</span>Like any normal maneuver, practice and perfect it. Emphasize from the first lessons that any approach may end in a go-around.</div>
+      <div class="call pf b"><span class="lbl">CFI ACS · skills</span>The applicant “demonstrates and simultaneously explains how to” perform each skill: fly the go-around and teach it in the same breath.</div>
+      <div class="call faa b"><span class="lbl">AFH 5-20 · CFI only</span>The elevator trim stall is a demonstration-only maneuver that only CFI applicants may be required to perform on a practical test. It shows why the go-around needs positive control.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 p. 52 (AI.VII.N objective, K1–K5, S9) · AFH pp. 5-20, 9-10, 9-11</div>
+</section>
+
+<!-- 34 ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">AFH 9-12</span>Common errors · AI K5 · S9</div>
+  <h2 class="b sm">The AFH common errors, and the fix the AFH gives for each</h2>
+  <div class="errs cmp" style="grid-template-columns:1fr 1fr 1fr;gap:12px">
+    <div class="er b"><h4>1 · Failure to recognize a condition that warrants a rejected landing. 2 · Indecision. 3 · Delay in initiating a go-around.</h4><p><span class="lb cz">Cause</span>Error 3: delay normally stems from landing expectancy or set, and pride (AFH 9-11).</p><p><span class="lb fx">Fix</span>Any approach or landing may result in a go-around (AFH 9-11). Go around immediately if the approach becomes unstabilized below 300 ft AGL (AFH 9-6).</p></div>
+    <div class="er b"><h4>4 · Failure to apply maximum allowable power in a timely manner.</h4><p><span class="lb fx">Fix</span>Power is the first concern: the instant you decide, apply full or maximum allowable takeoff power (AFH 9-11).</p><p><span class="lb" style="color:var(--cy)">Paragon</span>Full throttle together with the Vx/Vy pitch attitude (p. 129 step 1).</p></div>
+    <div class="er b"><h4>5 · Abrupt power application.</h4><p><span class="lb fx">Fix</span>Apply power smoothly, without hesitation; smooth as well as positive (AFH 9-11).</p></div>
+    <div class="er b"><h4>6 · Improper pitch attitude.</h4><p><span class="lb fx">Fix</span>Anticipate considerable forward elevator pressure to hold the nose level or in a safe climb attitude; resist any impulse to pitch up if airspeed is insufficient; then rough trim (AFH 9-11).</p></div>
+    <div class="er b"><h4>7 · Failure to configure the airplane appropriately.</h4><p><span class="lb fx">Fix</span>After attitude and power: flaps partially up or to takeoff position, in small increments, never all at once (AFH 9-11).</p><p><span class="lb" style="color:var(--cy)">Paragon</span>Flaps to 25° if full flaps were used; at a safe altitude and above 64 KIAS, the rest incrementally (p. 129 steps 2–3).</p></div>
+    <div class="er b"><h4>8 · Attempting to climb out of ground effect prematurely.</h4><p><span class="lb cz">Cause</span>Pilots are often lulled by the apparent “cushion of air” (AFH 9-12).</p><p><span class="lb fx">Fix</span>Factor in ground effect close to the ground (AFH 9-12); resist pitching up if airspeed is insufficient (AFH 9-11).</p></div>
+    <div class="er b"><h4>9 · Failure to adequately compensate for torque/P factor.</h4><p><span class="lb fx">Fix</span>Apply sufficient right rudder pressure to counteract torque and P-factor (AFH 9-11).</p></div>
+    <div class="er b"><h4>10 · Loss of aircraft control.</h4><p><span class="lb fx">Fix</span>Airplane control is the first consideration; use caution reaching for the flap handle (AFH 9-11). If it settles and bounces, keep it straight at a constant, safe pitch (AFH 9-12).</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 9-12 (error list 1–10) · causes (errors 3, 8) AFH pp. 9-11, 9-12 · fixes AFH pp. 9-6, 9-11, 9-12 · Paragon P100i V1.6 p. 129 steps 1–3 (lines labelled Paragon)</div>
+  <aside class="notes"><p>The AFH lists ten errors (p. 9-12): (1) failure to recognize a condition that warrants a rejected landing, (2) indecision, (3) delay in initiating a go-around, (4) failure to apply maximum allowable power in a timely manner, (5) abrupt power application, (6) improper pitch attitude, (7) failure to configure the airplane appropriately, (8) attempting to climb out of ground effect prematurely, (9) failure to adequately compensate for torque/P factor, (10) loss of aircraft control. Errors 1–3 share one card.</p><p>A cause is shown only where the AFH states it: delay in initiating the go-around normally stems from landing expectancy or set, and pride (9-11); pilots are often lulled into a false sense of security by the apparent “cushion of air,” which is really reduced induced drag, borrowed performance repaid on climbing out of ground effect (9-12).</p><p>Background for errors 6 and 9 (say it aloud; AFH 9-11): at the go-around decision a low-airspeed trim setting is in place, and the sudden addition of power tends to raise the nose and causes left yaw. Allowing the nose to rise too early could result in an unrecoverable stall at low altitude.</p><p>AFH 9-11: “The go-around maneuver is not inherently dangerous in itself. It becomes dangerous only when delayed unduly or executed improperly.” AFH 9-12: an attempt to climb prematurely may leave the airplane unable to climb or even maintain altitude at full power.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

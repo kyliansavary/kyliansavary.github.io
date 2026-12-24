@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>After Landing, Parking, and Securing (Seminole) · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+<style>
+.ck-list{font:500 22px/1.45 "B612 Mono",monospace;color:var(--ink2);display:flex;flex-direction:column}
+.ck-list div{display:flex;gap:10px;white-space:nowrap}
+.ck-list div span:first-child{flex:0 0 auto}
+.ck-list div i{flex:1;border-bottom:2px dotted rgba(133,146,168,.45);transform:translateY(-7px)}
+.ck-list div span:last-child{color:var(--ink);flex:0 0 auto}
+.ck-list h4{margin:0 0 6px;font:700 23px/1.2 Barlow,sans-serif;color:#9db8ff;white-space:normal}
+.mini{font-size:23px;line-height:1.36}
+.el.sm{padding:9px 0}.el.sm .x{font-size:23px}.el.sm .x .why{font-size:20px}
+.card.sm{padding:16px 22px}.card.sm h3{font-size:27px;margin-bottom:8px}.card.sm p{font-size:22px;line-height:1.34}
+.call.sm{font-size:22px;padding:13px 20px}
+ul.b.sm li{font-size:24px;line-height:1.34;margin-bottom:8px}
+</style>
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"After Landing, Parking, and Securing (Seminole)","codes":["PA.XII.A","CA.XI.A","AI.XIV.A"],"aircraft":"Piper Seminole · PA-44-180","back":"../../#maneuvers",
+"acs":{"PA.XII.A":["K1","K2","R1","R3","R4","S2","S3","S4","S5"],
+"CA.XI.A":["K1","K2","R1","R3","R4","S2","S3","S4","S5"],
+"AI.XIV.A":["K1","K2","K3","R1","R2","R3","S1","S2","S3","S4","S5"]}}</script>
+
+<!-- original twin drawings by Savary Lesson Plans: two nacelles, counter-rotating props, T-tail (Seminole style) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="tw-top" fill="currentColor"><path d="M0-34c3 0 4.6 4 4.6 10V16l-1.6 12h-6L-4.6 16V-24C-4.6-30-3-34 0-34z"/><path d="M-58-4L-22-7H22L58-4V2L22 4H-22L-58 2z"/><rect x="-26" y="-20" width="11" height="28" rx="5"/><rect x="15" y="-20" width="11" height="28" rx="5"/><path d="M-15 24.5h30v4h-30z"/><path d="M-30-21.6h19M11-21.6h19" stroke="currentColor" stroke-width="2"/><circle cy="-24" r="1.6" fill="#0b1424"/></g>
+<g id="tw-front" fill="currentColor"><path d="M-66-1H66v3.4H-66z"/><circle r="8"/><circle cx="-22" cy="3" r="5.4"/><circle cx="22" cy="3" r="5.4"/><path d="M-1.6-29h3.2v21h-3.2z"/><path d="M-14-31.5h28v3.2h-28z"/><path d="M-22-11v28M22-11v28" stroke="currentColor" stroke-width="1.4" opacity=".5"/><path d="M-22 8v9M22 8v9M0 8v8" stroke="currentColor" stroke-width="1.8"/><circle cx="-22" cy="18" r="2.6"/><circle cx="22" cy="18" r="2.6"/><circle cy="17" r="2.3"/></g>
+</defs></svg>
+
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Postflight procedures</span>Private · Commercial · CFI · AMEL</div>
+  <h1 class="b" style="margin-top:26px">After Landing,<br>Parking &amp;<br>Securing</h1>
+  <div class="sub b" style="max-width:820px">Piper Seminole PA-44-180 · clear of the runway before any lever moves · two engines to shut down · secured and documented</div>
+  <div class="codes b"><span><b>PA.XII.A</b> Private ACS-6C</span><span><b>CA.XI.A</b> Commercial ACS-7B</span><span><b>AI.XIV.A</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:90px;top:160px;width:760px;height:700px">
+    <svg class="dw" viewBox="0 0 1000 900">
+      <rect x="30" y="150" width="940" height="110" fill="#1a2230" stroke="#2a3a58" stroke-width="2"/>
+      <path d="M60 205H940" stroke="#f7f4ec" stroke-width="4" stroke-dasharray="40 30" opacity=".55"/>
+      <text class="lbl b" x="60" y="140" data-d=".3">RUNWAY</text>
+      <rect x="670" y="260" width="70" height="320" fill="#1a2230"/>
+      <path d="M670 310H740M670 319H740" stroke="#ffb21f" stroke-width="4"/>
+      <path d="M670 330H740M670 339H740" stroke="#ffb21f" stroke-width="4" stroke-dasharray="10 8"/>
+      <text class="lbl b" x="760" y="332" data-d=".6" style="fill:#ffb21f">HOLD MARKINGS</text>
+      <rect x="120" y="580" width="850" height="290" rx="10" fill="#141b27" stroke="#2a3a58" stroke-width="2"/>
+      <text class="lbl b" x="140" y="855" data-d=".9">RAMP</text>
+      <path id="hero" class="path draw" data-dur="3" d="M60 205H600Q705 205 705 290V600Q705 640 660 640H520Q470 640 470 690V760"/>
+      <circle class="pt b" cx="705" cy="420" r="9" data-d="1.6"/><text class="lbl b" x="730" y="430" data-d="1.6" style="fill:#ffb21f">STOP · checklist</text>
+      <use href="#tw-top" class="fly acft" data-path="#hero" data-dur="9" data-scale="1.5" data-loop/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers After Landing, Parking, and Securing for three tests, flown in the multiengine Piper Seminole: Private (PA.XII.A), Commercial (CA.XI.A) and Flight Instructor (AI.XIV.A). The ACS task title says (ASEL, AMEL): the same task, with the same element text, is graded in a single or a twin. The CFI version adds common errors and the ability to teach.</p><p>Airplane numbers and checklists: Seminole POH VB-2636. School material: Paragon PA-44 Pilot Training Supplement REV 4.0, 08/2024 version (systems chapters and the landing task). FAA technique: AFH FAA-H-8083-3C Chapters 2, 12 and 13, PHAK Chapter 9, AIM. The single-engine version of this lesson (Piper Pilot 100i) covers the same ACS codes.</p></aside>
+</section>
+
+<!-- 2 ROUTE -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Four legs, from the runway to a secured twin</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M100 460C330 460 330 140 620 140S900 420 1140 420 1380 120 1600 120"/>
+      <g class="b" data-d=".4"><circle cx="100" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="60" y="530">1 · Why</text><text class="lbl" x="60" y="560">objective · AMEL notes</text></g>
+      <g class="b" data-d=".8"><circle cx="620" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="550" y="100">2 · Knowledge</text><text class="lbl" x="550" y="30">exit · gear vs flaps · taxi · park</text><text class="lbl" x="550" y="60">shut down · postflight · document</text></g>
+      <g class="b" data-d="1.2"><circle cx="1140" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1060" y="490">3 · Seminole procedure</text><text class="lbl" x="1060" y="520">POH 4.5n · 4.5o · 4.5p · teaching it</text></g>
+      <g class="b" data-d="1.6"><circle cx="1600" cy="120" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1260" y="60">4 · ACS standards</text><text class="lbl" x="1260" y="30">risks · skills</text></g>
+      <use href="#tw-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 64 · FAA-S-ACS-7B p. 64 · FAA-S-ACS-25 p. 91 · drawing by Savary Lesson Plans</div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS · AFH 2-23</span>Objective</div>
+  <h2 class="b sm">The flight is not over until both engines are shut down and the airplane is secured</h2>
+  <div class="row">
+    <div class="col">
+      <p class="lead b mini">Private / Commercial: “To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with <b class="wh">after landing, parking, and securing procedures.</b>”</p>
+      <p class="lead b mini">CFI: “To determine the applicant understands after landing, parking, and securing procedures, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and <b class="wh">provide effective instruction.</b>”</p>
+      <div class="call faa b sm"><span class="lbl">AFH 2-23 · Post-Flight</span>“A flight is not complete until the engine is shut down and the airplane is secured. A pilot should consider this an essential part of any flight.”</div>
+    </div>
+    <div class="col w45">
+      <div class="el b sm"><span class="c ck">K1</span><span class="x"><b>Airplane shutdown, securing, and postflight inspection.</b><span class="why">PA · CA · AI K1</span></span></div>
+      <div class="el b sm"><span class="c ck">K2</span><span class="x"><b>Documenting in-flight/postflight discrepancies.</b><span class="why">PA · CA · AI K2</span></span></div>
+      <div class="el b sm"><span class="c ck">AI K3</span><span class="x"><b>Common errors related to this Task.</b><span class="why">CFI only. No FAA handbook gives a common-errors list for this task, so the deck has no errors slide; the CFI covers errors verbally (with AI S5).</span></span></div>
+      <div class="call b sm"><span class="lbl">Archived</span>PA/CA R2 and S1 are <b>[Archived]</b>. PA/CA R1 · R3 · R4 = AI R1 · R2 · R3; PA/CA S2–S5 = AI S1–S4.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C PA.XII.A p. 64 · FAA-S-ACS-7B CA.XI.A p. 64 · FAA-S-ACS-25 AI.XIV.A p. 91 · AFH FAA-H-8083-3C p. 2-23</div>
+  <aside class="notes"><p>The Knowledge stem differs: Private/Commercial “The applicant demonstrates understanding of:”; CFI “The applicant demonstrates instructional knowledge by describing and explaining:”. The CFI skills stem is “The applicant demonstrates and simultaneously explains how to:”.</p><p>CFI Area XIV note: “The evaluator must select Task A (ASEL, AMEL) or Task B (ASES, AMES).” This deck is Task A, flown in the twin.</p></aside>
+</section>
+
+<!-- 4 AMEL NOTES -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS appendices</span>Multiengine notes</div>
+  <h2 class="b sm">Same task text in a twin; the differences are in the airplane, not the standard</h2>
+  <div class="row c">
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v">ASEL<small>+</small>AMEL</div><div class="k">Task A applies to both</div><div class="s2">Task title “(ASEL, AMEL)” in all three standards</div></div>
+        <div class="stat b"><div class="v">None</div><div class="k">Numeric tolerances</div><div class="s2">Graded on the K, R and S elements</div></div>
+      </div>
+      <table class="t b" style="margin-top:16px;font-size:24px">
+        <tr><th>Adding AMEL to an existing ASEL rating</th><th>This task</th></tr>
+        <tr><td class="k">Private (Area XII) · ACS-6C p. 72</td><td class="n">None</td></tr>
+        <tr><td class="k">Commercial (Area XI) · ACS-7B p. 72</td><td class="n">None</td></tr>
+        <tr><td class="k">CFI multiengine add-on, ASE held (Area XIV) · ACS-25 p. 98</td><td class="n">None</td></tr>
+      </table>
+    </div>
+    <div class="col w45">
+      <div class="call faa b sm"><span class="lbl">Additional Rating Task Table</span>“The evaluator must evaluate that applicant in the Areas of Operation and Tasks listed in the Additional Rating Task Table. <b>The evaluator may evaluate the applicant’s competence in the remaining Areas of Operation and Tasks.</b>”</div>
+      <div class="call b sm"><span class="lbl">What changes in the Seminole</span>A retractable-gear selector on the panel (flap handle between the front seats), two engines and propellers, cowl flaps, a combustion heater, a wider wingspan on the ramp, a right-side cabin door reached from the right flap step.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C pp. 64, 69, 72 · FAA-S-ACS-7B pp. 64, 69, 72 · FAA-S-ACS-25 pp. 91, 96, 98 · AFH pp. 12-17, 13-8, 13-14 · Seminole POH pp. 7-1, 7-46</div>
+  <aside class="notes"><p>The “None” entries mean the task is not required when a pilot who already holds ASEL at that level adds AMEL. The evaluator may still evaluate it.</p><p>The ACS gives no numeric tolerances for this task: the standard is the K, R and S element list.</p></aside>
+</section>
+
+<!-- 5 WHY -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 2-1 · 2-14</span>Why it matters</div>
+  <h2 class="b">Situational awareness ends at the tie-down, not at touchdown</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 180 900 380">
+        <path d="M40 300H860" stroke="#1c2a44" stroke-width="3"/>
+        <g class="lbl" text-anchor="middle">
+          <text x="80" y="350">Preflight</text><text x="220" y="350">Taxi</text><text x="370" y="350">Flight</text>
+          <text x="510" y="350">Landing</text><text x="640" y="350">Taxi in</text><text x="790" y="350">Secured</text></g>
+        <g fill="#03060c" stroke="#2ad8f0" stroke-width="4"><circle cx="80" cy="300" r="12"/><circle cx="220" cy="300" r="12"/><circle cx="370" cy="300" r="12"/><circle cx="510" cy="300" r="12"/><circle cx="640" cy="300" r="12"/></g>
+        <circle cx="790" cy="300" r="14" fill="#03060c" stroke="#3fe08f" stroke-width="5"/>
+        <path class="draw" data-d=".3" data-dur="2.4" d="M80 240H790" stroke="#3fe08f" stroke-width="10" stroke-linecap="round" fill="none"/>
+        <text class="lbl b" x="80" y="220" data-d="1.4" style="fill:#3fe08f">SITUATIONAL AWARENESS · from preparation to tie-down</text>
+        <rect class="b" data-d="2" x="540" y="390" width="320" height="150" rx="10" fill="rgba(255,77,94,.10)" stroke="#ff4d5e" stroke-width="2"/>
+        <text class="lbl b" data-d="2.1" x="560" y="430" style="fill:#ff4d5e">THIS TASK</text>
+        <text class="lbl b" data-d="2.2" x="560" y="465">clear the runway → park →</text>
+        <text class="lbl b" data-d="2.3" x="560" y="495">shut down → postflight →</text>
+        <text class="lbl b" data-d="2.4" x="560" y="525">document → secure</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b sm"><span class="lbl">AFH 2-1</span>“Situational awareness begins during preparation and only ends when the airplane is safely and securely returned to its tie-down or hangar, or if a decision is made not to go.”</div>
+      <ul class="b sm">
+        <li class="b">The ramp: <b>“airport personnel, passengers, trucks, other vehicles, aircraft, and errant people and animals.”</b></li>
+        <li class="b">Powerful aircraft “may produce <b>exhaust blast or rotor downwash</b>” that could make a light airplane uncontrollable.</li>
+        <li class="b">The pilot manages <b>refueling, passenger and baggage security and loading, ramp and taxi operations, standard ramp signals.</b></li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 2-1, 2-14, 2-15 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH Chapter 2 opens: “Experienced pilots place a strong emphasis on ground operations as this is where safe flight begins and ends. They know that hasty ground operations diminish their margin of safety.”</p></aside>
+</section>
+
+<!-- 6 SECTION KNOWLEDGE -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K1 · K2 · AI K1–K3</div>
+  <h2 class="b" style="font-size:100px">From the runway<br>to the tie-down</h2>
+</section>
+
+<!-- 7 EXIT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 2-22 · AIM 4-3-21</span>After-landing roll and runway exit</div>
+  <h2 class="b sm">Slow to a safe speed on centerline, exit, cross the hold markings, then stop</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 640">
+        <rect x="20" y="90" width="860" height="120" fill="#1a2230" stroke="#2a3a58" stroke-width="2"/>
+        <path d="M40 150H860" stroke="#f7f4ec" stroke-width="4" stroke-dasharray="40 30" opacity=".5"/>
+        <text class="lbl" x="30" y="70">RUNWAY 06</text>
+        <path d="M560 210L620 210L640 620L580 620Z" fill="#1a2230"/>
+        <path d="M566 300H628M566 310H628" stroke="#ffb21f" stroke-width="4"/>
+        <path d="M567 322H629M567 332H629" stroke="#ffb21f" stroke-width="4" stroke-dasharray="10 7"/>
+        <path id="exit" class="path draw" data-dur="2.6" d="M40 150H480Q600 150 600 260V450"/>
+        <use href="#tw-top" class="fly acft" data-path="#exit" data-dur="6" data-scale="1.3" data-loop/>
+        <g class="b" data-d=".6"><circle class="pt" cx="250" cy="150" r="9"/><text class="lbl" x="120" y="260">1 · centerline,</text><text class="lbl" x="120" y="288">slow to a safe speed</text></g>
+        <g class="b" data-d="1.8"><text class="lbl" x="660" y="320" style="fill:#ffb21f">2 · all parts past</text><text class="lbl" x="660" y="348" style="fill:#ffb21f">hold markings</text></g>
+        <g class="b" data-d="2.4"><circle cx="600" cy="450" r="11" fill="#3fe08f"/><text class="lbl" x="660" y="450" style="fill:#3fe08f">3 · STOP</text><text class="lbl" x="660" y="478" style="fill:#3fe08f">then the checklist</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b sm"><span class="lbl">Paragon PA-44 · Approach &amp; Landing steps 8, 11</span>“Maintain back pressure after touchdown until completely stopped.” “Use rudders and brakes to maintain directional control and centerline while slowing to a safe speed to exit the runway.”</div>
+      <ul class="b sm">
+        <li class="b">AFH: slow gradually to <b>normal taxi speed with normal brake pressure</b> before turning off; a significant turn at faster speeds could damage the <b>landing gear, tires, brakes, or structure.</b></li>
+        <li class="b">AIM: exit “without delay at the first available taxiway or on a taxiway as instructed by ATC”; never onto another runway unless authorized.</li>
+        <li class="b">Clear = <b>all parts of the aircraft past the runway holding position markings</b>; then hold unless ATC says otherwise.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 PTS v4.0 Task B steps 8, 11 (pp. 134–135) · AFH FAA-H-8083-3C p. 2-22 · AIM 4-3-21 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AIM 4-3-21: at towered airports pilots should not stop or reverse course on the runway without first obtaining ATC approval. Change to ground control when advised by the tower. Ground control’s taxi clearance to parking does not authorize the aircraft to enter or cross any runway; pilots not familiar with the taxi route should request specific taxi instructions.</p><p>AFH 13-21 (multiengine landing): “The pilot should taxi clear of the runway as soon as speed and safety permit, and then accomplish the after-landing checklist.”</p></aside>
+</section>
+
+<!-- 8 GEAR VS FLAPS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag rd">K1 · R1</span>Retractable gear · gear vs flaps</div>
+  <h2 class="b sm">No lever moves until the Seminole is stopped clear of the runway</h2>
+  <div class="row">
+    <div class="col w45">
+      <figure class="fig b l"><div class="im"><img src="img/afh-12-10.webp" alt="FAA illustration of two landing gear switch panels with a wheel-shaped gear knob, gear up and gear down lights, next to taxi and landing light switches"></div>
+        <figcaption><b>Figure 12-10.</b> Typical landing gear switch with combination amber and green. Another combination has a three light indicator. AFH p. 12-13</figcaption></figure>
+      <div class="call faa b sm"><span class="lbl">AFH 2-22</span>“There have been many cases where a pilot has mistakenly manipulated the wrong handle and retracted the landing gear, instead of the flaps, due to improper division of attention while the airplane was moving.”</div>
+    </div>
+    <div class="col">
+      <div class="card b sm"><h3 class="am">Seminole gear selector</h3><p>Two-position switch <b>left of the control quadrant</b> on the instrument panel; its <b>wheel-shaped knob must be pulled out</b> before it is moved. On the ground a <b>squat switch on the left main gear</b> keeps the hydraulic pump from raising the gear; the G1000 gives a <b>“CHECK GEAR”</b> voice alert on the ground when the selector is UP.</p></div>
+      <div class="card b sm"><h3 class="cy">Seminole flap control lever</h3><p>A hand lever <b>between the front seats</b>, not a switch: pull the handle up to 10, 25 or 40°; to retract, <b>depress the button on the end of the handle and lower the control.</b></p></div>
+      <div class="call faa b sm"><span class="lbl">AFH 13-21</span>“The pilot should not indiscriminately reach out for any switch or control on landing rollout. An inadvertent landing gear retraction while meaning to retract the wing flaps may result.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 2-22, 12-13, 12-17, 13-21 · Seminole POH VB-2636 pp. 7-1, 7-12, 7-46, 7-52, 7-55</div>
+  <aside class="notes"><p>AFH 12-17 (retractable gear): “Unless good operating practices dictate otherwise, the landing roll should be completed and the airplane should be clear of the runway before any levers or switches are operated. This technique greatly reduces the chance of inadvertently retracting the landing gear while on the ground… This practice allows for positive identification of the proper controls.” The same page lists frequent pilot errors with retractable gear, including “Inadvertently retracted landing gear”, and recommends using an appropriate checklist.</p><p>The squat switch is a backup, not a procedure: POH 7-52 says the squat switch prevents the pump from raising the gear on the ground when the battery master is on; the pilot still keeps hands off the gear selector.</p><p>AFH 2-22: if the manufacturer recommends retracting flaps during rollout (for example to improve braking on a short-field landing), the pilot should make a positive identification of the flap control handle first. The Seminole POH After Landing checklist starts “Clear of runway.”</p></aside>
+</section>
+
+<!-- 9 COWL FLAPS / AFTER LANDING WHY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 2-23 · 13-14</span>What the after-landing items do</div>
+  <h2 class="b sm">Clean up for the taxi: flaps up, cowl flaps open, unneeded systems off</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 600">
+        <path d="M80 250C80 200 140 170 260 170H600C700 170 760 210 780 250C760 290 700 320 600 320H260C140 320 80 300 80 250Z" fill="#111a2b" stroke="#2a3a58" stroke-width="4"/>
+        <path d="M70 180V320" stroke="#7d8898" stroke-width="8" stroke-linecap="round"/>
+        <text class="lbl" x="40" y="160">PROP</text>
+        
+        <g transform="translate(600 320)"><path d="M0 0L110 0" stroke="#3fe08f" stroke-width="10" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0;0;22;22;0" keyTimes="0;.2;.4;.9;1" dur="6s" repeatCount="indefinite"/></path></g>
+        <text class="lbl" x="560" y="400" style="fill:#3fe08f">COWL FLAP · FULL OPEN</text>
+        <g stroke="#2ad8f0" stroke-width="4" fill="none" opacity=".85">
+          <path class="draw" data-d=".6" data-dur="1.4" d="M140 230H560Q640 260 690 370" marker-end="url(#arw-cy)"/>
+          <path class="draw" data-d=".9" data-dur="1.4" d="M140 280H540Q610 300 650 380" marker-end="url(#arw-cy)"/>
+        </g>
+        <text class="lbl b" data-d="1.4" x="60" y="470" style="fill:#2ad8f0">air-cooled engines depend on forward speed</text>
+        <text class="lbl b" data-d="1.6" x="60" y="505" style="fill:#2ad8f0">for cooling: cowl flaps open on the ground</text>
+        <text class="lbl" x="60" y="570">nacelle, side view (illustration)</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b sm"><span class="lbl">AFH 13-14 · multiengine ground operation</span>“Unless otherwise directed by the AFM/POH, all ground operations should be conducted with the <b>cowl flaps fully open</b>. The use of <b>strobe lights</b> is normally deferred until taxiing onto the active runway.”</div>
+      <ul class="b sm">
+        <li class="b">AFH typical items: power per AFM/POH · fuel pumps off · <b>flaps retracted</b> · cowl flaps · trim · <b>lights not needed off (such as strobes)</b> · avionics and transponder set for taxi.</li>
+        <li class="b">AFH 2-17: air-cooled engines depend on forward speed for cooling; cowl flaps “need to be in the <b>open position while operating on the ground</b>.”</li>
+      </ul>
+      <div class="call pf b sm"><span class="lbl">Paragon PA-44 p. 50 · warning</span>“Strobe lights should not be used in close proximity to the ground, such as during taxiing, takeoff or landing.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 2-17, 2-22, 2-23, 13-14 · Paragon PA-44 pp. 21, 50 · drawing by Savary Lesson Plans (illustrative)</div>
+  <aside class="notes"><p>Paragon p. 21: the Seminole cowl flap control levers, below the control quadrant, have three positions (full open, full closed and intermediate) and each has a lock: depress the lock, move the lever, release the lock.</p><p>The exact Seminole After Landing checklist is in the procedure section (POH 4.5n). It also turns off the pitot heat and closes the alternate air.</p></aside>
+</section>
+
+<!-- 10 TAXI IN A TWIN -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 13-14 · POH 8.9</span>Taxi in · S2</div>
+  <h2 class="b sm">A twin is wider and less nimble: watch the wingtips, use power, not the brakes</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 640">
+        <rect x="20" y="20" width="820" height="600" rx="12" fill="#141b27" stroke="#2a3a58" stroke-width="2"/>
+        <path id="tturn" class="path draw" data-dur="2.4" d="M180 580V380Q180 220 340 220H640"/>
+        <use href="#tw-top" class="fly acft" data-path="#tturn" data-dur="5" data-scale="2" data-loop/>
+        <text class="lbl b" data-d="1" x="300" y="80" style="fill:#ff4fd8">differential power assists the turn</text>
+        <g class="b" data-d="1.2"><text class="lbl" x="330" y="400" style="fill:#3fe08f">right turn shown:</text><text class="lbl" x="330" y="430" style="fill:#3fe08f">LEFT engine · a little more power</text><text class="lbl" x="330" y="460" style="fill:#7d8898">RIGHT engine · idle</text></g>
+        <g class="b" data-d="2"><circle cx="770" cy="520" r="34" fill="none" stroke="#ff4d5e" stroke-width="4"/><path d="M746 496L794 544M794 496L746 544" stroke="#ff4d5e" stroke-width="6"/>
+          <text class="lbl" x="330" y="530" style="fill:#ff4d5e">never pivot on a stopped</text><text class="lbl" x="330" y="560" style="fill:#ff4d5e">inboard wheel</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b sm"><span class="lbl">AFH 13-14</span>The most obvious difference is the <b>increased wingspan</b> and the need for even greater vigilance while taxiing in close quarters. Use care <b>not to ride the brakes</b> by keeping engine power to a minimum. <b>Differential power</b> minimizes both the need for brakes during turns and the turning radius.</div>
+      <div class="call warn b sm"><span class="lbl">AFH 13-14 · caution</span>A sharp turn assisted by brakes and differential power can cause the airplane to <b>pivot about a stationary inboard wheel</b> and landing gear. The airplane was not designed for this.</div>
+      <div class="call poh b sm"><span class="lbl">POH 8.9(b)(4)</span>“Observe wing clearance when taxiing near buildings or other stationary objects. If possible, station an observer outside the airplane.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 13-14 · Seminole POH VB-2636 §8.9(b) (p. 8-8) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The drawing shows a right turn: a little more power on the left engine, the one on the outside of the turn. Keep the turn wide enough that the inside wheel keeps rolling (AFH 13-14 caution).</p><p>POH 8.9(b)(6): do not operate the engine at high RPM when running up or taxiing over loose stones, gravel or loose material that may damage the propeller blades. On a twin the propellers are out on the nacelles, close to the ground and to taxiway edge lights and signs.</p></aside>
+</section>
+
+<!-- 11 RAMP SIGNALS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 2-15</span>Ramp signals · S2</div>
+  <h2 class="b sm">Know the parking signals before a marshaller gives them</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/afh-2-13.webp" alt="FAA illustration of standard ramp hand signals: stop, come ahead, emergency stop, cut engines, start engines, pull chocks, insert chocks, slow down, all clear, left turn, right turn, night operation"></div>
+      <figcaption><b>Figure 2-13.</b> Standard hand signals used to assist pilots in managing a safe departure from the ramp to the taxiway or runway. AFH p. 2-15</figcaption></figure>
+    <div class="col">
+      <ul class="b sm">
+        <li class="b">Arrival signals: <b>come ahead, slow down, left / right turn, stop, cut engines, insert chocks.</b></li>
+        <li class="b">Figure 2-13 note: “at night, the <b>Emergency Stop</b> signal is used for all stop indications.”</li>
+        <li class="b">The figure is “a minimum number of the most commonly used signals”: what matters is that each operation uses a <b>suitable, agreed-upon set</b>.</li>
+        <li class="b">In the twin, <b>“cut engines”</b> means both: run the full Stopping Engine checklist.</li>
+      </ul>
+      <div class="call faa b sm"><span class="lbl">AFH 2-15</span>Powerful aircraft “may produce exhaust blast or rotor downwash, for example, which could easily cause a light airplane to become uncontrollable.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 2-15, Figure 2-13 · Seminole POH VB-2636 §4.5o (p. 4-26)</div>
+  <aside class="notes"><p>AFH 2-15: other standard signals exist (AIM, Advisory Circular 00-34 as revised, the Armed Forces), and local conditions may call for a modified set.</p></aside>
+</section>
+
+<!-- 12 PARKING -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">S2 · AI S1</span>Where and how to park</div>
+  <h2 class="b sm">Out of other airplanes’ blast, nose into the wind, nosewheel straight</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 620">
+        <rect x="20" y="20" width="820" height="580" rx="12" fill="#141b27" stroke="#2a3a58" stroke-width="2"/>
+        <path class="wind b" data-d=".2" d="M760 60V170"/><text class="lbl b" data-d=".2" x="700" y="200">WIND</text>
+        <path class="b" data-d=".5" d="M250 240L190 480H310Z M370 240L310 480H430Z" fill="rgba(255,77,94,.16)" stroke="#ff4d5e" stroke-width="2" stroke-dasharray="8 6"/>
+        <use href="#tw-top" class="acft" transform="translate(310 190) scale(2.2)" style="color:#7d8898"/>
+        <text class="lbl b" data-d=".7" x="60" y="80" style="fill:#7d8898">OTHER TWIN · ENGINES RUNNING</text>
+        <text class="lbl b" data-d=".9" x="70" y="530" style="fill:#ff4d5e">✕ NOT HERE · two propeller blasts</text>
+        <path id="park" class="path draw" data-d="1" data-dur="2.4" d="M40 570H520Q620 570 620 470V330"/>
+        <path class="ghost" d="M620 330V260"/>
+        <g class="b" data-d="3"><circle cx="620" cy="330" r="10" fill="#3fe08f"/><text class="lbl" x="560" y="250" style="fill:#3fe08f">✓ nose into wind,</text><text class="lbl" x="560" y="278" style="fill:#3fe08f">rolled straight</text></g>
+        <use href="#tw-top" class="fly acft" data-path="#park" data-d="1" data-dur="5" data-scale="2"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b sm"><span class="lbl">AFH 2-23 · Parking</span>Unless parking in a designated, supervised area, select a <b>location and heading that prevents propeller or jet blast of other airplanes</b> from striking the airplane unnecessarily. Whenever possible, park <b>headed into the existing or forecast wind</b>. After stopping, let the airplane roll straight ahead enough to <b>straighten the nosewheel</b>.</div>
+      <div class="call poh b sm"><span class="lbl">POH 8.9(c) · Parking</span>“When parking the airplane, be sure that it is sufficiently protected from adverse weather conditions and that it presents no danger to other aircraft.” Head it into the wind if possible; for any length of time or overnight, moor it securely.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 2-23 · Seminole POH VB-2636 §8.9(c) (p. 8-8) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>ACS S2 (AI S1): “Park in an appropriate area, considering the safety of nearby persons and property.” Think about what is behind the airplane at shutdown and what will be behind it when the next pilot starts two engines there.</p><p>AFH: tie-downs on many ramps may not be aligned with the wind or give much choice. Paragon’s ramp layout and parking spots: confirm the Paragon procedure with dispatch.</p></aside>
+</section>
+
+<!-- 13 SHUTDOWN PRINCIPLES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · AI K1</span>Engine shutdown</div>
+  <h2 class="b sm">Loads off, throttles idle, both mixtures to cut-off, then both mags off</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 640">
+        <rect x="40" y="40" width="520" height="470" rx="18" fill="#111a2b" stroke="#2a3a58" stroke-width="3"/>
+        <text class="lbl" x="60" y="550">FWD ↑ · AFT ↓ · control quadrant (illustration)</text>
+        <path d="M110 100V460M170 100V460M260 100V460M320 100V460M410 100V460M470 100V460" stroke="#2a3a58" stroke-width="12" stroke-linecap="round"/>
+        <g fill="#d9dee6"><rect x="85" width="50" height="34" rx="6"><animate attributeName="y" values="200;200;420;420;200" keyTimes="0;.12;.25;.95;1" dur="8s" repeatCount="indefinite"/></rect><rect x="145" width="50" height="34" rx="6"><animate attributeName="y" values="200;200;420;420;200" keyTimes="0;.12;.25;.95;1" dur="8s" repeatCount="indefinite"/></rect></g>
+        <g fill="#2f7bff"><rect x="235" y="100" width="50" height="34" rx="6"/><rect x="295" y="100" width="50" height="34" rx="6"/></g>
+        <g fill="#ff4d5e"><rect x="385" width="50" height="34" rx="6"><animate attributeName="y" values="100;100;100;420;420;100" keyTimes="0;.12;.3;.42;.95;1" dur="8s" repeatCount="indefinite"/></rect><rect x="445" width="50" height="34" rx="6"><animate attributeName="y" values="100;100;100;420;420;100" keyTimes="0;.12;.3;.42;.95;1" dur="8s" repeatCount="indefinite"/></rect></g>
+        <text class="lbl" x="90" y="88">THROTTLES</text><text class="lbl" x="250" y="88" style="fill:#6fa3ff">PROPS</text><text class="lbl" x="380" y="88" style="fill:#ff4d5e">MIXTURES</text>
+        <g transform="translate(700 170)"><circle r="80" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/><path d="M0 0V-62" stroke="#3fe08f" stroke-width="7" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="20;20;-50;-50;-130;-130;20" keyTimes="0;.12;.25;.32;.5;.95;1" dur="8s" repeatCount="indefinite"/></path><text class="lbl" x="-36" y="118">L RPM</text></g>
+        <g transform="translate(700 400)"><circle r="80" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/><path d="M0 0V-62" stroke="#3fe08f" stroke-width="7" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="20;20;-50;-50;-130;-130;20" keyTimes="0;.12;.25;.32;.5;.95;1" dur="8s" repeatCount="indefinite"/></path><text class="lbl" x="-36" y="118">R RPM</text></g>
+        <text class="lbl" x="40" y="600">1 loads off · 2 throttles IDLE · 3 mixtures CUT-OFF · 4 mags OFF</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b sm">
+        <li class="b">AFH: always use the <b>AFM/POH shutdown checklist</b> to shut down the engine and secure the airplane.</li>
+        <li class="b">Paragon: moving the red <b>mixture lever to FULL LEAN (idle cut-off)</b> “will cause an engine to shut down.” In the twin, both mixtures go to cut-off.</li>
+        <li class="b">Electrical loads (avionics, alternators, fuel pumps) go off <b>before</b> the engines stop; the <b>battery master</b> goes off near the end.</li>
+        <li class="b">AFH generic list adds a <b>magneto grounding test</b> and “propeller control—set to HIGH rpm”: neither is a Seminole POH checklist item; follow the POH.</li>
+      </ul>
+      <div class="call warn b sm"><span class="lbl">AFH 2-16 · propellers</span>While touching a propeller, always assume the ignition is on: a faulty switch can be in the OFF position and still allow the engine to start.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 2-16, 2-23 · Paragon PA-44 pp. 20–21 · Seminole POH §4.5o (p. 4-26) · animation by Savary Lesson Plans (illustrative)</div>
+  <aside class="notes"><p>AFH generic Engine Shutdown items: 1 parking brake ON; 2 throttle IDLE or 1,000 rpm; 3 turbo spool-down if turbocharged; 4 magneto switch test; 5 propeller control HIGH rpm if equipped; 6 avionics OFF; 7 alternator OFF; 8 mixture IDLE CUTOFF; 9 ignition OFF when the engine stops; 10 install chocks (release parking brake per AFM/POH); 11 master OFF; 12 control locks and anti-theft locks.</p><p>Paragon pp. 20–21: throttles are black, far left of the quadrant; propeller levers blue, center; mixtures red, right.</p></aside>
+</section>
+
+<!-- 14 PROPS AT SHUTDOWN -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 13-7 · POH 7-4</span>Multiengine knowledge · K1</div>
+  <h2 class="b sm">A normal shutdown does not feather the Seminole’s propellers</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 600">
+        <path d="M60 520H720" stroke="#2a3a58" stroke-width="3"/><path d="M60 80V520" stroke="#2a3a58" stroke-width="3"/>
+        <text class="lbl" x="70" y="70">ENGINE RPM</text><text class="lbl" x="560" y="560">TIME →</text>
+        <path d="M60 330H720" stroke="#ffb21f" stroke-width="3" stroke-dasharray="12 8"/>
+        <text class="lbl" x="440" y="318" style="fill:#ffb21f">950 RPM · feathering lock</text>
+        <path class="path draw" data-dur="3" d="M70 160H200C300 160 340 520 520 520H710"/>
+        <g class="b" data-d="2"><circle cx="327" cy="330" r="10" fill="#ffb21f"/></g>
+        <text class="lbl b" data-d="2.2" x="400" y="200" style="fill:#2ad8f0">below 950 RPM:</text>
+        <text class="lbl b" data-d="2.2" x="400" y="228" style="fill:#2ad8f0">cannot feather</text>
+        <text class="lbl b" data-d=".6" x="90" y="140">mixture cut-off</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b sm"><span class="lbl">POH 7.5 · propellers (p. 7-4)</span>“A feathering lock, operated by centrifugal force, prevents feathering during engine shutdown by making it impossible to feather any time the engine speed falls below 950 RPM.”</div>
+      <div class="call faa b sm"><span class="lbl">AFH 13-7</span>“Both feathering and starting a feathered reciprocating engine on the ground are strongly discouraged by manufacturers due to the excessive stress and vibrations generated.”</div>
+      <ul class="b sm">
+        <li class="b">So the Stopping Engine checklist has <b>no propeller item</b>: the props stop unfeathered, ready for the next start.</li>
+        <li class="b">AFH (general): the anti-feathering lock pins move into place below approximately <b>800 rpm</b>. The Seminole POH number is <b>950 RPM</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §7.5 (p. 7-4) · AFH FAA-H-8083-3C p. 13-7 · graph by Savary Lesson Plans (curve illustrative)</div>
+  <aside class="notes"><p>This is the same lock that makes the in-flight feathering procedure time-critical: the POH says that when feathering a propeller in flight the pilot must move the propeller control to FEATHER before the engine speed drops below 950 RPM. On the ramp it simply means the shutdown leaves the propellers unfeathered.</p><p>AFH 13-7 adds that one popular turboprop does feather with each shutdown; that is not the Seminole.</p></aside>
+</section>
+
+<!-- 15 COMBUSTION HEATER -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 13-8 · POH 4.5o</span>Combustion heater · K1</div>
+  <h2 class="b sm">If the cabin heat was on, run the fan two minutes before shutting it off</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 760 600">
+        <rect x="80" y="200" width="360" height="160" rx="30" fill="#111a2b" stroke="#ff8a3d" stroke-width="4"/>
+        <text class="lbl" x="120" y="290" style="fill:#ff8a3d">JANITROL HEATER</text>
+        <g stroke="#2ad8f0" stroke-width="5" fill="none"><path class="draw" data-keepdash data-d=".4" d="M20 250H80" stroke-dasharray="14 10"><animate attributeName="stroke-dashoffset" values="48;0" dur="1s" repeatCount="indefinite"/></path><path class="draw" data-keepdash data-d=".4" d="M440 280H540" stroke-dasharray="14 10" marker-end="url(#arw-cy)"><animate attributeName="stroke-dashoffset" values="48;0" dur="1s" repeatCount="indefinite"/></path></g>
+        <text class="lbl" x="20" y="170" style="fill:#2ad8f0">AIR INTAKE OPEN</text>
+        <g transform="translate(620 300)"><circle r="90" fill="#0b1424" stroke="#2a3a58" stroke-width="6"/><circle class="draw" data-d=".6" data-dur="4" r="90" fill="none" stroke="#3fe08f" stroke-width="10" transform="rotate(-90)"/><text class="lbl-lg" x="-46" y="14" style="fill:#3fe08f">2 MIN</text></g>
+        <text class="lbl" x="545" y="430" style="fill:#3fe08f">FAN, then OFF</text>
+        <text class="lbl b" data-d="1.4" x="40" y="520">skipping the cool-down usually trips the</text>
+        <text class="lbl b" data-d="1.5" x="40" y="552">overheat switch: heater INOP until reset</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b sm"><span class="lbl">POH 4.5o · first item</span>“CABIN HEAT (If ON) ........ FAN - 2 MIN. THEN OFF”</div>
+      <div class="call pf b sm"><span class="lbl">Paragon PA-44 p. 55</span>“To prevent activation of the overheat switch during ground operation, turn the three-position switch to FAN for two minutes with the air intake lever in the open position, before turning the switch to OFF.”</div>
+      <div class="call faa b sm"><span class="lbl">AFH 13-8</span>Failure to provide an adequate cool down “usually trips the thermal switch and renders the heater inoperative until the switch is reset.” The switch “cannot be accessed in flight”: a pilot or mechanic inspects the unit for heat damage to reset it.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH §4.5o (p. 4-26), §7.23 (p. 7-69) · Paragon PA-44 pp. 54–55 · AFH p. 13-8 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon p. 54–55: the heater uses fuel from the airplane fuel system (an electric pump draws from the left tank at about half a gallon per hour). If the overheat switch deactivates the heater, the HTR OVRHEAT CAS warning activates; heater operation is restored by resetting the red button on the heater shroud in the nose compartment. A tripped switch found on the ground is a discrepancy to report.</p><p>AFH 13-8: combustion heaters usually have a separate hour meter to record time in service for maintenance.</p></aside>
+</section>
+
+<!-- 16 HOUR METERS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · S4</span>Hour meters</div>
+  <h2 class="b sm">The Seminole’s Hobbs meters run from the battery bus, even with the master off</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 860 560">
+        <rect x="40" y="220" width="200" height="120" rx="12" fill="#111a2b" stroke="#3fe08f" stroke-width="4"/>
+        <text class="lbl" x="70" y="270" style="fill:#3fe08f">BATTERY</text><text class="lbl" x="70" y="300" style="fill:#3fe08f">BUS</text>
+        <g stroke="#3fe08f" stroke-width="4" fill="none">
+          <path class="draw" data-d=".3" d="M240 280H330V80H420"/><path class="draw" data-d=".5" d="M330 200H420"/><path class="draw" data-d=".7" d="M330 280H420"/><path class="draw" data-d=".9" d="M330 280V400H420"/></g>
+        <g class="b" data-d=".4"><rect x="420" y="50" width="380" height="60" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/><text class="lbl" x="440" y="90">clock</text></g>
+        <g class="b" data-d=".6"><rect x="420" y="170" width="380" height="60" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/><text class="lbl" x="440" y="210">engine Hobbs meter</text></g>
+        <g class="b" data-d=".8"><rect x="420" y="250" width="380" height="60" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/><text class="lbl" x="440" y="290">flight-time Hobbs meter</text></g>
+        <g class="b" data-d="1"><rect x="420" y="370" width="380" height="60" rx="8" fill="#0b1424" stroke="#ff8a3d" stroke-width="3"/><text class="lbl" x="440" y="410" style="fill:#ff8a3d">heater Hobbs meter</text></g>
+        <text class="lbl b" data-d="1.3" x="40" y="500">BATT MASTR OFF does not remove power from these circuits</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b sm"><span class="lbl">POH 7.19 · electrical, power distribution (p. 7-63)</span>“A battery bus… provides a continuous source of power to the clock, the engine Hobbs meter, the flight-time Hobbs meter and the heater Hobbs meter. Because the battery bus is connected directly to the battery, power is available even when the battery master switch is OFF.”</div>
+      <ul class="b sm">
+        <li class="b">POH Figure 7-33 labels: <b>HOBBS meter – Billing – Optional · HOBBS meter – Maintenance or Flight · HOBBS meter – Heater.</b></li>
+        <li class="b">Heater hours: monitored by the panel Hobbs meter above the heater control switches (POH 7-69).</li>
+        <li class="b">School practice: after every flight record <b>both</b> the <b>Hobbs</b> time (billing) and the <b>tach</b> time (maintenance inspections).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH pp. 7-63, 7-69, Figure 7-33 (p. 7-75) · Paragon PA-44 p. 47 · AFH p. 13-8 · Hobbs/tach recording: school practice · diagram by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon p. 47 repeats the POH battery-bus text word for word. The point for this task: the meters are not switched off by the battery master, so recording them is a deliberate step, and the heater meter is a maintenance meter (AFH 13-8).</p></aside>
+</section>
+
+<!-- 17 POSTFLIGHT WALKAROUND -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 2-23</span>Postflight inspection · K1 · S4</div>
+  <h2 class="b sm">The postflight walkaround looks for what the flight did to the airplane</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 660">
+        <defs><g id="wk"><circle r="11" fill="#ffb21f" stroke="#03060c" stroke-width="3"/></g></defs>
+        <use href="#tw-top" class="acft" transform="translate(410 330) scale(6.6)" style="color:#2a3a58"/>
+        <path id="walk" class="ghost" d="M520 640H760Q800 640 800 600V80Q800 40 760 40H60Q20 40 20 80V600Q20 640 60 640H300"/>
+        <use href="#wk" class="fly" data-path="#walk" data-dur="10" data-scale="1" data-loop/>
+        <g class="b" data-d=".4"><circle class="pt" cx="275" cy="200" r="10"/><circle class="pt" cx="545" cy="200" r="10"/><text class="lbl" x="200" y="110" style="fill:#ffb21f">1 · both cowlings, oil</text><text class="lbl" x="200" y="138" style="fill:#ffb21f">breathers, inlets</text></g>
+        <g class="b" data-d=".8"><circle class="pt" cx="545" cy="330" r="10"/><text class="lbl" x="580" y="300" style="fill:#ffb21f">2 · nacelle fuel</text><text class="lbl" x="580" y="328" style="fill:#ffb21f">tank stains</text></g>
+        <g class="b" data-d="1.2"><circle class="pt" cx="275" cy="360" r="10"/><text class="lbl" x="40" y="420" style="fill:#ffb21f">3 · gear, tires,</text><text class="lbl" x="40" y="448" style="fill:#ffb21f">brake fluid leaks</text></g>
+        <g class="b" data-d="1.6"><circle class="pt" cx="410" cy="510" r="10"/><text class="lbl" x="440" y="530" style="fill:#ffb21f">4 · tail</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b sm"><span class="lbl">AFH 2-23 · Securing and Servicing</span>“After engine shutdown and deplaning passengers, the pilot should accomplish a post-flight inspection. This includes a walk around to inspect the general condition of the aircraft.”</div>
+      <ul class="b sm">
+        <li class="b">Near and around the <b>cowling</b>: oil or fuel streaks; <b>oil breather</b>: excessive discharge; <b>cowling inlets</b>: obstructions. Seminole: <b>two</b> of each.</li>
+        <li class="b">Under wings and other <b>fuel tank locations</b>: fuel stains. Seminole: one fuel tank <b>in each nacelle</b>.</li>
+        <li class="b"><b>Landing gear and tires</b>: damage; <b>brakes</b>: leaking hydraulic fluid.</li>
+      </ul>
+      <div class="call poh b sm"><span class="lbl">POH 4.5n note</span>“A spongy pedal during braking, is often an indication that the brake fluid needs replenishing.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 2-23 · Seminole POH VB-2636 pp. 4-25, 7-1 · drawing by Savary Lesson Plans (route illustrative)</div>
+  <aside class="notes"><p>POH 7-1: “Each nacelle contains one fuel tank.” That is where to look for stains on the Seminole, not along the wing rivet lines of a wet-wing single.</p><p>The postflight is the preflight for the next pilot: a brake that felt spongy on taxi-in, an oil streak, a flat-spotted tire found now goes to maintenance before the next flight.</p></aside>
+</section>
+
+<!-- 18 SERVICING -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">S4 · servicing</span>Leaks, oil and fuel</div>
+  <h2 class="b sm">Stains mean leaks; servicing readies both engines for the next flight</h2>
+  <div class="row">
+    <div class="col w40">
+      <figure class="fig b l"><div class="im"><img src="img/afh-2-12.webp" alt="Photo of brown fuel stains spreading from rivets and a seam on the underside of a wing"></div>
+        <figcaption><b>Figure 2-12.</b> Evidence of fuel leakage can be found along rivet lines. AFH p. 2-9</figcaption></figure>
+    </div>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="8">0</span><small>qt each</small></div><div class="k">Oil capacity per engine</div><div class="s2">Minimum safe quantity 2 qt per engine</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="55">0</span><small>gal</small></div><div class="k">Max per nacelle tank</div><div class="s2">110 gal standard capacity</div></div>
+        <div class="stat b"><div class="v">100<small>/100LL</small></div><div class="k">Minimum fuel grade</div><div class="s2">Aviation grade</div></div>
+      </div>
+      <ul class="b sm" style="margin-top:10px">
+        <li class="b">POH: fill through the fillers <b>inside the access cover aft of the engine cowling, on the outboard side of the nacelles</b>. Less than full: distribute fuel <b>equally between each side</b>.</li>
+        <li class="b">AFH: bring oil to AFM/POH levels; add fuel for the next use; if the airplane will sit, full tanks limit <b>water condensation</b>.</li>
+        <li class="b">AFH: during refueling, remove passengers and <b>witness the fueling</b>: correct fuel and quantity, caps and cowls secured.</li>
+      </ul>
+      <div class="call faa b sm"><span class="lbl">AFH 2-9</span>Fuel stains anywhere on the wing or any location where a fuel tank is mounted warrant further investigation, <b>no matter how old the stains appear to be.</b></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 2-9, 2-14, 2-23 · Seminole POH VB-2636 pp. 2-3 (fuel grade), 8-13 (oil), 8-15 (fuel)</div>
+  <aside class="notes"><p>POH 8.21: it is necessary that oil be maintained at full for maximum endurance flights. Oil and fuel servicing at the school: confirm the Paragon procedure with dispatch.</p><p>Servicing requirements found on the postflight are part of ACS S4: “document discrepancies and servicing requirements, if any.”</p></aside>
+</section>
+
+<!-- 19 DOCUMENTING -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · AI K2 · S4</span>Documenting discrepancies</div>
+  <h2 class="b sm">If you found it, write it down: the next pilot depends on the record</h2>
+  <div class="row">
+    <figure class="fig b l w40"><div class="im"><img src="img/afh-2-1.webp" alt="Photo of a pilot's finger on an aircraft maintenance logbook page with inspection entries"></div>
+      <figcaption><b>Figure 2-1.</b> Pilots should view the aircraft’s maintenance logbook prior to flight to ensure the aircraft is safe to fly. AFH p. 2-1</figcaption></figure>
+    <div class="col">
+      <div class="el b sm"><span class="c ck">IN FLIGHT</span><span class="x"><b>Handle it with the AFM/POH procedures, then record it after landing.</b><span class="why">PHAK 9-9: “Maintenance deferrals are not used for inflight discrepancies. The manufacturer’s AFM/POH procedures are to be used in those situations.”</span></span></div>
+      <div class="el b sm"><span class="c ck">POSTFLIGHT</span><span class="x"><b>Note damage, leaks, inoperative equipment and servicing needs.</b><span class="why">Seminole examples from the POH: a spongy brake pedal, a tripped heater overheat switch (HTR OVRHEAT).</span></span></div>
+      <div class="el b sm"><span class="c ck">WHERE</span><span class="x"><b>Where maintenance will see it.</b> PHAK’s example: “an entry in the maintenance record or discrepancy record provided for that purpose” (PHAK 9-10).<span class="why">Paragon’s squawk process: confirm the Paragon procedure with dispatch.</span></span></div>
+      <div class="el b sm"><span class="c ck">PILOT WORK</span><span class="x"><b>Preventive maintenance by the pilot is also recorded.</b><span class="why">PHAK 9-10: description of the work, date, the pilot’s name, signature, certificate number and type of certificate.</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 9-9, 9-10 · AFH p. 2-1 · Seminole POH VB-2636 p. 4-25 · Paragon PA-44 p. 55</div>
+  <aside class="notes"><p>Paragon’s inoperative equipment flow chart (p. 172) is headed “*Reference Paragon Flight Training Safety Procedures regarding ‘Aircraft Discrepancies’”. That document is not in this deck’s sources: confirm the Paragon procedure with dispatch.</p><p>AFH 2-4: a logbook review determines whether required maintenance and inspections have been performed; that only works if the last pilot recorded what was found.</p></aside>
+</section>
+
+<!-- 20 INOP EQUIPMENT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2</span>Inoperative equipment · 14 CFR 91.213(d)</div>
+  <h2 class="b sm">An inoperative item is fixed, deferred by the rules, or the airplane stays</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 1000 660">
+        <g class="b" data-d=".1"><rect x="40" y="10" width="560" height="64" rx="10" fill="#111a2b" stroke="#2ad8f0" stroke-width="3"/><text class="lbl" x="60" y="50">Inoperative instrument or equipment</text></g>
+        <path class="draw" data-d=".4" d="M320 74V112" stroke="#f7f4ec" stroke-width="4" marker-end="url(#arw-wh)" fill="none"/>
+        <g class="b" data-d=".6"><rect x="40" y="118" width="610" height="250" rx="10" fill="#111a2b" stroke="#2a3a58" stroke-width="3"/>
+          <text class="lbl" x="60" y="156">Required by any of these?</text>
+          <text class="lbl" x="80" y="196">· equipment list / kinds of operation</text>
+          <text class="lbl" x="80" y="232">· VFR-day type certificate requirements</text>
+          <text class="lbl" x="80" y="268">· an AD</text>
+          <text class="lbl" x="80" y="304">· 91.205, 91.207, etc.</text>
+          <text class="lbl" x="80" y="340" style="fill:#7d8898">POH Section 2 KOEL + Section 6 list</text></g>
+        <path class="draw" data-d="1" d="M650 240H700" stroke="#ff4d5e" stroke-width="4" marker-end="url(#arw)" fill="none" style="color:#ff4d5e"/><text class="lbl b" data-d="1" x="652" y="275" style="fill:#ff4d5e">YES</text>
+        <g class="b" data-d="1.2"><rect x="706" y="186" width="290" height="110" rx="10" fill="rgba(255,77,94,.10)" stroke="#ff4d5e" stroke-width="3"/><text class="lbl" x="718" y="218" style="fill:#ff4d5e">Unairworthy ·</text><text class="lbl" x="718" y="248" style="fill:#ff4d5e">maintenance</text><text class="lbl" x="718" y="278" style="fill:#ff4d5e">required</text></g>
+        <path class="draw" data-d="1.4" d="M320 368V406" stroke="#f7f4ec" stroke-width="4" marker-end="url(#arw-wh)" fill="none"/><text class="lbl b" data-d="1.4" x="335" y="396">NO</text>
+        <g class="b" data-d="1.6"><rect x="40" y="412" width="560" height="96" rx="10" fill="#111a2b" stroke="#ffb21f" stroke-width="3"/><text class="lbl" x="60" y="450" style="fill:#ffb21f">Remove it, or deactivate it and</text><text class="lbl" x="60" y="484" style="fill:#ffb21f">placard it as inoperative</text></g>
+        <path class="draw" data-d="1.8" d="M320 508V546" stroke="#f7f4ec" stroke-width="4" marker-end="url(#arw-wh)" fill="none"/>
+        <g class="b" data-d="2"><rect x="40" y="552" width="950" height="80" rx="10" fill="#111a2b" stroke="#2a3a58" stroke-width="3"/><text class="lbl" x="60" y="590">Final determination: not a hazard under the</text><text class="lbl" x="60" y="620">anticipated operational conditions</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b sm"><span class="lbl">PHAK 9-9</span>Under 91.213(d) the pilot determines whether the item is required by type design, 14 CFR, or ADs. If not, and the aircraft can be safely operated without it, the deferral may be made. It is deactivated or removed and an <b>INOPERATIVE</b> placard placed near the switch, control, or indicator.</div>
+      <div class="call b sm"><span class="lbl">Deactivation</span>Can be as simple as pulling a circuit breaker. If it involves maintenance (removal always will), certificated maintenance personnel do it and record it per part 43.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon PA-44 PTS v4.0 p. 172 (flow chart) · PHAK pp. 9-9, 9-10 · redrawn by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon’s chart cites 91.213(d)(2)(ii) for the equipment list / kinds of operation question, 91.213(d)(2)(i) for VFR-day type certificate requirements, (d)(2)(iv) for ADs, (d)(2)(iii) for 91.205, 91.207 and similar, and (d)(3)(i)/(ii) for removal or deactivation and placarding. Each “yes” means the aircraft is unairworthy and maintenance is required.</p><p>PHAK: if a required item fails and parts are not available, a special flight permit from the nearest FSDO can allow the airplane to be flown to a maintenance location. Deferral is not to be taken lightly, particularly if other items are inoperative. The school uses 14 CFR 91.213(d) (no MEL/LOA).</p></aside>
+</section>
+
+<!-- 21 SECURING KNOWLEDGE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · S5</span>Securing the airplane</div>
+  <h2 class="b sm">Moor for immovability: ropes at about 45°, controls belted, wheels blocked</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <rect x="20" y="420" width="860" height="120" class="ground"/>
+        <path d="M20 420H880" stroke="#2a4a33" stroke-width="2"/>
+        <use href="#tw-front" class="acft" transform="translate(450 290) scale(6)" style="color:#cfd8e2"/>
+        <path class="draw" data-d=".4" d="M150 310L46 414" stroke="#ffb21f" stroke-width="5" fill="none"/>
+        <path class="draw" data-d=".6" d="M750 310L854 414" stroke="#ffb21f" stroke-width="5" fill="none"/>
+        <g class="b" data-d="1"><rect x="32" y="414" width="28" height="14" fill="#ffb21f"/><rect x="840" y="414" width="28" height="14" fill="#ffb21f"/></g>
+        <path class="ghost" d="M46 414H150"/><text class="lbl b" data-d="1.2" x="70" y="402" style="fill:#ffb21f">≈45°</text>
+        <text class="lbl b" data-d="1.2" x="30" y="260" style="fill:#ffb21f">wing tie-down ring</text>
+        <path class="b" data-d="1.4" d="M296 414l14-24 14 24z" fill="#3fe08f"/><path class="b" data-d="1.4" d="M576 414l14-24 14 24z" fill="#3fe08f"/>
+        <text class="lbl b" data-d="1.6" x="380" y="480" style="fill:#3fe08f">chocks</text>
+        <text class="lbl b" data-d="1.8" x="560" y="60" style="fill:#2ad8f0">control wheel: seat belt</text>
+        <text class="lbl b" data-d="2" x="560" y="92" style="fill:#2ad8f0">flaps full up · pitot cover</text>
+        <text class="lbl b" data-d="2.2" x="300" y="525">+ tail tie-down (tail skid)</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b sm">
+        <li class="b">POH mooring: head into the wind if possible · <b>retract the flaps</b> · loop the <b>seat belt through the control wheel</b> and pull it snug · <b>block the wheels</b> · ropes to the <b>wing rings and tail skid at about 45°</b>.</li>
+        <li class="b">Non-synthetic rope: leave <b>slack</b>, it contracts. High winds: add ropes from the <b>landing gear forks</b> and secure the rudder.</li>
+        <li class="b">POH caution: <b>bowline, square or locked slip knots</b>, “Do not use plain slip knots.”</li>
+        <li class="b">AFH: <b>chains</b> are not flexible, so do not make them taut; <b>ropes</b> may be reasonably cinched.</li>
+      </ul>
+      <div class="call faa b sm"><span class="lbl">AFH 2-23 · extra protection</span>Pitot tube covers, cowling inlet covers, window sunscreens, propeller security locks. A hangar needs room so nothing hits the airplane; inspect it after hangaring.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH §4.5p (p. 4-27), §8.9(d) (pp. 8-8, 8-9) · AFH p. 2-23 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>POH 4.5p: the rudder need not be secured under normal conditions, as its connection to the nose wheel holds it in position. The flaps are locked when fully retracted. Wheel chocks in place, or the parking brake set.</p><p>POH 8.9(d)(6)–(7): install a pitot head cover if available and remove it before flight; lock the cabin and baggage doors when the airplane is unattended.</p></aside>
+</section>
+
+<!-- 22 SECURITY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">R3 · AI R2</span>Airport specific security procedures</div>
+  <h2 class="b sm">Know the airport’s security areas and leave the airplane locked</h2>
+  <div class="row">
+    <div class="col w40">
+      <figure class="fig b l"><div class="im" style="max-height:440px"><img src="img/aim-2-3-43.webp" alt="Red octagon sign reading STOP, you are entering the Security Identification Display Area, you must display your airport-approved ID badge at all times"></div>
+        <figcaption><b>FIG 2-3-43.</b> Sample SIDA Warning Sign. AIM p. 2-3-37</figcaption></figure>
+    </div>
+    <div class="col">
+      <ul class="b sm">
+        <li class="b"><b>SIDA:</b> limited access area that requires a badge; it can include the AOA (movement and parking areas). Movement into it is prohibited without authorization and displayed ID.</li>
+        <li class="b">Pilots or passengers without ID seen entering a SIDA may be reported and fined: <b>“Pilots are advised to brief passengers accordingly.”</b></li>
+        <li class="b">Unsure where the SIDA is? <b>Contact the airport authority</b>; such airports publish a description and map.</li>
+        <li class="b">Report suspicious activity: AOPA’s Airport Watch Program, <b class="mono">866-427-3287</b>. Present your certificate on TSA request (49 CFR 1540).</li>
+        <li class="b">Leave it secured: <b>security locks</b> in place, <b>cabin and baggage doors locked</b> when unattended.</li>
+      </ul>
+      <div class="call faa b sm"><span class="lbl">AFH 2-14</span>Passengers not under the pilot’s direct supervision “should have an escort to ensure their safety and ramp security.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 2-3-15 (pp. 2-3-36, 2-3-37) · AFH FAA-H-8083-3C pp. 2-14, 2-23 · Seminole POH VB-2636 p. 8-9</div>
+  <aside class="notes"><p>Identify: what security program does this airport have (gates, codes, badges, escort rules)? Assess: is anyone on board unfamiliar with it? Mitigate: brief the gate and walking route, escort passengers, lock the airplane, report anything suspicious.</p><p>AIM: the AOA may not be a SIDA, but a Secured Area is always a SIDA.</p></aside>
+</section>
+
+<!-- 23 PASSENGERS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">R4 · AI R3</span>Disembarking passengers</div>
+  <h2 class="b sm">Both engines stopped, flaps full up, then out the right door and aft</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 660">
+        <circle class="b" data-d=".2" cx="275" cy="190" r="70" fill="rgba(255,77,94,.16)" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="10 6"/>
+        <circle class="b" data-d=".2" cx="545" cy="190" r="70" fill="rgba(255,77,94,.16)" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="10 6"/>
+        <text class="lbl b" data-d=".3" x="40" y="80" style="fill:#ff4d5e">TWO PROPELLER ARCS · nearly invisible</text>
+        <use href="#tw-top" class="acft" transform="translate(410 340) scale(6.6)" style="color:#2a3a58"/>
+        <rect class="b" data-d=".5" x="433" y="250" width="10" height="70" fill="#2ad8f0"/>
+        <text class="lbl b" data-d=".5" x="560" y="290" style="fill:#2ad8f0">cabin door (right)</text>
+        <path class="b" data-d=".5" d="M555 282L446 282" stroke="#2ad8f0" stroke-width="3"/>
+        <rect class="b" data-d=".7" x="440" y="350" width="130" height="34" fill="none" stroke="#3fe08f" stroke-width="3"/>
+        <text class="lbl b" data-d=".7" x="590" y="376" style="fill:#3fe08f">right flap: step</text><text class="lbl b" data-d=".7" x="590" y="404" style="fill:#3fe08f">only when full UP</text>
+        <path id="pax" class="path draw" data-d="1" data-dur="2" d="M450 290Q500 330 505 380V470Q505 560 620 600H800"/>
+        <defs><g id="px"><circle r="11" fill="#3fe08f" stroke="#03060c" stroke-width="3"/></g></defs>
+        <use href="#px" class="fly" data-path="#pax" data-d="1" data-dur="5" data-loop/>
+        <text class="lbl b" data-d="2" x="420" y="645" style="fill:#3fe08f">walk aft, away from both props</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b sm"><span class="lbl">POH 4.5o · note</span>“The flaps must be placed in the “UP” position for the flap step to support weight. Passengers should be cautioned accordingly.”</div>
+      <ul class="b sm">
+        <li class="b">Cabin entry is through the <b>cabin door on the right side</b>, double latched (lower and upper latch). The pilot’s left window is an emergency exit, <b>for ground use only</b>.</li>
+        <li class="b">AFH order: <b>“After engine shutdown and deplaning passengers…”</b>: deplane after the Stopping Engine checklist.</li>
+        <li class="b">AFH 2-17: the propeller is <b>nearly invisible</b>; people have walked or reached into the arc.</li>
+        <li class="b">AFH 2-14: caution passengers to <b>move on the surface only as directed</b>; escort them if not under direct supervision.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 pp. 4-26, 7-55 · Paragon PA-44 p. 62 · AFH pp. 2-14, 2-17, 2-23 · drawing by Savary Lesson Plans (positions illustrative)</div>
+  <aside class="notes"><p>POH 7-55: an over-center lock holds the right flap when it is fully retracted so it may be used as a step; “The right flap will support a load only in the fully retracted (up) position. When loading and unloading passengers, make sure the flaps are in the fully retracted (up) position.”</p><p>AFH 2-17: “Serious injuries and fatalities have occurred when people who have just started an engine walk or reach into the propeller arc to remove the chocks, reach the cabin, or when moving toward the tail of the airplane.” Monitoring passenger movement continues after they are out: walk them to the gate or building, away from other running airplanes and fuel trucks.</p></aside>
+</section>
+
+<!-- 24 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Seminole POH VB-2636 · Section 4</span>After Landing · Stopping Engine · Mooring</div>
+  <h2 class="b" style="font-size:100px">Doing it in the<br>Seminole</h2>
+</section>
+
+<!-- 25 FLOW OVERVIEW -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S2 · S3 · S4 · S5</span>The whole flow</div>
+  <h2 class="b sm">Seven phases, three POH checklists</h2>
+  <div class="row">
+    <div class="col"><div class="proc">
+      <div class="step"><b>Roll out and exit:</b> centerline, slow to a safe speed, exit, cross the hold markings, stop.<span class="co">PARAGON STEPS 8, 11 · AFH 2-22 · AIM 4-3-21</span></div>
+      <div class="step"><b>After Landing checklist</b> when stopped clear of the runway.<span class="co">POH 4.5n · ACS S3 / AI S2</span></div>
+      <div class="step"><b>Taxi to parking:</b> wingtips, minimal power, differential power in turns, ramp signals.<span class="co">AFH 13-14 · 2-15 · POH 8.9(b)</span></div>
+      <div class="step"><b>Park:</b> clear of blast, into the wind, nosewheel straight, parking brake as required (POH Mooring).<span class="co">AFH 2-23 · POH 8.9(c) · ACS S2 / AI S1</span></div>
+    </div></div>
+    <div class="col"><div class="proc" style="counter-reset:p 4">
+      <div class="step"><b>Stopping Engine checklist</b>, then record Hobbs (billing) and tach (maintenance).<span class="co">POH 4.5o · ACS S3 / AI S2</span></div>
+      <div class="step"><b>Deplane passengers</b> (flaps full up), then the <b>postflight inspection</b>; document discrepancies and servicing.<span class="co">AFH 2-23 · ACS S4 / AI S3</span></div>
+      <div class="step"><b>Mooring checklist</b>; pitot cover; doors locked.<span class="co">POH 4.5p · 8.9(d) · ACS S5 / AI S4</span></div>
+    </div></div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 pp. 4-25 to 4-27, 8-7 to 8-9 · Paragon PA-44 pp. 134–135 · AFH pp. 2-22, 2-23, 13-14 · AIM 4-3-21 · Hobbs/tach recording: school practice</div>
+  <aside class="notes"><p>The Paragon PA-44 Pilot Training Supplement has no After Landing / Parking / Securing task (its Chapter 4 list ends with landing from a straight-in or instrument approach). Its landing task ends at “slowing to a safe speed to exit the runway.” From there this deck follows the Seminole POH checklists and the AFH, as the AFH directs: “The pilot should always use the procedures in the airplane’s AFM/POH shutdown checklist.”</p><p>Paragon-specific items (parking spot, squawk process, keys and paperwork): confirm the Paragon procedure with dispatch.</p></aside>
+</section>
+
+<!-- 26 POH AFTER LANDING -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">POH 4.5n</span>After Landing checklist · S3</div>
+  <h2 class="b sm">Clear of the runway and stopped: flaps, cowl flaps, alt air, pumps, lights, pitot heat</h2>
+  <div class="row c">
+    <div class="col w45">
+      <div class="card b"><div class="ck-list">
+        <h4>AFTER LANDING · POH 4.5n</h4>
+        <div><span>Clear of runway.</span></div>
+        <div><span>FLAPS</span><i></i><span>RETRACT</span></div>
+        <div><span>COWL FLAPS</span><i></i><span>FULL OPEN</span></div>
+        <div><span>ALT-AIR</span><i></i><span>CLOSE</span></div>
+        <div><span>FUEL PUMPS</span><i></i><span>OFF</span></div>
+        <div><span>LIGHTS</span><i></i><span>AS REQUIRED</span></div>
+        <div><span>PITOT HEAT</span><i></i><span>OFF</span></div>
+      </div></div>
+      <div class="call poh b sm"><span class="lbl">POH 4.5n · note</span>“A spongy pedal during braking, is often an indication that the brake fluid needs replenishing.”</div>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Stopped beyond the hold markings</b>, hands off until stopped.<span class="co">AFH 2-22 · 13-21</span></div>
+        <div class="step"><b>Flaps:</b> positively identify the flap handle, depress its button, lower it. Not the gear selector on the panel.<span class="co">POH 7-55 · AFH 12-17</span></div>
+        <div class="step"><b>Cowl flaps full open</b> for ground cooling; ALT-AIR close.<span class="co">AFH 13-14 · PARAGON p. 21</span></div>
+        <div class="step"><b>Fuel pumps off · lights as required</b> (strobes off near the ground) · <b>pitot heat off</b>.<span class="co">PARAGON p. 50</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §4.5n (p. 4-25), p. 7-55 · Paragon PA-44 pp. 21, 50 · AFH pp. 2-22, 12-17, 13-14, 13-21</div>
+  <aside class="notes"><p>This is the POH main-section checklist for the fuel-injected IO-360/LIO-360 engines of the school Seminoles (Paragon p. 4 lists IO-360-B1G6 / LIO-360-B1G6).</p><p>Paragon p. 21: with the alternate air lever up (CLOSE) the engine runs on filtered air; down (OPEN) it runs on unfiltered, heated air.</p></aside>
+</section>
+
+<!-- 27 POH STOPPING ENGINE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">POH 4.5o</span>Stopping Engine checklist · S3</div>
+  <h2 class="b sm">Heater fan, electrical loads off, throttles idle, mixtures cut-off, mags and master off</h2>
+  <div class="row c">
+    <div class="col w45">
+      <div class="card b"><div class="ck-list" style="font-size:21px">
+        <h4>STOPPING ENGINE · POH 4.5o</h4>
+        <div><span>CABIN HEAT (If ON)</span><i></i><span>FAN - 2 MIN. THEN OFF</span></div>
+        <div><span>VENT FAN</span><i></i><span>OFF</span></div>
+        <div><span>AVION MASTER</span><i></i><span>OFF</span></div>
+        <div><span>EMERG BATT</span><i></i><span>OFF</span></div>
+        <div><span>LEFT/RIGHT ALTR</span><i></i><span>OFF</span></div>
+        <div><span>LEFT/RIGHT FUEL PUMP</span><i></i><span>OFF</span></div>
+        <div><span>All Other Electrical Equipment</span><i></i><span>OFF</span></div>
+        <div><span>THROTTLES</span><i></i><span>IDLE</span></div>
+        <div><span>MIXTURES</span><i></i><span>CUT-OFF</span></div>
+        <div><span>LEFT/RIGHT ENG MAG Switches</span><i></i><span>OFF</span></div>
+        <div><span>Interior Lights (at night)</span><i></i><span>OFF</span></div>
+        <div><span>Exterior Lights</span><i></i><span>OFF</span></div>
+        <div><span>BATT MASTR</span><i></i><span>OFF</span></div>
+        <div><span>STANDBY INSTRUMENT</span><i></i><span>VERIFY SHUTDOWN</span></div>
+      </div></div>
+    </div>
+    <div class="col">
+      <div class="call poh b sm"><span class="lbl">POH 4.5o · note</span>“In case the standby instrument remains “ON” due to improper shutdown, the unit switches to internal battery and depletes it. … To turn off the Garmin G5, press and hold the power button for five seconds.”</div>
+      <div class="call poh b sm"><span class="lbl">POH 4.5o · note</span>“The flaps must be placed in the “UP” position for the flap step to support weight. Passengers should be cautioned accordingly.”</div>
+      <div class="call b sm"><span class="lbl">Not on the POH list</span>AFH generic item 1: “Parking Brake—set to ON.” Seminole: depress the toe brakes and pull out the parking brake control (POH 8.9(c)(2)); the knob is below the left control column (Paragon p. 34).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §4.5o (p. 4-26), §8.9(c) (p. 8-8) · Paragon PA-44 p. 34 · AFH p. 2-23</div>
+  <aside class="notes"><p>Read the POH list in order. Compared with the AFH generic list, the Seminole list has no magneto grounding test and no propeller item (the props stop unfeathered: POH 7-4 feathering lock below 950 RPM). Chocks and tie-downs come with the Mooring checklist.</p><p>The standby note matters on the postflight: the airplane looks off, but the standby can quietly run on its own battery. The school Seminoles carry the Garmin G5 standby (POH 7-45). POH 7-46: the display automatically powers down when aircraft power is removed during shutdown; POH 4.5o: if it stays on, press and hold the power button for five seconds.</p></aside>
+</section>
+
+<!-- 28 POH MOORING -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">POH 4.5p</span>Mooring checklist · S5 · AI S4</div>
+  <h2 class="b sm">Secure the Seminole: brake or chocks, belted controls, flaps full up, tied down</h2>
+  <div class="row c">
+    <div class="col w45">
+      <div class="card b"><div class="ck-list">
+        <h4>MOORING · POH 4.5p</h4>
+        <div><span>PARK BRAKE</span><i></i><span>AS REQUIRED</span></div>
+        <div><span>Control Wheel</span><i></i><span>SECURED with seat belts</span></div>
+        <div><span>FLAPS</span><i></i><span>FULL UP</span></div>
+        <div><span>Wheel Chocks</span><i></i><span>IN PLACE</span></div>
+        <div><span>Tiedowns</span><i></i><span>SECURE</span></div>
+      </div></div>
+      <div class="call poh b sm"><span class="lbl">POH 4.5p</span>“Wheel chocks should be positioned in place, or the parking brake set. Tie-down ropes may be attached to mooring rings under each wing and to the tail skid.”</div>
+    </div>
+    <div class="col">
+      <div class="call warn b sm"><span class="lbl">POH 8.9(c) · caution</span>“Care should be taken when setting brakes that are overheated or during cold weather when accumulated moisture may freeze a brake.”</div>
+      <div class="call warn b sm"><span class="lbl">POH 8.9(a) · towing</span>Moved by the nose wheel steering bar stowed in the baggage compartment. “Do not tow the airplane when the controls are secured.” With power equipment, do not turn the nose gear beyond its steering radius.</div>
+      <ul class="b sm">
+        <li class="b">Then: pitot head cover if available (remove before flight); cabin and baggage doors locked when unattended.</li>
+        <li class="b">Cabin door: double latched; <b>both latches</b> (lower, then upper) to <b>LATCHED</b> (Paragon p. 62).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Seminole POH VB-2636 §4.5p (p. 4-27), §8.9 (pp. 8-7 to 8-9) · Paragon PA-44 PTS v4.0 p. 62</div>
+  <aside class="notes"><p>POH 4.5p: “If necessary, the airplane should be moved on the ground with the aid of the optional nose wheel tow bar.” If the airplane must be moved after the controls are belted, release the belt first, move it, then re-secure.</p><p>POH 8.9(c)(3): “Aileron and stabilator controls should be secured with the front seat belt and chocks used to properly block the wheels.”</p></aside>
+</section>
+
+<!-- 29 TEACHING -->
+<section data-part="teach">
+  <div class="kick b"><span class="tag wh">AIH 9-5 · 9-6</span>CFI · provide effective instruction</div>
+  <h2 class="b sm">Teach the task with the demonstration-performance method</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/aih-9-6.webp" alt="FAA illustration of a high-wing airplane in flight with the four phases listed: explanation, demonstration, learner performance with instructor supervision, evaluation"></div>
+      <figcaption><b>Figure 9-6.</b> The demonstration-performance method of teaching has four essential phases. AIH p. 9-6</figcaption></figure>
+    <div class="col">
+      <div class="el b sm"><span class="c ck">1</span><span class="x"><b>Explanation</b><span class="why">Before the flight: objectives, completion standards and safety procedures (here: gear vs flaps, heater cool-down, propellers, passengers).</span></span></div>
+      <div class="el b sm"><span class="c ck">2</span><span class="x"><b>Demonstration</b><span class="why">“The instructor demonstrates the actions necessary to perform a skill and may describe the actions simultaneously.” This matches the CFI skills stem: “demonstrates and simultaneously explains.”</span></span></div>
+      <div class="el b sm"><span class="c ck">3</span><span class="x"><b>Learner performance with instructor supervision</b><span class="why">The learner flies the next arrival and runs the three checklists while the CFI observes.</span></span></div>
+      <div class="el b sm"><span class="c ck">4</span><span class="x"><b>Evaluation</b><span class="why">Record the performance and advise the learner of progress; offer concrete suggestions; avoid ending on a negative note.</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Aviation Instructor’s Handbook FAA-H-8083-9B pp. 9-5, 9-6, Figure 9-6 · FAA-S-ACS-25 AI.XIV.A p. 91</div>
+  <aside class="notes"><p>AIH 9-5: the demonstration-performance method “is very effective in teaching kinesthetic skills so flight instructors find it valuable in teaching procedures and maneuvers.” In the explanation phase, “the instructor should encourage learners to ask questions about any step of the procedure that they do not understand.”</p><p>AIH 9-5: if the demonstration does not closely conform to the explanation, the deviation should be immediately acknowledged and explained.</p></aside>
+</section>
+
+<!-- 30 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Risk management · skills</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 31 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>PA/CA R1 · R3 · R4 = AI R1 · R2 · R3</div>
+  <h2 class="b sm">Three risks: identify, assess, mitigate</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Activities and distractions.</b> <span class="dim">(AI R1)</span><span class="why">Identify: radio calls, passengers, two engines’ worth of switches, the rush to finish. Assess: information beyond the pilot’s capacity “displaces other tasks and information already being processed” (AFH 2-14); the wrong handle can retract the gear (AFH 2-22). Mitigate: no lever until stopped clear of the runway; positively identify each control; one checklist at a time.</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Airport specific security procedures.</b> <span class="dim">(AI R2)</span><span class="why">Identify: SIDA, gates, badge and escort rules. Assess: passengers unaware of them. Mitigate: brief and escort passengers, contact the airport authority if unsure, lock the airplane, report suspicious activity (AIM 2-3-15).</span></span></div>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Disembarking passengers safely on the ramp and monitoring passenger movement while on the ramp.</b> <span class="dim">(AI R3)</span><span class="why">Identify: two propellers, other running airplanes, vehicles. Assess: the propeller is nearly invisible (AFH 2-17); the flap step holds weight only when full up (POH). Mitigate: deplane after shutdown, flaps up, walk passengers aft and away, escort them (AFH 2-14, 2-23).</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS-6C p. 64 · ACS-7B p. 64 · ACS-25 p. 91 · AFH pp. 2-14, 2-17, 2-22, 2-23 · AIM 2-3-15 · Seminole POH p. 4-26</div>
+  <aside class="notes"><p>The Risk Management stem: Private/Commercial “The applicant is able to identify, assess, and mitigate risk associated with:”; CFI “The applicant explains and teaches how to identify and manage risk associated with:”.</p><p>PA.XII.A.R2 / CA.XI.A.R2 are [Archived] and not tested.</p></aside>
+</section>
+
+<!-- 32 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>PA/CA S2–S5 · AI S1–S5</div>
+  <h2 class="b sm">Skills the examiner will watch in the Seminole</h2>
+  <div class="el b sm"><span class="c cs">S2</span><span class="x"><b>Park in an appropriate area, considering the safety of nearby persons and property.</b> <span class="dim">(AI S1)</span><span class="why">Clear of other airplanes’ blast, into the wind, nosewheel straight, wingtip clearance with an observer if needed (AFH 2-23, POH 8.9).</span></span></div>
+  <div class="el b sm"><span class="c cs">S3</span><span class="x"><b>Complete the appropriate checklist(s).</b> <span class="dim">(AI S2)</span><span class="why">POH After Landing (4.5n), Stopping Engine (4.5o), Mooring (4.5p).</span></span></div>
+  <div class="el b sm"><span class="c cs">S4</span><span class="x"><b>Conduct a postflight inspection and document discrepancies and servicing requirements, if any.</b> <span class="dim">(AI S3)</span><span class="why">Walkaround per AFH 2-23 (two cowlings, two nacelle tanks, gear, brakes); oil and fuel per POH; discrepancy record (PHAK 9-10).</span></span></div>
+  <div class="el b sm"><span class="c cs">S5</span><span class="x"><b>Secure the airplane.</b> <span class="dim">(AI S4)</span><span class="why">Seat belt through the control wheel, flaps full up, chocks or brake, tie-downs at about 45° with proper knots, pitot cover, doors locked (POH 4.5p, 8.9(d)).</span></span></div>
+  <div class="el b sm"><span class="c cs">AI S5</span><span class="x"><b>Analyze and correct common errors related to this Task.</b><span class="why">CFI only (with AI K3). No FAA handbook gives a common-errors list for this task, so this deck ends without an errors slide; the CFI covers errors verbally while teaching each skill above.</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS-6C p. 64 · ACS-7B p. 64 · ACS-25 p. 91 · Seminole POH §§4.5n–4.5p, 8.9 · AFH p. 2-23 · PHAK p. 9-10</div>
+  <aside class="notes"><p>PA.XII.A.S1 / CA.XI.A.S1 are [Archived] and not tested. The Skills stem: Private/Commercial “The applicant exhibits the skill to:”; CFI “The applicant demonstrates and simultaneously explains how to:”.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

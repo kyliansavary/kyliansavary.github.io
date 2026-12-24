@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Taxiing, Airport Signs, and Lighting · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+<style>
+.proc.tight>div{padding:8px 0 16px 78px;font-size:25px;min-height:66px}
+.call.sm{font-size:24px;padding:16px 22px}
+table.t.sm{font-size:23px}table.t.sm td{padding:11px 18px}table.t.sm th{padding:13px 18px}
+.dot{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:-3px;margin-right:10px;box-shadow:0 0 12px currentColor}
+.sg{font:700 26px/1 "B612 Mono",monospace;padding:6px 10px;border-radius:4px;display:inline-block}
+.sg.red{background:#d21f2b;color:#fff;outline:2px solid #000}.sg.loc{background:#111;color:#ffd21f;box-shadow:inset 0 0 0 3px #ffd21f}.sg.yel{background:#ffd21f;color:#111}.sg.blk{background:#111;color:#fff}
+@keyframes blk{0%,49%{opacity:1}50%,100%{opacity:.15}}@keyframes rg{0%,49%{background:#ff4d5e}50%,100%{background:#3fe08f}}
+.kick .tag{white-space:nowrap;flex:0 0 auto}
+.el.tight{padding:11px 0}.el.tight .x{font-size:24px}.el.tight .x .why{font-size:21px}
+</style>
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Taxiing, Airport Signs, and Lighting","codes":["PA.II.D","CA.II.D","AI.V.D"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"PA.II.D":["K1","K2","K3","K4","K5","K6","K6a","K6b","K6c","K6d","K6e","R1","R2","R3","R4","S1","S2","S3","S4","S5","S6","S7","S8"],
+"CA.II.D":["K1","K2","K3","K4","K5","K6","K6a","K6b","K6c","K6d","K6e","R1","R2","R3","R4","S1","S2","S3","S4","S5","S6","S7","S8"],
+"AI.V.D":["K1","K2","K3","K4","K5","K6","K7","K7a","K7b","K7c","K7d","K7e","R1","R2","R3","R4","S1","S2","S3","S4","S5","S6","S7","S8"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Preflight procedures</span>Private · Commercial · CFI</div>
+  <h1 class="b" style="margin-top:26px">Taxiing,<br>Signs &amp;<br>Lighting</h1>
+  <div class="sub b" style="max-width:760px">Plan the route · read back · read the airport<br>Stop at the hold line, every time</div>
+  <div class="codes b"><span><b>PA.II.D</b> Private ACS-6C</span><span><b>CA.II.D</b> Commercial ACS-7B</span><span><b>AI.V.D</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:110px;top:120px;width:860px;height:820px">
+    <svg class="dw" viewBox="0 0 1000 950">
+      <!-- runway -->
+      <rect x="0" y="90" width="1000" height="190" fill="#1b2433" stroke="#33415a" stroke-width="2"/>
+      <path d="M20 185H980" stroke="#f7f4ec" stroke-width="5" stroke-dasharray="46 34" opacity=".8"/>
+      <text x="930" y="200" class="lbl-lg" style="fill:#f7f4ec;font-size:44px" transform="rotate(90 930 185)" text-anchor="middle">27</text>
+      <!-- taxiway -->
+      <rect x="430" y="280" width="140" height="670" fill="#1b2433" stroke="#33415a" stroke-width="2"/>
+      <path class="draw" data-dur="1.4" d="M500 950V340" stroke="#ffd21f" stroke-width="5" fill="none"/>
+      <!-- hold markings: dashed toward runway, solid on hold side -->
+      <g class="b" data-d=".9">
+        <path d="M432 300H568M432 314H568" stroke="#ffd21f" stroke-width="6" stroke-dasharray="14 10"/>
+        <path d="M432 330H568M432 344H568" stroke="#ffd21f" stroke-width="6"/>
+      </g>
+      <!-- hold sign -->
+      <g class="b" data-d="1.2"><rect x="250" y="320" width="150" height="56" fill="#d21f2b" stroke="#000" stroke-width="3"/><text x="325" y="359" text-anchor="middle" style="font:700 34px 'B612 Mono';fill:#fff">9-27</text></g>
+      <!-- airplane taxi path -->
+      <path id="t-hero" d="M500 940V410" fill="none"/>
+      <use href="#ac-top" class="fly acft" data-path="#t-hero" data-dur="5" data-d="1.4" data-scale="2.6"/>
+      <!-- hold short call -->
+      <text class="lbl-lg b" data-d="5.8" x="600" y="395" style="fill:#ff4fd8;font-size:46px">HOLD SHORT</text>
+      <text class="lbl b" data-d="6.1" x="600" y="432" style="fill:#ff4fd8">no part past the first solid line</text>
+      <!-- landing traffic -->
+      <g class="b" data-d="2"><g transform="translate(-40 185) rotate(90) scale(1.6)"><use href="#ac-top" style="color:#2ad8f0"><animateTransform attributeName="transform" type="translate" values="0 40;0 -620" dur="6s" begin="2s" repeatCount="indefinite"/></use></g></g>
+    </svg>
+  </div>
+  <aside class="notes"><p>One task, three tests: Private (PA.II.D), Commercial (CA.II.D) and Flight Instructor (AI.V.D). Private and Commercial are word for word the same. The CFI ACS adds K1, “Elements of safe taxi operations,” so its other knowledge elements are numbered one higher (CFI K7a–K7e equal Private K6a–K6e). Risk and skill elements are identical in all three.</p><p>Airplane: Piper Pilot 100i. Airplane numbers come from the PA-28-181 POH (VB-2960) and the Paragon Standards Manual P100i V1.6; signs, markings and lighting come from the AIM, PHAK, AFH and IPPH.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Six legs, from planning the route to what the examiner will watch</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 600">
+      <path id="route" class="path draw" data-dur="2.6" d="M60 470C200 470 210 160 360 160S520 440 690 440 860 150 1010 150 1170 430 1320 430 1500 200 1640 230"/>
+      <g class="b" data-d=".3"><circle cx="60" cy="470" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="540">1 · Plan</text><text class="lbl" x="20" y="572">sources · hot spots · flight deck</text></g>
+      <g class="b" data-d=".7"><circle cx="360" cy="160" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="270" y="100">2 · Communicate</text><text class="lbl" x="270" y="66">clearances · readback · signals</text></g>
+      <g class="b" data-d="1.1"><circle cx="690" cy="440" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="560" y="510">3 · Read the airport</text><text class="lbl" x="560" y="542">markings · signs · lights · wind</text></g>
+      <g class="b" data-d="1.5"><circle cx="1010" cy="150" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="920" y="90">4 · Runways &amp; conditions</text><text class="lbl" x="920" y="58">crossing · exiting · night · low vis</text></g>
+      <g class="b" data-d="1.9"><circle cx="1320" cy="430" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1190" y="500">5 · P100i procedure</text><text class="lbl" x="1190" y="532">brakes · steering · wind · run-up</text></g>
+      <g class="b" data-d="2.3"><circle cx="1640" cy="230" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1340" y="160">6 · ACS standards</text><text class="lbl" x="1340" y="130">risks · skills</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS objective</span>PA.II.D · CA.II.D · AI.V.D</div>
+  <h2 class="b">Move the airplane on the ground under control, and never onto a runway by mistake</h2>
+  <div class="row">
+    <div class="col w55">
+      <div class="call faa b"><span class="lbl">Private &amp; Commercial ACS</span>“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with taxi operations, including runway incursion avoidance.”</div>
+      <div class="call faa b"><span class="lbl">CFI ACS-25</span>“To determine the applicant understands taxiing an airplane, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.”</div>
+      <div class="call faa b"><span class="lbl">AFH 2-18</span>“Taxiing is the controlled movement of the airplane under its own power while on the surface.”</div>
+    </div>
+    <div class="col">
+      <table class="t b sm">
+        <tr><th>Test</th><th>Task</th><th>Elements</th></tr>
+        <tr><td class="k">Private · ACS-6C</td><td class="mono">PA.II.D</td><td>K1–K6e · R1–R4 · S1–S8</td></tr>
+        <tr><td class="k">Commercial · ACS-7B</td><td class="mono">CA.II.D</td><td>Same text as Private</td></tr>
+        <tr><td class="k">CFI · ACS-25</td><td class="mono">AI.V.D</td><td>Adds K1 · so K2–K7e = Private K1–K6e</td></tr>
+      </table>
+      <div class="call pf b"><span class="lbl">Paragon objective · Task E Taxiing</span>Satisfactory knowledge, risk management, and skills associated with safe taxi operations, including runway incursion avoidance.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 13 · FAA-S-ACS-7B pp. 12–13 · FAA-S-ACS-25 pp. 29–30 · AFH FAA-H-8083-3C p. 2-18 · Paragon P100i V1.6 p. 100</div>
+  <aside class="notes"><p>The CFI applicant “demonstrates instructional knowledge by describing and explaining” each knowledge element, “explains and teaches how to identify and manage risk,” and “demonstrates and simultaneously explains how to” do each skill.</p><p>Chips in this deck show Private/Commercial numbers first, CFI numbers second (for example K3 · AI K4).</p></aside>
+</section>
+
+<!-- 4 CFI K1 -->
+<section data-part="why">
+  <div class="kick b"><span class="tag">AI K1</span>Elements of safe taxi operations.</div>
+  <h2 class="b">Safe taxiing rests on three things: communication, airport knowledge, and flight deck procedures</h2>
+  <div class="row c">
+    <div class="col w50">
+      <div class="draw-box">
+        <svg class="dw" viewBox="0 0 760 600">
+          <circle class="draw" data-dur="1.2" cx="260" cy="230" r="170" fill="rgba(42,216,240,.07)" stroke="#2ad8f0" stroke-width="4"/>
+          <circle class="draw" data-dur="1.2" data-d=".4" cx="500" cy="230" r="170" fill="rgba(255,79,216,.07)" stroke="#ff4fd8" stroke-width="4"/>
+          <circle class="draw" data-dur="1.2" data-d=".8" cx="380" cy="420" r="170" fill="rgba(63,224,143,.07)" stroke="#3fe08f" stroke-width="4"/>
+          <text class="lbl-lg b" data-d=".6" x="190" y="190" text-anchor="middle" style="fill:#2ad8f0">Communication</text>
+          <text class="lbl b" data-d=".6" x="190" y="222" text-anchor="middle">with ATC</text>
+          <text class="lbl-lg b" data-d="1" x="570" y="190" text-anchor="middle" style="fill:#ff4fd8">Airport</text>
+          <text class="lbl-lg b" data-d="1" x="570" y="224" text-anchor="middle" style="fill:#ff4fd8">knowledge</text>
+          <text class="lbl-lg b" data-d="1.4" x="380" y="500" text-anchor="middle" style="fill:#3fe08f">Flight deck</text>
+          <text class="lbl-lg b" data-d="1.4" x="380" y="534" text-anchor="middle" style="fill:#3fe08f">procedures</text>
+          <g class="b" data-d="1.9"><g transform="translate(380 300) scale(1.6)"><use href="#ac-top" class="acft"/></g></g>
+        </svg>
+      </div>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 1-12</span>“The three major areas contributing to runway incursions are communications, airport knowledge, and flight deck procedures for maintaining orientation.”</div>
+      <div class="call faa b"><span class="lbl">AFH 1-13</span>“Taxi operations require constant vigilance by the entire flight crew, not just the pilot taxiing the airplane.” Nontowered airports call for increased vigilance.</div>
+      <ul class="b" style="font-size:27px;gap:12px">
+        <li><b>Diagram out and in view</b> at all times (AFH 2-18).</li>
+        <li><b>Eyes outside,</b> side to side, near and far (AFH 2-19).</li>
+        <li><b>Speed you can stop</b> with the throttle closed (AFH 2-19).</li>
+        <li><b>In doubt about clearing an object? Stop</b> and check (AFH 2-19).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 AI.V.D.K1 · AFH FAA-H-8083-3C pp. 1-12, 1-13, 2-18, 2-19</div>
+  <aside class="notes"><p>AFH 1-13: “The flight instructor is the key to this teaching. The flight instructor should instill in the learner an awareness of the potential for runway incursion, and should emphasize the runway incursion avoidance procedures.”</p><p>Use these three circles as the frame for the whole lesson: the Plan and Read-the-airport legs build airport knowledge, the Communicate leg builds communication, and the P100i leg builds flight deck procedure.</p></aside>
+</section>
+
+<!-- 5 SECTION PLAN -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">01</div>
+  <div class="kick b"><span class="tag">Knowledge</span>Sources · hot spots · flight deck</div>
+  <h2 class="b" style="font-size:100px">Plan the taxi<br>before you move</h2>
+</section>
+
+<!-- 6 K1 SOURCES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · AI K2</span>Current airport aeronautical references and information resources such as the Chart Supplement, airport diagram, and Notices to Air Missions (NOTAMs).</div>
+  <h2 class="b sm">Four sources tell you what the airport looks like today</h2>
+  <div class="row">
+    <div class="col w45">
+      <ul class="b" style="font-size:27px;gap:14px">
+        <li><b>Chart Supplement:</b> runways, lighting, frequencies, remarks. Revised every 56 days (PHAK 14-3).</li>
+        <li><b>Airport diagram:</b> have it “out and in view at all times” (AFH 2-18).</li>
+        <li><b>NOTAMs:</b> runway and taxiway closures and construction areas (PHAK 14-31; AIM 5-1-3).</li>
+        <li><b>ATIS:</b> weather, runways in use, specific ATC procedures (PHAK 14-5).</li>
+      </ul>
+      <div class="call poh b sm"><span class="lbl">POH 2.25 · limitation</span>“Do not use SafeTaxi®, Chartview, or FliteCharts functions as the basis for ground maneuvering.” They “should only be used by the flight crew to orient themselves on the airport surface.”</div>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/ipph-1-3.webp" alt="FAA sample Chart Supplement entry for Naples Municipal with callouts for runway lighting, remarks, communications and the airport sketch"></div>
+      <figcaption><b>Figure 1-3.</b> Excerpts from the Chart Supplement (Naples Muni, Florida). IPPH FAA-H-8083-16B p. 1-4</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 14-3, 14-5, 14-31 · AFH p. 2-18 · AIM 5-1-3 · IPPH FAA-H-8083-16B p. 1-4 · POH VB-2960 §2.25 p. 2-17</div>
+  <aside class="notes"><p>14 CFR 91.103 (cited in AIM 5-1-3): become familiar with all available information concerning a flight, including NOTAMs. NOTAMs can affect aerodromes and “runways, taxiways, and ramp restrictions.”</p><p>The G3X SafeTaxi page is a situational-awareness aid only. The POH limitation is quoted word for word: it is not qualified as an Airport Moving Map Display. The paper or electronic airport diagram and the signs and markings outside are the primary references.</p></aside>
+</section>
+
+<!-- 7 K6a HOT SPOTS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K6a · AI K7a</span>Appropriate flight deck activities prior to taxi, including route planning and identifying the location of Hot Spots</div>
+  <h2 class="b sm">Trace the route on the diagram and circle every hot spot before you leave the ramp</h2>
+  <div class="row">
+    <figure class="fig b l" style="flex:0 0 56%"><div class="im"><img src="img/ipph-1-6.webp" alt="FAA figure of Long Beach Daugherty Field airport diagram with six circled hot spots and their descriptions"></div>
+      <figcaption><b>Figure 1-6.</b> Hot spots at Long Beach/Daugherty Field. IPPH FAA-H-8083-16B p. 1-7</figcaption></figure>
+    <div class="col">
+      <div class="call faa b sm"><span class="lbl">IPPH 1-6 · hot spot</span>“…a location on an aerodrome movement area with a history or potential risk of collision or runway incursion and where heightened attention by pilots and drivers is necessary.” Depicted as circled areas.</div>
+      <ul class="b" style="font-size:26px;gap:12px">
+        <li><b>Hot spot locations</b> are included in the Chart Supplement (IPPH 1-3).</li>
+        <li><b>Trace the route</b> on the diagram before leaving the ramp (PHAK 14-32).</li>
+        <li><b>Expect runway confusion</b> where thresholds are close or a runway is used as a taxiway (PHAK 14-32).</li>
+        <li><b>Set the heading bug</b> to the departure runway; check heading before takeoff (PHAK 14-32).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IPPH FAA-H-8083-16B pp. 1-3, 1-6, 1-7 · PHAK FAA-H-8083-25C pp. 14-8, 14-32</div>
+  <aside class="notes"><p>PHAK 14-8 shows a hot spot on a real diagram (Sioux City HS 1) and explains that a confusing intersection is published as a hot spot. Have the student read the hot spot notes in the Chart Supplement for the home field and the destination.</p><p>Any point on the route where you could end up on the wrong runway should be on the diagram, circled, before the engine starts.</p></aside>
+</section>
+
+<!-- 8 K6a FLIGHT DECK BEFORE TAXI -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K6a · S4</span>Flight deck activities before taxi · POH 4.5e Before Taxiing</div>
+  <h2 class="b sm">Do the heads-down work before the wheels turn</h2>
+  <div class="row">
+    <div class="col w50">
+      <div class="proc tight">
+        <div class="step"><b>Databases</b> VERIFY CURRENCY</div>
+        <div class="step"><b>CAS Messages · PFD Annunciations</b> CONSIDER ANY ILLUMINATED</div>
+        <div class="step"><b>Fuel Calc tab · Weight and Balance</b> ENTER FUEL QUANTITY · ENTER WEIGHTS</div>
+        <div class="step"><b>Lights</b> AS REQUIRED · <b>COM/NAV Radios &amp; AVIONICS</b> CHECK &amp; SET</div>
+        <div class="step"><b>Standby Flight Instrument</b> VERIFY ON with NO RED-X’s or FAILURE ANNUNCIATIONS · <b>Altimeter/Standby Altimeter</b> SET</div>
+        <div class="step"><b>Passenger Briefing</b> COMPLETE · <b>PARK BRAKE</b> RELEASE</div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="call faa b sm"><span class="lbl">PHAK 14-32</span>Complete checklists while stopped. Avoid non-essential conversation while taxiing: eyes and attention outside.</div>
+      <div class="call poh b sm"><span class="lbl">POH 4.5e · transponder note</span>“During ground operations, the G3X will display the transponder status as GND and the transponder will display ALT (Altitude Reporting mode).” “Always use the ALT mode while in the air and on the ground, unless otherwise requested by ATC.”</div>
+      <div class="call tip b sm"><span class="lbl">Brief the route</span>ATIS copied, taxi plan briefed on the diagram, Nav 1 and COMs set, then call for taxi.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §4.5e pp. 4-12, 4-13 (System Messages, Ventilation and Autopilot PFT items omitted for space) · PHAK FAA-H-8083-25C p. 14-32</div>
+  <aside class="notes"><p>The full POH Before Taxiing list also includes System Messages CONSIDER, Ventilation, Heater and Defroster AS DESIRED, and Autopilot (if installed) Verify Preflight Self-Test (PFT) completed. Use the checklist in the airplane.</p><p>The GNX 375 has no GND mode, so leave the transponder in ALT on the ground; the G3X shows GND. This matters at airports with runway status lights, which rely on transponder or ADS-B surveillance (AIM 2-1-6).</p></aside>
+</section>
+
+<!-- 9 SECTION COMMUNICATE -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>Clearances · readback · radio · signals</div>
+  <h2 class="b" style="font-size:100px">Say it, hear it,<br>read it back</h2>
+</section>
+
+<!-- 10 K2 CLEARANCE DIALOGUE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · AI K3 · S1</span>Taxi instructions/clearances.</div>
+  <h2 class="b sm">A taxi clearance gives a runway, a route, and a limit you must not pass</h2>
+  <div class="row c">
+    <div class="col w45">
+      <div class="call b step"><span class="lbl">Pilot · state position</span>“Washington ground, Beechcraft One Three One Five Niner at hangar eight, ready to taxi, I-F-R to Chicago.”</div>
+      <div class="call faa b step"><span class="lbl">Ground</span>“Beechcraft one three one five niner, Washington ground, runway two seven, taxi via taxiways Charlie and Delta, hold short of runway three three left.”</div>
+      <div class="call tip b step"><span class="lbl">Pilot · read back</span>“Beechcraft One Three One Five Niner, runway two seven, hold short of runway three three left.”</div>
+    </div>
+    <div class="draw-box">
+      <svg class="dw" viewBox="0 0 900 640">
+        <!-- runway 27 horizontal top -->
+        <rect x="40" y="40" width="820" height="90" fill="#1b2433" stroke="#33415a" stroke-width="2"/>
+        <text class="lbl-lg" x="800" y="98" style="fill:#f7f4ec">27</text><text class="lbl" x="60" y="30">RUNWAY 9-27</text>
+        <!-- runway 33L diagonal -->
+        <path d="M120 640L520 180" stroke="#1b2433" stroke-width="80"/>
+        <text class="lbl-lg" x="420" y="300" style="fill:#f7f4ec">33L</text>
+        <!-- taxiway C vertical right, D horizontal -->
+        <path d="M720 600V130" stroke="#26314a" stroke-width="56"/>
+        <path d="M720 560H120" stroke="#26314a" stroke-width="56"/>
+        <path d="M720 600V130M720 560H120" stroke="#ffd21f" stroke-width="3" fill="none" opacity=".6"/>
+        <text class="lbl b" data-d=".2" x="745" y="360" style="fill:#ffd21f">C</text>
+        <text class="lbl b" data-d=".2" x="560" y="605" style="fill:#ffd21f">D</text>
+        <!-- hangar -->
+        <rect x="770" y="580" width="110" height="50" fill="#2a3a58"/><text class="lbl" x="780" y="614">HGR 8</text>
+        <!-- hold short bar on C before runway 27, and on D before 33L -->
+        <path d="M692 150H748M692 158H748" stroke="#ffd21f" stroke-width="4"/>
+        <path d="M270 534V586M262 534V586" stroke="#ff4d5e" stroke-width="6"/>
+        <!-- clearance path: from hangar via C? Example route: hangar -> D westbound -> hold short 33L -->
+        <path id="t-clr" class="path draw" data-d=".8" data-dur="2.4" d="M770 600H720V560H318"/>
+        <use href="#ac-top" class="fly acft" data-path="#t-clr" data-dur="4.5" data-d="1" data-scale="1.1"/>
+        <text class="lbl-lg b" data-d="3.6" x="300" y="478" style="fill:#ff4d5e">HOLD SHORT 33L</text>
+        <text class="lbl b" data-d="4" x="300" y="512">clearance limit</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-3-18a, d.1 (exchange quoted word for word) · route drawing illustrative, not to scale</div>
+  <aside class="notes"><p>AIM 4-3-18a.1: “Always state your position on the airport when calling the tower for taxi instructions.” AIM 4-3-18d.1: state aircraft identification, location, type of operation planned (VFR or IFR), and the point of first intended landing.</p><p>The drawing shows the idea only: the route ends at the hold-short limit. The airplane may not go past the red line until ATC clears it across 33L.</p></aside>
+</section>
+
+<!-- 11 K2 RULES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · AI K3 · S1</span>What a taxi clearance does and does not allow</div>
+  <h2 class="b sm">An assigned runway is not a clearance to enter or cross it</h2>
+  <div class="row">
+    <div class="col w55">
+      <div class="call faa b sm"><span class="lbl">AIM 4-3-18a.6</span>Assigning a runway “does not authorize the aircraft to ‘enter’ or ‘cross’ the assigned departure runway at any point.” ATC “will not use the word ‘cleared’ in conjunction with authorization for aircraft to taxi.”</div>
+      <div class="call faa b sm"><span class="lbl">AIM 4-3-18a.9 · always read back</span>(a) The runway assignment. (b) Any clearance to enter a specific runway. (c) Any instruction to hold short of a specific runway or line up and wait.</div>
+      <div class="call faa b sm"><span class="lbl">AIM 4-3-18a.5</span>“A clearance must be obtained prior to crossing any runway. ATC will issue an explicit clearance for all runway crossings.”</div>
+      <div class="call warn b sm"><span class="lbl">Not sure? Ask</span>Obtain clarification of any clearance not understood (AIM 4-3-18b). Unfamiliar or confused: request progressive taxi (AIM 4-3-18b.3). Cannot comply: say “unable” (PHAK 14-33).</div>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/phak-14-54.webp" alt="FAA figure of a pilot and ATC taxi exchange with hold short of runway three one and a later crossing clearance"></div>
+      <figcaption><b>Figure 14-54.</b> Communication between ATC and a pilot who is requesting taxi procedures. PHAK FAA-H-8083-25C p. 14-34</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-3-18 · PHAK FAA-H-8083-25C pp. 14-33, 14-34 · 14 CFR 91.123 as cited in PHAK 14-33</div>
+  <aside class="notes"><p>PHAK 14-33: read back with your call sign; at a towered airport, never cross a hold short line without explicit instructions. PHAK 14-34: crossing instructions are issued one runway at a time (exception: runways less than 1,000 ft apart, centerline to centerline).</p><p>Write complex instructions down (PHAK 14-33, Figure 14-50) and listen to other aircraft’s clearances; watch for similar call signs.</p></aside>
+</section>
+
+<!-- 11b AC 91-73B SINGLE-PILOT TAXI PROCEDURES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AC 91-73B</span>K2 · K6a · R1 · R2 · AI K1 · single-pilot taxi procedures</div>
+  <h2 class="b sm">Alone in the airplane: brief the route, write the clearance, mark the hold short, keep the loop</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="card b l"><h3 class="cy">Written taxi instructions · AC 91-73B 7e</h3>
+        <p class="mono" style="font-size:22px;color:#eef2f8">ATC: “N123 taxi 9R via Bravo, Echo, Juliet, Hold Short 4L at Echo”</p>
+        <p class="mono" style="font-size:30px;color:#ffd21f;margin-top:10px">9R B E J <span style="border:3px solid #ff4d5e;border-radius:50%;padding:2px 12px">4L E</span></p>
+        <p style="font-size:22px">Clearance limit circled · symbols: hold short <b class="mono">/</b> · cross <b class="mono">X</b>. Complex or unfamiliar: write it all; short and familiar: the basic elements.</p></div>
+      <div class="call faa b sm"><span class="lbl">AC 91-73B 7b(2) · caution</span>“Pilots need to follow the clearance or instructions that are actually received, and not the ones they expected to receive.”</div>
+    </div>
+    <div class="col">
+      <ul class="b" style="font-size:24px;gap:11px">
+        <li><b>Brief before taxi:</b> route, hold short lines, runways to cross, hot spots; checklists only when stopped or straight ahead with no complex intersections (7b(2)(a), (d)).</li>
+        <li><b>Hold short reminder:</b> after the readback, place something on an instrument knob, the panel, the compass or the yoke (7f(3)).</li>
+        <li><b>Continuous loop:</b> know where you are and the next point that needs attention; check the route against the diagram with the heading indicator or compass (7d, 7d(1), 7g(1)).</li>
+        <li><b>Disoriented:</b> stop and advise ATC, request progressive taxi; never stop on a runway: if on one, advise ATC and exit as soon as possible (7d(7), 7g(5)).</li>
+        <li><b>After landing:</b> nothing changed or moved until the entire airplane is past the hold short line (7b(2)(g), 7d(13)).</li>
+        <li><b>CFI:</b> limit cockpit instruction during taxiing (App. 3, item 2).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AC 91-73B, Parts 91 and 135 Single Pilot, Flight School Procedures During Taxi Operations (7/30/12), par. 7b, 7d, 7e, 7f(3), 7g, pp. 3–9; Appendix 3 item 2, App. 3 p. 1</div>
+  <aside class="notes"><p>AC 91-73B is the FAA guidance for single-pilot (Part 91 and 135) and flight school taxi procedures. It groups the guidance into seven categories: planning, situational awareness, written taxi instructions, pilot/passenger communications, ATC/pilot communication, taxiing, and exterior lighting (par. 7a). Its exterior-lighting paragraph (7h) matches AIM 4-3-24, taught on the aircraft lighting slide.</p><p>The written example is the AC’s own (par. 7e(2)): the clearance written as 9R B E J 4L E, with the clearance limit of 4L at Echo circled. The AC also suggests a set of personal symbols and shorthand.</p><p>The AC’s NOTE to par. 7b(2): it is highly recommended that flight schools and CFIs instruct pilots and students in the meaning and use of airport diagrams, and require current airport diagrams for departure, arrival and alternate airports.</p><p>Par. 7d(6): be especially vigilant when another aircraft with a similar call sign is on frequency. Par. 7f(2), initial contact: who you are, where you are on the airport, what you want, and what you know (AC example: “Cessna N1234, at SeaBreeze FBO, VFR to taxi, with information Alpha”).</p></aside>
+</section>
+
+<!-- 12 K6b RADIO -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K6b · AI K7b</span>Radio communications at towered and nontowered airports</div>
+  <h2 class="b sm">At a tower you ask permission; without one you announce intentions</h2>
+  <div class="grid g2" style="flex:1">
+    <div class="card b l">
+      <h3 class="cy">Towered · ground control</h3>
+      <ul class="b" style="font-size:25px;gap:12px">
+        <li>Two-way radio required; comply with ATC instructions (PHAK 14-2).</li>
+        <li>Approval required before moving onto the <b>movement area</b> (AIM 4-3-18a).</li>
+        <li>Taxi instructions come from ground control, usually 121.6–121.9 MHz (AIM 4-3-14).</li>
+        <li>No radio: light signals from the tower (AIM 4-3-13, 4-3-18c).</li>
+        <li>14 CFR 91.129(i): no operation on a runway or taxiway without an appropriate ATC clearance (cited in AIM 4-3-21).</li>
+      </ul>
+    </div>
+    <div class="card b r">
+      <h3 class="mg">Nontowered · CTAF</h3>
+      <ul class="b" style="font-size:25px;gap:12px">
+        <li>Departing: monitor and communicate on CTAF from start-up, during taxi, until 10 miles out (AIM 4-1-9).</li>
+        <li>Announce “before taxiing and before taxiing on the runway for departure” (AIM TBL 4-1-1).</li>
+        <li>Name the airport at the start and end; use the runway number, not “active runway” (AIM 4-1-9).</li>
+        <li class="mono" style="font-size:22px">“Strawn traffic, Queen Air Seven One Five Five Bravo (location on airport) taxiing to runway two six Strawn.”</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C p. 14-2 · AIM 4-1-9, TBL 4-1-1, 4-3-14, 4-3-18, 4-3-21</div>
+  <aside class="notes"><p>AIM 4-1-9: “Traffic in the area, please advise” is not a recognized self-announce position or intention phrase and should not be used. Nontowered: look both ways and make sure nobody is on final before crossing a hold line (PHAK 14-8).</p><p>Single-pilot: once cleared onto the runway for departure, monitor only ATC until out of the Class B, C or D surface area (AIM 4-3-18b.2).</p></aside>
+</section>
+
+<!-- 13 S7 SIGNALS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">S7</span>Comply with airport/taxiway markings, signals, and air traffic control (ATC) clearances and instructions.</div>
+  <h2 class="b sm">No radio? Read the tower’s light gun and the marshaller’s hands</h2>
+  <div class="row">
+    <div class="col w45">
+      <table class="t b sm">
+        <tr><th>Light gun</th><th>Aircraft on the ground</th></tr>
+        <tr><td class="k"><span class="dot" style="background:#3fe08f;color:#3fe08f"></span>Steady green</td><td>Cleared for takeoff</td></tr>
+        <tr><td class="k"><span class="dot" style="background:#3fe08f;color:#3fe08f;animation:blk 1s linear infinite"></span>Flashing green</td><td>Cleared for taxi</td></tr>
+        <tr><td class="k"><span class="dot" style="background:#ff4d5e;color:#ff4d5e"></span>Steady red</td><td>STOP</td></tr>
+        <tr><td class="k"><span class="dot" style="background:#ff4d5e;color:#ff4d5e;animation:blk 1s linear infinite"></span>Flashing red</td><td>Taxi clear of the runway in use</td></tr>
+        <tr><td class="k"><span class="dot" style="background:#f7f4ec;color:#f7f4ec;animation:blk 1s linear infinite"></span>Flashing white</td><td>Return to starting point on airport</td></tr>
+        <tr><td class="k"><span class="dot" style="background:#ff4d5e;color:#3fe08f;animation:rg 1.2s linear infinite"></span>Alternating red/green</td><td>Exercise extreme caution</td></tr>
+      </table>
+      <div class="call faa b sm"><span class="lbl">AIM 4-3-13 · acknowledge</span>Day: move the ailerons or rudder. Night: blink the landing or navigation lights.</div>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/afh-2-13.webp" alt="FAA figure of standard ramp hand signals including stop, come ahead, emergency stop, cut engines, slow down, left and right turn"></div>
+      <figcaption><b>Figure 2-13.</b> Standard hand signals. AFH FAA-H-8083-3C p. 2-15</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-3-13, TBL 4-3-1 · AFH FAA-H-8083-3C p. 2-15</div>
+  <aside class="notes"><p>AFH 2-15: at night, the Emergency Stop signal is used for all stop indications. A light signal is a clearance only for what it says: steady green on the ground is a takeoff clearance, flashing green is a taxi clearance.</p></aside>
+</section>
+
+<!-- 14 SECTION READ THE AIRPORT -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Knowledge</span>Markings · signs · lights · wind</div>
+  <h2 class="b" style="font-size:100px">Read the airport</h2>
+</section>
+
+<!-- 15 HOLD MARKINGS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · AI K4 · S8</span>Airport markings, signs, and lights. · Position the airplane properly relative to hold lines.</div>
+  <h2 class="b sm">Four yellow lines: solid on your side means stop; leaving the runway, clear all four</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <!-- panel A: entering -->
+      <text class="lbl-lg b" x="60" y="34" style="fill:#2ad8f0">Approaching a runway</text>
+      <rect x="40" y="60" width="760" height="130" fill="#1b2433" stroke="#33415a" stroke-width="2"/>
+      <path d="M60 125H780" stroke="#f7f4ec" stroke-width="4" stroke-dasharray="40 30" opacity=".7"/><text class="lbl" x="60" y="182">RUNWAY</text>
+      <rect x="350" y="190" width="140" height="370" fill="#1b2433" stroke="#33415a" stroke-width="2"/>
+      <path d="M420 560V250" stroke="#ffd21f" stroke-width="4"/>
+      <path d="M352 208H488M352 222H488" stroke="#ffd21f" stroke-width="6" stroke-dasharray="14 10"/>
+      <path d="M352 238H488M352 252H488" stroke="#ffd21f" stroke-width="6"/>
+      <rect x="190" y="220" width="130" height="48" fill="#d21f2b" stroke="#000" stroke-width="3"/><text x="255" y="254" text-anchor="middle" style="font:700 28px 'B612 Mono';fill:#fff">9-27</text>
+      <path id="t-hA" d="M420 560V336" fill="none"/>
+      <use href="#ac-top" class="fly acft" data-path="#t-hA" data-dur="3" data-d=".6" data-scale="2.2"/>
+      <path class="b" data-d="3.4" d="M520 252H700" stroke="#ff4fd8" stroke-width="3" stroke-dasharray="6 6"/>
+      <text class="lbl b" data-d="3.4" x="530" y="290" style="fill:#ff4fd8">solid side: STOP here</text>
+      <text class="lbl b" data-d="3.6" x="530" y="320">no part of the airplane</text>
+      <text class="lbl b" data-d="3.6" x="530" y="348">past the first solid line</text>
+      <!-- panel B: exiting -->
+      <text class="lbl-lg b" x="960" y="34" style="fill:#3fe08f">Exiting after landing</text>
+      <rect x="900" y="60" width="760" height="130" fill="#1b2433" stroke="#33415a" stroke-width="2"/>
+      <path d="M920 125H1640" stroke="#f7f4ec" stroke-width="4" stroke-dasharray="40 30" opacity=".7"/>
+      <rect x="1210" y="190" width="140" height="370" fill="#1b2433" stroke="#33415a" stroke-width="2"/>
+      <path d="M1280 560V250" stroke="#ffd21f" stroke-width="4"/>
+      <path d="M1212 208H1348M1212 222H1348" stroke="#ffd21f" stroke-width="6" stroke-dasharray="14 10"/>
+      <path d="M1212 238H1348M1212 252H1348" stroke="#ffd21f" stroke-width="6"/>
+      <path id="t-hB" d="M940 125H1150C1240 125 1280 160 1280 230V390" fill="none"/>
+      <use href="#ac-top" class="fly acft" data-path="#t-hB" data-dur="4" data-d="1" data-scale="2.2"/>
+      <path class="b" data-d="5" d="M1380 252V330" stroke="#3fe08f" stroke-width="3" marker-end="url(#arw-gr)"/>
+      <text class="lbl b" data-d="5" x="1390" y="300" style="fill:#3fe08f">all parts past</text>
+      <text class="lbl b" data-d="5.2" x="1390" y="328" style="fill:#3fe08f">the solid lines,</text>
+      <text class="lbl b" data-d="5.4" x="1390" y="356" style="fill:#3fe08f">then stop</text>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 2-3-5, 4-3-21 · PHAK FAA-H-8083-25C pp. 14-7, 14-8, 14-36 · drawing not to scale</div>
+  <aside class="notes"><p>AIM 2-3-5: holding position markings are four yellow lines, two solid and two dashed; the solid lines are on the side where the aircraft is to hold. At a towered airport do not cross without ATC clearance; at a nontowered airport make sure of adequate separation first. An aircraft exiting the runway is not clear until all parts have crossed the markings.</p><p>PHAK 14-8: stop so that no part of the aircraft extends beyond the holding position marking. The red sign beside it is the holding position sign, “the airport version of a stop sign” (PHAK 14-7). Other hold markings: ILS critical area (a ladder of two solid lines joined by pairs), approach/departure area holds, and taxiway/taxiway holds (a single dashed line).</p></aside>
+</section>
+
+<!-- 16 TAXIWAY MARKINGS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · AI K4</span>Airport markings: runways white, taxiways yellow</div>
+  <h2 class="b sm">Taxiway markings keep you on the pavement and warn you a runway is near</h2>
+  <div class="row">
+    <div class="col w45">
+      <ul class="b" style="font-size:25px;gap:12px">
+        <li><b>Centerline:</b> keep it under the center of the fuselage (AFH 2-19). Centered “does not guarantee wingtip clearance” (AIM 2-3-4).</li>
+        <li><b>Enhanced centerline:</b> dashes either side, up to 150 ft before a hold marking. Prepare to stop (AIM 2-3-4).</li>
+        <li><b>Edge markings:</b> continuous double yellow, do not cross; dashed, pavement continues (AIM 2-3-4).</li>
+        <li><b>Nonmovement area boundary:</b> solid on the nonmovement side, dashed on the movement side (AIM 2-3-6).</li>
+        <li><b>Closed:</b> yellow X on runways or taxiways; check NOTAMs and ATIS (AIM 2-3-6).</li>
+      </ul>
+    </div>
+    <div class="col">
+      <figure class="fig b r"><div class="im"><img src="img/phak-14-21.webp" alt="FAA photos of an enhanced taxiway centerline leading to a runway holding position marking"></div>
+        <figcaption><b>Figure 14-21.</b> Enhanced taxiway centerline. PHAK FAA-H-8083-25C p. 14-13</figcaption></figure>
+      <div class="call faa b sm"><span class="lbl">AIM 2-3-2</span>Runway markings are white. Taxiway markings, holding position markings and markings for closed areas are yellow.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 2-3-2, 2-3-4, 2-3-6 · AFH FAA-H-8083-3C p. 2-19 · PHAK FAA-H-8083-25C pp. 14-13, 14-14, 14-15</div>
+  <aside class="notes"><p>Surface-painted signs: direction signs are painted to the left of the centerline for left turns and the right for right turns, location signs to the right of the centerline (AIM 2-3-4). A surface-painted holding position sign (red with white) backs up the hold marking where the hold line is wide (AIM 2-3-5). Geographic position markings (black and white rings around a pink center) identify positions on low visibility taxi routes (AIM 2-3-4).</p></aside>
+</section>
+
+<!-- 17 SIGNS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · AI K4</span>Airport signs: six types</div>
+  <h2 class="b sm">Red signs are orders, black signs tell you where you are, yellow signs show the way</h2>
+  <div class="row">
+    <figure class="fig b l" style="flex:0 0 58%"><div class="im"><img src="img/phak-c-1.webp" alt="FAA table of standard airport signs with their action or purpose"></div>
+      <figcaption><b>Figure C-1.</b> Samples and explanations of standard airport signs. PHAK FAA-H-8083-25C p. C-1</figcaption></figure>
+    <div class="col" style="gap:14px">
+      <div class="call warn b sm"><span class="sg red">4-22</span>&nbsp; <b>Mandatory:</b> red with white. Hold position, ILS, approach/departure, no entry.</div>
+      <div class="call b sm"><span class="sg loc">B</span>&nbsp; <b>Location:</b> black with yellow and a yellow border. Where you are.</div>
+      <div class="call b sm" style="border-color:#ffd21f"><span class="sg yel">↖ A</span>&nbsp; <b>Direction · destination:</b> yellow with black. Where to turn, where things are.</div>
+      <div class="call b sm" style="border-color:#ffd21f"><b>Information:</b> yellow with black: radio frequencies, noise abatement, areas the tower cannot see.</div>
+      <div class="call faa b sm"><span class="sg blk">4</span>&nbsp; <b>Distance remaining:</b> black with white, thousands of feet of runway left.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 14-7, 14-9, 14-11, 14-15, C-1 · AIM 2-3-7 to 2-3-13</div>
+  <aside class="notes"><p>AIM 2-3-7 lists the six types: mandatory instruction, location, direction, destination, information and runway distance remaining. Mandatory signs: runway holding position, runway approach area holding position, ILS critical area holding position, and no entry. Never taxi across EMAS (AIM 2-3-14).</p><p>Noncompliance with a runway holding position sign or marking may result in the FAA filing a Pilot Deviation (PHAK 14-6, 14-8).</p></aside>
+</section>
+
+<!-- 18 SIGN ARRAY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · AI K4 · S2</span>Reading a direction sign array</div>
+  <h2 class="b sm">Find the black location sign first, then read each arrow from your left</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 620">
+      <!-- enlarged array -->
+      <g class="b" data-d=".2">
+        <rect x="80" y="40" width="170" height="80" fill="#ffd21f" stroke="#000" stroke-width="3"/><text x="165" y="96" text-anchor="middle" style="font:700 46px 'B612 Mono';fill:#111">↖A</text>
+        <rect x="250" y="40" width="120" height="80" fill="#111" stroke="#ffd21f" stroke-width="5"/><text x="310" y="96" text-anchor="middle" style="font:700 46px 'B612 Mono';fill:#ffd21f">B</text>
+        <rect x="370" y="40" width="170" height="80" fill="#ffd21f" stroke="#000" stroke-width="3"/><text x="455" y="96" text-anchor="middle" style="font:700 46px 'B612 Mono';fill:#111">C→</text>
+      </g>
+      <path class="draw" data-d=".8" data-dur=".6" d="M165 130V180" stroke="#ffd21f" stroke-width="3" marker-end="url(#arw-am)"/><text class="lbl b" data-d=".9" x="70" y="210">A: up and left</text>
+      <path class="draw" data-d="1.2" data-dur=".6" d="M310 130V250" stroke="#2ad8f0" stroke-width="3" marker-end="url(#arw-cy)"/><text class="lbl b" data-d="1.3" x="220" y="280" style="fill:#2ad8f0">You are on B</text>
+      <path class="draw" data-d="1.6" data-dur=".6" d="M455 130V180" stroke="#ffd21f" stroke-width="3" marker-end="url(#arw-am)"/><text class="lbl b" data-d="1.7" x="400" y="210">C: right</text>
+      <text class="lbl b" data-d="2" x="80" y="360">Location sign sits in the array</text>
+      <text class="lbl b" data-d="2" x="80" y="390">Direction signs: clockwise from left</text>
+      <text class="lbl b" data-d="2" x="80" y="420">Sign is on the left, before the turn</text>
+      <!-- plan view intersection -->
+      <path d="M1180 620V60" stroke="#26314a" stroke-width="80"/>
+      <path d="M1180 330L900 90" stroke="#26314a" stroke-width="80"/>
+      <path d="M1180 330H1690" stroke="#26314a" stroke-width="80"/>
+      <path d="M1180 620V60M1180 330L900 90M1180 330H1690" stroke="#ffd21f" stroke-width="3" fill="none" opacity=".7"/>
+      <text class="lbl-lg" x="1200" y="590" style="fill:#ffd21f">B</text><text class="lbl-lg" x="940" y="80" style="fill:#ffd21f">A</text><text class="lbl-lg" x="1640" y="300" style="fill:#ffd21f">C</text><text class="lbl-lg" x="1200" y="90" style="fill:#ffd21f">B</text>
+      <g transform="translate(925 420) scale(.45)"><rect x="0" y="0" width="170" height="80" fill="#ffd21f"/><rect x="170" y="0" width="120" height="80" fill="#111" stroke="#ffd21f" stroke-width="6"/><rect x="290" y="0" width="170" height="80" fill="#ffd21f"/></g>
+      <path id="t-arr" class="path draw" data-d="2.4" data-dur="2" d="M1180 610V350C1180 320 1160 300 1130 280L960 140"/>
+      <use href="#ac-top" class="fly acft" data-path="#t-arr" data-dur="4" data-d="2.6" data-scale="1.4"/>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 2-3-9, 2-3-10d–e · PHAK FAA-H-8083-25C pp. 14-11, 14-12, C-1 · drawing not to scale</div>
+  <aside class="notes"><p>PHAK 14-11: direction signs are normally located on the left side of the taxiway and prior to the intersection. AIM 2-3-10: designations are arranged clockwise starting from the first taxiway on the pilot’s left; a location sign in the array is placed so all left-turn designations are to its left.</p><p>Teach S2 here: the student calls out each sign aloud and finds it on the diagram.</p></aside>
+</section>
+
+<!-- 19 TAXIWAY LIGHTS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · AI K4</span>Airport lights on the taxi route</div>
+  <h2 class="b sm">Blue edges, green centerline, yellow warns of a runway, red means stop</h2>
+  <div class="row">
+    <div class="col w45" style="gap:14px">
+      <table class="t b sm">
+        <tr><th>Light</th><th>Meaning</th></tr>
+        <tr><td class="k"><span class="dot" style="background:#5b8cff;color:#5b8cff"></span>Taxiway edge</td><td>Blue: edges of the taxiway</td></tr>
+        <tr><td class="k"><span class="dot" style="background:#3fe08f;color:#3fe08f"></span>Taxiway centerline</td><td>Steady green</td></tr>
+        <tr><td class="k"><span class="dot" style="background:#ffd21f;color:#ffd21f;animation:blk 1s linear infinite"></span>Runway guard</td><td>Flashing yellow, at runway holds</td></tr>
+        <tr><td class="k"><span class="dot" style="background:#ffd21f;color:#ffd21f"></span>Clearance bar</td><td>Three steady yellow, in-pavement</td></tr>
+        <tr><td class="k"><span class="dot" style="background:#ff4d5e;color:#ff4d5e"></span>Stop bar</td><td>Red row across the taxiway</td></tr>
+        <tr><td class="k"><span class="dot" style="background:#ff4d5e;color:#ff4d5e"></span>RWSL (REL/THL)</td><td>Red REL: unsafe to enter or cross. Red THL: unsafe to take off</td></tr>
+      </table>
+      <div class="call warn b sm"><span class="lbl">AIM 2-1-10 · caution</span>“Pilots should never cross a red illuminated stop bar, even if an ATC clearance has been given.”</div>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/ipph-1-4.webp" alt="FAA diagram of key airport lighting and markings including runway guard lights, stop bar, centerline lead-on lights and painted signs"></div>
+      <figcaption><b>Figure 1-4.</b> Key airport lighting and markings. IPPH FAA-H-8083-16B p. 1-5</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 2-1-6, 2-1-10 · PHAK FAA-H-8083-25C p. 14-19 · IPPH FAA-H-8083-16B pp. 1-4, 1-5</div>
+  <aside class="notes"><p>AIM 2-1-6: never cross an illuminated red runway status light; lights that go out are not a clearance. Lead-on and lead-off lights alternate green and yellow while you are within the runway environment or ILS critical area (AIM 2-1-5). If lead-on lights extinguish after you cross a stop bar, hold and contact ATC (AIM 2-1-10).</p><p>IPPH 1-5: “If you encounter unfamiliar markings or lighting, contact ATC… request progressive taxi.”</p></aside>
+</section>
+
+<!-- 20 RUNWAY LIGHTS BEACON PCL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3 · AI K4</span>Runway lights, beacon, pilot-controlled lighting</div>
+  <h2 class="b sm">White edges, a yellow caution zone on instrument runways; key the mic to light an empty field</h2>
+  <div class="row c">
+    <div class="col w55">
+      <table class="t b sm">
+        <tr><th>Item</th><th>What you see</th></tr>
+        <tr><td class="k">Runway edge</td><td>White; on instrument runways yellow on the last 2,000 ft or half the runway, whichever is less</td></tr>
+        <tr><td class="k">Threshold · end</td><td>Green outward to landing traffic; red toward the runway for departures</td></tr>
+        <tr><td class="k">REIL</td><td>Pair of synchronized flashing lights at the threshold</td></tr>
+        <tr><td class="k">Civil land airport beacon</td><td>Alternating white and green, 24–30 flashes/min</td></tr>
+        <tr><td class="k">Daytime beacon</td><td>Often: ceiling below 1,000 ft and/or visibility below 3 mi</td></tr>
+        <tr><td class="k">PCL</td><td>7 · 5 · 3 clicks within 5 s = high · medium · low; key 7 first; 15 min</td></tr>
+      </table>
+    </div>
+    <div class="draw-box">
+      <svg class="dw" viewBox="0 0 600 600">
+        <rect x="282" y="330" width="36" height="260" fill="#2a3a58"/>
+        <rect x="250" y="290" width="100" height="50" rx="8" fill="#111a2b" stroke="#4a5670" stroke-width="3"/>
+        <g transform="translate(300 315)">
+          <g><path d="M0 0L-190 -60L-190 60z" fill="#f7f4ec" opacity=".35"/><path d="M0 0L190 -60L190 60z" fill="#3fe08f" opacity=".35"/>
+            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4.4s" repeatCount="indefinite"/></g>
+          <circle r="14" fill="#f7f4ec"/>
+        </g>
+        <text class="lbl-lg b" data-d=".4" x="300" y="40" text-anchor="middle">Rotating beacon</text>
+        <text class="lbl b" data-d=".6" x="300" y="76" text-anchor="middle" style="fill:#3fe08f">white · green = civil land</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 2-1-3, 2-1-4, 2-1-8, 2-1-9 · PHAK FAA-H-8083-25C pp. 14-16, 14-18 · AFH FAA-H-8083-3C p. 11-7</div>
+  <aside class="notes"><p>Other beacons (PHAK 14-16): white-yellow for a water airport, white-green-yellow for a heliport, and two quick white flashes alternating with green for a military airport. Edge light intensity: HIRL, MIRL, LIRL (PHAK 14-18).</p><p>PCL (AIM 2-1-8): key the microphone 7 times within 5 seconds for highest intensity, then 5 or 3 times to step down; lights stay on 15 minutes from the most recent keying. Check the Chart Supplement for the frequency.</p></aside>
+</section>
+
+<!-- 21 K4 WIND -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K4 · AI K5</span>Visual indicators for wind.</div>
+  <h2 class="b sm">Look at the wind sock even when the radio has given you the wind</h2>
+  <div class="row">
+    <div class="col w45">
+      <ul class="b" style="font-size:26px;gap:14px">
+        <li><b>Wind sock / cone:</b> the large end points into the wind; lets you estimate velocity and gust factor (AIM 4-3-4; PHAK 14-20).</li>
+        <li><b>Tetrahedron:</b> the small end points in the direction of landing; use it for nothing else (PHAK 14-20).</li>
+        <li><b>Wind tee:</b> the large end (cross bar) points into the wind. Tees and tetrahedrons can be set by hand, so check the sock too (AIM 4-3-4; PHAK 14-20).</li>
+        <li><b>Segmented circle:</b> traffic pattern information at nontowered airports (PHAK 14-20).</li>
+        <li>Check the indicators even when CTAF gives wind: “there is no assurance that the information provided is accurate” (PHAK 14-20).</li>
+      </ul>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/phak-14-37.webp" alt="FAA figure of a wind sock, a tetrahedron and a wind tee"></div>
+      <figcaption><b>Figure 14-37.</b> Wind direction indicators. PHAK FAA-H-8083-25C p. 14-21</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-3-4 · PHAK FAA-H-8083-25C pp. 14-20, 14-21</div>
+  <aside class="notes"><p>The wind sets the control positions for taxi (S3, later in this deck) and the run-up heading: Paragon step 8 heads the airplane as nearly as possible into the wind for the run-up.</p></aside>
+</section>
+
+<!-- 22 K5 AIRCRAFT LIGHTS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5 · AI K6</span>Aircraft lighting, as appropriate.</div>
+  <h2 class="b sm">More lights as you get closer to the runway</h2>
+  <div class="draw-box" style="flex:0 0 330px">
+    <svg class="dw" viewBox="0 0 1700 330">
+      <path id="t-lt" class="path draw" data-dur="2.4" d="M60 250H1640"/>
+      <use href="#ac-top" class="fly acft" data-path="#t-lt" data-dur="6" data-d=".4" data-scale="1.3"/>
+      <g class="b" data-d=".4"><circle cx="160" cy="250" r="12" fill="#2ad8f0"/><text class="lbl-lg" x="40" y="40">Before taxi</text><text class="lbl" x="40" y="76">nav/position and</text><text class="lbl" x="40" y="104">anti-collision on</text><text class="lbl" x="40" y="132">(position: sunset–sunrise)</text></g>
+      <g class="b" data-d="1.6"><circle cx="560" cy="250" r="12" fill="#2ad8f0"/><text class="lbl-lg" x="450" y="40">Taxiing</text><text class="lbl" x="450" y="76">P100i: landing light</text><text class="lbl" x="450" y="104">when moving, off when</text><text class="lbl" x="450" y="132">stopped or yielding</text></g>
+      <g class="b" data-d="2.8"><circle cx="960" cy="250" r="12" fill="#ffb21f"/><text class="lbl-lg" x="860" y="40">On or across a runway</text><text class="lbl" x="860" y="76">all exterior lights</text><text class="lbl" x="860" y="104">(PIC discretion)</text></g>
+      <g class="b" data-d="4"><circle cx="1320" cy="250" r="12" fill="#ffb21f"/><text class="lbl-lg" x="1270" y="40">Line up · takeoff</text><text class="lbl" x="1270" y="76">all but landing light;</text><text class="lbl" x="1270" y="104">landing light at takeoff</text><text class="lbl" x="1270" y="132">clearance or start of the</text><text class="lbl" x="1270" y="160">roll (nontowered)</text></g>
+    </svg>
+  </div>
+  <div class="row" style="gap:28px;flex:0 0 auto">
+    <div class="call faa b sm col"><span class="lbl">AIM 4-3-24a · 14 CFR 91.209</span>Anti-collision lights in all operations, day and night. The PIC may turn them off when, because of operating conditions, that is in the interest of safety (91.209(b)). Strobes off on the ground when they adversely affect ground personnel or other pilots.</div>
+    <div class="call poh b sm col"><span class="lbl">P100i · POH 4.5d · 7 · switch panel</span>Switches: STROBE LIGHTS, NAV LIGHT, LANDING LIGHT (no separate taxi light). Starting checklist: “STROBE LIGHTS Switch … ON” before engine start (also Paragon Engine Starting step 3). <i>Note, POH p. 7-37 WARNING: “Strobe lights should not be used in close proximity to the ground such as during taxi, takeoff or landing.”</i></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-3-24 · 14 CFR 91.209 as cited in AIM 4-3-24 · PHAK FAA-H-8083-25C p. 14-31 · POH VB-2960 §4.5d, §7 pp. 7-37, 7-39 (Fig 7-19) · Paragon P100i V1.6 pp. 43, 100</div>
+  <aside class="notes"><p>AIM 4-3-24e: before taxi, turn on navigation, position, anti-collision and logo lights; “consider turning on the taxi light when the aircraft is moving or intending to move on the ground, and turning it off when stopped or yielding.” PHAK 14-31 also lists turning on aircraft lights and the rotating beacon or strobe lights while taxiing.</p><p>School procedure: strobes ON at engine start, as the POH starting checklist (4.5d) and Paragon Engine Starting step 3 say. The POH p. 7-37 warning (also Paragon p. 43), that strobe lights should not be used in close proximity to the ground such as during taxi, takeoff or landing, is taught as a note, together with the AIM principle that the PIC may turn anti-collision lights off when they adversely affect ground personnel or other pilots (AIM 4-3-24; 14 CFR 91.209(b)).</p><p>The P100i has no separate taxi light: wherever the AIM or AFH says “taxi light,” use the landing light, the only forward light on the POH switch panel. On alternator failure, limit it to 2 minutes (POH 3-23).</p></aside>
+</section>
+
+<!-- 23 SECTION RUNWAYS -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag">Knowledge</span>Crossing · exiting · night · low visibility</div>
+  <h2 class="b" style="font-size:100px">Runways, darkness<br>and fog</h2>
+</section>
+
+<!-- 24 K6c CROSSING -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K6c · AI K7c</span>Entering or crossing runways</div>
+  <h2 class="b sm">Clearance first, then scan the runway and final both ways, then cross</h2>
+  <div class="row c">
+    <div class="draw-box" style="flex:0 0 52%">
+      <svg class="dw" viewBox="0 0 900 640">
+        <rect x="0" y="230" width="900" height="170" fill="#1b2433" stroke="#33415a" stroke-width="2"/>
+        <path d="M20 315H880" stroke="#f7f4ec" stroke-width="4" stroke-dasharray="44 30" opacity=".7"/>
+        <rect x="380" y="0" width="140" height="230" fill="#1b2433" stroke="#33415a" stroke-width="2"/>
+        <rect x="380" y="400" width="140" height="240" fill="#1b2433" stroke="#33415a" stroke-width="2"/>
+        <path d="M450 640V400M450 230V0" stroke="#ffd21f" stroke-width="4"/>
+        <!-- holds both sides: solid away from runway -->
+        <path d="M382 418H518M382 432H518" stroke="#ffd21f" stroke-width="6" stroke-dasharray="14 10"/><path d="M382 448H518M382 462H518" stroke="#ffd21f" stroke-width="6"/>
+        <path d="M382 212H518M382 198H518" stroke="#ffd21f" stroke-width="6" stroke-dasharray="14 10"/><path d="M382 182H518M382 168H518" stroke="#ffd21f" stroke-width="6"/>
+        <!-- scan arrows -->
+        <path class="draw" data-d="1.2" data-dur=".8" d="M390 500C300 480 200 420 60 330" stroke="#2ad8f0" stroke-width="3" fill="none" marker-end="url(#arw-cy)"/>
+        <path class="draw" data-d="1.8" data-dur=".8" d="M510 500C600 480 700 420 840 330" stroke="#2ad8f0" stroke-width="3" fill="none" marker-end="url(#arw-cy)"/>
+        <text class="lbl b" data-d="1.4" x="20" y="470" style="fill:#2ad8f0">scan runway</text><text class="lbl b" data-d="1.4" x="20" y="498" style="fill:#2ad8f0">&amp; final</text>
+        <text class="lbl b" data-d="2" x="740" y="470" style="fill:#2ad8f0">and the</text><text class="lbl b" data-d="2" x="740" y="498" style="fill:#2ad8f0">other way</text>
+        <path id="t-x" d="M450 630V520 520V100" fill="none"/>
+        <use href="#ac-top" class="fly acft" data-path="#t-x" data-dur="5" data-d="2.4" data-scale="2"/>
+        <text class="lbl-lg b" data-d="6.4" x="540" y="120" style="fill:#3fe08f">all parts past</text>
+        <text class="lbl-lg b" data-d="6.4" x="540" y="154" style="fill:#3fe08f">the far hold line</text>
+        <text class="lbl b" data-d=".4" x="560" y="610">exterior lights ON to cross</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b sm"><span class="lbl">PHAK 14-34</span>“Scan the full length of the runway and the final approaches before entering or crossing any runway, even if ATC has issued a clearance.”</div>
+      <ul class="b" style="font-size:25px;gap:12px">
+        <li><b>Towered:</b> explicit “cross” instruction, normally one runway at a time (AIM 4-3-18a.5; PHAK 14-34).</li>
+        <li><b>Nontowered:</b> cross only when the runway is clear and nobody is on final; look both ways (PHAK 14-8).</li>
+        <li><b>Lights:</b> all exterior lights when on or across any runway, at PIC discretion (AIM 4-3-24f).</li>
+        <li><b>“Line up and wait”</b> is not a takeoff clearance; no takeoff clearance in 90 s, contact ATC (PHAK 14-34, 14-35).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-3-18, 4-3-24 · PHAK FAA-H-8083-25C pp. 14-8, 14-34, 14-35 · drawing not to scale</div>
+  <aside class="notes"><p>PHAK Figure 14-51 caption: “Do NOT cross a runway holding position marking without ATC clearance. If the tower is closed or you are operating from a non-towered airport, check both directions for conflicting traffic before crossing the hold position marking.”</p><p>Before entering the departure runway, the PHAK suggests a final check that the heading indicator agrees with the runway heading (PHAK 14-32).</p></aside>
+</section>
+
+<!-- 25 EXIT AFTER LANDING -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K6c · S8</span>Leaving the runway after landing · AIM 4-3-21</div>
+  <h2 class="b sm">After landing you are not clear until every part is past the hold markings</h2>
+  <div class="row">
+    <div class="col w55">
+      <div class="proc">
+        <div class="step"><b>Exit without delay</b> at the first available taxiway or as ATC instructs. Not onto another runway unless authorized.<span class="co">AIM 4-3-21a</span></div>
+        <div class="step"><b>Taxi clear:</b> all parts past the runway holding position markings, even if that means protruding onto another taxiway or ramp.<span class="co">AIM 4-3-21b</span></div>
+        <div class="step"><b>Hold,</b> unless ATC has given further instructions.<span class="co">AIM 4-3-21b</span></div>
+        <div class="step"><b>Change to ground</b> when the tower advises, and get a taxi clearance. It does not authorize entering or crossing any runway.<span class="co">AIM 4-3-21c</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="call faa b sm"><span class="lbl">PHAK 14-36</span>After exiting, cross the holding position marking completely, then stop. No non-essential actions until stopped.</div>
+      <div class="call faa b sm"><span class="lbl">AFH 2-22</span>Do the after-landing checklist only when stopped clear of the runway, beyond the holding position markings.</div>
+      <div class="call tip b sm"><span class="lbl">Brief before landing</span>Plan the exit taxiway and the route to parking before descending (PHAK 14-31, 14-35).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-3-21 · PHAK FAA-H-8083-25C pp. 14-31, 14-35, 14-36 · AFH FAA-H-8083-3C p. 2-22</div>
+  <aside class="notes"><p>AIM 4-3-21 note: paragraphs a and b are “an integral part of the landing clearance and satisfies the requirement of 14 CFR section 91.129.” At airports with an operating tower, do not stop or reverse course on the runway without ATC approval.</p></aside>
+</section>
+
+<!-- 26 K6d NIGHT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K6d · AI K7d</span>Night taxi operations</div>
+  <h2 class="b sm">At night, taxi slowly, follow the painted lines, and don’t blind anyone</h2>
+  <div class="row c">
+    <div class="col w55">
+      <div class="proc tight">
+        <div class="step"><b>Organize the cockpit</b>; check interior lights before start.<span class="co">Paragon Night Task B 1–2</span></div>
+        <div class="step"><b>Position lights on</b>; take extra care that the propeller area is clear.<span class="co">Paragon 3–4 · AFH 11-8</span></div>
+        <div class="step"><b>Adjust interior and display lighting</b> as needed.<span class="co">Paragon 5</span></div>
+        <div class="step"><b>Taxi slowly,</b> use the painted taxi lines; instrument check while taxiing.<span class="co">Paragon 6 · AFH 11-8</span></div>
+        <div class="step"><b>Landing light off</b> during the run-up or while not moving.<span class="co">Paragon 7</span></div>
+        <div class="step"><b>Brakes locked</b> in the run-up: the airplane can creep forward unnoticed.<span class="co">Paragon 8 · AFH 11-8</span></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="draw-box" style="flex:0 0 300px">
+        <svg class="dw" viewBox="0 0 700 320">
+          <rect x="0" y="0" width="700" height="320" fill="#02040a"/>
+          <g fill="#5b8cff">
+            <circle cx="60" cy="90" r="7"><animate attributeName="opacity" values=".4;1;.4" dur="2s" repeatCount="indefinite"/></circle><circle cx="200" cy="90" r="7"/><circle cx="340" cy="90" r="7"/><circle cx="480" cy="90" r="7"/><circle cx="620" cy="90" r="7"/>
+            <circle cx="60" cy="250" r="7"/><circle cx="200" cy="250" r="7"/><circle cx="340" cy="250" r="7"/><circle cx="480" cy="250" r="7"/><circle cx="620" cy="250" r="7"/>
+          </g>
+          <path d="M0 170H700" stroke="#ffd21f" stroke-width="3" opacity=".5"/>
+          <path id="t-nt" d="M20 170H560" fill="none"/>
+          <defs><path id="beam-n" d="M0 -32L-42 -130H42z" fill="#f7f4ec" opacity=".2"/></defs>
+          <use href="#beam-n" class="fly" data-path="#t-nt" data-dur="5" data-d="1" data-ease="none"/>
+          <use href="#ac-top" class="fly acft" data-path="#t-nt" data-dur="5" data-d="1" data-scale="1.3" data-ease="none"/>
+          <text class="lbl" x="20" y="300" style="fill:#5b8cff">blue edge lights</text>
+        </svg>
+      </div>
+      <div class="call faa b sm"><span class="lbl">AFH 11-8</span>Verify aircraft position, taxi route and runway “all appear as expected… If any conflicting information or doubt exists, the pilot should not proceed.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Night Flight Task B p. 191 · AFH FAA-H-8083-3C pp. 11-7, 11-8</div>
+  <aside class="notes"><p>AFH 11-8: turn on the taxi or landing light when ready to taxi, but the landing light can drain the electrical system and some lights overheat without airflow; use it only as needed and avoid blinding other pilots. Paragon step 7: “landing and taxi lights should be turned off during the run up or while not moving.” The P100i has no separate taxi light: in this airplane both instructions mean the landing light.</p><p>Paragon step 5 refers to display backlighting (the manual text names “Garmin 1000 displays”; in the P100i these are the G3X displays).</p></aside>
+</section>
+
+<!-- 27 K6e LOW VIS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K6e · AI K7e</span>Low visibility taxi operations</div>
+  <h2 class="b sm">In low visibility the tower may not see you; your whole attention stays outside</h2>
+  <div class="row c">
+    <div class="col w50">
+      <div class="call faa b sm"><span class="lbl">AIM 4-3-19d</span>“…pilots should focus their entire attention on the safe operation of the aircraft while it is moving. Checklists and nonessential communication should be withheld until the aircraft is stopped and the brakes set.”</div>
+      <ul class="b" style="font-size:25px;gap:12px">
+        <li>Movement “may not be visible to the tower controller” (AIM 4-3-19a).</li>
+        <li><b>Tell ATC at the first sign of disorientation</b>; extreme caution taxiing toward the sun (AIM 4-3-19b).</li>
+        <li>Below 1,200 ft RVR: SMGCS plans with stop bars, clearance bars and geographic position markings (AIM 4-3-19c; 2-1-10; 2-3-4).</li>
+        <li>Never cross a red stop bar, even with a clearance (AIM 2-1-10).</li>
+      </ul>
+    </div>
+    <div class="draw-box">
+      <svg class="dw" viewBox="0 0 760 560">
+        <rect x="290" y="0" width="180" height="560" fill="#1b2433"/>
+        <path d="M380 560V0" stroke="#3fe08f" stroke-width="4" stroke-dasharray="4 18"/>
+        <g><circle cx="305" cy="180" r="9" fill="#ff4d5e"/><circle cx="335" cy="180" r="9" fill="#ff4d5e"/><circle cx="365" cy="180" r="9" fill="#ff4d5e"/><circle cx="395" cy="180" r="9" fill="#ff4d5e"/><circle cx="425" cy="180" r="9" fill="#ff4d5e"/><circle cx="455" cy="180" r="9" fill="#ff4d5e"/></g>
+        <circle cx="335" cy="430" r="34" fill="#000"/><circle cx="335" cy="430" r="26" fill="#fff"/><circle cx="335" cy="430" r="18" fill="#ff8fd0"/><text x="335" y="439" text-anchor="middle" style="font:700 24px 'B612 Mono';fill:#111">1</text>
+        <path d="M296 430H200" stroke="#ff8fd0" stroke-width="2"/>
+        <text class="lbl" x="40" y="410">geographic</text><text class="lbl" x="40" y="436">position</text><text class="lbl" x="40" y="462">marking</text>
+        <path id="t-lv" d="M380 600V250" fill="none"/>
+        <use href="#ac-top" class="fly acft" data-path="#t-lv" data-dur="5" data-d=".6" data-scale="2"/>
+        <rect x="0" y="0" width="760" height="560" fill="#9aa7bd" opacity=".0"><animate attributeName="opacity" values="0;.45;.3;.45" dur="6s" fill="freeze"/></rect>
+        <text class="lbl-lg b" data-d="4.6" x="490" y="170" style="fill:#ff4d5e">STOP BAR</text>
+        <text class="lbl b" data-d="4.8" x="490" y="204" style="fill:#ff4d5e">red = do not cross</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 2-1-10, 2-3-4, 4-3-19 · PHAK FAA-H-8083-25C p. 14-19 · drawing illustrative, not to scale</div>
+  <aside class="notes"><p>AIM 4-3-19c: airports with takeoff or landing operations below 1,200 ft RVR have low visibility taxi plans, which may add lighting, markings and procedures; they work at two levels, below 1,200 ft to 500 ft RVR and below 500 ft RVR.</p><p>Geographic position markings (AIM 2-3-4) sit along low visibility taxi routes in the SMGCS plan (RVR below 1,200 ft), left of the taxiway centerline in the direction of taxi: a circle with an outer black ring, a white ring and a pink center, designated with a number or a number and letter.</p></aside>
+</section>
+
+<!-- 28 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">05</div>
+  <div class="kick b"><span class="tag">Paragon</span>Task E Taxiing · POH 4.5f</div>
+  <h2 class="b" style="font-size:100px">Taxiing the<br>Pilot 100i</h2>
+</section>
+
+<!-- 29 TAXI CHECKLIST + BRAKE CHECK -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S4 · S5</span>Complete the appropriate checklist(s). · Perform a brake check immediately after the airplane begins moving.</div>
+  <h2 class="b sm">Roll a few feet, throttle back, brake: test the brakes before you need them</h2>
+  <div class="row c">
+    <div class="col w45">
+      <div class="call poh b sm"><span class="lbl">POH 4.5f · Taxiing checklist</span>Taxi area … CLEAR<br>PARK BRAKE … RELEASED<br>Throttle … APPLY SLOWLY<br>Brakes … CHECK<br>Steering … CHECK</div>
+      <div class="call pf b sm"><span class="lbl">Paragon step 3</span>“Applying power to start the airplane moving forward slowly, then retarding the throttle and simultaneously applying pressure smoothly to both brakes. If braking action is unsatisfactory, the engine should be shut down immediately.”</div>
+      <div class="call faa b sm"><span class="lbl">AFH 2-19 · side note</span>The AFH method applies pressure “to one side, then the other” to confirm both brakes. Paragon’s both-brakes check is the school procedure.</div>
+    </div>
+    <div class="draw-box">
+      <svg class="dw" viewBox="0 0 900 600">
+        <rect x="0" y="380" width="900" height="120" fill="#1b2433"/>
+        <path d="M0 440H900" stroke="#ffd21f" stroke-width="4"/>
+        <path id="t-bk" d="M80 440H520" fill="none"/>
+        <use href="#ac-top" class="fly acft" data-path="#t-bk" data-dur="4" data-d=".6" data-scale="2.2" data-ease="none"/>
+        <g class="b" data-d=".6"><circle cx="110" cy="250" r="14" fill="#2ad8f0"/><text class="lbl-lg" x="80" y="200">1 · Power</text><text class="lbl" x="80" y="300">start rolling</text><text class="lbl" x="80" y="326">slowly</text></g>
+        <g class="b" data-d="2"><circle cx="340" cy="250" r="14" fill="#ffb21f"/><text class="lbl-lg" x="300" y="200">2 · Throttle back</text><text class="lbl" x="300" y="300">then smooth</text><text class="lbl" x="300" y="326">brake pressure</text></g>
+        <g class="b" data-d="4.4"><circle cx="560" cy="250" r="14" fill="#3fe08f"/><text class="lbl-lg" x="530" y="200">3 · Stops?</text><text class="lbl" x="530" y="300">yes: steering check</text><text class="lbl" x="530" y="326" style="fill:#ff4d5e">no: shut down</text></g>
+        <path class="draw" data-d="4.6" data-dur=".6" d="M640 440H700" stroke="#ff4d5e" stroke-width="10"/>
+        <text class="lbl b" data-d="4.8" x="560" y="540">POH 8.9: “make slight turns to</text><text class="lbl b" data-d="4.8" x="560" y="568">ascertain the effectiveness of the steering.”</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §4.5f p. 4-14, §8.9(b) p. 8-7 · Paragon P100i V1.6 Task E p. 101 · AFH FAA-H-8083-3C p. 2-19</div>
+  <aside class="notes"><p>Teach the Paragon method (both brakes together). The AFH method, pressure to one side then the other (AFH 2-19), is a side note only. The POH 4.5f notes: if VOLTS drop into the warning range during taxi, increase rpm if possible; extended idle in high temperatures can cause fuel vapor and rough idle (see POH 4.13).</p><p>POH 4.5f amplified text: ascertain that the propeller back blast and taxi areas are clear; apply power slowly to start the taxi roll.</p></aside>
+</section>
+
+<!-- 30 STEERING AND SPEED -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S6</span>Maintain positive control of the airplane during ground operations by controlling direction and speed without excessive use of brakes.</div>
+  <h2 class="b sm">Steer with your feet, set speed with the throttle, and save the brakes</h2>
+  <div class="row c">
+    <div class="col w55">
+      <div class="proc tight">
+        <div class="step"><b>Rudder pedals</b> are the primary direction control.<span class="co">Paragon 1 · nose gear steers 20° each side (POH 7)</span></div>
+        <div class="step"><b>Heels on the floor,</b> balls of the feet on the bottom of the pedals.<span class="co">Paragon 2</span></div>
+        <div class="step"><b>Speed with power:</b> “when the throttle is closed the airplane may be stopped promptly.”<span class="co">Paragon 4 · AFH 2-19</span></div>
+        <div class="step"><b>To brake:</b> power to idle first, then toes onto the brakes; slide the feet up for immediate, positive braking.<span class="co">Paragon 7</span></div>
+        <div class="step"><b>Slow before turning;</b> start the turn with rudder, add brake only to tighten it.<span class="co">AFH 2-19, 2-20</span></div>
+      </div>
+      <div class="call err b sm"><span class="lbl">AFH 2-20</span>“It is a common error to taxi with a power setting that requires controlling taxi speed with the brakes.”</div>
+    </div>
+    <div class="draw-box">
+      <svg class="dw" viewBox="0 0 700 660">
+        <circle cx="350" cy="330" r="300" fill="none" class="ghost"/>
+        <path id="t-rad" d="M350 208A122 122 0 1 1 349.9 208" fill="none"/>
+        <circle class="draw" data-dur="1.2" cx="350" cy="330" r="122" fill="none" stroke="#ff4fd8" stroke-width="3" stroke-dasharray="6 8"/>
+        <circle cx="350" cy="330" r="8" class="pt"/><text class="lbl" x="362" y="356" style="fill:#ffb21f">pivot point</text>
+        <use href="#ac-top" class="fly acft" data-path="#t-rad" data-dur="7" data-d=".4" data-scale="5.7" data-loop data-ease="none"/>
+        <path class="b" data-d="1" d="M350 330L562 118" stroke="#2ad8f0" stroke-width="3" marker-end="url(#arw-cy)"/>
+        <text class="lbl-lg b" data-d="1.2" x="370" y="170" style="fill:#2ad8f0">30 ft</text>
+        <text class="lbl b" data-d="1.4" x="20" y="640">Minimum turning radius, pivot point to wingtip</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Task E p. 101 · POH VB-2960 Fig 1-1 p. 1-4, §7.13 p. 7-6 · AFH FAA-H-8083-3C pp. 2-19, 2-20 · drawing scaled from POH Fig 1-1</div>
+  <aside class="notes"><p>Paragon note: brakes are used to stop at a desired point, slow the airplane, or aid a sharp turn; do not ride the brakes. AFH 2-20: “Other than sharp turns at low speed, the throttle should always be at idle before the brakes are applied.” Downwind, keep power to a minimum and brake only occasionally.</p><p>AFH 2-19: sharp high-speed turns put side loads on the gear and can cause an uncontrollable swerve; swerves are most likely turning from downwind toward upwind. Stop with the nosewheel straight (AFH 2-20).</p></aside>
+</section>
+
+<!-- 31 WIND CONTROL POSITIONS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S3</span>Position the flight controls for the existing wind, if applicable.</div>
+  <h2 class="b sm">Headwind: turn the yoke into the wind. Tailwind: turn it away and push forward</h2>
+  <div class="row c">
+    <figure class="fig b l" style="flex:0 0 44%"><div class="im"><img src="img/afh-2-15.webp" alt="FAA figure of control positions for nosewheel airplane taxi in quartering headwinds and tailwinds"></div>
+      <figcaption><b>Figure 2-15.</b> Control positions of the nosewheel airplane. AFH FAA-H-8083-3C p. 2-20</figcaption></figure>
+    <div class="draw-box">
+      <svg class="dw" viewBox="0 0 900 700">
+        <g transform="translate(450 330) scale(4)"><use href="#ac-top" class="acft"/></g>
+        <!-- four phases, 3 s each -->
+        <g opacity="0"><animate attributeName="opacity" values="1;0;0;0" keyTimes="0;.25;.5;.75" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+          <path d="M120 40L300 190" stroke="#f7f4ec" stroke-width="8" marker-end="url(#arw-wh)"/><text class="lbl-lg" x="40" y="30" style="fill:#f7f4ec">WIND · left front</text>
+          <text class="lbl-lg" x="40" y="600" style="fill:#2ad8f0">Yoke LEFT · left aileron UP</text><text class="lbl-lg" x="40" y="640" style="fill:#2ad8f0">Elevator NEUTRAL</text></g>
+        <g opacity="0"><animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.25;.5;.75" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+          <path d="M780 40L600 190" stroke="#f7f4ec" stroke-width="8" marker-end="url(#arw-wh)"/><text class="lbl-lg" x="560" y="30" style="fill:#f7f4ec">WIND · right front</text>
+          <text class="lbl-lg" x="40" y="600" style="fill:#2ad8f0">Yoke RIGHT · right aileron UP</text><text class="lbl-lg" x="40" y="640" style="fill:#2ad8f0">Elevator NEUTRAL</text></g>
+        <g opacity="0"><animate attributeName="opacity" values="0;0;1;0" keyTimes="0;.25;.5;.75" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+          <path d="M780 520L620 430" stroke="#ffb21f" stroke-width="8" marker-end="url(#arw-am)"/><text class="lbl-lg" x="560" y="560" style="fill:#ffb21f">WIND · right rear</text>
+          <text class="lbl-lg" x="40" y="600" style="fill:#ffb21f">Yoke LEFT and FORWARD</text><text class="lbl-lg" x="40" y="640" style="fill:#ffb21f">right aileron DOWN · elevator DOWN</text></g>
+        <g opacity="0"><animate attributeName="opacity" values="0;0;0;1" keyTimes="0;.25;.5;.75" calcMode="discrete" dur="12s" repeatCount="indefinite"/>
+          <path d="M120 520L280 430" stroke="#ffb21f" stroke-width="8" marker-end="url(#arw-am)"/><text class="lbl-lg" x="40" y="500" style="fill:#ffb21f">WIND · left rear</text>
+          <text class="lbl-lg" x="40" y="600" style="fill:#ffb21f">Yoke RIGHT and FORWARD</text><text class="lbl-lg" x="40" y="640" style="fill:#ffb21f">left aileron DOWN · elevator DOWN</text></g>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 2-19, 2-20 and Fig 2-15 · Paragon P100i V1.6 Task E step 6 p. 101</div>
+  <aside class="notes"><p>AFH 2-19: quartering headwind, the aileron on the upwind side should be up; quartering tailwind, the elevator down and the upwind aileron down. In a nosewheel airplane the elevator stays neutral in a headwind or in the propeller slipstream (AFH 2-20). Paragon step 6: position the controls relative to the wind per the POH/AFM.</p><p>Turning the yoke toward a wing raises that wing’s aileron; that is how “up aileron on the left-hand wing” becomes “yoke left.” No wind: ailerons and elevator neutral.</p></aside>
+</section>
+
+<!-- 32 CLEARANCE AND OBSTACLES -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S6 · S7</span>Wingtips, fuel trucks, and loose gravel</div>
+  <h2 class="b sm">If you are not sure the wingtip clears, stop: the wing is wider than it looks</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v"><span class="count" data-to="35.5">0</span><small>ft</small></div><div class="k">Wingspan (35′ 6″)</div><div class="s2">POH Fig 1-1</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="30">0</span><small>ft</small></div><div class="k">Min turning radius</div><div class="s2">Pivot point to wingtip</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="20">0</span><small>ft</small></div><div class="k">From a fuel truck</div><div class="s2">No closer, about (Paragon)</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="20">0</span><small>°</small></div><div class="k">Nose gear arc</div><div class="s2">Each side of center (POH 7)</div></div>
+  </div>
+  <div class="row" style="margin-top:26px;gap:28px;flex:0 0 auto">
+    <div class="call pf b sm col"><span class="lbl">Paragon step 5</span>“Anytime there is a doubt about wingtip clearance, the airplane must be stopped. Seek assistance. If no assistance is available to verify wing tip clearance, proceed no further and shutdown the engine.”</div>
+    <div class="call poh b sm col"><span class="lbl">POH 4.5f</span>“Observe wing clearances when taxiing near buildings or other stationary objects. If possible, station an observer outside the airplane. Avoid holes and ruts when taxiing over uneven ground. Do not operate the engine at high RPM when taxiing over ground containing loose stones, gravel or any loose material that may cause damage to the propeller blades.”</div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 Fig 1-1 p. 1-4, §4.5f p. 4-14, §7.13 p. 7-6 · Paragon P100i V1.6 Task E pp. 101, 102</div>
+  <aside class="notes"><p>Paragon CAUTION: taxi no closer than approximately 20 feet to a fuel truck “because of the possible static discharge, leading to an explosion and/or fire.” Paragon note (p. 102): students and instructors may not enter or exit the airplane any time the engine is running.</p><p>AFH 2-15: be aware of propeller blast toward people, hangars and other aircraft on the ramp; AIM 4-3-18e: jet blast and prop wash can cause damage and upsets at close range.</p></aside>
+</section>
+
+<!-- 33 RUN-UP POSITION -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S4 · S6</span>Arriving at the run-up area</div>
+  <h2 class="b sm">Nose into the wind, blast clear behind, roll forward to straighten the nosewheel</h2>
+  <div class="row c">
+    <div class="col w50">
+      <div class="proc">
+        <div class="step"><b>Firm surface, free of debris,</b> clear of other aircraft and the taxiway; nothing behind that the blast can damage.<span class="co">AFH 2-21</span></div>
+        <div class="step"><b>Head as nearly as possible into the wind</b> to minimize overheating.<span class="co">Paragon 8</span></div>
+        <div class="step"><b>Roll forward slightly</b> so the nosewheel is aligned fore and aft.<span class="co">Paragon 9 · AFH 2-21</span></div>
+        <div class="step"><b>Before takeoff checklist and takeoff briefing</b> with the supplied checklist; split attention inside and outside.<span class="co">Paragon 10 · AFH 2-21</span></div>
+      </div>
+    </div>
+    <div class="draw-box">
+      <svg class="dw" viewBox="0 0 800 640">
+        <rect x="60" y="140" width="680" height="440" rx="20" fill="#1b2433" stroke="#33415a" stroke-width="2"/>
+        <text class="lbl" x="80" y="174">RUN-UP AREA</text>
+        <path d="M80 40L220 150" stroke="#f7f4ec" stroke-width="6" marker-end="url(#arw-wh)"/><text class="lbl-lg" x="120" y="40" style="fill:#f7f4ec">WIND</text>
+        <path id="t-ru" class="path draw" data-dur="2.4" data-d=".4" d="M700 620V520C700 430 620 400 540 400L430 360"/>
+        <use href="#ac-top" class="fly acft" data-path="#t-ru" data-dur="4.6" data-d=".6" data-scale="2.4"/>
+        <path class="b" data-d="5.4" d="M520 400L740 520L700 580L470 440z" fill="rgba(255,77,94,.12)" stroke="#ff4d5e" stroke-dasharray="8 8"/>
+        <text class="lbl b" data-d="5.6" x="560" y="620" style="fill:#ff4d5e">prop blast: keep it clear</text>
+        <text class="lbl b" data-d="5" x="250" y="300" style="fill:#3fe08f">nose into wind,</text><text class="lbl b" data-d="5" x="250" y="328" style="fill:#3fe08f">nosewheel straight</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Task E steps 8–10 p. 101 · AFH FAA-H-8083-3C p. 2-21 · drawing illustrative</div>
+  <aside class="notes"><p>AFH 2-21: if no specific taxi checklist items exist, use taxiing to check flight instruments: airspeed near zero, attitude level with no flags, altimeter at field elevation within limits, turn indicator correct with the ball to the outside of the turn, heading checked against the compass, VSI at zero. The P100i POH gives its own taxiing checklist (4.5f), so use it and add these checks as taught.</p><p>Paragon completion standard: “The pilot is able to properly control the aircraft on the ground utilizing power and brakes correctly. The pilot is also able to complete the taxi checklist.”</p></aside>
+</section>
+
+<!-- 34 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">06</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Risks · skills</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 35 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R4 · same in all three ACS · identify, assess, mitigate</div>
+  <h2 class="b sm">Four risks, and how to manage each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Activities and distractions.</b><span class="why">Identify: checklists, avionics setup, passengers, radio chatter while moving. Assess: “inattention and confusion often are factors contributing to runway incursion” (PHAK 14-33). Mitigate: checklists only while stopped, no non-essential talk, eyes outside (PHAK 14-32; AIM 4-3-19d).</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Confirmation or expectation bias as related to taxi instructions.</b><span class="why">Identify: a familiar airport and “the usual” clearance. Assess: pilots “perceive the clearance as expected rather than as given by ATC” (RMH 6-3); fatigue makes it worse. Mitigate: write it down, read it back, trace it on the diagram (AFH 2-19; PHAK 14-33).</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>A taxi route or departure runway change.</b><span class="why">Identify: an amended clearance, new ATIS, a closed taxiway. Assess: a pilot expecting the usual instructions “might not realize that those instructions no longer apply” (AFH 2-19). Mitigate: stop and evaluate the new instructions, trace the new route on the diagram, read back the new runway assignment, reset the heading bug, ask for progressive taxi if unsure (AFH 2-19; AIM 4-3-18a.9, b.3; PHAK 14-32).</span></span></div>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Runway incursion.</b><span class="why">Identify: hot spots, hold lines, runway crossings, LUAW. Assess: a collision hazard with traffic taking off or landing (AFH 1-12). Mitigate: explicit crossing clearance, scan the runway and final, lights on, progressive taxi when unsure (PHAK 14-31, 14-34).</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 13 · FAA-S-ACS-7B p. 13 · FAA-S-ACS-25 p. 30 · RMH FAA-H-8083-2A pp. 6-2, 6-3 · AFH pp. 1-12, 2-19 · PHAK pp. 14-31 to 14-34 · AIM 4-3-18, 4-3-19</div>
+  <aside class="notes"><p>CFI applicants “explain and teach how to identify and manage risk.” RMH 6-3: “Expectation bias often occurs on the ground while taxiing… Pilots familiar with a particular airport who routinely receive the same taxi clearance may be more susceptible.” Confirmation bias (RMH 6-2): the tendency to suppress information that does not fit what one expects.</p><p>The AFH 2-19 example: a pilot given the same taxi instructions repeatedly starts expecting them and “might not realize that those instructions no longer apply.”</p></aside>
+</section>
+
+<!-- 36 SKILLS 1-4 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S4 · same in all three ACS</div>
+  <h2 class="b sm">Before and during the taxi: clearance, chart, controls, checklist</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Receive and correctly read back clearances/instructions, if applicable.</b><span class="why">Runway assignment, any clearance to enter a runway, any hold short or line up and wait, with call sign (AIM 4-3-18a.9).</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Use an airport diagram or taxi chart during taxi, if published, and maintain situational awareness.</b><span class="why">Diagram out and in view; call each sign; SafeTaxi only to orient, not to maneuver (AFH 2-18; POH 2.25).</span></span></div>
+  <div class="el b"><span class="c cs">S3</span><span class="x"><b>Position the flight controls for the existing wind, if applicable.</b><span class="why">Headwind: upwind aileron up, elevator neutral. Tailwind: upwind aileron down, elevator down (AFH Fig 2-15).</span></span></div>
+  <div class="el b"><span class="c cs">S4</span><span class="x"><b>Complete the appropriate checklist(s).</b><span class="why">POH 4.5e Before Taxiing and 4.5f Taxiing; Paragon: “complete the taxi checklist.”</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 13 · FAA-S-ACS-7B p. 13 · FAA-S-ACS-25 p. 30 · AIM 4-3-18 · AFH pp. 2-18, 2-20 · POH VB-2960 §2.25, §4.5e, §4.5f · Paragon p. 102</div>
+  <aside class="notes"><p>The CFI applicant “demonstrates and simultaneously explains how to” do each skill. Have the CFI applicant taxi while narrating: sign called, diagram location, control position for the wind, and the next clearance limit.</p></aside>
+</section>
+
+<!-- 37 SKILLS 5-8 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S5–S8 · same in all three ACS</div>
+  <h2 class="b sm">On the move: brakes checked, speed controlled, markings obeyed, hold lines respected</h2>
+  <div class="el b"><span class="c cs">S5</span><span class="x"><b>Perform a brake check immediately after the airplane begins moving.</b><span class="why">Power to roll slowly, throttle back, smooth pressure on both brakes; unsatisfactory: shut down (Paragon 3).</span></span></div>
+  <div class="el b"><span class="c cs">S6</span><span class="x"><b>Maintain positive control of the airplane during ground operations by controlling direction and speed without excessive use of brakes.</b><span class="why">Rudder steers, throttle sets speed, idle before braking, centerline under the fuselage (Paragon 1–7; AFH 2-19, 2-20).</span></span></div>
+  <div class="el b"><span class="c cs">S7</span><span class="x"><b>Comply with airport/taxiway markings, signals, and air traffic control (ATC) clearances and instructions.</b><span class="why">Mandatory signs, light gun and hand signals, explicit crossing clearances; never cross a red stop bar (AIM 2-1-10, 4-3-13, 4-3-18).</span></span></div>
+  <div class="el b"><span class="c cs">S8</span><span class="x"><b>Position the airplane properly relative to hold lines.</b><span class="why">Holding: no part past the first solid line. Exiting: all parts past them, then hold (PHAK 14-8; AIM 4-3-21).</span></span></div>
+  <div class="call pf b sm" style="margin-top:14px"><span class="lbl">Paragon completion standard</span>“The pilot is able to properly control the aircraft on the ground utilizing power and brakes correctly. The pilot is also able to complete the taxi checklist.” The ACS sets no numeric tolerance for this task.</div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 13 · FAA-S-ACS-7B p. 13 · FAA-S-ACS-25 p. 30 · Paragon P100i V1.6 pp. 101, 102 · AFH pp. 2-19, 2-20 · PHAK p. 14-8 · AIM 2-1-10, 4-3-13, 4-3-18, 4-3-21</div>
+  <aside class="notes"><p>No FAA handbook gives a common-errors list for taxiing, so this deck has no errors slide. The one FAA “common error” sentence (AFH 2-20, controlling taxi speed with the brakes) is on the steering and speed slide.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

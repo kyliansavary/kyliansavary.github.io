@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Effects of Human Behavior and Communication on the Learning Process</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>/* VOICE  occasion: CFI Area I Task A, human behavior and communication: warm, human, practical
+   IDEA   a transmission: every idea is a signal sent from instructor to learner, and people add noise
+   PICTURE oscilloscope traces, channel readouts and signal paths; each slide is a numbered transmission
+   COLOUR deep navy panel #05080d, phosphor green trace, amber for caution, cyan for the receiver, red for noise
+   TYPE   Chakra Petch for readouts and titles, Barlow for prose, JetBrains Mono for labels
+   LAYOUT fixed 1920x1080 stage scaled to the window; text column left, live figure right */
+:root{color-scheme:dark;--bg:#04070b;--pan:#0a101a;--pan2:#0f1826;--line:#1c2a3f;--ink:#e6edf5;--dim:#8ea3ba;--g:#45f0a0;--a:#ffb547;--c:#5ccbf2;--r:#ff5d6c;--v:#b892ff}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:Barlow,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+#vp{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#0c1624 0,#03050a 70%)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--pan)}
+#stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px);background-size:96px 96px}
+#stage::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:repeating-linear-gradient(180deg,#0000 0 3px,#00000022 3px 4px);mix-blend-mode:multiply}
+#amb{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.5}
+.s{position:absolute;inset:0;z-index:1;padding:92px 110px 118px;display:flex;flex-direction:column;will-change:transform,opacity}
+.s>*{position:relative}
+.t{font-family:"Chakra Petch",Barlow,sans-serif;font-weight:700;font-size:70px;line-height:1.04;letter-spacing:-.01em;margin:22px 0 28px;text-wrap:balance;max-width:1500px}
+.t.sm{font-size:58px}
+.lead{font-size:33px;line-height:1.38;color:#d3dce7;max-width:1150px;margin:0}
+.dim{color:var(--dim)}.g{color:var(--g)}.a{color:var(--a)}.c{color:var(--c)}.r{color:var(--r)}.v{color:var(--v)}.w{color:#fff}
+.row{display:flex;gap:52px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:20px;min-height:0}
+.grow{flex:1}
+.pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px}
+.pts li{font-size:30px;line-height:1.32;padding-left:50px;position:relative;color:#dde5ee}
+.pts li::before{content:"";position:absolute;left:0;top:.5em;width:32px;height:14px;background:radial-gradient(circle at 6px 50%,#45f0a0 0 4px,transparent 5px),linear-gradient(#45f0a0,#45f0a0) 10px 50%/22px 2px no-repeat;filter:drop-shadow(0 0 4px #45f0a088)}
+.pts.sm li{font-size:26px}.pts.xs li{font-size:23px;padding-left:44px}
+.pts b{color:#fff;font-weight:700}
+.fig{position:relative;flex:1;min-height:0}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.src{position:absolute;left:110px;bottom:42px;font-family:"JetBrains Mono",monospace;font-size:19px;color:#7d92aa;z-index:3;max-width:1450px}
+.pg{position:absolute;right:64px;bottom:30px;z-index:3;font-family:"Chakra Petch";font-size:26px;font-weight:700;color:var(--g);padding:6px 16px;border:2px solid #1f3b33;border-radius:8px;background:#06120d;box-shadow:0 0 18px #45f0a022 inset;letter-spacing:.06em}
+.pg span{color:#4c7b69;font-weight:500}
+.kick{display:flex;align-items:center;gap:18px}
+.ch{font-family:"JetBrains Mono",monospace;font-size:22px;font-weight:700;letter-spacing:.08em;color:var(--g);padding:8px 16px;border:2px solid var(--g);border-radius:6px;box-shadow:0 0 14px #45f0a033;background:#07130e}
+.el{font-family:"JetBrains Mono",monospace;font-size:20px;font-weight:600;color:var(--a);padding:7px 12px;border:1px solid #ffb54766;border-radius:6px;background:#1a1205}
+.kick .tx{font-size:22px;color:#8ea3ba;letter-spacing:.04em;text-transform:uppercase;font-weight:600}
+.mono{font-family:"JetBrains Mono",monospace}
+.card{background:#0d1520e8;border:1px solid #213149;border-radius:16px;padding:24px 28px}
+.card h3{margin:0 0 10px;font-family:"Chakra Petch";font-size:30px;font-weight:700}
+.card p{margin:0;font-size:25px;line-height:1.36;color:#c6d1dd}
+.card.hot{border-color:#45f0a066;box-shadow:0 0 0 1px #45f0a033,0 10px 40px #45f0a011}
+.memo{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:19px;font-weight:700;color:var(--v);border:1px dashed #b892ff88;border-radius:6px;padding:4px 10px;letter-spacing:.04em}
+.q{font-style:italic;color:#ffe2b3}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{min-height:56px;padding:10px 22px;border-radius:10px;border:2px solid #2c3e57;background:#0f1828;font-size:24px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,transform .1s}
+.btn:hover{border-color:#4d6a91;background:#14203a}
+.btn:active{transform:translateY(2px)}
+.btn.on{background:var(--g);color:#04110b;border-color:var(--g)}
+.btn.opt{text-align:left;font-size:28px;font-weight:600;min-height:68px}
+.btn.ok{border-color:var(--g);background:#0c2b1d}.btn.bad{border-color:var(--r);background:#2d0f15}
+.okt{color:var(--g)}.badt{color:var(--r)}
+.qq{font-size:37px;font-weight:700;line-height:1.3;max-width:1550px}
+.qf{font-size:28px;min-height:44px;line-height:1.35;color:#d5dee8}
+.btn:focus-visible,.nv:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:56px;background:transparent;cursor:pointer;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,#163a2a,#45f0a0)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:36px;height:36px;margin-top:-14px;border-radius:50%;background:#04110b;border:4px solid var(--g);box-shadow:0 0 16px #45f0a088}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#1d5c40}
+input[type=range]::-moz-range-thumb{width:30px;height:30px;border-radius:50%;background:#04110b;border:4px solid var(--g)}
+.read{font-family:"Chakra Petch";font-size:30px;font-weight:700}
+.tagx{display:inline-block;font-family:"JetBrains Mono",monospace;font-size:18px;font-weight:700;padding:4px 10px;border-radius:5px;background:#16233a;color:#a9bed6}
+/* chrome */
+#bar{position:fixed;left:0;right:0;bottom:0;height:5px;z-index:20;background:#ffffff0d}
+#barf{height:100%;width:0;background:linear-gradient(90deg,#1b7a52,var(--g));box-shadow:0 0 10px var(--g);transition:width .5s}
+#nav{position:fixed;right:14px;bottom:14px;z-index:21;display:flex;gap:8px;opacity:.28;transition:opacity .3s}
+#nav:hover,#nav:focus-within{opacity:1}
+.nv{width:46px;height:46px;border-radius:10px;border:1px solid #33465f;background:#0a1019dd;font-size:20px;cursor:pointer;display:grid;place-items:center}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42%;overflow:auto;z-index:19;background:#060a10f4;border-top:2px solid var(--g);padding:22px max(4vw,18px) 34px;font-size:17px;line-height:1.6;color:#d3dce7;transform:translateY(105%);transition:transform .35s}
+#notes.on{transform:none}
+#notes h4{margin:0 0 8px;font-size:15px;color:var(--g);font-weight:700;font-family:"JetBrains Mono",monospace}
+#notes p{margin:0 0 10px;max-width:110ch}
+#ov{position:fixed;inset:0;z-index:30;background:#04070bf6;overflow:auto;padding:40px max(4vw,16px);display:none}
+#ov.on{display:block}
+#ov h2{margin:0 0 20px;font-size:26px;font-family:"Chakra Petch"}
+#ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+#ovg button{text-align:left;min-height:96px;padding:14px 16px;border-radius:12px;border:1px solid #223249;background:#0a111b;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+#ovg button:hover,#ovg button.cur{border-color:var(--g)}
+#ovg .n{font-size:13px;color:#8ea3ba;font-family:"JetBrains Mono",monospace}
+#ovg .h{font-size:16px;font-weight:700;line-height:1.25}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:25;background:#0a1019ee;border:1px solid #2c3e57;border-radius:12px;padding:12px 18px;font-size:15px;color:#cfd9e4;transition:opacity .6s;pointer-events:none;max-width:92vw;text-align:center}
+#fx{position:absolute;inset:0;z-index:10;pointer-events:none}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.15}}
+@keyframes dash{to{stroke-dashoffset:0}}
+.in{animation:rise .65s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.12s}.d2{animation-delay:.24s}.d3{animation-delay:.36s}.d4{animation-delay:.48s}.d5{animation-delay:.6s}.d6{animation-delay:.72s}.d7{animation-delay:.84s}.d8{animation-delay:.96s}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style></head>
+<body>
+<div id="vp"><div id="stage"><canvas id="amb"></canvas><div id="fx"></div></div></div>
+<div id="bar"><div id="barf"></div></div>
+<div id="nav"><button class="nv" id="bo" title="Overview (O)" aria-label="Overview">▦</button><button class="nv" id="bn" title="Speaker notes (N)" aria-label="Speaker notes">✎</button><button class="nv" id="bf" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button><button class="nv" id="prev" aria-label="Previous slide">‹</button><button class="nv" id="next" aria-label="Next slide">›</button></div>
+<div id="notes"></div>
+<div id="ov"><h2>All slides</h2><div id="ovg"></div></div>
+<div id="toast">→ next · ← back · N speaker notes · O overview · F fullscreen</div>
+<script src="../../assets/js/cfi-i-a-human-behavior-notes.js"></script>
+<script src="../../assets/js/cfi-i-a-human-behavior-deck.js"></script>
+<a href='/' id='lib-back' style='position:fixed;left:10px;top:10px;z-index:2147483647;font:600 14px/1 system-ui,sans-serif;color:#fff;background:rgba(10,14,22,.72);padding:10px 14px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.25)'>&larr; All lessons</a>
+</body></html>

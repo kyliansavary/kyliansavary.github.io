@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forward Slip to a Landing · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Forward Slip to a Landing","codes":["PA.IV.M","AI.VII.M"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"PA.IV.M":["K1","K2","K3","K4","R1","R2a","R2b","R2c","R2d","R2e","R3a","R3b","R4","R5","R6","R7","R8","R9","S1","S2","S3","S4","S5","S6","S7","S8","S9"],
+"AI.VII.M":["K1","K2","K3","K4","K5","R1","R2a","R2b","R2c","R2d","R2e","R3a","R3b","R4","R5","R6","R7","R8","R9","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Takeoffs, landings &amp; go-arounds</span>Private · CFI</div>
+  <h1 class="b" style="margin-top:26px">Forward Slip<br>to a Landing</h1>
+  <div class="sub b">Lose altitude, not airspeed<br>Straighten for touchdown</div>
+  <div class="codes b"><span><b>PA.IV.M</b> Private ACS-6C</span><span><b>AI.VII.M</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:100px;top:150px;width:740px;height:700px">
+    <svg class="dw" viewBox="0 0 1000 920">
+      <rect x="560" y="745" width="400" height="50" rx="4" fill="#1a2232" stroke="#4a5568" stroke-width="2"/>
+      <path d="M580 770H940" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="22 16"/>
+      <path class="ghost" d="M940 160H200A120 120 0 0 0 80 280V650A120 120 0 0 0 200 770H760"/>
+      <path id="hero" class="path draw" data-dur="3" d="M940 160H200A120 120 0 0 0 80 280V650A120 120 0 0 0 200 770H760"/>
+      <circle class="pt b" cx="660" cy="160" r="9" data-d="1"/>
+      <text class="lbl b" x="560" y="130" data-d="1">ABEAM · POWER IDLE</text>
+      <text class="lbl b" x="110" y="470" data-d="1.4" style="fill:#ff4fd8">SLIP IF HIGH</text>
+      <g class="b" data-d="1.8"><g transform="translate(400 770) rotate(90) rotate(22)"><use href="#ac-top" class="acft" transform="scale(1.7)" style="color:#ffb21f"/></g>
+        <text class="lbl" x="300" y="860" style="fill:#ffb21f">FORWARD SLIP ON FINAL</text></g>
+      <text class="lbl b" x="640" y="840" data-d="2.2">ROUND OUT · STRAIGHTEN</text>
+      <use href="#ac-top" class="fly acft" data-path="#hero" data-dur="9" data-scale="1.4" data-loop/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers the forward slip to a landing for the Private Pilot test (PA.IV.M, "Forward Slip to a Landing") and the Flight Instructor test (AI.VII.M, "Slip to a Landing"). The CFI task adds the side slip and the teaching elements (common errors, analysis and correction).</p><p>Flown in the Piper Pilot 100i using the Paragon Standards Manual P100i V1.6, Task F. Airplane numbers come from the PA-28-181 POH (VB-2960).</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from why we slip to what the examiner sees</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="560">objective · when and why</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="390" y="90">2 · Aerodynamics</text><text class="lbl" x="390" y="60">cross-control · energy · wind · side slip</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="800" y="490">3 · P100i procedure</text><text class="lbl" x="800" y="520">Paragon Task F · pattern · sight picture</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1190" y="70">4 · ACS standards</text><text class="lbl" x="1190" y="40">tolerances · risks · skills</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1470" y="380">5 · Common errors</text><text class="lbl" x="1470" y="410">error → fix</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 9-13</span>Objective · PA.IV.M · AI.VII.M</div>
+  <h2 class="b">A forward slip steepens the descent without adding airspeed</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 9-13</span>“A forward slip is used to dissipate altitude and increase descent rate without increasing airspeed.”</div>
+      <div class="call pf b"><span class="lbl">Paragon Task F · purpose</span>“…to allow the pilot to dissipate altitude and increase descent rate without increasing airspeed.” Flown <b>in both directions</b>, with emphasis on <b>smoothness and configuration</b>.</div>
+      <ul class="b">
+        <li class="b"><b>Private (PA.IV.M):</b> exhibit knowledge, risk management and skill for a forward slip to a landing.</li>
+        <li class="b"><b>CFI (AI.VII.M):</b> understand a slip to a landing (forward <i>or</i> side slip), apply it, manage the risks, demonstrate it and <b>teach it</b>.</li>
+      </ul>
+    </div>
+    <figure class="fig b r w40"><div class="im"><img src="img/afh-9-14.webp" alt="FAA top view of an airplane in a forward slip over a runway: the nose is yawed to one side while the arrow for direction of movement and the relative wind stay along the runway"></div>
+      <figcaption><b>Figure 9-14.</b> Forward slip. AFH p. 9-14</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 9-13, 9-14 · Paragon P100i V1.6 Task F p. 133 · FAA-S-ACS-6C p. 33 · FAA-S-ACS-25 p. 50</div>
+  <aside class="notes"><p>Read both objectives. The Private task names only the forward slip; the CFI task is called "Slip to a Landing" and asks about forward <b>or</b> side slips (AI.VII.M.K1, K2, K4), so a CFI applicant must also explain the side slip used for crosswind landings.</p><p>Point at the figure: the nose does not point where the airplane goes. Direction of movement and relative wind stay down the runway.</p></aside>
+</section>
+
+<!-- 4 WHEN AND WHY -->
+<section data-part="why">
+  <div class="kick b"><span class="tag">PA K4 · AI K1</span>When and why a forward slip approach is used during an approach</div>
+  <h2 class="b">Use it when you are high on final, or whenever drag must come fast</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <rect x="0" y="470" width="900" height="90" class="ground"/>
+        <rect x="520" y="462" width="360" height="12" fill="#4a5568"/>
+        <circle class="pt" cx="600" cy="468" r="9"/><text class="lbl" x="560" y="520" style="fill:#ffb21f">AIM POINT</text>
+        <path class="ghost" d="M90 140L560 300"/><path d="M560 300L880 409" class="ghost"/>
+        <text class="lbl b" x="380" y="210" data-d="1" transform="rotate(19 380 210)">normal glide → lands long</text>
+        <path id="sp" class="path draw" data-d=".6" data-dur="2" d="M90 140L330 280L600 468"/>
+        <text class="lbl b" x="40" y="380" data-d="1.6" style="fill:#ff4fd8">forward slip: steeper,</text>
+        <text class="lbl b" x="40" y="408" data-d="1.6" style="fill:#ff4fd8">same airspeed</text>
+        <use href="#ac-side" class="fly acft" data-path="#sp" data-dur="5" data-d="2.4" data-side data-scale="1.6" data-loop/>
+        <text class="lbl b" x="40" y="110" data-d=".3">HIGH ON FINAL</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">To <b>dissipate altitude</b> without increasing airspeed (too high on final).</li>
+        <li class="b"><b>Forced landings</b> and approaches over <b>obstacles into confined areas</b>.</li>
+        <li class="b">To rapidly reduce airspeed when <b>flaps are inoperative or not installed</b>.</li>
+        <li class="b">To adjust ground track in a crosswind (that is the <b>side slip</b>).</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">AFH 9-14 · engine failure</span>A pilot may start a descent with a forward slip much more quickly than by deploying flaps, and can <b>remove the slip without penalty</b>. Retracting flaps on an approach could lead to an unwanted loss of altitude.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 9-12, 9-14 · POH VB-2960 §3.5b (excess altitude may be lost by slipping) · drawing by Savary Lesson Plans (angles illustrative)</div>
+  <aside class="notes"><p>The POH power-off landing procedure says the same thing in P100i terms: "Excess altitude may be lost by widening your pattern, using flaps, slipping, or a combination of these."</p><p>The slip is "free" to remove but flaps are not: removing the slip only removes drag; retracting flaps also removes lift.</p></aside>
+</section>
+
+<!-- 5 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>PA K1–K4 · AI K1–K4</div>
+  <h2 class="b" style="font-size:100px">Flying sideways<br>on purpose</h2>
+</section>
+
+<!-- 6 WHAT A SLIP IS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">AFH 9-12</span>What a slip is</div>
+  <h2 class="b">The nose points one way, the airplane goes another</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 700 640">
+        <rect x="230" y="0" width="240" height="640" fill="#141b28"/>
+        <path d="M350 20V620" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="24 18"/>
+        <path class="draw" data-dur="1.2" d="M350 560V70" stroke="#3fe08f" stroke-width="6" marker-end="url(#arw-gr)" fill="none"/>
+        <text class="lbl b" x="120" y="70" data-d="1" style="fill:#3fe08f">TRACK</text>
+        <g transform="translate(350 330) rotate(24)">
+          <path class="draw" data-d="1.4" d="M0 0V-250" stroke="#ffb21f" stroke-width="4" stroke-dasharray="12 9" data-keepdash fill="none"/>
+          <use href="#ac-top" class="acft" transform="scale(4.2)"/>
+        </g>
+        <text class="lbl b" x="470" y="110" data-d="1.8" style="fill:#ffb21f">HEADING</text>
+        <path class="draw" data-d="2.2" d="M600 120V320" stroke="#2ad8f0" stroke-width="6" marker-end="url(#arw-cy)" fill="none"/>
+        <text class="lbl b" x="520" y="370" data-d="2.4" style="fill:#2ad8f0">RELATIVE</text><text class="lbl b" x="520" y="398" data-d="2.4" style="fill:#2ad8f0">WIND</text>
+        <text class="lbl b" x="40" y="430" data-d="2.8">LEFT WING LOW</text><text class="lbl b" x="40" y="458" data-d="2.8">RIGHT RUDDER</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">A slip: the <b>bank angle is too steep for the existing rate of turn</b>.</li>
+        <li class="b">The airplane moves forward <b>and sideways toward the low wing</b>, so the relative wind strikes it from the side.</li>
+        <li class="b">A slip brings a <b>marked increase in drag</b>; the bank reduces the <b>vertical component of lift</b>, so the airplane descends rapidly without gaining airspeed.</li>
+        <li class="b">Positive directional stability fights the slip, so it takes <b>deliberate cross-controlling</b> of ailerons and rudder throughout.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">Unintentional slip</span>Most often the result of uncoordinated rudder/aileron application. The intentional slip is the same physics, chosen on purpose.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 9-12 (Intentional Slips) and Figure 9-14 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Draw it on the whiteboard exactly like this: centerline, the green track arrow, the airplane yawed, and the relative wind arriving from straight down the track, not from the nose. That side flow on the fuselage is the drag we are buying.</p></aside>
+</section>
+
+<!-- 7 FORWARD VS SIDE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">AI K1</span>Purpose of and procedures for forward or side slip to a landing</div>
+  <h2 class="b sm">Same controls, two jobs: lose height, or hold the centerline</h2>
+  <div class="row">
+    <figure class="fig b l"><div class="im"><img src="img/afh-9-14.webp" alt="FAA forward slip: airplane nose yawed off the runway direction while moving straight down the runway"></div>
+      <figcaption><b>Figure 9-14.</b> Forward slip. AFH p. 9-14</figcaption></figure>
+    <figure class="fig b"><div class="im"><img src="img/afh-9-13.webp" alt="FAA sideslip: airplane nose aligned with the runway, wing lowered, relative wind arriving from the front left"></div>
+      <figcaption><b>Figure 9-13.</b> Sideslip. AFH p. 9-13</figcaption></figure>
+    <div class="col w40">
+      <div class="card b"><h3 class="mg">Forward slip</h3><p>Lower a wing with aileron; <b>sufficient opposite rudder</b> yaws the nose the other way so the airplane <b>stays on its original flightpath</b>. Nose no longer points along the path. Purpose: <b>descent</b>.</p></div>
+      <div class="card b"><h3 class="cy">Side slip</h3><p>Lower a wing and apply <b>just enough opposite rudder to prevent a turn</b>. Longitudinal axis stays <b>parallel to the original flightpath</b>; the airplane moves sideways toward the low wing. Purpose: <b>crosswind</b> alignment.</p></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 9-12, 9-13, Figures 9-13 and 9-14</div>
+  <aside class="notes"><p>The difference is the amount of rudder and where the nose ends up. In both, the amount of slip is set by the bank angle: the steeper the bank, the greater the slip (AFH 9-12, 9-13).</p></aside>
+</section>
+
+<!-- 8 CROSS CONTROL FRONT VIEW -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">AFH 9-13</span>Controls and forces</div>
+  <h2 class="b">Bank sets the sink, rudder keeps the track, elevator holds the speed</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 620">
+        <text class="lbl" x="20" y="36">VIEW FROM BEHIND · LEFT WING LOW</text>
+        <g transform="translate(400 300) rotate(-18)"><use href="#ac-front" class="acft" transform="scale(4.6)"/></g>
+        <path class="draw" data-d=".4" d="M400 300L330 92" stroke="#3fe08f" stroke-width="7" marker-end="url(#arw-gr)" fill="none"/>
+        <text class="lbl b" x="200" y="80" data-d=".7" style="fill:#3fe08f">Total lift (tilted)</text>
+        <path class="draw" data-d="1.1" d="M400 300V110" stroke="#2ad8f0" stroke-width="5" marker-end="url(#arw-cy)" fill="none"/>
+        <text class="lbl b" x="420" y="150" data-d="1.3" style="fill:#2ad8f0">Vertical part: smaller</text>
+        <path class="draw" data-d="1.6" d="M400 300V470" stroke="#f7f4ec" stroke-width="5" marker-end="url(#arw-wh)" fill="none"/>
+        <text class="lbl b" x="420" y="460" data-d="1.8">Weight</text>
+        <g class="b" data-d="2.2">
+          <path d="M260 530Q400 600 540 530" stroke="#2a3a58" stroke-width="44" fill="none" stroke-linecap="round"/>
+          <path d="M260 530Q400 600 540 530" stroke="#0b1424" stroke-width="36" fill="none" stroke-linecap="round"/>
+          <line x1="380" y1="540" x2="380" y2="590" stroke="#f7f4ec" stroke-width="3"/><line x1="420" y1="540" x2="420" y2="590" stroke="#f7f4ec" stroke-width="3"/>
+          <circle cx="400" cy="566" r="16" fill="#f7f4ec"><animate attributeName="cx" values="400;400;322;322;400" keyTimes="0;.15;.4;.8;1" dur="6s" repeatCount="indefinite"/><animate attributeName="cy" values="566;566;552;552;566" keyTimes="0;.15;.4;.8;1" dur="6s" repeatCount="indefinite"/></circle>
+          <text class="lbl" x="560" y="560">ball toward</text><text class="lbl" x="560" y="588">the low wing</text>
+        </g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Ailerons</b> lower one wing. The <b>bank angle</b> sets the amount of slip, and so the sink rate: the steeper the bank, the steeper the descent.</div>
+        <div class="step"><b>Opposite rudder</b> yaws the nose the other way so the airplane stays on its original flightpath.</div>
+        <div class="step"><b>Throttle</b> normally to idle to use the maneuver to lose altitude.</div>
+        <div class="step"><b>Elevator</b> controls the airspeed.</div>
+      </div>
+      <div class="call faa b"><span class="lbl">PHAK 8-18 · inclinometer</span>In a slip, the rate of turn is too slow for the angle of bank, and the ball moves to the inside of the turn.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 9-12, 9-13 · PHAK FAA-H-8083-25C p. 8-18 · drawing by Savary Lesson Plans (bank angle illustrative)</div>
+  <aside class="notes"><p>The cross-control is deliberate. Students who have spent hours "stepping on the ball" need permission to let it go. The ball sits toward the low wing because the bank is too steep for the (zero) rate of turn.</p></aside>
+</section>
+
+<!-- 9 SLIP LIMIT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">AFH 9-13</span>Practical slip limit</div>
+  <h2 class="b">Full rudder is the limit: past it, more bank only turns the airplane</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 560">
+        <text class="lbl-lg" x="60" y="60">BANK (aileron)</text>
+        <rect x="60" y="90" width="680" height="54" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="2"/>
+        <rect x="64" y="94" width="20" height="46" rx="6" fill="#ff4fd8"><animate attributeName="width" values="20;520;520;672;672;20" keyTimes="0;.35;.5;.65;.9;1" dur="8s" repeatCount="indefinite"/></rect>
+        <text class="lbl-lg" x="60" y="230">OPPOSITE RUDDER</text>
+        <rect x="60" y="260" width="680" height="54" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="2"/>
+        <rect x="64" y="264" width="20" height="46" rx="6" fill="#2ad8f0"><animate attributeName="width" values="20;672;672;672;672;20" keyTimes="0;.35;.5;.65;.9;1" dur="8s" repeatCount="indefinite"/></rect>
+        <line x1="740" y1="250" x2="740" y2="326" stroke="#ff4d5e" stroke-width="5"/><text class="lbl" x="610" y="350" style="fill:#ff4d5e">FULL RUDDER</text>
+        <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.6;.66;.9;1" dur="8s" repeatCount="indefinite"/>
+          <rect x="60" y="400" width="680" height="110" rx="12" fill="rgba(255,77,94,.12)" stroke="#ff4d5e" stroke-width="2"/>
+          <text class="lbl-lg" x="90" y="450" style="fill:#ff4d5e">More bank than rudder can hold</text>
+          <text class="lbl" x="90" y="488">→ the airplane turns: you are past the slip limit</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">In most light airplanes the steepness of a slip is limited by <b>rudder travel</b>.</li>
+        <li class="b">Need to descend faster at the limit? <b>Lowering the nose</b> increases the sink rate <b>and the airspeed</b>; more airspeed gives more rudder effectiveness and allows a steeper slip.</li>
+        <li class="b"><b>Raising the nose</b> reduces rudder effectiveness: <b>reduce the bank</b>.</li>
+        <li class="b">If the slip stalls, it shows very little of the yawing tendency that makes a skidding stall become a spin; it may do little more than roll toward wings level.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 9-13 · animated drawing by Savary Lesson Plans (bar lengths illustrative)</div>
+  <aside class="notes"><p>Demonstrate in flight at altitude: hold a slip, slowly add bank until the rudder is on the stop, then show the heading start to move. That is the practical slip limit for the airspeed you are flying.</p></aside>
+</section>
+
+<!-- 10 ENERGY RESERVOIR -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PA K1 · AI K2</span>Concepts of energy management during a forward or side slip approach</div>
+  <h2 class="b">Throttle sets total energy; elevator splits it between height and speed</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/afh-4-3.webp" alt="FAA reservoir analogy: throttle valve controls net energy flow (thrust minus drag) into a pipe that the elevator splits between an altitude tank and an airspeed tank"></div>
+      <figcaption><b>Figure 4-3.</b> The reservoir analogy. AFH p. 4-4</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">The airplane gains energy from <b>thrust</b> and loses it through <b>drag</b>; the difference (T − D) changes total energy.</li>
+        <li class="b">The <b>throttle</b> is the total energy controller; the <b>elevator</b> is the energy distribution controller.</li>
+        <li class="b">High-lift/drag devices <b>can only increase drag</b>.</li>
+      </ul>
+      <div class="call tip b"><span class="lbl">Applied to the forward slip</span>Throttle to <b>idle</b> (less T) and slip (more D): T − D goes strongly negative, so total energy drains fast. The elevator holds <b>airspeed</b> constant, so all of the loss comes out of the <b>altitude</b> tank: a steep descent at the same speed.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C Chapter 4, pp. 4-2 to 4-4, Figure 4-3 · AFH p. 9-13 (power idle, elevator controls airspeed)</div>
+  <aside class="notes"><p>AFH 9-3: the pilot controls the descent angle by adjusting airspeed, attitude, power and drag (flaps or forward slip). The slip is a drag control the pilot can switch on and off instantly.</p></aside>
+</section>
+
+<!-- 11 DIVE VS SLIP ENERGY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PA K1 · AI K2</span>Dive versus slip</div>
+  <h2 class="b">Diving trades height for speed; slipping throws the height away as drag</h2>
+  <div class="row c">
+    <div class="draw-box w60">
+      <svg class="dw" viewBox="0 0 1000 560">
+        <text class="lbl-lg" x="40" y="44" style="fill:#ff4d5e">NOSE-DOWN DIVE</text>
+        <text class="lbl-lg" x="540" y="44" style="fill:#3fe08f">FORWARD SLIP, IDLE</text>
+        <g class="lbl"><text x="70" y="520">ALT</text><text x="230" y="520">SPEED</text><text x="570" y="520">ALT</text><text x="730" y="520">SPEED</text></g>
+        <rect x="60" y="90" width="90" height="400" fill="#0b1424" stroke="#2a3a58"/><rect x="220" y="90" width="90" height="400" fill="#0b1424" stroke="#2a3a58"/>
+        <rect x="560" y="90" width="90" height="400" fill="#0b1424" stroke="#2a3a58"/><rect x="720" y="90" width="90" height="400" fill="#0b1424" stroke="#2a3a58"/>
+        <rect x="64" y="140" width="82" height="346" fill="#2ad8f0"><animate attributeName="y" values="140;330;330;140" keyTimes="0;.5;.85;1" dur="7s" repeatCount="indefinite"/><animate attributeName="height" values="346;156;156;346" keyTimes="0;.5;.85;1" dur="7s" repeatCount="indefinite"/></rect>
+        <rect x="224" y="330" width="82" height="156" fill="#ff4d5e"><animate attributeName="y" values="330;160;160;330" keyTimes="0;.5;.85;1" dur="7s" repeatCount="indefinite"/><animate attributeName="height" values="156;326;326;156" keyTimes="0;.5;.85;1" dur="7s" repeatCount="indefinite"/></rect>
+        <rect x="564" y="140" width="82" height="346" fill="#2ad8f0"><animate attributeName="y" values="140;330;330;140" keyTimes="0;.5;.85;1" dur="7s" repeatCount="indefinite"/><animate attributeName="height" values="346;156;156;346" keyTimes="0;.5;.85;1" dur="7s" repeatCount="indefinite"/></rect>
+        <rect x="724" y="330" width="82" height="156" fill="#3fe08f"/>
+        <path d="M160 260H210" stroke="#f7f4ec" stroke-width="4" marker-end="url(#arw-wh)"/><text class="lbl" x="120" y="240">exchange</text>
+        <path d="M660 260C700 220 860 200 900 140" stroke="#ffb21f" stroke-width="4" fill="none" marker-end="url(#arw-am)"/><text class="lbl" x="830" y="120" style="fill:#ffb21f">DRAG</text>
+        <text class="lbl" x="350" y="300" style="fill:#ff4d5e">airspeed</text><text class="lbl" x="350" y="328" style="fill:#ff4d5e">builds</text>
+        <text class="lbl" x="830" y="390" style="fill:#3fe08f">airspeed</text><text class="lbl" x="830" y="418" style="fill:#3fe08f">constant</text>
+      </svg>
+    </div>
+    <div class="col">
+      <p class="lead b">Pointing the nose at the runway only exchanges altitude for airspeed, and the extra speed floats the airplane down the runway.</p>
+      <div class="call faa b"><span class="lbl">PHAK 11-17</span>A ten percent excess landing speed causes at least a <b>21 percent increase</b> in landing distance.</div>
+      <div class="call faa b"><span class="lbl">AFH 9-13</span>The forward slip increases descent rate <b>without increasing airspeed</b>; the pilot controls airspeed with the elevator.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 4-2, 9-13 · PHAK FAA-H-8083-25C p. 11-17 · animated drawing by Savary Lesson Plans (bar heights illustrative)</div>
+  <aside class="notes"><p>AFH 4-2: when energy is exchanged, altitude and airspeed change in opposite directions. In the slip there is no exchange: the elevator keeps the airspeed tank constant while the drag drains the altitude tank.</p></aside>
+</section>
+
+<!-- 12 AIRSPEED INDICATION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag am">PA R7 · AFH error 2</span>Airspeed in a slip</div>
+  <h2 class="b">In a slip, the airspeed indicator can lie: fly attitude, sound and feel</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 9-13</span>Because of the pitot tube and static vent locations, airspeed indicators in some airplanes may have <b>considerable error</b> in a slip. Recognize a good slip by <b>attitude</b>, <b>sound of the airflow</b> and <b>feel of the controls</b>.</div>
+      <div class="call pf b"><span class="lbl">Paragon Task F · note</span>Airspeed will indicate <b>higher than actual when slipping away from the static source</b> and <b>lower when slipping towards the static source</b>.</div>
+      <div class="call poh b"><span class="lbl">P100i · POH 7.25</span>Total and static pressure come from a <b>single pitot head under the left wing</b> (G3X ADAHRS and G5).</div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 700 600">
+        <path class="draw" d="M350 580V40" stroke="#3fe08f" stroke-width="5" marker-end="url(#arw-gr)" fill="none"/>
+        <text class="lbl" x="370" y="70" style="fill:#3fe08f">TRACK</text>
+        <g transform="translate(350 330) rotate(22)"><use href="#ac-top" class="acft" transform="scale(4.4)"/>
+          <circle cx="-88" cy="-4" r="10" fill="#ffb21f"/></g>
+        <text class="lbl b" x="20" y="500" style="fill:#ffb21f">PITOT/STATIC HEAD</text><text class="lbl b" x="20" y="528" style="fill:#ffb21f">under left wing</text>
+        <g class="b" data-d="1"><path d="M560 80V230" stroke="#2ad8f0" stroke-width="5" marker-end="url(#arw-cy)"/><path d="M610 80V230" stroke="#2ad8f0" stroke-width="5" marker-end="url(#arw-cy)"><animate attributeName="opacity" values=".3;1;.3" dur="2s" repeatCount="indefinite"/></path>
+          <text class="lbl" x="500" y="60" style="fill:#2ad8f0">RELATIVE WIND</text></g>
+        <text class="lbl b" x="380" y="560" data-d="1.4">Flow arrives</text><text class="lbl b" x="380" y="588" data-d="1.4">from the side</text>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 9-13 · Paragon P100i V1.6 Task F p. 133 (note) · POH VB-2960 §7.25 p. 7-40 · drawing by Savary Lesson Plans (pitot location from POH, position approximate)</div>
+  <aside class="notes"><p>Teach the student to set the pitch attitude for the target airspeed before entering the slip, hold that attitude, and treat the indicated airspeed in the slip with suspicion. AFH error #2 is "reacting to erroneous airspeed indications."</p></aside>
+</section>
+
+<!-- 13 WIND CORRECTION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PA K3 · AI K4 · S7</span>Wind correction techniques during a forward or side slip</div>
+  <h2 class="b">With a crosswind, lower the upwind wing: slip into the wind</h2>
+  <div class="row c">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 600">
+        <path d="M400 100H540" stroke="#f7f4ec" stroke-width="6" marker-end="url(#arw-wh)"/><text class="lbl" x="400" y="140">CROSSWIND</text>
+        <rect x="160" y="110" width="200" height="460" fill="#141b28"/><path d="M260 120V560" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="22 16"/>
+        <rect x="600" y="110" width="200" height="460" fill="#141b28"/><path d="M700 120V560" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="22 16"/>
+        <text class="lbl-lg" x="100" y="40" style="fill:#3fe08f">✓ LEFT (UPWIND) WING LOW</text>
+        <text class="lbl-lg" x="560" y="40" style="fill:#ff4d5e">✗ RIGHT (DOWNWIND) WING LOW</text>
+        <g transform="translate(260 360) rotate(22)"><use href="#ac-top" class="acft" transform="scale(2.8)"/></g>
+        <g transform="translate(700 360) rotate(-22)"><use href="#ac-top" class="acft" transform="scale(2.8)" style="color:#ff8b96"/></g>
+        <path class="draw" data-d=".6" d="M260 540V140" stroke="#3fe08f" stroke-width="5" marker-end="url(#arw-gr)" fill="none"/>
+        <path class="draw" data-d=".6" d="M700 540Q730 330 880 140" stroke="#ff4d5e" stroke-width="5" marker-end="url(#arw)" fill="none" style="color:#ff4d5e"/>
+        <text class="lbl b" x="380" y="320" data-d="1.4" style="fill:#3fe08f">slip cancels drift</text><text class="lbl b" x="380" y="348" data-d="1.4" style="fill:#3fe08f">track stays on CL</text>
+        <text class="lbl b" x="820" y="420" data-d="1.4" style="fill:#ff4d5e">slip adds</text><text class="lbl b" x="820" y="448" data-d="1.4" style="fill:#ff4d5e">to drift</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 9-13</span>“When a crosswind is present, the pilot should lower the upwind wing such that the airplane is banked into the crosswind since slipping into the wind makes it easier to remain on the original flightpath.”</div>
+      <div class="call pf b"><span class="lbl">Paragon step 3</span>Lower the appropriate wing (<b>into the wind if a crosswind exists</b>) simultaneously using rudder to yaw the airplane in the opposite direction.</div>
+      <div class="call err b"><span class="lbl">AFH error 4</span>A slip in the same direction as any crosswind.</div>
+      <div class="call tip b"><span class="lbl">Fine tracking</span>Even with full rudder, the pilot can move left and right of the track by increasing or decreasing aileron (AFH 9-14).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 9-13, 9-14, 9-15 · Paragon P100i V1.6 Task F step 3 p. 133 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Why "into the wind": the slip moves the airplane sideways toward the low wing. With the upwind wing low, that sideways motion opposes the wind drift. With the downwind wing low, the two add up and the airplane drifts off the centerline.</p></aside>
+</section>
+
+<!-- 14 SIDESLIP TRANSITION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PA S7 · AI K1 · AI K4</span>Side slip for touchdown</div>
+  <h2 class="b sm">Before touchdown, rudder aligns the nose; aileron holds the drift</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/afh-9-16.webp" alt="FAA sideslip approach: airplane seen from the front over the runway with the upwind wing lowered into a crosswind, nose aligned with the runway"></div>
+      <figcaption><b>Figure 9-16.</b> Sideslip approach. AFH p. 9-16</figcaption></figure>
+    <div class="col">
+      <ol class="b">
+        <li class="step"><b>Rudder</b> aligns and holds the airplane's heading with the runway direction.</li>
+        <li class="step">Note the rate and direction of drift; oppose it with <b>aileron</b>, just enough bank to cancel the drift.</li>
+        <li class="step">Vary the bank to drift left or right and hold the centerline; adjust the side slip if the wind changes.</li>
+        <li class="step">In the round out, controls lose effectiveness: <b>gradually increase</b> rudder and aileron. Keep the <b>upwind wing down</b> throughout.</li>
+        <li class="step">Touch down on the <b>upwind main wheel</b>; the downwind main wheel settles as speed decreases.</li>
+      </ol>
+      <div class="call warn b"><span class="lbl">Limit</span>If full opposite rudder does not prevent a turn, the wind is too strong for that runway: land on a more favorable runway or an alternate.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 9-16, 9-17, Figure 9-16 · Paragon P100i V1.6 Task F completion standard 7 p. 134</div>
+  <aside class="notes"><p>Transition: in a forward slip into the wind, the nose is yawed downwind of the runway heading. To transition, relax rudder until the nose lines up with the runway, and keep just enough of the upwind wing down to stop the drift. That is the side slip the ACS asks for "before touchdown" (PA.IV.M.S7) and "as appropriate before touchdown" (AI.VII.M.S7).</p><p>AFH error #6 is a late transition to a sideslip during landing with crosswinds.</p></aside>
+</section>
+
+<!-- 15 CROSSWIND FIGURE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PA K2 · R2a · R8</span>Crosswind approach and landing</div>
+  <h2 class="b sm">Land with no drift and the axis on the centerline, or the gear takes the side load</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/afh-9-17.webp" alt="FAA crosswind approach and landing: airplane descends along the runway centerline with the upwind wing low, touching down on the upwind main wheel, windsock showing a crosswind"></div>
+      <figcaption><b>Figure 9-17.</b> Crosswind approach and landing. AFH p. 9-17</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Touching down while <b>drifting</b> imposes side loads on the landing gear.</li>
+        <li class="b">As little as <b>10° of cornering angle</b> creates a side load equal to half the weight on the tire; side load can cause a <b>roll-over</b> in a tricycle-gear airplane.</li>
+        <li class="b">Certification: controllable in 90° crosswinds up to <b>0.2 VSO</b>.</li>
+      </ul>
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="17">0</span><small>kt</small></div><div class="k">P100i max demonstrated crosswind</div><div class="s2">Demonstrated values are NOT limitations</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 9-17, 9-18, 9-19, Figure 9-17 · POH VB-2960 §4.3 p. 4-2 and §2.35 placard p. 2-21</div>
+  <aside class="notes"><p>The 17 kt figure is what was demonstrated in certification, not a limit. Your personal limit and the instructor's limit for the lesson may be lower. AFH 9-19: determine the maximum crosswind component of each airplane and avoid wind conditions that exceed its capability.</p></aside>
+</section>
+
+<!-- 16 ATMOSPHERIC EFFECTS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">PA K2 · AI K3</span>Effects of atmospheric conditions, including wind, on approach and landing performance</div>
+  <h2 class="b sm">Wind and density altitude change the path, the groundspeed and the rollout</h2>
+  <div class="row">
+    <div class="col w50">
+      <figure class="fig b"><div class="im"><img src="img/afh-9-4.webp" alt="FAA illustration: with a strong headwind on final the normal best glide path falls short, an increased airspeed flight path is needed to reach the runway"></div>
+        <figcaption><b>Figure 9-4.</b> Effect of headwind on final approach. AFH p. 9-4</figcaption></figure>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Condition</th><th>Effect on approach / landing</th></tr>
+        <tr><td class="k">Headwind</td><td>Steeper path over the ground, lower groundspeed; base leg closer in (AFH 9-2)</td></tr>
+        <tr><td class="k">Tailwind</td><td>10 kt tailwind ≈ <b>+21%</b> landing distance (PHAK 11-17)</td></tr>
+        <tr><td class="k">Gusts</td><td>Increase final approach speed by <b>½ the gust factor</b> (Paragon p. 119)</td></tr>
+        <tr><td class="k">Turbulence</td><td>Power-on approach slightly above normal speed; partial flaps in gusty crosswind (AFH 9-20)</td></tr>
+        <tr><td class="k">Density altitude</td><td>Same IAS, higher TAS: 5,000 ft ≈ <b>+16%</b> landing distance (PHAK 11-17)</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">AFH 9-3</span>The pilot has no control over the wind, but corrects for its effect on the descent by adjusting pitch and power.</div>
+
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 9-2, 9-3, 9-4, 9-20 · PHAK p. 11-17 · Paragon P100i V1.6 p. 119 (gust factor)</div>
+  <aside class="notes"><p>A headwind steepens the path over the ground, so a forward slip may not be needed; a tailwind or a high, tight pattern is where the slip earns its keep. Tie it back to energy: the wind changes the groundspeed and the ground path, not the airspeed the wing flies.</p></aside>
+</section>
+
+<!-- 17 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Task F · standard procedure</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 18 P100i NUMBERS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">POH · Paragon</span>P100i numbers · S6</div>
+  <h2 class="b">Configure for a slip: flaps 25° or less, avoid full flaps</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v"><span class="count" data-to="75">0</span><small>KIAS</small></div><div class="k">Final, other than full flaps</div><div class="s2">Paragon pp. 104, 135</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="66">0</span><small>KIAS</small></div><div class="k">Final, flaps 40°</div><div class="s2">POH 4.3 · avoid slips here</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="102">0</span><small>KIAS</small></div><div class="k">VFE, max flap speed</div><div class="s2">POH 2.3</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="45">0</span><small>KIAS</small></div><div class="k">Stall, full flaps, 2,550 lb</div><div class="s2">POH 3.3 (0° flaps: 50)</div></div>
+  </div>
+  <div class="row" style="margin-top:16px">
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 640 380">
+        <text class="lbl" x="10" y="30">P100i FLAP POSITIONS (POH 7.11)</text>
+        <path d="M40 200C90 150 240 140 330 170L330 200Z" fill="#2a3a58" stroke="#9db8ff" stroke-width="2"/>
+        <g transform="translate(330 186)">
+          <rect x="0" y="-8" width="170" height="16" rx="6" fill="#3fe08f"><animateTransform attributeName="transform" type="rotate" values="0;0;10;10;25;25;40;40;0" keyTimes="0;.08;.18;.3;.4;.55;.65;.9;1" dur="9s" repeatCount="indefinite"/></rect>
+        </g>
+        <g class="lbl" style="font-size:24px">
+          <text x="520" y="190" style="fill:#3fe08f">0° ✓</text><text x="515" y="236" style="fill:#3fe08f">10° ✓</text><text x="490" y="290" style="fill:#3fe08f">25° ✓</text><text x="420" y="352" style="fill:#ff4d5e">40° ✗ no slips</text></g>
+        <g stroke-dasharray="4 6" stroke="#4a5568" stroke-width="2"><path d="M330 186L505 186"/><path d="M330 186L502 216"/><path d="M330 186L488 260"/><path d="M330 186L460 300"/></g>
+      </svg>
+    </div>
+    <div class="col">
+    <div class="call warn b"><span class="lbl">Paragon Task F · caution</span><b>Avoid slips with full flaps extended.</b></div>
+    <div class="call faa b"><span class="lbl">AFH 9-15</span>Forward slip to a landing in the pattern: <b>flaps usually remain retracted</b>.</div>
+    <div class="call pf b"><span class="lbl">Paragon Task F · step 1</span>Establish <b>final approach speed and configuration</b>. No speed given: Paragon uses 75 KIAS when not at full flaps.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.3, §3.3, §4.3, §7.11 · Paragon P100i V1.6 Task F p. 133, pp. 104, 135 · AFH p. 9-15</div>
+  <aside class="notes"><p>Paragon Task F step 1 says only "establish final approach speed and configuration." The numbers here come from elsewhere in the same manual: 66 KIAS is the full-flap final speed (POH 4.3 and Paragon p. 105), and Task M says to maintain 75 KIAS for approaches in a configuration other than full flaps. Since Task F says to avoid slips with full flaps, the slip is flown at flaps 0, 10 or 25 at 75 KIAS. Brief the exact configuration with your instructor.</p></aside>
+</section>
+
+<!-- 19 PATTERN PLAN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S3 · S4 · S5</span>Plan the pattern</div>
+  <h2 class="b sm">Idle abeam the point, slip wherever you are high, straighten at the round out</h2>
+  <div class="row">
+    <div class="draw-box w60">
+      <svg class="dw" viewBox="0 0 1060 640">
+        <rect x="560" y="520" width="440" height="56" rx="4" fill="#1a2232" stroke="#4a5568" stroke-width="2"/>
+        <path d="M580 548H980" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="22 16"/>
+        <circle class="pt" cx="690" cy="548" r="9"/><text class="lbl" x="640" y="610" style="fill:#ffb21f">AIM POINT</text>
+        <path id="pat" class="path draw" data-dur="3" d="M1010 110H250A160 160 0 0 0 90 270V388A160 160 0 0 0 250 548H900"/>
+        <g class="b" data-d=".8"><circle cx="690" cy="110" r="10" fill="#ffb21f"/><text class="lbl" x="620" y="80">1 · ABEAM: POWER IDLE</text></g>
+        <g class="b" data-d="1.1"><path d="M560 110H330" stroke="#ff4fd8" stroke-width="12" stroke-opacity=".35"/><text class="lbl" x="300" y="160" style="fill:#ff4fd8">2 · SLIP IF DESCENT IS INSUFFICIENT</text></g>
+        <g class="b" data-d="1.4"><text class="lbl" x="130" y="80">3 · COORDINATED TURN</text></g>
+        <g class="b" data-d="1.7"><path d="M90 290V370" stroke="#ff4fd8" stroke-width="12" stroke-opacity=".35"/><text class="lbl" x="120" y="300">4 · HIGH ON BASE?</text><text class="lbl" x="120" y="328">CONTINUE SLIP</text></g>
+        <g class="b" data-d="2"><text class="lbl" x="20" y="620">5 · COORDINATED TURN TO FINAL</text></g>
+        <g class="b" data-d="2.3"><path d="M300 548H560" stroke="#ff4fd8" stroke-width="12" stroke-opacity=".35"/><text class="lbl" x="300" y="500" style="fill:#ff4fd8">6 · SLIP TO AIM POINT</text></g>
+        <g class="b" data-d="2.6"><text class="lbl" x="740" y="500">7 · ROUND OUT: REMOVE SLIP</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#pat" data-dur="9" data-d="2.8" data-scale="1.4" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Downwind</b> parallel to the runway, ½ to 1 mile out, pattern altitude at <b>90 KIAS (≈ 2,100 RPM)</b> (Paragon).</li>
+        <li class="b"><b>Plan the descent</b> so a forward slip may be used on final; slipping on downwind or base may be part of it (AFH).</li>
+        <li class="b"><b>Touchdown point:</b> choose for wind, surface, obstructions, airplane limits. Paragon aimpoint ≈ 500 ft past the threshold.</li>
+        <li class="b"><b>Radio:</b> report on downwind, base and final (AIM 4-1-9).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 9-15 (Forward Slip to a Landing) · Paragon P100i V1.6 pp. 104–105 · AIM 4-1-9, p. 4-1-7 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The AFH describes the demonstration: power to idle abeam the landing point on downwind; forward slip on downwind if descent is insufficient; coordinated turn to base; ongoing evaluation of height, continue to slip if high on base; coordinated turn to final; then a forward slip to a suitable approach path to the aiming point; at the round out, remove the slip and transition to a normal landing.</p><p>Paragon's normal pattern reduces to 1,500 RPM and flaps 10° abeam; for this task the AFH demonstration uses idle abeam. Brief which one the lesson will use before you fly.</p></aside>
+</section>
+
+<!-- 20 PARAGON STEPS 1-4 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1–4</span>Entering the slip · S6 · S7</div>
+  <h2 class="b">Wing down, opposite rudder, track on the centerline</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Establish final approach speed and configuration.</b><span class="co">PARAGON STEP 1 · ACS S6 CONFIGURE</span></div>
+      <div class="step"><b>Reduce power to idle.</b> Caution: <b class="rd">avoid slips with full flaps extended.</b><span class="co">PARAGON STEP 2 · ACS R7</span></div>
+      <div class="step"><b>Lower the appropriate wing</b> (into the wind if a crosswind exists) simultaneously using <b>rudder</b> to yaw the airplane in the opposite direction.<span class="co">PARAGON STEP 3 · ACS K3 · S7</span></div>
+      <div class="step"><b>Maintain the flight path parallel</b> to the runway centerline or extended centerline throughout the slip.<span class="co">PARAGON STEP 4 · ACS S9</span></div>
+    </div>
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 600 700">
+        <rect x="200" y="0" width="200" height="200" fill="#1a2232" stroke="#4a5568" stroke-width="2"/>
+        <g fill="#f7f4ec"><rect x="216" y="176" width="14" height="20"/><rect x="244" y="176" width="14" height="20"/><rect x="342" y="176" width="14" height="20"/><rect x="370" y="176" width="14" height="20"/></g>
+        <path d="M300 10V170" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="20 14"/>
+        <path class="ghost" d="M300 200V700"/>
+        <path id="fin" d="M300 690V150" fill="none"/>
+        <path class="draw" d="M300 690V210" stroke="#3fe08f" stroke-width="4" stroke-dasharray="14 10" data-keepdash fill="none"/>
+        <text class="lbl" x="330" y="640" style="fill:#3fe08f">EXTENDED</text><text class="lbl" x="330" y="668" style="fill:#3fe08f">CENTERLINE</text>
+        <path d="M40 330H150" stroke="#f7f4ec" stroke-width="5" marker-end="url(#arw-wh)"/><text class="lbl" x="30" y="310">WIND</text>
+        <text class="lbl b" x="380" y="400" data-d="1" style="fill:#ffb21f">nose yawed</text><text class="lbl b" x="380" y="428" data-d="1" style="fill:#ffb21f">downwind</text>
+        <text class="lbl b" x="40" y="480" data-d="1.2">left (upwind)</text><text class="lbl b" x="40" y="508" data-d="1.2">wing low</text>
+        <use href="#ac-top" class="fly acft" data-path="#fin" data-dur="6" data-scale="2.2" data-rot="112" data-ease="none" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6, Task F steps 1–4, p. 133 · AFH p. 9-13 · drawing by Savary Lesson Plans (yaw angle illustrative)</div>
+  <aside class="notes"><p>Callouts that work: "Idle. Left wing down, right rudder. Track on the centerline." Do the wing and the rudder together, the way Paragon writes it: "simultaneously."</p><p>Paragon also asks for slips in both directions. With no crosswind, practice left-wing-low and right-wing-low slips so both feel normal.</p></aside>
+</section>
+
+<!-- 21 SIGHT PICTURE AND STEPS 5-7 -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 5–7</span>Airspeed and recovery · S8</div>
+  <h2 class="b">Pitch for airspeed, then level the wing and release the rudder together</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="-3,0;-5,-15;-5,-15;-3,0;-5,15;-5,15;-3,0" data-caps="FINAL · WINGS LEVEL|LEFT WING DOWN · RIGHT RUDDER|HOLD · PITCH FOR AIRSPEED|LEVEL WINGS · RELEASE RUDDER|RIGHT WING DOWN · LEFT RUDDER|HOLD · PITCH FOR AIRSPEED|NORMAL GLIDE ATTITUDE" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col">
+      <div class="proc" style="counter-reset:p 4">
+        <div class="step"><b>Adjust pitch to maintain airspeed.</b> Remember the indication may be in error while slipping.<span class="co">PARAGON STEP 5</span></div>
+        <div class="step"><b>Discontinue</b> by leveling the wing and <b>simultaneously releasing rudder pressure</b>. Realign the longitudinal axis with the runway.<span class="co">PARAGON STEP 6 · ACS S8 · R8</span></div>
+        <div class="step"><b>Adjust pitch</b> as necessary to maintain the <b>normal glide attitude</b>.<span class="co">PARAGON STEP 7</span></div>
+      </div>
+      <div class="call warn b"><span class="lbl">AFH 9-13</span>If rudder pressure is released abruptly, the nose swings too quickly into line and the airplane tends to acquire excess speed.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Task F steps 5–7, p. 133 · AFH p. 9-13 · animated attitude indicator by Savary Lesson Plans (pitch and bank illustrative; learn the real picture in the airplane)</div>
+  <aside class="notes"><p>Outside, the student sees the nose off to one side of the runway and the low wing. The attitude indicator shows bank but no turn: heading stays put while the bank is held. That picture of "bank without a turn" is the cue the slip is set up correctly.</p></aside>
+</section>
+
+<!-- 22 SIDE VIEW -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">AFH 9-15</span>Profile · K1 · S8</div>
+  <h2 class="b">Slip down to the normal path, then fly a normal round out</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <rect x="0" y="470" width="1700" height="90" class="ground"/>
+      <rect x="1080" y="462" width="600" height="12" fill="#4a5568"/>
+      <circle class="pt" cx="1180" cy="468" r="9"/><text class="lbl" x="1130" y="520" style="fill:#ffb21f">AIM POINT</text>
+      <path class="ghost" d="M200 218L1180 468"/><text class="lbl" x="190" y="252" transform="rotate(14.3 190 252)">normal approach path</text>
+      <path id="prof" class="path draw" data-dur="2.6" d="M60 40L640 330L1000 422Q1110 462 1300 466"/>
+      <path d="M60 40L640 330" stroke="#ff4fd8" stroke-width="16" stroke-opacity=".25" fill="none"/>
+      <g class="b" data-d=".8"><text class="lbl-lg" x="150" y="40" style="fill:#ff4fd8">FORWARD SLIP · IDLE · PITCH FOR AIRSPEED</text></g>
+      <g class="b" data-d="1.4"><circle cx="640" cy="330" r="10" fill="#3fe08f"/><path d="M628 340L540 374" stroke="#3fe08f" stroke-width="2" stroke-dasharray="6 6"/><text class="lbl" x="40" y="390" style="fill:#3fe08f">on path: level wing + release rudder</text></g>
+      <g class="b" data-d="1.8"><text class="lbl" x="700" y="428">normal glide</text></g>
+      <g class="b" data-d="2.2"><text class="lbl" x="1040" y="400">round out</text><text class="lbl" x="1240" y="440">touch down ≤ 400 ft past the point</text></g>
+      <use href="#ac-side" class="fly acft" data-path="#prof" data-dur="7" data-d="2.6" data-side data-scale="1.7" data-loop/>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 9-15 · Paragon P100i V1.6 Task F steps 6–7 and completion standard 8, pp. 133–134 · drawing by Savary Lesson Plans (path angles illustrative)</div>
+  <aside class="notes"><p>AFH: "At the appropriate time, when the round out begins, the pilot removes the forward slip and transitions to a normal landing." Paragon's normal flare starts at approximately 10–20 feet (p. 119). Do not carry a forward slip into the touchdown with the nose misaligned; with a crosswind, keep a side slip instead.</p></aside>
+</section>
+
+<!-- 23 CROSSWIND TRANSITION -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S7 · S8 · S9</span>Crosswind version</div>
+  <h2 class="b sm">From forward slip into the wind, to side slip, to the upwind wheel</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 640">
+        <rect x="290" y="0" width="220" height="220" fill="#1a2232" stroke="#4a5568" stroke-width="2"/>
+        <path d="M400 10V200" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="20 14"/>
+        <path class="draw" d="M400 630V40" stroke="#3fe08f" stroke-width="4" stroke-dasharray="14 10" data-keepdash fill="none"/>
+        <path d="M40 300H160" stroke="#f7f4ec" stroke-width="5" marker-end="url(#arw-wh)"/><text class="lbl" x="40" y="280">WIND</text>
+        <g class="b" data-d=".4"><g transform="translate(400 540) rotate(24)"><use href="#ac-top" class="acft" transform="scale(2.4)" style="color:#ff4fd8"/></g>
+          <text class="lbl" x="490" y="550" style="fill:#ff4fd8">1 · FORWARD SLIP</text><text class="lbl" x="490" y="578">upwind wing low, nose downwind</text></g>
+        <g class="b" data-d="1.4"><g transform="translate(400 380) rotate(10)"><use href="#ac-top" class="acft" transform="scale(2.4)" style="color:#ffb21f"/></g>
+          <text class="lbl" x="490" y="390" style="fill:#ffb21f">2 · RELAX RUDDER</text><text class="lbl" x="490" y="418">nose toward runway heading</text></g>
+        <g class="b" data-d="2.4"><g transform="translate(400 120)"><use href="#ac-top" class="acft" transform="scale(2.4)" style="color:#2ad8f0"/></g>
+          <text class="lbl" x="530" y="110" style="fill:#2ad8f0">3 · SIDE SLIP</text><text class="lbl" x="530" y="138">nose aligned, wing still low</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="el b"><span class="c cs">S7</span><span class="x"><b>As necessary, correlate crosswind with direction of forward slip and transition to side slip before touchdown.</b><span class="why">CFI wording: “…direction of slip and transition to sideslip as appropriate before touchdown.”</span></span></div>
+      <div class="el b"><span class="c cs">S8</span><span class="x"><b>Touch down at a proper pitch attitude, within 400 feet beyond or on the specified point, with no side drift, and with the airplane's longitudinal axis aligned with and over the runway center/landing path.</b></span></div>
+      <div class="el b"><span class="c cs">S9</span><span class="x"><b>Maintain a ground track aligned with the runway center/landing path.</b><span class="why">After landing: maintain directional control; aileron held into the wind as the airplane slows (AFH 9-18).</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C PA.IV.M.S7–S9 p. 34 · FAA-S-ACS-25 AI.VII.M.S7–S9 p. 51 · AFH pp. 9-16 to 9-18 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Teach this in two lessons: first forward slips with no crosswind, then the side slip as part of crosswind landings, then join them. The AFH calls the side slip the wing-low method and recommends it in most cases.</p></aside>
+</section>
+
+<!-- 24 CHECKLIST & CALLS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S1 · S2 · R6</span>Checklist, radio, stabilized call</div>
+  <h2 class="b sm">Checklist done before the slip, calls made, and a verbal check by 300 ft</h2>
+  <div class="row">
+    <div class="col">
+      <table class="t b">
+        <tr><th colspan="2">POH 4.5m · Approach and landing (P100i)</th></tr>
+        <tr><td class="k">FUEL PUMP</td><td>ON</td></tr>
+        <tr><td class="k">FUEL selector</td><td>PROPER TANK (normally fullest)</td></tr>
+        <tr><td class="k">FLAPS</td><td>SET (102 KIAS max.)</td></tr>
+        <tr><td class="k">MIXTURE</td><td>FULL RICH</td></tr>
+        <tr><td class="k">Initial approach speed</td><td class="n">75–95 KIAS</td></tr>
+        <tr><td class="k">Final approach (flaps 40°)</td><td class="n">66 KIAS</td></tr>
+      </table>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon p. 105 · final configuration check</span>No later than <b>300 ft AGL</b>, verbalize: <b>“GUMPS complete, Flaps (XX degrees), Stabilized.”</b> Do not change flap configuration below 300 ft AGL.</div>
+      <div class="call faa b"><span class="lbl">AIM 4-1-9 · no tower</span>Report on <b>downwind, base, and final approach</b>, and when leaving the runway.</div>
+      <div class="call tip b"><span class="lbl">Why it matters here</span>The slip is a busy, cross-controlled picture. Finishing the checklist and calls early keeps attention free for airspeed and alignment (R6).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §4.5m pp. 4-20, 4-21 (excerpt) · Paragon P100i V1.6 pp. 104–105 · AIM 4-1-9 p. 4-1-7 · ACS PA.IV.M.S1, S2</div>
+  <aside class="notes"><p>The full POH approach and landing checklist also includes radios, altimeters, seats, belts, armrests, ALT AIR, landing light, park brake, toe brakes and autopilot disconnect. Use the airplane's checklist, not this excerpt.</p><p>Fuel selector on the fullest tank also helps with the slip-specific fuel risk (R7).</p></aside>
+</section>
+
+<!-- 25 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Every element · common errors</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 26 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S8 · S9</span>Completion standards</div>
+  <h2 class="b">On the point, no drift, aligned, on the centerline</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v"><span class="count" data-to="400">0</span><small>ft</small></div><div class="k">Beyond or on the point, max</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="0">0</span><small>drift</small></div><div class="k">No side drift at touchdown</div></div>
+    <div class="stat b"><div class="v">Axis</div><div class="k">Aligned with and over the centerline</div></div>
+    <div class="stat b"><div class="v">L + R</div><div class="k">Both directions (Paragon)</div></div>
+  </div>
+  <table class="t b" style="margin-top:34px">
+    <tr><th>Test</th><th>Task</th><th>Touchdown (S8)</th><th>Slip type</th><th>Extra</th></tr>
+    <tr><td class="k">Private Pilot · ACS-6C</td><td class="mono">PA.IV.M</td><td>≤ 400 ft beyond or on the point</td><td>Forward slip; side slip before touchdown as necessary</td><td>—</td></tr>
+    <tr><td class="k">Flight Instructor · ACS-25</td><td class="mono">AI.VII.M</td><td>≤ 400 ft beyond or on the point</td><td>Forward or side slip</td><td>Demonstrate and simultaneously explain; analyze and correct errors (S10)</td></tr>
+  </table>
+  <div class="draw-box" style="margin-top:20px">
+    <svg class="dw" viewBox="0 0 1700 300">
+      <rect x="40" y="90" width="1620" height="150" fill="#1a2232" stroke="#4a5568" stroke-width="2"/>
+      <path d="M80 165H1620" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="30 22"/>
+      <rect class="b" data-d=".6" x="600" y="92" width="400" height="146" fill="rgba(63,224,143,.16)" stroke="#3fe08f" stroke-width="2"/>
+      <line x1="600" y1="70" x2="600" y2="260" stroke="#ffb21f" stroke-width="5"/>
+      <text class="lbl" x="470" y="55" style="fill:#ffb21f">SPECIFIED POINT</text>
+      <text class="lbl b" x="720" y="285" data-d=".8" style="fill:#3fe08f">≤ 400 FT BEYOND</text>
+      <text class="lbl" x="60" y="285">not to scale</text>
+      <path id="td" d="M-60 165H800" fill="none"/>
+      <use href="#ac-top" class="fly acft" data-path="#td" data-dur="4" data-d="1" data-scale="1.8"/>
+      <text class="lbl b" x="1060" y="140" data-d="2.6">axis aligned · no drift · on centerline</text>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C pp. 33–34 · FAA-S-ACS-25 pp. 50–51 · Paragon P100i V1.6 Task F conditions and completion standards pp. 133–134</div>
+  <aside class="notes"><p>Note that the task sets no airspeed tolerance and no bank angle. The examiner judges the slip by its result: track, touchdown point, drift and alignment, plus the risk management and configuration.</p></aside>
+</section>
+
+<!-- 27 RISK 1 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R2 · identify, assess, mitigate</div>
+  <h2 class="b sm">Choose the runway and read the wind before you slip</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Selection of runway/landing surface, approach path, and touchdown area based on pilot capability, aircraft performance and limitations, available distance, and wind.</b><span class="why">Most-into-the-wind runway; crosswind within your limit and the 17 kt demonstrated value; aimpoint ≈ 500 ft past the threshold (Paragon).</span></span></div>
+  <div class="el b"><span class="c cr">R2a</span><span class="x"><b>Crosswind.</b><span class="why">Slip into the wind; side slip for touchdown; if full rudder will not stop the turn, use another runway (AFH 9-17).</span></span></div>
+  <div class="el b"><span class="c cr">R2b</span><span class="x"><b>Windshear.</b><span class="why">A sudden, drastic change in wind speed and/or direction; on approach it can force the airplane to the ground short of the runway (PHAK 12-11). Be ready to remove the slip and add power.</span></span></div>
+  <div class="el b"><span class="c cr">R2c</span><span class="x"><b>Tailwind.</b><span class="why">10 kt tailwind ≈ +21% landing distance (PHAK 11-17); higher groundspeed on final.</span></span></div>
+  <div class="el b"><span class="c cr">R2d</span><span class="x"><b>Wake turbulence.</b><span class="why">Behind a larger airplane, same runway: stay at or above its final approach path, note its touchdown point, land beyond it (AIM 7-4-6). A steep slip can put you below it.</span></span></div>
+  <div class="el b"><span class="c cr">R2e</span><span class="x"><b>Landing surface/condition.</b><span class="why">Grass, gravel, wet, ice: longer stops, less braking; hydroplaning can make braking ineffective (PHAK 11-12, 11-13).</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS PA.IV.M / AI.VII.M R1–R2 · AFH p. 9-17 · PHAK pp. 11-12, 11-13, 11-17, 12-11 · AIM 7-4-6 · POH §4.3 · Paragon p. 105</div>
+</section>
+
+<!-- 28 RISK 2 -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R4–R9</div>
+  <h2 class="b sm">Traffic, low altitude, distraction, slip operations, alignment, stability</h2>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Collision hazards.</b><span class="why">Strict vigilance; visually clear before turning final; no straight-ins at non-towered airports (Paragon pp. 104–105).</span></span></div>
+  <div class="el b"><span class="c cr">R5</span><span class="x"><b>Low altitude maneuvering, including stall, spin, or CFIT.</b><span class="why">Hold airspeed with pitch; never stretch the glide with elevator alone (AFH 9-4). A slipping stall shows little yawing tendency, unlike a skid (AFH 9-13), but there is no altitude to recover.</span></span></div>
+  <div class="el b"><span class="c cr">R6</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Checklist and calls done early; verbal configuration check by 300 ft AGL (Paragon).</span></span></div>
+  <div class="el b"><span class="c cr">R7</span><span class="x"><b>Forward slip operations, including fuel flowage, tail stalls with flaps, and airspeed control.</b><span class="why">See the dedicated slide: POH fuel caution, Paragon “no slips with full flaps,” pitot-static error.</span></span></div>
+  <div class="el b"><span class="c cr">R8</span><span class="x"><b>Surface contact with the airplane's longitudinal axis misaligned.</b><span class="why">Side load on the gear and possible roll-over (AFH 9-18): remove the forward slip and align before touchdown.</span></span></div>
+  <div class="el b"><span class="c cr">R9</span><span class="x"><b>Unstable approach.</b><span class="why">Stabilized approach = constant-angle glide path at a constant final descent airspeed and configuration (AFH 9-4). Verbal “Stabilized” check by 300 ft AGL; execute a timely go-around if the approach cannot be made within tolerances (Paragon pp. 105, 120).</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS PA.IV.M / AI.VII.M R4–R9 · AFH pp. 9-4, 9-13, 9-18 · Paragon P100i V1.6 pp. 104–105, 120</div>
+</section>
+
+<!-- 29 R7 SLIP OPERATIONS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">R7</span>Forward slip operations</div>
+  <h2 class="b sm">Fuel, flaps and airspeed: the three risks only a slip brings</h2>
+  <div class="row">
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 600 560">
+        <text class="lbl-lg" x="40" y="50">WING TANK, PARTLY FULL</text>
+        <rect x="60" y="120" width="480" height="200" rx="18" fill="#0b1424" stroke="#9db8ff" stroke-width="4"/>
+        <polygon fill="#2ad8f0" fill-opacity=".55" points="64,316 536,316 536,230 64,230">
+          <animate attributeName="points" values="64,316 536,316 536,230 64,230;64,316 536,316 536,160 64,300;64,316 536,316 536,160 64,300;64,316 536,316 536,230 64,230" keyTimes="0;.35;.75;1" dur="6s" repeatCount="indefinite"/></polygon>
+        <rect x="80" y="316" width="30" height="50" fill="#ffb21f"/><text class="lbl" x="40" y="400" style="fill:#ffb21f">FUEL OUTLET</text>
+        <text class="lbl" x="40" y="460">Prolonged slip: fuel forced</text><text class="lbl" x="40" y="488">to one side, outlet can uncover</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">Fuel flowage · POH 10.3(i)</span>Prolonged slips or skids resulting in <b>more than 2,000 ft of altitude loss</b> must be avoided: fuel flow interruption may occur when the tank in use is not full. Low fuel: avoid prolonged slips toward the low tank (POH 3.5c).</div>
+      <div class="call pf b"><span class="lbl">Tail stalls with flaps · Paragon + AFH</span>Paragon: <b>avoid slips with full flaps extended</b>. AFH: flap deployment may change wing downwash on the horizontal tail and alter the tail-down force; there may be recommendations or limitations on slips with flaps extended.</div>
+      <div class="call faa b"><span class="lbl">Airspeed control · AFH 9-13</span>Control airspeed with the elevator; the indicator may be in error in a slip. Release the rudder smoothly or the airplane gains excess speed.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §10.3(i) p. 10-2, §3.5c p. 3-21 · Paragon P100i V1.6 Task F p. 133 · AFH pp. 9-2, 9-13 · animated drawing by Savary Lesson Plans (schematic, not the P100i tank shape)</div>
+  <aside class="notes"><p>AFH 9-13: slip limits on duration or fuel quantity exist to prevent fuel starvation when fuel is forced to one side of a tank in uncoordinated flight. In a real engine-out emergency the fuel limit is irrelevant (unless a prolonged slip caused the engine issue).</p><p>The FAA handbooks do not give a P100i-specific tail-stall explanation; teach Paragon's rule (no slips with full flaps) and the AFH reason that flaps change the airflow over the tail.</p></aside>
+</section>
+
+<!-- 30 GO-AROUND PLAN -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">R3a · R3b · R9</span>Planning for go-around and LAHSO</div>
+  <h2 class="b">If it is not stabilized or not aligned, go around</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Remove the slip</b>, apply <b>takeoff power (full throttle)</b> and establish a <b>Vx or Vy</b> pitch attitude.<span class="co">PARAGON GO-AROUND STEP 1</span></div>
+      <div class="step">Retract flaps to <b>25°</b> if full flaps were used, holding climb attitude.<span class="co">STEP 2</span></div>
+      <div class="step">At a safe altitude and above <b>64 KIAS</b>, retract the remaining flaps incrementally.<span class="co">STEP 3</span></div>
+      <div class="step">Establish and maintain <b>Vy (76 KIAS)</b> and track the pattern; if traffic is on the runway, alter course to the right and keep it in sight.<span class="co">STEPS 4–5</span></div>
+    </div>
+    <div class="col w40">
+      <div class="call faa b"><span class="lbl">R3a · Rejected landing and go-around · AFH 9-10</span>ATC requirements, hazards on the runway, overtaking another airplane, <b>wind shear, wake turbulence</b>, mechanical failure or an <b>unstable approach</b> are all reasons to discontinue a landing approach.</div>
+      <div class="call faa b"><span class="lbl">R3b · Land and hold short operations (LAHSO) · AIM 4-3-11</span>Accept a land and hold short clearance only if you can land and stop within the Available Landing Distance; the PIC may decline. Student pilots or pilots not familiar with LAHSO should not participate.</div>
+      <div class="call tip b"><span class="lbl">Slip-specific</span>Leveling the wing and releasing the rudder is the first motion of the go-around: it removes the drag instantly, “without penalty” (AFH 9-14).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Task D Go-Around p. 129 (“remove the slip” added from AFH p. 9-14) · AFH p. 9-10 · AIM 4-3-11 pp. 4-3-17, 4-3-18 · ACS PA.IV.M.R3a, R3b, R9</div>
+</section>
+
+<!-- 31 KNOWLEDGE + SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S9 · AI S10</div>
+  <h2 class="b sm">Skills the examiner will watch</h2>
+  <div class="grid g2">
+    <div>
+      <div class="el b"><span class="c cs">S1</span><span class="x"><b>Complete the appropriate checklist(s).</b></span></div>
+      <div class="el b"><span class="c cs">S2</span><span class="x"><b>Make radio calls as appropriate.</b></span></div>
+      <div class="el b"><span class="c cs">S3</span><span class="x"><b>Plan and follow a flightpath to the selected landing area considering altitude, wind, terrain, and obstructions.</b></span></div>
+      <div class="el b"><span class="c cs">S4</span><span class="x"><b>Select the most suitable touchdown point based on wind, landing surface, obstructions, and airplane limitations.</b></span></div>
+      <div class="el b"><span class="c cs">S5</span><span class="x"><b>Position airplane on downwind leg, parallel to landing runway or selected landing surface.</b></span></div>
+    </div>
+    <div>
+      <div class="el b"><span class="c cs">S6</span><span class="x"><b>Configure the airplane correctly.</b><span class="why">P100i: not full flaps (Paragon).</span></span></div>
+      <div class="el b"><span class="c cs">S7</span><span class="x"><b>As necessary, correlate crosswind with direction of forward slip and transition to side slip before touchdown.</b></span></div>
+      <div class="el b"><span class="c cs">S8</span><span class="x"><b>Touch down at a proper pitch attitude, within 400 feet beyond or on the specified point, with no side drift, and with the airplane's longitudinal axis aligned with and over the runway center/landing path.</b></span></div>
+      <div class="el b"><span class="c cs">S9</span><span class="x"><b>Maintain a ground track aligned with the runway center/landing path.</b></span></div>
+      <div class="el b"><span class="c cs">AI S10</span><span class="x"><b>Analyze and correct common errors related to this Task.</b><span class="why">CFI also: K5 common errors; every skill “demonstrates and simultaneously explains.”</span></span></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C PA.IV.M.S1–S9 p. 34 · FAA-S-ACS-25 AI.VII.M.S1–S10, K5 p. 51</div>
+</section>
+
+<!-- 32 ERRORS -->
+<section data-part="errors">
+  <style>.errs.tight{gap:14px}.errs.tight .er{padding:16px 24px}</style>
+  <div class="kick b"><span class="tag am">AFH 9-15 · AI K5 · AI S10</span>Common errors related to this Task</div>
+  <h2 class="b sm">The AFH's eight common errors, and the fix the AFH gives for each</h2>
+  <div class="errs tight">
+    <div class="er b"><h4>1 · Incorrect pitch adjustments that result in poor airspeed control</h4><p><span class="lb fx">Fix</span>“The pilot controls airspeed using elevator control.” <span style="white-space:nowrap">(AFH 9-13)</span></p></div>
+    <div class="er b"><h4>2 · Reacting to erroneous airspeed indications</h4><p><span class="lb cz">Cause</span>Pitot tube and static vent location: some airspeed indicators have considerable error in a slip. <span style="white-space:nowrap">(AFH 9-13)</span></p><p><span class="lb fx">Fix</span>Recognize a proper slip by attitude, sound of the airflow and feel of the controls. <span style="white-space:nowrap">(AFH 9-13)</span></p></div>
+    <div class="er b"><h4>3 · Using excess power while trying to lose altitude</h4><p><span class="lb fx">Fix</span>To lose altitude in the slip, “power is normally reduced to idle.” <span style="white-space:nowrap">(AFH 9-13)</span></p></div>
+    <div class="er b"><h4>4 · A slip in the same direction as any crosswind</h4><p><span class="lb fx">Fix</span>Lower the upwind wing, banked into the crosswind, to stay on the original flightpath. <span style="white-space:nowrap">(AFH 9-13)</span></p></div>
+    <div class="er b"><h4>5 · Poor glidepath control</h4><p><span class="lb fx">Fix</span>Bank sets the sink rate: steeper bank, steeper descent; remove the slip to reduce the descent. <span style="white-space:nowrap">(AFH 9-13, 9-14)</span></p></div>
+    <div class="er b"><h4>6 · Late transition to a sideslip during landing with crosswinds</h4><p><span class="lb fx">Fix</span>Remove the forward slip as the round out begins; set up the wing-low correction well before touchdown: rudder aligns heading, aileron cancels drift. <span style="white-space:nowrap">(AFH 9-15, 9-16)</span></p></div>
+    <div class="er b"><h4>7 · Landing without the longitudinal axis parallel to runway</h4><p><span class="lb fx">Fix</span>Use rudder to keep the heading aligned with the runway direction. <span style="white-space:nowrap">(AFH 9-16, 9-17)</span></p></div>
+    <div class="er b"><h4>8 · Landing off the centerline</h4><p><span class="lb fx">Fix</span>Vary aileron (bank) to move left or right and hold the runway centerline. <span style="white-space:nowrap">(AFH 9-14, 9-16)</span></p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 9-15 (error list) · fixes and cause: AFH pp. 9-13, 9-14, 9-15, 9-16, 9-17</div>
+  <aside class="notes"><p>Error wording is the AFH p. 9-15 list, numbered as in the AFH. Each fix paraphrases the AFH text on the page shown. Only error 2 has a cause card, because the AFH states it (p. 9-13: pitot tube and static vent location). For the CFI applicant (AI.VII.M.K5, S10): be ready to explain each error, show how you would detect it from the right seat, and the correction you would teach.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

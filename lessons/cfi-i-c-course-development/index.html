@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Course Development, Lesson Plans, and Classroom Training Techniques</title>
+<link rel="stylesheet" href="../../fonts/fonts.css">
+<style>/* VOICE  CFI Area I Task C: the instructor as architect of learning. Calm, methodical, a little proud of a good plan
+   IDEA   the drafting table: a course is drawn before it is built. Every slide is a blueprint sheet with a title block,
+          revision bubbles carry the ACS element, red-pen markups show corrections, blocks of learning are drawn and stacked
+   PICTURE live SVG drawings: stacking blocks, the teaching-process loop, nested course documents, lesson plan sheets
+   COLOUR  blueprint navy #0a2142, grid cyan #2d6aa8, line cyan #8fd6ff, drafting white #eef5ff, markup red #ff6b4a,
+           highlighter yellow #ffd84d, approved green #5ee3a6
+   TYPE    Barlow Condensed for headings (drafting lettering), Barlow for text, JetBrains Mono for dimensions and annotations
+   LAYOUT  fixed 1920x1080 stage scaled to the window; text left, drawing right; title block bottom right on every sheet */
+:root{color-scheme:dark;--bg:#05142a;--bp:#0a2142;--bp2:#0e2a52;--grid:#2d6aa8;--line:#8fd6ff;--ink:#eef5ff;--dim:#9db6d6;--red:#ff6b4a;--yel:#ffd84d;--grn:#5ee3a6;--vio:#c7a6ff}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:Barlow,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+#vp{position:fixed;inset:0;overflow:hidden;background:radial-gradient(120% 90% at 50% 0%,#0b2347 0,#030b18 75%)}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden;background:var(--bp)}
+#stage::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background-image:linear-gradient(#2d6aa82e 1px,transparent 1px),linear-gradient(90deg,#2d6aa82e 1px,transparent 1px),linear-gradient(#2d6aa818 1px,transparent 1px),linear-gradient(90deg,#2d6aa818 1px,transparent 1px);
+ background-size:200px 200px,200px 200px,40px 40px,40px 40px;background-position:-1px -1px}
+#stage::after{content:"";position:absolute;inset:28px;border:2px solid #8fd6ff55;outline:1px solid #8fd6ff22;outline-offset:8px;pointer-events:none;z-index:2}
+#amb{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.5}
+.s{position:absolute;inset:0;z-index:1;padding:92px 110px 130px;display:flex;flex-direction:column;will-change:transform,opacity}
+.s>*{position:relative}
+.t{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;font-size:80px;line-height:1;letter-spacing:.005em;margin:22px 0 26px;text-wrap:balance;max-width:1450px;text-transform:uppercase}
+.t.sm{font-size:64px}
+.lead{font-size:33px;line-height:1.36;color:#d6e4f7;max-width:1150px;margin:0}
+.dim{color:var(--dim)}
+.y{color:var(--yel)}.r{color:var(--red)}.g{color:var(--grn)}.b{color:var(--line)}.w{color:#fff}.v{color:var(--vio)}
+.row{display:flex;gap:56px;flex:1;min-height:0}
+.col{display:flex;flex-direction:column;gap:22px;min-height:0}
+.grow{flex:1}
+.pts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:20px}
+.pts li{font-size:31px;line-height:1.32;padding-left:50px;position:relative;color:#e3edfa}
+.pts li::before{content:"";position:absolute;left:4px;top:.42em;width:20px;height:20px;border:3px solid var(--line);transform:rotate(45deg);box-shadow:0 0 10px #8fd6ff55}
+.pts.sm li{font-size:27px}
+.pts.xs li{font-size:24px;padding-left:42px}
+.pts.xs li::before{width:16px;height:16px}
+.pts b{color:#fff;font-weight:700}
+.fig{position:relative;flex:1;min-height:0}
+.fig>svg,.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.src{position:absolute;left:110px;bottom:50px;font-size:20px;color:#9db6d6;z-index:3;max-width:1180px;font-family:"JetBrains Mono",monospace;letter-spacing:-.01em}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+.cond{font-family:"Barlow Condensed",Barlow,sans-serif}
+/* title block (bottom right) */
+.tb{position:absolute;right:58px;bottom:44px;z-index:3;display:grid;grid-template-columns:auto auto auto;border:2px solid #8fd6ff88;background:#0a2142e6;font-family:"JetBrains Mono",monospace;font-size:15px;color:#cfe3fa}
+.tb>div{padding:6px 12px;border-left:1px solid #8fd6ff55;display:flex;flex-direction:column;gap:2px}
+.tb>div:first-child{border-left:0}
+.tb i{font-style:normal;font-size:11px;color:#8fb3d9;letter-spacing:.12em}
+.tb b{font-size:19px;color:#fff;font-weight:700}
+/* revision bubble (element tag) */
+.kick{display:flex;align-items:center;gap:20px}
+.kick .tx{font-size:23px;color:#a9c4e6;letter-spacing:.04em;font-family:"JetBrains Mono",monospace}
+.rev{display:inline-grid;place-items:center;min-width:64px;height:64px;padding:0 14px;border:3px solid var(--yel);color:var(--yel);font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:30px;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#0a2142}
+.rev.big{height:110px;min-width:150px;font-size:58px;border-width:5px}
+/* cards */
+.card{background:#0d2a52d9;border:1.5px solid #8fd6ff55;border-radius:6px;padding:24px 28px;position:relative}
+.card::before{content:"";position:absolute;left:-1px;top:-1px;width:18px;height:18px;border-left:3px solid var(--line);border-top:3px solid var(--line)}
+.card::after{content:"";position:absolute;right:-1px;bottom:-1px;width:18px;height:18px;border-right:3px solid var(--line);border-bottom:3px solid var(--line)}
+.card h3{margin:0 0 8px;font-size:31px;font-weight:700;font-family:"Barlow Condensed",sans-serif;letter-spacing:.02em}
+.card p{margin:0;font-size:25px;line-height:1.36;color:#cfe0f5}
+.tag{display:inline-block;font-size:19px;font-weight:700;padding:4px 11px;border-radius:4px;background:#13345f;color:#cfe3fa;font-family:"JetBrains Mono",monospace}
+.note{border:2px dashed var(--red);color:#ffd2c7;padding:14px 20px;font-size:24px;line-height:1.35;border-radius:4px;background:#ff6b4a12;position:relative}
+.note b{color:var(--red)}
+.ma{display:inline-block;font-size:17px;font-weight:700;padding:3px 10px;border:1.5px solid var(--vio);color:var(--vio);border-radius:20px;font-family:"JetBrains Mono",monospace;letter-spacing:.04em;vertical-align:middle}
+/* controls */
+.ctl{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{min-height:56px;padding:10px 24px;border-radius:6px;border:2px solid #4f86c2;background:#0f2d57;font-size:25px;font-weight:700;cursor:pointer;transition:background .15s,border-color .15s,transform .1s;font-family:Barlow,sans-serif}
+.btn:hover{border-color:#9fd8ff;background:#163a6c}
+.btn:active{transform:translateY(2px)}
+.btn.on{background:var(--yel);color:#0a1a33;border-color:var(--yel)}
+.btn.ok{border-color:var(--grn);background:#0f3b36}
+.btn.bad{border-color:var(--red);background:#45201e}
+.btn:focus-visible,.nv:focus-visible,input:focus-visible{outline:3px solid #ffd84d;outline-offset:3px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:56px;background:transparent;cursor:pointer;width:100%}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:#2d6aa8}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:38px;height:38px;margin-top:-15px;border-radius:50%;background:var(--yel);border:4px solid #0a2142}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:#2d6aa8}
+input[type=range]::-moz-range-thumb{width:32px;height:32px;border-radius:50%;background:var(--yel);border:4px solid #0a2142}
+.read{font-size:29px;font-weight:700}
+/* ui chrome */
+#bar{position:fixed;left:0;right:0;bottom:0;height:5px;z-index:20;background:#ffffff0d}
+#barf{height:100%;width:0;background:linear-gradient(90deg,#2d6aa8,var(--line));box-shadow:0 0 10px var(--line);transition:width .5s}
+#nav{position:fixed;right:14px;bottom:14px;z-index:21;display:flex;gap:8px;opacity:.3;transition:opacity .3s}
+#nav:hover,#nav:focus-within{opacity:1}
+.nv{width:46px;height:46px;border-radius:8px;border:1px solid #4f86c2;background:#0a2142dd;font-size:20px;cursor:pointer;display:grid;place-items:center}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:42%;overflow:auto;z-index:19;background:#061631f4;border-top:2px solid var(--line);padding:22px max(4vw,18px) 34px;font-size:17px;line-height:1.6;color:#d6e4f7;transform:translateY(105%);transition:transform .35s}
+#notes.on{transform:none}
+#notes h4{margin:0 0 8px;font-size:15px;color:var(--yel);font-weight:700}
+#notes p{margin:0 0 10px;max-width:110ch}
+#ov{position:fixed;inset:0;z-index:30;background:#041024f5;overflow:auto;padding:40px max(4vw,16px);display:none}
+#ov.on{display:block}
+#ov h2{margin:0 0 20px;font-size:26px}
+#ovg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+#ovg button{text-align:left;min-height:96px;padding:14px 16px;border-radius:6px;border:1px solid #2d6aa8;background:#0a2142;cursor:pointer;display:flex;flex-direction:column;gap:6px}
+#ovg button:hover,#ovg button.cur{border-color:var(--yel)}
+#ovg .n{font-size:13px;color:#9db6d6}
+#ovg .h{font-size:16px;font-weight:700;line-height:1.25}
+#toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);z-index:25;background:#0a2142ee;border:1px solid #4f86c2;border-radius:8px;padding:12px 18px;font-size:15px;color:#d6e4f7;transition:opacity .6s;pointer-events:none;max-width:92vw;text-align:center}
+#fx{position:absolute;inset:0;z-index:10;pointer-events:none}
+.rule{position:absolute;top:0;bottom:0;width:10px;background:linear-gradient(90deg,transparent,#8fd6ff,transparent);box-shadow:0 0 40px #8fd6ff}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:var(--len,1600)}to{stroke-dashoffset:0}}
+@keyframes drop{from{opacity:0;transform:translateY(-140px)}70%{opacity:1;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.in{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.dr{stroke-dasharray:var(--len,1600);animation:draw 1.6s ease-out both}
+.dp{animation:drop .7s cubic-bezier(.2,.7,.2,1) both}
+.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}.d5{animation-delay:.75s}.d6{animation-delay:.9s}.d7{animation-delay:1.05s}.d8{animation-delay:1.2s}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.lp{display:grid;grid-template-columns:330px 1fr;border:2px solid #8fd6ff88;background:#0b2549d9}
+.lp>div{padding:14px 22px;border-top:1px solid #8fd6ff44;font-size:25px;line-height:1.35}
+.lp>div:nth-child(-n+2){border-top:0}
+.lp>div:nth-child(odd){font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:27px;color:var(--yel);letter-spacing:.04em;text-transform:uppercase;border-right:1px solid #8fd6ff44;background:#0a1f3f}
+.chipb{font-size:22px;padding:8px 16px;border-radius:30px;border:2px solid #4f86c2;background:#0f2d57;cursor:pointer;font-weight:600}
+.chipb.c0{border-color:var(--line);background:#12406f}.chipb.c1{border-color:var(--yel);background:#4a3d0f}.chipb.c2{border-color:var(--grn);background:#0f3b36}
+.flapdiv{font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;line-height:.9;letter-spacing:.01em}
+</style></head>
+<body>
+<div id="vp"><div id="stage"><canvas id="amb"></canvas><div id="fx"></div></div></div>
+<div id="bar"><div id="barf"></div></div>
+<div id="nav"><button class="nv" id="bo" title="Overview (O)" aria-label="Overview">▦</button><button class="nv" id="bn" title="Speaker notes (N)" aria-label="Speaker notes">✎</button><button class="nv" id="bf" title="Fullscreen (F)" aria-label="Fullscreen">⛶</button><button class="nv" id="prev" aria-label="Previous slide">‹</button><button class="nv" id="next" aria-label="Next slide">›</button></div>
+<div id="notes"></div>
+<div id="ov"><h2>All slides</h2><div id="ovg"></div></div>
+<div id="toast">→ next · ← back · N speaker notes · O overview · F fullscreen</div>
+<script src="../../assets/js/cfi-i-c-course-development-notes.js"></script>
+<script src="../../assets/js/cfi-i-c-course-development-deck.js"></script>
+<a href='/' id='lib-back' style='position:fixed;left:10px;top:10px;z-index:2147483647;font:600 14px/1 system-ui,sans-serif;color:#fff;background:rgba(10,14,22,.72);padding:10px 14px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.25)'>&larr; All lessons</a>
+</body></html>

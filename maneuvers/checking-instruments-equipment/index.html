@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Checking Instruments and Equipment · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Checking Instruments and Equipment","codes":["IR.VIII.A","CFII.X.A"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"IR.VIII.A":["K1","R1","S1"],
+"CFII.X.A":["1","2"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Postflight procedures</span>Instrument · CFII</div>
+  <h1 class="b" style="margin-top:26px">Checking<br>Instruments &amp;<br>Equipment</h1>
+  <div class="sub b">Notice what misbehaved · write it down<br>before the next IFR flight</div>
+  <div class="codes b"><span><b>IR.VIII.A</b> Instrument ACS-8C</span><span><b>CFII.X.A</b> CFII PTS 8081-9E</span></div>
+  <div style="position:absolute;right:110px;top:140px;width:820px;height:760px">
+    <svg class="dw" viewBox="0 0 1000 920">
+      <rect x="0" y="0" width="1000" height="920" fill="none"/>
+      <path d="M40 860V560Q40 470 130 470H560" stroke="#1c2a44" stroke-width="120" fill="none"/>
+      <path d="M40 860V560Q40 470 130 470H560" stroke="#ffb21f" stroke-width="4" stroke-dasharray="26 18" fill="none" opacity=".75"/>
+      <g stroke="#ffb21f" stroke-width="10" stroke-linecap="round" fill="none">
+        <path d="M640 190H800M720 190V300"/><path d="M860 190H980M920 190V300" opacity=".45"/>
+      </g>
+      <path id="park" class="path draw" data-dur="2.4" d="M40 860V560Q40 470 130 470H560Q720 470 720 340V240"/>
+      <use href="#ac-top" class="fly acft" data-path="#park" data-dur="6" data-scale="2.1" data-d=".4"/>
+      <g class="b" data-d="2"><text class="lbl" x="560" y="150" style="fill:#ffb21f">PARKING “T”</text></g>
+      <g class="b" data-d="4.2">
+        <rect x="560" y="560" width="420" height="300" rx="14" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/>
+        <text class="lbl-lg" x="590" y="610" style="fill:#2ad8f0">DISPATCH SHEET</text>
+        <text class="lbl-lg" x="590" y="665">HOBBS ✓  TACH ✓</text>
+        <text class="lbl-lg" x="590" y="725" style="fill:#ffb21f">SQUAWK:</text>
+        <text class="lbl-lg" x="590" y="775" style="fill:#ffb21f">ALT MISCOMP</text>
+        <text class="lbl" x="590" y="820" style="fill:#ffb21f">example only</text>
+              </g>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers the postflight task for two tests: the Instrument Rating (IR.VIII.A, FAA-S-ACS-8C) and the CFI Instrument (CFII.X.A, FAA-S-8081-9E). The Instrument applicant must do it; the CFII applicant must be able to teach why it matters.</p><p>Airplane: Piper Pilot 100i (PA-28-181, Garmin G3X Touch with G5 standby), POH VB-2960. Procedure: Paragon Standards Manual P100i V1.6, Ground Operations Task F (Engine Shutdown Check and Parking). The squawk on the dispatch sheet in the drawing is an example only.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from noticing a problem to a clean write-up</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="560">objective · the two tests</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="400" y="90">2 · Notice</text><text class="lbl" x="400" y="60">CAS · pitot-static · nav · shutdown</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="800" y="490">3 · P100i postflight</text><text class="lbl" x="800" y="520">Paragon Task F · walk-around · servicing</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1100" y="70">4 · Record &amp; decide</text><text class="lbl" x="1100" y="40">squawks · 91.213(d) · calibration records</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1380" y="380">5 · Standards</text><text class="lbl" x="1380" y="410">K · R · S · CFII 1–2</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS-8C · PTS 8081-9E</span>Objective</div>
+  <h2 class="b">One task, two tests: do it as a pilot, explain it as an instructor</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card b"><h3 class="cy">Instrument Rating · IR.VIII.A</h3>
+        <p>“To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with <b>checking flight instruments and equipment during postflight</b>.”</p>
+        <p class="dim" style="font-size:21px;margin-top:10px">References: 14 CFR part 91; FAA-H-8083-2, -3, -25; POH/AFM</p></div>
+      <div class="card b"><h3 class="am">CFI Instrument · CFII.X.A</h3>
+        <p>“…exhibits <b>instructional knowledge</b> of the elements related to checking instruments and equipment by describing:”</p>
+        <p style="margin-top:8px"><b>1.</b> Importance of noting instruments and navigation equipment for improper operation.<br><b>2.</b> Reasons for making a written record of improper operation or failure and/or calibration of instruments prior to next IFR flight.</p></div>
+    </div>
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 900 720">
+        <circle cx="450" cy="360" r="230" fill="none" stroke="#1c2a44" stroke-width="3"/>
+        <path id="loop" class="path draw" data-dur="2.4" d="M450 130A230 230 0 1 1 449 130"/>
+        <g class="b" data-d=".5"><circle cx="450" cy="130" r="14" fill="#2ad8f0"/><text class="lbl-lg" x="450" y="95" text-anchor="middle" style="fill:#2ad8f0">NOTICE · in flight</text></g>
+        <g class="b" data-d="1"><circle cx="680" cy="360" r="14" fill="#ffb21f"/><text class="lbl-lg" x="702" y="350" style="fill:#ffb21f">RECORD</text><text class="lbl" x="702" y="385" style="fill:#ffb21f">after shutdown</text></g>
+        <g class="b" data-d="1.5"><circle cx="450" cy="590" r="14" fill="#ff4fd8"/><text class="lbl-lg" x="450" y="640" text-anchor="middle" style="fill:#ff4fd8">FIX or DEFER</text><text class="lbl" x="450" y="675" text-anchor="middle" style="fill:#ff4fd8">maintenance</text></g>
+        <g class="b" data-d="2"><circle cx="220" cy="360" r="14" fill="#3fe08f"/><text class="lbl-lg" x="198" y="350" text-anchor="end" style="fill:#3fe08f">NEXT PILOT</text><text class="lbl" x="198" y="385" text-anchor="end" style="fill:#3fe08f">reads it</text></g>
+        <text class="lbl-lg b" x="450" y="355" text-anchor="middle" data-d="2.4">before the</text>
+        <text class="lbl-lg b" x="450" y="395" text-anchor="middle" data-d="2.4">next IFR flight</text>
+        <use href="#ac-top" class="fly acft" data-path="#loop" data-dur="7" data-scale="1.2" data-loop data-ease="none" data-d="2.4"/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 24, Area VIII Task A · FAA-S-8081-9E p. 48, Area X Task A (quoted) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Read both objectives aloud. The Instrument ACS has one knowledge element (K1), one risk element (R1) and one skill (S1). The CFII PTS lists two items the applicant must be able to describe; this deck codes them CFII.X.A 1 and 2.</p><p>The circle is the idea of the whole lesson: what you notice in flight is useless unless it is recorded, acted on, and read by the next pilot before the next IFR flight.</p></aside>
+</section>
+
+<!-- 4 WHY -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 2-23 · IFH 11-4</span>Why it matters</div>
+  <h2 class="b">The flight is not over at the hold short line</h2>
+  <div class="row">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 2-23 · Post-flight</span>“A flight is not complete until the engine is shut down and the airplane is secured. A pilot should consider this an essential part of any flight.”</div>
+      <div class="call faa b"><span class="lbl">IFH 11-4</span>“It is critical that all systems are determined to be operational before departing into IFR conditions.”</div>
+      <div class="call faa b"><span class="lbl">IFH 5-36</span>“Before any flight involving aircraft control by instrument reference, the pilot should check all instruments and their sources of power for proper operation.”</div>
+    </div>
+    <div class="col w45">
+      <div class="call tip b"><span class="lbl">The link</span>The next pilot's preflight check can only find what is visible on the ground. A fault that shows up only in flight (a miscompare in IMC, a needle that wanders far from the VOR) reaches the next pilot <b>only through your write-up</b>.</div>
+      <div class="call faa b"><span class="lbl">AIM 1-1-4 c</span>A deteriorating VOR receiver can “display acceptable accuracy and sensitivity close into the VOR or VOT and display out-of-tolerance readings when located at greater distances where weaker signal areas exist.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 2-23 · IFH FAA-H-8083-15B pp. 5-36, 11-4 · AIM 1-1-4 c</div>
+  <aside class="notes"><p>The AIM example is the best argument for CFII element 1: a receiver can pass a ground check at the VOT and still be out of tolerance far from the station. Only the pilot who flew it in flight saw that. If it is not written down, it is lost.</p></aside>
+</section>
+
+<!-- 5 SECTION NOTICE -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Notice</span>CFII.X.A 1 · IR.VIII.A.K1</div>
+  <h2 class="b" style="font-size:100px">What “improper operation”<br>looks like in the P100i</h2>
+</section>
+
+<!-- 6 CAS MISCOMPARE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">POH 3.1 · CAS</span>The G3X and the G5 check each other</div>
+  <h2 class="b sm">An amber MISCOMP means two sources disagree, and you must find out which one is right</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 700 620">
+        <rect x="20" y="40" width="390" height="430" rx="16" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <text class="lbl" x="40" y="80" style="fill:#2ad8f0">G3X TOUCH · PFD</text>
+        <rect x="270" y="110" width="110" height="330" fill="#122033" stroke="#2a3a58" stroke-width="2"/>
+        <rect x="255" y="250" width="140" height="54" fill="#03060c" stroke="#f7f4ec" stroke-width="2"/>
+        <text x="325" y="288" text-anchor="middle" style="font:700 34px 'B612 Mono',monospace;fill:#f7f4ec">6000</text>
+        <rect x="50" y="110" width="110" height="330" fill="#122033" stroke="#2a3a58" stroke-width="2"/><text class="lbl" x="80" y="140">IAS</text><text class="lbl" x="300" y="140">ALT</text>
+        <rect x="40" y="250" width="130" height="54" fill="#03060c" stroke="#f7f4ec" stroke-width="2"/>
+        <text x="105" y="288" text-anchor="middle" style="font:700 34px 'B612 Mono',monospace;fill:#f7f4ec">110</text>
+        <rect x="450" y="120" width="230" height="250" rx="14" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <text class="lbl" x="470" y="160" style="fill:#2ad8f0">G5 STANDBY</text>
+        <rect x="462" y="240" width="84" height="50" fill="#03060c" stroke="#f7f4ec" stroke-width="2"/><text x="504" y="276" text-anchor="middle" style="font:700 30px 'B612 Mono',monospace;fill:#f7f4ec">110</text>
+        <text class="lbl" x="470" y="340">IAS</text><text class="lbl" x="600" y="340">ALT</text>
+        <rect x="560" y="240" width="110" height="50" fill="#03060c" stroke="#f7f4ec" stroke-width="2"/>
+        <text x="615" y="276" text-anchor="middle" style="font:700 30px 'B612 Mono',monospace;fill:#f7f4ec">6000<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.3;.36;.94;1" dur="7s" repeatCount="indefinite"/></text>
+        <text x="615" y="276" text-anchor="middle" style="font:700 30px 'B612 Mono',monospace;fill:#ffb21f" opacity="0">5780<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.3;.36;.94;1" dur="7s" repeatCount="indefinite"/></text>
+        <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.42;.46;.94;1" dur="7s" repeatCount="indefinite"/>
+          <rect x="40" y="500" width="300" height="62" rx="6" fill="#ffb21f"/>
+          <text x="190" y="542" text-anchor="middle" style="font:700 30px 'B612 Mono',monospace;fill:#03060c">ALT MISCOMP</text>
+          <path d="M350 531H430" stroke="#ffb21f" stroke-width="4" marker-end="url(#arw-am)"/>
+          <text class="lbl" x="440" y="525" style="fill:#ffb21f">crosscheck,</text><text class="lbl" x="440" y="555" style="fill:#ffb21f">then write it up</text>
+        </g>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>CAS message</th><th>Cause (POH 3.1)</th></tr>
+        <tr><td class="k mono">ALT / ATT / IAS MISCOMP</td><td>Conflicting altitude, attitude or airspeed information between the G3X Touch and G5 displays</td></tr>
+        <tr><td class="k mono">ADC FAIL · ADC REVERT</td><td>GSU 25 air data computer failed; air data from the G5 shown on the G3X</td></tr>
+        <tr><td class="k mono">AHRS FAIL · AHRS REVERT</td><td>GSU 25 AHRS failed; attitude from the G5 shown on the G3X</td></tr>
+        <tr><td class="k mono">P HEAT FAIL</td><td>Pitot heat selected ON and inoperative</td></tr>
+      </table>
+      <div class="call poh b"><span class="lbl">POH 3-28 · caution</span>“The pilot must crosscheck the affected indications with other source to determine which are correct.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.1 pp. 3-4, 3-5 (CAS cautions), p. 3-28 · Paragon P100i V1.6 p. 76 (G5 purpose) · drawing by Savary Lesson Plans (numbers illustrative)</div>
+  <aside class="notes"><p>Paragon p. 76: the purpose of the G5 standby is to provide a reference for crosschecking against the G3X Touch and to display basic flight information during a G3X display failure. That crosscheck is automated by the MISCOMP messages.</p><p>In flight the POH procedure comes first (aviate, crosscheck, use the standby). After landing, the message, the altitude, the conditions and what you did go on the write-up. The numbers in the drawing are an example, not a POH value.</p></aside>
+</section>
+
+<!-- 7 PITOT STATIC -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">PHAK 8-10 – 8-11 · IFH 5-3</span>Pitot-static symptoms</div>
+  <h2 class="b sm">Know the signature of a blockage so you can describe it on the write-up</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/phak-8-11.webp" alt="FAA illustration of a blocked static port: the altimeter is frozen, the vertical speed indicator shows a constant zero and the airspeed indicator is inaccurate, while the pitot tube is clear"></div>
+      <figcaption><b>Figure 8-11.</b> Blocked static system. PHAK p. 8-12</figcaption></figure>
+    <div class="col">
+      <div class="card b"><h3 class="am">Blocked pitot, drain hole clear</h3><p>Airspeed drops to <b>zero</b>.</p></div>
+      <div class="card b"><h3 class="am">Pitot and drain hole both blocked</h3><p>Airspeed no longer follows speed: it acts like an <b>altimeter</b>, rising in a climb and falling in a descent.</p></div>
+      <div class="card b"><h3 class="rd">Blocked static</h3><p>Altimeter <b>frozen</b>, VSI <b>constant zero</b>, airspeed low above the blockage altitude and high below it.</p></div>
+      <div class="call faa b"><span class="lbl">PHAK 8-10</span>“Errors almost always indicate blockage of the pitot tube, the static port(s), or both.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C pp. 8-10 – 8-12, Figure 8-11 · IFH FAA-H-8083-15B p. 5-3</div>
+  <aside class="notes"><p>PHAK 8-10: blockage may be caused by moisture (including ice), dirt, or even insects. A static blockage affects the altimeter and VSI as well as the ASI; a pitot blockage affects only the ASI.</p><p>Teach the student to say exactly what each instrument did (which one, what it showed, at what altitude and in what conditions): that is what the mechanic needs.</p></aside>
+</section>
+
+<!-- 8 GLASS FAILURES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">POH 3-28 – 3-29 · 2.25(t)</span>Glass panel indications</div>
+  <h2 class="b sm">Write up every red X, REVERT or “Service Required”, even if it clears</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/phak-8-12.webp" alt="FAA illustration of a primary flight display with the airspeed tape, attitude indicator, slip skid indicator, altimeter, vertical speed indicator, turn indicator and horizontal situation indicator labeled"></div>
+      <figcaption><b>Figure 8-12.</b> Primary flight display (PFD). PHAK p. 8-12</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Partial ADAHRS failure:</b> a <b class="rd">red X</b> and amber text over the affected parameter.</li>
+        <li class="b"><b>Full ADAHRS failure:</b> after a brief delay the G3X shows G5 attitude, altitude and airspeed (<b class="am">AHRS REVERT · ADC REVERT</b>); G3X and G5 heading are inoperative.</li>
+        <li class="b">The autopilot <b>disconnects without a tone</b>.</li>
+        <li class="b">Red X over the XPDR window: G3X control of the GNX 375 transponder has failed.</li>
+      </ul>
+      <div class="call poh b"><span class="lbl">POH 2.25 (t) · Service Required</span>“It is prohibited to initiate flight when a ‘Service Required’ advisory is present on the PFD, MFD, or EIS display.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.25(t) p. 2-16, §3.5e pp. 3-28, 3-29 · PHAK FAA-H-8083-25C p. 8-12, Figure 8-12 (generic Garmin PFD, not the G3X)</div>
+  <aside class="notes"><p>The FAA figure is a generic Garmin PFD; the G3X Touch layout is similar but not identical. Use it to name the instruments the student is checking.</p><p>Point out: a fault that resets after a breaker reset in flight is still a fault. The POH ADAHRS checklist includes a breaker reset (Row 1, Col. 3); if it comes back, the next pilot still needs to know it happened.</p></aside>
+</section>
+
+<!-- 9 NAV EQUIPMENT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IFH 9-16 · AIM 1-1-4</span>Navigation equipment · CFII 1</div>
+  <h2 class="b sm">Before you call a VOR receiver bad, rule out propeller modulation</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 640 600">
+        <circle cx="320" cy="290" r="250" fill="#0b1424" stroke="#2a3a58" stroke-width="5"/>
+        <g fill="none" stroke="#f7f4ec" stroke-width="3">
+          <circle cx="160" cy="290" r="11"/><circle cx="192" cy="290" r="11"/><circle cx="224" cy="290" r="11"/><circle cx="256" cy="290" r="11"/><circle cx="288" cy="290" r="11"/>
+          <circle cx="352" cy="290" r="11"/><circle cx="384" cy="290" r="11"/><circle cx="416" cy="290" r="11"/><circle cx="448" cy="290" r="11"/><circle cx="480" cy="290" r="11"/>
+        </g>
+        <path d="M320 70l-14 26h28z" fill="#f7f4ec"/>
+        <text x="320" y="140" text-anchor="middle" style="font:700 36px 'B612 Mono',monospace;fill:#f7f4ec">OBS 147°</text>
+        <line x1="320" y1="160" x2="320" y2="430" stroke="#ff4fd8" stroke-width="9" stroke-linecap="round">
+          <animateTransform attributeName="transform" type="translate" values="0 0;-40 0;34 0;-30 0;38 0;-36 0;0 0;3 0;-3 0;0 0" keyTimes="0;.08;.16;.24;.32;.4;.55;.7;.85;1" dur="7s" repeatCount="indefinite"/>
+        </line>
+        <text class="lbl" x="320" y="480" text-anchor="middle" style="fill:#ffb21f">rough: up to ±6°
+          <animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.45;.5;.98;1" dur="7s" repeatCount="indefinite"/></text>
+        <text class="lbl" x="320" y="480" text-anchor="middle" style="fill:#3fe08f" opacity="0">RPM changed slightly: smooth
+          <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.5;.55;.97;1" dur="7s" repeatCount="indefinite"/></text>
+        <text class="lbl" x="320" y="570" text-anchor="middle">Full scale: OBS change ≤ 10°–12° each side</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">IFH 9-16</span>“Certain propeller revolutions per minute (rpm) settings … can cause the VOR CDI to fluctuate as much as plus or minus 6°. Slight changes to the RPM setting normally smooths out this roughness. Pilots are urged to check for this modulation phenomenon prior to reporting a VOR station or aircraft equipment for unsatisfactory operation.”</div>
+      <ul class="b">
+        <li class="b"><b>Sensitivity:</b> rotating the OBS to move the CDI from center to the last dot should not exceed <b class="cy">10° or 12°</b> either side.</li>
+        <li class="b"><b>Station roughness</b> is also possible: minor course roughness or a brief flag at some VORs; at a few, usually in mountainous terrain, an oscillation like “approaching station.” Use the TO/FROM for station passage.</li>
+        <li class="b">Do not use a VOR reading observed <b>while transmitting</b> (IFH 9-16, error 8).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 9-16 · AIM 1-1-4 · animated CDI by Savary Lesson Plans (needle motion illustrative)</div>
+  <aside class="notes"><p>This slide is the “noting navigation equipment for improper operation” half of CFII element 1. The point for the student: write up what you saw precisely. “Nav 1 (GNC 255A) CDI oscillates about one dot at 2,400 RPM, smooths at 2,300 RPM” is useful. “VOR bad” is not.</p><p>The P100i's VOR/LOC/GS receiver is the Garmin GNC 255A Nav/Com (Paragon p. 76). The POH (2.25 y, note 3) allows IFR without the GNX 375 only if a functional VHF Nav 2 source with acceptable signal reception is used for course guidance, so a nav receiver write-up matters for the next IFR flight. The school calls the GNC 255A “Nav 1”; the POH calls it Nav 2, and the HSI/CDI source for it is labeled NAV2 / LOC2 in the POH.</p></aside>
+</section>
+
+<!-- 10 TAXI BASELINE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">IFH 5-37 – 5-38</span>The ground checks set the baseline</div>
+  <h2 class="b sm">You can only notice “abnormal” if you know what normal looked like at the start</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="0,0;0,3;0,-3;0,9;0,0" data-caps="STRAIGHT TAXI · HORIZON LEVEL|TAXI TURN · TIP ≤ 5°|TAXI TURN · TIP ≤ 5°|TIPS MORE THAN 5° · UNRELIABLE|WRITE IT UP" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Instrument</th><th>IFH check · tolerance</th></tr>
+        <tr><td class="k">Altimeter</td><td>Within <b class="cy">75 ft</b> of field elevation with the current setting, or refer to a repair station</td></tr>
+        <tr><td class="k">Heading indicator</td><td>Shows the known taxiway or runway direction <b class="cy">within 5°</b></td></tr>
+        <tr><td class="k">Attitude indicator</td><td>Stays level taxiing straight; tips <b class="rd">over 5°</b> in taxi turns = unreliable</td></tr>
+        <tr><td class="k">Turn coordinator</td><td>Shows the turn; ball moves freely, opposite the turn</td></tr>
+        <tr><td class="k">Compass</td><td>Full of fluid, card free, agrees with a known heading</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">IFH 5-38 · Engine shut down</span>“When shutting down the engine, note any abnormal instrument indications.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 5-37, 5-38 (conventional instruments; for electronic displays the IFH says to consult the flight manual) · animated attitude indicator by Savary Lesson Plans (bank shown is illustrative)</div>
+  <aside class="notes"><p>The IFH list is written for conventional instruments. For electronic flight instruments it repeatedly says “consult the flight manual for proper procedures.” In the P100i that means the POH checklists, the CAS messages and the G5 crosscheck.</p><p>The IFH shutdown sentence is the whole postflight instrument check in one line. Make it a habit: one last scan of every display before the battery master goes off.</p></aside>
+</section>
+
+<!-- 11 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6 · Task F</span>Standard procedure</div>
+  <h2 class="b" style="font-size:100px">Postflight in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 12 PARK AND SHUT DOWN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon F 1–3</span>Park · shut down · record</div>
+  <h2 class="b">Park on the T, run the checklist, then write the times</h2>
+  <div class="row">
+    <div class="col"><div class="proc">
+      <div class="step">Taxi into the parking position with the <b>nose wheel in the parking “T”</b> marked on the ramp.<span class="co">PARAGON STEP 1</span></div>
+      <div class="step"><b>Shut down</b> the engine using the appropriate parking checklist.<span class="co">PARAGON STEP 2 · POH 4.5p STOPPING ENGINE</span></div>
+      <div class="step"><b>Record the Hobbs and tach</b> time onto the dispatch sheet.<span class="co">PARAGON STEP 3 · ACS S1 DOCUMENT</span></div>
+      </div>
+      <div class="call pf b"><span class="lbl">Paragon note</span>Tach time is used for maintenance purposes, including 100-hour inspections and ADs if appropriate, so record it accurately at the completion of the flight.</div>
+    </div>
+    <div class="col w45">
+      <div class="card b"><h3 class="cy mono" style="font-size:24px">POH 4.5p · STOPPING ENGINE</h3>
+        <p class="mono" style="font-size:21px;line-height:1.5">PARK BRAKE … SET<br>FLAPS … RETRACT<br>FUEL PUMP … OFF<br>Electrical switches … OFF<br>ALTR … OFF<br>THROTTLE … CLOSED<br>MIXTURE … IDLE CUT-OFF<br>L/R MAGS … OFF<br>Interior lights (night) · Exterior lights … OFF<br>BATTERY MASTER … OFF</p></div>
+      <div class="call poh b"><span class="lbl">POH 4.5p note · G5</span>“In case the standby instrument remains ‘ON’ due to improper shutdown, the unit switches to internal battery and depletes it. To turn off the Garmin G5 standby instrument, press and hold the power button for five seconds.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 102, Task F steps 1–3 and note · POH VB-2960 §4.5p p. 4-24</div>
+  <aside class="notes"><p>POH caution on the stopping checklist: the flaps must be placed in the up position for the flap stop to support weight.</p><p>Tie the IFH shutdown sentence to step 2: before the battery master goes off, scan every display for anything abnormal. Paragon note at the end of Task E (same page, p. 102): students and flight instructors are not permitted to enter or exit the aircraft any time the engine is operating.</p></aside>
+</section>
+
+<!-- 13 HOBBS VS TACH -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon p. 41</span>Two meters, two purposes</div>
+  <h2 class="b">Hobbs is for billing, tach is for maintenance, and both are written twice</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 600">
+      <line x1="40" y1="330" x2="1660" y2="330" stroke="#2a4a33" stroke-width="3"/>
+      <path id="hb" class="path draw" data-dur="2.4" d="M80 330H460C560 330 640 150 800 150H1000C1160 150 1240 330 1340 330H1620"/>
+      <use href="#ac-side" class="fly acft" data-path="#hb" data-dur="8" data-scale="1.3" data-side data-loop data-d="1"/>
+      <g class="b" data-d=".4"><text class="lbl" x="60" y="370">RAMP</text><text class="lbl" x="420" y="370">TAKEOFF</text><text class="lbl" x="1300" y="370">LANDING</text><text class="lbl" x="1560" y="370">RAMP</text></g>
+      <g class="b" data-d="1"><rect x="80" y="400" width="1540" height="50" rx="8" fill="rgba(42,216,240,.18)" stroke="#2ad8f0" stroke-width="2"/>
+        <text class="lbl-lg" x="100" y="436" style="fill:#2ad8f0">HOBBS (billing) · starts with master ON and engine oil pressure</text></g>
+      <g class="b" data-d="1.6"><rect x="400" y="475" width="1000" height="50" rx="8" fill="rgba(255,178,31,.18)" stroke="#ffb21f" stroke-width="2"/>
+        <text class="lbl-lg" x="420" y="511" style="fill:#ffb21f">TACH (maintenance)</text>
+        <text class="lbl" x="400" y="565" style="fill:#ffb21f">tracks time when ram air pressure is registered in the pitot-static system</text></g>
+      <g class="b" data-d="2.2"><circle cx="80" cy="60" r="14" fill="#3fe08f"/><text class="lbl-lg" x="104" y="70" style="fill:#3fe08f">① RECORD on taking the airplane</text><text class="lbl" x="104" y="104" style="fill:#3fe08f">verify the dispatch sheet times</text></g>
+      <g class="b" data-d="2.6"><circle cx="1620" cy="60" r="14" fill="#3fe08f"/><text class="lbl-lg" x="1596" y="70" text-anchor="end" style="fill:#3fe08f">② RECORD at the end of the flight</text></g>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 p. 41 (Hobbs and Tach Meter) and p. 102 · drawing by Savary Lesson Plans (bar lengths illustrative)</div>
+  <aside class="notes"><p>Paragon p. 41: “Students and pilots are required to document the tach and Hobbs twice per flight; once upon taking control of the aircraft (to verify the dispatch sheet times) and once at the end of the lesson / flight. It's critically important that both meters are accurately documented to ensure maintenance and billing is correct.”</p><p>The tach is not the tachometer: Paragon compares it to a car's odometer. The bar lengths in the drawing only show which meter runs longer; exact start points depend on the meter.</p></aside>
+</section>
+
+<!-- 14 SECURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon F 4–8 · POH 4.5q</span>Secure the airplane · S1</div>
+  <h2 class="b sm">Lock, cover, tie down, inspect, then a last look inside</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 3">
+      <div class="step">Install the <b>control lock</b> and <b>pitot cover</b>, if applicable.<span class="co">PARAGON STEP 4</span></div>
+      <div class="step">Attach the <b>tiedown ropes</b> with the double wind knot, firm but not overstressed; a second wind knot secures the free end.<span class="co">PARAGON STEP 5</span></div>
+      <div class="step">Before leaving, a <b>postflight inspection</b> to ensure no damage was caused during your flight.<span class="co">PARAGON STEP 6 · ACS S1</span></div>
+      <div class="step"><b>Final check of the cockpit:</b> parking brake, master switch and magnetos in the “OFF” position.<span class="co">PARAGON STEP 7</span></div>
+      <div class="step">Remove trash and all carry-on materials; doors, windows and vents <b>closed</b>.<span class="co">PARAGON STEP 8</span></div>
+    </div>
+    <div class="col w40">
+      <div class="draw-box" style="flex:0 0 360px">
+        <svg class="dw" viewBox="0 0 640 400">
+          <use href="#ac-top" class="acft" transform="translate(320 200) scale(5.4)"/>
+          <circle cx="170" cy="215" r="7" fill="#ffb21f"/><circle cx="470" cy="215" r="7" fill="#ffb21f"/><circle cx="320" cy="320" r="7" fill="#ffb21f"/>
+          <path class="draw" data-d=".4" d="M170 215L60 330" stroke="#ffb21f" stroke-width="5" fill="none"/>
+          <path class="draw" data-d=".8" d="M470 215L580 330" stroke="#ffb21f" stroke-width="5" fill="none"/>
+          <path class="draw" data-d="1.2" d="M320 320V390" stroke="#ffb21f" stroke-width="5" fill="none"/>
+          <text class="lbl b" x="20" y="380" data-d="1.4" style="fill:#ffb21f">wing rings</text>
+          <text class="lbl b" x="340" y="380" data-d="1.6" style="fill:#ffb21f">tail skid</text>
+          <g class="b" data-d="1.8"><circle cx="320" cy="95" r="8" fill="#2ad8f0"/><path d="M330 88L350 42" stroke="#2ad8f0" stroke-width="2"/><text class="lbl" x="345" y="32" style="fill:#2ad8f0">control wheel: seat belt</text></g>
+        </svg>
+      </div>
+      <div class="call poh b"><span class="lbl">POH 4.5q · 8.9(d)(5)</span>“Flaps … VERIFY RETRACTED · Control wheel … SECURED WITH BELTS · Wheel chocks … IN PLACE · Tie downs … SECURE.” “Secure tie-down ropes to the wing tie-down rings and to the tail skid at approximately 45 degree angles to the ground.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6 pp. 102–103, Task F steps 4–8 · POH VB-2960 §4.5q pp. 4-24, 4-25 · §8.9(d) p. 8-9 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon caution (p. 103): high winds, thunderstorms and jet blast from large aircraft can damage a loosely secured aircraft, so tighten the ropes to firmly secure the airplane. POH 8.9(d): with non-synthetic rope, leave enough slack to avoid damage if the ropes contract; for high winds also tie down from the landing gear forks and secure the rudder; remove the pitot cover before flight. POH 4.5q p. 4-25: the rudder is held in position by its connections to the nose wheel steering and normally does not have to be secured.</p><p>Paragon completion standard for Task F: the pilot safely and securely parks the plane in the appropriate parking location, completes the appropriate checklists, and conducts a postflight inspection.</p></aside>
+</section>
+
+<!-- 15 WALK-AROUND -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag wh">AFH 2-23</span>Postflight inspection · S1 · R1</div>
+  <h2 class="b sm">The postflight walk-around looks for what the flight did to the airplane</h2>
+  <div class="row c">
+    <div class="draw-box w60">
+      <svg class="dw" viewBox="0 0 1100 720">
+        <use href="#ac-top" class="acft" transform="translate(550 370) scale(7)"/>
+        <path id="walk" class="ghost" d="M550 110C700 110 800 230 800 370S700 640 550 640 300 510 300 370 400 110 550 110"/>
+        <path class="path draw" data-dur="3" d="M550 110C700 110 800 230 800 370S700 640 550 640 300 510 300 370 400 110 550 110"/>
+        <circle r="12" fill="#3fe08f"><animateMotion dur="9s" repeatCount="indefinite" path="M550 110C700 110 800 230 800 370S700 640 550 640 300 510 300 370 400 110 550 110"/></circle>
+        <g style="font:600 28px 'B612 Mono',monospace">
+        <g class="b" data-d="1" fill="#ffb21f"><circle cx="550" cy="185" r="10"/><path d="M540 182L280 110" stroke="#ffb21f" stroke-width="2"/><text class="lbl-lg" x="10" y="50" style="fill:#ffb21f">COWLING</text><text x="10" y="88">oil/fuel streaks</text><text x="10" y="124">oil breather</text></g>
+        <g class="b" data-d="1.4" fill="#ffb21f"><circle cx="560" cy="160" r="10"/><path d="M570 155L830 70" stroke="#ffb21f" stroke-width="2"/><text class="lbl-lg" x="840" y="50" style="fill:#ffb21f">INLETS</text><text x="840" y="88">obstructions</text></g>
+        <g class="b" data-d="1.8" fill="#ffb21f"><circle cx="700" cy="370" r="10"/><path d="M710 370H830" stroke="#ffb21f" stroke-width="2"/><text class="lbl-lg" x="840" y="355" style="fill:#ffb21f">UNDER WINGS</text><text x="840" y="393">fuel stains</text></g>
+        <g class="b" data-d="2.2" fill="#ffb21f"><circle cx="610" cy="400" r="10"/><path d="M615 410L830 580" stroke="#ffb21f" stroke-width="2"/><text class="lbl-lg" x="840" y="585" style="fill:#ffb21f">GEAR · TIRES</text><text x="840" y="623">brake fluid</text><text x="840" y="659">leaks</text></g>
+        <g class="b" data-d="2.6" fill="#2ad8f0"><circle cx="390" cy="370" r="10"/><path d="M380 370H250" stroke="#2ad8f0" stroke-width="2"/><text class="lbl-lg" x="10" y="355" style="fill:#2ad8f0">PITOT</text><text x="10" y="393">cover on</text></g>
+        </g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 2-23 · Securing and servicing</span>“After engine shutdown and deplaning passengers, the pilot should accomplish a post-flight inspection. This includes a walk around to inspect the general condition of the aircraft.”</div>
+      <div class="call pf b"><span class="lbl">Paragon F step 6</span>“Finding discrepancies now will help eliminate delays in upcoming flights.”</div>
+      <div class="call tip b"><span class="lbl">Instrument eye</span>Include the items the IFH asks IFR pilots to watch at preflight: antennas, static wicks, pitot tube and static ports (IFH 11-4).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 2-23 · Paragon P100i V1.6 p. 102 step 6 · IFH FAA-H-8083-15B p. 11-4 · POH VB-2960 §4.5a (pitot/static head, antennas, static wicks) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 2-23 list: near and around the cowling for oil or fuel streaks and around the oil breather for excessive oil discharge; under wings and other fuel tank locations for fuel stains; landing gear and tires for damage and brakes for leaking hydraulic fluid; cowling inlets for obstructions.</p><p>IFH 11-4: pilots intending to fly IFR should pay particular attention to the alternator belt, antennas, static wicks, anti-icing/deicing equipment, pitot tube, and static ports. The same eye on the postflight catches damage before the next IFR pilot finds it.</p></aside>
+</section>
+
+<!-- 16 SERVICING -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Servicing requirements · S1</span>Oil and fuel</div>
+  <h2 class="b">Servicing needs go on the record the same way discrepancies do</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v"><span class="count" data-to="8">0</span><small>qt</small></div><div class="k">Oil capacity</div><div class="s2">POH 8.19 · minimum safe quantity 2 qt</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="5">0</span>–6<small>qt</small></div><div class="k">Normal level, 1–2 h local flight</div><div class="s2">Paragon p. 35 · add a full quart at a time</div></div>
+    <div class="stat b"><div class="v" style="font-size:64px">100 / 100LL</div><div class="k">Minimum fuel grade</div><div class="s2">POH 8.21(b)</div></div>
+  </div>
+  <div class="row" style="margin-top:30px">
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 2-23</span>“Oil levels should be checked and quantities brought to AFM/POH levels. Fuel should be added based on the immediate use of the airplane.” If the airplane will be inactive, filling the tanks prevents water condensation.</div>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon p. 35</span>“See Dispatch if your aircraft requires oil.” Do not over-tighten the dipstick: turn it lightly until it stops, then a 1/4 turn more.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §8.19 p. 8-13, §8.21(b) p. 8-13 · Paragon P100i V1.6 p. 35 · AFH FAA-H-8083-3C p. 2-23</div>
+  <aside class="notes"><p>ACS S1 asks the applicant to document “discrepancies and servicing requirements, if any.” At Paragon that means dispatch: tell them if the airplane needs oil or fuel, the same way you report a squawk.</p></aside>
+</section>
+
+<!-- 17 SECTION RECORD -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag am">Record &amp; decide</span>IR.VIII.A.K1 · CFII.X.A 2</div>
+  <h2 class="b" style="font-size:100px">Why the write-up must exist<br>before the next IFR flight</h2>
+</section>
+
+<!-- 18 HOW TO DOCUMENT -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">K1</span>Procedures for documenting discrepancies</div>
+  <h2 class="b sm">At Paragon a squawk goes to dispatch and into the maintenance record, not into your memory</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 1000 580">
+        <path id="sq" class="path draw" data-dur="2.6" d="M300 110V205H690V345H300V485H690"/>
+        <g class="b" data-d=".3"><rect x="20" y="20" width="560" height="90" rx="10" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text class="lbl-lg" x="44" y="58" style="fill:#2ad8f0">1 · NOTICE</text><text class="lbl" x="44" y="92" style="fill:#2ad8f0">in flight · at shutdown · walk-around</text></g>
+        <g class="b" data-d=".9"><rect x="400" y="160" width="580" height="90" rx="10" fill="#0b1424" stroke="#ffb21f" stroke-width="3"/><text class="lbl-lg" x="424" y="198" style="fill:#ffb21f">2 · TELL DISPATCH</text><text class="lbl" x="424" y="232" style="fill:#ffb21f">a mechanic takes a look</text></g>
+        <g class="b" data-d="1.5"><rect x="20" y="300" width="560" height="90" rx="10" fill="#0b1424" stroke="#ffb21f" stroke-width="3"/><text class="lbl-lg" x="44" y="338" style="fill:#ffb21f">3 · MAINTENANCE LOG ENTRY</text><text class="lbl" x="44" y="372" style="fill:#ffb21f">or discrepancy record</text></g>
+        <g class="b" data-d="2.1"><rect x="400" y="440" width="580" height="90" rx="10" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><text class="lbl-lg" x="424" y="478" style="fill:#3fe08f">4 · NEXT PILOT</text><text class="lbl" x="424" y="512" style="fill:#3fe08f">checks squawks at preflight planning</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#sq" data-dur="6" data-scale="1.1" data-d="1" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call pf b"><span class="lbl">Paragon p. 98 · preflight note</span>“If at anytime in the preflight inspection a discrepancy is discovered, notify dispatch for a mechanic to take a look.”</div>
+      <div class="call pf b"><span class="lbl">Paragon p. 97 · Task A step 8</span>“Check for aircraft discrepancies (‘squawks’) and verify all required inspections have been complied with…”</div>
+      <div class="call faa b"><span class="lbl">PHAK 9-9, 9-10 · 91.213(d)</span>If deactivating or removing an inoperative item “involves maintenance (removal always will), it must be accomplished by certificated maintenance personnel and recorded in accordance with 14 CFR part 43.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 pp. 97, 98, 260 (“Make a maintenance log entry”; school procedure: Paragon Flight Training Safety Procedures, “Aircraft Discrepancies”) · PHAK FAA-H-8083-25C pp. 9-9, 9-10 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The Standards Manual refers the details of the discrepancy process to a separate document, the Paragon Flight Training Safety Procedures, “Aircraft Discrepancies.” That document is not one of this deck's sources: use the school's actual form and follow dispatch's instructions.</p><p>Preventive maintenance done by a pilot (14 CFR part 43, appendix A) is recorded in the maintenance record with a description of the work, the date, and the pilot's name, signature, certificate number and type of certificate (PHAK 9-10).</p></aside>
+</section>
+
+<!-- 19 INOP DECISION -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">CFII 2 · PHAK 9-9</span>Inoperative equipment</div>
+  <h2 class="b sm">Your write-up starts the next pilot's 91.213(d) decision</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 1100 720">
+        <path class="draw" data-d=".4" data-dur="2.4" d="M30 48V640" stroke="#2ad8f0" stroke-width="4" fill="none" stroke-dasharray="10 8" data-keepdash/>
+        <g class="lbl">
+          <g class="b" data-d=".2"><rect x="50" y="15" width="700" height="62" rx="8" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text x="70" y="55">Inoperative item found → maintenance log entry</text></g>
+          <g class="b" data-d=".6"><rect x="50" y="105" width="700" height="62" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/><text x="70" y="145">Pilot preventive maintenance possible?</text></g>
+          <g class="b" data-d="1"><rect x="50" y="195" width="700" height="62" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/><text x="70" y="235">Required by equip. list / kind of operation?</text></g>
+          <g class="b" data-d="1.4"><rect x="50" y="285" width="700" height="62" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/><text x="70" y="325">Required by type certification (TCDS)?</text></g>
+          <g class="b" data-d="1.8"><rect x="50" y="375" width="700" height="62" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/><text x="70" y="415">Required by an AD?</text></g>
+          <g class="b" data-d="2.2"><rect x="50" y="465" width="700" height="62" rx="8" fill="#0b1424" stroke="#2a3a58" stroke-width="3"/><text x="70" y="505">Required by 91.205, 91.207, etc.?</text></g>
+          <g class="b" data-d="2.6"><rect x="50" y="565" width="700" height="100" rx="8" fill="#0b1424" stroke="#3fe08f" stroke-width="3"/><text x="70" y="605" style="fill:#3fe08f">All NO: remove, or deactivate and placard</text><text x="70" y="645" style="fill:#3fe08f">INOPERATIVE · pilot risk assessment</text></g>
+          <g class="b" data-d="1"><rect x="810" y="105" width="270" height="62" rx="8" fill="#0b1424" stroke="#2ad8f0" stroke-width="3"/><text x="830" y="145" style="fill:#2ad8f0">YES: fix, log it</text></g>
+          <g class="b" data-d="2.4"><rect x="810" y="240" width="270" height="250" rx="8" fill="rgba(255,77,94,.12)" stroke="#ff4d5e" stroke-width="3"/><text x="830" y="300" style="fill:#ff4d5e">ANY YES:</text><text x="830" y="345" style="fill:#ff4d5e">unairworthy,</text><text x="830" y="390" style="fill:#ff4d5e">maintenance</text><text x="830" y="435" style="fill:#ff4d5e">required</text></g>
+        </g>
+        <path class="draw" data-d="1" d="M750 136H804" stroke="#2ad8f0" stroke-width="4" fill="none" marker-end="url(#arw-cy)"/>
+        <path class="draw" data-d="2.2" d="M750 226H780V496H750M750 316H780M750 406H780M780 365H804" stroke="#ff4d5e" stroke-width="4" fill="none"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">PHAK 9-9</span>When inoperative equipment is found before departure, “the decision should be to cancel the flight, obtain maintenance prior to flight, or to defer the item or equipment.” A deferred item is deactivated or removed and placarded INOPERATIVE.</div>
+      <div class="call warn b"><span class="lbl">PHAK 9-9</span>“Maintenance deferrals are not used for inflight discrepancies. The manufacturer's AFM/POH procedures are to be used in those situations.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Appendix B p. 260, Inoperative Equipment Flow Chart (redrawn, shortened) · PHAK FAA-H-8083-25C pp. 9-9, 9-10 · AFH FAA-H-8083-3C pp. 1-4, 2-3 (91.205, 91.213)</div>
+  <aside class="notes"><p>Paragon's chart (derived from AC 91-67A, chapter 4) asks, in order: can pilot-performed maintenance (14 CFR 43 appendix A) fix it; is it required by the aircraft equipment list or the kinds of operation (POH Section 2 and Section 6); by the TCDS; by an AD; by 91.205, 91.207 and similar. Any yes: the aircraft is unairworthy and maintenance is required. Otherwise remove it, or deactivate and placard it inoperative, and the pilot conducts a risk assessment.</p><p>PHAK 9-10: a deactivation that involves maintenance must be done by certificated maintenance personnel and recorded per part 43. Deferral “is not to be taken lightly,” especially when other items are already inoperative.</p></aside>
+</section>
+
+<!-- 20 IFR MINIMUM EQUIPMENT -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag">POH 2.25 (y) · 2.29</span>What the P100i needs for IFR</div>
+  <h2 class="b sm">An item that is optional VFR can ground the airplane for IFR, so the write-up must say which unit failed</h2>
+  <div class="row">
+    <div class="col">
+      <table class="t b">
+        <tr><th>Equipment (number installed)</th><th>VFR</th><th>IFR</th></tr>
+        <tr><td class="k">PFD (1)</td><td class="n">1 ⁽¹⁾</td><td class="n">1</td></tr>
+        <tr><td class="k">GNX 375 (1)</td><td class="n">0</td><td class="n">1 ⁽³⁾</td></tr>
+        <tr><td class="k">ADAHRS (1)</td><td class="n">0</td><td class="n">1</td></tr>
+        <tr><td class="k">Magnetometer (1)</td><td class="n">0</td><td class="n">1</td></tr>
+        <tr><td class="k">Standby instrument: attitude (1)</td><td class="n">0</td><td class="n">1</td></tr>
+        <tr><td class="k">Standby instrument: airspeed (1)</td><td class="n">1 ⁽¹⁾</td><td class="n">1</td></tr>
+        <tr><td class="k">Standby instrument: altimeter (1)</td><td class="n">1 ⁽¹⁾</td><td class="n">1</td></tr>
+        <tr><td class="k">Non-stabilized magnetic compass (1)</td><td class="n">1</td><td class="n">1</td></tr>
+        <tr><td class="k">Engine indicating system ⁽²⁾ (1)</td><td class="n">1</td><td class="n">1</td></tr>
+      </table>
+    </div>
+    <div class="col w40">
+      <div class="call poh b" style="font-size:19px"><span class="lbl">POH 2.25 (y) notes (1)–(3)</span>(1) “For VFR operations under 14 CFR Part 91, the aircraft must have at least one source of altitude and airspeed information. These may be from either the PFD or the standby instrument.” (2) “The following engine indications must be functional on the EIS display: Tachometer, Oil Pressure, Oil Temperature, and Fuel Quantity.” (3) “The GNX 375 GPS/Navigator is not required for IFR operations if a functional VHF Nav 2 source with acceptable signal reception is used for course guidance.”</div>
+      <p class="dim b" style="font-size:19px;margin:6px 0 10px">The school calls this radio Nav 1 (GNC 255A).</p>
+      <div class="call warn b"><span class="lbl">POH 7-29 · Paragon p. 76</span>“The standby instrument must be checked for proper operation prior to flight. IFR flight is prohibited when any component of the standby instrument is inoperative.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.25(y) p. 2-17 (minimum fully functional equipment) · §7 p. 7-29 · Paragon P100i V1.6 p. 76</div>
+  <aside class="notes"><p>POH note (3) literally says “a functional VHF Nav 2 source”; that is the GNC 255A, which the school calls Nav 1.</p><p>This is why CFII element 2 says “prior to next IFR flight.” A failed G5 attitude function does not stop a VFR flight under this table, but it makes the airplane unusable for IFR. The next pilot can only apply this table if the write-up names the unit and the function that failed.</p></aside>
+</section>
+
+<!-- 21 VOR RECORD -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag wh">IFH 9-16 · AIM 1-1-4 · IPPH 2-30</span>Calibration record · VOR</div>
+  <h2 class="b sm">A VOR used for IFR needs a check, and a record of it, within the last 30 days</h2>
+  <div class="row">
+    <div class="col w45">
+      <figure class="fig b"><div class="im"><img src="img/ipph-2-51.webp" alt="FAA illustration of a VOR checkpoint sign reading VOR 116.4, 147 degrees, 4.1 nautical miles, labeled DME and VOR check radial"></div>
+        <figcaption><b>Figure 2-51.</b> VOR checkpoint signs. IPPH p. 2-30</figcaption></figure>
+      <figure class="fig b"><div class="im"><img src="img/ipph-2-50.webp" alt="FAA example table of VOR test facilities listing facility names, frequencies and type of VOT facility"></div>
+        <figcaption><b>Figure 2-50.</b> VOR test facilities (VOT) frequencies. IPPH p. 2-30</figcaption></figure>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Check</th><th>Max error</th></tr>
+        <tr><td class="k">VOT (FAA or repair station)</td><td class="n">±4°</td></tr>
+        <tr><td class="k">Certified ground checkpoint</td><td class="n">±4°</td></tr>
+        <tr><td class="k">Certified airborne checkpoint</td><td class="n">±6°</td></tr>
+        <tr><td class="k">Dual VOR, same station</td><td class="n">4° between</td></tr>
+      </table>
+      <div class="call faa b"><span class="lbl">IFH 9-16</span>14 CFR part 91 “provides for certain VOR equipment accuracy checks, and an appropriate endorsement, within 30 days prior to flight under IFR.”</div>
+      <div class="call faa b"><span class="lbl">AIM 1-1-4 e</span>For a repair-station VOT, “a representative of the repair station must make an entry into the aircraft logbook or other permanent record certifying to the radial accuracy and the date of transmission.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B pp. 9-16, 9-17 · AIM 1-1-4 · IPPH FAA-H-8083-16B pp. 2-29 – 2-31, Figures 2-50, 2-51 · AFH p. 2-3 (91.171)</div>
+  <aside class="notes"><p>VOT use: tune the VOT, center the CDI; the OBS should read 0° FROM or 180° TO (an RMI reads 180° on any OBS setting). Ground checkpoint: tune and identify, set the published radial, CDI centered; IPPH adds ±0.5 NM of the posted distance. Errors beyond ±4° (ground) or ±6° (airborne): IFR flight must not be attempted without first correcting the source of the error. No correction other than the manufacturer's correction card figures may be applied.</p><p>AIM 1-1-4 c also recommends yearly recalibration by an authorized repair facility. A failed check is itself a discrepancy to write up.</p></aside>
+</section>
+
+<!-- 22 OTHER CALIBRATIONS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag wh">AFH 2-3 · PHAK 9-9 · IFH 5-36</span>Calibration and inspection records</div>
+  <h2 class="b sm">The IFR instruments carry their own due dates, and the records prove them</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/afh-2-4.webp" alt="FAA sample airworthiness checklist listing airplane documents, airplane inspections such as annual, 100 hour, VOR 30 day, altimeter 24 months and static system and encoder 24 months, and required equipment"></div>
+      <figcaption><b>Figure 2-4.</b> A sample airworthiness checklist used by pilots to inspect an aircraft. AFH p. 2-3</figcaption></figure>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="30">0</span><small>days</small></div><div class="k">VOR check · IFR</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="24">0</span><small>cal mo</small></div><div class="k">Static system · encoder · 91.411</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="24">0</span><small>cal mo</small></div><div class="k">Transponder · 91.413</div></div>
+      </div>
+      <div class="row" style="gap:24px">
+        <figure class="fig b w55"><div class="im"><img src="img/phak-8-35.webp" alt="FAA example compass correction card showing the compass heading to steer for each magnetic heading with radios on and off"></div>
+          <figcaption><b>Figure 8-35.</b> Compass correction card. PHAK p. 8-25</figcaption></figure>
+        <div class="col"><div class="call faa b" style="font-size:22px"><span class="lbl">PHAK 8-25</span>The AMT records the remaining compass error on the card. “Only AMTs can adjust the compass or complete the compass correction card.”</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 2-2, 2-3, Figure 2-4 · PHAK FAA-H-8083-25C p. 8-25 Figure 8-35, p. 9-9 · IFH FAA-H-8083-15B p. 5-36</div>
+  <aside class="notes"><p>AFH 2-3 list: static system and encoder certification within the preceding 24 calendar months, required for IFR flight in controlled airspace (91.411); transponder within 24 calendar months (91.413); 30-day VOR check (91.171); ELT inspection within 12 months and ELT battery due (91.207). IFH 5-36 adds the preflight item: confirm in the aircraft records that the altimeter and static system have been checked within the past 24 calendar months, and the ELT battery replacement date.</p><p>This is the “calibration” half of CFII element 2: the next pilot can only verify these dates from a written record.</p></aside>
+</section>
+
+<!-- 23 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">05</div>
+  <div class="kick b"><span class="tag gr">ACS · PTS</span>Every element</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 24 ELEMENTS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">IR.VIII.A · CFII.X.A</span>Every element, where it is taught</div>
+  <h2 class="b sm">Three ACS elements and two PTS items, all in this lesson</h2>
+  <div class="el b"><span class="c ck">K1</span><span class="x"><b>Procedures for documenting in-flight/postflight discrepancies.</b><span class="why">Dispatch, maintenance log or discrepancy record, Hobbs/tach on the dispatch sheet (Paragon pp. 41, 97, 98, 102, 260; PHAK 9-10).</span></span></div>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Performance and documentation of postflight inspection and aircraft discrepancies.</b><span class="why">Next slide: identify, assess, mitigate.</span></span></div>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Conduct a postflight inspection and document discrepancies and servicing requirements, if any.</b><span class="why">Paragon Task F steps 1–8, AFH 2-23 walk-around, oil and fuel servicing.</span></span></div>
+  <div class="el b"><span class="c ck">1</span><span class="x"><b>Importance of noting instruments and navigation equipment for improper operation.</b><span class="why">CAS miscompares, pitot-static signatures, red X, VOR modulation, IFH shutdown scan.</span></span></div>
+  <div class="el b"><span class="c ck">2</span><span class="x"><b>Reasons for making a written record of improper operation or failure and/or calibration of instruments prior to next IFR flight.</b><span class="why">91.213(d) decision, POH IFR equipment table, 30-day VOR record, 24-month static and transponder records.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 24 · FAA-S-8081-9E p. 48 (element text quoted)</div>
+  <aside class="notes"><p>The Instrument applicant is evaluated on doing it: the evaluator will watch the postflight and the write-up. The CFII applicant is evaluated on describing elements 1 and 2 with instructional knowledge: be ready to teach the “why” with examples from this airplane.</p></aside>
+</section>
+
+<!-- 25 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">IR.VIII.A.R1</span>Identify · assess · mitigate</div>
+  <h2 class="b sm">The risk is an unrecorded problem waiting for the next pilot in IMC</h2>
+  <div class="grid g3">
+    <div class="card b"><h3 class="am">Identify</h3><p>A postflight skipped or rushed; a squawk kept in your head; a fault that cleared itself; Hobbs/tach not written; a servicing need not passed on.</p></div>
+    <div class="card b"><h3 class="rd">Assess</h3><p>The next pilot may depart into IFR with an item the POH requires (2.25 y) or with a G5 component inoperative, which prohibits IFR. Tach time is used for 100-hour and AD tracking, so wrong times corrupt the maintenance picture.</p></div>
+    <div class="card b"><h3 class="gr">Mitigate</h3><p>IFH shutdown scan; Paragon Task F every flight; tell dispatch and log every squawk; Hobbs and tach twice per flight; next pilot checks squawks at preflight.</p></div>
+  </div>
+  <div class="call faa b" style="margin-top:28px"><span class="lbl">PHAK 2-17 · CARE checklist, Reality</span>“If you find a maintenance discrepancy and then find yourself saying that it is ‘probably’ okay to fly with it anyway, you need to revisit the consequences part of this checklist.”</div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-8C p. 24 (R1) · PHAK FAA-H-8083-25C p. 2-17 · IFH p. 5-38 · POH VB-2960 §2.25(y), p. 7-29 · Paragon P100i V1.6 pp. 41, 97, 102</div>
+  <aside class="notes"><p>If the next renter knows nothing of what you know about this airplane right now, the risk has not been mitigated.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

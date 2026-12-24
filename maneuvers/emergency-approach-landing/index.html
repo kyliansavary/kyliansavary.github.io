@@ -1,0 +1,783 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emergency Approach and Landing (Simulated) · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Emergency Approach and Landing (Simulated)","codes":["PA.IX.B","CA.IX.B","AI.XII.B"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"PA.IX.B":["K1","K2a","K2b","K2c","K3","K4","K5","K6","R1","R2","R3","R4","R5","R6","S1","S2","S3","S4","S5","S6"],
+"CA.IX.B":["K1","K2a","K2b","K2c","K3","K4","K5","K6","R1","R2","R3","R4","R5","R6","S1","S2","S3","S4","S5","S6"],
+"AI.XII.B":["K1","K2a","K2b","K2c","K3","K4","K5","K6","K7","R1","R2","R3","R4","R5","R6","S1","S2","S3","S4","S5","S6","S7"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag rd">Emergency operations</span>Private · Commercial · CFI</div>
+  <h1 class="b" style="margin-top:26px">Emergency<br>Approach<br>&amp; Landing</h1>
+  <div class="sub b">Engine out · 76 KIAS · fly to the key</div>
+  <div class="codes b"><span><b>PA.IX.B</b> Private ACS-6C</span><span><b>CA.IX.B</b> Commercial ACS-7B</span><span><b>AI.XII.B</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:110px;top:130px;width:860px;height:760px">
+    <svg class="dw" viewBox="0 0 1000 880">
+      <path d="M260 800L880 800L960 700L340 700Z" class="ground"/>
+      <path d="M430 770L780 770L800 742L450 742Z" fill="#2a3346" stroke="#4a5568" stroke-width="2"/>
+      <path d="M470 756H760" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="18 14"/>
+      <circle class="pt" cx="700" cy="756" r="9"/>
+      <line x1="700" y1="200" x2="700" y2="756" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="10 10"/>
+      <path id="hero" class="path draw" data-dur="3.4" d="M20 40C180 60 330 130 470 200A230 62 0 0 0 930 210A230 62 0 0 0 470 330A230 62 0 0 0 930 340A230 62 0 0 0 470 450C520 520 600 560 700 560H860C930 560 950 640 900 680C850 720 780 756 700 756H500"/>
+      <text class="lbl b" x="30" y="110" data-d="1">THROTTLE CLOSED</text>
+      <text class="lbl b" x="740" y="150" data-d="1.4" style="fill:#ff4fd8">SPIRAL OVER THE FIELD</text>
+      <text class="lbl b" x="720" y="530" data-d="1.8" style="fill:#2ad8f0">DOWNWIND KEY</text>
+      <text class="lbl b" x="470" y="840" data-d="2.2" style="fill:#ffb21f">TOUCHDOWN POINT</text>
+      <use href="#ac-top" class="fly acft" data-path="#hero" data-dur="10" data-scale="1.3" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers the simulated emergency approach and landing for three tests: Private (PA.IX.B), Commercial (CA.IX.B) and Flight Instructor (AI.XII.B). The skill elements are the same on all three; the CFI adds common errors (K7, S7) and must demonstrate and explain at the same time.</p><p>Flown in the Piper Pilot 100i using the Paragon Standards Manual P100i V1.6 procedure (Landings, Task E). Airplane numbers come from the PA-28-181 POH VB-2960.</p></aside>
+</section>
+
+<!-- 2 ROUTE -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from the first second to the examiner's checklist</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 560">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 140C260 140 300 430 480 430S720 150 880 150 1080 420 1280 420 1460 160 1640 230"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="80">1 · Why</text><text class="lbl" x="20" y="50">objective · types · mindset</text></g>
+      <g class="b" data-d=".8"><circle cx="480" cy="430" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="390" y="495">2 · Knowledge</text><text class="lbl" x="390" y="528">glide · wind · energy · ELT · ATC</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="150" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="800" y="90">3 · P100i procedure</text><text class="lbl" x="800" y="60">Paragon ABCDEFG · POH checklists</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1170" y="485">4 · ACS standards</text><text class="lbl" x="1170" y="518">tolerance · risks · skills</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="230" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1450" y="170">5 · Common errors</text><text class="lbl" x="1450" y="140">error → FAA fix</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS · AFH 9-28</span>Objective</div>
+  <h2 class="b">Turn a dead engine into a planned, controlled landing</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="call faa b"><span class="lbl">CFI ACS AI.XII.B · objective</span>“To determine the applicant understands power failure at altitude and associated emergency approach and landing procedures, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.”</div>
+      <p class="lead b" style="font-size:30px">The AFH goal of simulated emergency landings is to develop the pilot's</p>
+      <ul class="b">
+        <li class="b"><b>accuracy, judgment and planning</b></li>
+        <li class="b"><b>procedures</b> and <b>confidence</b> when little or no power is available</li>
+      </ul>
+    </div>
+    <div class="draw-box">
+      <svg class="dw" viewBox="0 0 1000 620">
+        <rect x="0" y="520" width="1000" height="100" class="ground"/>
+        <path d="M640 522H900" stroke="#4a5568" stroke-width="10"/>
+        <circle class="pt" cx="700" cy="522" r="10"/>
+        <path id="obj" class="path draw" data-dur="2.8" d="M20 110H230C280 110 300 100 330 112L700 520"/>
+        <g class="b" data-d=".6"><circle cx="230" cy="110" r="10" fill="#ff4d5e"/><text class="lbl" x="150" y="80" style="fill:#ff4d5e">THROTTLE IDLE</text></g>
+        <g class="b" data-d="1.1"><text class="lbl" x="250" y="160" style="fill:#2ad8f0">hold altitude, slow to 76</text></g>
+        <g class="b" data-d="1.6"><text class="lbl" x="490" y="280" style="fill:#ff4fd8">trimmed glide · 76 KIAS</text></g>
+        <g class="b" data-d="2.2"><text class="lbl" x="620" y="575" style="fill:#ffb21f">SELECTED FIELD</text></g>
+        <use href="#ac-side" class="fly acft" data-side data-path="#obj" data-dur="6" data-scale="2" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 p. 81 (AI.XII.B objective) · ACS-6C p. 51 · ACS-7B p. 52 · AFH FAA-H-8083-3C p. 9-28 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The Private and Commercial objective reads: “To determine the applicant exhibits satisfactory knowledge, risk management, and skills associated with emergency approach and landing procedures.” The CFI version adds “provide effective instruction.”</p><p>AFH p. 9-28: the instructor gives the simulated emergency by retarding the throttle and calling “simulated emergency landing.” It may be given in any configuration.</p></aside>
+</section>
+
+<!-- 4 TYPES -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 18-1</span>Types of emergency landings</div>
+  <h2 class="b">Forced, precautionary or ditching: know which one you are flying</h2>
+  <div class="grid g3">
+    <div class="card b"><h3 class="rd">Forced landing</h3><p>An immediate landing, on or off an airport, necessitated by the <b>inability to continue further flight</b>. Typical example: an airplane forced down by engine failure. <b>This task.</b></p></div>
+    <div class="card b"><h3 class="am">Precautionary landing</h3><p>A premeditated landing, on or off an airport, when further flight is <b>possible but inadvisable</b>: deteriorating weather, being lost, fuel shortage, gradually developing engine trouble.</p></div>
+    <div class="card b"><h3 class="cy">Ditching</h3><p>A forced or precautionary landing <b>on water</b>.</p></div>
+  </div>
+  <div class="row" style="margin-top:30px;flex:0 0 auto">
+    <div class="call faa b col"><span class="lbl">AFH 18-1</span>A precautionary landing is generally less hazardous than a forced landing: more time for terrain selection and planning, and power is available to correct errors.</div>
+    <div class="call warn b col"><span class="lbl">The trap</span>Too many situations calling for a precautionary landing are allowed to develop into forced landings when the pilot uses wishful thinking instead of reason.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C, Chapter 18, p. 18-1</div>
+  <aside class="notes"><p>Low oil pressure with normal oil temperature, ten miles from the airport: the POH (3-17) says it may be advisable to land off airport while power is still available if other signs of oil pressure loss appear and an airport is not close. That is a precautionary landing, and it beats a forced one.</p></aside>
+</section>
+
+<!-- 5 PSYCHOLOGY -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">AFH 18-1 · 18-2</span>Psychological hazards · R6</div>
+  <h2 class="b">Three mental traps can hurt you more than the engine</h2>
+  <div class="grid g3">
+    <div class="card b"><h3 class="am">1 · Reluctance to accept it</h3><p>The mind freezes. Errors: <b>failure to lower the nose</b> to keep flying speed, delay in choosing the field, indecision, fixing the problem at the expense of airplane control.</p></div>
+    <div class="card b"><h3 class="am">2 · Undue concern about getting hurt</h3><p>Fear is useful; <b>panic</b> invites what we most want to avoid. Survival records favor pilots who keep their composure. Success is as much a matter of the mind as of skill.</p></div>
+    <div class="card b"><h3 class="am">3 · Desire to save the airplane</h3><p>Leads to a <b>180° turn back with too little altitude</b>, stretching the glide to a nicer field, and accepting an approach with no margin for error.</p></div>
+  </div>
+  <div class="call tip b" style="margin-top:30px"><span class="lbl">AFH 18-2</span>There are times when a pilot should be more interested in sacrificing the airplane so that the occupants can safely walk away from it.</div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 18-1, 18-2 · ACS PA.IX.B.R6 (distractions, task prioritization)</div>
+  <aside class="notes"><p>The AFH notes the “desire to save the airplane” trap is fed by training itself: a student who always finds a nice field when the instructor pulls the throttle may ignore basic airmanship to avoid damaging the airplane. Vary the scenarios: sometimes put the student over terrain where damage is unavoidable and discuss the best crash landing.</p></aside>
+</section>
+
+<!-- 6 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Knowledge</span>K1–K6 · AI K7</div>
+  <h2 class="b" style="font-size:100px">Glide, wind, energy<br>and who can help</h2>
+</section>
+
+<!-- 7 L/D MAX -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2a</span>Importance of best glide speed and its relationship to distance</div>
+  <h2 class="b">Best glide speed is the airspeed of maximum lift-to-drag</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/afh-3-23.webp" alt="FAA graph of lift-to-drag ratio versus angle of attack: the curve rises steeply to a peak marked L/D max, then falls off as angle of attack keeps increasing"></div>
+      <figcaption><b>Figure 3-23.</b> L/D<sub>MAX</sub>. AFH p. 3-22</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Best glide: the speed at which the airplane travels the <b>greatest forward distance for a given loss of altitude</b> in still air.</li>
+        <li class="b">It occurs at the <b class="cy">highest lift-to-drag ratio (L/D<sub>MAX</sub>)</b>. Faster or slower, drag increases.</li>
+        <li class="b">Drag devices (flaps, gear) steepen the glide. To maximize distance, <b>eliminate drag</b> where possible.</li>
+      </ul>
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="76">0</span><small>KIAS</small></div><div class="k">P100i best glide · flaps 0°</div><div class="s2">POH 3.3 (2,550 lb) · Paragon V<sub>G</sub></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 3-22, 3-23 · PA-28-181 POH VB-2960 §3.3 (p. 3-11) · Paragon P100i V1.6 V-speeds table p. 11</div>
+  <aside class="notes"><p>The POH lists Power Off Glide Speed 76 KIAS at 2,550 lb, flaps 0°. The POH glide range chart and the Paragon V-speed table show 76 KIAS at 2,250 lb. Either way the number to memorize is 76.</p></aside>
+</section>
+
+<!-- 8 TOO FAST TOO SLOW -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2a · R5</span>Speed vs distance</div>
+  <h2 class="b">Too fast or too slow, you land short. Never stretch the glide.</h2>
+  <figure class="fig b" style="flex:0 0 330px"><div class="im"><img src="img/afh-3-24.webp" alt="FAA illustration: three glide paths from the same airplane; the best glide speed path reaches the runway, the too fast and too slow paths both land short"></div>
+    <figcaption><b>Figure 3-24.</b> Best glide speed provides the greatest forward distance. AFH p. 3-22</figcaption></figure>
+  <div class="row" style="margin-top:26px">
+    <div class="call faa b col"><span class="lbl">AFH 3-23 · the cardinal rule</span>“The pilot should not attempt to ‘stretch’ a glide by applying back-elevator pressure and reducing the airspeed below the airplane's recommended best glide speed.” It leads to landing short and can lead to a stall.</div>
+    <div class="call b col"><span class="lbl">Weight</span>Weight does not change the glide angle or distance if the proper speed is flown. A heavier airplane must glide faster to get the same ratio and arrives sooner; the lighter one takes longer.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 3-22, 3-23 (best glide, weight, “stretch” the glide)</div>
+  <aside class="notes"><p>Any change in the gliding airspeed results in a proportional change in distance (AFH 3-22). The instinct when the field looks far is to pull the nose up. Make the student say it: “Pitch for 76. The nose does not make the field closer.”</p></aside>
+</section>
+
+<!-- 9 P100i GLIDE RANGE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2a · R1</span>P100i glide range</div>
+  <h2 class="b">About 1.9 NM of glide for every 1,000 ft above the ground</h2>
+  <div class="row">
+    <div class="draw-box w60">
+      <svg class="dw" viewBox="0 0 1000 640">
+        <g stroke="#1c2a44" stroke-width="1.5">
+          <line x1="100" y1="580" x2="960" y2="580"/><line x1="100" y1="60" x2="100" y2="580"/>
+          <line x1="100" y1="485.5" x2="960" y2="485.5"/><line x1="100" y1="391" x2="960" y2="391"/><line x1="100" y1="296.4" x2="960" y2="296.4"/><line x1="100" y1="201.8" x2="960" y2="201.8"/><line x1="100" y1="107.3" x2="960" y2="107.3"/>
+          <line x1="315" y1="60" x2="315" y2="580"/><line x1="530" y1="60" x2="530" y2="580"/><line x1="745" y1="60" x2="745" y2="580"/><line x1="960" y1="60" x2="960" y2="580"/>
+        </g>
+        <g class="lbl"><text x="24" y="492">2,000</text><text x="24" y="398">4,000</text><text x="24" y="303">6,000</text><text x="24" y="209">8,000</text><text x="10" y="114">10,000</text>
+          <text x="92" y="615">0</text><text x="307" y="615">5</text><text x="515" y="615">10</text><text x="730" y="615">15</text><text x="945" y="615">20</text>
+          <text x="20" y="40">PRESSURE ALTITUDE (FT)</text><text x="700" y="640">GLIDE RANGE (NM)</text></g>
+        <path class="path draw" data-dur="2" d="M100 580L902.7 107.3"/>
+        <g class="b" data-d="2.1"><path d="M100 296.4H581.6V580" stroke="#2ad8f0" stroke-width="3" stroke-dasharray="10 8" fill="none"/><circle cx="581.6" cy="296.4" r="10" fill="#2ad8f0"/><text class="lbl" x="600" y="290" style="fill:#2ad8f0">6,000 ft cruise → 11.2 NM</text></g>
+        <g class="b" data-d="2.6"><path d="M100 457.1H306.4V580" stroke="#ffb21f" stroke-width="3" stroke-dasharray="10 8" fill="none"/><circle cx="306.4" cy="457.1" r="10" fill="#ffb21f"/><text class="lbl" x="325" y="470" style="fill:#ffb21f">2,600 ft terrain → 4.8 NM</text></g>
+        <text class="lbl b" data-d="3" x="420" y="540" style="fill:#3fe08f">11.2 − 4.8 = 6.4 NM over the terrain</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call poh b"><span class="lbl">POH Figure 5-39 conditions</span>Power off, flaps up, 76 KIAS, 2,250 lb gross weight, <b>no wind</b>. Read glide distance from cruise altitude, then subtract the glide distance from terrain altitude.</div>
+      <div class="stats">
+        <div class="stat b"><div class="v">≈<span class="count" data-to="1.9">0</span><small>NM</small></div><div class="k">per 1,000 ft AGL</div><div class="s2">Glide ratio ≈ 11 : 1</div></div>
+      </div>
+      <div class="call warn b"><span class="lbl">POH 2.25 (p) · G3X limitation</span>The Glide Range Ring <b>must not be used</b> to determine gliding distance after an engine failure. Use POH Section 3 and Section 5 data.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 Figure 5-39 (p. 5-31), redrawn · POH §2.25(p) (p. 2-16) · NM per 1,000 ft and glide ratio calculated from the POH example</div>
+  <aside class="notes"><p>Math: 6.4 NM over 3,400 ft of height (6,000 − 2,600). 6.4 ÷ 3.4 = 1.88 NM per 1,000 ft. 6.4 NM × 6,076 ft/NM = 38,886 ft ÷ 3,400 ft ≈ 11.4 to 1. Real-world wind, technique and configuration will shorten this, so plan to a field well inside the number.</p></aside>
+</section>
+
+<!-- 10 BEST GLIDE VS MIN SINK -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2b</span>Difference between best glide speed and minimum sink speed</div>
+  <h2 class="b">Best glide buys distance; minimum sink buys time</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <rect x="0" y="470" width="900" height="90" class="ground"/>
+        <path id="bg" class="path draw" data-dur="2.4" d="M80 110L860 470"/>
+        <path id="ms" class="draw" data-d=".4" data-dur="2.4" d="M80 110L600 470" stroke="#2ad8f0" stroke-width="4" fill="none"/>
+        <circle cx="80" cy="110" r="10" fill="#f7f4ec"/><text class="lbl" x="40" y="80">same altitude</text>
+        <g class="b" data-d="2.4"><circle cx="860" cy="470" r="10" fill="#ff4fd8"/><text class="lbl" x="560" y="525" style="fill:#ff4fd8">BEST GLIDE: farthest distance</text></g>
+        <g class="b" data-d="2.8"><circle cx="600" cy="470" r="10" fill="#2ad8f0"/><text class="lbl" x="160" y="525" style="fill:#2ad8f0">MIN SINK: less distance</text></g>
+        <text class="lbl b" data-d="3.2" x="40" y="400" style="fill:#2ad8f0">lowest sink rate</text><text class="lbl b" data-d="3.2" x="40" y="428" style="fill:#2ad8f0">slower speed</text>
+        <text class="lbl b" data-d="3.4" x="640" y="330" style="fill:#ff4fd8">max L/D · 76 KIAS</text>
+        <use href="#ac-side" class="fly acft" data-side data-path="#bg" data-dur="5" data-scale="1.8" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th></th><th>Best glide</th><th>Minimum sink</th></tr>
+        <tr><td class="k">Maximizes</td><td>Distance flown</td><td>Time in the air</td></tr>
+        <tr><td class="k">Airspeed</td><td>L/D<sub>MAX</sub> · 76 KIAS</td><td>Lower · generally a few knots less</td></tr>
+        <tr><td class="k">Use it to</td><td>Reach a field</td><td>Stay aloft longest (e.g., ditching)</td></tr>
+        <tr><td class="k">Published?</td><td>Yes (POH)</td><td>Not often published</td></tr>
+      </table>
+      <div class="call tip b"><span class="lbl">Teaching point</span>Over the chosen field with altitude to spare, distance no longer matters. Hold best glide anyway: a constant speed makes the glide predictable (AFH 9-28).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 3-23 (minimum sink speed), p. 9-28 (constant gliding speed) · POH §3.3 · drawing by Savary Lesson Plans (angles illustrative)</div>
+  <aside class="notes"><p>AFH 3-23: minimum sink speed maximizes the time the airplane remains in flight; it occurs at a lower airspeed than best glide and results in less distance traveled. The POH does not publish a minimum sink speed for the P100i, so do not invent one.</p></aside>
+</section>
+
+<!-- 11 WIND -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2c · R1</span>Effects of wind on glide distance</div>
+  <h2 class="b">Wind slides your reach downwind: shorter into it, farther with it</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <circle cx="400" cy="300" r="210" class="ghost"/>
+        <text class="lbl" x="230" y="70" style="fill:#8592a8">NO-WIND REACH</text>
+        <circle class="draw" data-d=".6" data-dur="1.6" cx="520" cy="300" r="210" fill="rgba(255,79,216,.07)" stroke="#ff4fd8" stroke-width="4"/>
+        <path class="draw" data-d=".2" d="M40 560H240" stroke="#f7f4ec" stroke-width="5" marker-end="url(#arw-wh)" fill="none"/><text class="lbl" x="40" y="540">WIND</text>
+        <g transform="translate(400 300)"><use href="#ac-top" class="acft" transform="rotate(90) scale(1.5)"/></g>
+        <path class="b" data-d="1.6" d="M190 300H310" stroke="#ff4d5e" stroke-width="4" marker-end="url(#arw)" style="color:#ff4d5e" fill="none"/>
+        <text class="lbl b" data-d="1.8" x="10" y="230" style="fill:#ff4d5e">upwind:</text><text class="lbl b" data-d="1.8" x="10" y="258" style="fill:#ff4d5e">less reach</text>
+        <text class="lbl b" data-d="2" x="745" y="290" style="fill:#3fe08f">downwind:</text><text class="lbl b" data-d="2" x="745" y="318" style="fill:#3fe08f">more reach</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Tailwind:</b> higher groundspeed, the airplane glides <b>farther</b>.</li>
+        <li class="b"><b>Headwind:</b> lower groundspeed, it does <b>not glide as far</b>.</li>
+        <li class="b">The POH chart assumes <b>no wind</b>. A field upwind needs more margin than one downwind.</li>
+        <li class="b">But land <b>into the wind</b> when you can: groundspeed at touchdown is what hurts (next section).</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">AFH 9-28 · reading the wind</span>Windsock, smoke from factories or houses, dust, brush fires, wind farms, or patterns on nearby bodies of water.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 3-23 (wind and gliding distance), p. 9-28, p. 18-3 · POH Figure 5-39 (no-wind data) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The drawing shows the idea behind the AFH text: every second in the glide, the air mass carries the airplane downwind, so the whole reachable area shifts downwind. Glide speed itself does not change with wind.</p></aside>
+</section>
+
+<!-- 12 ATMOSPHERE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K3</span>Effects of atmospheric conditions on emergency approach and landing</div>
+  <h2 class="b sm">Density altitude, wind, icing and darkness all change the emergency</h2>
+  <div class="grid g2">
+    <div class="card b"><h3 class="cy">Density altitude</h3><p>Same indicated airspeed, but <b>higher true airspeed</b>, so higher groundspeed at touchdown and a longer landing distance. Minimum landing distance at 5,000 ft is about <b>16% greater</b> than at sea level (≈ 3.5% per 1,000 ft).</p></div>
+    <div class="card b"><h3 class="cy">Wind</h3><p>Changes glide reach and touchdown groundspeed. A <b>10-knot tailwind</b> increases landing distance by about <b>21%</b>. High weight, high density altitude and an unfavorable wind are the worst combination.</p></div>
+    <div class="card b"><h3 class="cy">Induction icing</h3><p>The P100i is fuel injected: less susceptible to icing than a carburetor, but <b>impact icing</b> can block the air intake. The POH engine-power-loss checklist opens <b>ALT. AIR</b>; roughness may be caused by induction system icing.</p></div>
+    <div class="card b"><h3 class="cy">Night and visibility</h3><p>A suitable field may be hard to find at night; moonlight may help, but do not count on it. Same procedure, more emphasis on flying speed and the restart. Land into the wind for the slowest groundspeed.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>PHAK FAA-H-8083-25C p. 11-17 (landing performance), p. 7-12 (fuel injection, impact icing) · POH pp. 3-15, 3-51 · Paragon P100i V1.6 Night Emergency Procedures p. 195</div>
+  <aside class="notes"><p>PHAK 11-17: the airplane at altitude lands at the same IAS as at sea level, but because of the reduced density the TAS is greater. Deceleration is unchanged, so the longer distance comes only from the higher TAS.</p></aside>
+</section>
+
+<!-- 13 ENERGY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K4</span>A stabilized approach, including energy management concepts</div>
+  <h2 class="b">With the throttle gone, you can only trade or spend energy</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 820 600">
+        <rect x="60" y="120" width="230" height="380" rx="14" fill="none" stroke="#2a3a58" stroke-width="4"/>
+        <rect x="64" y="160" width="222" height="336" fill="rgba(42,216,240,.35)"><animate attributeName="y" values="160;380;160" dur="9s" repeatCount="indefinite"/><animate attributeName="height" values="336;116;336" dur="9s" repeatCount="indefinite"/></rect>
+        <text class="lbl-lg" x="62" y="100">ALTITUDE</text><text class="lbl" x="80" y="540">potential · mgh</text>
+        <rect x="530" y="120" width="230" height="380" rx="14" fill="none" stroke="#2a3a58" stroke-width="4"/>
+        <rect x="534" y="300" width="222" height="196" fill="rgba(255,79,216,.35)"/>
+        <text class="lbl-lg" x="550" y="100">AIRSPEED</text><text class="lbl" x="540" y="540">kinetic · ½ mV²</text>
+        <path d="M290 330H530" stroke="#f7f4ec" stroke-width="8"/><circle cx="410" cy="330" r="34" fill="#03060c" stroke="#2ad8f0" stroke-width="5"/>
+        <text class="lbl" x="350" y="290" style="fill:#2ad8f0">ELEVATOR</text><text class="lbl" x="335" y="400" style="fill:#2ad8f0">trades energy</text>
+        <path d="M250 30V120" stroke="#4a5568" stroke-width="8"/><g stroke="#ff4d5e" stroke-width="7"><line x1="225" y1="45" x2="275" y2="95"/><line x1="275" y1="45" x2="225" y2="95"/></g>
+        <text class="lbl" x="290" y="60" style="fill:#ff4d5e">THROTTLE: no energy in</text>
+        <path class="draw" data-d=".8" d="M760 460H815" stroke="#ffb21f" stroke-width="7" marker-end="url(#arw-am)" fill="none"/>
+        <text class="lbl b" data-d="1" x="500" y="590" style="fill:#ffb21f">DRAG out: flaps · slip →</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Total energy = <b>altitude + airspeed</b>. The throttle normally controls the total; the elevator distributes it.</li>
+        <li class="b">Engine out: drag always exceeds thrust, so total energy <b>only goes down</b>. Your one job is to spend it at the right rate.</li>
+        <li class="b"><b>Too much energy:</b> spend it with flaps, a forward slip, a wider pattern.</li>
+        <li class="b"><b>Too little:</b> there is no way to add it. Shorten the path; never trade the last of your airspeed.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C Chapter 4, pp. 4-1, 4-2, 4-4 (energy, reservoir analogy) · POH p. 3-16 (lose excess altitude) · drawing by Savary Lesson Plans after AFH Figure 4-3</div>
+  <aside class="notes"><p>AFH 4-4: the throttle is the total energy controller and the elevator is the energy distribution controller. Drag devices can only increase drag. In a power-off glide the energy balance is always negative, which is why the AFH and POH tell you to plan to arrive high: excess energy can be thrown away, missing energy cannot be bought.</p></aside>
+</section>
+
+<!-- 14 STABILIZED APPROACH -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K4</span>A stabilized approach, including energy management concepts</div>
+  <h2 class="b">On a stabilized glide, the aiming point does not move</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <line x1="0" y1="90" x2="900" y2="90" stroke="#2ad8f0" stroke-width="2" stroke-dasharray="12 10"/><text class="lbl" x="20" y="75" style="fill:#2ad8f0">HORIZON</text>
+        <rect x="0" y="440" width="900" height="120" class="ground"/>
+        <path d="M560 442H880" stroke="#4a5568" stroke-width="10"/>
+        <path id="sa" class="path draw" data-dur="2.2" d="M40 160L640 440"/>
+        <circle class="pt" cx="640" cy="440" r="11"/><text class="lbl" x="580" y="500" style="fill:#ffb21f">AIMING POINT</text>
+        <path class="draw" data-d="1.6" d="M640 440Q680 438 730 440" stroke="#3fe08f" stroke-width="4" fill="none"/>
+        <text class="lbl b" data-d="2" x="700" y="410" style="fill:#3fe08f">touchdown after flare</text>
+        <path class="b" data-d="2.4" d="M200 90V230" stroke="#f7f4ec" stroke-width="3" marker-start="url(#arw-wh)" marker-end="url(#arw-wh)"/>
+        <text class="lbl b" data-d="2.4" x="215" y="170">constant gap to horizon</text>
+        <use href="#ac-side" class="fly acft" data-side data-path="#sa" data-dur="5" data-scale="1.8" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 9-4</span>A stabilized approach: a constant-angle glide path toward a predetermined point, at a constant final descent airspeed and configuration.</div>
+      <ul class="b">
+        <li class="b">Aiming point <b>moving up</b> toward the horizon: you will land <b>short</b>.</li>
+        <li class="b">Aiming point <b>moving down</b>, away from the horizon: you will land <b>long</b>.</li>
+        <li class="b">P100i: when committed to landing, <b class="cy">66 KIAS</b>, flaps as desired (POH Power Off Landing).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 9-4, 9-5 (Figure 9-5 concept) · POH p. 3-16 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 9-5: if the distance between the aiming point and the horizon increases (aiming point moving down), the true aiming point is farther down the runway; if it decreases (moving up), the true aiming point is closer. With no power, a low approach cannot be fixed with throttle, so the student must recognize the trend early.</p></aside>
+</section>
+
+<!-- 15 TOUCHDOWN ENERGY -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">R1 · R5</span>Touchdown speed and sink rate</div>
+  <h2 class="b">Twice the groundspeed is four times the energy to absorb</h2>
+  <div class="row">
+    <figure class="fig b l" style="flex:0 0 520px"><div class="im"><img src="img/afh-18-2.webp" alt="FAA illustration: at a uniform 9G deceleration an airplane at 50 mph stops in about 9.4 feet while one at 100 mph needs about 37.6 feet"></div>
+      <figcaption><b>Figure 18-2.</b> Stopping distance vs. groundspeed. AFH p. 18-3</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Touch down at the <b>lowest possible controllable airspeed</b>, using all available aerodynamic devices, and into the wind.</li>
+        <li class="b">Light airplanes are designed for about <b>9 G</b> forward. At a uniform 9 G: <b>9.4 ft</b> to stop from 50 mph, <b>37.6 ft</b> from 100 mph.</li>
+        <li class="b">Use <b>dispensable structure</b> (wings, gear, belly) and vegetation to absorb energy and keep the cabin intact.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">AFH 18-4 · the most inexcusable error</span>Losing control of attitude and sink rate at touchdown. Avoid a nose-low attitude and steep bank near the ground; a flat touchdown well over 500 fpm on a hard surface can injure.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 18-2, 18-3, 18-4 · POH p. 3-16 (“touchdown should normally be made at the lowest possible airspeed”)</div>
+  <aside class="notes"><p>Kinetic energy rises with the square of speed, so the AFH says doubling the groundspeed quadruples the destructive energy. The POH agrees: slow to 66 KIAS with flaps down for the shortest landing and touch down at the lowest possible airspeed.</p></aside>
+</section>
+
+<!-- 16 TERRAIN SELECTION -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">S3 · R1</span>Terrain selection and approach planning</div>
+  <h2 class="b sm">Choose the general area first, then the spot, and change your mind only once</h2>
+  <div class="grid g3">
+    <div class="card b"><h3 class="cy">Your choices depend on</h3><p>The <b>route</b> picked in preflight planning · the <b>height</b> above the ground · <b>excess airspeed</b> (convert it to distance or altitude).</p></div>
+    <div class="card b"><h3 class="cy">Plan the approach on</h3><p><b>Wind</b> direction and velocity · <b>dimensions and slope</b> of the field · <b>obstacles</b> in the final approach path. Keep a margin for error.</p></div>
+    <div class="card b"><h3 class="cy">Obstacles</h3><p>Hitting an obstacle at the end of the slide is much less hazardous than striking one <b>at flying speed</b> before touchdown. Sometimes approach over an open area regardless of wind.</p></div>
+    <div class="card b"><h3 class="am">Roads</h3><p>Most highways and rural roads are paralleled by <b>power or telephone lines</b>. Look for the poles; obstacles beside a road may not show until short final.</p></div>
+    <div class="card b"><h3 class="am">Confined areas</h3><p>Do not pick an open spot between trees that needs a steep descent to reach. A creek bed works only if the wings will not snag.</p></div>
+    <div class="card b"><h3 class="am">Trees · water</h3><p>Trees: full flaps, into the wind, minimum speed, nose-high, both wings together. Water: no more than intermediate flaps on low-wing airplanes.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 18-4, 18-5, 18-6, 18-7 · ACS PA.IX.B.S3 (select a suitable landing area)</div>
+  <aside class="notes"><p>AFH 18-4: from a considerable height, choose the desired general area before a specific spot, because terrain seen from altitude can be misleading. As a general rule, do not change your mind more than once: a well-executed crash landing in poor terrain can be less hazardous than an uncontrolled touchdown on an established field.</p><p>The P100i is a low-wing airplane, so the AFH ditching note about intermediate flaps applies.</p></aside>
+</section>
+
+<!-- 17 ELT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K5</span>Emergency Locator Transmitters (ELTs) and other emergency locating devices</div>
+  <h2 class="b">The ELT tells searchers where you are, if it is a 406 and it is on</h2>
+  <div class="row">
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 560 600">
+        <rect x="140" y="40" width="280" height="520" rx="18" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <text class="lbl-lg" x="235" y="100">ELT</text>
+        <circle cx="280" cy="150" r="14" fill="#ff4d5e"><animate attributeName="opacity" values=".15;1;.15" dur="1.2s" repeatCount="indefinite"/></circle>
+        <rect x="235" y="200" width="90" height="210" rx="10" fill="#1c2a44" stroke="#c6cfdd" stroke-width="3"/>
+        <rect x="245" y="215" width="70" height="80" rx="6" fill="#c6cfdd"><animate attributeName="y" values="305;305;215;215;305" keyTimes="0;.3;.4;.8;1" dur="6s" repeatCount="indefinite"/></rect>
+        <text class="lbl" x="160" y="235">ON</text><text class="lbl" x="120" y="330">ARM/OFF</text><text class="lbl" x="160" y="395">TEST</text>
+        <text class="lbl" x="170" y="470" style="font-size:18px">copilot's instrument panel</text>
+        <text class="lbl" x="200" y="500" style="font-size:18px">normally ARM/OFF</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">ELTs transmit on <b>121.5, 243.0 or 406 MHz</b>. Satellites stopped monitoring 121.5/243.0 in 2009; only <b>406 MHz</b> alerts reach Cospas-Sarsat.</li>
+        <li class="b">Armed ELTs activate automatically on crash forces and transmit for at least <b>48 hours</b>.</li>
+        <li class="b">Know how to <b>activate it manually</b> and verify it is transmitting. Personal locator beacons (406 MHz) are another locating device.</li>
+        <li class="b">Testing: analog units only in the <b>first 5 minutes after the hour</b>, no more than 3 sweeps; <b>no airborne tests</b>.</li>
+      </ul>
+      <div class="call pf b"><span class="lbl">Paragon · P100i ELT</span>Remote switch <b>ON · ARM/OFF · TEST</b> on the copilot's panel, normally ARM/OFF. ON activates the transmitter; a light above the switch shows activation. Unit in the aft fuselage, access plate on the right side.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-2-4 (pp. 6-2-2, 6-2-3) · AIM 6-3-2 c · Paragon P100i V1.6 ELT p. 42 (switch redrawn by Savary Lesson Plans)</div>
+  <aside class="notes"><p>AIM 6-3-2 c: when crash landing is imminent, actuate the ELT if the installation permits, and include ELT status in the distress message if time permits. Paragon item g: activate the ELT, if appropriate.</p></aside>
+</section>
+
+<!-- 18 ATC -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K6</span>Air traffic control (ATC) services to aircraft in distress</div>
+  <h2 class="b">MAYDAY, 7700, 121.5: help starts with one call</h2>
+  <div class="row">
+    <div class="col w45">
+      <div class="card b"><h3>Distress message (AIM 6-3-2)</h3>
+        <ol class="b" style="font-size:24px;gap:8px">
+          <li><b>MAYDAY, MAYDAY, MAYDAY</b> (urgency: PAN-PAN ×3)</li>
+          <li>Station addressed · aircraft ID and type</li>
+          <li>Nature of distress · weather</li>
+          <li>Intentions and request</li>
+          <li>Position and heading · altitude</li>
+          <li>Fuel remaining (minutes) · people on board</li>
+        </ol></div>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Use the frequency <b>you are already on</b>; if needed, <b>121.5 MHz</b>, guarded by direction-finding stations, most civil towers and radar facilities.</li>
+        <li class="b">Already talking to ATC: keep the assigned code. Otherwise squawk <b class="rd">7700</b>, which normally triggers an alarm at every control position.</li>
+        <li class="b">Radar facilities can give <b>vectors</b> to a VFR aircraft in difficulty; MAYDAY gets <b>absolute priority</b> and radio silence.</li>
+        <li class="b">SAR can <b>intercept and escort</b> if requested or a distress is declared.</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">AIM 6-1-2</span>“Delay has caused accidents and cost lives. Safety is not a luxury! Take action!”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-1-2, 6-2-1, 6-2-2, 6-2-3, 6-3-1, 6-3-2 (pp. 6-1-1 to 6-3-2) · Paragon P100i V1.6 p. 131 (items c, d)</div>
+  <aside class="notes"><p>AIM 6-1-1: in an emergency requiring immediate action, the PIC may deviate from any rule of 14 CFR part 91 subparts A and B to the extent required (14 CFR 91.3(b)). Paragon item c: if time and altitude permit, call on 121.5 or another appropriate frequency and state position and situation; item d: transponder 7700 or as directed by ATC.</p></aside>
+</section>
+
+<!-- 19 SECTION -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Landings · Task E</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 20 ABCDEFG -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon memory aid · K1</span>Immediate action items and emergency procedures</div>
+  <h2 class="b">A B C D E F G: fly first, then fix, then tell, then prepare</h2>
+  <div class="grid g4">
+    <div class="card b"><h3 class="mg" style="font-size:60px">A</h3><p><b>Airspeed</b> · best glide 76 KIAS</p></div>
+    <div class="card b"><h3 class="mg" style="font-size:60px">B</h3><p><b>Best landing site</b> · NEAREST helps</p></div>
+    <div class="card b"><h3 class="mg" style="font-size:60px">C</h3><p><b>Checklists</b> · Engine Failure In-Flight, then Landing Without Power</p></div>
+    <div class="card b"><h3 class="mg" style="font-size:60px">D</h3><p><b>Declare emergency</b> · 121.5 · squawk 7700</p></div>
+    <div class="card b"><h3 class="mg" style="font-size:60px">E</h3><p><b>Emergency Locator Transmitter</b> · if appropriate</p></div>
+    <div class="card b"><h3 class="mg" style="font-size:60px">F</h3><p><b>Fire fighting</b> · who flies, who uses the extinguisher (PASS)</p></div>
+    <div class="card b"><h3 class="mg" style="font-size:60px">G</h3><p><b>Ground egress</b> plan</p></div>
+    <div class="card b" style="border-color:#2ad8f0"><h3 class="cy">Order</h3><p>Steps 1–4 first: airspeed, site, plan, fly. Step 5 items only “with sufficient altitude.”</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6, Landings Task E, p. 131 (description steps 1–5 a–h, memory aid ABCDEFG)</div>
+  <aside class="notes"><p>Paragon order: 1 Airspeed (76 KIAS), 2 Best landing site, 3 Plan the approach and landing, 4 Fly the planned approach, 5 With sufficient altitude: a checklists, b landing without power checklist if no restart, c declare, d 7700, e descending turn over the touchdown point, f adjust for a safe full-stall landing, g ELT, h passenger brief.</p><p>PASS for the extinguisher: Pull, Aim, Squeeze, Sweep (Paragon h).</p></aside>
+</section>
+
+<!-- 21 A AIRSPEED -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 1 · S1</span>A · Airspeed</div>
+  <h2 class="b">Hold altitude until 76, then set the level-flight picture and trim</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="0,0;3,0;0,0;0,-20;0,0" data-caps="CRUISE · THROTTLE TO IDLE|HOLD ALTITUDE · SPEED BLEEDS|76 KIAS · LEVEL-FLIGHT PICTURE · TRIM|GLIDING TURN TOWARD THE FIELD|WINGS LEVEL · 76 KIAS" data-loop data-hold="1.6"></div>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Above 76 KIAS:</b> keep the nose up and <b>maintain altitude</b> until the airspeed decays to 76. (AFH: you may even climb to bleed off speed.)</div>
+        <div class="step"><b>At or below 76:</b> lower the nose <b>immediately</b> to maintain or accelerate to 76.</div>
+        <div class="step">Set the attitude on the <b>natural horizon</b>, quick check of the airspeed, then <b>trim</b> off the pressure.</div>
+      </div>
+      <div class="call pf b"><span class="lbl">Paragon tip · Appendix F</span>A power-off best glide (V<sub>G</sub>) pitch picture looks similar to the level-flight pitch picture: center of the wet compass on the horizon.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 p. 131 step 1 and Appendix F p. 265 · AFH pp. 3-23, 9-28 · attitude indicator by Savary Lesson Plans (pitch values illustrative; learn the real picture in the airplane)</div>
+  <aside class="notes"><p>AFH 3-23: as power is reduced, slipstream over the tail decreases and the nose tends to drop; counter it with back pressure to hold altitude while slowing. In the glide, slight left rudder is likely needed for coordination, and control deflections are larger because the airflow is slower.</p><p>Teach all three airspeed cues: sound, visual, pressure.</p></aside>
+</section>
+
+<!-- 22 B BEST SITE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 2 · S3 · R1</span>B · Best landing site</div>
+  <h2 class="b">Pick the most suitable field inside your reach, with margin</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 620">
+        <circle cx="470" cy="300" r="250" fill="rgba(255,79,216,.06)" stroke="#ff4fd8" stroke-width="3" stroke-dasharray="12 10"/>
+        <text class="lbl" x="725" y="380" style="fill:#ff4fd8">REACH</text><text class="lbl" x="725" y="406" style="fill:#ff4fd8">shifted</text><text class="lbl" x="725" y="432" style="fill:#ff4fd8">downwind</text>
+        <path d="M30 590H200" stroke="#f7f4ec" stroke-width="5" marker-end="url(#arw-wh)" fill="none"/><text class="lbl" x="30" y="570">WIND</text>
+        <g transform="translate(400 335)"><use href="#ac-top" class="acft" transform="rotate(0) scale(1.5)"/></g>
+        <g class="b" data-d=".5"><rect x="290" y="200" width="130" height="50" fill="#1d3a2a" stroke="#3fe08f" stroke-width="4"/><text class="lbl" x="270" y="182" style="fill:#3fe08f">A · long field, into wind ✓</text></g>
+        <g class="b" data-d="1"><path d="M520 470H880" stroke="#4a5568" stroke-width="12"/><g stroke="#ff4d5e" stroke-width="3"><line x1="540" y1="455" x2="870" y2="455"/></g><text class="lbl" x="545" y="566" style="fill:#ff4d5e">B · road + power lines ✗</text></g>
+        <g class="b" data-d="1.5"><rect x="590" y="215" width="60" height="40" fill="#1d3a2a" stroke="#ffb21f" stroke-width="3"/><circle cx="574" cy="235" r="16" fill="#1d4a2a"/><circle cx="666" cy="235" r="16" fill="#1d4a2a"/><text class="lbl" x="530" y="292" style="fill:#ffb21f">C · small,</text><text class="lbl" x="530" y="318" style="fill:#ffb21f">trees around</text></g>
+        <g class="b" data-d="2"><path d="M30 14h120v16H30z" fill="#2a3346" stroke="#4a5568"/><text class="lbl" x="165" y="30" style="fill:#8592a8">D · airport, outside reach ✗</text></g>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Consider <b>altitude, wind, terrain, obstructions</b> and available glide distance (ACS S3).</li>
+        <li class="b"><b>NEAREST</b> on the G3X shows airports and their distance and bearing.</li>
+        <li class="b">Tell the instructor which field you picked; fly <b>that</b> field. Switch only if a much better one is within glide distance.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">POH 2.25 (p)</span>The G3X Glide Range Ring must not be used to determine gliding distance.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 p. 131 step 2 · AFH pp. 9-28, 18-4, 18-5 · POH §2.25(p) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon: “Proceed to the most suitable landing site (consider altitude, winds, terrain, and obstructions). Using the NEAREST function of the GNX 375 or G3X can help.”</p><p>AFH 9-28: with more altitude and more choices, the inexperienced pilot may delay the decision. Decide early.</p></aside>
+</section>
+
+<!-- 26 PLAN THE APPROACH -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 3 · 4 (detail 5e · 5f) · S4</span>Plan and fly the approach</div>
+  <h2 class="b">Spiral down over the touchdown point, then join the pattern</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/afh-9-28.webp" alt="FAA illustration: an airplane spirals down over the intended landing field, then flies to the base key point, where flaps are lowered, and lands into the wind"></div>
+      <figcaption><b>Figure 9-28.</b> Remain over intended landing area. AFH p. 9-28</figcaption></figure>
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Descending turn at 76 KIAS</b> above the touchdown point until about <b class="cy">500 ft above</b> normal traffic pattern altitude.</div>
+        <div class="step">Transition to a point <b>abeam the touchdown point</b> at normal traffic pattern altitude.</div>
+        <div class="step"><b>Adjust</b> as needed for a safe, full-stall landing at the desired touchdown point, under full control.</div>
+      </div>
+      <div class="call poh b"><span class="lbl">POH</span>Establish a spiral pattern around the field; try to be <b>1,000 ft above the field at the downwind position</b>.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 p. 131 steps 5e, 5f · POH p. 3-16 · AFH FAA-H-8083-3C p. 9-28, Figure 9-28</div>
+  <aside class="notes"><p>Paragon order: step 3 plan the approach, step 4 fly it. Paragon spells out the plan in 5e–5f (descending turn at 76 KIAS over the touchdown point, then abeam at pattern altitude), so it is taught here, right after the site; the checklists and calls (5a–5d, 5g–5h) are done during these turns, only with sufficient altitude.</p><p>AFH 9-28: the pilot may use any combination of gliding maneuvers, from wings level to spirals, to arrive at the normal key position at a normal traffic pattern altitude. From the key point on, the approach is a normal power-off approach.</p><p>Staying over the field keeps it in sight and inside gliding distance the whole way down.</p></aside>
+</section>
+
+<!-- 23 C ENGINE POWER LOSS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 5a · S6 · K1</span>C · Paragon “Engine Failure In-Flight” = POH checklist below</div>
+  <h2 class="b">Engine Power Loss In Flight: fuel, pump, mixture, air, spark</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Airspeed</b> . . . . . . MAINTAIN <b class="cy">76 KIAS</b></div>
+      <div class="step"><b>FUEL Selector</b> . . . . . . SWITCH to tank containing fuel</div>
+      <div class="step"><b>FUEL PUMP</b> . . . . . . ON</div>
+      <div class="step"><b>MIXTURE</b> . . . . . . RICH</div>
+      <div class="step"><b>ALT. AIR</b> . . . . . . OPEN</div>
+      <div class="step"><b>LEFT/RIGHT MAG switches</b> . . . . . . Turn OFF then ON, one at a time</div>
+    </div>
+    <div class="col w40">
+      <div class="call poh b"><span class="lbl">POH · when power is restored</span>ALT. AIR CLOSE · FUEL PUMP OFF · land as soon as practical and investigate. If not restored, prepare for a power-off landing.</div>
+      <div class="call faa b"><span class="lbl">Why switch tanks · AFH 9-29</span>Many actual emergency landings were caused by a fuel selector on an empty tank while the other had plenty of fuel. Fuel gauges can be inaccurate.</div>
+      <div class="call tip b"><span class="lbl">POH note</span>After fuel exhaustion, power may take up to <b>ten seconds</b> to return after switching tanks.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>PA-28-181 POH VB-2960 §3.5b Engine Power Loss In Flight (p. 3-15) · AFH FAA-H-8083-3C p. 9-29</div>
+  <aside class="notes"><p>POH amplified: complete power loss is usually caused by fuel flow interruption. Moving the throttle and mixture to different settings may restore power if the mixture is too rich or too lean or there is a partial fuel restriction. Water in the fuel may take time to clear, so letting the engine windmill may restore power.</p><p>In training, touch and call each item; do not actually move the fuel selector or mags unless your instructor briefs it.</p></aside>
+</section>
+
+<!-- 24 C POWER OFF LANDING -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 5b · S2 · S6</span>C · Paragon “Landing Without Power” = POH checklist below</div>
+  <h2 class="b">Power Off Landing: secure the airplane once you are committed</h2>
+  <div class="row">
+    <table class="t b col" style="font-size:24px">
+      <tr><th>POH Power Off Landing</th><th>Action</th></tr>
+      <tr><td class="k">Airspeed</td><td class="n">76 KIAS</td></tr>
+      <tr><td class="k">Landing pattern</td><td>ESTABLISH <b>1,000 ft above field</b> at downwind position</td></tr>
+      <tr><td class="k"><span class="am">Committed:</span> airspeed · flaps</td><td><b class="gr">66 KIAS</b> · flaps AS DESIRED</td></tr>
+      <tr><td class="k">THROTTLE · MIXTURE</td><td>CLOSE · IDLE CUT-OFF</td></tr>
+      <tr><td class="k">MAGS · ALTR · PUMP · FUEL sel.</td><td>OFF · OFF · OFF · OFF</td></tr>
+      <tr><td class="k">Seat belts / harnesses</td><td>TIGHTEN</td></tr>
+      <tr><td class="k">After touchdown</td><td>BATTERY MASTER OFF</td></tr>
+    </table>
+    <div class="col w40">
+      <div class="call faa b"><span class="lbl">AFH 18-4</span>Positive airplane control during the final part of the approach has priority over all other considerations, including configuration and checklist tasks. Keep electrical power until you no longer need it.</div>
+      <div class="call warn b"><span class="lbl">Simulated</span>On a simulated emergency, <b>touch and verbalize</b> the shutdown items. Never actually close the mixture or turn off the mags.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §3.5b Power Off Landing (p. 3-16) · AFH p. 18-4 · Paragon P100i V1.6 p. 131 (simulated failure only by retarding the throttle) · ACS S2</div>
+  <aside class="notes"><p>POH amplified: if measures to restore power fail and time permits, check charts for nearby airports, notify the FAA by radio, let a passenger help. Establish a spiral pattern around the field; try to be 1,000 ft above the field at the downwind position. When the field can easily be reached, slow to 66 KIAS with flaps down for the shortest landing. Excess altitude may be lost by widening the pattern, using flaps, slipping, or a combination.</p></aside>
+</section>
+
+<!-- 25 D-G -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon 5c–5h · K5 · K6 · S5</span>D · E · F · G</div>
+  <h2 class="b">Then talk, squawk, activate and brief, if altitude allows</h2>
+  <div class="grid g2">
+    <div class="card b"><h3 class="mg">D · Declare</h3><p>If time and altitude permit, call on the frequency in use or <b>121.5</b> and state position and situation. Transponder <b class="rd">7700</b>, or as directed by ATC.</p></div>
+    <div class="card b"><h3 class="mg">E · ELT</h3><p>Activate the Emergency Locator Transmitter, if appropriate: P100i remote switch to <b>ON</b>.</p></div>
+    <div class="card b"><h3 class="mg">F · Fire fighting</h3><p>Brief passengers: <b>who flies</b> and who uses the extinguisher. <b>PASS</b>: Pull, Aim, Squeeze, Sweep.</p></div>
+    <div class="card b"><h3 class="mg">G · Ground egress</h3><p>Brief the plan for getting out after touchdown. Seat belts and shoulder harnesses <b>tightened</b> (POH).</p></div>
+  </div>
+  <div class="call tip b" style="margin-top:26px"><span class="lbl">S5 · prepare for landing as specified by the evaluator</span>The evaluator decides how far you go: to a go-around at a safe altitude, or to a landing on an airport. Brief the termination point before the flight.</div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 p. 131 steps 5c, 5d, 5g, 5h · POH p. 3-16 · AIM 6-2-2, 6-3-1 · ACS PA.IX.B.S5</div>
+</section>
+
+<!-- 27 FULL PATTERN DRAWING -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">S4 · R2</span>The whole flight path</div>
+  <h2 class="b">From throttle-closed to touchdown in one continuous plan</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 650">
+      <path d="M260 640L1560 640L1640 470L340 470Z" class="ground"/>
+      <path d="M820 612L1260 612L1280 580L840 580Z" fill="#2a3346" stroke="#4a5568" stroke-width="2"/>
+      <path d="M860 596H1240" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="18 14"/>
+      <line x1="1120" y1="120" x2="1120" y2="596" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="8 10"/>
+      <circle class="pt" cx="1120" cy="596" r="10"/>
+      <path class="draw" data-d=".2" d="M330 520H150" stroke="#f7f4ec" stroke-width="5" marker-end="url(#arw-wh)" fill="none"/><text class="lbl" x="150" y="500">WIND (land into it)</text>
+      <path id="full" class="path draw" data-dur="4" d="M40 40C300 50 650 80 900 130A220 56 0 0 0 1340 140A220 56 0 0 0 900 230A220 56 0 0 0 1340 240A220 56 0 0 0 900 300C960 360 1040 360 1120 360H1440C1520 360 1540 440 1490 490C1430 540 1300 596 1120 596H900"/>
+      <g class="b" data-d="1"><circle cx="40" cy="40" r="10" fill="#ff4d5e"/><text class="lbl" x="60" y="130" style="fill:#ff4d5e">1 · THROTTLE CLOSED · A B</text></g>
+      <g class="b" data-d="1.6"><text class="lbl" x="1360" y="80" style="fill:#ff4fd8">2 · 76 KIAS turns over</text><text class="lbl" x="1360" y="108" style="fill:#ff4fd8">touchdown point · C D E</text></g>
+      <g class="b" data-d="2.2"><text class="lbl" x="400" y="310" style="fill:#2ad8f0">3 · ≈500 ft above pattern alt.</text><text class="lbl" x="400" y="338" style="fill:#2ad8f0">head for the downwind</text></g>
+      <g class="b" data-d="2.8"><circle cx="1120" cy="360" r="10" fill="#3fe08f"/><text class="lbl" x="640" y="410" style="fill:#3fe08f">4 · abeam touchdown · pattern alt.</text><text class="lbl" x="640" y="438" style="fill:#3fe08f">(POH: 1,000 ft above field)</text></g>
+      <g class="b" data-d="3.4"><circle cx="1490" cy="490" r="10" fill="#ffb21f"/><text class="lbl" x="1520" y="470" style="fill:#ffb21f">5 · base key</text><text class="lbl" x="1520" y="498" style="fill:#ffb21f">flaps as needed</text></g>
+      <g class="b" data-d="4"><text class="lbl" x="560" y="545" style="fill:#f7f4ec">6 · committed: 66 KIAS · flaps · secure</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#full" data-dur="12" data-d="4" data-scale="1.1" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 p. 131 steps 1–5 · POH p. 3-16 · AFH pp. 9-26, 9-28 · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>Walk the drawing on the ground before every emergency lesson. The checklist and calls (C, D, E) happen during the descending turns, only with sufficient altitude; airspeed and the field come first.</p><p>The red dashed line shows the turns are flown above the touchdown point.</p></aside>
+</section>
+
+<!-- 28 KEY POSITIONS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag wh">AFH 9-26 · 9-27</span>Key positions</div>
+  <h2 class="b">From the key, it is a normal power-off approach</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/afh-9-27.webp" alt="FAA illustration of a 180 degree power-off approach: throttle closed abeam the landing spot at the downwind key position, medium bank turn to base, key position with partial flaps, then full flaps as needed on final"></div>
+      <figcaption><b>Figure 9-27.</b> 180° power-off approach. AFH p. 9-27</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Downwind key:</b> abeam the landing spot. Glide at the <b>manufacturer's recommended speed</b> (76 KIAS in the P100i; 1.4 V<sub>SO</sub> only when none is published).</li>
+        <li class="b">Turn to base with a <b>medium or slightly steeper bank</b>; position base to conserve or dissipate altitude.</li>
+        <li class="b"><b>Base key:</b> about 45° from the landing spot. Flaps as needed; full flaps only when sure of reaching the point.</li>
+        <li class="b">Key points are <b>not fixed landmarks</b>; judge altitude and position every time.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 9-25, 9-26, 9-27 · POH §3.3</div>
+  <aside class="notes"><p>AFH 9-26: if the approach is planned slightly high in the current configuration, the pilot is assured of making the aiming point. Full flaps should be delayed until it is clear they will not cause the landing to be short. Never try to stretch the glide or retract the flaps to reach the spot.</p><p>Practicing 90° and 180° power-off approaches from the pattern is the best way to build the judgment this task needs.</p></aside>
+</section>
+
+<!-- 29 HIGH LOW CORRECTIONS -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">R2 · R4</span>Adjusting the plan</div>
+  <h2 class="b">High is fixable. Low is not: plan to arrive with energy to spare</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <rect x="0" y="460" width="900" height="100" class="ground"/>
+        <path d="M600 462H880" stroke="#4a5568" stroke-width="10"/>
+        <circle class="pt" cx="660" cy="460" r="11"/><text class="lbl" x="680" y="515" style="fill:#ffb21f">AIM</text>
+        <path id="ok" class="path draw" data-dur="2" d="M60 150L660 460"/>
+        <path class="draw" data-d=".4" data-dur="2" d="M60 150L860 420" stroke="#ffb21f" stroke-width="4" stroke-dasharray="12 8" fill="none" data-keepdash/>
+        <path class="draw" data-d=".8" data-dur="2" d="M60 150L420 460" stroke="#ff4d5e" stroke-width="4" stroke-dasharray="12 8" fill="none" data-keepdash/>
+        <g class="b" data-d="2.4"><text class="lbl" x="480" y="190" style="fill:#ffb21f">HIGH: flaps · slip · widen</text><text class="lbl" x="480" y="218" style="fill:#ffb21f">S-turns · base farther out</text></g>
+        <g class="b" data-d="2.8"><g stroke="#ff4d5e" stroke-width="6"><line x1="400" y1="440" x2="440" y2="480"/><line x1="440" y1="440" x2="400" y2="480"/></g><text class="lbl" x="20" y="515" style="fill:#ff4d5e">LOW: base closer · cut the corner</text><text class="lbl" x="20" y="543" style="fill:#ff4d5e">delay flaps · keep 76 · never stretch</text></g>
+        <text class="lbl b" data-d="3.2" x="260" y="220" style="fill:#ff4fd8">on profile</text>
+        <use href="#ac-side" class="fly acft" data-side data-path="#ok" data-dur="5" data-scale="1.8" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 9-28 · instructors stress</span>Slipping the airplane, using flaps, varying the position of the base leg, and varying the turn onto final approach as ways to correct for misjudgment of altitude and glide angle.</div>
+      <div class="call poh b"><span class="lbl">POH 3-16</span>Excess altitude may be lost by widening your pattern, using flaps, slipping, or a combination of these.</div>
+      <div class="call warn b"><span class="lbl">R2 · changing the plan</span>A last-minute switch to another field means maneuvering at very low altitude. Change only to a clearly better field that is within gliding distance.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C pp. 9-25, 9-26, 9-28 · POH p. 3-16 · Paragon P100i V1.6 Forward Slip (avoid slips with full flaps) p. 133 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 9-25 lists S-turns, slips, early or late flaps, dog-legs on base, and even reducing below or increasing slightly above best glide in a headwind to stabilize the remaining approach. Paragon's forward-slip procedure cautions: avoid slips with full flaps extended.</p></aside>
+</section>
+
+<!-- 30 SAFETY OF SIMULATION -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">Training safety</span>R3 · R5 · S5</div>
+  <h2 class="b sm">A simulated emergency must never become a real one</h2>
+  <div class="grid g2">
+    <div class="card b"><h3 class="cy">How it starts (Paragon)</h3><p>No simulated engine failure by any means other than <b>retarding the throttle</b>. The instructor or student momentarily advances the throttle to prevent plug fouling and prove the engine still makes power.</p></div>
+    <div class="card b"><h3 class="cy">Where it ends (Paragon)</h3><p>Unless the approach is to an airport, the exercise is <b>abandoned before descending below 500 ft AGL</b>. To an airport: <b>no touch-and-go</b>; full stop, let the engine return to normal temperature, taxi back.</p></div>
+    <div class="card b"><h3 class="cy">Who has the throttle (AFH)</h3><p>Either the instructor or the pilot has <b>complete control of the throttle</b>, with no doubt about who. Keep the engine warm and cleared. Terminate as soon as a safe landing is assured or not.</p></div>
+    <div class="card b"><h3 class="cy">Checkride (ACS)</h3><p>The evaluator will not request a simulated powerplant failure in a single-engine airplane unless it is <b>possible to safely complete a landing</b>. CFI test: execution must allow a safe landing if the engine actually fails.</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 p. 131 note and Night Emergency p. 195 · AFH p. 9-29 · ACS-6C Appendix 2 p. 76 · ACS-7B p. 76 · ACS-25 Appendix 3 p. 104</div>
+  <aside class="notes"><p>Night (Paragon p. 195): a simulated night emergency approach and landing should be done at an airport and discontinued on final approach at no lower than 500 ft AGL with a go-around.</p><p>AFH 9-29: the approach is never continued to a point where it creates an undue hazard or annoyance to persons or property on the ground.</p></aside>
+</section>
+
+<!-- 31 LOW ALTITUDE / TURN BACK -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag rd">R5</span>Low altitude engine failure</div>
+  <h2 class="b sm">Low after takeoff, land ahead: the FAA turn-back example ends 1,016 ft below the runway</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 560">
+        <rect x="60" y="470" width="400" height="34" fill="#2a3346" stroke="#4a5568" stroke-width="2"/>
+        <path d="M80 487H440" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="18 14"/>
+        <path id="tb" class="path draw" data-dur="3" d="M260 487H560A140 140 0 0 0 560 207A140 140 0 0 0 420 347L300 470"/>
+        <g class="b" data-d=".6"><circle cx="560" cy="487" r="10" fill="#ff4d5e"/><text class="lbl" x="470" y="540" style="fill:#ff4d5e">300 ft AGL · engine fails</text></g>
+        <path class="draw" data-d="1" d="M560 487L820 487" stroke="#3fe08f" stroke-width="5" stroke-dasharray="14 10" fill="none" data-keepdash/>
+        <text class="lbl b" data-d="1.4" x="715" y="430" style="fill:#3fe08f">land ahead or</text><text class="lbl b" data-d="1.4" x="715" y="458" style="fill:#3fe08f">slight turn</text>
+        <g class="b" data-d="3"><text class="lbl" x="580" y="150" style="fill:#ff4fd8">standard-rate turn · 65 kt</text><text class="lbl" x="580" y="178" style="fill:#ff4fd8">radius ≈ 2,100 ft</text></g>
+        <g class="b" data-d="3.4"><text class="lbl" x="40" y="200" style="fill:#ff4d5e">225° · 4 s + 75 s</text><text class="lbl" x="40" y="228" style="fill:#ff4d5e">1,316 ft lost at 1,000 fpm</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#tb" data-dur="6" data-scale="1.2" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Straight ahead or a slight turn: a <b>controlled landing</b>, as slowly as possible, usually the <b>lowest-risk</b> option.</li>
+        <li class="b">Turning back: risk of an <b>accelerated stall</b> if the nose is not lowered, a cartwheel if a wing hits, and a fast downwind landing.</li>
+        <li class="b">Only if you <b>know your airplane's altitude loss</b>, have trained the maneuver, and are certain you can reach the field.</li>
+      </ul>
+      <div class="call poh b"><span class="lbl">POH · power loss during takeoff</span>Insufficient runway: maintain safe airspeed, flaps as required. Make only <b>shallow turns</b> to avoid obstructions.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 18-7 (Figure 18-5 example) · POH §3.5b Engine Power Loss During Takeoff (p. 3-14) · drawing by Savary Lesson Plans (not to scale)</div>
+  <aside class="notes"><p>AFH 18-7 example: engine fails at 300 ft AGL, 4-second reaction, standard-rate turn (3°/s) takes 1 minute for 180°; at 65 knots the radius is 2,100 ft, so the airplane ends 4,200 ft to the side and needs another 45°: 225° total, 75 s plus 4 s. At about 1,000 fpm it descends 1,316 ft, placing it 1,016 ft below the runway. A turn back, if attempted, needs a higher bank angle; a standard-rate or shallow turn takes too long.</p></aside>
+</section>
+
+<!-- 32 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Every element · common errors</div>
+  <h2 class="b" style="font-size:100px">What the examiner<br>is looking for</h2>
+</section>
+
+<!-- 33 TOLERANCES -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">S1</span>Completion standards</div>
+  <h2 class="b">One number to hold: best glide ±10 knots</h2>
+  <div class="stats">
+    <div class="stat b"><div class="v"><span class="count" data-to="76">0</span><small>KIAS</small></div><div class="k">P100i best glide</div><div class="s2">POH §3.3 · Paragon V<sub>G</sub></div></div>
+    <div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>kt</small></div><div class="k">ACS S1 tolerance</div><div class="s2">66 to 86 KIAS (calculated)</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="66">0</span><small>KIAS</small></div><div class="k">When committed to land</div><div class="s2">POH Power Off Landing</div></div>
+    <div class="stat b"><div class="v"><span class="count" data-to="500">0</span><small>ft AGL</small></div><div class="k">Paragon termination floor</div><div class="s2">unless approach is to an airport</div></div>
+  </div>
+  <table class="t b" style="margin-top:30px">
+    <tr><th>Test</th><th>Task</th><th>Skills</th><th>Extra</th></tr>
+    <tr><td class="k">Private Pilot · ACS-6C</td><td class="mono">PA.IX.B</td><td>S1–S6</td><td>—</td></tr>
+    <tr><td class="k">Commercial Pilot · ACS-7B</td><td class="mono">CA.IX.B</td><td>S1–S6</td><td>Same elements as Private</td></tr>
+    <tr><td class="k">Flight Instructor · ACS-25</td><td class="mono">AI.XII.B</td><td>S1–S7</td><td>Demonstrate and simultaneously explain · K7 / S7 common errors</td></tr>
+  </table>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 52 · FAA-S-ACS-7B p. 53 · FAA-S-ACS-25 p. 81 · Paragon P100i V1.6 completion standards p. 132 and note p. 131 · POH pp. 3-11, 3-16</div>
+  <aside class="notes"><p>Paragon's completion standards repeat ACS S1–S6 word for word, with “instructor/evaluator” in S5.</p></aside>
+</section>
+
+<!-- 34 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1–R6 · identify, assess, mitigate</div>
+  <h2 class="b sm">Six risks, and how to manage each one</h2>
+  <div class="el b"><span class="c cr">R1</span><span class="x"><b>Altitude, wind, terrain, obstructions, gliding distance, and available landing distance considerations.</b><span class="why">Mitigate: POH glide chart minus terrain, reach shifted by wind, field long enough for a 66 KIAS full-stall landing, approach over open ground.</span></span></div>
+  <div class="el b"><span class="c cr">R2</span><span class="x"><b>Following or changing the planned flightpath to the selected landing area.</b><span class="why">Mitigate: decide early, fly the chosen field, change once at most and only to a clearly better field within glide.</span></span></div>
+  <div class="el b"><span class="c cr">R3</span><span class="x"><b>Collision hazards.</b><span class="why">Mitigate: clear the area in every gliding turn; watch for wires and towers near the field; terminate at Paragon's 500 ft AGL floor.</span></span></div>
+  <div class="el b"><span class="c cr">R4</span><span class="x"><b>Configuring the airplane.</b><span class="why">Mitigate: clean for distance; flaps only when sure of the field (premature flaps steepen the glide); POH shutdown items when committed.</span></span></div>
+  <div class="el b"><span class="c cr">R5</span><span class="x"><b>Low altitude maneuvering, including stall, spin, or controlled flight into terrain (CFIT).</b><span class="why">Mitigate: never stretch the glide; no steep, skidding or cross-controlled gliding turns near the ground; land ahead when low.</span></span></div>
+  <div class="el b"><span class="c cr">R6</span><span class="x"><b>Distractions, task prioritization, loss of situational awareness, or disorientation.</b><span class="why">Mitigate: ABCDEFG order: fly first; checklists and calls only with sufficient altitude; keep the field in sight.</span></span></div>
+  <div class="src"><b>SOURCE</b>ACS PA.IX.B / CA.IX.B / AI.XII.B R1–R6 · AFH pp. 3-24, 9-28, 18-4, 18-5, 18-7 · Paragon P100i V1.6 p. 131 · POH p. 3-16</div>
+</section>
+
+<!-- 35 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1–S6 · AI S7</div>
+  <h2 class="b sm">Skills the examiner will watch</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Establish and maintain the recommended best glide airspeed, ±10 knots.</b><span class="why">P100i: 76 KIAS, so 66–86 KIAS.</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Configure the airplane in accordance with the Pilot's Operating Handbook (POH)\Airplane Flight Manual (AFM) and existing conditions.</b><span class="why">Flaps up in the glide; 66 KIAS and flaps as desired when committed (POH Power Off Landing).</span></span></div>
+  <div class="el b"><span class="c cs">S3</span><span class="x"><b>Select a suitable landing area considering altitude, wind, terrain, obstructions, and available glide distance.</b></span></div>
+  <div class="el b"><span class="c cs">S4</span><span class="x"><b>Plan and follow a flightpath to the selected landing area considering altitude, wind, terrain, and obstructions.</b></span></div>
+  <div class="el b"><span class="c cs">S5</span><span class="x"><b>Prepare for landing as specified by the evaluator.</b></span></div>
+  <div class="el b"><span class="c cs">S6</span><span class="x"><b>Complete the appropriate checklist(s).</b><span class="why">POH Engine Power Loss In Flight, then Power Off Landing.</span></span></div>
+  <div class="el b"><span class="c cs">S7</span><span class="x"><b>Analyze and correct common errors related to this Task.</b> (CFI only; with K7)<span class="why">Next slide. The CFI applicant “demonstrates and simultaneously explains how to” do each skill.</span></span></div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-6C p. 52 · FAA-S-ACS-7B p. 53 · FAA-S-ACS-25 p. 81 · POH pp. 3-15, 3-16</div>
+</section>
+
+<!-- 36 ERRORS -->
+<section data-part="errors">
+  <style>.eax .er{padding:16px 22px}.eax .er h4{font-size:26px;margin-bottom:6px}.eax .er p{font-size:22px;line-height:1.32}</style>
+  <div class="kick b"><span class="tag am">AFH 3-24 · 9-27 · 9-28</span>AI K7 · Common errors related to this Task · S7</div>
+  <h2 class="b sm">Common errors in the FAA's words, and the fix the AFH gives for each</h2>
+  <div class="errs eax" style="gap:14px">
+    <div class="er b"><h4>3-24 #7 · 9-27 #6 · Attempting to “stretch” the glide by applying back-elevator pressure / during an undershoot</h4><p><span class="lb fx">Fix</span>Do not reduce airspeed below best glide; pitch control maintains max L/D (AFH 3-23). Never retract the flaps to reach the spot (AFH 9-26). P100i best glide 76 KIAS (POH §3.3).</p></div>
+    <div class="er b"><h4>3-24 #3 · Failure to slow the airplane to approximate glide speed prior to lowering pitch attitude</h4><p><span class="lb fx">Fix</span>Maintain altitude with back pressure until airspeed decreases to best glide, counteracting the nose’s tendency to drop; then set that pitch attitude and trim (AFH 3-23, 9-28).</p></div>
+    <div class="er b"><h4>9-28 · “Eagerness to get down”</h4><p><span class="lb cz">Cause</span>Pilots “forget about speed” and arrive at the field too fast (AFH 9-28).</p><p><span class="lb fx">Fix</span>Pilots “cannot dive at a field and expect to land on it” (AFH 9-29). Correct with slips, flaps, base-leg position and turn to final (AFH 9-28).</p></div>
+    <div class="er b"><h4>9-27 #1 · #2 · Downwind leg is too far from the runway/landing area · Overextension of downwind leg resulting from a tailwind</h4><p><span class="lb fx">Fix</span>Determine wind direction and estimate its speed (AFH 9-28). Position the base leg to conserve or dissipate altitude (AFH 9-27).</p></div>
+    <div class="er b"><h4>9-27 #7 · #4 · Premature flap extension · Skidding turns in an effort to increase gliding distance</h4><p><span class="lb fx">Fix</span>Delay full flaps until it is clear they will not cause landing short (AFH 9-26). Gliding turns need reduced rudder pedal pressures; avoid excessive rudder (AFH 3-24).</p></div>
+    <div class="er b"><h4>9-27 #8 · 9-28 · Use of throttle to increase the glide instead of merely clearing the engine · “inclined to delay making a decision”</h4><p><span class="lb cz">Cause</span>Of the delay: “the greater choice of fields afforded by higher altitudes” (AFH 9-28).</p><p><span class="lb fx">Fix</span>Select a field, indicate it, and fly a pattern to it (AFH 9-28). Keep the engine warm and cleared (AFH 9-29).</p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C errors: p. 3-24 (descents list 3, 7), p. 9-27 (power-off approaches list 1, 2, 4, 6, 7, 8), p. 9-28 (simulated-emergency text) · fixes: pp. 3-23, 3-24, 9-26–9-29 · causes: AFH 9-28 · 76 KIAS: POH §3.3</div>
+  <aside class="notes"><p>Card labels: “3-24 #n” = AFH p. 3-24 list of common errors in descents and descending turns; “9-27 #n” = AFH p. 9-27 list of common errors in power-off accuracy approaches. Eagerness to get down and delayed decision are named in the AFH simulated-emergency-landing text (pp. 9-28, 9-29), not in a numbered list.</p><p>Also on the AFH lists: 9-27 #3 inadequate compensation for wind drift on base leg (AFH 9-26: the crab needed on base shows the wind); 9-27 #9 forcing the airplane onto the runway to avoid overshooting the spot (AFH 9-26: better a good landing away from the spot than a poor one on it); 3-24 #1 failure to clear for traffic in the turn direction or descent; #4 glide solely by instruments; #6 chasing the airspeed indicator; #8 skidding or slipping in gliding turns; #12 cross-controlling during gliding turns near the ground; #13 failure to maintain constant bank in gliding turns.</p><p>AFH 3-24 states the cause of skids and slips in gliding turns: a learner may apply excessive rudder pressures based on experience with powered flight.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

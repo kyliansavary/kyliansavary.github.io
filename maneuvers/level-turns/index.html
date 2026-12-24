@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Level Turns · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Level Turns","codes":["AI.VIII.B"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"AI.VIII.B":["K1","K2","K3","K4","K5","R1","R2","S1","S2"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Fundamentals of flight</span>Flight Instructor · Area VIII</div>
+  <h1 class="b" style="margin-top:26px">Level<br>Turns</h1>
+  <div class="sub b">Bank · hold altitude and airspeed<br>roll out on heading · teach it</div>
+  <div class="codes b"><span><b>AI.VIII.B</b> CFI ACS-25</span></div>
+  <div style="position:absolute;right:110px;top:140px;width:820px;height:760px">
+    <svg class="dw" viewBox="0 0 1000 900">
+      <path class="ghost" d="M260 720H560A240 240 0 0 0 560 240H300"/>
+      <path id="hero" class="path draw" data-dur="3" d="M260 720H560A240 240 0 0 0 560 240H300"/>
+      <circle class="pt b" data-d=".8" cx="560" cy="720" r="9"/>
+      <circle class="pt b" data-d="1.4" cx="582" cy="241" r="9"/>
+      <text class="lbl b" x="260" y="690" data-d=".6">CRUISE · APPROX. 2300 RPM</text>
+      <text class="lbl b" x="520" y="770" data-d="1">ROLL IN · CLEARED</text>
+      <text class="lbl b" x="830" y="490" data-d="1.2" style="fill:#ff4fd8">HOLD BANK</text>
+      <text class="lbl b" x="830" y="520" data-d="1.2" style="fill:#ff4fd8">ALTITUDE · SPEED</text>
+      <text class="lbl b" x="560" y="200" data-d="1.6" style="fill:#ffb21f">LEAD ½ BANK · ROLL OUT</text>
+      <text class="lbl b" x="300" y="290" data-d="1.8" style="fill:#3fe08f">NEW HEADING</text>
+      <use href="#ac-top" class="fly acft" data-path="#hero" data-dur="9" data-scale="1.6" data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>This deck covers the CFI task AI.VIII.B, Level Turns, in Area of Operation VIII, Fundamentals of Flight. The evaluator must select at least one Task from this Area, so be ready to teach any of the four fundamentals.</p><p>Flown in the Piper Pilot 100i. Paragon's Standards Manual has no dedicated VFR level-turn procedure, so the sequence comes from the Airplane Flying Handbook, wrapped in Paragon's pre-maneuver checklist, clearing turns and cruise power setting. Airplane numbers come from the PA-28-181 POH (VB-2960).</p></aside>
+</section>
+
+<!-- 2 ROUTE -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from why we turn to the errors to watch for</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 580">
+      <path id="route" class="path draw" data-dur="2.4" d="M60 460C260 460 260 140 470 140S700 420 880 420 1080 120 1280 120 1460 380 1640 300"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="460" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="530">1 · Why</text><text class="lbl" x="20" y="562">objective · four fundamentals</text></g>
+      <g class="b" data-d=".8"><circle cx="470" cy="140" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="390" y="90">2 · Aerodynamics &amp; controls</text><text class="lbl" x="390" y="56">lift · load · rate · yaw · trim</text></g>
+      <g class="b" data-d="1.2"><circle cx="880" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="790" y="490">3 · P100i procedure</text><text class="lbl" x="790" y="522">clear · roll in · hold · roll out</text></g>
+      <g class="b" data-d="1.6"><circle cx="1280" cy="120" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1150" y="70">4 · Teaching it</text><text class="lbl" x="1150" y="36">integrated · visual references</text></g>
+      <g class="b" data-d="2"><circle cx="1640" cy="300" r="16" fill="#03060c" stroke="#3fe08f" stroke-width="4"/><text class="lbl-lg" x="1330" y="380">5 · Standards &amp; errors</text><text class="lbl" x="1330" y="412">risks · skills · errors</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="4.5" data-scale="1.3"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>Tell the learner where the lesson is going: purpose first, then the physics, then the airplane procedure, then how a CFI teaches it, and finally the evaluator's view and the common errors.</p></aside>
+</section>
+
+<!-- 3 OBJECTIVE -->
+<section data-part="why">
+  <div class="kick b"><span class="tag wh">ACS-25 p. 55</span>Objective · AI.VIII.B</div>
+  <h2 class="b">Understand it, fly it, manage its risks, and teach it</h2>
+  <div class="row">
+    <div class="col w55">
+      <div class="call faa b"><span class="lbl">FAA-S-ACS-25 · Task B. Level Turns</span>“To determine the applicant understands level turns, can apply that knowledge, manage associated risks, demonstrate appropriate skills, and provide effective instruction.”</div>
+      <ul class="b">
+        <li class="b"><b>Knowledge</b> K1 “Purpose of and procedures for level turns.” · K2 “Flight control and trim use.” · K3 “The pilot's visual references when performing the maneuver.” · K4 “Integrated flight instruction.” · K5 “Common errors related to this Task.”</li>
+        <li class="b"><b>Risk</b> R1 “Distractions, task prioritization, loss of situational awareness, or disorientation.” · R2 “Collision hazards.”</li>
+        <li class="b"><b>Skills</b> S1 “Establish, maintain, and roll out of a level turn.” · S2 “Analyze and correct common errors related to this Task.”</li>
+      </ul>
+      <div class="call b"><span class="lbl">Area VIII note</span>The evaluator must select at least one Task from this Area of Operation.</div>
+    </div>
+    <figure class="fig b r"><div class="im"><img src="img/afh-3-10.webp" alt="FAA photo from the left seat of a light airplane in a level left turn: the horizon tilted across the windshield, the wingtip inset showing the lowered wing, and the panel attitude indicators showing a left bank"></div>
+      <figcaption><b>Figure 3-10.</b> Level turn to the left. AFH p. 3-11</figcaption></figure>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 Area VIII Task B, pp. 55–56 · AFH FAA-H-8083-3C Figure 3-10, p. 3-11</div>
+  <aside class="notes"><p>The task references are FAA-H-8083-2, -3 (AFH), -9 and -25 (PHAK). This deck teaches from the AFH and PHAK.</p><p>Notice the CFI version has no numerical tolerances in the skill elements. The evaluator judges your ability to fly at a commercial pilot level while teaching (ACS-25 Appendix 1, p. 95).</p></aside>
+</section>
+
+<!-- 4 FOUR FUNDAMENTALS -->
+<section data-part="why">
+  <div class="kick b"><span class="tag">K1 · purpose</span>The four fundamentals</div>
+  <h2 class="b">Every flight is built from four blocks, and turns are one of them</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 960 640">
+        <rect x="170" y="560" width="560" height="34" rx="4" fill="#1a2233" stroke="#4a5568" stroke-width="2"/>
+        <path d="M200 577H700" stroke="#f7f4ec" stroke-width="3" stroke-dasharray="20 16"/>
+        <text class="lbl" x="350" y="630">RUNWAY</text>
+        <path id="pat" class="ghost" d="M200 520H760A80 80 0 0 0 840 440V220A80 80 0 0 0 760 140H220A80 80 0 0 0 140 220V440A80 80 0 0 0 220 520"/>
+        <path class="draw" data-d=".2" data-dur=".9" d="M200 520H760" stroke="#3fe08f" stroke-width="7" fill="none"/>
+        <path class="draw" data-d=".8" data-dur=".4" d="M760 520A80 80 0 0 0 840 440" stroke="#3fe08f" stroke-width="7" fill="none"/>
+        <path class="draw" data-d="1.2" data-dur=".5" d="M840 440V220" stroke="#3fe08f" stroke-width="7" fill="none"/>
+        <path class="draw" data-d="1.7" data-dur=".4" d="M840 220A80 80 0 0 0 760 140" stroke="#ff4fd8" stroke-width="8" fill="none"/>
+        <path class="draw" data-d="2.1" data-dur=".6" d="M760 140H220" stroke="#2ad8f0" stroke-width="7" fill="none"/>
+        <path class="draw" data-d="2.7" data-dur=".4" d="M220 140A80 80 0 0 0 140 220" stroke="#ffb21f" stroke-width="7" fill="none"/>
+        <path class="draw" data-d="3.1" data-dur=".6" d="M140 220V440A80 80 0 0 0 220 520" stroke="#ffb21f" stroke-width="7" fill="none"/>
+        <g class="b" data-d="1"><text class="lbl" x="560" y="490" style="fill:#3fe08f">CLIMB</text><text class="lbl" x="640" y="350" style="fill:#3fe08f">CLIMBING TURN</text></g>
+        <g class="b" data-d="1.9"><text class="lbl" x="800" y="110" style="fill:#ff4fd8">LEVEL TURN</text></g>
+        <g class="b" data-d="2.4"><text class="lbl" x="330" y="120" style="fill:#2ad8f0">STRAIGHT AND LEVEL</text></g>
+        <g class="b" data-d="3.3"><text class="lbl" x="20" y="120" style="fill:#ffb21f">DESCENDING</text><text class="lbl" x="20" y="148" style="fill:#ffb21f">TURNS</text><text class="lbl" x="160" y="340" style="fill:#ffb21f">DESCENT</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#pat" data-dur="9" data-d="3.6" data-scale="1.3" data-loop data-ease="none"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 3-1</span>“All flying tasks are based on these maneuvers, and an attempt to move on to advanced maneuvers prior to mastering the four fundamentals hinders the learning process.”</div>
+      <ul class="b">
+        <li class="b">The four fundamentals: <b>straight-and-level, turns, climbs, descents</b>. They control the airplane through the six motions of flight.</li>
+        <li class="b">Deficiencies in the fundamentals become <b>barriers to learning</b> later.</li>
+      </ul>
+      <div class="call pf b"><span class="lbl">Paragon · Introduction</span>Performance maneuver training should not take place until sufficient competency in the fundamentals is consistently demonstrated.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 3-1 · Paragon Standards Manual P100i V1.6 p. 96 · traffic pattern drawing by Savary Lesson Plans (illustrative)</div>
+  <aside class="notes"><p>AFH 3-1 example: a takeoff is a ground roll, maybe a brief straight-and-level, then a climb. The arrival combines descents, turns and straight-and-level.</p><p>Purpose of the level turn (K1): change heading while holding altitude and airspeed. It is the foundation for every later turning maneuver, from the traffic pattern to steep turns and ground reference maneuvers.</p></aside>
+</section>
+
+<!-- 5 SECTION -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Aerodynamics &amp; controls</span>K1 · K2</div>
+  <h2 class="b" style="font-size:100px">What turns the airplane,<br>and what each control does</h2>
+</section>
+
+<!-- 6 LIFT COMPONENTS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 3-12</span>Lift in a bank</div>
+  <h2 class="b">The horizontal component of lift turns the airplane, not the rudder</h2>
+  <div class="row">
+  <figure class="fig b l w60"><div class="im"><img src="img/afh-3-11.webp" alt="FAA illustration comparing level flight, where lift opposes weight, with a steeply banked turn, where total lift splits into a vertical component and a horizontal component, balanced by weight and centrifugal force"></div>
+    <figcaption><b>Figure 3-11.</b> When the airplane is banked into a turn, total lift is the resultant of two components: vertical and horizontal. AFH p. 3-12</figcaption></figure>
+  <div class="col">
+    <div class="card b"><h3 class="mg">Horizontal component</h3><p>Acts toward the center of the turn and pulls the airplane off its straight path.</p></div>
+    <div class="card b"><h3 class="cy">Vertical component</h3><p>Opposes weight. It shrinks as bank increases, so the airplane descends unless lift is increased.</p></div>
+    <div class="card b"><h3>The fix</h3><p>Increase angle of attack with back pressure until the vertical component again equals weight.</p></div>
+  </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 3-12, Figure 3-11 · PHAK FAA-H-8083-25C pp. 5-22, 5-23</div>
+  <aside class="notes"><p>PHAK 5-23: “Merely banking the aircraft into a turn produces no change in the total amount of lift developed.” The lift is just redirected. Since the vertical part now falls short of weight, the airplane loses altitude unless the pilot increases the angle of attack.</p><p>PHAK 5-22: an aircraft needs a sideward force to turn (Newton's first law). Banking provides it.</p></aside>
+</section>
+
+<!-- 7 30 DEGREES BY THE NUMBERS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2</span>Back pressure in a 30° turn</div>
+  <h2 class="b">At 30° the wing must lift about 15% more than the airplane weighs</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 800 700">
+        <line x1="40" y1="600" x2="760" y2="600" stroke="#1c2a44" stroke-width="2"/>
+        <g transform="translate(400 430) rotate(30)"><use href="#ac-front" class="acft" transform="scale(4.2)"/></g>
+        <path class="draw" data-d=".3" d="M400 430L550 170" stroke="#3fe08f" stroke-width="7" marker-end="url(#arw-gr)" fill="none"/>
+        <text class="lbl-lg b" x="570" y="190" data-d=".6" style="fill:#3fe08f">Total lift 1.15 W</text>
+        <path class="draw" data-d="1.1" d="M400 430V170" stroke="#2ad8f0" stroke-width="6" marker-end="url(#arw-cy)" fill="none"/>
+        <text class="lbl b" x="200" y="230" data-d="1.3" style="fill:#2ad8f0">Vertical = W</text>
+        <path class="draw" data-d="1.8" d="M400 170H550" stroke="#ff4fd8" stroke-width="6" marker-end="url(#arw-mg)" fill="none"/>
+        <text class="lbl b" x="380" y="135" data-d="2" style="fill:#ff4fd8">Horizontal: turns</text>
+        <path class="draw" data-d="2.4" d="M400 430V670" stroke="#f7f4ec" stroke-width="6" marker-end="url(#arw-wh)" fill="none"/>
+        <text class="lbl b" x="430" y="660" data-d="2.6">Weight W</text>
+        <path class="ghost" d="M550 170V430"/>
+        <text class="lbl b" x="418" y="262" data-d="2.8" style="fill:#ffb21f">30°</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="1.15">0</span><small>G</small></div><div class="k">Load factor at 30°</div><div class="s2">1 ÷ cos 30°</div></div>
+        <div class="stat b"><div class="v">≈<span class="count" data-to="2945">0</span><small>lb</small></div><div class="k">Lift needed at 2,550 lb</div><div class="s2">P100i max takeoff weight</div></div>
+      </div>
+      <div class="stats">
+        <div class="stat b"><div class="v">≈<span class="count" data-to="54">0</span><small>KIAS</small></div><div class="k">Stall speed at 30°</div><div class="s2">50 KIAS wings level × √1.15</div></div>
+      </div>
+      <div class="call poh b"><span class="lbl">P100i · POH Figure 5-5 example</span>2,350 lb, 40° of bank, flaps up: power-off stall speed <b class="wh">56 KIAS</b>. Stall speed rises with bank; read the chart for today's weight.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 3-12 · PHAK pp. 5-34, 5-35 (load factor, √ load factor) · POH VB-2960 §1.13, §3.3 (50 KIAS, 2,550 lb, 0° flaps), Figure 5-5 · 1.15, 2,945 lb and 54 KIAS calculated</div>
+  <aside class="notes"><p>Math: load factor = 1 ÷ cos 30° = 1 ÷ 0.866 = 1.155. Lift needed = 2,550 × 1.155 ≈ 2,945 lb. Stall speed = 50 × √1.155 = 50 × 1.075 ≈ 54 KIAS. The vertical component at 30° is cos 30° = 87% of total lift.</p><p>Point for the learner: a medium-bank turn needs only a little extra back pressure, but it is not zero. Forgetting it is the classic altitude loss in turns.</p></aside>
+</section>
+
+<!-- 8 THREE CLASSES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · AFH 3-12</span>Shallow, medium, steep</div>
+  <h2 class="b">Bank angle decides what the ailerons must do once the bank is set</h2>
+  <div class="draw-box" style="flex:0 0 400px">
+    <svg class="dw" viewBox="0 0 1600 420">
+      <line x1="40" y1="250" x2="1560" y2="250" stroke="#1c2a44" stroke-width="2"/>
+      <g transform="translate(270 200)"><g><animateTransform attributeName="transform" type="rotate" values="0;0;-15;-15;-15" keyTimes="0;.15;.4;.9;1" dur="6s" repeatCount="indefinite"/><use href="#ac-front" class="acft" transform="scale(3)"/></g></g>
+      <g transform="translate(800 200)"><g><animateTransform attributeName="transform" type="rotate" values="0;0;-30;-30;-30" keyTimes="0;.15;.4;.9;1" dur="6s" repeatCount="indefinite"/><use href="#ac-front" class="acft" transform="scale(3)"/></g></g>
+      <g transform="translate(1330 200)"><g><animateTransform attributeName="transform" type="rotate" values="0;0;-50;-50;-50" keyTimes="0;.15;.4;.9;1" dur="6s" repeatCount="indefinite"/><use href="#ac-front" class="acft" transform="scale(3)"/></g></g>
+      <g class="b" data-d=".3"><text class="lbl-lg" x="270" y="330" text-anchor="middle">Shallow · ≈ 20° or less</text><text class="lbl" x="270" y="370" text-anchor="middle" style="fill:#2ad8f0">hold aileron INTO the turn</text><text class="lbl" x="270" y="400" text-anchor="middle">stability slowly levels the wings</text></g>
+      <g class="b" data-d=".7"><text class="lbl-lg" x="800" y="330" text-anchor="middle">Medium · ≈ 20° to 45°</text><text class="lbl" x="800" y="370" text-anchor="middle" style="fill:#3fe08f">NEUTRALIZE the ailerons</text><text class="lbl" x="800" y="400" text-anchor="middle">bank tends to stay where it is</text></g>
+      <g class="b" data-d="1.1"><text class="lbl-lg" x="1330" y="330" text-anchor="middle">Steep · ≈ 45° or more</text><text class="lbl" x="1330" y="370" text-anchor="middle" style="fill:#ffb21f">hold OPPOSITE aileron</text><text class="lbl" x="1330" y="400" text-anchor="middle">overbanking tendency</text></g>
+      <text class="lbl" x="270" y="60" text-anchor="middle" style="fill:#8592a8">e.g. 15°</text><text class="lbl" x="800" y="60" text-anchor="middle" style="fill:#8592a8">e.g. 30°</text><text class="lbl" x="1330" y="60" text-anchor="middle" style="fill:#8592a8">e.g. 50°</text>
+    </svg>
+  </div>
+  <div class="row" style="flex:0 0 auto;gap:30px;margin-top:10px">
+    <div class="call faa b col"><span class="lbl">AFH 3-16</span>“For medium bank angles, the ailerons and rudder should be neutralized. Steep bank angles require opposite aileron and rudder to prevent the bank from steepening.”</div>
+    <div class="call tip b col"><span class="lbl">Training bank</span>Level-turn training lives in the medium band. Paragon's instrument turns cap bank at 30°, and its clearing turns use a medium bank.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-12, 3-16 · Paragon P100i V1.6 pp. 138, 221 · drawing by Savary Lesson Plans (bank angles are examples)</div>
+  <aside class="notes"><p>Shallow: the airplane's inherent lateral stability slowly levels the wings unless the pilot holds aileron pressure into the bank. Medium: lateral stability does not return the wings to level, so the airplane holds the bank with neutral ailerons. Steep: the airplane keeps rolling (overbanking) unless opposite aileron is held.</p><p>Fly all three on the first lesson so the learner feels the difference.</p></aside>
+</section>
+
+<!-- 9 RATE AND RADIUS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · PHAK 5-38</span>Rate and radius</div>
+  <h2 class="b sm">More bank at the same speed: a faster turn on a smaller circle</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 660">
+        <line x1="40" y1="540" x2="880" y2="540" stroke="#1c2a44" stroke-width="2"/>
+        <path id="r15" class="ghost" d="M60 540A398 398 0 0 1 856 540"/>
+        <path id="r20" class="ghost" d="M60 540A293 293 0 0 1 646 540"/>
+        <path id="r30" class="ghost" d="M60 540A185 185 0 0 1 430 540"/>
+        <path id="r45" class="ghost" d="M60 540A107 107 0 0 1 274 540"/>
+        <path class="draw" data-dur="1.6" d="M60 540A398 398 0 0 1 856 540" stroke="#2ad8f0" stroke-width="4" fill="none"/>
+        <path class="draw" data-dur="1.6" data-d=".2" d="M60 540A293 293 0 0 1 646 540" stroke="#3fe08f" stroke-width="4" fill="none"/>
+        <path class="draw" data-dur="1.6" data-d=".4" d="M60 540A185 185 0 0 1 430 540" stroke="#ff4fd8" stroke-width="4" fill="none"/>
+        <path class="draw" data-dur="1.6" data-d=".6" d="M60 540A107 107 0 0 1 274 540" stroke="#ffb21f" stroke-width="4" fill="none"/>
+        <g class="b" data-d="1.2" text-anchor="middle">
+          <text class="lbl-lg" x="856" y="580" style="fill:#2ad8f0">15°</text><text class="lbl" x="836" y="610" style="fill:#2ad8f0">3,314 ft</text>
+          <text class="lbl-lg" x="646" y="580" style="fill:#3fe08f">20°</text><text class="lbl" x="646" y="610" style="fill:#3fe08f">2,440 ft</text>
+          <text class="lbl-lg" x="430" y="580" style="fill:#ff4fd8">30°</text><text class="lbl" x="430" y="610" style="fill:#ff4fd8">1,538 ft</text>
+          <text class="lbl-lg" x="274" y="580" style="fill:#ffb21f">45°</text><text class="lbl" x="274" y="610" style="fill:#ffb21f">888 ft</text>
+        </g>
+        <text class="lbl" x="40" y="650" style="fill:#8592a8">START left · 100 KTAS · radius to scale · 180° shown</text>
+        <use href="#ac-top" class="fly acft" data-path="#r15" data-dur="7.7" data-scale="1" data-loop data-ease="none" data-d="1.8"/>
+        <use href="#ac-top" class="fly acft" data-path="#r20" data-dur="5.7" data-scale="1" data-loop data-ease="none" data-d="1.8"/>
+        <use href="#ac-top" class="fly acft" data-path="#r30" data-dur="3.6" data-scale="1" data-loop data-ease="none" data-d="1.8"/>
+        <use href="#ac-top" class="fly acft" data-path="#r45" data-dur="2.1" data-scale="1" data-loop data-ease="none" data-d="1.8"/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card b"><h3 class="mono" style="font-size:24px">PHAK formulas (TAS in knots)</h3>
+        <p class="mono" style="font-size:25px;color:#eef2f8">ROT (°/s) = 1,091 × tan(bank) ÷ TAS<br>R (ft) = TAS² ÷ (11.26 × tan(bank))</p></div>
+      <table class="t b">
+        <tr><th>100 KTAS</th><th>Rate</th><th>360° takes</th></tr>
+        <tr><td class="k">15°</td><td class="n">2.9°/s</td><td class="n">≈ 2 min</td></tr>
+        <tr><td class="k">20°</td><td class="n">4.0°/s</td><td class="n">≈ 91 s</td></tr>
+        <tr><td class="k">30°</td><td class="n">6.3°/s</td><td class="n">≈ 57 s</td></tr>
+      </table>
+      <div class="call pf b"><span class="lbl">Paragon rule of thumb</span>Standard-rate bank ≈ airspeed ÷ 10, plus half the result: 100 → 10 + 5 = <b class="wh">15°</b>, never more than 30°.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 3-14 · PHAK pp. 5-23, 5-38, 5-39 (formulas) · Paragon P100i V1.6 p. 221 · values calculated for 100 KTAS and rounded · drawing to scale by Savary Lesson Plans</div>
+  <aside class="notes"><p>Math at 100 KTAS: tan 15° = 0.268 → 1,091 × 0.268 ÷ 100 = 2.92°/s, radius 10,000 ÷ (11.26 × 0.268) ≈ 3,314 ft. tan 30° = 0.577 → 6.30°/s, 1,538 ft. 360° ÷ 6.30 = 57 s.</p><p>The 15° line shows why Paragon's rule of thumb works: 15° at 100 knots gives about 3° per second, a standard-rate turn. AFH 3-14: at a given bank a higher airspeed makes the radius larger because the airplane turns at a slower rate. The airplanes on the drawing are timed to the calculated rates.</p></aside>
+</section>
+
+<!-- 10 ADVERSE YAW -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · AFH 3-12</span>Adverse yaw</div>
+  <h2 class="b">Aileron starts the bank, rudder keeps the nose honest</h2>
+  <div class="row">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 900 640">
+        <g transform="translate(450 340)">
+          <g><animateTransform attributeName="transform" type="rotate" values="0;0;10;10;0;0" keyTimes="0;.12;.35;.55;.75;1" dur="7s" repeatCount="indefinite"/>
+            <use href="#ac-top" class="acft" transform="scale(6)"/>
+            <path d="M-10-240V-170" stroke="#f7f4ec" stroke-width="2" stroke-dasharray="6 6"/>
+          </g>
+        </g>
+        <path class="draw" data-d=".4" d="M600 300V400" stroke="#ff4d5e" stroke-width="6" marker-end="url(#arw)" style="color:#ff4d5e" fill="none"/>
+        <text class="lbl b" x="620" y="450" data-d=".6" style="fill:#ff4d5e">RISING WING:</text>
+        <text class="lbl b" x="620" y="480" data-d=".6" style="fill:#ff4d5e">aileron down,</text>
+        <text class="lbl b" x="620" y="510" data-d=".6" style="fill:#ff4d5e">more lift + drag</text>
+        <path class="draw" data-d=".4" d="M300 330V370" stroke="#8592a8" stroke-width="5" marker-end="url(#arw)" style="color:#8592a8" fill="none"/>
+        <text class="lbl b" x="60" y="450" data-d=".6">LOWERING WING:</text>
+        <text class="lbl b" x="60" y="480" data-d=".6">aileron up,</text>
+        <text class="lbl b" x="60" y="510" data-d=".6">less lift + drag</text>
+        <path class="draw" data-d="1.2" d="M470 140A160 160 0 0 1 600 190" stroke="#ff4d5e" stroke-width="5" marker-end="url(#arw)" style="color:#ff4d5e" fill="none"/>
+        <text class="lbl b" x="620" y="170" data-d="1.4" style="fill:#ff4d5e">ADVERSE YAW</text>
+        <g class="step"><path class="draw" d="M430 140A160 160 0 0 0 300 190" stroke="#3fe08f" stroke-width="5" marker-end="url(#arw-gr)" fill="none"/>
+          <text class="lbl" x="60" y="170" style="fill:#3fe08f">LEFT RUDDER</text><text class="lbl" x="60" y="200" style="fill:#3fe08f">with the aileron</text></g>
+        <text class="lbl-lg" x="300" y="620">Rolling into a LEFT turn</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AFH 3-12</span>“To counteract this adverse yaw, rudder pressure is applied simultaneously with the aileron deflection in the desired direction of turn.”</div>
+      <ul class="b">
+        <li class="b">The rising wing's aileron goes down: <b>more lift and more drag</b>. The nose yaws <b>away</b> from the turn.</li>
+        <li class="b">The <b>rudder does not turn the airplane</b>; it keeps the turn coordinated.</li>
+        <li class="b">The vertical fin makes no lift in straight flight; it keeps the tail behind the nose.</li>
+        <li class="b">Once in the turn, the rudder should not be needed (PHAK).</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-11, 3-12 (Figure 3-12) · PHAK p. 5-23 · animated drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Demonstrate in flight: roll into a turn with aileron only and have the learner watch the nose swing the wrong way first. Then repeat with coordinated rudder.</p><p>PHAK 5-23: “If no rudder is used in a turn, the nose of the aircraft yaws to the outside of the turn. The rudder is used rolling into the turn to bring the nose back in line with the relative wind.”</p><p>Press → to show the rudder correction.</p></aside>
+</section>
+
+<!-- 11 SLIP AND SKID -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag wh">AFH 3-13</span>Coordination</div>
+  <h2 class="b">A slip has too much bank for the rate of turn; a skid has too little</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/afh-3-13.webp" alt="FAA illustration of skid, coordinated turn and slip: attitude indicator slip indicator, turn coordinator ball outside, centered and inside the turn, and the pilot feeling a sideways force to the outside, straight down into the seat, or to the inside"></div>
+      <figcaption><b>Figure 3-13.</b> Indications of a slip and skid. AFH p. 3-13</figcaption></figure>
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="am">Slip</h3><p>Banked too much for the rate of turn. Ball to the <b>inside</b>; pilot pressed toward the inside.</p></div>
+        <div class="card b"><h3 class="rd">Skid</h3><p>Rate of turn too great for the bank. Ball to the <b>outside</b>; pilot pressed toward the outside.</p></div>
+      </div>
+      <div class="call pf b"><span class="lbl">P100i · G3X</span>The G3X attitude indicator shows slip/skid by the location of the ball. The G5 standby also displays slip/skid and rate of turn.</div>
+      <div class="call warn b"><span class="lbl">AFH 3-12</span>Uncoordinated control deflections create the potential for a spin, especially at low altitude such as in the traffic pattern.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-12, 3-13 · PHAK p. 5-23 · Paragon P100i V1.6 pp. 62, 76 (G3X attitude indicator, G5 standby)</div>
+  <aside class="notes"><p>PHAK 5-23: a slip is corrected by decreasing bank, increasing the rate of turn, or both. A skid is corrected by reducing the rate of turn, increasing bank, or both.</p><p>AFH 3-13: the learner should become sensitive to a slip or skid without undue reliance on the instruments.</p></aside>
+</section>
+
+<!-- 12 CONTROL TIMELINE -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · flight control use</span>All four controls in one turn</div>
+  <h2 class="b sm">Aileron and rudder together, back pressure held, power as needed</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 700">
+      <g stroke="#1c2a44" stroke-width="2"><line x1="230" y1="56" x2="230" y2="640"/><line x1="460" y1="56" x2="460" y2="640"/><line x1="1120" y1="56" x2="1120" y2="640"/><line x1="1360" y1="56" x2="1360" y2="640"/></g>
+      <g class="lbl-lg"><text x="270" y="36">ROLL IN</text><text x="690" y="36">HOLD THE BANK</text><text x="1160" y="36">ROLL OUT</text><text x="1430" y="36">LEVEL</text></g>
+      <g class="lbl"><text x="20" y="158">AILERON</text><text x="20" y="298">RUDDER</text><text x="20" y="458">ELEVATOR</text><text x="20" y="598">THROTTLE</text></g>
+      <g stroke="rgba(255,255,255,.12)" stroke-width="1.5"><line x1="190" y1="150" x2="1660" y2="150"/><line x1="190" y1="290" x2="1660" y2="290"/><line x1="190" y1="450" x2="1660" y2="450"/><line x1="190" y1="590" x2="1660" y2="590"/></g>
+      <path class="draw" data-d=".2" data-dur="2" d="M190 150H230Q260 100 300 100H380Q420 150 460 150H1120Q1150 200 1190 200H1280Q1320 150 1360 150H1660" stroke="#2ad8f0" stroke-width="6" fill="none"/>
+      <path class="draw" data-d=".6" data-dur="2" d="M190 290H230Q260 252 300 252H380Q420 290 460 290H1120Q1150 328 1190 328H1280Q1320 290 1360 290H1660" stroke="#3fe08f" stroke-width="6" fill="none"/>
+      <path class="draw" data-d="1" data-dur="2" d="M190 450H230C300 450 380 395 460 395H1120C1200 395 1280 450 1360 450H1660" stroke="#ff4fd8" stroke-width="6" fill="none"/>
+      <path class="draw" data-d="1.4" data-dur="2" data-keepdash d="M190 590H460Q500 562 540 562H1120Q1160 590 1200 590H1660" stroke="#ffb21f" stroke-width="5" stroke-dasharray="14 10" fill="none"/>
+      <g class="b" data-d="2.4"><text class="lbl" x="262" y="86" style="fill:#2ad8f0">into turn</text><text class="lbl" x="560" y="136" style="fill:#2ad8f0">neutral at medium bank</text><text class="lbl" x="1130" y="236" style="fill:#2ad8f0">toward high wing</text></g>
+      <g class="b" data-d="2.7"><text class="lbl" x="240" y="238" style="fill:#3fe08f">with aileron</text><text class="lbl" x="560" y="276" style="fill:#3fe08f">neutral · ball centered</text><text class="lbl" x="1130" y="364" style="fill:#3fe08f">with aileron</text></g>
+      <g class="b" data-d="3"><text class="lbl" x="240" y="382" style="fill:#ff4fd8">back pressure</text><text class="lbl" x="560" y="380" style="fill:#ff4fd8">HELD: do not relax it while banked</text><text class="lbl" x="1130" y="490" style="fill:#ff4fd8">relax as bank comes out</text></g>
+      <g class="b" data-d="3.3"><text class="lbl" x="560" y="545" style="fill:#ffb21f">add power as needed (more for steeper bank)</text><text class="lbl" x="1215" y="625" style="fill:#ffb21f">back to cruise power</text></g>
+      <text class="lbl" x="190" y="688" style="fill:#8592a8">Curve height = pressure, not surface position (illustrative)</text>
+    </svg>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-2, 3-11, 3-12, 3-16 · PHAK p. 5-23 · diagram by Savary Lesson Plans (illustrative, no scale)</div>
+  <aside class="notes"><p>AFH 3-11 sequence: bank the airplane, adding enough power or pitching up to compensate for the loss of vertical lift; neutralize controls to stop the bank from increasing; use opposite aileron to return to level; neutralize the ailerons, along with power or pitch reduction, for level flight.</p><p>AFH 3-16: back pressure on the elevator should not be relaxed while banked, because the vertical component of lift must be maintained. A reduction in airspeed is generally not significant at shallow bank; steeper turns may need power. PHAK 5-23: the additional thrust needed is proportional to the angle of bank.</p><p>AFH 3-2: it is the application of control pressures, not surface displacement, that the pilot needs to consider.</p></aside>
+</section>
+
+<!-- 13 TRIM AND FEEL -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · trim use</span>Trim and the feel of the controls</div>
+  <h2 class="b">Fly the attitude with pressure first; trim only what you will keep</h2>
+  <div class="row">
+    <div class="col">
+      <div class="proc">
+        <div class="step"><b>Establish the attitude</b> and hold it with control pressure.<span class="co">AFH 3-10</span></div>
+        <div class="step"><b>Trim the pressure away</b> so the airplane holds the attitude without the pilot. Do not fly the airplane with the trim.<span class="co">AFH 3-10 · COMMON TRIM ERROR: OVERCONTROLLING</span></div>
+        <div class="step"><b>A level turn is a transition:</b> no trim in the turn; trim may be used for sustained turns. If no trim was used, none is needed on rollout.<span class="co">PARAGON TURNS (IR) STEP 5 · TASK B STEP 4</span></div>
+        <div class="step"><b>If you trimmed in the turn</b> (as in a steep turn), expect to hold forward pressure on rollout until the trim is reset.<span class="co">AFH 3-16</span></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AFH 3-10</span>“A properly trimmed airplane is an indication of good piloting skills.” Felt forces should come from deliberate pressure, not from an out-of-trim airplane.</div>
+    </div>
+    <div class="col w40">
+      <div class="card b"><h3>Hold lightly</h3><p>Fingers, not a closed palm. A tight grip desensitizes the hand and kills “feel.”</p></div>
+      <div class="card b"><h3>Feet ready</h3><p>Heels on the floor, balls of the feet on the pedals; press one pedal, relax the other.</p></div>
+      <div class="card b"><h3>Feel the turn</h3><p>In a banked turn the pilot is pressed down into the seat by the load factor.</p></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-3, 3-10, 3-16 · Paragon P100i V1.6 Turns (IR) Task A step 5, Task B step 4, pp. 221–222</div>
+  <aside class="notes"><p>AFH 3-10: “A properly trimmed airplane is an indication of good piloting skills. Any control forces that the pilot feels should be a result of deliberate flight control pressure inputs during a planned change in airplane attitude.”</p><p>Paragon's turn procedure is written for instrument turns, but its trim logic is the same for VFR level turns: the turn is short, so hold the back pressure rather than re-trimming twice.</p></aside>
+</section>
+
+<!-- 14 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6 + AFH</span>Procedure · K1 · S1</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 15 PARAGON FRAMEWORK / CLEARING -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon pp. 137–138</span>Before every maneuver · R2</div>
+  <h2 class="b sm">Paragon has no VFR level-turn page, so wrap the AFH turn in CHEAPS and clearing turns</h2>
+  <div class="row">
+    <div class="col w40">
+      <div class="card b"><h3 class="cy">Pre-maneuver checklist · CHEAPS</h3>
+        <p class="mono" style="font-size:24px;line-height:1.6;color:#eef2f8">C · Clearing turns<br>H · Heading bug<br>E · ESP (in)active<br>A · Altitude bug<br>P · Power setting(s)<br>S · Systems / switches</p>
+        <p style="font-size:22px;margin-top:10px">Mixture RICH · landing light ON · strobe ON · fuel pump ON for full-power or low-altitude (&lt;1,500 ft AGL) maneuvers.</p></div>
+    </div>
+    <div class="col">
+      <div class="draw-box">
+        <svg class="dw" viewBox="0 0 900 520">
+          <path id="clr" class="path draw" data-dur="2.4" d="M40 460H260A140 140 0 0 0 400 320V250A140 140 0 0 1 540 110H860"/>
+                    <g class="b" data-d=".4"><circle class="pt" cx="150" cy="460" r="8"/><text class="lbl" x="40" y="500">1 · scan left and right</text></g>
+          <g class="b" data-d=".9"><text class="lbl" x="420" y="420">2 · medium-bank turn</text><text class="lbl" x="420" y="448">3 · scan above, below, ahead</text></g>
+          <g class="b" data-d="1.4"><circle class="pt" cx="400" cy="285" r="8"/><text class="lbl" x="40" y="250">4 · after 90°: roll level,</text><text class="lbl" x="40" y="278">then reverse or continue</text></g>
+          <g class="b" data-d="1.9"><text class="lbl" x="560" y="80">5 · repeat · 6 · begin maneuver</text></g>
+          <use href="#ac-top" class="fly acft" data-path="#clr" data-dur="6" data-d="2.4" data-scale="1.3" data-loop/>
+        </svg>
+      </div>
+      <div class="call pf b"><span class="lbl">Paragon · clearing turns note</span>Turning maneuvers should be made in the direction of the last area cleared. Completion standard: executed before each maneuver.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6, Pre-Maneuver Checklist p. 137 and Clearing Turns p. 138 (drawing redrawn by Savary Lesson Plans) · AFH p. 1-12</div>
+  <aside class="notes"><p>Paragon's maneuver section lists no VFR “level turns” procedure; the closest items are the pre-maneuver checklist, clearing turns, and Turns (IR). This deck teaches the AFH technique inside that Paragon framework.</p><p>Paragon allows the pre-maneuver checklist during the first 90° of the clearing turn and configuring during the second 90°, but it must not distract from clearing. AFH 1-12: the learner should execute the appropriate clearing procedure before all turns and before every training maneuver.</p></aside>
+</section>
+
+<!-- 16 SETUP -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Setup</span>Cruise, trim, reference</div>
+  <h2 class="b">Start from trimmed straight-and-level cruise below VO</h2>
+  <div class="row">
+    <div class="proc col">
+      <div class="step"><b>Altitude and area:</b> a practice area clear of traffic, with an emergency landing site in reach. Pre-maneuver checklist complete.<span class="co">PARAGON CHEAPS · AFH 1-12, 7-2</span></div>
+      <div class="step"><b>Normal cruise power, approx. 2300 RPM</b>, mixture RICH per the pre-maneuver checklist, airspeed below VO.<span class="co">PARAGON: NORMAL CRUISE APPROX. 2300 RPM</span></div>
+      <div class="step"><b>Trim for straight-and-level</b>, hands-off.<span class="co">PARAGON TURNS (IR) STEP 1</span></div>
+      <div class="step"><b>Pick the rollout reference:</b> a distant landmark on the new heading, and <b>bug the heading</b>.<span class="co">PARAGON CHEAPS: HEADING BUG</span></div>
+    </div>
+    <div class="col w40">
+      <div class="stats">
+        <div class="stat b"><div class="v"><span class="count" data-to="113">0</span><small>KIAS</small></div><div class="k">VO at 2,550 lb</div></div>
+        <div class="stat b"><div class="v"><span class="count" data-to="98">0</span><small>KIAS</small></div><div class="k">VO at 1,917 lb</div></div>
+      </div>
+      <div class="call poh b"><span class="lbl">POH 2.3 · caution</span>Maneuvering speed decreases at lighter weight. Linear interpolation may be used for intermediate gross weights. VO should not be exceeded in rough air.</div>
+      <div class="call pf b"><span class="lbl">Paragon · cruise</span>Paragon's steep-turn entry pairs level cruise of 95–100 KIAS with approx. 2200–2300 RPM.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 pp. 137, 167, 177, 179, 221 · POH VB-2960 §2.3 · AFH pp. 1-12, 7-2</div>
+  <aside class="notes"><p>Paragon gives “normal cruise airspeed (approx. 2300 RPM)” in its ground reference maneuvers (S-Turns step 4, Turns Around a Point step 4). Use it here as the starting power for level turns.</p><p>AFH 7-2 (ground reference maneuvering area): clear with two 90° clearing turns and have one or more emergency landing sites available. The same logic applies to the area for fundamentals.</p></aside>
+</section>
+
+<!-- 17 ROLL IN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">AFH 3-15</span>Roll in · S1</div>
+  <h2 class="b">Look, then roll in with coordinated aileron and rudder</h2>
+  <div class="row">
+    <div class="proc col" style="counter-reset:p 4">
+      <div class="step"><b>Clear in the direction of the turn</b> before you roll.<span class="co">AFH ERROR #1 · R2</span></div>
+      <div class="step"><b>Aileron and rudder together</b>, smooth and small: small inputs give a slower roll and time to correct.<span class="co">AFH 3-12, 3-15</span></div>
+      <div class="step"><b>Set the bank</b> with the cowling angle against the horizon, then <b>crosscheck the attitude indicator</b>.<span class="co">AFH 3-15 FIGURE 3-16</span></div>
+      <div class="step"><b>Add back pressure</b> as the bank comes in to hold the nose on the level-turn picture.<span class="co">AFH 3-12 · PARAGON TURNS (IR) STEP 4</span></div>
+    </div>
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="90 110 800 560">
+        <text class="lbl" x="170" y="660" style="fill:#8592a8">HDG 360</text>
+        <path id="ri" class="path draw" data-dur="2.6" d="M150 620V380A200 200 0 0 1 350 180H870"/>
+        <path class="draw" data-d="2.6" d="M298 187A200 200 0 0 1 350 180" stroke="#3fe08f" stroke-width="7" fill="none"/>
+        <g class="b" data-d=".8"><circle class="pt" cx="150" cy="380" r="9"/><text class="lbl" x="175" y="420">roll in · clear right first</text></g>
+        <g class="b" data-d="1.4"><circle class="pt" cx="209" cy="239" r="9"/><text class="lbl" x="235" y="290" style="fill:#ff4fd8">30° · back pressure</text><text class="lbl" x="235" y="318" style="fill:#ff4fd8">eyes outside</text></g>
+        <g class="b" data-d="2"><circle class="pt" cx="298" cy="187" r="9"/><text class="lbl" x="120" y="140" style="fill:#ffb21f">075° · begin rollout</text></g>
+        <g class="b" data-d="2.6"><text class="lbl" x="480" y="160" style="fill:#3fe08f">090° · wings level</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#ri" data-dur="7" data-d="2.6" data-scale="1.4" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-12, 3-15, 3-16, 3-17 · Paragon P100i V1.6 Turns (IR) step 4, p. 221 · drawing by Savary Lesson Plans (right 30° turn, 360° to 090°)</div>
+  <aside class="notes"><p>AFH 3-15: on most light singles the top of the cowling is fairly flat, and its angle to the natural horizon is a reasonable indication for initially setting the bank. Then crosscheck the attitude indicator.</p><p>AFH 3-15: beginning pilots should not use large aileron and rudder inputs; they produce rapid roll rates and leave little time to evaluate and correct.</p></aside>
+</section>
+
+<!-- 18 BANK SIGHT PICTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag wh">AFH 3-15</span>Visual reference for bank · K3</div>
+  <h2 class="b">Set the bank outside on the cowling, confirm it inside on the G3X</h2>
+  <figure class="fig b" style="flex:0 1 auto;max-height:430px"><div class="im"><img src="img/afh-3-16.webp" alt="FAA photos from the left seat in a bank: a red line along the top of the cowling and an arrow to a reference angle against the horizon, shown with a round-gauge panel and with a glass panel"></div>
+    <figcaption><b>Figure 3-16.</b> Visual reference for angle of bank. AFH p. 3-15</figcaption></figure>
+  <div class="row" style="flex:0 0 auto;gap:30px;margin-top:22px">
+    <div class="call faa b col"><span class="lbl">AFH 3-15</span>The top surface of the engine cowling against the natural horizon gives a reasonable indication for initially setting the bank. Then crosscheck the instruments.</div>
+    <div class="call pf b col"><span class="lbl">P100i · G3X roll scale</span>Major tick marks at 30° and 60°, minor marks at 10°, 20° and 45°. Bank is read at the roll pointer; slip/skid is shown by the ball.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 3-15, Figure 3-16 · Paragon P100i V1.6 G3X Attitude Indicator, p. 62</div>
+  <aside class="notes"><p>Sit the learner in the airplane on the ground and show where 30° of bank will put the cowling against the horizon. Then confirm the picture in flight against the G3X roll scale's 30° major tick.</p></aside>
+</section>
+
+<!-- 19 HOLD THE TURN -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">AFH 3-16</span>Hold the turn · S1</div>
+  <h2 class="b">Hold bank and altitude by looking outside, crosscheck inside</h2>
+  <div class="row c">
+    <div class="col w40" style="align-items:center">
+      <div class="ai b" data-seq="0,0;1,-30;1,-30;0,0;1,30;1,30;0,0" data-caps="WINGS LEVEL · 2300 RPM|ROLL IN LEFT · BACK PRESSURE|30° LEFT · HOLD|ROLL OUT ON HEADING|ROLL IN RIGHT · BACK PRESSURE|30° RIGHT · HOLD|STRAIGHT AND LEVEL" data-loop data-hold="1.4"></div>
+    </div>
+    <div class="col">
+      <div class="proc" style="counter-reset:p 8">
+        <div class="step"><b>Neutralize aileron and rudder</b> at medium bank; adjust for shallow or steep.<span class="co">AFH 3-16</span></div>
+        <div class="step"><b>Keep the back pressure.</b> Altitude off? Correct pitch against the natural horizon, then crosscheck.<span class="co">AFH 3-16 · PARAGON TURNS (IR) STEP 4</span></div>
+        <div class="step"><b>Power as needed</b> to hold airspeed; at medium bank the loss is small.<span class="co">AFH 3-16 · PHAK 5-23</span></div>
+        <div class="step"><b>Scan for traffic</b> throughout; glance at altimeter, airspeed and ball.<span class="co">AFH 3-16 · R2</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH p. 3-16 · PHAK p. 5-23 · Paragon P100i V1.6 p. 221 · animated attitude indicator by Savary Lesson Plans (pitch shown is illustrative; learn the real picture in the airplane)</div>
+  <aside class="notes"><p>AFH 3-16: “Throughout the turn, the pilot should reference the natural horizon, scan for aircraft traffic, and occasionally crosscheck the flight instruments to verify performance.”</p><p>The animation flies a 30° turn each way. Point out how small the pitch change on the attitude indicator is compared with the movement of the nose against the real horizon (AFH 3-6).</p></aside>
+</section>
+
+<!-- 20 ROLLOUT -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">AFH 3-16 · Paragon IR Task B</span>Roll out · S1</div>
+  <h2 class="b">Lead the rollout by half the bank angle</h2>
+  <div class="row">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="-300 -300 600 650">
+        <circle r="250" fill="#0b1424" stroke="#2a3a58" stroke-width="4"/>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" values="0;0;-75;-90;-90" keyTimes="0;.12;.62;.8;1" dur="8s" repeatCount="indefinite"/>
+          <g stroke="#c6cfdd" stroke-width="3">
+            <line x1="0" y1="-240" x2="0" y2="-215"/><line x1="0" y1="-240" x2="0" y2="-215" transform="rotate(30)"/><line x1="0" y1="-240" x2="0" y2="-215" transform="rotate(60)"/><line x1="0" y1="-240" x2="0" y2="-215" transform="rotate(90)"/><line x1="0" y1="-240" x2="0" y2="-215" transform="rotate(120)"/><line x1="0" y1="-240" x2="0" y2="-215" transform="rotate(150)"/><line x1="0" y1="-240" x2="0" y2="-215" transform="rotate(180)"/><line x1="0" y1="-240" x2="0" y2="-215" transform="rotate(210)"/><line x1="0" y1="-240" x2="0" y2="-215" transform="rotate(240)"/><line x1="0" y1="-240" x2="0" y2="-215" transform="rotate(270)"/><line x1="0" y1="-240" x2="0" y2="-215" transform="rotate(300)"/><line x1="0" y1="-240" x2="0" y2="-215" transform="rotate(330)"/>
+          </g>
+          <g style="font:700 30px 'B612 Mono'" text-anchor="middle">
+            <text y="-180" style="fill:#f7f4ec">N</text><text y="-180" transform="rotate(30)" style="fill:#c6cfdd">3</text><text y="-180" transform="rotate(60)" style="fill:#c6cfdd">6</text><text y="-180" transform="rotate(90)" style="fill:#f7f4ec">E</text><text y="-180" transform="rotate(120)" style="fill:#c6cfdd">12</text><text y="-180" transform="rotate(150)" style="fill:#c6cfdd">15</text><text y="-180" transform="rotate(180)" style="fill:#f7f4ec">S</text><text y="-180" transform="rotate(210)" style="fill:#c6cfdd">21</text><text y="-180" transform="rotate(240)" style="fill:#c6cfdd">24</text><text y="-180" transform="rotate(270)" style="fill:#f7f4ec">W</text><text y="-180" transform="rotate(300)" style="fill:#c6cfdd">30</text><text y="-180" transform="rotate(330)" style="fill:#c6cfdd">33</text>
+          </g>
+          <path d="M0-250l-12-22h24z" fill="#3fe08f" transform="rotate(90)"/>
+          <line x1="0" y1="-250" x2="0" y2="-212" stroke="#ffb21f" stroke-width="6" transform="rotate(75)"/>
+        </g>
+        <path d="M0-262l-14-26h28z" fill="#f7f4ec"/>
+        <use href="#ac-top" class="acft" transform="scale(2.4)"/>
+        <text class="lbl" x="0" y="300" text-anchor="middle" style="fill:#ffb21f">amber mark 075 · begin rollout</text>
+        <text class="lbl" x="0" y="335" text-anchor="middle" style="fill:#3fe08f">green bug 090 · wings level</text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc" style="counter-reset:p 12">
+        <div class="step"><b>Lead ≈ ½ the bank:</b> 30° bank → start 15° early (075° for 090°).<span class="co">AFH 3-16 RULE OF THUMB</span></div>
+        <div class="step"><b>Aileron and rudder toward the high wing</b>, coordinated.<span class="co">AFH 3-16 · PARAGON IR TASK B STEP 2</span></div>
+        <div class="step"><b>Relax back pressure</b> (lower the pitch) as the bank decreases, to hold altitude.<span class="co">AFH 3-16 · PARAGON IR TASK B STEP 3</span></div>
+        <div class="step"><b>Neutralize</b> as the wings level; reduce any added power; confirm wings level and the turn stopped, outside and on the instruments.<span class="co">AFH 3-11, 3-16</span></div>
+      </div>
+      <div class="call pf b"><span class="lbl">Paragon example</span>360° to 090° at 18° of bank: begin the rollout at 081° (18 ÷ 2 = 9).</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-11, 3-16 · Paragon P100i V1.6 Turns (IR) Task B, p. 222 · animated heading indicator by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 3-16: since the airplane continues turning as long as there is any bank, the rollout starts before reaching the desired heading. For a 30° bank, lead by 15°.</p><p>The card stops turning fast at 075 and finishes slowly to 090: that slowdown is the rollout. If the learner overshoots, the lead was too small or the roll-out too slow; if they stop short, the opposite.</p></aside>
+</section>
+
+<!-- 21 DIAGNOSE ENTRY -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag am">AFH 3-16, 3-17</span>Read the nose · K5 · S2</div>
+  <h2 class="b sm">The nose tells you which control was wrong on the roll-in</h2>
+  <div class="grid g3">
+    <div class="card b"><h3 class="am">Nose moves before the bank</h3><p>Rudder applied <b class="wh">too soon</b>. Lead with aileron and rudder together.</p></div>
+    <div class="card b"><h3 class="am">Bank starts first, or nose swings the wrong way</h3><p>Rudder applied <b class="wh">too late</b>: adverse yaw is winning.</p></div>
+    <div class="card b"><h3 class="am">Nose rises or drops on entry</h3><p><b class="wh">Excessive or insufficient</b> elevator back pressure.</p></div>
+  </div>
+  <div class="draw-box b" style="flex:0 0 235px;margin-top:14px">
+      <svg class="dw" viewBox="0 0 1700 300">
+        <clipPath id="pc0"><rect x="20" y="10" width="530" height="210" rx="18"/></clipPath>
+        <g clip-path="url(#pc0)"><rect x="20" y="10" width="530" height="210" fill="#0b1424"/>
+          <g><animateTransform attributeName="transform" type="translate" values="0 0;70 0;70 0" keyTimes="0;.3;1" dur="6s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="0 285 120;0 285 120;15 285 120;15 285 120" keyTimes="0;.35;.6;1" dur="6s" repeatCount="indefinite"/>
+            <rect x="-415" y="120" width="1400" height="300" fill="#26331f"/><line x1="-415" y1="120" x2="985" y2="120" stroke="#f7f4ec" stroke-width="3"/>
+            <path d="M275 120l10-34 10 34z" fill="#2ad8f0"/></g></g>
+          <path d="M20 220V190Q285 150 550 190V220Z" fill="#141b28" stroke="#4a5568" stroke-width="2"/>
+          <circle cx="285" cy="170" r="8" fill="#ffb21f"/></g>
+        <rect x="20" y="10" width="530" height="210" rx="18" fill="none" stroke="#2a3a58" stroke-width="4"/>
+        <text class="lbl" x="285" y="258" text-anchor="middle" style="fill:#ffb21f">nose yaws before the bank</text>
+        <text class="lbl" x="285" y="288" text-anchor="middle">rudder too soon</text>
+        <clipPath id="pc1"><rect x="585" y="10" width="530" height="210" rx="18"/></clipPath>
+        <g clip-path="url(#pc1)"><rect x="585" y="10" width="530" height="210" fill="#0b1424"/>
+          <g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;-50 0;-50 0" keyTimes="0;.1;.35;1" dur="6s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="0 850 120;15 850 120;15 850 120" keyTimes="0;.3;1" dur="6s" repeatCount="indefinite"/>
+            <rect x="150" y="120" width="1400" height="300" fill="#26331f"/><line x1="150" y1="120" x2="1550" y2="120" stroke="#f7f4ec" stroke-width="3"/>
+            <path d="M840 120l10-34 10 34z" fill="#2ad8f0"/></g></g>
+          <path d="M585 220V190Q850 150 1115 190V220Z" fill="#141b28" stroke="#4a5568" stroke-width="2"/>
+          <circle cx="850" cy="170" r="8" fill="#ffb21f"/></g>
+        <rect x="585" y="10" width="530" height="210" rx="18" fill="none" stroke="#2a3a58" stroke-width="4"/>
+        <text class="lbl" x="850" y="258" text-anchor="middle" style="fill:#ffb21f">bank first, nose swings the wrong way</text>
+        <text class="lbl" x="850" y="288" text-anchor="middle">rudder too late</text>
+        <clipPath id="pc2"><rect x="1150" y="10" width="530" height="210" rx="18"/></clipPath>
+        <g clip-path="url(#pc2)"><rect x="1150" y="10" width="530" height="210" fill="#0b1424"/>
+          <g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 40;0 40" keyTimes="0;.1;.4;1" dur="6s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="0 1415 120;15 1415 120;15 1415 120" keyTimes="0;.3;1" dur="6s" repeatCount="indefinite"/>
+            <rect x="715" y="120" width="1400" height="300" fill="#26331f"/><line x1="715" y1="120" x2="2115" y2="120" stroke="#f7f4ec" stroke-width="3"/>
+            <path d="M1405 120l10-34 10 34z" fill="#2ad8f0"/></g></g>
+          <path d="M1150 220V190Q1415 150 1680 190V220Z" fill="#141b28" stroke="#4a5568" stroke-width="2"/>
+          <circle cx="1415" cy="170" r="8" fill="#ffb21f"/></g>
+        <rect x="1150" y="10" width="530" height="210" rx="18" fill="none" stroke="#2a3a58" stroke-width="4"/>
+        <text class="lbl" x="1415" y="258" text-anchor="middle" style="fill:#ffb21f">nose rises against the horizon</text>
+        <text class="lbl" x="1415" y="288" text-anchor="middle">too much back pressure</text>
+      </svg>
+  </div>
+  <div class="row" style="flex:0 0 auto;gap:30px;margin-top:14px">
+    <div class="call faa b col"><span class="lbl">AFH 3-17 · cross-coupling</span>One control moves elevator and ailerons, so beginners add pitch when only bank was intended. Practice isolates the input.</div>
+    <div class="call tip b col"><span class="lbl">CFI technique</span>Watch what the nose does on each entry, then apply the fix.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-16, 3-17 · ACS-25 AI.VIII.B.K5, S2 · animated windshield views by Savary Lesson Plans (left roll-in, illustrative)</div>
+  <aside class="notes"><p>AFH 3-17 notes that stick-controlled airplanes are prone to diving in right turns and climbing in left turns because the arm rotates from the elbow; airplanes with a control wheel, like the P100i, may be less prone depending on control position and seating.</p></aside>
+</section>
+
+<!-- 22 POSTURE AND PARALLAX -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag wh">AFH 3-15</span>Seat position · K3</div>
+  <h2 class="b">Sit with the airplane, and expect left and right turns to look different</h2>
+  <div class="row">
+    <figure class="fig b l w55"><div class="im"><img src="img/afh-3-17.webp" alt="FAA illustration of a pilot in a banked high-wing airplane: on the left in green the pilot sits aligned with the airplane, on the right in red the pilot leans away from the turn to stay upright"></div>
+      <figcaption><b>Figure 3-17.</b> Correct and incorrect posture while seated in the airplane. AFH p. 3-15</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Leaning away</b> from the turn to stay upright spoils the visual references. Correct it immediately.</li>
+        <li class="b">The pilot sits <b>left of the longitudinal axis</b>, where the airplane rolls.</li>
+        <li class="b"><b>Left turn:</b> the pilot moves lower, so the nose appears to <b>rise</b>.</li>
+        <li class="b"><b>Right turn:</b> the pilot moves higher, so the nose appears to <b>descend</b>.</li>
+      </ul>
+      <div class="call tip b"><span class="lbl">Teach both directions</span>Learn a separate level-turn picture for each direction and confirm each one on the altimeter.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-15, 3-16 (Figures 3-17, 3-18) · AFH p. 3-17 errors #5, #10</div>
+  <aside class="notes"><p>This is the parallax error of AFH Figure 3-18. It explains a common pattern: a learner who holds altitude to the left but climbs to the right (or the reverse) is using one sight picture for both directions.</p></aside>
+</section>
+
+<!-- 23 SECTION TEACHING -->
+<section class="section" data-tr="iris" data-part="teach">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag">Teaching it</span>K3 · K4</div>
+  <h2 class="b" style="font-size:100px">Eyes outside, instruments<br>to confirm</h2>
+</section>
+
+<!-- 24 INTEGRATED FLIGHT INSTRUCTION -->
+<section data-part="teach">
+  <div class="kick b"><span class="tag wh">AFH 3-5</span>Integrated flight instruction · K4</div>
+  <h2 class="b sm">About 90% of attention outside, no more than about 10% inside</h2>
+  <div class="row">
+    <figure class="fig b l w50"><div class="im"><img src="img/afh-3-5.webp" alt="FAA illustration of a flight deck with a pie chart: 90 percent of the pilot's attention outside the flight deck and no more than 10 percent inside"></div>
+      <figcaption><b>Figure 3-5.</b> Integrated flight instruction teaches pilots to use both external and instrument attitude references. AFH p. 3-5</figcaption></figure>
+    <div class="col">
+      <ol class="b">
+        <li class="b"><b>Control</b> attitude visually against the natural horizon; scan for traffic.</li>
+        <li class="b"><b>Validate</b> with the instruments; apply corrections against the horizon, then recheck.</li>
+        <li class="b"><b>Monitor</b> with brief instrument checks, then straight back outside.</li>
+      </ol>
+      <div class="call warn b"><span class="lbl">AFH 3-6</span>Integrated instruction does not prepare pilots for flight in IMC. If attitude cannot be held by the natural horizon, it is a genuine emergency.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-5, 3-6, Figure 3-5</div>
+  <aside class="notes"><p>AFH 3-5: the integrated or “composite” method uses outside references and flight instruments to establish and maintain attitudes and performance. Learners trained this way achieve more precise overall piloting ability.</p><p>AFH 3-6: the most common beginner error is correcting pitch or bank while still looking inside; fixation and “chasing the instruments” follow. For the first hours, the AFH allows instrument covers to force outside references.</p></aside>
+</section>
+
+<!-- 25 VISUAL REFERENCES -->
+<section data-part="teach">
+  <div class="kick b"><span class="tag">K3</span>The pilot's visual references</div>
+  <h2 class="b sm">Nose reference for pitch, cowling and wingtips for bank</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <defs><clipPath id="ws"><rect x="20" y="20" width="860" height="560" rx="40"/></clipPath></defs>
+        <g clip-path="url(#ws)">
+          <g>
+            <animateTransform attributeName="transform" type="rotate" values="0 450 290;0 450 290;30 450 290;30 450 290;0 450 290;0 450 290;-30 450 290;-30 450 290;0 450 290" keyTimes="0;.08;.2;.42;.5;.58;.7;.92;1" dur="12s" repeatCount="indefinite"/>
+            <rect x="-600" y="-900" width="2100" height="1190" fill="#2d5f99"/>
+            <rect x="-600" y="290" width="2100" height="1200" fill="#3b4a2a"/>
+            <line x1="-600" y1="290" x2="1500" y2="290" stroke="#f7f4ec" stroke-width="3"/>
+          </g>
+          <path d="M0 600V440Q450 340 900 440V600Z" fill="#141b28" stroke="#4a5568" stroke-width="3"/>
+          <path d="M0 600V520H900V600Z" fill="#0b1018"/>
+          <circle cx="450" cy="392" r="9" fill="#ffb21f"/>
+        </g>
+        <rect x="20" y="20" width="860" height="560" rx="40" fill="none" stroke="#2a3a58" stroke-width="8"/>
+        <text class="lbl" x="470" y="380" style="fill:#ffb21f">nose reference point</text>
+        <text class="lbl" x="60" y="560" style="fill:#c6cfdd">cowling top vs horizon = bank</text>
+        <text class="lbl" x="60" y="70" style="fill:#f7f4ec">natural horizon</text>
+        <text class="lbl" x="560" y="70" style="fill:#f7f4ec">30° left · 30° right</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>Pitch:</b> a fixed point on the airplane held a set distance from the horizon.</li>
+        <li class="b"><b>Bank:</b> cowling top surface to the horizon; <b>wingtips</b> confirm it.</li>
+        <li class="b"><b>Nose and wings together:</b> holding bank by the nose alone is error #7.</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">AFH 3-6 · teaching aid</span>A CFI may mark reference lines with removable tape or a dry-erase marker: vertical lines on the ground, horizontal lines in flight.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH pp. 3-4, 3-6, 3-15, 3-17 · animated windshield view by Savary Lesson Plans (illustrative; set your own reference points)</div>
+  <aside class="notes"><p>AFH 3-4: attitude is based on the relative positions of the nose and wings on the natural horizon. AFH 3-6: reference points depend on the pilot's seat position, height and posture, so set them on the ground with the learner seated normally.</p><p>AFH 3-6: a pitch change that moves the reference point several inches against the horizon may be a barely visible movement on the attitude indicator. That is why the outside picture is the primary reference.</p></aside>
+</section>
+
+<!-- 26 HOW A CFI TEACHES -->
+<section data-part="teach">
+  <div class="kick b"><span class="tag">Paragon p. 96 · ACS-25 App. 1</span>Teaching sequence</div>
+  <h2 class="b sm">Demonstrate while explaining, then hand the controls over</h2>
+  <div class="row">
+    <div class="col">
+      <ol class="b">
+        <li class="step">Learner <b>studies</b> the maneuver in the standards manual and online CBT.</li>
+        <li class="step">CFI <b>introduces and demonstrates</b> it.</li>
+        <li class="step">CFI <b>talks the learner through</b> it.</li>
+        <li class="step">Learner <b>practices</b> under supervision and memorizes the procedure.</li>
+        <li class="step">CFI <b>authorizes solo practice</b>.</li>
+      </ol>
+      <div class="call pf b"><span class="lbl">Paragon · positive exchange of controls</span>“I have the flight controls.” · “You have the flight controls.” · “I have the flight controls.”</div>
+    </div>
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 700 600">
+        <path class="ghost" d="M20 560H150V460H280V360H410V260H540V160H680"/>
+        <path class="draw" data-dur="1.6" d="M20 560H150V460H280V360H410V260H540V160H680" stroke="#2ad8f0" stroke-width="5" fill="none"/>
+        <g class="lbl-lg"><text x="70" y="545">1</text><text x="200" y="445">2</text><text x="330" y="345">3</text><text x="460" y="245">4</text><text x="590" y="145">5</text></g>
+        <path id="stair" class="ghost" d="M40 470C200 440 300 330 420 240S600 80 690 60"/>
+        <use href="#ac-side" class="fly acft" data-side data-path="#stair" data-dur="5" data-d="1.6" data-scale="1.8" data-loop/>
+      </svg>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Introduction p. 96, Positive Exchange of Controls p. 139 · FAA-S-ACS-25 Appendix 1 p. 95 · AFH p. 1-10 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>ACS-25 skills wording: the applicant “demonstrates and simultaneously explains how to” establish, maintain and roll out of a level turn. The evaluator may act as a student during selected maneuvers to check your ability to analyze and correct simulated common errors (Appendix 1, p. 95).</p><p>AFH 1-10 lists positive transfer of controls among the safety practices to emphasize from the very first dual flight.</p></aside>
+</section>
+
+<!-- 27 SECTION STANDARDS -->
+<section class="section" data-tr="iris" data-part="standards">
+  <div class="num b">05</div>
+  <div class="kick b"><span class="tag gr">ACS</span>Risks · skills · common errors</div>
+  <h2 class="b" style="font-size:100px">What the evaluator<br>is looking for</h2>
+</section>
+
+<!-- 28 STANDARDS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">ACS-25 App. 1</span>How the task is judged</div>
+  <h2 class="b sm">No numbers in the task: fly to a commercial standard while you teach</h2>
+  <div class="row">
+    <div class="col">
+      <table class="t b">
+        <tr><th>The evaluator confirms the applicant's…</th></tr>
+        <tr><td class="k">Ability to apply the fundamentals of instructing</td></tr>
+        <tr><td class="k">Knowledge of and ability to teach the subject matter, procedures and maneuvers</td></tr>
+        <tr><td class="k">Ability to perform the Tasks at the level of a commercial pilot while giving effective flight instruction</td></tr>
+        <tr><td class="k">Ability to analyze and correct common errors</td></tr>
+      </table>
+    </div>
+    <div class="col w40">
+      <div class="call pf b"><span class="lbl">Paragon reference · Turns (IR) standard</span>Paragon's closest written standard (instrument turns): bank within 5°, altitude within 100 ft, airspeed within 10 kt.</div>
+      <div class="stats">
+        <div class="stat b"><div class="v">±<span class="count" data-to="100">0</span><small>ft</small></div><div class="k">Altitude</div></div>
+        <div class="stat b"><div class="v">±<span class="count" data-to="5">0</span><small>°</small></div><div class="k">Bank</div></div>
+      </div>
+      <div class="stats"><div class="stat b"><div class="v">±<span class="count" data-to="10">0</span><small>kt</small></div><div class="k">Airspeed</div></div></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 AI.VIII.B pp. 55–56 and Appendix 1 p. 95 · Paragon P100i V1.6 Turns (IR) completion standards, p. 224</div>
+  <aside class="notes"><p>AI.VIII.B.S1 has no tolerances. The Paragon numbers shown are its completion standard for instrument turns (Turns (IR) Tasks A–D), used here only as a training target, not as an ACS requirement.</p></aside>
+</section>
+
+<!-- 29 RISK -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag am">Risk management</span>R1 · R2 · identify, assess, mitigate</div>
+  <h2 class="b sm">Two risks: losing the picture, and missing the traffic</h2>
+  <div class="grid g2">
+    <div class="card b"><h3><span class="am mono">R1</span> Distractions, task prioritization, loss of situational awareness, or disorientation</h3>
+      <p><b class="wh">Identify:</b> head inside chasing the instruments; a hazy or missing horizon; a checklist item mid-turn.</p>
+      <p style="margin-top:10px"><b class="wh">Assess:</b> scanning degrades with fatigue, anxiety or preoccupation; feel alone, without visual information, leads to disorientation.</p>
+      <p style="margin-top:10px"><b class="wh">Mitigate:</b> 90/10 attention; checklist before the turn, not in it; a clear “I have the controls”; no horizon = genuine emergency, not practice.</p></div>
+    <div class="card b"><h3><span class="am mono">R2</span> Collision hazards</h3>
+      <p><b class="wh">Identify:</b> most midair collisions happen in good VFR, in daylight, within 5 miles of an airport; blind spots around the airplane.</p>
+      <p style="margin-top:10px"><b class="wh">Assess:</b> closure rates leave little time to detect, decide and evade; a target with no relative motion is on a collision course.</p>
+      <p style="margin-top:10px"><b class="wh">Mitigate:</b> clearing turns, clear in the direction of turn, short scan movements of no more than 10° held about 1 second each, landing light and strobe ON.</p></div>
+  </div>
+  <div class="draw-box b" style="flex:0 0 230px;margin-top:22px">
+    <svg class="dw" viewBox="0 0 1700 230">
+      <rect x="150" y="40" width="110" height="120" rx="8" fill="#2ad8f0" fill-opacity=".06" stroke="#2a3a58" stroke-width="2"><animate attributeName="fill-opacity" values=".06;.06;.5;.5;.06;.06" keyTimes="0;0.000;0.004;0.077;0.081;1" dur="13s" repeatCount="indefinite"/></rect>
+      <rect x="268" y="40" width="110" height="120" rx="8" fill="#2ad8f0" fill-opacity=".06" stroke="#2a3a58" stroke-width="2"><animate attributeName="fill-opacity" values=".06;.06;.5;.5;.06;.06" keyTimes="0;0.077;0.081;0.154;0.158;1" dur="13s" repeatCount="indefinite"/></rect>
+      <rect x="386" y="40" width="110" height="120" rx="8" fill="#2ad8f0" fill-opacity=".06" stroke="#2a3a58" stroke-width="2"><animate attributeName="fill-opacity" values=".06;.06;.5;.5;.06;.06" keyTimes="0;0.154;0.158;0.231;0.235;1" dur="13s" repeatCount="indefinite"/></rect>
+      <rect x="504" y="40" width="110" height="120" rx="8" fill="#2ad8f0" fill-opacity=".06" stroke="#2a3a58" stroke-width="2"><animate attributeName="fill-opacity" values=".06;.06;.5;.5;.06;.06" keyTimes="0;0.231;0.235;0.308;0.312;1" dur="13s" repeatCount="indefinite"/></rect>
+      <rect x="622" y="40" width="110" height="120" rx="8" fill="#2ad8f0" fill-opacity=".06" stroke="#2a3a58" stroke-width="2"><animate attributeName="fill-opacity" values=".06;.06;.5;.5;.06;.06" keyTimes="0;0.308;0.312;0.385;0.389;1" dur="13s" repeatCount="indefinite"/></rect>
+      <rect x="740" y="40" width="110" height="120" rx="8" fill="#2ad8f0" fill-opacity=".06" stroke="#2a3a58" stroke-width="2"><animate attributeName="fill-opacity" values=".06;.06;.5;.5;.06;.06" keyTimes="0;0.385;0.389;0.462;0.466;1" dur="13s" repeatCount="indefinite"/></rect>
+      <rect x="858" y="40" width="110" height="120" rx="8" fill="#2ad8f0" fill-opacity=".06" stroke="#2a3a58" stroke-width="2"><animate attributeName="fill-opacity" values=".06;.06;.5;.5;.06;.06" keyTimes="0;0.462;0.466;0.538;0.542;1" dur="13s" repeatCount="indefinite"/></rect>
+      <rect x="976" y="40" width="110" height="120" rx="8" fill="#2ad8f0" fill-opacity=".06" stroke="#2a3a58" stroke-width="2"><animate attributeName="fill-opacity" values=".06;.06;.5;.5;.06;.06" keyTimes="0;0.538;0.542;0.615;0.619;1" dur="13s" repeatCount="indefinite"/></rect>
+      <rect x="1094" y="40" width="110" height="120" rx="8" fill="#2ad8f0" fill-opacity=".06" stroke="#2a3a58" stroke-width="2"><animate attributeName="fill-opacity" values=".06;.06;.5;.5;.06;.06" keyTimes="0;0.615;0.619;0.692;0.696;1" dur="13s" repeatCount="indefinite"/></rect>
+      <rect x="1212" y="40" width="110" height="120" rx="8" fill="#2ad8f0" fill-opacity=".06" stroke="#2a3a58" stroke-width="2"><animate attributeName="fill-opacity" values=".06;.06;.5;.5;.06;.06" keyTimes="0;0.692;0.696;0.769;0.773;1" dur="13s" repeatCount="indefinite"/></rect>
+      <rect x="1330" y="40" width="110" height="120" rx="8" fill="#2ad8f0" fill-opacity=".06" stroke="#2a3a58" stroke-width="2"><animate attributeName="fill-opacity" values=".06;.06;.5;.5;.06;.06" keyTimes="0;0.769;0.773;0.846;0.850;1" dur="13s" repeatCount="indefinite"/></rect>
+      <rect x="1448" y="40" width="110" height="120" rx="8" fill="#2ad8f0" fill-opacity=".06" stroke="#2a3a58" stroke-width="2"><animate attributeName="fill-opacity" values=".06;.06;.5;.5;.06;.06" keyTimes="0;0.846;0.850;0.923;0.927;1" dur="13s" repeatCount="indefinite"/></rect>
+      <line x1="150" y1="170" x2="1560" y2="170" stroke="#f7f4ec" stroke-width="2"/>
+      <text class="lbl" x="150" y="210" style="fill:#2ad8f0">Scan in short, regularly spaced eye movements: each block ≤ 10°, held at least 1 second</text>
+      <text class="lbl" x="20" y="110" style="fill:#8592a8">LEFT</text><text class="lbl" x="1580" y="110" style="fill:#8592a8">RIGHT</text>
+    </svg>
+  </div>
+
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 AI.VIII.B.R1, R2 · AFH pp. 1-10, 1-11, 1-12, 3-3, 3-5, 3-6 · Paragon P100i V1.6 pp. 137–139 · scan drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>AFH 3-3: sole reliance on the kinesthetic sense, without visual information, ultimately leads to disorientation and loss of aircraft control. AFH 3-6: if attitude by the natural horizon cannot be established or maintained, the situation has become a genuine emergency.</p><p>AFH 1-11: effective scanning uses short, regularly spaced eye movements, each no more than 10°, each area observed at least 1 second. Peripheral vision detects movement; no relative motion with increasing size means evade now.</p></aside>
+</section>
+
+<!-- 30 SKILLS -->
+<section data-part="standards">
+  <div class="kick b"><span class="tag gr">Skills</span>S1 · S2 · demonstrate and simultaneously explain</div>
+  <h2 class="b sm">Skills the evaluator will watch you fly and teach</h2>
+  <div class="el b"><span class="c cs">S1</span><span class="x"><b>Establish, maintain, and roll out of a level turn.</b><span class="why">Clear, coordinated roll-in, back pressure held, power as needed, lead the rollout by ½ the bank, relax pressure as the wings level (slides 16–20).</span></span></div>
+  <div class="el b"><span class="c cs">S2</span><span class="x"><b>Analyze and correct common errors related to this Task.</b><span class="why">The evaluator may act as a student and make simulated common errors. Name the symptom, the cause and the fix (slides 21 and 31).</span></span></div>
+  <div class="row" style="flex:0 0 auto;gap:30px;margin-top:24px">
+    <div class="call faa b col"><span class="lbl">ACS-25 · Skills preamble</span>“The applicant demonstrates and simultaneously explains how to:” — talk through every input as you make it.</div>
+    <div class="call tip b col"><span class="lbl">Demonstrate both ways</span>Turn left and right; the AFH lists proficiency in one direction only as a common error.</div>
+  </div>
+  <div class="draw-box b" style="flex:0 0 260px;margin-top:10px">
+    <svg class="dw" viewBox="0 0 1700 315">
+      <path id="sp" class="path draw" data-dur="2.4" d="M40 260H400A100 100 0 0 0 500 160A100 100 0 0 1 600 60H900A100 100 0 0 1 1000 160A100 100 0 0 0 1100 260H1660"/>
+      <g class="b" data-d=".5"><circle class="pt" cx="400" cy="260" r="8"/><text class="lbl" x="120" y="300">“Clear left… rolling in, aileron and rudder”</text></g>
+      <g class="b" data-d=".9"><text class="lbl" x="440" y="196" text-anchor="end" style="fill:#ff4fd8">“30°, back pressure, ball centered”</text></g>
+      <g class="b" data-d="1.3"><circle class="pt" cx="587" cy="62" r="8"/><text class="lbl" x="620" y="36" style="fill:#ffb21f">“Leading 15°, rolling out, relaxing back pressure”</text></g>
+      <g class="b" data-d="1.7"><circle class="pt" cx="900" cy="60" r="8"/><text class="lbl" x="1120" y="300" style="fill:#3fe08f">“Now right: a different sight picture”</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#sp" data-dur="8" data-d="2.4" data-scale="1.2" data-loop data-ease="none"/>
+    </svg>
+  </div>
+
+  <div class="src"><b>SOURCE</b>FAA-S-ACS-25 AI.VIII.B.S1, S2, p. 56 · Appendix 1 p. 95 · AFH pp. 3-16, 3-17 · patter drawing by Savary Lesson Plans (90° turns, 30° bank)</div>
+  <aside class="notes"><p>Practice the patter on the ground: “Clear right… rolling in with right aileron and right rudder together… 30° on the cowling and on the G3X… adding back pressure, nose on the picture… ball centered… 075, rolling out, relaxing back pressure… wings level on 090.”</p></aside>
+</section>
+
+<!-- 31 COMMON ERRORS -->
+<section data-part="errors">
+  <div class="kick b"><span class="tag am">AFH 3-17 · K5 · S2</span>Common errors related to this Task</div>
+  <h2 class="b sm">Level-turn errors from the AFH list, each with the AFH fix</h2>
+  <div class="errs" style="gap:12px">
+    <div class="er b" style="padding:12px 18px"><h4 style="font-size:23px">1 · Failure to adequately clear in the direction of turn for aircraft traffic.</h4><p style="font-size:19px"><span class="lb fx">Fix</span>Execute the clearing procedure before all turns and before any training maneuver; scan for traffic throughout the turn. <i style="white-space:nowrap">AFH 1-12, 3-16</i></p></div>
+    <div class="er b" style="padding:12px 18px"><h4 style="font-size:23px">2 · Gaining or losing altitude during the turn.</h4><p style="font-size:19px"><span class="lb cz">Cause</span>Nose moves up or down on entry: excessive or insufficient elevator back pressure. <i style="white-space:nowrap">AFH 3-16</i></p><p style="font-size:19px"><span class="lb fx">Fix</span>Do not relax back pressure; correct the pitch attitude against the natural horizon, then crosscheck the instruments. <i style="white-space:nowrap">AFH 3-16</i></p></div>
+    <div class="er b" style="padding:12px 18px"><h4 style="font-size:23px">3 · Not holding the desired bank angle constant. 7 · Attempting to maintain a constant bank angle by referencing only the airplane’s nose.</h4><p style="font-size:19px"><span class="lb fx">Fix</span>Set bank with the top of the cowling against the natural horizon, then crosscheck the attitude indicator; wingtips and cowling show bank deviations. Hold it with aileron: shallow, slight pressure into the bank; medium, neutral; steep, opposite. <i style="white-space:nowrap">AFH 3-6, 3-15, 3-16</i></p></div>
+    <div class="er b" style="padding:12px 18px"><h4 style="font-size:23px">4 · Attempting to execute the turn solely by instrument reference.</h4><p style="font-size:19px"><span class="lb fx">Fix</span>About 90% of attention outside, no more than about 10% inside: brief instrument checks, then back to the outside references. The instructor may use instrument covers. <i style="white-space:nowrap">AFH 3-5, 3-6</i></p></div>
+    <div class="er b" style="padding:12px 18px"><h4 style="font-size:23px">5 · Leaning away from the direction of the turn while seated.</h4><p style="font-size:19px"><span class="lb cz">Cause</span>An attempt to remain upright in relation to the horizon. <i style="white-space:nowrap">AFH 3-15</i></p><p style="font-size:19px"><span class="lb fx">Fix</span>Correct it immediately, so the pilot learns to use the visual references properly. <i style="white-space:nowrap">AFH 3-15</i></p></div>
+    <div class="er b" style="padding:12px 18px"><h4 style="font-size:23px">6 · Insufficient feel for the airplane as evidenced by the inability to detect slips or skids without flight instruments.</h4><p style="font-size:19px"><span class="lb fx">Fix</span>Feel the side push: pressed toward the outside of the turn = skid, toward the inside = slip. Develop that feel without undue reliance on the instruments. <i style="white-space:nowrap">AFH 3-13</i></p></div>
+    <div class="er b" style="padding:12px 18px"><h4 style="font-size:23px">8 · Making skidding flat turns to avoid banking the airplane. 9 · Holding excessive rudder in the direction of turn. 11 · Failure to coordinate the controls.</h4><p style="font-size:19px"><span class="lb cz">Cause</span>Nose moves before the bank: rudder too soon. Bank before the nose turns (or nose moves opposite): rudder too late. <i style="white-space:nowrap">AFH 3-16</i></p><p style="font-size:19px"><span class="lb fx">Fix</span>Bank to turn; the rudder does not turn the airplane, it coordinates. Rudder with aileron on roll-in and rollout; neutral at medium bank. <i style="white-space:nowrap">AFH 3-11, 3-12, 3-16</i></p></div>
+  </div>
+  <div class="src"><b>SOURCE</b>AFH FAA-H-8083-3C p. 3-17 (errors 1–11; error 10 not shown, no AFH fix) · fixes and causes AFH pp. 1-12, 3-5, 3-6, 3-11, 3-12, 3-13, 3-15, 3-16</div>
+  <aside class="notes"><p>The card titles are the AFH p. 3-17 list word for word. Items that share the same AFH guidance are on one card: 3 and 7 (holding the bank), 8, 9 and 11 (rudder and coordination). A cause appears only where the AFH states it.</p><p>Clearing, AFH 1-12: the learner should execute the appropriate clearing procedure before all turns and before executing any training maneuver. AFH 3-16: throughout the turn, reference the natural horizon, scan for aircraft traffic, and occasionally crosscheck the flight instruments.</p><p>Altitude, AFH 3-16: if the nose moves up or down when entering a bank, excessive or insufficient elevator back pressure is being applied. Back pressure should not be relaxed, as the vertical component of lift should be maintained. If altitude is not being maintained, correct the pitch attitude in relation to the natural horizon and crosscheck the flight instruments.</p><p>Bank, AFH 3-15: the top surface of the cowling against the natural horizon gives a reasonable indication for initially setting the bank; then crosscheck the flight instruments. AFH 3-6: a bank deviation obvious on the wingtips or cowling may be imperceptible on the attitude indicator to a beginner. AFH 3-16: shallow bank, keep a small amount of aileron pressure into the bank; medium bank, neutralize ailerons and rudder; steep bank, opposite aileron and rudder.</p><p>Instrument reference, AFH 3-5 and 3-6: about 90% of attention outside, no more than about 10% inside. The most common beginner error is correcting pitch or bank while still looking inside; instructors may use flight instrument covers for the first several hours.</p><p>Leaning, AFH 3-15: a pilot may lean away from the turn in an attempt to remain upright in relation to the horizon; this should be corrected immediately if the pilot is to properly learn to use visual references (Figure 3-17).</p><p>Slips and skids, AFH 3-13: the pilot feels pressed toward the outside of a turn during a skid and toward the inside during a slip; with time a pilot should become highly sensitive to a slip or skid without undue reliance on the flight instruments.</p><p>Coordination, AFH 3-11 and 3-12: the rudder does not turn the airplane, it is used to maintain coordinated flight; rudder is applied simultaneously with aileron in the direction of turn to counteract adverse yaw. AFH 3-16: nose moving before the bank = rudder too soon; bank before the nose turns or nose moving opposite = rudder too late.</p><p>Error 10 (gaining proficiency in turns in only one direction) is not on a card: the AFH gives no fix for it.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>

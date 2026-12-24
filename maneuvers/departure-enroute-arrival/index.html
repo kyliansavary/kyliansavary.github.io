@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Departure, En Route, and Arrival Operations · Savary Lesson Plans</title>
+<link rel="stylesheet" href="../../fonts/fonts.css"><link rel="stylesheet" href="../_flight/flight.css">
+</head><body>
+<script type="application/json" id="deck-meta">{"title":"Departure, En Route, and Arrival Operations","codes":["IR.V.B","CFII.V.B"],"aircraft":"Piper Pilot 100i · PA-28-181",
+"acs":{"IR.V.B":["K1","K2","R1","R2","R3","S1","S2","S3","S4","S5","S6","S7","S8","S9","S10"],
+"CFII.V.B":["1","2","3","4","5","6","7","8","9"]}}</script>
+<div id="vp"><div id="stage"></div></div>
+<main id="slides">
+
+<!-- 1 TITLE -->
+<section class="title" data-tr="zoom" data-part="start">
+  <div class="kick b"><span class="tag">Instrument procedure</span>Instrument · CFII</div>
+  <h1 class="b" style="margin-top:26px;font-size:118px">Departure,<br>En Route,<br>and Arrival</h1>
+  <div class="sub b" style="max-width:820px">Climb clear of the obstacles · stay above the minimum altitudes · descend as cleared</div>
+  <div class="codes b" style="max-width:820px;flex-wrap:wrap"><span><b>IR.V.B</b> Instrument ACS-8C</span><span><b>CFII.V.B</b> CFII PTS 8081-9E</span></div>
+  <div style="position:absolute;right:90px;top:170px;width:880px;height:700px">
+    <svg class="dw" viewBox="0 0 1000 800">
+      <path class="ground" d="M0 700L120 690L210 640L290 680L380 560L460 620L560 520L640 600L720 560L820 650L1000 690V800H0z"/>
+      <path d="M40 700H200" stroke="#f7f4ec" stroke-width="8"/>
+      <path class="ghost" d="M340 250H690"/>
+      <text class="lbl b" x="420" y="236" data-d="1.4" style="fill:#3fe08f">MEA</text>
+      <path id="hero" class="path draw" data-dur="3.2" d="M50 696H170C250 660 320 330 380 270H680C760 270 840 560 960 640"/>
+      <text class="lbl-lg b" x="150" y="410" data-d="1" text-anchor="middle">DEPARTURE</text>
+      <text class="lbl b" x="150" y="444" data-d="1.1" text-anchor="middle">ODP · SID · gradient</text>
+      <text class="lbl-lg b" x="530" y="200" data-d="1.6" text-anchor="middle">EN ROUTE</text>
+      <text class="lbl b" x="530" y="164" data-d="1.7" text-anchor="middle">airways · reports · COPs</text>
+      <text class="lbl-lg b" x="880" y="420" data-d="2.2" text-anchor="middle">ARRIVAL</text>
+      <text class="lbl b" x="880" y="454" data-d="2.3" text-anchor="middle">STAR · descend via</text>
+      <use href="#ac-side" class="fly acft" data-path="#hero" data-dur="9" data-scale="2.2" data-side data-loop data-ease="none"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>One deck for two tests: the Instrument Rating (IR.V.B, Departure, En Route, and Arrival Operations) and the Flight Instructor Instrument (CFII PTS Area V Task B, Compliance with Departure, En Route, and Arrival Procedures and Clearances). The instrument applicant flies it; the CFII applicant must describe each element from an instructional standpoint.</p><p>Flown in the Piper Pilot 100i (Garmin G3X Touch, G5 standby, GNC 255A Nav/Com, GNX 375 GPS/transponder) with the Paragon Standards Manual P100i V1.6. Airplane numbers come from the PA-28-181 POH (VB-2960). The drawing is generic and not to scale.</p></aside>
+</section>
+
+<!-- 2 ROADMAP -->
+<section data-tr="wipe" data-part="start">
+  <div class="kick b"><span class="tag">Today</span>Lesson route</div>
+  <h2 class="b">Five legs, from the takeoff clearance to flying it in the Pilot 100i</h2>
+  <div class="draw-box">
+    <svg class="dw" viewBox="0 0 1700 580">
+      <path id="route" class="path draw" data-dur="2.6" d="M60 470C200 470 220 150 360 150S520 430 660 430 820 130 980 130 1140 420 1300 420"/>
+      <g class="b" data-d=".4"><circle cx="60" cy="470" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="20" y="535">1 · Why</text><text class="lbl" x="20" y="565">who does what</text></g>
+      <g class="b" data-d=".7"><circle cx="360" cy="150" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="270" y="95">2 · Departure</text><text class="lbl" x="270" y="62">ODP · SID · climb gradient</text></g>
+      <g class="b" data-d="1"><circle cx="660" cy="430" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="580" y="500">3 · En route</text><text class="lbl" x="580" y="530">altitudes · reports · traffic</text></g>
+      <g class="b" data-d="1.3"><circle cx="980" cy="130" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="900" y="75">4 · Arrival</text><text class="lbl" x="900" y="42">STAR · descents · lost comm</text></g>
+      <g class="b" data-d="1.6"><circle cx="1300" cy="420" r="16" fill="#03060c" stroke="#2ad8f0" stroke-width="4"/><text class="lbl-lg" x="1200" y="490">5 · P100i procedure</text><text class="lbl" x="1200" y="520">Paragon setup · takeoff · flows</text></g>
+      <use href="#ac-top" class="fly acft" data-path="#route" data-dur="5" data-scale="1.3"/>
+    </svg>
+  </div>
+  <aside class="notes"><p>Students: legs 2 to 4 are the knowledge you must be able to explain; leg 5 is how Paragon flies it in the P100i. CFIs: legs 2 to 4 are the ground lesson, and each CFII element (1 to 9) is tagged in the kicker of the slide that teaches it.</p></aside>
+</section>
+
+<!-- 4 PILOT / CONTROLLER -->
+<section data-part="why">
+  <div class="kick b"><span class="tag">K2 · CFII 2 · 6</span>Pilot and controller responsibilities</div>
+  <h2 class="b sm">The responsibilities overlap on purpose: if one side fails, the other catches it</h2>
+  <div class="row">
+    <div class="col">
+      <div class="grid g2">
+        <div class="card b"><h3 class="cy">Pilot</h3><p>Final authority for the safe operation of the aircraft. Acknowledges the clearance and asks for clarification or amendment if it is not understood or unsafe. <b>Promptly complies</b>; questions any heading or altitude believed to be incorrect.</p></div>
+        <div class="card b"><h3 class="gr">Controller</h3><p>First priority: <b>separation of aircraft and radar safety alerts</b>. Assigns IFR altitudes at or above the minimum IFR altitudes, ensures readbacks are correct, vectors IFR aircraft at or above the minimum vectoring altitude.</p></div>
+      </div>
+      <div class="call faa b"><span class="lbl">AIM 5-5-1 e</span>“The responsibilities of the pilot and the controller intentionally overlap in many areas providing a degree of redundancy.”</div>
+    </div>
+    <div class="col w40">
+      <div class="card b"><h3>ATC services you can use</h3><p>· Radar vectors (on request, even in Class G)<br>· Traffic advisories, workload permitting<br>· Safety alerts (terrain, obstruction, aircraft)<br>· Weather: precipitation intensity on radar, hazardous weather broadcasts<br>· Speed adjustments, flown within ±10 kt</p></div>
+      <div class="call warn b"><span class="lbl">AIM 5-5-10</span>Do not expect traffic advisories on all traffic: some aircraft may not appear on the radar display.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM (Chg 3, 7/9/26) 5-5-1 b, c, e and 5-5-2 (p. 5-5-1) · 5-5-6 (p. 5-5-4) · 5-5-8, 5-5-9 (p. 5-5-5) · 5-5-10 (p. 5-5-6) · 7-1-8, 7-1-12 · FAA-S-ACS-8C IR.V.B.K2</div>
+  <aside class="notes"><p>K2 is “Pilot/controller responsibilities, communication procedures, and ATC services available to pilots.” CFII element 2 asks for pilot and controller responsibilities with regard to DPs, en route charts and STARs; element 6 for compliance with vectors and altitude, airspeed, climb, descent and airspace restrictions. The specific pilot duties for each phase are on the departure, en route and arrival slides.</p><p>AIM 5-5-9: a pilot complying with a speed adjustment maintains the specified IAS within ±10 knots, and it is the pilot's prerogative to refuse a speed adjustment considered excessive or contrary to the aircraft's operating specifications.</p></aside>
+</section>
+
+<!-- 5 SECTION DEPARTURE -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">02</div>
+  <div class="kick b"><span class="tag">Departure</span>K1 · CFII 1 · 2 · 6</div>
+  <h2 class="b" style="font-size:100px">Leave the runway clear<br>of what you cannot see</h2>
+</section>
+
+<!-- 6 DP TYPES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · CFII 2</span>Departure procedures</div>
+  <h2 class="b sm">An ODP is for obstacles and needs no clearance; a SID is an ATC procedure and always does</h2>
+  <table class="t b">
+    <tr><th></th><th>Obstacle Departure Procedure (ODP)</th><th>Standard Instrument Departure (SID)</th><th>Diverse Vector Area (DVA)</th></tr>
+    <tr><td class="k">Purpose</td><td>Obstruction clearance, least onerous route</td><td>ATC procedure: obstruction clearance plus transition to the en route structure</td><td>Radar vectors in an uninterrupted climb to the MVA/MIA</td></tr>
+    <tr><td class="k">Format</td><td>Text or graphic; graphic titles say “(OBSTACLE)”</td><td>Always graphic</td><td>Noted in the Takeoff Minimums section</td></tr>
+    <tr><td class="k">Clearance</td><td>May be flown without ATC clearance unless ATC assigns a SID or radar vectors</td><td><b class="wh">ATC clearance must be received</b> before flying it</td><td>Headings as assigned by ATC</td></tr>
+    <tr><td class="k">If you can't or won't</td><td colspan="2">File “NO DP” in remarks or advise ATC. An accepted DP is mandatory.</td><td>Advise ATC if unable to meet its gradient</td></tr>
+  </table>
+  <div class="row" style="margin-top:22px;flex:0 0 auto">
+    <div class="call faa b"><span class="lbl">AIM 5-2-9 c</span>Part 91 pilots are strongly encouraged to file and fly a DP at night, during marginal VMC and IMC, when one is available.</div>
+    <div class="call tip b"><span class="lbl">Find it · CFII 1</span>A “T” on the approach and DP charts sends you to the Takeoff Minimums and (Obstacle) Departure Procedures section of the TPP.</div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 5-2-9 a–c (p. 5-2-7), g (pp. 5-2-12, 5-2-13), h.1(e) (p. 5-2-13) · IFH FAA-H-8083-15B p. 10-5</div>
+  <aside class="notes"><p>Teach the difference by why each exists. ODPs exist because of obstacles: if an obstacle penetrates the 40:1 surface, the designer publishes a steeper climb gradient, higher takeoff minimums, a specific route, or a combination (AIM 5-2-9 d). SIDs exist for ATC flow, primarily to enhance the system and reduce pilot and controller workload.</p><p>As a general rule ATC only assigns an ODP from a non-towered airport when compliance is necessary for aircraft-to-aircraft separation; pilots may use the ODP to help ensure separation from terrain and obstacles (AIM 5-2-9 g).</p></aside>
+</section>
+
+<!-- 7 STANDARD CLIMB ASSUMPTIONS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1</span>Obstacle protection</div>
+  <h2 class="b">35 ft over the end, no turn before 400 ft, at least 200 ft per NM</h2>
+  <div class="row">
+    <div class="draw-box w60">
+      <svg class="dw" viewBox="0 0 1000 560">
+        <path class="ground" d="M0 480H1000V560H0z"/>
+        <path d="M40 480H240" stroke="#f7f4ec" stroke-width="10"/>
+        <text class="lbl" x="200" y="520" text-anchor="middle">DER</text>
+        <path class="draw" data-d=".2" d="M240 480L960 210" stroke="#ff4d5e" stroke-width="4" stroke-dasharray="14 9" fill="none" data-keepdash/>
+        <text class="lbl b" x="520" y="440" data-d=".8" style="fill:#ff4d5e">40:1 surface · 152 ft/NM</text>
+        <path id="cl" class="path draw" data-d="1" data-dur="2" d="M50 476H200C215 476 228 468 240 459L960 66"/>
+        <text class="lbl b" x="300" y="140" data-d="2" style="fill:#ff4fd8">200 ft/NM minimum climb</text>
+        <g class="b" data-d="2.2"><path d="M240 480V459" stroke="#ffb21f" stroke-width="4"/><text class="lbl" x="250" y="525" style="fill:#ffb21f">35 ft at the DER</text></g>
+        <g class="b" data-d="2.5"><path class="ghost" d="M240 240H640"/><circle cx="637" cy="242" r="9" fill="#3fe08f"/><text class="lbl" x="250" y="228" style="fill:#3fe08f">400 ft above DER: first turn</text></g>
+        <g class="b" data-d="2.8"><path d="M900 99V233" stroke="#2ad8f0" stroke-width="4"/><text class="lbl" x="880" y="50" style="fill:#2ad8f0" text-anchor="end">48 ft/NM margin grows</text></g>
+        <use href="#ac-side" class="fly acft" data-path="#cl" data-dur="5" data-d="1" data-scale="1.8" data-side data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Cross the departure end of the runway (DER) at least <b class="am">35 ft</b> above its elevation.</li>
+        <li class="b">Climb to <b class="gr">400 ft above the DER</b> before the first turn, unless the DP says otherwise.</li>
+        <li class="b">Climb at least <b class="mg">200 ft/NM</b> to the minimum IFR altitude, unless a crossing restriction levels you off.</li>
+        <li class="b">The obstacle surface rises <b class="rd">152 ft/NM</b>, so 200 ft/NM gives at least 48 ft/NM of clearance.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">AIM 5-2-9 e.2</span>DPs assume normal aircraft performance with all engines operating. Engine-failure contingency planning is the operator's job.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 5-2-9 e.1–e.3 (p. 5-2-8) · IPPH FAA-H-8083-16B p. 1-17 (48 ft/NM) · drawing by Savary Lesson Plans, vertical scale exaggerated</div>
+  <aside class="notes"><p>Draw this before every first instrument departure lesson. The pilot's side of the bargain: cross the DER high enough, do not turn early, and climb at least 200 ft/NM. Do that and the 40:1 surface stays below you.</p><p>Where a turn is specified at a fix, the turn must be made at that fix; where an initial turn higher than 400 ft is specified, start the turn at the higher altitude (AIM 5-2-9 e.1).</p></aside>
+</section>
+
+<!-- 9 CLIMB GRADIENT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · R1</span>Climb gradients</div>
+  <h2 class="b sm">Turn ft/NM into ft/min with your groundspeed, then ask the POH if the airplane can do it</h2>
+  <div class="row">
+    <div class="col w45">
+      <figure class="fig b l"><div class="im"><img src="img/ipph-1-17.webp" alt="FAA rate of climb table: at 180 knots groundspeed a 297 ft per NM gradient requires 892 feet per minute"></div>
+        <figcaption><b>Figure 1-17.</b> Rate of climb table. IPPH p. 1-18</figcaption></figure>
+      <div class="call faa b"><span class="lbl">AIM 5-2-9 e.5</span>A climb gradient greater than 200 ft/NM is mandatory when the procedure is part of the ATC clearance, unless increased takeoff minimums are provided and the weather allows them.</div>
+    </div>
+    <div class="col">
+      <div class="card b"><h3 class="mono" style="font-size:28px">ft/min = ft/NM × groundspeed (kt) ÷ 60</h3><p>The IPPH example: 297 ft/NM at 180 kt → 892 fpm. At 60 kt, ft/min equals ft/NM.</p></div>
+      <table class="t b">
+        <tr><th>P100i at 80 kt groundspeed</th><th>Needs</th><th>POH example: 487 fpm</th></tr>
+        <tr><td class="k">Standard 200 ft/NM</td><td class="n">267 fpm</td><td class="gr">Yes</td></tr>
+        <tr><td class="k">“Min. climb 280 ft per NM”</td><td class="n">373 fpm</td><td class="gr">Yes</td></tr>
+        <tr><td class="k">400 ft/NM</td><td class="n">533 fpm</td><td class="rd">No: use published higher takeoff minimums if the weather allows, another runway, or delay</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IPPH pp. 1-17, 1-18 · AIM 5-2-9 e.4, e.5 (pp. 5-2-9, 5-2-11) · POH VB-2960 Figure 5-15 (example: 4,000 ft, 19 °C, 2,550 lb, full throttle, 76 KIAS, flaps up → 487 fpm) · fpm values calculated</div>
+  <aside class="notes"><p>Math: 200 × 80 ÷ 60 = 267 fpm. 280 × 80 ÷ 60 = 373 fpm. 400 × 80 ÷ 60 = 533 fpm. Reverse it: 487 fpm × 60 ÷ 80 = about 365 ft/NM is the best gradient in the POH example at 80 kt groundspeed.</p><p>Read the POH climb chart for the actual weight, temperature and pressure altitude of the day. A headwind lowers groundspeed and so lowers the fpm needed. The IPPH reminds pilots that departure design does not consider aircraft performance, and to calculate it, particularly at high airports on warm days.</p><p>The 280 ft/NM line is the AIM 5-2-9 e.5 example (“Standard with a minimum climb of 280' per NM to 2500”).</p></aside>
+</section>
+
+<!-- 10 BEFORE DEPARTURE / CLIMB VIA -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · CFII 2 · 6</span>Pilot responsibilities on a DP</div>
+  <h2 class="b sm">Before takeoff, decide how you will clear the obstacles; after takeoff, fly every restriction</h2>
+  <div class="row">
+    <div class="col">
+      <div class="proc">
+        <div class="b">Consider the <b>terrain and obstacles</b> around the departure airport.</div>
+        <div class="b">Determine whether an <b>ODP is available</b>, and whether to avoid obstacles visually or fly the ODP.</div>
+        <div class="b">Consider <b>degraded climb performance</b>; tell ATC as soon as possible of reduced climb capability.</div>
+        <div class="b">Check whether a <b>DVA</b> is published and whether you can meet its gradient.</div>
+        <div class="b">Check the <b>Takeoff Obstacle Notes</b> for the takeoff runway.</div>
+      </div>
+    </div>
+    <div class="col w45">
+      <div class="card b"><h3>“Climb via SID”</h3><p>Fly the lateral path and meet all published or assigned <b>altitude and speed restrictions</b>. On initial contact, state the altitude leaving and any assigned restriction not on the chart.</p></div>
+      <div class="card b"><h3>Restrictions that change</h3><p>ATC altitude assignment cancels earlier ATC altitude restrictions, <b>not</b> SID speed restrictions or the lateral path. Vectored off a SID: consider it canceled. <b>ODP crossing altitudes cannot be canceled by ATC.</b></p></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 5-2-9 h.1 (a)–(f), h.2, h.3 (p. 5-2-13) · h.6, h.7 (pp. 5-2-13 to 5-2-15) · h.8, h.9 (pp. 5-2-15, 5-2-16)</div>
+  <aside class="notes"><p>The five steps are the AIM 5-2-9 h.1 pilot responsibilities, in order. Do not exceed a published SID speed restriction until passing its waypoint (h.2).</p><p>Example phraseology from the AIM: “Cactus Seven Eleven leaving two thousand, climbing via the Laura Two departure.” When ATC vectors you off an ODP or assigns an altitude lower than the ODP's published altitude, the ODP is canceled and ATC assumes responsibility for terrain and obstacle clearance; in all cases the minimum 200 ft/NM climb gradient is assumed (h.3).</p></aside>
+</section>
+
+<!-- 11 SECTION EN ROUTE -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">03</div>
+  <div class="kick b"><span class="tag">En route</span>K1 · K2 · R2 · R3 · S8 · S9 · CFII 2–4 · 7</div>
+  <h2 class="b" style="font-size:100px">Stay on the airway,<br>above the minimums, in contact</h2>
+</section>
+
+<!-- 12 ROUTE SYSTEMS + COP -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · S1 · CFII 3 · 4</span>Airways and changeover points</div>
+  <h2 class="b sm">Victor airways use VORs, T-routes use GPS; change stations at the COP</h2>
+  <div class="row">
+    <div class="col">
+      <figure class="fig b l"><div class="im"><img src="img/ipph-2-42.webp" alt="FAA illustration: an airway V344 between two VORs at 13,000 feet with a changeover point marked 45 NM from one station and 22 NM from the other"></div>
+        <figcaption><b>Figure 2-42.</b> Changeover points. IPPH p. 2-21</figcaption></figure>
+      <div class="call faa b"><span class="lbl">AIM 5-3-6</span>At the COP, change the navigation receiver from the station behind the aircraft to the station ahead. A COP not at the midpoint is charted with its mileages.</div>
+    </div>
+    <div class="col w40">
+      <table class="t b">
+        <tr><th>Route</th><th>Altitudes</th><th>Navigation</th></tr>
+        <tr><td class="k">Victor (V12)</td><td>1,200 ft AGL to &lt; 18,000 MSL · Low chart</td><td>VOR / VORTAC</td></tr>
+        <tr><td class="k">T-route</td><td>1,200 ft AGL to &lt; 18,000 MSL · Low chart</td><td>GPS, GPS/WAAS</td></tr>
+        <tr><td class="k">Jet, Q-route</td><td>18,000 MSL to FL 450 · High chart</td><td>VOR · RNAV</td></tr>
+      </table>
+      <div class="call poh b"><span class="lbl">P100i · POH 1.21</span>“The GNSS RNAV system is installed and meets the performance and functional requirements of AC 90-100A CHG 2.” <b>RNAV 2</b>: “Includes RNAV Q and T routes.” <b>RNAV 1</b>: “Includes RNAV terminal departure and arrival procedures and approach procedures up to the Final Approach Fix.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IPPH p. 2-21, Figure 2-42 · AIM 5-3-4 a (pp. 5-3-20, 5-3-21), 5-3-6 (p. 5-3-23) · POH VB-2960 §1.21 (pp. 1-11, 1-12)</div>
+  <aside class="notes"><p>COPs prevent loss of navigation guidance, prevent frequency interference, and keep different aircraft in the same airspace from using different facilities (AIM 5-3-6 c). In the figure the COP is 45 NM from one VOR and 22 NM from the other because of the mountains under the airway.</p><p>CFII element 4 (selection and identification of the navigation aids): at the COP the new VOR must be tuned and identified before you use it. With the GPS as the navigator you still monitor the airway's VORs when the route is a Victor airway.</p></aside>
+</section>
+
+<!-- 13 MINIMUM ALTITUDES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · CFII 2</span>En route altitudes</div>
+  <h2 class="b sm">MEA guarantees obstacles and signals; the MOCA guarantees signals only within 22 NM</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 600">
+        <path class="ground" d="M0 540L90 520L170 470L250 500L330 420L410 470L470 380L540 450L620 410L700 480L800 500L900 520V600H0z"/>
+        <g fill="#2ad8f0"><path d="M60 520l18-30 18 30z"/><path d="M804 500l18-30 18 30z"/></g>
+        <text class="lbl" x="40" y="580">VOR A</text><text class="lbl" x="780" y="580">VOR B</text>
+        <path class="draw" data-d=".2" d="M20 90H880" stroke="#ff4d5e" stroke-width="3" stroke-dasharray="12 8" fill="none" data-keepdash/>
+        <text class="lbl b" x="30" y="76" data-d=".4" style="fill:#ff4d5e">MAA · highest usable altitude</text>
+        <path class="draw" data-d=".6" d="M20 220H880" stroke="#3fe08f" stroke-width="5" fill="none"/>
+        <text class="lbl b" x="30" y="196" data-d=".8" style="fill:#3fe08f">MEA · obstacles + navigation signal</text>
+        <path class="draw" data-d="1" d="M20 310H880" stroke="#ffb21f" stroke-width="4" stroke-dasharray="12 8" fill="none" data-keepdash/>
+        <rect class="b" data-d="1.2" x="78" y="300" width="250" height="20" fill="rgba(255,178,31,.25)"/>
+        <rect class="b" data-d="1.2" x="572" y="300" width="250" height="20" fill="rgba(255,178,31,.25)"/>
+        <text class="lbl b" x="30" y="350" data-d="1.3" style="fill:#ffb21f">MOCA · obstacle clearance</text>
+        <text class="lbl b" x="450" y="290" data-d="1.4" style="fill:#ffb21f" text-anchor="middle">signal assured only within 22 NM of the VOR</text>
+        <g class="b" data-d="1.6"><path d="M700 220V150" stroke="#f7f4ec" stroke-width="3"/><path d="M688 150h24l-12-20z" fill="#f7f4ec"/><text class="lbl" x="680" y="160" text-anchor="end">MRA at the fix</text></g>
+        <path id="ea" class="path" d="M40 220H860" opacity="0"/>
+        <use href="#ac-side" class="fly acft" data-path="#ea" data-dur="8" data-scale="1.6" data-side data-loop data-ease="none"/>
+      </svg>
+    </div>
+    <div class="col">
+      <figure class="fig b r"><div class="im"><img src="img/ipph-2-58.webp" alt="FAA en route chart excerpt: on V6 the MEA 10000 is printed above an asterisked 9500 MOCA"></div>
+        <figcaption><b>Figure 2-58.</b> Minimum obstacle clearance altitude (MOCA): “*9500” under the MEA. IPPH p. 2-36</figcaption></figure>
+      <ul class="b">
+        <li class="b"><b>MCA</b>: cross the fix at or above it before the higher MEA; <b>MTA</b>: turning at the fix.</li>
+        <li class="b">Below the MEA down to the MOCA <b>only within 22 NM of the VOR</b>.</li>
+        <li class="b">Climbing to a higher MEA: start immediately after passing the point where it applies.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IPPH pp. 2-35 to 2-38, Figure 2-58 · AIM 5-3-7 (p. 5-3-23) · drawing by Savary Lesson Plans, not to scale</div>
+  <aside class="notes"><p>IPPH definitions: MEA, the lowest published altitude between radio fixes that assures acceptable navigational signal coverage and meets obstacle clearance requirements. MOCA, the lowest published altitude that meets obstacle clearance requirements for the entire segment and assures acceptable navigation signal coverage only within 22 NM of a VOR. MRA, the lowest altitude at which an intersection can be determined. MAA, the highest usable altitude for an airspace structure.</p><p>IPPH 2-35: if no minimum altitude is prescribed, the minimum is 2,000 ft above the highest obstacle within 4 NM of the course in designated mountainous areas, otherwise 1,000 ft.</p></aside>
+</section>
+
+<!-- 14 COURSE CHANGES -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">S5 · CFII 7</span>Course changes</div>
+  <h2 class="b sm">Lead the turn: a turn that starts at or after the fix can leave the airway</h2>
+  <div class="row c">
+    <div class="draw-box w50">
+      <svg class="dw" viewBox="0 0 800 640">
+        <path d="M120 620L400 340L760 340" stroke="rgba(42,216,240,.14)" stroke-width="110" fill="none" stroke-linejoin="round"/>
+        <path class="ref" d="M120 620L400 340L760 340" fill="none" stroke-dasharray="10 8"/>
+        <text class="lbl" x="560" y="475" style="fill:#2ad8f0">airway ±4 NM</text>
+        <circle class="pt" cx="400" cy="340" r="10"/><text class="lbl" x="350" y="310">FIX</text>
+        <path class="draw" data-d=".4" data-dur="2" d="M120 620L420 320C440 302 470 302 500 290C540 270 600 245 680 228L760 218" stroke="#ff4d5e" stroke-width="4" stroke-dasharray="12 8" fill="none" data-keepdash/>
+        <text class="lbl b" x="330" y="190" data-d="1.6" style="fill:#ff4d5e">late turn: overshoot</text>
+        <path id="lt" class="path draw" data-d="1.2" data-dur="2" d="M120 620L330 410C358 382 375 340 420 340H760"/>
+        <text class="lbl b" x="420" y="430" data-d="2.4" style="fill:#ff4fd8">early turn stays inside</text>
+        <use href="#ac-top" class="fly acft" data-path="#lt" data-dur="6" data-d="1.2" data-scale="1.4" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="call faa b"><span class="lbl">AIM 5-3-5</span>Pilots are required to adhere to airways or routes being flown… The FAA expects pilots to lead turns and take other actions they consider necessary during course changes.</div>
+      <ul class="b">
+        <li class="b">14 CFR 91.181 (cited by the AIM): fly the <b>centerline of the airway</b> and the direct course between fixes.</li>
+        <li class="b">Use DME or any other available cockpit instrumentation to <b>lead the turn</b>.</li>
+        <li class="b">Intercept every course, radial and bearing <b>in a timely manner</b>; never more than <b class="am">¾-scale CDI</b>.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 5-3-4 a.1 note, 5-3-5 a–c (pp. 5-3-22, 5-3-23), FIG 5-3-1 (redrawn) · FAA-S-ACS-8C IR.V.B.S5, S7 · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>The AIM explains the risk with a fast example (400 KTAS, 25° bank, a course change of more than 40° exceeds the 4 NM half-width), but the principle is the same at 110 knots: plan the turn so you roll out on the new centerline.</p><p>CFII element 7 is the pilot's responsibility for intercepting courses, radials and bearings appropriate to the procedure, route or clearance. The Paragon intercept technique is on the P100i en route slide.</p></aside>
+</section>
+
+<!-- 15 REPORTS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · S4 · CFII 2</span>Position and additional reports</div>
+  <h2 class="b sm">Some reports are always required; out of radar contact you also report your position</h2>
+  <div class="row">
+    <div class="col w40">
+      <div class="grid g2">
+        <div class="card b" style="padding:22px 24px"><h3><svg width="34" height="30" viewBox="0 0 34 30"><path d="M17 2L32 28H2z" fill="#f7f4ec"/></svg> Compulsory</h3><p>Report over it unless in radar contact.</p></div>
+        <div class="card b" style="padding:22px 24px"><h3><svg width="34" height="30" viewBox="0 0 34 30"><path d="M17 3L31 27H3z" fill="none" stroke="#f7f4ec" stroke-width="3"/></svg> On request</h3><p>Report only when ATC asks.</p></div>
+      </div>
+      <div class="card b"><h3>Position report items</h3><p>Identification · Position · Time · Altitude · (type of flight plan, not needed to ARTCC or approach) · ETA and name of next point · name of the point after that · remarks</p></div>
+      <div class="call tip b"><span class="lbl">Radar contact</span>Stop position reports when told “radar contact”; resume on “radar contact lost” or “radar service terminated.”</div>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th colspan="2">Report without being asked · AIM 5-3-3</th></tr>
+        <tr><td class="k">At all times</td><td>Vacating an assigned altitude · unable to climb or descend at <b class="wh">500 fpm</b> · missed approach · TAS change of <b class="wh">5% or 10 kt</b> · time and altitude reaching a holding fix or clearance limit · leaving a holding fix · loss of VOR, ILS, GPS anomalies or comm impairment in controlled airspace · anything about the safety of flight</td></tr>
+        <tr><td class="k">Not in radar contact</td><td>Leaving the FAF (or outer marker) inbound · a corrected estimate when the previous one is in error by more than <b class="wh">2 minutes</b></td></tr>
+        <tr><td class="k">Weather</td><td>Unforecast weather, or hazardous weather that was forecast</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 5-3-2 b–d (pp. 5-3-18, 5-3-19) · 5-3-3 a, b (pp. 5-3-19, 5-3-20) · IFH p. 10-7</div>
+  <aside class="notes"><p>Note: the IFH (2012) prints 3 minutes for a corrected estimate; the current AIM (Chg 3) says 2 minutes. Teach the AIM value.</p><p>Equipment failure reports must include aircraft identification, equipment affected, degree to which the capability to operate under IFR is impaired, and the nature and extent of assistance desired (AIM 5-3-3 a.1(h); IFH 10-7). When the initial call will be followed by a position report, put the reporting point in the call-up: “Atlanta Center, Cessna 1230 Alpha at JAILS intersection” (IFH 10-7).</p></aside>
+</section>
+
+<!-- 16 COMMUNICATIONS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K2 · R1 · S4 · CFII 3</span>Communication procedures</div>
+  <h2 class="b sm">Write it down, read back the numbers, comply promptly, say “unable” early</h2>
+  <div class="row">
+    <div class="col">
+      <div class="proc">
+        <div class="b"><b>Record the clearance</b> in writing; it may differ from what you filed.</div>
+        <div class="b"><b>Read back</b> altitudes, altitude restrictions and vectors <b>in the order given</b>, with your call sign. Do not read back altitudes in charted procedures unless the controller states them.</div>
+        <div class="b"><b>Ask</b> for clarification or amendment any time a clearance is not fully understood or unsafe.</div>
+        <div class="b"><b>Comply promptly</b>: start the turn, finish it, hold the heading. No pilot's discretion given: climb or descend promptly.</div>
+      </div>
+    </div>
+    <div class="col w40">
+      <div class="card b"><h3>Frequencies · CFII 3</h3><p>Each ARTCC sector has its own discrete frequency; you are handed off as you cross sectors. Frequencies are on the en route chart. Use them only for IFR control; get weather from FSS.</p></div>
+      <div class="call faa b"><span class="lbl">AIM 4-4-7 b</span>The readback of the “numbers” serves as a double check between pilots and controllers and reduces communications errors.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-4-7 a–c (pp. 4-4-4, 4-4-5) · 4-4-10 a–d (p. 4-4-6) · 5-3-1 a (p. 5-3-1) · 5-5-2 a (p. 5-5-1) · IFH pp. 10-3, 10-4, 10-7</div>
+  <aside class="notes"><p>R1 is “ATC communications and compliance with published procedures.” Identify: frequency congestion, similar call signs, expectation bias. Assess: what happens if the number is wrong (altitude below an MEA, a turn toward terrain). Mitigate: write, read back, question.</p><p>AIM 4-4-10 d: when unable to climb or descend at least 500 fpm, advise ATC; also advise ATC if you must level off at an intermediate altitude, except at 10,000 MSL or 2,500 ft above the airport for speed reduction.</p></aside>
+</section>
+
+<!-- 18 TRAFFIC -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">R2 · R3</span>Traffic equipment and see and avoid</div>
+  <h2 class="b sm">The traffic display only shows aircraft that broadcast; your eyes find the rest</h2>
+  <div class="row c">
+    <div class="draw-box w45">
+      <svg class="dw" viewBox="0 0 700 640">
+        <circle cx="350" cy="330" r="280" fill="#060c18" stroke="#1c2a44" stroke-width="3"/>
+        <circle cx="350" cy="330" r="140" fill="none" stroke="#1c2a44" stroke-width="2" stroke-dasharray="6 6"/>
+        <use href="#ac-top" x="0" y="0" transform="translate(350 340) scale(1.5)" style="color:#f7f4ec"/>
+        <g class="b" data-d=".5"><path d="M480 200l16-16 16 16-16 16z" fill="#2ad8f0"/><text class="lbl" x="520" y="196" style="fill:#2ad8f0">+05 ↓</text></g>
+        <g class="b" data-d=".8"><path d="M200 470l16-16 16 16-16 16z" fill="#ffb21f"/><text class="lbl" x="120" y="512" style="fill:#ffb21f">−10 ↑</text></g>
+        <path id="tx" d="M-40 120C150 140 330 130 740 60" fill="none"/>
+        <use href="#ac-top" class="fly" data-path="#tx" data-dur="7" data-scale="1.3" data-loop style="color:#ff4d5e;opacity:.55"/>
+        <text class="lbl b" x="350" y="40" data-d="1.2" text-anchor="middle" style="fill:#ff4d5e">no ADS-B Out / no transponder: not displayed</text>
+        <text class="lbl" x="350" y="632" text-anchor="middle">traffic page (illustration)</text>
+      </svg>
+    </div>
+    <div class="col">
+      <ul class="b">
+        <li class="b"><b>ADS-B In</b> traffic assists <b>visual acquisition</b> only; no avoidance maneuvers are authorized from a displayed target, and never in IMC without visual contact.</li>
+        <li class="b"><b>TIS-B</b> shows only transponder-equipped aircraft inside radar coverage, updates every 3–13 s, and gives no warning when you leave its service volume.</li>
+        <li class="b">“Traffic in sight” must be <b>out the window</b>, not on the display.</li>
+      </ul>
+      <div class="call faa b"><span class="lbl">AIM 5-5-8 · R3</span>When meteorological conditions permit, regardless of type of flight plan or radar control, the pilot is responsible to see and avoid other traffic, terrain, or obstacles.</div>
+      <div class="call poh b"><span class="lbl">POH 2.25 (m)</span>“The display of traffic is an aid to visual acquisition and may not be utilized for aircraft maneuvering.”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-4-15 g (p. 4-4-13), 4-4-17 d (p. 4-4-14), 4-5-7 e (p. 4-5-16), 4-5-8 d (pp. 4-5-17, 4-5-18), 5-5-8 (p. 5-5-5) · POH VB-2960 §2.25 (m) (p. 2-15) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>R2 “Limitations of traffic avoidance equipment”; R3 “Responsibility to use ‘see and avoid’ techniques when possible.” On an IFR flight plan in VMC, between layers or on a VFR day, ATC separates you only from other IFR traffic; VFR aircraft may be in the same airspace (IFH 10-4: no separation at any time in VFR conditions from uncontrolled VFR flights).</p><p>AIM 4-4-15 g: pilots must be aware of the limits of visual scanning: concentration on instruments or tablets, blind spots, weather and sun, and the physical limits of the eye. Incorporate the traffic display in the normal scan, but scan the entire sky.</p></aside>
+</section>
+
+<!-- 19 SECTION ARRIVAL -->
+<section class="section" data-tr="iris" data-part="aero">
+  <div class="num b">04</div>
+  <div class="kick b"><span class="tag">Arrival</span>K1 · R1 · CFII 2 · 6 · 8</div>
+  <h2 class="b" style="font-size:100px">Down from the en route<br>altitude, as cleared</h2>
+</section>
+
+<!-- 20 STARS -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · CFII 2 · 6</span>Standard terminal arrivals</div>
+  <h2 class="b sm">A STAR is the route; “descend via” is the permission to fly its altitudes</h2>
+  <div class="row">
+    <figure class="fig b l w45"><div class="im"><img src="img/ipph-3-11.webp" alt="FAA annotated STAR chart of the CHINS SEVEN ARRIVAL into Seattle with callouts on the procedure name, transitions, the RADDY hold and lost communication instructions"></div>
+      <figcaption><b>Figure 3-11.</b> STAR interpretation. IPPH p. 3-13</figcaption></figure>
+    <div class="col">
+      <ul class="b">
+        <li class="b">Must possess at least the <b>approved chart</b>; RNAV STARs must be retrievable by name from the database. Don't want it: <b>“NO STAR”</b> in remarks.</li>
+        <li class="b"><b>Maintain the last assigned altitude</b> until authorized to descend.</li>
+        <li class="b"><b>“Descend via”</b>: descend at pilot's discretion to meet every published altitude and speed restriction. On a new frequency, state the altitude leaving and “descending via (procedure).”</li>
+        <li class="b"><b>Published speeds are mandatory</b>, independent of altitude restrictions. Vectored off the STAR: it is canceled.</li>
+      </ul>
+      <div class="call warn b"><span class="lbl">AIM 5-4-1 note</span>“Expect” altitudes and speeds are for planning only: they are not crossing restrictions unless ATC issues them, and are not used if communications are lost.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>IPPH pp. 3-10, 3-13, Figure 3-11 · AIM 5-4-1 a.1, a.2 (p. 5-4-1), a.2(b), c (p. 5-4-3) · IFH p. 10-10</div>
+  <aside class="notes"><p>AIM 5-4-1 note 5: MEAs are not considered restrictions; however, pilots must remain above all MEAs unless ATC instructs a descent below them.</p><p>On “Cleared Tyler One arrival,” fly the last assigned altitude; that clearance is lateral only, though published speeds still apply (AIM 5-4-1 example 1). STARs start at the en route structure and do not reach the runway because they serve several runways and sometimes several airports (IPPH 3-10).</p></aside>
+</section>
+
+<!-- 21 DESCENT -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">K1 · S4 · CFII 6</span>Descent clearances and planning</div>
+  <h2 class="b sm">Without “pilot's discretion,” start down now: optimum rate, then 500–1,500 fpm for the last 1,000 ft</h2>
+  <div class="row">
+    <div class="col w50">
+      <figure class="fig b l"><div class="im"><img src="img/ipph-3-8.webp" alt="FAA illustration of descent planning: cruising altitude and speed, top-of-descent point, descent speed and rate, bottom-of-descent point at the assigned altitude before a VOR"></div>
+        <figcaption><b>Figure 3-8.</b> The descent planning task. IPPH p. 3-8</figcaption></figure>
+      <div class="card b"><h3 class="mono" style="font-size:26px">P100i example (calculated)</h3><p>7,000 → 3,000 ft = 4,000 ft at 500 fpm = <b class="wh">8 min</b>. At 120 kt groundspeed (2 NM/min): start <b class="wh">16 NM</b> before the crossing fix.</p></div>
+    </div>
+    <div class="col">
+      <table class="t b">
+        <tr><th>Clearance</th><th>What you do</th></tr>
+        <tr><td class="k">“Descend and maintain 6,000”</td><td>Start promptly; optimum rate to 1,000 ft above, then 500–1,500 fpm</td></tr>
+        <tr><td class="k">“…at pilot's discretion”</td><td>Start when you wish, any rate, level off at will; once you leave an altitude, you cannot return to it</td></tr>
+        <tr><td class="k">“Cross (fix) at or above…”</td><td>Pilot's discretion only for that portion; the crossing altitude is a requirement</td></tr>
+      </table>
+      <div class="call poh b"><span class="lbl">POH 4.5l · normal descent</span>THROTTLE 2500 RPM · Airspeed 122 KIAS · MIXTURE RICH</div>
+      <div class="call warn b"><span class="lbl">IPPH 3-9 · CFIT</span>More than two-thirds of CFIT accidents result from an altitude error or lack of vertical situational awareness.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 4-4-10 c–e (pp. 4-4-6, 4-4-7) · IPPH pp. 3-8, 3-9, Figure 3-8 · IFH p. 10-8 · POH VB-2960 §4.5l (p. 4-19) · time and distance calculated</div>
+  <aside class="notes"><p>Math: 7,000 − 3,000 = 4,000 ft. 4,000 ÷ 500 fpm = 8 minutes. 120 kt ÷ 60 = 2 NM per minute. 8 × 2 = 16 NM. Use the real groundspeed from the GPS; a tailwind moves the top of descent farther out.</p><p>Tell ATC if you cannot descend at least 500 fpm (AIM 4-4-10 d). The IPPH CFIT case: a crew read back 5,000 ft instead of the cleared 7,000 ft, the controller did not catch it, and they descended toward terrain. Pilots who accept a clearance direct off airway share the responsibility for terrain clearance: know the highest terrain and obstacles (IPPH 3-9).</p></aside>
+</section>
+
+<!-- 22 LOST COMM -->
+<section data-part="aero">
+  <div class="kick b"><span class="tag">CFII 8 · R1</span>Two-way radio communications failure</div>
+  <h2 class="b sm">IFR and no radios: fly the route, at the highest of three altitudes, and leave the limit on time</h2>
+  <div class="row">
+    <div class="draw-box w55">
+      <svg class="dw" viewBox="0 0 900 580">
+        <g stroke="#1c2a44" stroke-width="1.5"><line x1="80" y1="520" x2="880" y2="520"/></g>
+        <g class="lbl"><text x="20" y="352">5,000</text><text x="20" y="317">6,000</text><text x="20" y="247">8,000</text><text x="10" y="142">11,000</text></g>
+        <g fill="#2ad8f0"><circle cx="110" cy="520" r="9"/><circle cx="300" cy="520" r="9"/><circle cx="500" cy="520" r="9"/><circle cx="700" cy="520" r="9"/><circle cx="870" cy="520" r="9"/></g>
+        <g class="lbl-lg" text-anchor="middle"><text x="110" y="565">a</text><text x="300" y="565">b</text><text x="500" y="565">c</text><text x="700" y="565">d</text><text x="870" y="565">e</text></g>
+        <g class="b" data-d=".3" stroke="#ffb21f" stroke-width="4" stroke-dasharray="10 7" fill="none"><path d="M110 345H300"/><path d="M300 345H500"/><path d="M500 135H700"/><path d="M700 275H870"/></g>
+        <g class="b lbl" data-d=".5" style="fill:#ffb21f"><text x="140" y="380">MEA 5,000</text><text x="330" y="380">MEA 5,000</text><text x="520" y="120">MEA 11,000</text><text x="720" y="300">MEA 7,000</text></g>
+        <text class="lbl b" x="110" y="440" data-d=".8" style="fill:#2ad8f0">assigned 6,000 · expect 8,000 at b</text>
+        <path id="lc" class="path draw" data-d="1" data-dur="3" d="M110 310H300L330 240H470L500 135H700L730 240H870"/>
+        <g class="b" data-d="3.6"><text class="lbl" x="895" y="385" text-anchor="end" style="fill:#ff4fd8">8,000 again at d</text><text class="lbl" x="895" y="413" text-anchor="end" style="fill:#ff4fd8">(higher than MEA 7,000)</text></g>
+        <use href="#ac-side" class="fly acft" data-path="#lc" data-dur="8" data-d="1" data-scale="1.6" data-side data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card b"><h3>Route</h3><p>Last assigned · if vectored, direct to the fix, route or airway in the vector clearance · route ATC said to expect · route filed.</p></div>
+      <div class="card b"><h3>Altitude: the highest of</h3><p>Last assigned · the minimum IFR altitude · the altitude ATC said to expect, <b>for the segment being flown</b>.</p></div>
+      <div class="card b"><h3>Leave the clearance limit</h3><p>Limit is an approach fix: begin the approach as close as possible to the EFC, or without one, to the ETA (filed or amended ETE). Otherwise leave the limit at the EFC, or on arrival over it, and fly to an approach fix. Squawk <b class="wh">7600</b>.</p></div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>AIM 6-4-1 c (quoting 14 CFR 91.185), example 3 (pp. 6-4-1, 6-4-2) · 6-4-2 (p. 6-4-2) · IFH p. 10-5 · drawing of AIM example 3 by Savary Lesson Plans, not to scale</div>
+  <aside class="notes"><p>The drawing is AIM 6-4-1 example 3. Assigned 6,000 between a and b, told to expect 8,000 at b. Radios fail. Maintain 6,000 to b, then climb to 8,000 (the altitude advised to expect). Climb to 11,000 at c, or before c if needed for an MCA. At d, descend to 8,000, not 7,000, because 8,000 is the highest of the three.</p><p>If the failure occurs in VFR conditions, or VFR is encountered, continue VFR and land as soon as practicable (not “as soon as possible”). The IFH notes that the initial heading given before a vectored departure is vital in the event of a loss of two-way communications. Full treatment is in the Loss of Communications lesson.</p></aside>
+</section>
+
+<!-- 23 SECTION PROCEDURE -->
+<section class="section" data-tr="iris" data-part="procedure">
+  <div class="num b">05</div>
+  <div class="kick b"><span class="tag">Paragon P100i V1.6</span>Standard procedure</div>
+  <h2 class="b" style="font-size:100px">Flying it in the<br>Piper Pilot 100i</h2>
+</section>
+
+<!-- 24 BEFORE TAXI -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon p. 198</span>Before taxi · S1 · S3 · CFII 1 · 3 · 4</div>
+  <h2 class="b sm">Set the radios, load the clearance, identify the navaids, all before you taxi</h2>
+  <div class="row">
+    <div class="col">
+    <div class="proc">
+      <div class="step"><b>COM 1</b> to the appropriate frequency (tower, ground, AWOS, ATIS); check and set audio.<span class="co">PARAGON STEP 1 · CFII 3</span></div>
+      <div class="step"><b>Nav 1</b> (GNC 255A) to the appropriate frequency (VOR, LOC); <b>identify</b> and verify indications.<span class="co">PARAGON STEP 2 · ACS S1 · CFII 4</span></div>
+      <div class="step"><b>COM 2</b> to the appropriate frequency; check and set audio.<span class="co">PARAGON STEP 3</span></div>
+      <div class="step"><b>Set and store the GPS flight plan</b> after the IFR clearance is received.<span class="co">PARAGON STEP 4 · ACS S3</span></div>
+      <div class="step">Set the flight plan to the <b>alternate</b>, if applicable; <b>transponder</b> GND with the assigned code.<span class="co">PARAGON STEPS 5–6</span></div>
+    </div>
+      <div class="call pf b" style="padding-top:12px;padding-bottom:12px;margin-top:0"><span class="lbl">Paragon p. 74 · GNC 255A</span>Decodes the Morse identifier automatically, valid only in OBS mode.</div>
+    </div>
+    <div class="col w40">
+      <div class="call poh b"><span class="lbl">POH 2.25 (c), (e)</span>(c) “GPS/SBAS based IFR enroute, oceanic and terminal navigation … is prohibited unless the pilot uses a valid, compatible, and <b>current navigation database</b> or verifies each selected waypoint…” (e) “… (SIDs) and … (ODPs), … (STAR), and enroute RNAV ‘Q’ and RNAV ‘T’ routes should be loaded into the flight plan from the database <b>in their entirety</b>… Manual entry of waypoints using latitude/longitude or place/bearing is prohibited.”</div>
+      <div class="call faa b"><span class="lbl">AIM 1-1-3 c</span>“The only positive method of identifying a VOR is by its Morse Code identification or by the recorded automatic voice identification…”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon Standards Manual P100i V1.6, Instrument Flight Deck Check Task B, steps 1–6 (p. 198) and p. 74 · POH VB-2960 §2.25 (c), (e) (pp. 2-9, 2-11) · AIM 1-1-3 c (pp. 1-1-1, 1-1-2) · IFH p. 10-4</div>
+  <aside class="notes"><p>CFII element 1 is selection and use of current and appropriate navigation publications: the TPP for the DP, the IFR en route low chart, the STAR, plus a current database for the GNX 375. Before accepting a clearance, the pilot should know the locations of the specified navigation facilities, the route and point-to-point times (IFH 10-4).</p><p>AIM 1-1-17 b.4: to fly a published DP with GPS the receiver must be in terminal (±1 NM) CDI sensitivity with the routes from the database.</p></aside>
+</section>
+
+<!-- 25 INSTRUMENT TAKEOFF / DEPARTURE -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon p. 201</span>Departure · S2 · S6</div>
+  <h2 class="b sm">VY to 1,000 ft AGL on runway heading, unless a SID or ATC says otherwise, then 87 KIAS</h2>
+  <div class="row">
+    <div class="col">
+      <div class="draw-box" style="flex:0 0 280px">
+        <svg class="dw" viewBox="0 0 900 330">
+          <path class="ground" d="M0 290H900V330H0z"/>
+          <path d="M20 290H260" stroke="#f7f4ec" stroke-width="9"/>
+          <path id="itk" class="path draw" data-dur="2.6" d="M30 286H170C210 280 250 250 290 222L520 100C600 74 700 56 880 30"/>
+          <g class="b" data-d=".4"><circle class="pt" cx="170" cy="286" r="8"/><text class="lbl" x="110" y="262">VR 60</text></g>
+          <g class="b" data-d=".9"><text class="lbl" x="300" y="250">VY 76 · runway heading</text></g>
+          <g class="b" data-d="1.4"><path class="ghost" d="M520 100V290"/><text class="lbl" x="530" y="200" style="fill:#3fe08f">1,000 ft AGL</text></g>
+          <g class="b" data-d="1.9"><text class="lbl" x="600" y="110" style="fill:#2ad8f0">cruise climb 87 KIAS</text></g>
+          <use href="#ac-side" class="fly acft" data-path="#itk" data-dur="6" data-scale="1.6" data-side data-loop/>
+        </svg>
+      </div>
+      <div class="proc" style="counter-reset:p 0">
+        <div class="step"><b>Takeoff briefing</b> (POH normal procedures) and <b>Before Takeoff checklist</b> complete; heading indicator checked against the runway.</div>
+        <div class="step">Centerline, hold brakes; about <b>2,000 RPM</b>, release; full power checking <b>2,240–2,340 RPM</b>, gauges green; at <b>60 KIAS</b> rotate to the <b>VY</b> attitude; hold <b>76 KIAS</b>.</div>
+        <div class="step">Runway heading to <b>1,000 ft AGL</b> or obstruction clearance altitude, <b>unless a SID or ATC directs otherwise</b>; then <b>87 KIAS</b> cruise climb and the <b>climb checklist</b>.</div>
+      </div>
+    </div>
+    <div class="col w30" style="flex:0 0 30%;align-items:center">
+      <div class="ai b" data-seq="0,0;8,0;8,0;5,0;0,0" data-caps="TAKEOFF ROLL|VY 76 · RUNWAY HDG|TO 1,000 AGL|CRUISE CLIMB 87|LEVEL · CRUISE" data-loop data-hold="1.4" style="max-width:400px"></div>
+      <div class="call tip b" style="margin-top:20px"><span class="lbl">The DP comes first</span>A turn or gradient on the DP or in the clearance overrides the 1,000 ft rule.</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Instrument Takeoff steps 1–11 (p. 201), V-speeds (p. 11), Appendix F (p. 265) · AIM 5-2-9 e.1 · POH VB-2960 §4.5i, §4.5j (pp. 4-17, 4-18) · AI pitch illustrative</div>
+  <aside class="notes"><p>Paragon's Appendix F pitch pictures: VY has the spinner on the horizon; cruise climb has the glare shield or top of the cowling on the horizon. The POH recommends 87 KIAS for climbing en route: better forward speed and visibility over the nose.</p><p>Remember the climb gradient slide: the POH climb chart is computed at 76 KIAS. If a published gradient is tight, do the math at 76 KIAS before accepting the clearance.</p><p>S2 “Perform the appropriate checklist items relative to the phase of flight”: Before Takeoff, Takeoff, Climb (fuel pump off at the desired altitude), Cruise, Descent, Approach and Landing (POH 4.5h to 4.5m).</p></aside>
+</section>
+
+<!-- 26 EN ROUTE: INTERCEPT + 5Ts -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon pp. 186, 200</span>En route · S5 · S7 · CFII 7</div>
+  <h2 class="b sm">Intercept with an angle, lead the turn, then run the 5 T's at every fix</h2>
+  <div class="row">
+    <div class="draw-box w40">
+      <svg class="dw" viewBox="0 0 640 660">
+        <path class="ref" d="M420 650V20" stroke-dasharray="10 8"/>
+        <text class="lbl" x="432" y="50" style="fill:#2ad8f0">desired course</text>
+        <path id="ic" class="path draw" data-dur="2.4" d="M120 640L370 247C385 222 405 205 420 170V20"/>
+        <g class="b" data-d=".6"><text class="lbl" x="20" y="470">30° intercept</text><text class="lbl" x="20" y="500">heading held</text></g>
+        <g class="b" data-d="1.4"><circle class="pt" cx="370" cy="247" r="9"/><text class="lbl" x="20" y="200" style="fill:#ffb21f">CDI starts to center:</text><text class="lbl" x="20" y="230" style="fill:#ffb21f">lead the turn</text></g>
+        <g class="b" data-d="2"><text class="lbl" x="440" y="130" style="fill:#3fe08f">track: re-intercept</text><text class="lbl" x="440" y="160" style="fill:#3fe08f">with 20° if it drifts</text></g>
+        <use href="#ac-top" class="fly acft" data-path="#ic" data-dur="6" data-scale="1.4" data-loop/>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="proc">
+        <div class="b"><b>Intercept angle</b> from distance, course offset and wind (maximum <b>90°</b>); turn the shortest way to the intercept heading.</div>
+        <div class="b">No progress? Verify heading and position; <b>increase the angle</b>.</div>
+        <div class="b">As the CDI centers, <b>lead</b> the turn onto course; re-center by reducing <b>half</b> the intercept angle.</div>
+      </div>
+      <div class="card b" style="padding:20px 28px"><h3 class="mg">At each fix: the 5 T's</h3><p><b>Turn</b> (heading bugged on the G3X) · <b>Time</b> · <b>Twist</b> (course) · <b>Throttle</b> · <b>Talk</b> (frequency and mandatory reports)</p></div>
+      <div class="call poh b"><span class="lbl">POH 4.5k · cruise</span>Power SET PER POWER TABLE · MIXTURE ADJUST. “The FUEL PUMP Switch should be turned ON before switching tanks…”</div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Navigation Systems and Radar Services steps 4–12 (pp. 186, 187), Fix/Crossing Check (p. 200) · POH VB-2960 §4.5k (pp. 4-18, 4-19) · drawing by Savary Lesson Plans</div>
+  <aside class="notes"><p>Paragon example: 180 radial outbound, CDI right, 30° intercept angle, intercept heading 210°. Paragon tracking: if the CDI deflects, establish a 20° intercept angle to re-intercept; repeat until one heading holds the course (the wind correction heading).</p><p>S7: maintain airspeed ±10 kt, altitude ±100 ft, selected headings ±10°, CDI no more than ¾ scale. CFII element 9 and S9: the MFD map shows wind drift and track, but the CDI and the clearance are what you fly.</p><p>POH 4.5k on leaning: “The mixture should be leaned during cruising operation above 5000 ft. altitude and at pilot’s discretion at lower altitudes when 75% power or less is being used.”</p></aside>
+</section>
+
+<!-- 27 ARRIVAL FLOW -->
+<section data-part="procedure">
+  <div class="kick b"><span class="tag">Paragon pp. 199, 242</span>Arrival · S2 · S6</div>
+  <h2 class="b sm">Before the descent: ATIS, load, brief, checklist; then 90 KIAS before the approach</h2>
+  <div class="row">
+    <div class="col">
+      <div class="grid g4">
+        <div class="stat b"><div class="v" style="font-size:96px">A</div><div class="k">ATIS</div><div class="s2">Listen to the arrival ATIS (and NOTAMs)</div></div>
+        <div class="stat b"><div class="v" style="font-size:96px">L</div><div class="k">Load</div><div class="s2">Load the approach into the GNX 375</div></div>
+        <div class="stat b"><div class="v" style="font-size:96px">B</div><div class="k">Brief</div><div class="s2">Brief the plate, incl. the missed approach</div></div>
+        <div class="stat b"><div class="v" style="font-size:96px">C</div><div class="k">Checklist</div><div class="s2">Descent, Approach, Before Landing</div></div>
+      </div>
+      <div class="proc" style="margin-top:24px">
+        <div class="step"><b>Descent</b> as cleared: POH normal descent <b>2,500 RPM, 122 KIAS</b>, mixture rich. Report leaving the altitude, or “descending via.”</div>
+        <div class="step"><b>Slow to 90 KIAS (2,100–2,200 RPM)</b> at least 3 NM before the start of the intermediate segment, or 3 NM before the FAF when vectored.</div>
+        <div class="step"><b>Approach and Landing checklist</b>: COM/NAV radios and avionics check and set, altimeter and standby altimeter set, fuel pump on, proper tank.</div>
+      </div>
+    </div>
+  </div>
+  <div class="src"><b>SOURCE</b>Paragon P100i V1.6 Approach Brief memory aid “A Large Black Cat” (p. 199), Precision Approach Procedure steps 1–5, 8 (p. 242) · POH VB-2960 §4.5l (p. 4-19), §4.5m (p. 4-20)</div>
+  <aside class="notes"><p>Do the ALBC early, at cruise, before the descent begins: workload in a single-pilot descent is the enemy. The PHAK SRM 5P check names pre-descent as one of the decision points.</p><p>POH 4.5m note: “The navigation source will not automatically change from GPS to a VHF navigation source when intercepting the final approach course of a ILS, LOC, LOC BC, LDA, or SDF approach. The CDI must be changed manually to LOC2 (NAV2 source) prior to conducting the approach and arming the autopilot.” The school calls this radio Nav 1 (GNC 255A). The full approach procedure is taught in the approach decks.</p></aside>
+</section>
+
+</main>
+<script src="../_flight/flight.js"></script>
+</body></html>
