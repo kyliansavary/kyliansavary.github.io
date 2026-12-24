@@ -931,7 +931,7 @@ Cruise, Fig 5-23 (65%): 6,000 ft row. OAT at 6,000 is +6 °C (ISA +3): between I
 Descent, Fig 5-37: 2500 RPM, 122 KIAS, flaps up. Read at the cruise altitude, subtract the value at the altitude you descend to. The POH example, 6,000 to 2,500, is 10 min, 20 NM, 1.9 gal. Down to the 1,800 ft glideslope intercept: about 11–12 min, 23 NM, 2 gal. That puts the top of descent about 12 NM before MURDO, unless ATC starts you down first.`});
 
 /* ---------- weight and balance: fleet records ---------- */
-const FLEET_ALL=[['N123G','','',1601.2,87.0809],];
+const FLEET_ALL=[['N123G','','',1601.2,87.0809]];
 const FLEET=FLEET_ALL.filter(f=>f[0]==='N123G');const ACFT={tail:'N123G'};
 const csg=()=>'Piper '+ACFT.tail.slice(1);
 
