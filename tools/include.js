@@ -7,8 +7,10 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const check = process.argv.includes('--check');
 /* In load order. To add a shared script to every lesson, put its two lines here. */
-const FILES = [['css/lesson-tools.css', 1], ['js/lesson-tools.js', 1]];
-const LINES = FILES.map(([f, v]) => f.endsWith('.css') ? `<link rel="stylesheet" href="../../assets/${f}?v=${v}">\n` : `<script src="../../assets/${f}?v=${v}"></script>\n`).join('');
+const TEACH = ['maneuvers/steep-turns', 'maneuvers/holding', 'lessons/national-airspace-system']; // lessons with a Teach / Study table in teach.js
+const FILES = [['css/lesson-tools.css', 1], ['js/lesson-tools.js', 1], ['css/teach.css', 1, TEACH], ['js/teach.js', 1, TEACH],
+  ['css/read.css', 1], ['js/read.js', 1], ['js/handout.js', 1]]; // handout.js loads handout.css itself
+const lines = id => FILES.filter(f => !f[2] || f[2].includes(id)).map(([f, v]) => f.endsWith('.css') ? `<link rel="stylesheet" href="../../assets/${f}?v=${v}">\n` : `<script src="../../assets/${f}?v=${v}"></script>\n`).join('');
 const names = FILES.map(([f]) => 'assets/' + f.replace(/\./g, '\\.')).join('|');
 const OLD = new RegExp(`<link rel="stylesheet" href="[^"]*(?:${names})[^"]*">\\n?|<script src="[^"]*(?:${names})[^"]*"></script>\\n?`, 'g');
 let seen = 0, changed = [];
@@ -18,7 +20,7 @@ for (const folder of ['lessons', 'maneuvers']) for (const slug of fs.readdirSync
   seen++;
   const was = fs.readFileSync(file, 'utf8'), t = was.replace(OLD, ''), first = was.search(OLD);
   const at = first < 0 ? t.lastIndexOf('</body>') : first; // lines already there keep their place
-  const now = at < 0 ? t.replace(/\n*$/, '\n') + LINES : t.slice(0, at) + (t[at - 1] === '\n' ? '' : '\n') + LINES + t.slice(at);
+  const LINES = lines(id), now = at < 0 ? t.replace(/\n*$/, '\n') + LINES : t.slice(0, at) + (t[at - 1] === '\n' ? '' : '\n') + LINES + t.slice(at);
   if (now === was) continue;
   changed.push(id);
   if (!check) fs.writeFileSync(file, now);

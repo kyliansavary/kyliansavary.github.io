@@ -1,0 +1,132 @@
+/* Reading view for phones (see assets/js/read.js). Every class starts with rv-. */
+#slp-read,.rv-dlg,.rv-offer{--bg:#080e1a;--card:#152138;--line:#34435c;--ink:#eef3fa;--ink2:#d3dceb;--mut:#a9b7ca;--cy:#2ad8f0;
+  font:400 17px/1.5 Barlow,"Segoe UI",system-ui,sans-serif;color:var(--ink2);letter-spacing:normal;text-align:left;text-transform:none}
+#slp-read{display:none;position:fixed;inset:0;z-index:21;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--bg);outline:0;
+  user-select:text;-webkit-user-select:text;cursor:auto;touch-action:auto;-webkit-text-size-adjust:100%}
+.lt-read #slp-read{display:block}
+#slp-read *,.rv-dlg *{box-sizing:border-box}
+
+/* everything of the slide view is out of sight, and silent for screen readers; svg sprites stay because drawings use them */
+.lt-read>:not(#slp-read,svg,script,style,dialog,.lt-float){visibility:hidden!important;pointer-events:none!important}
+.lt-read #stage>canvas{display:none!important}
+.lt-read .lt-turn{display:none!important}
+.lt-read .lt-float{left:12px!important;right:12px;top:auto!important;bottom:18px!important;align-items:center;z-index:23}
+
+/* bar */
+#slp-read .rv-bar{position:sticky;top:0;z-index:5;display:flex;gap:8px;padding:8px max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left));background:#0b1322;border-bottom:1px solid var(--line)}
+:is(#slp-read,.rv-dlg) .rv-b{display:inline-flex;align-items:center;justify-content:center;min-width:46px;min-height:46px;margin:0;padding:8px 14px;border:1px solid var(--line);border-radius:10px;background:#15213a;
+  font:600 16px/1.2 Barlow,system-ui,sans-serif;color:var(--ink);text-decoration:none;cursor:pointer}
+#slp-read .rv-where{flex:1;gap:8px;min-width:0;font-weight:500;white-space:nowrap}
+#slp-read .rv-where b{color:var(--cy)}#slp-read .rv-where i{font-style:normal;color:var(--mut)}
+#slp-read .rv-back{padding:8px}
+#slp-read .rv-slides{border-color:var(--cy);color:var(--cy)}
+#slp-read .rv-prog{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--cy);transform-origin:0 50%;transform:scaleX(0)}
+:is(#slp-read,.rv-dlg) :is(a,button,[tabindex="0"]):focus-visible,.rv-offer:focus-visible{outline:3px solid var(--cy);outline-offset:2px}
+#slp-read .rv-t:focus{outline:0}
+
+/* a slide */
+#slp-read .rv-s{position:static;display:block;max-width:680px;margin:0 auto;padding:24px 16px 30px;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+#slp-read .rv-n{margin:0 0 4px;font-size:16px;color:var(--mut)}
+#slp-read .rv-t{margin:0 0 16px;max-width:none;font:700 30px/1.1 "Barlow Condensed",Barlow,sans-serif;color:var(--ink);letter-spacing:0;text-transform:none;text-wrap:balance}
+#slp-read .rv-c{display:flow-root}
+#slp-read .rv-wait{min-height:55vh}
+#slp-read .rv-wait::before{content:"Loading this slide";color:var(--mut)}
+
+/* text */
+#slp-read .rv-p{margin:0 0 12px;max-width:none;font-size:17px;line-height:1.5}
+#slp-read .rv-c b,#slp-read .rv-c strong{font-weight:700}
+#slp-read :is(.rv-p,li,td,.rv-val) b{color:var(--ink)}
+#slp-read .rv-lab{font-size:16px;font-weight:600;line-height:1.35;color:var(--mut);letter-spacing:.03em}
+:is(#slp-read,.rv-dlg) .rv-h{margin:4px 0 8px;font:700 23px/1.15 "Barlow Condensed",Barlow,sans-serif;color:var(--ink);letter-spacing:0;text-transform:none}
+#slp-read .rv-big{margin-bottom:4px;font:700 42px/1.05 "Barlow Condensed",Barlow,sans-serif}
+#slp-read .rv-pre{font-family:"B612 Mono","JetBrains Mono",ui-monospace,monospace;font-size:16px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
+/* the glow at the right edge says there is more to the side; it goes at the end */
+#slp-read .rv-cols{white-space:pre;overflow-x:auto;overflow-wrap:normal;background:linear-gradient(var(--card),var(--card)) 100% 0/24px 100% no-repeat local,linear-gradient(to left,rgba(42,216,240,.5),transparent) 100% 0/16px 100% no-repeat scroll}
+#slp-read .rv-s :is(sub,sup){font-size:max(16px,.72em);line-height:0}
+#slp-read .rv-c a{color:#7fb4ff;overflow-wrap:anywhere;text-underline-offset:3px}
+#slp-read .rv-ul,#slp-read .rv-ol{display:block;margin:0 0 16px;padding:0 0 0 22px;font-size:17px;line-height:1.5}
+#slp-read .rv-ul{list-style:disc}#slp-read .rv-ol{list-style:decimal;padding-left:28px}
+#slp-read :is(.rv-ul,.rv-ol)>li{display:list-item;margin:0 0 9px;padding:0;color:inherit}
+#slp-read :is(.rv-ul,.rv-ol)>li::marker{color:var(--cy);font-weight:700}
+#slp-read li>.rv-p:last-child,#slp-read td>.rv-p:last-child,#slp-read th>.rv-p:last-child{margin-bottom:0}
+#slp-read .rv-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;font-size:16px;line-height:1.3}
+#slp-read .rv-chips>span{padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+#slp-read .rv-ctls>span{border-style:dashed}
+#slp-read .rv-box{margin:0 0 14px;padding:14px 14px 4px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+#slp-read .rv-edge{border-left:4px solid var(--c)}
+#slp-read .rv-box .rv-box{padding:10px 10px 2px;background:#0f1a2d}
+#slp-read .rv-pair{display:grid;grid-template-columns:minmax(40px,max-content) minmax(0,1fr);gap:0 14px;margin:0 0 12px}
+#slp-read .rv-pair .rv-val>:last-child{margin-bottom:0}
+#slp-read .rv-key{max-width:112px;font-size:17px;font-weight:700;color:var(--cy)}
+#slp-read .rv-key b{color:inherit}
+#slp-read .rv-ico{display:inline-block;width:1.5em;height:1.5em;vertical-align:-.35em}
+
+/* pictures */
+#slp-read .rv-fig{position:relative;margin:0 0 16px}
+#slp-read .rv-pic{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#0a1322;padding:6px;cursor:zoom-in;font-size:16px;line-height:1.3}
+#slp-read .rv-s>.rv-c>.rv-fig>.rv-pic{margin:0 -10px}
+#slp-read .rv-light .rv-pic{background:#f7f6f1}
+#slp-read .rv-pic img{display:block;width:auto;max-width:100%;height:auto;max-height:none;margin:0 auto;object-fit:contain;border:0;border-radius:4px}
+.rv-hold{position:relative;width:100%;overflow:hidden}
+.rv-scale{position:absolute;left:0;top:0;transform-origin:0 0}
+#slp-read .rv-tiny .rv-pic{cursor:auto;margin:0}
+#slp-read .rv-key .rv-fig{margin:0}#slp-read .rv-key .rv-pic{padding:0;border:0;background:none}
+#slp-read .rv-zoom{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:6px 2px;border:0;background:none;font:600 16px/1.2 Barlow,system-ui,sans-serif;color:var(--cy);cursor:pointer}
+#slp-read .rv-zoom::before{content:"";width:16px;height:16px;border:2px solid;border-radius:50%;background:linear-gradient(currentColor 0 0) 50%/8px 2px no-repeat,linear-gradient(currentColor 0 0) 50%/2px 8px no-repeat}
+#slp-read .rv-cap{margin:4px 0 0;font-size:16px;line-height:1.4;color:var(--mut)}
+/* empty copies of the drawing's parents bring no shading of their own */
+.rv-sh::before,.rv-sh::after{content:none!important}
+/* copies show the end of every build and never move */
+:is(.rv-pic,.rv-inner,.rv-ico),:is(.rv-pic,.rv-inner) *{animation:none!important;transition:none!important}
+:is(.rv-pic,.rv-inner) :is(.b,.step,.in,.f,.cue,.reveal){opacity:1!important;filter:none!important}
+:is(.rv-pic,.rv-inner) :is(.b,.step,.f,.cue):not([transform]){transform:none!important}
+
+/* tables */
+#slp-read .rv-table{width:100%;margin:0 0 16px;border-collapse:collapse;font-size:16px;line-height:1.4;background:var(--card);border:1px solid var(--line);color:var(--ink2)}
+#slp-read .rv-table :is(td,th){padding:10px;border:1px solid var(--line);text-align:left;vertical-align:top;font-size:16px;white-space:normal}
+#slp-read .rv-table th{font-weight:600;color:var(--ink);background:#0f1a2d;text-transform:none;letter-spacing:0;font-family:inherit}
+#slp-read .rv-table .rv-p{font-size:16px;line-height:1.4;margin-bottom:6px}
+#slp-read .rv-table .rv-big{font:700 22px/1.2 "Barlow Condensed",sans-serif}
+#slp-read .rv-scroll{margin:0 -10px 16px;overflow-x:auto;border-radius:8px}
+#slp-read .rv-scroll .rv-table{width:auto;min-width:100%;margin:0}
+#slp-read .rv-wide :is(td,th){min-width:76px;padding:9px 8px;overflow-wrap:normal}
+#slp-read .rv-rows{display:block;margin:0 0 16px;padding:0;list-style:none}
+#slp-read .rv-rows>li{margin:0 0 10px;padding:12px 14px 4px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-size:17px}
+#slp-read .rv-cell{margin:0 0 8px}
+#slp-read .rv-cell .rv-p{margin-bottom:4px}
+#slp-read .rv-first{font-weight:700;color:var(--ink)}#slp-read .rv-first .rv-p{color:var(--ink);font-weight:700}
+#slp-read .rv-th{display:block;font-size:16px;font-weight:500;color:var(--mut)}
+
+/* after the slide's own content */
+#slp-read .rv-live{margin:0 0 16px;padding:12px 14px;border:1px dashed var(--line);border-radius:12px}
+#slp-read .rv-src{margin:4px 0 16px;font-size:14.5px;line-height:1.45;color:var(--mut);overflow-wrap:anywhere}
+#slp-read .rv-src p{margin:0 0 6px;max-width:none;font-size:14.5px;line-height:1.45;color:inherit}
+#slp-read .rv-notes{margin:18px 0 0;padding:2px 0 0 14px;border-left:3px solid #7a4d74;font-size:17px;line-height:1.55;color:var(--ink2)}
+#slp-read .rv-nh{margin:0 0 8px;font:600 21px/1.2 "Barlow Condensed",Barlow,sans-serif;color:#ff8ae3;letter-spacing:0;text-transform:none}
+#slp-read .rv-notes :is(p,li,td,th,h4,div){max-width:none;font-size:17px;line-height:1.55;color:var(--ink2);font-family:inherit;overflow-wrap:anywhere}
+#slp-read .rv-notes :is(p,h4){margin:0 0 10px}
+#slp-read .rv-foot{max-width:680px;margin:0 auto;padding:24px 16px 96px;display:grid;gap:10px}
+
+/* choose a slide, enlarge a picture */
+.rv-dlg{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#080e1a}
+.rv-dlg::backdrop{background:#080e1a}
+.rv-list{overflow:auto;overscroll-behavior:contain}
+.rv-list .rv-lh{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:10px 16px;background:#0b1322;border-bottom:1px solid var(--line)}
+.rv-list ol{max-width:680px;margin:0 auto;padding:6px 10px 40px;list-style:none}
+.rv-list li{margin:0;padding:0}
+.rv-list li button{display:grid;grid-template-columns:44px 1fr;align-items:center;width:100%;min-height:50px;margin:0;padding:8px 6px;border:0;border-bottom:1px solid #1f2c43;border-radius:0;background:none;font:500 17px/1.3 Barlow,system-ui,sans-serif;color:var(--ink);text-align:left;cursor:pointer}
+.rv-list li i{font-style:normal;color:var(--mut)}
+.rv-list li [aria-current]{background:#15304a}.rv-list li [aria-current] i{color:var(--cy)}
+.rv-view[open]{display:flex;flex-direction:column}
+.rv-pan{flex:1;min-height:0;overflow:auto;display:grid;overscroll-behavior:contain;touch-action:pan-x pan-y}
+.rv-inner{position:relative;margin:auto}
+.rv-inner.rv-light{background:#f7f6f1}
+.rv-inner img{display:block;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
+.rv-inner .rv-hold{width:100%;height:100%;aspect-ratio:auto!important}
+.rv-vbar{display:flex;gap:8px;padding:10px 12px max(10px,env(safe-area-inset-bottom));background:#0b1322;border-top:1px solid var(--line)}
+.rv-dlg .rv-vbar .rv-close{margin-left:auto}
+
+/* the offer in the slide view: in the empty band just under the slide */
+.rv-offer{position:fixed;left:50%;top:calc(50% + 28.125vw + 18px);z-index:24;transform:translateX(-50%);min-height:50px;padding:10px 24px;border:0;border-radius:999px;background:var(--cy);color:#00131a;font-weight:700;font-size:18px;white-space:nowrap;cursor:pointer}
+.rv-offer[hidden],.lt-open .rv-offer{display:none}
+@media print{#slp-read,.rv-dlg,.rv-offer{display:none!important}.lt-read>*{visibility:visible!important}}

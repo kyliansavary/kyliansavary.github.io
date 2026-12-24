@@ -1,0 +1,203 @@
+/* Teach / Study (see assets/js/teach.js). body.tc-on: this lesson has the switch. body.teach: the Teach view is on.
+   Sizes inside a slide are stage pixels (1920 x 1080); --tc-fs is set by teach.js to the largest size that fits. */
+
+/* ---------- the switch, beside the slide controls ---------- */
+.tc-switch{display:flex;flex:none;height:var(--nb,46px);min-height:44px;align-self:center;border:1px solid rgba(255,255,255,.34);border-radius:12px;background:#0a101c;overflow:hidden}
+.tc-switch button{min-width:72px;padding:0 13px;border:0;background:none;color:#e8eef6;font:600 16px/1 Barlow,system-ui,sans-serif;letter-spacing:normal;cursor:pointer;touch-action:manipulation}
+.tc-switch button:hover{background:#1b2b4a}
+.tc-switch button[aria-pressed=true]{background:#2ad8f0;color:#001018}
+.tc-switch button:focus-visible{outline:3px solid #fff;outline-offset:-4px}
+.tc-switch button[aria-pressed=true]:focus-visible{outline-color:#001018}
+body.tc-on:not(.nav-under) #toast{bottom:84px}
+body.tc-on #nav{opacity:1;align-items:center}
+body.tc-on.nav-idle #nav{opacity:.45}
+body.lt-read .tc-switch{display:none}
+/* the source line stops before the longer row of buttons and wraps upwards */
+body.tc-on .s>.src{right:var(--tc-room,530px)}
+body:not(.teach) .tc-scope{display:none}
+body.tc-on .s>.srcl{bottom:14px;right:var(--tc-room,530px);-webkit-line-clamp:none;display:block}
+
+#tc-bar{position:fixed;left:var(--tc-left,14px);bottom:var(--tc-bottom,10px);z-index:21;display:flex;align-items:center;gap:16px;font:500 20px/1 Barlow,system-ui,sans-serif;color:#e8eef6}
+#tc-bar[hidden]{display:none}
+.tc-count:empty{display:none}
+.tc-count b{color:#3fe08f;font-weight:700}
+.tc-more{min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.34);border-radius:12px;background:#0a101c;color:#e8eef6;font:600 16px/1 Barlow,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
+.tc-more:hover{background:#1b2b4a}
+.tc-more:focus-visible{outline:3px solid #2ad8f0;outline-offset:2px}
+.tc-more kbd{margin-left:8px;padding:2px 6px;border:1px solid rgba(255,255,255,.4);border-radius:5px;font:600 13px/1 Barlow,sans-serif}
+.tc-said{position:fixed;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%)}
+body.teach .lt-float:not(.lt-top){bottom:74px}
+@media (pointer:coarse){.tc-more kbd{display:none}}
+
+/* while the full slide is shown the button waits at the top, clear of the source line */
+body #tc-bar.tc-back{top:4px;bottom:auto;left:62%;right:auto;transform:translateX(-50%)}
+.tc-back .tc-more{background:#2ad8f0;color:#001018;border-color:#2ad8f0;white-space:nowrap}
+.tc-back .tc-more:hover{background:#7beaf8}
+.tc-back .tc-more kbd{border-color:#001018}
+
+/* touch, tablet: buttons right, the bar left, both in the band under the slide */
+@media (min-width:700px){body.tc-on.nav-under #nav{left:auto;right:12px;flex-wrap:nowrap}body.nav-under #tc-bar{left:12px}}
+/* touch, upright phone: two rows of buttons, the bar above them */
+@media (max-width:699px){
+  #tc-bar:not(.tc-back){left:0;right:0;justify-content:center}
+  body.tc-on:not(.nav-side) #nav{flex-wrap:wrap;justify-content:center;left:8px;right:8px;width:auto;max-width:none;transform:none}
+  body.tc-on.nav-under .lt-float,body.tc-on .lt-float:not(.lt-top){bottom:172px}
+}
+/* touch, phone sideways: everything in the narrow column */
+body.nav-side .tc-switch{flex-direction:column;height:auto;width:48px;align-self:flex-end}
+body.nav-side .tc-switch button{min-width:0;height:44px;padding:0;font-size:14px}
+body.nav-side #tc-bar{gap:10px;font-size:15px}
+body.nav-side .tc-more{font-size:14px}
+@media (max-height:500px) and (orientation:landscape){
+  body:not(.nav-side):not(.nav-under) .tc-switch{flex-direction:column;height:auto;width:46px}
+  body:not(.nav-side):not(.nav-under) .tc-switch button{min-width:0;min-height:44px;padding:0;font-size:14px}
+}
+@media print{.tc-switch,#tc-bar,.tc-said{display:none!important}}
+
+/* ---------- Teach: what is left out ---------- */
+@media screen{
+html body.teach.tc-on #stage :is(.tc-hide,.tc-off,.tc-void,.tc-cut),body.teach #toast{display:none!important}
+body.teach .s>.kick,body.teach .s.title .codes,body.teach .s>:is(.src,.srcl,.hd),body.teach .hero>.hd,body.teach #hud>:not(.nm),
+body.teach figcaption,body.teach .pic .cap,body.teach .proc .co{display:none!important}
+
+/* "not to scale", "example headings", "calculated for 90 KTAS": beside the buttons, never left out */
+body.teach .tc-scope{position:absolute;left:var(--tc-scope,640px);right:var(--tc-room,530px);bottom:26px;margin:0;font:500 24px/1.2 Barlow,sans-serif;color:#c6cfdd}
+
+/* ---------- Teach: large type ---------- */
+body.teach .s{--tc-gap:calc(var(--tc-fs)*.55)}
+body.teach .s:not(.title):not(.section):not(.ty-title){padding:96px 90px 96px}
+body.teach .s.content{padding-top:84px!important;padding-left:104px!important}
+body.teach .s:not(.section):not(.title)>:is(h2,h2.sm){font-size:80px;line-height:1.02;margin:0 0 34px;max-width:none}
+body.teach .s :is(ul.b,ol.b,.lead,.card p,.call,.el .x,.er p,.er h4,.proc>div,.pts li,.rmk,.ccard li,.box>div,.quote){font-size:var(--tc-fs)!important;line-height:1.26!important;max-width:none!important}
+body.teach .s :is(ul.b,ol.b,.pts){gap:var(--tc-gap)}
+body.teach .s :is(.lead,ul.b,ol.b,.proc,.pts li,.call,.rmk,.card p,.er p,.box>div){color:#e6ebf4}
+body.teach .s .dim{color:#a9b5c8}
+body.teach .bd{font-size:var(--tc-fs)!important}
+body.teach .s :is(div.row,.two,.pane){display:flex!important;flex:1;gap:60px;align-items:center;margin-top:0!important;min-height:0}
+body.teach .s :is(div.row,.two,.pane)>*{flex:1 1 0;min-width:0;width:auto}
+body.teach .s .col{gap:var(--tc-gap);justify-content:center}
+body.teach .s .tc-pic{flex:0 0 var(--tc-pic,50%)!important;align-self:stretch;height:auto!important;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+/* pictures */
+body.teach .tc-pic figure.fig,body.teach figure.tc-pic{width:100%;gap:0;align-items:center;justify-content:center}
+body.teach figure.fig .im{max-height:none;flex:none;padding:12px}
+body.teach .tc-pic :is(.im,.frame) img{width:var(--tw)!important;height:var(--th)!important;max-width:none!important;max-height:none!important}
+body.teach .draw-box{width:100%;height:auto!important;flex:1!important;align-self:stretch}
+body.teach svg.dw text{font-family:Barlow,sans-serif;font-weight:600;letter-spacing:0;fill:#e6ebf4}
+body.teach svg.dw .lbl{font-size:var(--tc-lbl,28px)!important}
+body.teach svg.dw .lbl-lg{font-size:calc(var(--tc-lbl,28px)*1.3)!important;font-family:"Barlow Condensed",sans-serif}
+body.teach .ai{max-width:640px;margin:0 auto 50px;align-self:center!important;flex:none!important}
+body.teach .ai .cap{font:600 30px/1 Barlow,sans-serif;letter-spacing:.02em;color:#e6ebf4}
+/* lists, steps, boxes */
+body.teach ul.b>li{padding-left:50px}
+body.teach .s .proc>div{padding:0 0 calc(var(--tc-fs)*.62) 78px}
+body.teach .s .proc>div:last-child{padding-bottom:0}
+body.teach .s ol.b>li{padding-left:70px}
+body.teach .s ol.b>li::before{width:50px;height:50px;line-height:46px;font-size:26px}
+body.teach .s :is(.grid,.errs,.grid2,.tc-cards){display:grid!important;gap:34px;margin-top:0!important;grid-template-columns:repeat(var(--tc-cols,2),1fr)!important;align-content:center}
+body.teach .s .card{padding:32px 38px}
+body.teach .s :is(.card h3,.er h4){font-size:calc(var(--tc-fs)*1.16)!important;line-height:1.1!important;margin-bottom:14px}
+body.teach .s .call{padding:24px 32px;margin-top:0!important}
+body.teach .s :is(.call .lbl,.rmk b.l,.box h4,.ccard h5,.wg h4,.wg .lbl,.box .lbl){font:600 26px/1.15 Barlow,sans-serif!important;letter-spacing:.04em;margin-bottom:12px}
+body.teach .s .stats{gap:30px;align-items:stretch}
+body.teach .s .stat .v{font-size:120px}
+body.teach .s .stat .v small{font-size:52px;color:#a9b5c8}
+body.teach .s .stat .k{font:600 34px/1.2 Barlow,sans-serif;letter-spacing:0;text-transform:none;color:#e6ebf4}
+body.teach .s .stat .s2{font-size:34px;color:#e6ebf4}
+body.teach .s .el{padding:calc(var(--tc-fs)*.55) 0;gap:28px}
+body.teach .s .el .c{font-size:30px;min-width:96px}
+body.teach .s .el .x .why{font-size:1em;color:#c6cfdd;margin-top:12px}
+body.teach .s .er{padding:32px 38px}
+body.teach .s .er .lb{font:700 .78em/1 Barlow,sans-serif;letter-spacing:.06em}
+/* tables */
+body.teach .s table.t{font-size:var(--tc-fs)}
+body.teach .s table.t td{padding:18px 24px}
+body.teach .s table.t td.n{font-size:1.1em}
+body.teach .s table.t td.mono{font-family:Barlow,sans-serif}
+body.teach .s table.t th,body.teach .s .tb th{font:600 28px/1.15 Barlow,sans-serif;letter-spacing:.01em;text-transform:none}
+body.teach .s table.tb{font-size:var(--tc-fs)!important;border-spacing:0 14px}
+body.teach .s .tb td{padding:.5em .7em;line-height:1.24}
+/* title and section slides */
+body.teach .s.title .sub{font:600 40px/1.3 Barlow,sans-serif;letter-spacing:.01em;text-transform:none}
+body.teach .s.section h2{font-size:128px!important}
+body.teach .tc-stack .row{flex:none;margin-top:34px!important}
+body.teach .tc-wide .row>.col:first-child{flex-grow:1.45}
+body.teach .tc-big .stats{margin:auto 0}
+body.teach .tc-nb{white-space:nowrap}
+/* drawings whose larger labels need a little more room */
+body.teach .tc-road .lbl:is([y="60"],[y="40"]){transform:translateY(-14px)}
+body.teach .tc-road .lbl:is([y="560"],[y="520"],[y="410"]){transform:translateY(8px)}
+body.teach .tc-st1 .lbl[text-anchor=middle]{transform:translateX(74px)}
+body.teach .tc-st15 .lbl[y="230"]{transform:translate(-60px,-30px)}
+body.teach .tc-st15 .lbl[y="400"]{transform:translateY(8px)}
+body.teach .tc-st6 .lbl:is([y="250"],[y="278"]):not(.lbl-lg){transform:translateY(-46px)}
+body.teach .tc-st7 .lbl [y="660"]{transform:translateY(16px)}
+body.teach .tc-ho10 .lbl[x="20"]{transform:translateX(-24px)}
+body.teach .tc-ho25 .lbl:is([y="160"],[y="188"]){transform:translateY(-34px)}
+/* a dark edge keeps a label readable where a line passes behind it */
+body.teach svg.dw :is(.lbl,.lbl-lg),body.teach .pic>svg:not(.prof) text{paint-order:stroke;stroke:#080e1a;stroke-width:7px;stroke-linejoin:round}
+body.teach .pic>svg text[x="30"][y="140"]{transform:translateX(88px)}
+body.teach .tc-tall .draw-box{min-height:0}
+body.teach .tc-tall .draw-box svg{width:100%;height:100%}
+body.teach .tc-tall .grid{flex:none;margin-top:14px!important}
+body.teach .tc-wide table.t td:nth-child(3){white-space:nowrap}
+
+/* ---------- Teach: the Airspace lesson ---------- */
+body.teach .hero p{font-size:40px!important;max-width:1500px!important}
+body.teach .s .bd .el{padding:24px 28px}
+body.teach .s .bd .el .c{font-size:44px;min-width:72px}
+body.teach .el .w{font:500 30px/1.2 Barlow,sans-serif;letter-spacing:0;color:#c6cfdd}
+body.teach .bd>div>.rmk{grid-column:1/-1}
+body.teach .bd>div[style*="repeat(4"]{grid-template-columns:1fr 1fr!important;gap:34px!important}
+body.teach .tab{font:600 26px/1 Barlow,sans-serif;letter-spacing:0;min-height:56px}
+body.teach .sel button{font:600 30px/1.1 Barlow,sans-serif;min-height:60px;padding:8px 20px}
+body.teach .ccard .top b{font-size:64px}
+body.teach .ccard .top span{font:600 30px/1.25 Barlow,sans-serif}
+/* the side view: only the name of each class, and only of the class being taught */
+body.teach .prof{width:calc(100% - 96px);margin-left:96px}
+body.teach .prof .cls text:not([font-weight]),body.teach .prof .cls.dim text{display:none}
+body.teach .prof text{font:600 27px Barlow,sans-serif;fill:#d6deea}
+body.teach .prof .cls text{font:800 38px "Barlow Condensed",sans-serif;fill:#fff}
+/* small drawings */
+body.teach .pic>svg{max-width:none!important;max-height:780px}
+body.teach .pic>svg text{font-family:Barlow,sans-serif;font-weight:600;font-size:22px}
+body.teach .pic>svg text:is([fill="#8f9bad"],[fill="#aab6c6"]){fill:#d6deea}
+body.teach .pic>svg text[font-size="16"]{font-size:20px}
+body.teach .tc-trsa svg text,body.teach .tc-trsa svg text[font-size]{font-size:27px}
+body.teach .tc-trsa svg text:is([y="278"],[y="188"],[y="452"]){transform:translateY(9px)}
+body.teach .tc-trsa svg text:is([y="-180"],[y="-92"]){transform:translateY(-6px)}
+body.teach .pic>svg{overflow:visible}
+body.teach .tc-sua .tb td:nth-child(2){min-width:252px}
+body.teach .tc-code .tb td:first-child{white-space:nowrap}
+body.teach #stage .tc-still *{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+body.teach .icons>div{font-size:30px;line-height:1.2}
+body.teach .icons span{font:800 30px Barlow,sans-serif!important}
+/* radio calls */
+body.teach .tc-radio .col{gap:22px!important}
+body.teach .tc-radio [style*="700 15px"]{font:600 30px/1.2 Barlow,sans-serif!important}
+body.teach .tc-radio span[style*="800 18px"]{font:800 32px/1 Barlow,sans-serif!important;min-width:84px!important}
+body.teach .tc-radio .in>div{font-size:var(--tc-fs)!important}
+/* the finders */
+body.teach .tc-find .bd>div{grid-template-columns:1fr!important}
+body.teach .tc-find .wg{display:grid;grid-template-columns:1fr 1fr;column-gap:50px;row-gap:14px}
+body.teach .tc-find .wg>:is(h4,div:last-child){grid-column:1/-1}
+body.teach .tc-find .wg>:is(.lbl,.sel){grid-column:1}
+body.teach .tc-find .wg svg{grid-column:2;grid-row:2/8;max-height:430px!important;align-self:center}
+body.teach .tc-find [data-out]{grid-column:1/-1;margin-top:20px}
+body.teach .tc-find .wg svg text{font:600 20px Barlow,sans-serif}
+body.teach .tc-find [data-out]{font-size:40px!important}
+body.teach .tc-find [data-out] span[style*="JetBrains"]{display:none}
+body.teach .tc-find .wg>div:last-child{font-size:34px!important;color:#e6ebf4!important}
+body.teach .tc-dial .tc-pic{flex:1 1 auto!important}
+body.teach .tc-dial .wg svg{max-width:560px!important}
+body.teach .tc-dial .wg svg [data-u]{font:600 24px Barlow,sans-serif;fill:#d6deea}
+body.teach [data-ro]{font-size:var(--tc-fs)!important}
+body.teach .tc-scale .box [style*="600 26px"]{font:600 44px Barlow,sans-serif!important}
+body.teach .tc-scale .box [style*="600 18px"]{font:600 36px Barlow,sans-serif!important}
+body.teach .tc-scale .alt2k{font-size:72px}
+body.teach .tc-scale .wg{gap:34px}
+body.teach .tc-scale .sl{grid-template-columns:auto 1fr 150px;font-size:var(--tc-fs)}
+body.teach .tc-scale .sl output{font:700 56px Barlow,sans-serif}
+body.teach .tc-scale [data-res]{font-size:var(--tc-fs)!important}
+body.teach .tc-scale input[type=range]{min-height:44px}
+}
+@media screen and (max-height:500px){body.teach .s.content>.t,body.teach .s.content>h2{padding-left:70px}}
