@@ -21,3 +21,19 @@ Act as a senior website designer and editor.
 4. Test in a browser, publish, then compare the live files with `main`. Say something is live only after that check.
 5. Send a short receipt in plain words: what changed, slides before and after, and the link. Admit mistakes and anything not checked.
 6. The owner asked, as a standing instruction (Dec 24, 2026), to "swarm everything, every time" for the best result. For each request, run agents in parallel: for example one per lesson, plus separate reviewers for facts and sources, leftovers from removed slides, and how the slides look. One session merges and publishes. A one-line fix has nothing to split, so just make it and check it.
+
+## The owner's reference documents
+
+On Dec 24, 2026 the owner uploaded these and asked that they always be cross-checked for lesson plans and for any information given to them:
+
+- Piper Pilot PA-28-181 POH, VB-2960, issued Nov 16, 2020, with Rev. 1 (Feb 17, 2021). This is the Pilot 100i.
+- Garmin GNX 375 Pilot's Guide (GPS 175/GNC 355/GNX 375), 190-02488-01 Rev. B.
+- Garmin GNC 255A/255B Pilot's Guide, 190-01182-01 Rev. E.
+- Garmin G3X Touch Pilot's Guide for Certified Aircraft, 190-02472-00 Rev. B.
+- Garmin G5 Pilot's Guide for Certified Aircraft, with the GFC 500, 190-01112-12 Rev. G.
+
+Rules for using them:
+
+- Open the page and quote it; never give an airplane or avionics number from memory. If a document is not in the session, ask the owner to attach it.
+- Never add these files, or long passages from them, to this repository. It is public and the documents are copyrighted.
+- The Pilot 100i POH does not apply to the Seminole (VB-2636). The Seminole POH and the Paragon manuals were not in this upload; ask for them when a check needs them.
