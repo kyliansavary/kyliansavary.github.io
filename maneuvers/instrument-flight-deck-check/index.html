@@ -6,7 +6,7 @@
 <style>table.t.tc td{padding:9px 22px}table.t.tc td.n{font-size:26px}</style></head><body>
 <script type="application/json" id="deck-meta">{"title":"Instrument Flight Deck Check","codes":["IR.II.C","CFII.III.C"],"aircraft":"Piper Pilot 100i · PA-28-181",
 "acs":{"IR.II.C":["K1","K2","K3","R1","R2","S1"],
-"CFII.III.C":["1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17"]}}</script>
+"CFII.III.C":["1","2","3","4","5","6","7","8","9","11","16","17"]}}</script>
 <div id="vp"><div id="stage"></div></div>
 <main id="slides">
 
@@ -25,14 +25,14 @@
       <rect x="760" y="760" width="200" height="100" rx="10" fill="#0b1424" stroke="#2a3a58" stroke-width="2"/>
       <text class="tx" x="780" y="820">RUN-UP</text>
       <path id="hero" class="path draw" data-dur="3" d="M190 140V560Q190 700 330 700H930"/>
-      <g class="b" data-d=".8"><circle class="pt" cx="190" cy="150" r="10"/><text class="tx" x="230" y="300" style="fill:#2ad8f0">1 · Before start</text><text class="tx" x="230" y="328">records · pitot heat · alt static</text></g>
-      <g class="b" data-d="1.3"><circle class="pt" cx="190" cy="420" r="10"/><text class="tx" x="230" y="420" style="fill:#2ad8f0">2 · Power up</text><text class="tx" x="230" y="448">red Xs clear · G5 · altimeter</text></g>
+      <g class="b" data-d=".8"><circle class="pt" cx="190" cy="150" r="10"/><text class="tx" x="230" y="300" style="fill:#2ad8f0">1 · Before start</text><text class="tx" x="230" y="328">records · alt static</text></g>
+      <g class="b" data-d="1.3"><circle class="pt" cx="190" cy="420" r="10"/><text class="tx" x="230" y="420" style="fill:#2ad8f0">2 · Power up</text><text class="tx" x="230" y="448">G5 · altimeter</text></g>
       <g class="b" data-d="1.8"><circle class="pt" cx="240" cy="660" r="10"/><text class="tx" x="60" y="790" style="fill:#2ad8f0">3 · Radios before taxi</text><text class="tx" x="60" y="818">com · nav ident · GPS · XPDR</text></g>
       <g class="b" data-d="2.3"><circle class="pt" cx="560" cy="700" r="10"/><text class="tx" x="440" y="600" style="fill:#2ad8f0">4 · Taxi turns</text><text class="tx" x="440" y="628">turn · ball · heading · attitude</text></g>
       <use href="#ac-top" class="fly acft" data-path="#hero" data-dur="8" data-scale="1.4" data-loop data-ease="none"/>
     </svg>
   </div>
-  <aside class="notes"><p>This deck covers the Instrument Rating task IR.II.C (Instrument Flight Deck Check) and the CFII task III.C, where the instructor applicant must describe the reasons for the check and how defects are detected, item by item (17 items).</p><p>Flown in the Piper Pilot 100i (Garmin G3X Touch, G5 standby, GNX 375, GNC 255A, optional GFC 500) using the Paragon Standards Manual P100i V1.6 Instrument Flight Deck Check, Tasks A and B. Airplane items and limits come from the POH VB-2960.</p></aside>
+  <aside class="notes"><p>This deck covers the Instrument Rating task IR.II.C (Instrument Flight Deck Check) and the CFII task III.C, where the instructor applicant must describe the reasons for the check and how defects are detected. The CFII list has 17 items. This deck covers items 1–9, 11, 16 and 17; brief the other five from the PTS (p. 29): 10 outside air temperature, 12 pitot heat, 13 electronic flight instrument display, 14 traffic system and 15 terrain system.</p><p>Flown in the Piper Pilot 100i (Garmin G3X Touch, G5 standby, GNX 375, GNC 255A, optional GFC 500) using the Paragon Standards Manual P100i V1.6 Instrument Flight Deck Check, Tasks A and B. Airplane items and limits come from the POH VB-2960.</p></aside>
 </section>
 
 <!-- 2 ROADMAP -->
@@ -53,7 +53,7 @@
 
 <!-- 4 WHY · K1 -->
 <section data-part="why">
-  <div class="kick b"><span class="tag wh">IFH 5-36</span>Purpose · IR.II.C.K1</div>
+  <div class="kick b"><span class="tag wh">IFH 5-36</span>01 · Purpose · IR.II.C.K1</div>
   <h2 class="b sm">Each check is a question the instrument must answer correctly on the ground</h2>
   <div class="row">
     <div class="draw-box w55">
@@ -189,16 +189,16 @@
         <tr><th>Method</th><th>How</th><th>Max error</th></tr>
         <tr><td class="k">VOT</td><td>CDI centered: 0° FROM or 180° TO</td><td class="n">±4°</td></tr>
         <tr><td class="k">Ground checkpoint</td><td>Tune, identify, set the posted radial</td><td class="n">±4°</td></tr>
-        <tr><td class="k">Airborne checkpoint</td><td>Over the landmark on the certified radial</td><td class="n">±6°</td></tr>
+        <tr><td class="k" style="white-space:nowrap">Airborne checkpoint</td><td>Landmark on the certified radial</td><td class="n">±6°</td></tr>
         <tr><td class="k">Dual VOR</td><td>Both tuned to one station</td><td class="n">4° between</td></tr>
       </table>
-      <div class="call faa b"><span class="lbl">AIM 1-1-4</span>Out of tolerance: “IFR flight must not be attempted without first correcting the source of the error.”</div>
+      <div class="call faa b"><span class="lbl">AIM 1-1-4</span>Out of tolerance: “IFR flight must not be attempted without first correcting the source of the error.”<br><b>Record it</b>: date, place, bearing error, signature (14 CFR 91.171(d)).</div>
       <div class="call poh b"><span class="lbl">POH Fig. 7-19 · panel item 6</span>“Com/Nav … a) GNC 255A (100i)”<br><span style="font-size:.85em;color:#8d9ab0">The school calls this radio Nav 1 (GNC 255A).</span></div>
       <p class="b" style="font-size:22px;color:#c9d3e3;margin:0">One VHF Nav on the panel list, so no dual-VOR check: plan on a VOT or a checkpoint.</p>
     </div>
   </div>
-  <div class="src"><b>SOURCE</b>AIM 1-1-4 · IFH pp. 9-16, 9-17 · IPPH FAA-H-8083-16B pp. 2-29 to 2-31, Figure 2-51 · POH VB-2960 pp. 7-26, 7-38, 7-39 · CDI animation by Savary Lesson Plans</div>
-  <aside class="notes"><p>IPPH ground checkpoint steps: tune, identify, set the published radial, confirm the needle is centered, check sensitivity by moving the OBS 10° each way, set the reciprocal and check the TO-FROM flag change. Maximum difference 4° and 0.5 NM of the posted distance.</p><p>IFH 9-16: course sensitivity, from center to the last dot, should not exceed 10° or 12° either side. AIM 1-1-4: if no airborne checkpoint, use a prominent ground point on an airway, preferably more than 20 NM from the VOR, at a reasonably low altitude. Keep a record of each check (IFH 10-30 example: a log on the clipboard).</p></aside>
+  <div class="src"><b>SOURCE</b>AIM Basic eff. 12/24/2026, 1-1-4 (pp. 1-1-4, 1-1-5) · 14 CFR 91.171 · IFH pp. 9-16, 9-17 · IPPH FAA-H-8083-16B pp. 2-29 to 2-31, Figure 2-51 · POH VB-2960 pp. 7-26, 7-38, 7-39 · CDI animation by Savary Lesson Plans</div>
+  <aside class="notes"><p>IPPH ground checkpoint steps: tune, identify, set the published radial, confirm the needle is centered, check sensitivity by moving the OBS 10° each way, set the reciprocal and check the TO-FROM flag change. Maximum difference 4° and 0.5 NM of the posted distance.</p><p>IFH 9-16: course sensitivity, from center to the last dot, should not exceed 10° or 12° either side. AIM 1-1-4: if no airborne checkpoint, use a prominent ground point on an airway, preferably more than 20 NM from the VOR, at a reasonably low altitude. A record is required: date, place, bearing error and signature in the aircraft log or other record (14 CFR 91.171(d)). The check must be within the preceding 30 days (91.171(a)(2)).</p></aside>
 </section>
 
 <!-- 10 REQUIRED EQUIPMENT -->
@@ -207,14 +207,16 @@
   <h2 class="b sm">The FAA list, then the P100i list: both must be satisfied</h2>
   <div class="row">
     <div class="col w45">
-      <div class="call faa b"><span class="lbl">IFH 5-1</span>VFR: airspeed indicator, altimeter, magnetic direction indicator. IFR adds:</div>
-      <ul class="b" style="font-size:28px;gap:12px">
+      <div class="call faa b"><span class="lbl">IFH 5-1 · 14 CFR 91.205(d)</span>VFR instruments: airspeed indicator, altimeter, magnetic direction indicator. IFR adds:</div>
+      <ul class="b" style="font-size:26px;gap:9px">
         <li class="b">Gyroscopic <b>rate-of-turn</b> indicator</li>
         <li class="b"><b>Slip-skid</b> indicator</li>
         <li class="b"><b>Sensitive altimeter</b> adjustable for barometric pressure</li>
         <li class="b"><b>Clock</b>: hours, minutes, seconds (sweep-second or digital)</li>
         <li class="b">Gyroscopic <b>pitch-and-bank</b> indicator</li>
         <li class="b">Gyroscopic <b>direction</b> indicator</li>
+        <li class="b"><b>Two-way radio and navigation</b> equipment suitable for the route</li>
+        <li class="b"><b>Generator or alternator</b> of adequate capacity</li>
       </ul>
       <div class="call faa b"><span class="lbl">AFH 1-4</span>91.205 outlines the minimum; the AFM/POH lists the equipment required for the airplane to be airworthy.</div>
     </div>
@@ -233,8 +235,8 @@
       <p class="b" style="font-size:20px;line-height:1.3;color:#8d9ab0;margin:0">(1) “For VFR operations under 14 CFR Part 91, the aircraft must have at least one source of altitude and airspeed information. These may be from either the PFD or the standby instrument.” (2) “The following engine indications must be functional on the EIS display: Tachometer, Oil Pressure, Oil Temperature, and Fuel Quantity.” (3) “The GNX 375 GPS/Navigator is not required for IFR operations if a functional VHF Nav 2 source with acceptable signal reception is used for course guidance.” <span style="color:#c9d3e3">The school calls this radio Nav 1 (GNC 255A).</span></p>
     </div>
   </div>
-  <div class="src"><b>SOURCE</b>IFH FAA-H-8083-15B p. 5-1 · AFH FAA-H-8083-3C p. 1-4 · POH VB-2960 §2.25(y), p. 2-17 “Minimum fully functional equipment required for flight operations”</div>
-  <aside class="notes"><p>In the P100i one G3X display supplies the rate-of-turn (turn rate trend vector on the compass card), the slip/skid inclinometer, the altimeter, attitude and heading; the clock is in the PFD status bar (POH 7-9). The G5 is the standby for attitude, airspeed and altitude.</p><p>Point out the table heading: “minimum fully functional equipment”. A G5 with any IFR column item failed means no IFR (see also POH 7-29 on the next slide).</p></aside>
+  <div class="src"><b>SOURCE</b>14 CFR 91.205(b), (c), (d) · IFH FAA-H-8083-15B p. 5-1 · AFH FAA-H-8083-3C p. 1-4 · POH VB-2960 §2.25(y), p. 2-17 “Minimum fully functional equipment required for flight operations”</div>
+  <aside class="notes"><p>The left list is what IFR adds. The full 91.205(b) VFR day list also applies, plus 91.205(c) at night (91.205(d)(1)).</p><p>In the P100i one G3X display supplies the rate-of-turn (turn rate trend vector on the compass card), the slip/skid inclinometer, the altimeter, attitude and heading; the clock is in the PFD status bar (POH 7-9). The G5 is the standby for attitude, airspeed and altitude.</p><p>Point out the table heading: “minimum fully functional equipment”. A G5 with any IFR column item failed means no IFR (see also POH 7-29 on the next slide).</p></aside>
 </section>
 
 <!-- 11 P100i LIMITATIONS -->
@@ -243,14 +245,14 @@
   <h2 class="b sm">The POH adds its own no-go items for IFR in the Pilot 100i</h2>
   <div class="grid g3" style="gap:22px">
     <div class="card b"><h3 class="cy">Types of operation · 2.21</h3><p style="font-size:27px;line-height:1.38;color:#c9d3e3;margin:0">Day and night VFR, day and night IFR, <b>non icing</b>, when equipped per part 91 or 135.</p></div>
-    <div class="card b"><h3 class="cy">IFR prohibited if · 2.25(b)</h3><p style="font-size:27px;line-height:1.38;color:#c9d3e3;margin:0">G3X internal GPS is the primary nav source (cyan INT, magenta VFR on the HSI) · ADAHRS lacks valid GPS or air data · GNX 375 map and CDI used for course guidance.</p></div>
+    <div class="card b"><h3 class="cy">IFR prohibited if · 2.25(b)</h3><p style="font-size:27px;line-height:1.38;color:#c9d3e3;margin:0">G3X internal GPS is the primary nav source (cyan INT, magenta VFR on the HSI) · ADAHRS lacks valid GPS or air data · course guidance comes from the map and CDI on the <b>GNX 375’s own screen</b>. Steer by the PFD CDI, which the GNX 375 feeds.</p></div>
     <div class="card b"><h3 class="rd">Standby instrument · 7-29</h3><p style="font-size:27px;line-height:1.38;color:#c9d3e3;margin:0">“The standby instrument must be checked for proper operation prior to flight. <b>IFR flight is prohibited when any component of the standby instrument is inoperative.</b>”</p></div>
     <div class="card b"><h3 class="rd">Service Required · 2.25(t)</h3><p style="font-size:27px;line-height:1.38;color:#c9d3e3;margin:0">Flight may not be initiated with a “Service Required” advisory on the PFD, MFD or EIS display.</p></div>
     <div class="card b"><h3 class="am">Pilot’s guides · 2.25(a)</h3><p style="font-size:27px;line-height:1.38;color:#c9d3e3;margin:0">G3X Touch, GNX 375 and G5 pilot’s guides must be <b>immediately available</b> to the pilot in operation.</p></div>
-    <div class="card b"><h3 class="am">Autopilot · 2.27</h3><p style="font-size:27px;line-height:1.38;color:#c9d3e3;margin:0">The GFC 500 preflight test must complete before use of the autopilot, flight director or manual electric trim.</p></div>
+    <div class="card b"><h3 class="am">Autopilot · 2.27</h3><p style="font-size:27px;line-height:1.38;color:#c9d3e3;margin:0">The GFC 500 preflight test must complete <b>successfully</b> before use of the autopilot, flight director or manual electric trim.</p></div>
   </div>
-  <div class="src"><b>SOURCE</b>POH VB-2960 §2.21 (p. 2-6), §2.25(a), (b), (t) (pp. 2-7, 2-8, 2-16), §2.27 (p. 2-18), §7.17 (p. 7-29)</div>
-  <aside class="notes"><p>Also in 2.25: the magnetic/true navigation angle on the G3X must match the GNX 375 (2.25 j); the G3X is not an approved EFB (2.25 w); maneuvers must not be based solely on the terrain display (2.25 k).</p><p>A G5 attitude red X during the check means no IFR flight: IFR is prohibited when any component of the standby instrument is inoperative.</p></aside>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.21 (p. 2-6), §2.25(a), (b), (t) (pp. 2-7, 2-8, 2-16), §2.27 (p. 2-18), p. 7-10 (GNX 375 CDI), §7.17 (p. 7-29)</div>
+  <aside class="notes"><p>GNX 375 for IFR: the GNX 375 is the approved IFR GPS source, and its course is flown on the PFD CDI. What is prohibited is steering by the map and CDI drawn on its own screen: “The GNX 375 moving map and CDI depiction are being used for course guidance” (2.25(b), p. 2-8). POH 7-10 says the CDI on the GNX 375 “should not be used for IFR operations.”</p><p>Also in 2.25: the magnetic/true navigation angle on the G3X must match the GNX 375 (2.25 j); the G3X is not an approved EFB (2.25 w); maneuvers must not be based solely on the terrain display (2.25 k).</p><p>A G5 attitude red X during the check means no IFR flight: IFR is prohibited when any component of the standby instrument is inoperative.</p></aside>
 </section>
 
 <!-- 12 SECTION -->
@@ -326,7 +328,7 @@
       <p class="b" style="font-size:22px;color:#c9d3e3;margin:0">Paper too: IFR en route charts are revised every <b>56 days</b> (IFH 1-6); electronic databases every <b>28 days</b> (IFH 1-11).</p>
     </div>
   </div>
-  <div class="src"><b>SOURCE</b>POH VB-2960 §2.25(c) (p. 2-9), pp. 4-12, 7-19 · AIM 1-1-17 b.2(b)(4) and TBL 1-1-6 notes · IFH FAA-H-8083-15B pp. 1-6, 1-11, 5-27 · schematic by Savary Lesson Plans (not a G3X screen)</div>
+  <div class="src"><b>SOURCE</b>POH VB-2960 §2.25(c) (p. 2-9), pp. 4-12, 7-19 · AIM Basic eff. 12/24/2026, 1-1-17 b.2(b)(4) (p. 1-1-30) and TBL 1-1-6 notes (p. 1-1-41) · IFH FAA-H-8083-15B pp. 1-6, 1-11, 5-27 · schematic by Savary Lesson Plans (not a G3X screen)</div>
   <aside class="notes"><p>AIM TBL 1-1-6 notes: en route and terminal use with an expired database requires verification of the data for correctness; approach use requires a current database or verification that the procedure has not been amended since the expiration.</p><p>POH 2.25(c): database updates by SD card only on the ground, stationary; never in flight. POH 7-16: terrain needs a valid terrain and obstacle database.</p><p>R2 mitigation: update before the flight; if you cannot, verify each waypoint with current charts and do not fly an approach that may have changed.</p></aside>
 </section>
 
@@ -423,7 +425,7 @@
           <text class="lbl-lg" x="680" y="160" text-anchor="middle" style="font-size:72px">360<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.2;.22;.95;1" dur="6s" repeatCount="indefinite"/></text>
           <text class="lbl-lg" x="680" y="160" text-anchor="middle" style="font-size:72px;fill:#2ad8f0" opacity="0">315<animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;.22;.24;.45;.47;1" dur="6s" repeatCount="indefinite"/></text>
           <text class="lbl-lg" x="680" y="160" text-anchor="middle" style="font-size:72px;fill:#2ad8f0" opacity="0">270<animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.47;.49;.95;1" dur="6s" repeatCount="indefinite"/></text>
-          <text class="lbl" x="560" y="240" style="fill:#ffb21f">decreasing in a left turn</text>
+          <text class="lbl" x="680" y="240" text-anchor="middle" style="fill:#ffb21f">decreasing in a left turn</text>
         </svg>
       </div>
       <div class="ai b" data-seq="0,0;0,-4;0,4;0,0" data-caps="TAXI STRAIGHT · LEVEL|LEFT TURN · WITHIN 5°|RIGHT TURN · WITHIN 5°|STRAIGHT · LEVEL" data-loop data-hold="1.4" style="max-width:300px"></div>
@@ -468,27 +470,28 @@
         <div class="step"><b>A/P DISC</b> button PRESS: verify the autopilot <b>disengages</b> and the <b>audio alert</b> is heard.<span class="co">POH 4-15</span></div>
         <div class="step"><b>ESP</b> enabled or disabled by the pilot before flight (autopilot status box, then ESP).<span class="co">POH 4-16 · NOTE</span></div>
       </div>
+      <div class="call poh b"><span class="lbl">Before step 1 · POH 4-13 · 7-21</span>Self-test complete: the white <b>PFT</b> box is gone. Yellow <b>AP</b> with a red X: the test <b>failed</b>, do not use the autopilot.</div>
     </div>
     <div class="col w45">
-      <div class="card b"><h3 class="cy">GNX 375 navigator (FMS)</h3><p style="font-size:24px;line-height:1.4;color:#c9d3e3;margin:0">Database current or waypoints verified · procedures loaded <b>in their entirety, by name</b> · no approach with manually entered waypoints · navigation angle on G3X matches the GNX 375 · RAIM checked where SBAS is not available.</p></div>
-      <div class="call poh b"><span class="lbl">POH 2.27</span>“The autopilot must be disengaged during takeoff and landing.” Minimum engagement heights: “800 feet AGL during all operations except approach” · “200 feet AGL during approach operations.” Engagement speeds: “Minimum - 65 KIAS” · “Maximum - 140 KIAS”.</div>
+      <div class="card b"><h3 class="cy">GNX 375 navigator (FMS)</h3><p style="font-size:23px;line-height:1.35;color:#c9d3e3;margin:0">Database current or waypoints verified · approaches loaded from the database <b>by name</b> (required) · SIDs, ODPs, STARs and Q/T routes loaded <b>whole</b> whenever possible · no approach with manually entered waypoints · navigation angle on G3X matches the GNX 375 · RAIM checked where SBAS is not available.</p></div>
+      <div class="call poh b" style="font-size:23px;line-height:1.35"><span class="lbl">POH 2.27</span>“The autopilot must be disengaged during takeoff and landing.” Minimum engagement heights: “800 feet AGL during all operations except approach” · “200 feet AGL during approach operations.” Engagement speeds: “Minimum - 65 KIAS” · “Maximum - 140 KIAS”.</div>
       <div class="draw-box" style="flex:0 0 230px">
         <svg class="dw" viewBox="0 0 1000 250">
           <rect x="10" y="10" width="980" height="230" rx="14" fill="#0b1424" stroke="#2a3a58" stroke-width="2"/>
           <text class="tx" x="30" y="50" style="fill:#8d9ab0">Autopilot status box (schematic)</text>
           <rect x="40" y="80" width="200" height="80" rx="8" fill="none" stroke="#f7f4ec" stroke-width="3"/>
           <text class="tx b2" x="140" y="132" text-anchor="middle">AP<animate attributeName="opacity" values="1;1;0;0;1" keyTimes="0;.5;.52;.97;1" dur="6s" repeatCount="indefinite"/></text>
-          <text class="tx b2" x="140" y="132" text-anchor="middle" style="fill:#ff4d5e" opacity="0">AP<animate attributeName="opacity" values="0;0;1;0;1;0;1;0;0" keyTimes="0;.52;.58;.64;.7;.76;.82;.88;1" dur="6s" repeatCount="indefinite"/></text>
+          <text class="tx b2" x="140" y="132" text-anchor="middle" style="fill:#ffe04a" opacity="0">AP<animate attributeName="opacity" values="0;0;1;0;1;0;1;0;0" keyTimes="0;.52;.58;.64;.7;.76;.82;.88;1" dur="6s" repeatCount="indefinite"/></text>
           <path class="draw" data-d=".4" d="M280 120H420" stroke="#2ad8f0" stroke-width="3" marker-end="url(#arw-cy)" fill="none"/>
           <text class="tx" x="440" y="110">1 · engaged: overpower pitch and roll</text>
           <text class="tx" x="440" y="150">2 · press A/P DISC</text>
-          <text class="tx" x="440" y="200" style="fill:#ff4d5e">3 · flashing AP · aural disconnect tone</text>
+          <text class="tx" x="440" y="200" style="fill:#ffe04a">3 · flashing yellow AP · aural disconnect tone</text>
         </svg>
       </div>
     </div>
   </div>
-  <div class="src"><b>SOURCE</b>POH VB-2960 §4.5g (p. 4-15), §4.5h (p. 4-16), §2.25(c)–(e), (j) (pp. 2-9 to 2-11, 2-14), §2.27 (p. 2-18) · Paragon P100i V1.6 Task B steps 4–5</div>
-  <aside class="notes"><p>The CFII list calls item 16 “FMS”; in the P100i that role is the GNX 375 GPS navigator feeding the G3X. Check the flight plan against the clearance and the chart, waypoint by waypoint (AIM 1-1-17 in-flight checks: names match the chart, logical order and location).</p><p>POH 7-21: normal disconnects are the A/P DISC/TRIM INTER button, both halves of the manual electric trim switch, or the AP key. Abnormal: pulling the AUTOPILOT breaker. The ground check proves the first one works before you need it.</p></aside>
+  <div class="src"><b>SOURCE</b>POH VB-2960 p. 4-13, §4.5g (p. 4-15), §4.5h (p. 4-16), §2.25(c)–(e), (j) (pp. 2-9 to 2-11, 2-14), §2.27 (p. 2-18), p. 7-21 · G3X guide 190-02472-00 Rev. B p. 299 · Paragon P100i V1.6 Task B steps 4–5</div>
+  <aside class="notes"><p>The CFII list calls item 16 “FMS”; in the P100i that role is the GNX 375 GPS navigator feeding the G3X. Check the flight plan against the clearance and the chart, waypoint by waypoint (AIM 1-1-17, p. 1-1-30, in-flight checks: names match the chart, logical order and location).</p><p>POH 7-21: normal disconnects are the A/P DISC/TRIM INTER button, both halves of the manual electric trim switch, or the AP key. Abnormal: pulling the AUTOPILOT breaker. The ground check proves the first one works before you need it.</p><p>Yellow = normal disconnect, red = automatic or abnormal (G3X guide pp. 299–300, G5 guide p. 69; POH 3-35 also shows red for an automatic disconnect). One sentence on POH p. 7-21 gives the colors the other way round.</p><p>Loading: an approach must be loaded from the database by name (POH 2.25(c), p. 2-9). SIDs, ODPs, STARs and Q/T routes should be loaded whole whenever possible; picking individual named fixes is allowed only if every fix on the route is inserted (2.25(e), p. 2-11).</p></aside>
 </section>
 
 <!-- 27 BEFORE TAKEOFF / RUNWAY -->
@@ -504,10 +507,10 @@
         <path id="roll" class="ghost" d="M410 520V60"/>
         <use href="#ac-top" class="fly acft" data-path="#roll" data-dur="5" data-scale="1.6" data-loop/>
         <g class="b" data-d=".4"><rect x="560" y="90" width="250" height="120" rx="12" fill="#0b1424" stroke="#3fe08f" stroke-width="2"/><text class="lbl" x="580" y="130">HDG</text><text class="lbl-lg" x="580" y="185" style="fill:#3fe08f;font-size:46px">358°</text></g>
-        <text class="lbl b" x="560" y="240" data-d=".8" style="fill:#3fe08f">runway 36 · within 5° ✓</text>
+        <text class="lbl b" x="560" y="240" data-d=".8" style="fill:#3fe08f">within 5° ✓</text>
         <g class="b" data-d="1.2"><rect x="20" y="90" width="250" height="120" rx="12" fill="#0b1424" stroke="#2ad8f0" stroke-width="2"/><text class="lbl" x="40" y="130">AIRSPEED</text>
           <text class="lbl-lg" x="40" y="185" style="fill:#2ad8f0;font-size:46px">alive</text></g>
-        <text class="lbl b" x="20" y="240" data-d="1.4" style="fill:#2ad8f0">indicating on the roll</text>
+        <text class="lbl b" x="20" y="240" data-d="1.4" style="fill:#2ad8f0">on the roll</text>
         <text class="lbl b" x="20" y="300" data-d="1.6" style="fill:#2ad8f0">engine instruments</text><text class="lbl b" x="20" y="330" data-d="1.6" style="fill:#2ad8f0">normal</text>
       </svg>
     </div>
