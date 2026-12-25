@@ -34,6 +34,8 @@ function look(study) {
     }
     if (!moving) list.push([p, t, boxes, !!svg]);
   }
+  const bar = ['#tc-bar', '#nav', '#lib-back', '.lt-back'].flatMap(q => [...document.querySelectorAll(q)]).filter(x => !el.contains(x)).map(x => x.getBoundingClientRect()).filter(b => b.width);
+  for (const [p, t, boxes] of list) if (boxes.some(b => bar.some(k => Math.min(b.right, k.right) - Math.max(b.left, k.left) > 3 && Math.min(b.bottom, k.bottom) - Math.max(b.top, k.top) > 4))) out.bad.push(['OVER', `under the buttons: "${t.slice(0, 50)}"`]);
   const near = (a, b) => { const x = Math.min(a.right, b.right) - Math.max(a.left, b.left), h = Math.min(a.height, b.height), y = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); return x > 4 && y > Math.max(4, h * .3); };
   for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) if (list[i][0] !== list[j][0] && list[i][2].some(a => list[j][2].some(b => near(a, b)))) out.bad.push(['OVER', `"${list[i][1].slice(0, 32)}" / "${list[j][1].slice(0, 32)}"`]);
   return out;

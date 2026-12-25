@@ -210,7 +210,7 @@ function mark() {
     const scope = [...el.querySelectorAll('.src,.srcl')].flatMap(x => x.textContent.replace(/^\s*SOURCE\s*/, '').split(' · ')).filter(x => SCOPE.test(x))
       .map(x => { const m = /\(([^()]*)\)\s*$/.exec(x); return (m && SCOPE.test(m[1]) ? m[1] : x).trim(); });
     if (scope.length) { const p = document.createElement('p'); p.className = 'tc-scope'; p.textContent = scope.join(' · '); el.append(p); }
-    el.querySelectorAll('.row>*,.two>*,.pane>*').forEach(x => { if (x.matches('figure,.draw-box,.pic,.ai') || x.querySelector('figure,.draw-box,.ai,.prof') && !x.querySelector('ul,ol,table,.card,.proc,.call,.chips')) x.classList.add('tc-pic'); });
+    el.querySelectorAll('.row>*,.two>*,.pane>*').forEach(x => { if (x.matches('figure,.draw-box,.pic,.ai') || x.querySelector('figure,.draw-box,.ai,.prof') && !x.querySelector('ul,ol,table,.card,.proc,.call,.chips' + (LESSON.auto ? ',.el,.stats' : ''))) x.classList.add('tc-pic'); });
     if (r.pic) el.style.setProperty('--tc-pic', r.pic + '%');
     if (r.svg) el.style.setProperty('--tc-lbl', r.svg + 'px');
   }
@@ -387,8 +387,8 @@ function place() {
     bar.style.setProperty('--tc-bottom', (lead ? 8 : Math.ceil(innerHeight - n.top + 2)) + 'px'); return;
   }
   // on a level with the buttons; on an upright phone above them
-  const side = n.height > innerHeight / 2, above = innerWidth < 700;
-  bar.style.setProperty('--tc-bottom', (side ? 0 : Math.round(above ? innerHeight - n.top + 8 : innerHeight - (n.top + n.bottom) / 2 - 22)) + 'px');
+  const side = body.classList.contains('nav-side') || n.height > n.width, above = innerWidth < 700;
+  bar.style.setProperty('--tc-bottom', (side ? 6 : Math.round(above ? innerHeight - n.top + 8 : innerHeight - (n.top + n.bottom) / 2 - 22)) + 'px');
   bar.style.setProperty('--tc-left', Math.max(8, Math.round(s.left + (L.engine === 'flight' ? 110 : 250) * k)) + 'px');
 }
 const tell = t => { said.textContent = t; };
@@ -434,7 +434,7 @@ function step(d) { // true: dealt with here
   if (mode !== 'teach' || reading() || !el) return false;
   if (full) { full = false; rebuild(); }
   if (parts.length < 2) return false;
-  if (d > 0 && [...el.querySelectorAll('.step:not(.vis)')].some(x => x.offsetHeight)) return false; // the slide still builds up
+  if (d > 0 && L.engine === 'flight' && [...el.querySelectorAll('.step:not(.vis)')].some(x => x.offsetHeight)) return false; // the slide still builds up
   if (d > 0 ? part >= parts.length - 1 : part <= 0) return false;
   setPart(part + d, true); tell(`Part ${part + 1} of ${parts.length}`);
   return true;

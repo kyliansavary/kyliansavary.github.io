@@ -207,7 +207,7 @@ addEventListener('touchend',e=>{const a=tp;tp=null;if(!a||e.touches.length||zoom
 let idle;const wake=()=>{clearTimeout(idle);body.classList.remove('nav-idle');if(document.fullscreenElement)idle=setTimeout(()=>body.classList.add('nav-idle'),3000)};
 ['mousemove','keydown','touchstart','fullscreenchange'].forEach(n=>document.addEventListener(n,wake,{passive:true}));
 const title=i=>{const h=slides[i]&&$('h1,h2',slides[i]);if(!h)return '';const c=h.cloneNode(true);$$('br',c).forEach(b=>b.replaceWith(' '));return c.textContent.replace(/\s+/g,' ').trim()};
-$('#ovg').innerHTML=slides.map((s,i)=>{return `<button type="button" data-i="${i}"><i>${String(i+1).padStart(2,'0')} · ${(s.dataset.part||'').toUpperCase()}</i><span></span></button>`}).join('');
+$('#ovg').innerHTML=slides.map((s,i)=>{return `<button type="button" data-i="${i}"><i>${String(i+1).padStart(2,'0')} · ${({aero:'knowledge'}[s.dataset.part]||s.dataset.part||'').toUpperCase()}</i><span></span></button>`}).join('');
 $$('#ovg button').forEach((b,i)=>{b.lastChild.textContent=title(i);b.onclick=()=>{panel('#ov',false);go(i)}});
 
 /* ---------- printing: one slide per page, everything shown and in its final place ---------- */

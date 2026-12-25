@@ -1,3 +1,130 @@
-/* Teach view, 'panel' family. Sizes are stage pixels (1920 x 1080). */
+/* Teach view, 'panel' family. Sizes are stage pixels (1920 x 1080). The three places (.tcp-text, .tcp-sim, .tcp-pic) are made by teach-panel.js. */
+.tcp-m *{animation:none!important;transition:none!important}
 @media screen{
+/* section and title slides keep their own look, a little larger */
+body.teach #stage .s.div .lead{font-size:44px!important;max-width:1400px!important}
+body.teach #stage .s:not(.tcp-on){padding:84px 110px 118px!important}
+body.teach #stage .s:not(.tcp-on) p.mono,body.teach #stage .s:not(.tcp-on) .el{font-size:26px!important}
+
+body.teach #stage .s.tcp-on{padding:80px 90px 99px!important}
+body.teach #stage .tcp-on>h2.t{font-size:var(--tcp-h,70px)!important;line-height:1.04!important;margin:0 0 30px!important;max-width:none!important;padding-right:120px}
+body.teach #stage .tcp-on>:not(h2,.tcp,.tc-scope,.pg){display:none!important}
+body.teach #stage .tcp-raw>:not(h2,.src,.kick){display:revert}
+
+/* ---------- the two columns ---------- */
+body.teach #stage .tcp{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) var(--pw,55%);grid-template-rows:minmax(0,1fr);gap:0 56px;align-items:stretch}
+body.teach #stage .tcp-plain,body.teach #stage .tcp-only,body.teach #stage .tcp-nopic{grid-template-columns:minmax(0,1fr)}
+body.teach #stage .tcp-nopic .tcp-side{display:none}
+body.teach #stage .tcp-only .tcp-text{display:none}
+body.teach #stage .tcp-top{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(var(--ph,400px),1fr) auto;gap:26px 0}
+body.teach #stage .tcp-top .tcp-side{order:-1}
+/* the core's line "drawing not to scale" sits under the picture, or under everything */
+body.teach #stage .tc-noted .tcp{margin-bottom:var(--tc-note,60px)}
+body.teach #stage .tc-under .tcp:not(.tcp-top) .tcp-side{margin-bottom:var(--tc-note,60px)}
+body.teach #stage .tcp-has-wide{grid-template-rows:minmax(0,1fr) auto;row-gap:20px}
+body.teach #stage .tcp-wide{grid-column:1/-1}
+body.teach #stage .tcp:not(.tcp-top) .tcp-row{grid-column:1/-1}
+body.teach #stage .tcp-text{display:flex;flex-direction:column;gap:calc(var(--tc-fs)*.5);min-width:0;min-height:0}
+body.teach #stage .tcp-text::before{content:"";margin:auto 0 calc(var(--tc-fs)*-.5)}
+body.teach #stage .tcp-text::after{content:"";margin:calc(var(--tc-fs)*-.5) 0 auto}
+body.teach #stage .tcp-text>*{flex:none}
+body.teach #stage .tcp-side{display:flex;flex-direction:column;gap:20px;min-width:0;min-height:0}
+body.teach #stage .tcp-pic{flex:1 1 0!important;width:auto!important;height:auto!important;min-height:0;margin:0;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:20px}
+body.teach #stage .tcp-pic.tcp-across{flex-direction:row}
+body.teach #stage .tcp-pic.tcp-four{flex-flow:row wrap;align-content:center}
+body.teach #stage .tcf{position:relative;flex:none;overflow:visible}
+body.teach #stage .tcf-in{position:absolute;left:0;top:0;transform-origin:0 0;--tc-fs:24px}
+body.teach #stage .tcf-in>*{position:relative!important;margin:0!important;max-width:none!important;max-height:none!important;flex:none!important}
+body.teach #stage .tcf-in>.chartbox{left:0!important;top:0!important;right:auto!important}
+body.teach #stage .tcp-gone,body.teach #stage .tcp-none{display:none!important}
+
+/* ---------- explanations ---------- */
+body.teach #stage .tcp-text .tcp-g{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+body.teach #stage .tcp-plain .tcp-g,body.teach #stage .tcp-top .tcp-g{grid-template-columns:repeat(var(--cols,2),minmax(0,1fr))}
+body.teach #stage .tcp-cols .tcp-g{grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+body.teach #stage .tcp .tcp-g[data-n="1"]{grid-template-columns:minmax(0,1fr)}
+body.teach #stage :is(.tcp-plain,.tcp-top) .tcp-many .tcp-g[data-n="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+body.teach #stage :is(.tcp-last1 .tcp-g>:last-child,.tcp-first1 .tcp-g>:first-child){grid-column:1/-1}
+body.teach #stage .tcp-text ul{gap:calc(var(--tc-fs)*.5)!important;margin:0}
+body.teach #stage .tcp-text li{padding-left:52px}
+body.teach #stage .tcp :is(.tcp-text,.tcp-out) :is(p,li,td,.exq,.kv span,.quote,.lead){font-size:var(--tc-fs)!important;line-height:1.28!important;max-width:none!important}
+body.teach #stage .tcp :is(p,li,.quote,.lead):not(.c,.m,.g,.a,.r,.w,.dim):not([style*="color"]){color:#e6ecf4}
+body.teach #stage .tcp-text :is(.dim,.dim *){color:#b9c4d2}
+body.teach #stage .tcp-text :is(.card,.warnbox,.exm){width:auto!important;max-width:none!important;min-height:0!important;height:auto!important;flex:none!important;margin:0!important;padding:26px 32px!important}
+body.teach #stage .tcp :is(h3,h4){font-size:calc(var(--tc-fs)*1.1)!important;line-height:1.12!important;margin:0 0 12px!important}
+body.teach #stage :is(.tcp-text,.tcp-out) :is(.tag,.lbl){font-size:max(28px,calc(var(--tc-fs)*.74))!important;line-height:1.2!important;letter-spacing:.02em}
+body.teach #stage .tcp-text .tag{margin-bottom:10px}
+body.teach #stage .tcp-text .el{font-size:max(28px,calc(var(--tc-fs)*.72))!important}
+body.teach #stage .tcp-text .exm>.exq{padding-top:42px}
+body.teach #stage .tcp-text .exm>.exq::before{font-size:26px!important;letter-spacing:.06em}
+body.teach #stage .tcp-text table{font-size:var(--tc-fs)!important;width:100%}
+body.teach #stage .tcp-text table :is(td,th){padding:.36em .5em}
+body.teach #stage .tcp-text table th{font-size:max(28px,calc(var(--tc-fs)*.76))!important;line-height:1.15}
+body.teach #stage .tcp :is(.tcp-text,.tcp-out) :is(div,span,b,i)[style*="font-size:1"],body.teach #stage .tcp :is(.tcp-text,.tcp-out) :is(div,span,b,i)[style*="font-size: 1"]{font-size:max(28px,calc(var(--tc-fs)*.78))!important;line-height:1.25!important}
+body.teach #stage .tcp :is(.tcp-text,.tcp-out) :is(div,span,b,i)[style*="font-size:2"]:not(.read),body.teach #stage .tcp :is(.tcp-text,.tcp-out) :is(div,span,b,i)[style*="font-size: 2"]:not(.read){font-size:calc(var(--tc-fs)*.95)!important;line-height:1.25!important}
+
+body.teach #stage :is(.tcp-text,.tcp-out,.tcp-sim){font-size:var(--tc-fs)}
+body.teach #stage .tcp-led{display:block}
+body.teach #stage .tcp-led>:is(.lbl,.tag,.el,h3,h4){margin:0 0 12px!important}
+body.teach #stage .tcp .el{display:inline-block;width:auto}
+body.teach #stage .tcp :is(.lgi,.kv) :is(span,b,i,div,dt,dd){font-size:max(28px,calc(var(--tc-fs)*.82))!important}
+body.teach #stage :is(.tcp-sim,.tcp-out) .ctl>span{font-size:max(28px,calc(var(--tc-fs)*.8))!important}
+
+/* ---------- controls and read-outs ---------- */
+body.teach #stage :is(.tcp-sim,.tcp-out){display:flex;flex-direction:column;gap:20px;min-width:0}
+body.teach #stage :is(.tcp-sim,.tcp-out)>*{width:auto!important;max-width:none!important;margin:0!important;position:static!important;flex:none!important}
+body.teach #stage :is(.tcp-sim,.tcp-out) .card{min-height:0!important;height:auto!important;padding:20px 26px!important;width:auto!important}
+body.teach #stage :is(.tcp-sim,.tcp-out) .ctl{gap:12px;margin:0!important;padding:0!important}
+body.teach #stage .tcp :is(.btn,.chip){font-size:max(28px,calc(var(--tc-fs)*.74))!important;min-height:68px!important;padding:6px 20px;line-height:1.15}
+body.teach #stage .tcp .hb{font-size:max(28px,calc(var(--tc-fs)*.72))!important;min-height:64px!important}
+body.teach #stage .tcp .hb .mono{font-size:26px}
+body.teach #stage .tcp .lbl,body.teach #stage .tcp .lbl b{font-size:max(28px,calc(var(--tc-fs)*.8))!important}
+body.teach #stage .tcp-text .lbl{color:#d0d9e4}
+body.teach #stage .tcp .lbl b{white-space:nowrap}
+body.teach #stage .tcp .tcp-stack{grid-template-columns:minmax(0,1fr)!important}
+body.teach #stage .tcp input[type=range]{height:56px}
+body.teach #stage :is(.tcp-sim,.tcp-out) :is(.grid2,.grid3,.grid4){gap:14px;margin:0!important}
+body.teach #stage .tcp-tight,body.teach #stage .tcp-tight .tcp-out{gap:12px}
+body.teach #stage .tcp .tcp-tight :is(.btn,.chip,.hb){min-height:56px!important;padding:4px 14px}
+body.teach #stage .tcp .tcp-tight input[type=range]{height:44px}
+body.teach #stage .tcp .tcp-tight .card{padding:12px 20px!important}
+body.teach #stage :is(.tcp-sim,.tcp-out) .read{font-size:calc(var(--tc-fs)*1.12)!important;line-height:1.2}
+body.teach #stage :is(.tcp-sim,.tcp-out) :is(.grid2,.grid3,.grid4) p{font-size:max(28px,calc(var(--tc-fs)*.78))!important;line-height:1.2!important}
+body.teach #stage .tcp:not(.tcp-top,.tcp-plain) .tcp-sim .tcp-pairs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body.teach #stage .tcp-two1 .tcp-sim{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 56px}
+body.teach #stage .tcp-two1 .tcp-sim>:not(.col){grid-column:1/-1}
+body.teach #stage .tcp-two1 .tcp-sim>.ctl{grid-column:auto;align-self:center}
+body.teach #stage .tcp-two1 .tcp-sim :is(.grid2,.grid4){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+body.teach #stage .tcp-two1 .tcp-sim>.tcp-out .grid4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body.teach #stage .tcp-row1 .tcp-side{flex-direction:row;gap:36px}
+body.teach #stage .tcp-row1 .tcp-side>.tcp-out{flex:0 0 66%;justify-content:center}
+body.teach #stage .tcp-side:not(:only-child) .tcp-pic:not(:only-child){min-height:320px}
+body.teach #stage .tcp-wide :is(.grid2,.grid3){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+body.teach #stage .tcp-has-wide:not(.tcp-flip1) .tcp-pic{min-height:260px}
+body.teach #stage .tcp-has-wide:not(.tcp-flip1) .tcp-sim>.tcp-out{flex-direction:row;flex-wrap:wrap;gap:12px}
+body.teach #stage .tcp-has-wide:not(.tcp-flip1) .tcp-sim>.tcp-out>*{flex:1 1 auto!important}
+body.teach #stage .tcp-has-wide:not(.tcp-flip1) .tcp-sim>.tcp-out>.ann{flex-basis:100%!important}
+body.teach #stage .tcp-flip1{grid-template-rows:auto minmax(0,1fr);column-gap:28px}
+body.teach #stage .tcp-flip1 .tcp-text{grid-column:1/-1}
+body.teach #stage .tcp-flip1 .tcp-wide{grid-column:1;order:1}
+body.teach #stage .tcp-flip1 .tcp-side{order:2}
+body.teach #stage .tcp.tcp-flip1 .tcp-sim .grid4{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+body.teach #stage .tcp-flip1 .tcp-side .tcp-pic{min-height:0!important}
+body.teach #stage .tcp-flip1 .tcp-side .card>div{display:grid!important;gap:4px!important}
+body.teach #stage .tcp-flip1 .tcp-side .card>div>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;white-space:nowrap}
+body.teach #stage .tcp .mkb{width:150px!important;height:150px!important}
+body.teach #stage .tcp-text>span{align-self:flex-start}
+body.teach #stage .tcp .ctl>:is(span,.tag,.lbl){width:auto!important;flex:none}
+body.teach #stage .tcp-stack{grid-template-columns:minmax(0,1fr)!important}
+
+/* ---------- single pieces with sizes of their own ---------- */
+body.teach #stage .tcp .ct{font-size:48px!important;white-space:nowrap}
+body.teach #stage .tcp .rqb{grid-template-columns:245px minmax(0,1fr) 190px!important;font-size:max(28px,calc(var(--tc-fs)*.8))!important}
+body.teach #stage .tcp .rqb *{font-size:28px!important}
+body.teach #stage .tcp table.nl :is(td,th){font-size:max(24px,calc(var(--tc-fs)*.62))!important;padding:5px 6px!important;letter-spacing:-.02em}
+body.teach #stage .tcp .amx{gap:5px!important}
+body.teach #stage .tcp .amx>div{font-size:26px!important;line-height:1.15!important;padding:6px 12px!important}
+body.teach #stage .tcp .amx>div>*{font-size:23px!important}
+body.teach #stage .tcp div[style*="gap:14px;font-size:20px"]>span:first-child{flex:none;min-width:2.6em!important}
+body.teach #stage .tcp .card[style*="display:flex"]>span:first-child{flex:none}
 }

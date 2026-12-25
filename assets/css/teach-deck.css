@@ -1,3 +1,171 @@
-/* Teach view, 'deck' family. Sizes are stage pixels (1920 x 1080). */
+/* Teach view, 'deck' family. Sizes are stage pixels (1920 x 1080).
+   teach.js enlarges every text in proportion: here all ordinary text gets one size (28px), so that it all becomes as large as the
+   largest size that fits (about 40px). #stage in the selectors is needed to go before teach.css and the lessons' own styles. */
 @media screen{
+body.teach #stage .s{zoom:1!important}
+body.teach #stage .s:not(.tc-first){padding:80px 90px 96px 104px}
+body.teach #stage .s.tc-noted:not(.tc-first){padding-bottom:calc(96px + var(--tc-note,54px))}
+body.teach #stage .s>.t{font-size:62px!important;line-height:1.06;margin:0 0 30px!important;max-width:1560px}
+body.teach #stage .s>:not(.t):not(.row):not(.pg):not(.src):not(.tc-scope){margin-top:0!important}
+body.teach #stage .s>*+*:not(.t):not(.pg):not(.src):not(.tc-scope){margin-bottom:0}
+body.teach #stage .s>.tc-top.tc-top:not(.row):not(.t):not(.x):not(table){margin-top:auto!important}
+body.teach #stage .s>.tc-end.tc-end:not(.row):not(.t):not(.x):not(table){margin-bottom:auto!important}
+body.teach #stage .s>.tc-top~*:not(.pg):not(.src):not(.kick):not(.tc-scope):not(aside){margin-top:28px!important}
+
+/* one size for ordinary text */
+body.teach #stage :is(.lead,.tk,.why,.quote,.pts li,ol.steps li,ol.wk li,ol.ws li,.route-l li,.card p,.tile,.smap div,.ann,div.wk>div,.tb td,.wx tbody th,.wx tbody td,p.dim,.eq,.row p:not([class])){font-size:28px!important;line-height:1.3!important;max-width:none!important}
+body.teach #stage :is(.figcap,.tb th,.wx thead th,.legend,.lk,.route-l li span){font-size:24px!important;line-height:1.3!important}
+body.teach #stage :is(.card h3,.wkh,.col>h3,.wk>div b){font-size:32px!important;line-height:1.15!important}
+body.teach #stage :is(.tile b,.smap b,.why b){font-size:25px!important}
+body.teach #stage :is(.lead,.pts li,ol.steps li,ol.steps li b,ol.wk li,ol.ws li,.route-l li,.card p,.tile,.smap div,div.wk>div,.tb td:not(.v):not(.na):not(:first-child),p.dim,.figcap){color:#e6ebf4!important}
+body.teach #stage ol.steps li.now{transform:none}
+body.teach #stage :is(p.dim,.figcap){color:#c6cfdd!important;margin:0!important}
+body.teach #stage :is(.tb td.v,.wx td.op,.wx td.res,ol.ws li,.eq,.tb td,.ann){font-family:B612,system-ui,sans-serif!important}
+body.teach #stage :is(.tb td.v,.wx td.res):not(.tc-nb){white-space:normal}
+body.teach #stage td.tc-nb{white-space:nowrap!important}
+body.teach #stage .ann{text-align:left;justify-content:flex-start;padding:14px 22px;font-weight:700}
+body.teach #stage :is(.s,.col)>.ann,body.teach #stage .why{display:block}
+body.teach #stage .why b{display:inline-block;margin-right:12px;line-height:1}
+body.teach #stage .card .el{font-size:22px!important;padding:4px 10px;margin-right:8px;vertical-align:.12em}
+body.teach #stage .tb .ann{padding:6px 14px;white-space:nowrap}
+
+/* boxes, columns, lists */
+body.teach #stage .s:not(.tc-first) .row{gap:48px!important;align-items:center!important;flex:1 0 auto!important;height:auto!important}
+body.teach #stage .s:not(.tc-first) .col{gap:22px!important;justify-content:center;height:auto}
+body.teach #stage .s:not(.tc-first) .row>:is(.col,figure.wx){flex:1 1 0!important;width:auto!important}
+body.teach #stage .s:not(.tc-first) .row>.col:has(>table){min-width:min-content}
+body.teach #stage .s:not(.tc-first) .row>.card{flex:1 1 0!important}
+body.teach #stage .s:not(.tc-first)>div[style*="max-width"]{max-width:none!important}
+body.teach #stage .s:not(.tc-first) .hero{position:relative;inset:auto;width:auto;order:2}
+body.teach #stage .s :is(.stats3,.grid2,.grid3,.grid4,.smap,.rstrip,.errs,div.wk){display:grid!important;grid-template-columns:repeat(var(--tc-cols,2),minmax(0,1fr))!important;gap:22px!important;margin-top:0}
+body.teach #stage .s>div[style*="grid-template"]{grid-template-columns:repeat(var(--tc-cols,2),minmax(0,1fr))!important;gap:22px!important}
+body.teach #stage :is(.card,.tile,.smap div){padding:22px 28px!important;margin:0!important;width:auto!important}
+body.teach #stage :is(.pts,ol.steps,ol.wk,ol.ws,.route-l){gap:18px!important}
+body.teach #stage .pts li{padding-left:44px}
+body.teach #stage .pts li::before{top:.4em}
+body.teach #stage :is(ol.steps li,ol.wk li){padding:12px 18px 12px 76px}
+body.teach #stage :is(ol.steps li,ol.wk li,ol.ws li)::before{font-size:26px;top:16px}
+body.teach #stage ol.steps li::before{color:var(--cy)}
+body.teach #stage .wx tbody th::before{width:44px;height:44px;font-size:24px;line-height:40px;color:#e6ebf4}
+body.teach #stage :is(ol.wk li,ol.ws li)::before{width:44px;height:44px;line-height:42px}
+body.teach #stage ol.ws li{padding-left:62px}
+body.teach #stage ol.ws li::before{top:2px}
+body.teach #stage ol.steps{counter-reset:st var(--tc-n,0)!important}
+body.teach #stage :is(ol.wk,ol.ws){counter-reset:w var(--tc-n,0)!important}
+body.teach #stage .route-l{counter-reset:r var(--tc-n,0)!important}
+body.teach #stage .wx table{counter-reset:none}
+body.teach #stage .wx tbody{counter-reset:wx var(--tc-n,0)}
+/* tables */
+body.teach #stage table.tb{border-spacing:0}
+body.teach #stage .tb :is(td,th){padding:14px 18px}
+body.teach #stage .s :is(figure.wx,.wx table){width:100%;max-width:none;margin:0}
+body.teach #stage .wx tbody th{padding-left:78px}
+
+/* controls */
+body.teach #stage :is(.btn,.lbl2,.calc label,.card small,.tile small,.fld label){font-size:23px!important}
+body.teach #stage :is(.calc input,.calc select,.res li,.calc .flag,.lo,.fc-out,.msg,.math){font-size:28px!important}
+body.teach #stage .calc input[type=checkbox]{width:36px;height:36px}
+body.teach #stage .calc .cb{font-size:28px!important}
+body.teach #stage .ctl{gap:12px;margin:0!important}
+body.teach #stage .res li{padding:10px 16px 10px 56px}
+
+/* drawings: as large as their place allows, always in full */
+body.teach #stage .s:not(.tc-first) .fig{height:auto!important}
+body.teach #stage .s:not(.tc-first) .fig:not(.tc-pic):not(.tc-pic *){flex:0 0 auto!important;width:100%;aspect-ratio:var(--tc-ar);max-height:var(--tc-figh,none)}
+body.teach #stage .s:not(.tc-first) .row>.tc-pic{flex:0 0 var(--tc-pic,50%)!important;width:auto!important;max-width:none!important}
+body.teach #stage .s:not(.tc-first) .row.tc-solo>.tc-pic{flex:1 1 100%!important}
+body.teach #stage .s:not(.tc-first) .tc-pic>.fig{flex:1 1 0!important;width:100%;min-height:0}
+body.teach #stage .s:not(.tc-first) .col>.fig.tc-pic{flex:1 1 0!important;width:100%;min-height:min(420px,calc(820px / var(--tc-ar,1.6)))}
+body.teach #stage .s>.fig.tc-pic,body.teach #stage .s>div>.fig.tc-pic{flex:0 0 auto!important;width:100%;height:min(var(--tc-figh,640px),calc(1720px / var(--tc-ar,2)))!important}
+body.teach #stage .s:not(.tc-first) .col>img.tc-pic{flex:none!important}
+body.teach #stage :is(.tc-pic>svg,.draw-wrap>svg){width:100%!important;height:auto!important;aspect-ratio:var(--tc-ar)}
+body.teach #stage .tc-pic>:is(.draw-wrap,.figcap){width:100%}
+body.teach #stage .s:not(.tc-first) .fig>svg{height:100%!important}
+body.teach #stage :is(.ffig,.pf){align-items:center;justify-content:center}
+body.teach #stage .tc-pic img{max-width:100%!important;max-height:700px!important;width:auto!important;height:auto!important}
+
+/* single slides, by the class named in the lesson's teach-rules */
+/* tc-cn: the columns one above the other */
+body.teach #stage .tc-cn .tc-scope{display:none}
+body.teach #stage .s.tc-cn .row{flex-direction:column;align-items:stretch!important;justify-content:center}
+body.teach #stage .s.tc-cn .row>:is(.col,figure.wx){flex:0 0 auto!important}
+/* controls and their result, all on one part: 26 to 30px */
+body.teach #stage :is(.lbl2,.btn,.fld label).tc-fixed{font-size:26px!important}
+/* tc-form: the fields above, the answers below */
+body.teach #stage .tc-form .row{flex-direction:column;align-items:stretch!important;justify-content:flex-start;gap:20px!important}
+body.teach #stage .s.tc-form:not(.tc-first) .row>.col{flex:0 0 auto!important;gap:14px!important}
+body.teach #stage .tc-form .calc{grid-template-columns:repeat(4,1fr)!important;gap:10px 20px!important;margin:0!important}
+body.teach #stage #curCalc .calc{grid-template-columns:repeat(3,1fr)!important}
+body.teach #stage .tc-form .calc label:not(.cb){font-size:22px!important;letter-spacing:0}
+body.teach #stage .tc-form .calc .cb{font-size:26px!important}
+body.teach #stage .tc-form .res{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+body.teach #stage .tc-form .calc{width:100%;max-width:none}
+body.teach #stage .tc-form .res li{margin:0;line-height:1.2;font-size:26px!important;padding-top:6px;padding-bottom:6px}
+body.teach #stage #curCalc .res li{font-size:32px!important;line-height:1.3;padding-top:12px;padding-bottom:12px}
+body.teach #stage #curCalc .res li:first-child{grid-column:1/-1}
+body.teach #stage .tc-form .tk{margin-bottom:0!important}
+/* the medical calculator: the year stays in sight */
+body.teach #stage #medCalc .calc{grid-template-columns:1fr 1fr!important}
+body.teach #stage #medCalc .calc :is(input,select){width:100%;min-width:0}
+body.teach #stage #medCalc .calc label{font-size:22px!important;letter-spacing:0}
+/* tc-alt: the altitude chooser, its settings in four columns above the table */
+body.teach #stage .tc-alt .row{flex-direction:column;align-items:stretch!important;gap:14px!important}
+body.teach #stage .s.tc-alt:not(.tc-first) .row>.col{flex:0 0 auto!important;gap:8px!important}
+body.teach #stage .s.tc-alt:not(.tc-first) .row>.col:first-child{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:2px 34px!important;align-items:center}
+body.teach #stage .tc-alt .col:first-child>.ctl{grid-row:span 2;flex-wrap:nowrap}
+body.teach #stage .tc-alt .lbl2,body.teach #stage .tc-alt .ctl .btn{font-size:22px!important}
+body.teach #stage .tc-alt .tb :is(td,th){font-size:24px!important;padding:6px 10px;white-space:nowrap;line-height:1.2!important}
+body.teach #stage .tc-alt :is(.ac-s,.figcap){font-size:24px!important;line-height:1.25!important}
+/* tc-calc: the calculators of Performance */
+body.teach #stage .tc-calc .calc{display:flex!important;gap:44px;align-items:flex-start}
+body.teach #stage .tc-calc .ctrls{flex:0 0 680px;min-width:0}
+body.teach #stage .tc-calc .wbcalc .ctrls{flex-basis:470px}
+body.teach #stage .tc-calc .out{flex:1;min-width:0}
+body.teach #stage .tc-calc .ctl{flex-wrap:nowrap}
+body.teach #stage .tc-calc .btn{padding:8px 14px;white-space:nowrap}
+body.teach #stage .tc-calc .figcap{line-height:1.25!important}
+body.teach #stage .tc-calc .tile b{font-size:42px!important}
+body.teach #stage .tc-calc .flag{font-size:34px!important}
+body.teach #stage .tc-calc .figcap{font-size:27px!important}
+body.teach #stage .tc-calc .wbcalc .figcap{font-size:24px!important}
+body.teach #stage .tc-calc .msg{font-size:32px!important}
+body.teach #stage .tc-calc .flag.no{font-size:26px!important;line-height:1.18;padding:7px 14px}
+body.teach #stage .tc-calc .dacalc .out{gap:10px}
+body.teach #stage .tc-calc .wbcalc .msg{width:0;min-width:100%} /* a long message wraps under the table */
+body.teach #stage .tc-calc .tb :is(td,th){font-size:28px!important;padding:16px 9px;white-space:nowrap}
+body.teach #stage .tc-calc .out>div:has(>table){flex:0 0 auto!important}
+body.teach #stage .tc-calc .wbsvg{max-height:620px}
+/* tc-lx: airspeed and bank explorers */
+body.teach #stage .tc-lx .lx{gap:44px}
+body.teach #stage .tc-lx .lx .col{gap:12px!important;justify-content:flex-start}
+body.teach #stage .tc-lx .math{padding:14px 24px!important;line-height:1.3;font-size:32px!important}
+body.teach #stage .tc-lx .msg{font-size:36px!important}
+body.teach #stage .tc-lx .lbl2{font-size:28px!important}
+body.teach #stage .tc-lx .ro .card{padding:12px 20px!important}
+body.teach #stage svg .tc-lab{font-size:var(--tc-lab)!important}
+/* tc-p40: a narrower drawing; tc-c3: a wide last column; tc-tight: a long list in a box */
+body.teach #stage .s.tc-p40 .row>.col:first-child{flex:0 0 38%!important}
+body.teach #stage .tc-c3 td:last-child{width:36%}
+body.teach #stage .tc-tight ol.steps{gap:0!important}
+body.teach #stage .tc-tight ol.steps li{padding-top:4px;padding-bottom:4px}
+body.teach #stage .tc-tight ol.steps li::before{top:8px}
+body.teach #stage .s.tc-tight .tb :is(td,th){padding-top:6px!important;padding-bottom:6px!important}
+body.teach #stage .s.tc-tight .card{padding:12px 24px!important}
+/* the flight controls */
+body.teach #stage .s:not(.tc-first) .fcsim .col{gap:8px!important}
+body.teach #stage .s:not(.tc-first) .fcsim .col:first-child>.fig{max-height:240px}
+
+/* what is on another part stays away */
+body.teach #stage .s .tc-off.tc-off,body.teach #stage .s .tc-hide.tc-hide,body.teach #stage .s .tc-void.tc-void{display:none!important}
+
+/* the first slide keeps its own composition */
+body.teach #stage .tc-first .kick{display:none}
+body.teach #stage .tc-first .row>.w50:not(.hero){flex:0 0 50%!important;width:50%!important}
+body.teach #stage .tc-first .row>.hero{flex:none!important;width:980px!important}
+body.teach #stage .s.tc-first .row .lead:not(.x){font-size:40px!important;line-height:1.35!important}
+body.teach #stage .tc-first .cert small{font-size:22px;letter-spacing:.04em}
+body.teach #stage .tc-first .cert b{font-size:34px}
 }
+
+/* a cut section number on the last slide stays in its line in Study */
+.cert span .tc-cut{display:inline!important}

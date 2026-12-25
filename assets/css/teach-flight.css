@@ -1,3 +1,61 @@
-/* Teach view, flight lessons: additions to teach.css. Sizes are stage pixels (1920 x 1080). */
+/* Teach view, flight lessons: additions to teach.css. Sizes are stage pixels (1920 x 1080). The .tcf classes are set by teach-flight.js;
+   the lessons with their own table in teach.js (Steep Turns, Holding) do not have them and keep their look. */
 @media screen{
+/* readable size for the lessons' own small classes */
+html body.teach #stage .tcf .tcf-b{font-size:var(--tc-fs)!important;line-height:1.26!important}
+html body.teach #stage .tcf .tcf-i{font-size:max(.86em,30px)!important}
+html body.teach #stage .tcf .tcf-l{font-size:28px!important;line-height:1.2!important}
+html body.teach #stage .tcf .tcf-dense :is(td,td *){font-size:max(30px,calc(var(--tc-fs)*.84))!important;line-height:1.2!important}
+html body.teach #stage .tcf .tcf-dense td{padding:12px 16px}
+html body.teach #stage .tcf .tcf-dense.tcf-tiny :is(td,td *){font-size:max(28px,calc(var(--tc-fs)*.72))!important;white-space:normal!important}
+html body.teach #stage .tcf .tcf-dense.tcf-tiny :is(td,th){padding:10px 10px}
+body.teach .s.tcf:not(.title) .mono:not(.sg,svg *){font-family:Barlow,sans-serif}
+body.teach .s.tcf .reg .rc{columns:var(--tcf-n,2)!important}
+html body.teach #stage .tcf .proc .co.tcf-co{display:block!important;font:600 max(30px,calc(var(--tc-fs)*.8))/1.2 Barlow,sans-serif!important;letter-spacing:0;color:#ff8fe4;margin-top:6px}
+body.teach .tcf :is(.tcf-ref,.tcf-no){display:none!important}
+body.teach .s.tcf table.t.col{display:table}
+body.teach .s.tcf table.t td.tcf-wrap{white-space:normal}
+/* checklists from the POH: item, dots, action */
+body.teach .s.tcf :is(.poh-list,.ck-list,.ckl,.chk){font-family:Barlow,sans-serif;font-size:var(--tc-fs)!important;gap:12px}
+body.teach .s.tcf :is(.poh-list,.ck-list,.ckl,.chk)>div{white-space:normal;column-gap:14px}
+body.teach .s.tcf :is(.poh-list,.ck-list,.ckl,.chk)>div>span{white-space:normal!important;flex:0 1 auto}
+body.teach .s.tcf :is(.poh-list,.ck-list,.ckl,.chk)>div>span:last-child:not(:first-child){text-align:right}
+body.teach .s.tcf .chk div>span:first-child:not(:last-child){flex:1 1 40%!important;white-space:normal!important;overflow:visible}
+body.teach .s.tcf .chk div>span:last-child:not(:first-child){flex:0 1 auto!important;max-width:58%;white-space:normal!important}
+body.teach .s.tcf .chk div>span:first-child::after{content:none}
+/* a section slide with a list */
+body.teach .s.tcf.section.tcf-listed{justify-content:flex-start;padding:84px 90px 96px 104px}
+body.teach .s.tcf.section.tcf-listed h2{font-size:88px!important;margin:0 0 30px;max-width:1400px}
+body.teach .s.tcf.section.tcf-listed .num{position:absolute;right:90px;top:90px;font-size:150px}
+body.teach .s.tcf.section.tcf-listed>div:not(.num){position:static!important;width:auto!important;max-width:none!important;margin:0!important;transform:none!important}
+/* columns: in the middle while they fit, never up into the title, so that teach.js sees when they are too tall */
+body.teach .s.tcf :is(div.row,.two){align-items:stretch;min-height:auto!important}
+body.teach .s.tcf div.row>*:not(.tc-pic,.tcf-tall){margin-top:auto!important;margin-bottom:auto!important}
+body.teach .s.tcf div.row>.col{justify-content:flex-start}
+body.teach .s.tcf div.row>.tcf-tall{align-self:stretch}
+body.teach .tcf :is(figure.tc-pic,.tc-pic figure.fig){position:relative;flex:1 1 0!important;min-height:0}
+body.teach .s.tcf div.row>figure.tc-pic{flex:0 0 var(--tc-pic,50%)!important}
+body.teach .tcf :is(figure.tc-pic,.tc-pic figure.fig)>.im{position:absolute!important;inset:0;margin:auto;width:-webkit-fit-content;width:fit-content;height:-webkit-fit-content;height:fit-content}
+body.teach .tcf .tc-pic .draw-box{position:relative;min-height:0}
+body.teach .s.tcf .row .ai{max-width:var(--tcf-ai,530px)!important}
+body.teach .s.tcf .grid .card>svg{max-height:400px}
+html body.teach .s.tcf div.row>.tc-pic{min-height:360px;min-width:0;flex-shrink:1!important}
+body.teach .tcf :is(.draw-box.tc-pic,.tc-pic .draw-box)>svg:only-child{position:absolute;inset:0;width:100%;height:100%}
+/* a picture that stood above its text */
+body.teach .s.tcf.tcf-side>.tc-pic{position:absolute!important;left:104px;top:var(--tcf-y,250px);bottom:96px;width:var(--tcf-w,860px);margin:0}
+body.teach .s.tcf.tcf-side>:not(h2,.tc-pic,.kick,.src,.srcl,aside,.tc-scope){margin-left:calc(var(--tcf-w,860px) + 50px)!important}
+body.teach .s.tcf.tcf-side>table{width:calc(100% - var(--tcf-w,860px) - 50px)!important}
+body.teach .s.tcf.tcf-side>.row{flex-direction:column;align-items:stretch;justify-content:center;gap:30px}
+body.teach .s.tcf.tcf-side>.row>*{flex:none}
+body.teach .s.tcf.tcf-top>.tc-pic{flex:1 1 300px!important;min-height:300px;max-height:520px;margin-bottom:26px;align-self:stretch;order:-2}
+body.teach .s.tcf.tcf-top>h2{order:-3}
+body.teach .s.tcf.tcf-top>:is(.row,.grid){flex:0 1 auto}
+body.teach .s.tcf.tcf-top.tc-under>.tc-pic{margin-bottom:8px}
+body.teach .s.tcf.tcf-top.tc-under>.tc-scope{position:static!important;order:-1;margin:0 0 20px}
+body.teach .s.tcf .col>.tc-pic.tcf-in{flex:1 1 300px!important;min-height:270px;width:100%}
+/* "not to scale" with a box under the row: the note goes under the box */
+body.teach .s.tcf.tcf-below.tc-under>.tc-scope{position:static!important;width:auto!important;margin:14px 0 0}
+body.teach .s.tcf.tcf-below.tc-under .tc-pic{margin-bottom:0}
+/* labels of the drawings, placed by teach-flight.js */
+body.teach .tcf.tcf-m :is(.step,.b){transform:none!important;transition:none!important}
 }

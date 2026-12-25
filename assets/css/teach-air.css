@@ -1,3 +1,93 @@
-/* Teach view, 'air' family. Sizes are stage pixels (1920 x 1080). */
+/* Teach view, 'air' family: Weather, Human Factors, Visual Scanning, Runway Incursion (see assets/js/teach-air.js).
+   Sizes are stage pixels (1920 x 1080). --air-cols is set by teach-air.js: how many boxes stand side by side. */
 @media screen{
+/* ---------- Weather, Human Factors, Visual Scanning ---------- */
+html:not([data-air=runway-incursion]) body.teach .s:not(.ty-title):not(.ty-div){padding:84px 90px 96px 104px!important}
+body.teach .s .bd{overflow:visible!important}
+body.teach .s .bd :is(.cols,.g2c,.g3,.els),body.teach .s .bd>.grid2{display:grid!important;grid-template-columns:repeat(var(--air-cols,2),minmax(0,1fr))!important;gap:30px!important;align-content:center;flex:none;min-height:0}
+html:not([data-air=runway-incursion]) body.teach .s.tc-noted:not(.ty-title){padding-bottom:calc(96px + var(--tc-note,54px))!important}
+body.teach .s .bd :is(b.l,.box h4){font-family:Barlow,sans-serif!important;letter-spacing:.03em!important}
+body.teach .s .colc{padding:24px 30px;gap:18px}
+body.teach .s .bd .pts{max-width:none}
+/* the seven cards of a module summary: two by two, the number at the left */
+body.teach .s>.cards{display:grid!important;grid-auto-rows:auto;align-items:stretch!important;flex:0 1 auto!important;margin:auto 0!important;grid-template-columns:1fr 1fr!important;gap:34px!important;align-content:center}
+body.teach .s>.cards .card{min-height:0;display:grid;grid-template-columns:130px 1fr;column-gap:20px;row-gap:12px;align-content:center;padding:26px 34px}
+body.teach .s>.cards .card .n{grid-row:1/3;font-size:140px;margin:0!important;align-self:center}
+body.teach .s>.cards .card .ar{display:none}
+/* the timeline has a flag above it */
+body.teach .s .bd .tl{height:74px}
+body.teach .s .air-time{margin-top:44px!important}
+/* a long strip across the slide, the text under it */
+body.teach .air-wide .two{flex-direction:column!important;gap:26px!important;align-items:stretch!important}
+body.teach .air-wide .two>.tc-pic{order:-1;flex:0 0 var(--air-h,440px)!important;width:100%}
+body.teach .air-wide .two>.col{flex:1 1 auto!important;width:100%}
+body.teach .air-wide .pts{display:grid;grid-template-columns:1fr 1fr;column-gap:50px}
+/* a table with a calculator */
+body.teach .s .air-lab{display:flex!important;flex-direction:column;justify-content:center;align-items:stretch!important;gap:26px!important}
+body.teach .s.tc-noted table.tb :is(td,th){padding-top:9px;padding-bottom:9px}
+body.teach .s.air-code .tb td:first-child{white-space:nowrap}
+body.teach .air-lab table.tb{border-spacing:0 8px}
+/* two short lists beside a picture become one */
+body.teach .air-one .two .grid2{grid-template-columns:1fr!important;gap:var(--tc-gap)!important}
+body.teach .s.air-tiles .bd>.grid2{grid-template-columns:.8fr 1.2fr!important;align-items:center}
+/* worked tables */
+body.teach .s figure.wx,body.teach .s .wx table{width:100%;max-width:none!important}
+body.teach .s .wx :is(th,td){font-family:Barlow,sans-serif!important;font-size:var(--tc-fs);line-height:1.25}
+body.teach .s .wx td.res *{font-size:inherit!important}
+body.teach .s .wx thead th{font-size:26px;letter-spacing:.02em}
+body.teach .s .lrn-panel{flex:none}
+/* controls */
+body.teach .s .wg{font-size:36px;gap:18px;padding:28px 34px!important}
+body.teach .s .wg h4,body.teach .s .wg .lbl{font:600 28px/1.2 Barlow,sans-serif!important;letter-spacing:.02em!important}
+body.teach .s .wg .lbl{color:#c6cfdd}
+body.teach .s .wg .rd{font:500 36px/1.3 Barlow,sans-serif!important;color:#e6ebf4}
+body.teach .s .sl{font-size:34px;grid-template-columns:minmax(200px,auto) 1fr 170px!important}
+body.teach .s .sl output{font:700 42px/1 Barlow,sans-serif}
+body.teach .s :is(.sel button,.tab){font:600 32px/1.1 Barlow,sans-serif!important;letter-spacing:0;min-height:64px;padding:10px 24px}
+body.teach .s .lrn-cap{font:500 26px/1.3 Barlow,sans-serif!important}
+body.teach .s .two>.col>svg:not([class]){width:100%;height:auto;max-height:560px}
+body.teach .s .two>.col>svg.ce .nd text{font-size:31px}
+body.teach .s .two>.col>svg.ce .nd .sub{font-size:23px}
+body.teach .s .two>.col>svg.ce .lb text{font:700 18px Barlow,sans-serif;letter-spacing:0}
+body.teach .s .wg>div[style*="320px 1fr"]{grid-template-columns:470px 1fr!important}
+body.teach .s .wg>div[style*="320px 1fr"]>svg{width:100%;height:auto}
+body.teach .s .acr button{padding:14px 22px}
+body.teach .s .a4w .acr button{grid-template-columns:62px 1fr;gap:16px}
+body.teach .s .a4w .acr button b{font-size:40px!important;width:60px;height:60px;line-height:60px;text-align:center}
+body.teach .s .lrn-panel>svg.tl{width:100%!important;height:auto!important;max-height:none!important}
+/* knowledge and skill elements */
+body.teach .s .el .x :is(small,i,span,em){font-family:Barlow,sans-serif!important}
+body.teach .s .el{grid-template-columns:160px 1fr!important}
+body.teach .s .el .c{min-width:0;width:auto;font:700 32px/1 Barlow,sans-serif!important;padding:12px 8px;text-align:center}
+/* the pilot's view: the text at the left, the small picture larger, the view and the panel stay visible */
+body.teach .s .livec{grid-template-columns:930px 1fr!important;gap:50px!important}
+body.teach .s.air-table .livec{grid-template-columns:1130px 1fr!important}
+body.teach .s.air-panel .livec{grid-template-columns:660px 1fr!important}
+body.teach .s .livec .lrn-panel{width:100%!important}
+body.teach .s .livec .mini{max-width:660px!important;width:100%}
+/* ---------- Runway Incursion ---------- */
+body.teach .s .air-sub{font:500 38px/1.3 Overpass,sans-serif!important;color:#c3c7cf!important;margin:-14px 0 26px!important}
+body.teach .s .air-pic{gap:20px!important}
+body.teach .s .air-pic>.fig{align-self:stretch;flex:1 1 0!important;min-height:240px}
+body.teach .s .air-pic>:is(.card,.row,.ctl,p){align-self:stretch}
+[data-air=runway-incursion] body.teach .s .row>.col{width:auto!important}
+[data-air=runway-incursion] body.teach .s .row>.col:not(.tc-pic):not(.tc-off):not(.tc-void){flex:1 1 0!important}
+body.teach .s .air-pic .row{flex:none;gap:18px!important;width:100%}
+body.teach .s .air-pic .row>:not(.card){flex:0 1 auto!important}
+body.teach .s .air-pic>.air-wrap{flex-wrap:wrap}
+body.teach .s .air-pic>.air-wrap>:first-child{flex:1 1 100%!important}
+body.teach .s .btn{font-size:27px!important;padding:10px 20px}
+body.teach .s .air-pic>p.card{min-height:0!important;padding:16px 22px}
+body.teach .s .air-pic div[style*="font-weight:900"]{line-height:1.08!important}
+body.teach .s .air-pic .row .card{padding:18px 22px}
+body.teach .s .air-list{align-items:stretch;gap:14px!important}
+body.teach .s .air-list>.air-item:not(.tc-off){display:grid!important;grid-template-columns:96px 1fr;gap:20px!important;align-items:start!important;text-align:left}
+body.teach .s .air-list .air-item>span:first-child{width:auto!important}
+[data-air=runway-incursion] body.teach .s .card.mono{font-size:36px!important;line-height:1.35}
+[data-air=runway-incursion] body.teach .s .col.mono,[data-air=runway-incursion] body.teach .s .col.mono *{font-size:34px!important}
+/* who, copy, and the words under them */
+body.teach .s.air-said .wx tr:not(.tc-off){display:grid!important;grid-template-columns:1fr auto;align-items:center}
+body.teach .s.air-said .wx tr>:nth-child(2){grid-row:2;grid-column:1/3}
+body.teach .s.air-said .wx tr>*{width:auto!important;border-bottom:0;padding-top:8px;padding-bottom:8px}
+body.teach .s.air-said .wx tbody tr>:nth-child(2){padding-left:70px}
 }

@@ -87,8 +87,8 @@ window.LESSON_MAP = {
 
   // Multiengine
   "maneuvers/oei-performance": ["One Engine Inoperative (OEI) Performance", "AI.II.P", "maneuvers/engine-failure-takeoff-before-vmc", ["maneuvers/vmc-demo", "lessons/performance-limitations"]],
-  "maneuvers/engine-failure-takeoff-before-vmc": ["Engine Failure During Takeoff Before VMC (Simulated)", "PA.IX.E CA.IX.E AI.XII.E", "maneuvers/engine-failure-after-liftoff", ["maneuvers/oei-performance", "maneuvers/before-takeoff-check"]],
-  "maneuvers/engine-failure-after-liftoff": ["Engine Failure After Liftoff (Simulated)", "PA.IX.F CA.IX.F AI.XII.F", "maneuvers/maneuvering-one-engine-inop", ["maneuvers/engine-failure-takeoff-before-vmc", "maneuvers/emergency-approach-landing"]],
+  "maneuvers/engine-failure-takeoff-before-vmc": ["Engine Failure During Takeoff Before VMC (Simulated)", "PA.IX.E CA.IX.E AI.XII.E", "maneuvers/engine-failure-after-liftoff-pa44", ["maneuvers/oei-performance", "maneuvers/before-takeoff-check-pa44"]],
+  "maneuvers/engine-failure-after-liftoff": ["Engine Failure After Liftoff (Simulated)", "PA.IX.F CA.IX.F AI.XII.F", "maneuvers/emergency-approach-landing", ["maneuvers/before-takeoff-check", "maneuvers/normal-takeoff-climb"]],
   "maneuvers/maneuvering-one-engine-inop": ["Maneuvering with One Engine Inoperative", "PA.X.A CA.X.A AI.XIII.A", "maneuvers/vmc-demo", ["maneuvers/oei-performance", "maneuvers/oei-instrument-straight-turns"]],
   "maneuvers/vmc-demo": ["VMC Demonstration", "PA.X.B CA.X.B AI.XIII.B", "maneuvers/oei-airspeeds-configurations-demo", ["maneuvers/oei-performance", "maneuvers/maneuvering-one-engine-inop"]],
   "maneuvers/oei-airspeeds-configurations-demo": ["Demonstration of Effects of Various Airspeeds and Configurations during Engine Inoperative Performance", "AI.XIII.C", "maneuvers/approach-landing-inop-engine", ["maneuvers/vmc-demo", "maneuvers/oei-performance"]],

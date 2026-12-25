@@ -1,3 +1,82 @@
-/* Teach view, 'foi' family. Sizes are stage pixels (1920 x 1080). */
+/* Teach view, 'foi' family (see teach-foi.js). Sizes are stage pixels (1920 x 1080). Each lesson keeps its own colours. */
 @media screen{
+/* the title on one line, clear of the page number */
+body.teach .s.tc-foi:not(.title):not(.section):not(.ty-title){padding:64px 90px 90px 104px}
+body.teach .s.tc-foi:not(.section):not(.title)>h2.t{font-size:66px;line-height:1.05;margin:0 0 30px!important;max-width:1450px!important}
+body.teach .s.tc-foi.tc-noted:not(.title):not(.section):not(.ty-title){padding-bottom:calc(90px + var(--tc-note,54px))}
+body.teach .s.tc-foi>div.row{flex:1 0 auto!important;margin:0!important}
+body.teach .s.tc-foi>:is(div,ul,p,table,h2):not(.row):not(.tc-strip){flex:none!important}
+body.teach .s .tc-scope{color:inherit;opacity:.85;font-size:30px}
+body.teach .s.tc-foi :is(div.row,.col){min-height:0}
+body.teach .s.tc-foi>:is(div,ul,p):not(.row):not(.tc-strip):not(.tc-scope):not(.pg):not(.tb):not(.ro){margin-top:auto!important;margin-bottom:auto!important}
+body.teach .s.tc-foi>:is(div,ul,p,table):not(.tc-scope):not(.pg):not(.tb):not(.ro){max-width:none!important}
+body.teach .s.tc-foi div.row>*{flex:1 1 0!important;width:auto!important;max-width:none!important}
+body.teach .s.tc-foi div.row>.tc-pic{flex:0 0 var(--tc-pic,52%)!important}
+body.teach .s.tc-foi .tc-solo>*{flex:1 1 100%!important}
+body.teach .s.tc-foi .row:not(.tc-made){align-items:center}
+body.teach .s.tc-foi .row.tc-even{align-items:stretch;flex:none!important;margin:auto 0!important}
+body.teach .s.tc-foi.tc-down .row{flex-direction:column;align-items:stretch;justify-content:center;gap:28px}
+body.teach .s.tc-foi.tc-down .row>*{flex:none!important;width:100%!important}
+body.teach .s.tc-foi .pts li{padding-left:1.5em}
+body.teach .s.tc-foi.tc-down .wxst{grid-template-columns:1fr!important}
+body.teach .s.tc-foi.tc-down .wxst .cebox{width:100%;max-width:none}
+body.teach .s.tc-foi.tc-down .wxst .cebox svg{display:block;height:660px!important;width:auto!important;max-width:100%;margin:0 auto}
+body.teach .s.tc-foi :is(.wx,.mxwx),body.teach .s.tc-foi .wx table{width:100%!important;max-width:none!important}
+body.teach .s.tc-foi .wx td.res{min-width:400px}
+body.teach .s.tc-foi .wx :is(td,th){white-space:normal}
+body.teach .s.tc-foi .col{gap:26px;height:auto!important;max-width:none!important}
+body.teach .s.tc-foi .col>*{flex:none!important;max-width:none!important}
+body.teach .s.tc-foi .tc-act{gap:26px}
+body.teach .s.tc-foi .stamp{position:static!important;align-self:flex-end}
+body.teach .s.tc-foi .lp.tc-label{grid-template-columns:fit-content(560px) 1fr}
+body.teach .s.tc-foi .lp.tc-one{grid-template-columns:1fr!important}
+body.teach .s>:is(.tb,.ro){right:84px}
+/* on cream paper the part number needs a dark ground when the bar lies over the slide */
+.tc-paper body.teach .tc-count:not(:empty){background:#101823;border-radius:12px;padding:8px 14px}
+/* boxes */
+body.teach .s.tc-foi :is(ul,ol).pts,body.teach .s.tc-foi .lst{gap:24px}
+body.teach .s.tc-foi .tc-g{display:grid!important;gap:26px;grid-template-columns:repeat(var(--tc-cols,2),minmax(0,1fr))!important;align-content:center;flex:none!important;width:100%}
+body.teach .s.tc-foi .card{padding:26px 34px}
+body.teach .s.tc-foi .card h3{margin-bottom:10px}
+body.teach .s.tc-foi .card:not(.tc-u){display:flex;flex-direction:column;justify-content:center;gap:18px}
+body.teach .s.tc-foi tc-probe{position:absolute;left:3000px;top:0;width:9px;height:9px}
+body.teach .s.tc-foi .sg{flex:none}
+body.teach .s.tc-foi .tc-even>.col>.card{flex:1 1 auto!important}
+body.teach .s.tc-foi .paper table :is(td,th){padding-right:24px}
+body.teach .s.tc-foi .row.tc-solo{align-items:center!important}
+body.teach .s.tc-wrap .card{flex-direction:column;align-items:flex-start;gap:8px}
+/* a panel of dials to tap, the answer beside it */
+body.teach .s.tc-dials .row>:first-child{flex:0 0 58%!important;gap:24px 14px!important}
+body.teach .s.tc-foi div.row.tc-solo>.tc-pic{flex:1 1 100%!important}
+body.teach .s.tc-foi .tc-figcol.tc-pic img{width:100%!important;height:100%!important;object-fit:contain;background:none!important;border-color:transparent!important}
+body.teach .s.tc-foi select{font-size:calc(var(--tc-fs)*.85)!important;height:auto!important;padding-top:6px;padding-bottom:6px;width:auto!important}
+/* an endorsement sheet: the row of headings and the row of entries, a few columns at a time */
+body.teach .s.tc-log .paper>div{display:grid!important;grid-template-columns:none!important;grid-auto-columns:minmax(0,1fr);grid-template-rows:auto auto}
+body.teach .s.tc-log .paper>div>*{grid-row:1}
+body.teach .s.tc-log .paper>div>:nth-child(n+10){grid-row:2}
+/* pictures; an animation measures its box before the slide is arranged */
+body.teach .s:not([data-tc]) .fig{height:600px!important;min-height:600px;width:900px}
+body.teach .s.tc-foi .tc-figcol{gap:20px}
+body.teach .s.tc-foi .tc-figcol>.tc-inpic{flex:1 1 0!important;width:100%;min-height:0}
+body.teach .s.tc-foi .tc-figcol>:not(.tc-inpic){flex:none;width:100%}
+body.teach .s.tc-foi :is(.tc-pic,.tc-inpic).fig{position:relative;align-self:stretch;height:auto!important}
+body.teach .s.tc-foi .tc-pic{position:relative}
+body.teach .s.tc-foi .tc-pic img{position:absolute;inset:0;margin:auto!important;width:var(--tw)!important;height:var(--th)!important;max-width:none!important;max-height:none!important}
+body.teach .s.tc-foi .tc-pic :is(figure,.fig,.tc-pic){position:relative;flex:1 1 0!important;width:100%!important;min-height:0;align-self:stretch}
+body.teach .s.tc-foi .tc-pic .im{border-color:transparent!important;background:none!important;box-shadow:none!important}
+body.teach .s.tc-foi .tc-stack{gap:20px}
+body.teach .s.tc-foi .tc-pic.fig>svg.ce:only-child{position:absolute;inset:0;width:100%!important;height:100%!important}
+body.teach .s.tc-foi .grow.tc-pic:not(.tc-nopic):not(.tc-off):not(.tc-hide){display:flex!important;flex-direction:column!important}
+body.teach .s.tc-foi .tc-strip :is(.im,.im img){position:absolute;inset:0;margin:auto;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
+body.teach .s.tc-foi .tc-strip .im{border-color:transparent!important;background:none!important;box-shadow:none!important}
+body.teach .s.tc-foi .tc-strip img{object-fit:contain}
+body.teach .s.tc-foi .tc-figcol>.ctl{position:static!important;transform:none!important;justify-content:center}
+body.teach .s.tc-foi .tc-pic .im{position:static}
+body.teach .s.tc-foi .fig>canvas{position:absolute;inset:0;width:auto;height:auto;max-width:100%;max-height:100%;margin:auto}
+body.teach .s.tc-foi .tc-strip{position:relative;flex:none!important;width:100%!important;height:auto!important;aspect-ratio:var(--tc-r);max-height:470px;margin:0 0 30px!important}
+body.teach .s.tc-foi>:is(p,div,ul):not(.kick)~.tc-strip:not(.tc-alone){margin-top:30px!important}
+body.teach .s.tc-foi .fig.tc-mid{height:560px}
+body.teach .s.tc-foi img.tc-mid{height:auto;max-height:560px;width:auto!important;align-self:center}
+body.teach .s.tc-foi .tc-strip.tc-alone{max-height:780px;margin:auto 0!important}
+body.teach .s.tc-foi .tc-strip>svg{width:100%!important;height:100%!important;max-height:none!important}
 }
