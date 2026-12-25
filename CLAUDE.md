@@ -1,5 +1,6 @@
 # Working on this site
 
+- Read `HISTORY.md` first: it records everything done so far, what was learned and what is still open. Add to it after every published change (owner's instruction, Dec 25, 2026: "remember everything you did").
 - This repository (`kyliansavary.github.io`) is the only source for the website. Start every session from the latest `main`; never rebuild from a live site, a zip, or the retired repositories `savary-lesson-plans` and `tranquil-melomakarona-91f8dd`.
 - GitHub Pages publishes `main` at https://kyliansavary.github.io. This is the only website to work on (owner's instruction, Dec 25, 2026): do not spend time on, or bring up, the old Netlify sites or the retired repositories unless the owner asks. Keep the `.nojekyll` file: without it, folders starting with `_` are not served.
 - Slide numbers from the owner mean the numbers shown in the deck's page counter.
