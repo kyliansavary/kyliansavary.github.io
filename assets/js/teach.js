@@ -481,6 +481,7 @@ function clicks(e) {
   // the maneuver lessons also turn the slide with a click on it
   if (L.engine !== 'flight' || blocked() || body.classList.contains('nav-more') || zoomed()) return;
   if (!e.target.closest || !e.target.closest('#vp') || e.target.closest('a,button,input,select,textarea,label,summary,details')) return;
+  if (window.__isPicture && window.__isPicture(e.target)) return; // pictures.js opens it large
   if (step(e.clientX > innerWidth * .3 ? 1 : -1)) eat(e);
 }
 const zoomed = () => !!window.visualViewport && visualViewport.scale > 1.05;

@@ -30,7 +30,7 @@ function lessons() {
 }
 /* the pages that are not lessons; `path` is the address after the site name */
 const PAGES = [
-  { path: '', file: 'index.html', card: 'home', art: 1, tag: 'Free slide lessons', color: '#5fd3ff', name: 'Flight lessons to study and teach', sub: 'CFI · CFII · Maneuvers' },
+  { path: '', file: 'index.html', card: 'home', art: 1, tag: 'Slide lessons', color: '#5fd3ff', name: 'Flight lessons to study and teach', sub: 'CFI · CFII · Maneuvers' },
   { path: 'maneuvers/', file: 'maneuvers/index.html', card: 'maneuvers', art: 1, tag: 'Lessons', color: '#ff7fe0', name: 'Flight maneuvers', sub: 'Piper Pilot 100i and Seminole', crumb: ['Maneuvers'] },
   { path: 'maneuvers/verification', file: 'maneuvers/verification.html', image: 'maneuvers', crumb: ['Maneuvers', 'maneuvers/', 'How the lessons were checked'] },
   { path: 'standards/', file: 'standards/index.html', card: 'standards', art: 1, tag: 'ACS and PTS', color: '#6fe39b', name: 'FAA testing standards', sub: 'Every Task, with matching lessons', crumb: ['FAA standards'] },

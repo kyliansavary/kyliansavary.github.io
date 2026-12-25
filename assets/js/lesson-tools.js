@@ -5,6 +5,7 @@
 
    window.__lessonTools
      open('help' | 'end' | 'black')    close()
+     addHandout(fn)                    the one-page handout: on the first slide, in the help card and at the end of the lesson
      addAction(label, fn)              a button in the help card; the card closes, then fn() runs
      addToggle(label, fn, on=false)    an on/off switch in the help card; fn(on) runs when it changes.
                                        Returns the button; button.set(on) updates it without calling fn. */
@@ -24,7 +25,7 @@ const LEVELS = { PA: ['Private', 'private'], IR: ['Instrument', 'instrument'], C
 const ID = location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean).slice(-2).join('/');
 const POS = 'slp:pos:' + ID, TURN = 'slp:turn-hint';
 const body = document.body, extras = [];
-let L, help, end, black, float, offer;
+let L, help, end, black, float, offer, handout, handPill;
 
 const store = {
   get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
@@ -111,7 +112,7 @@ function openEnd() {
     <h3>Related lessons</h3><ul class="lt-rel">${r[3].map(id => `<li>${link(id, 'lt-btn')}${esc(row(id)[0])}</a></li>`).join('')}</ul>
     <h3>FAA standards for this lesson</h3><p class="lt-std">${r[1].split(' ').map(std).join('')}</p>` : '') + '<div class="lt-foot"></div>';
   const all = make('<a class="lt-btn">All lessons</a>'); all.href = back ? back.href : ROOT;
-  end.querySelector('.lt-foot').append(button('Start again', () => { close(); save(0); L.go(0); }), all, reportItem());
+  end.querySelector('.lt-foot').append(button('Start again', () => { close(); save(0); L.go(0); }), ...(handout ? [button('Print one-page handout', () => { close(); handout(); })] : []), all, reportItem());
   end.prepend(closer(end));
   show(end);
 }
@@ -143,7 +144,7 @@ function save(i) {
   store.set(POS, JSON.stringify(v));
 }
 function onSlide(i) {
-  dismissOffer();
+  dismissOffer(); if (handPill) handPill.hidden = i !== 0;
   const old = read();
   if (i > 1 || !old || old.i <= 1) save(i); // a look at the first two slides does not lose a later place
 }
@@ -186,6 +187,11 @@ window.__lessonTools = {
   open(what) { if (L) ({ help: openHelp, end: openEnd, black: openBlack }[what] || openHelp)(); },
   close,
   addAction(label, fn) { const b = button(label, () => { close(); fn(); }); extras.push(b); return b; },
+  addHandout(fn) {
+    handout = fn; this.addAction('Print one-page handout', fn);
+    handPill = make('<div class="lt-pill lt-hand"></div>'); handPill.append(button('One-page handout', () => fn(), 'lt-go')); handPill.hidden = L.cur() !== 0;
+    float.append(handPill);
+  },
   addToggle(label, fn, on = false) {
     const b = button(label, () => { b.set(!on); fn(on); }, 'lt-btn lt-switch');
     b.setAttribute('role', 'switch');

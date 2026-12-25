@@ -35,7 +35,7 @@ const SAY=[
 ["ils","precision approach"],["vor approach","nonprecision approach"],["circle to land","circling approach"],["non precision","nonprecision"],["partial panel","loss of primary flight instrument"],
 ["compass turn","magnetic compass"],["mag compass","magnetic compass"],["magneto","mags"],
 ["xc","cross-country"],["bravo","class b"],["class bravo","class b"],["class charlie","class c"],["class delta","class d"],["class echo","class e"],["class golf","class g"],["w and b","weight balance"],["w b","weight balance"],["wb","weight balance"],["cg","center of gravity"],["aoa","angle of attack"],
-["wx","weather"],["cockpit","flight deck"],["o2","oxygen"],["checkride","practical test"],["flight test","practical test"],["bfr","flight review"],["signoff","endorsement"],["sign off","endorsement"],
+["tpa","traffic pattern"],["tpa","pattern altitude"],["ppl","private pilot"],["wx","weather"],["cockpit","flight deck"],["o2","oxygen"],["checkride","practical test"],["flight test","practical test"],["bfr","flight review"],["signoff","endorsement"],["sign off","endorsement"],
 ["manuever","maneuver"],["manoeuvre","maneuver"],["maneuver speed","maneuvering speed"],["ifr","instrument"]
 ];
 
@@ -223,22 +223,58 @@ function cards(){
   document.querySelectorAll('.grid[data-g]').forEach(g=>{g.innerHTML=D.filter(x=>x.g===g.dataset.g).map(x=>card(x,'h3')).join('')});
   const by={};D.forEach(x=>{by[x.s]=x});
   $('mangroups').innerHTML=GROUPS.map(([t,l],i)=>`<h3 class="gh" id="mg-${i+1}">${t}</h3><div class="grid">`+l.split(' ').map(s=>(ac==='me'&&by[s+'-pa44'])||by[s]).filter(Boolean).map(x=>card(x,'h4')).join('')+'</div>').join('');
-  document.querySelectorAll('.acsw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ac===ac)));
+  document.querySelectorAll('.acsw button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ac===ac)));fold();
   const last=D.map(x=>({x,p:place(x)})).filter(o=>o.p&&o.p.at).sort((a,b)=>b.p.t-a.p.t)[0];
   $('resume').hidden=!last;
   if(last) $('resume').innerHTML=`<div><h2>Continue where you left off</h2><p>${esc(name(last.x))}</p></div><a class="btn" href="${esc(href(last.x,last.p.at))}">Continue at slide ${last.p.at}<span class="vh"> of ${esc(name(last.x))}</span></a>`;
 }
+
+/* ---------- phones: each subject is one row, and a tap opens it ---------- */
+const phone=matchMedia('(max-width:760px)');
+let opened=new Set();try{opened=new Set(JSON.parse(sessionStorage.getItem('slp:open'))||[])}catch(e){}
+const folds=()=>[...document.querySelectorAll('#browse>section:not(.resume)>h2,#mangroups>.gh')];
+const box=h=>h.matches('.gh')?h:h.parentNode;
+function fold(){
+  for(const h of folds()){
+    const b=box(h),old=h.querySelector('.fold');
+    if(!phone.matches){if(old) h.textContent=old.firstChild.textContent;continue}
+    const on=opened.has(b.id);b.classList.toggle('open',on);
+    if(!old){
+      const n=(h===b?h.nextElementSibling:b).querySelectorAll('.card').length,t=h.textContent;
+      h.innerHTML=`<button type="button" class="fold"><span>${esc(t)}</span><small>${count(n,b.id==='standards'?'page':'lesson')}</small></button>`;
+    }
+    h.firstChild.setAttribute('aria-expanded',String(on));
+  }
+}
+function unfold(id,on=true){
+  const t=document.getElementById(id);if(!t) return;
+  const c=t.closest('#browse>section');
+  for(const x of [c,t.matches('.gh')?t:null]) if(x) x===t&&!on?opened.delete(x.id):opened.add(x.id);
+  try{sessionStorage.setItem('slp:open',JSON.stringify([...opened]))}catch(e){}
+  fold();
+}
+$('browse').addEventListener('click',e=>{const f=e.target.closest('.fold');if(!f) return;unfold(box(f.parentNode).id,f.getAttribute('aria-expanded')!=='true')});
+phone.addEventListener('change',fold);
+addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(!phone.matches||!id) return;unfold(id);const t=document.getElementById(id);if(t) t.scrollIntoView()});
 
 /* ---------- results ---------- */
 const FEW=5;let R=[],T=[],say;
 const slideLi=o=>`<li><a href="${esc(o.h)}"><b>Slide ${o.s.n}</b><span>${mark(o.s.t,T)}${o.reg.length?` <i>mentions ${esc([...new Set(o.reg)].join(', '))}</i>`:''}</span></a></li>`;
 const slidesOf=(r,all)=>(all?r.S:r.S.length<=FEW?r.S:r.S.slice().sort((a,b)=>b.q-a.q||a.s.n-b.s.n).slice(0,FEW).sort((a,b)=>a.s.n-b.s.n)).map(o=>slideLi({...o,h:href(r.x,o.s.n)})).join('');
 const count=(n,w)=>n+' '+w+(n===1?'':'s');
+/* the handout is not a slide, so say where it is */
+const HAND=/\b(hand-?outs?|print(able|ed|ing|out|outs)?|pdfs?)\b/gi,ONLY=/^(one|page|a|the|for|lesson|lessons|summary|to|of|\W)*$/i;
 function draw(){
-  const q=$('q').value.trim(),on=clean(q).replace(/[^a-z0-9]/g,'').length>1;
+  let q=$('q').value.trim();const hand=q.search(HAND)>=0,on=clean(q).replace(/[^a-z0-9]/g,'').length>1;
   document.body.classList.toggle('searching',on);
   $('browse').hidden=on;$('results').hidden=!on;
   if(!on){clearTimeout(say);$('live').textContent='';return}
+  $('tip').hidden=!hand;
+  if(hand){
+    $('tip').textContent='Every lesson has a one-page handout to print. Open the lesson and choose “One-page handout” on its first slide.';
+    q=q.replace(HAND,' ').replace(/\s+/g,' ').trim();
+    if(ONLY.test(q)){clearTimeout(say);say=setTimeout(()=>{$('live').textContent=$('tip').textContent},600);$('count').textContent='';$('none').hidden=true;$('list').innerHTML='';return}
+  }
   index();
   let vs=ways(q),note='';if(asks.test(q)&&plain(vs).length) vs=plain(vs);R=find(vs);
   if(!R.length){const s=spell(q);if(s){vs=ways(s);R=find(vs);note=` for “${s}”`}}
@@ -291,5 +327,5 @@ addEventListener('pageshow',e=>{if(e.persisted){getAc();cards();draw()}});
 try{const v=new URLSearchParams(location.search).get('q');if(v) q.value=v}catch(e){}
 getAc();cards();draw();
 /* the cards are drawn after the browser has looked for the section in the address */
-if(location.hash&&!location.search){const t=document.getElementById(location.hash.slice(1));if(t) t.scrollIntoView()}
+if(location.hash&&!location.search){if(phone.matches) unfold(location.hash.slice(1));const t=document.getElementById(location.hash.slice(1));if(t) t.scrollIntoView()}
 }

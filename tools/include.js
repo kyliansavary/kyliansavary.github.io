@@ -14,12 +14,15 @@ const FAMILY = {
   panel: /^lessons\/(cfii-|high-altitude)/, air: /^lessons\/(weather|human-factors|runway|visual)/, flight: /^maneuvers\/|^lessons\/airworthiness/
 };
 const family = id => TABLE.includes(id) ? '' : Object.keys(FAMILY).find(f => FAMILY[f].test(id)), only = f => id => family(id) === f;
-const FILES = [['css/lesson-tools.css', 1], ['js/lesson-tools.js', 2], ['css/teach.css', 3],
-  ...Object.keys(FAMILY).flatMap(f => [[`css/teach-${f}.css`, 1, only(f)], [`js/teach-${f}.js`, 1, only(f)]]), ['js/teach.js', 3],
-  ['css/read.css', 1], ['js/read.js', 3], ['js/handout.js', 1]]; // handout.js loads handout.css itself
-const lines = id => FILES.filter(f => !f[2] || f[2](id)).map(([f, v]) => f.endsWith('.css') ? `<link rel="stylesheet" href="../../assets/${f}?v=${v}">\n` : `<script src="../../assets/${f}?v=${v}"></script>\n`).join('');
+const FILES = [['css/lesson-tools.css', 2], ['js/lesson-tools.js', 3], ['css/teach.css', 3],
+  ...Object.keys(FAMILY).flatMap(f => [[`css/teach-${f}.css`, 1, only(f)], [`js/teach-${f}.js`, 1, only(f)]]), ['js/teach.js', 4],
+  ['css/read.css', 2], ['js/read.js', 4], ['js/handout.js', 2], ['js/pictures.js', 1]]; // handout.js loads handout.css itself
+/* Engines that draw one slide at a time do not have their later pictures in the page: pictures.js fetches those listed in img/files.json */
+const ONE = /^lessons\/(cfi-i-|cfi-ii-|cfii-|night-|high-|weather|human-|national-|visual-|runway-)/, UNUSED = ['lessons/weather/img/s019.avif'];
+const pics = id => { const d = path.join(ROOT, id, 'img'); return ONE.test(id) && fs.existsSync(d) ? fs.readdirSync(d, { recursive: true }).map(f => f.split(path.sep).join('/')).filter(f => /\.(avif|webp|png|jpe?g|svg|gif)$/.test(f) && !UNUSED.includes(id + '/img/' + f)).sort() : []; };
+const lines = id => FILES.filter(f => !f[2] || f[2](id)).map(([f, v]) => f.endsWith('.css') ? `<link rel="stylesheet" href="../../assets/${f}?v=${v}">\n` : `<script src="../../assets/${f}?v=${v}"${f === 'js/pictures.js' && pics(id).length ? ' data-more' : ''}></script>\n`).join('');
 const names = FILES.map(([f]) => 'assets/' + f.replace(/\./g, '\\.')).join('|');
-const OLD = new RegExp(`<link rel="stylesheet" href="[^"]*(?:${names})[^"]*">\\n?|<script src="[^"]*(?:${names})[^"]*"></script>\\n?`, 'g');
+const OLD = new RegExp(`<link rel="stylesheet" href="[^"]*(?:${names})[^"]*">\\n?|<script src="[^"]*(?:${names})[^"]*"(?: data-more)?></script>\\n?`, 'g');
 let seen = 0, changed = [];
 for (const folder of ['lessons', 'maneuvers']) for (const slug of fs.readdirSync(path.join(ROOT, folder)).sort()) {
   const id = folder + '/' + slug, file = path.join(ROOT, id, 'index.html');
@@ -30,7 +33,9 @@ for (const folder of ['lessons', 'maneuvers']) for (const slug of fs.readdirSync
   const at = first < 0 ? t.lastIndexOf('</body>') : first; // lines already there keep their place
   // the page's own Teach rules go first: teach.js reads them as it starts
   const LINES = (rules ? rules + '\n' : '') + lines(id), now = at < 0 ? t.replace(/\n*$/, '\n') + LINES : t.slice(0, at) + (t[at - 1] === '\n' ? '' : '\n') + LINES + t.slice(at);
-  if (now === was) continue;
+  const list = pics(id), lf = path.join(ROOT, id, 'img/files.json'), lt = JSON.stringify(list) + '\n';
+  const stale = list.length && (!fs.existsSync(lf) || fs.readFileSync(lf, 'utf8') !== lt); if (stale && !check) fs.writeFileSync(lf, lt);
+  if (now === was && !stale) continue;
   changed.push(id);
   if (!check) fs.writeFileSync(file, now);
 }

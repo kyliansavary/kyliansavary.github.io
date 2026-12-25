@@ -484,9 +484,11 @@ function shell() {
   for (let i = 0; i < eng.total; i++) {
     const a = mk('article', 'rv-s'), h = mk(i ? 'h2' : 'h1', 'rv-t', eng.title(i) || `Slide ${i + 1}`); a.dataset.i = i; h.id = 'slp-t' + i; h.tabIndex = -1; a.setAttribute('aria-labelledby', h.id);
     a.append(mk('p', 'rv-n', `Slide ${i + 1} of ${eng.total}`), h, mk('div', 'rv-c rv-wait')); rv.append(a); arts.push(a);
+    if (!i && window.__lessonTools) h.after(btn('rv-b rv-hand', 'One-page handout', () => window.__handout && window.__handout.open()));
   }
   const foot = mk('div', 'rv-foot'); foot.append(mk('p', 'rv-p', 'End of lesson'));
   if (window.__lessonTools && window.__lesson) foot.append(btn('rv-b', 'Next lesson and standards', () => window.__lessonTools.open('end')));
+  if (window.__lessonTools) foot.append(btn('rv-b', 'One-page handout', () => window.__handout && window.__handout.open()));
   foot.append(btn('rv-b', 'Back to the first slide', () => goto(0))); rv.append(foot);
   body.append(rv);
   let tick = 0; rv.addEventListener('scroll', () => { if (!tick) tick = RAF(() => { tick = 0; watch(); }); }, { passive: true });
@@ -632,7 +634,13 @@ function start() {
   PHONE.addEventListener('change', turn); turn();
   if (PHONE.matches && TOUCH && window.top === window && store.get() !== '0') enter();
 }
-window.__read = { open: enter, close: leave, get on() { return reading; }, build: async i => { if (!built[i]) { built[i] = 1; let r; do r = await slide(i); while (r === undefined); fill(i, r); } return arts[i]; } };
+/* any picture of a slide, large (pictures.js) */
+function picture(img) {
+  const fig = mk('div'), p = mk('div', 'rv-pic'), c = img.cloneNode(true); c.removeAttribute('style'); c.removeAttribute('class'); c.removeAttribute('loading'); p.append(c); fig.append(p);
+  for (let n = img; n && n !== body; n = n.parentElement) { const b = getComputedStyle(n).backgroundColor; if (!/^(transparent|rgba\(.*, 0\))$/.test(b)) { p.style.backgroundColor = b; break; } }
+  fig._o = { w: img.naturalWidth, h: img.naturalHeight }; zoom(fig); view.setAttribute('aria-label', img.alt || 'Picture');
+}
+window.__read = { picture, open: enter, close: leave, get on() { return reading; }, build: async i => { if (!built[i]) { built[i] = 1; let r; do r = await slide(i); while (r === undefined); fill(i, r); } return arts[i]; } };
 document.addEventListener('lesson:ready', () => start());
 start(); if (!eng) addEventListener('load', () => start());
 })();

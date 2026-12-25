@@ -77,6 +77,15 @@ Owner's choices: every lesson may be found on Google and Bing; only the site nam
 
 - ACS wording corrected: only the Private standard (FAA-S-ACS-6C, PA.V.A.S4) says "as specified by evaluator"; Commercial (ACS-7B) and CFI (ACS-25) say "Perform the Task in the opposite direction." Checked the same day against the PDFs on faa.gov. Slides 24 before and after; the Seminole lesson was already correct.
 
+## Dec 25, 2026: first round of the design review
+
+- `assets/js/pictures.js` (every lesson): a tap on a photo or chart opens it large and never turns the slide; the later pictures and fonts are fetched and held after the lesson opens, so an open lesson works without wifi. `<lesson>/img/files.json` lists the pictures and is written by `node tools/include.js`: run it after adding or removing a picture.
+- "One-page handout" button on the first slide, at the end of the lesson and in the phone reading view. Searching handout, print or PDF says where it is.
+- Home page: on phones each subject is one row that opens with a tap (about 19 screens before, 1.4 now); "Checked against FAA sources, December 2026" under the title; TPA and PPL are understood by the search.
+- Certificate pages: lessons first, the FAA document at the bottom.
+- Owner's choice: the site does not mention price, cost or sign-up anywhere. Do not add such wording.
+- No slide was added, removed or reworded: 4,417 before and after.
+
 ## Lessons learned
 
 - "live" from one page is not proof. Compare every live file with `main`.

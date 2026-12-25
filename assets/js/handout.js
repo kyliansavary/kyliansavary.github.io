@@ -624,7 +624,7 @@ function close() {
 function start() {
   if (L || !window.__lesson || !window.__lessonTools || !PICK[ID]) return;
   L = window.__lesson;
-  window.__lessonTools.addAction('Print one-page handout', open);
+  window.__lessonTools.addHandout(open);
 }
 window.__handout = { open, close, look: async i => { L = L || window.__lesson; const e = await slide(i); return e && blocks(e); }, codes: () => (L = L || window.__lesson, codes()), set: s => { PICK[ID] = s; L = window.__lesson; } };
 document.addEventListener('lesson:ready', start);
