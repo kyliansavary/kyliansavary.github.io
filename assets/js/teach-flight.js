@@ -249,7 +249,7 @@ window.__teachFamily = {
       if (w < 1050 && long > 46) n = 1; else if (w > 1500 && kids.length === 3 && (long < 125 || kids.every(k => k.querySelector('svg')))) n = 3; else if (w > 1500 && kids.length === 4 && long < 60) n = 4;
       g.style.setProperty('--tc-cols', n);
     });
-    if (el.matches('.tcf-side')) el.style.setProperty('--tcf-w', Math.round(17.26 * Math.min(56, parseFloat(el.style.getPropertyValue('--tc-pic')) || 50)) + 'px');
+    if (el.matches('.tcf-side')) el.style.setProperty('--tcf-w', Math.round(17.26 * Math.min(66, parseFloat(el.style.getPropertyValue('--tc-pic')) || 50)) + 'px');
     const h = el.matches('.tcf-side') && el.querySelector('h2'); if (h) el.style.setProperty('--tcf-y', h.offsetTop + h.offsetHeight + 26 + 'px');
     const v = el.style.getPropertyValue('--tc-lbl'); if (v) r.svg = parseFloat(v);
     all(el, 'svg').forEach(s => { if (!s.closest('.ai,aside,svg svg') && s.querySelector('text')) labels(el, s, r); });

@@ -23,7 +23,7 @@ Read this with `CLAUDE.md` at the start of every session. Add a dated entry afte
 - Home: search in any order, hyphens ignored, lesson names first, each matching slide linked, closest matches when nothing has every word; five certificate buttons; maneuvers in ten flight-order groups; Pilot 100i / Seminole switch; Continue where you left off.
 - Every lesson: same keys (arrows, N, O, F, R, B, ?), no lost clicks, buttons clear of the slide, sound off at the start, end panel with next lesson, saved place, help card with Report a mistake (Google Form, filled with lesson and slide) and a one-page handout. Zooming on a phone no longer changes the slide.
 - Phone reading view on all lessons: opens by itself on an upright phone; "Slides" goes back.
-- Teach / Study switch (T; E for the full slide) on Steep Turns, Holding and Airspace only, as a trial. Each new lesson needs its own table in `teach.js` and a look at every slide.
+- Teach / Study switch (T; E for the full slide) on Steep Turns, Holding and Airspace first, as a trial; on every lesson since the entry "Teach view on every lesson".
 - Weather and Human Factors: buttons only. Slides, notes and pictures unchanged.
 - Seminole lessons: 59 corrections on 22 slides against POH VB-2636 Rev. 9. The main one: stall speeds in a bank come from Figure 5-5 (3,800 lb, flaps up: 62 KIAS at 30°, 71 at 45°, 87 at 60°), not from the square-root formula, which reads low.
 - Three POH notes added: S-Turns 17 and Turns Around a Point 25 (below VMC both throttles retard, POH 3-12), Short-Field Landing 19 (scimitar blades use p. 5-33).
@@ -57,6 +57,16 @@ Owner's choices: every lesson may be found on Google and Bing; only the site nam
 - After any change to titles, first slides or lessons: `titles.js`, `include.js`, `cards.js --only=<slug>` if the card changes, then `node tools/seo.js`; `node tools/seo.js --check` before each publish. A new lesson needs its own line in `tools/seo.json`.
 - Google shows new titles only after it visits again, days to weeks; the position in the results cannot be promised.
 
+## Dec 25, 2026: Teach view on every lesson
+
+- The owner teaches from an iPad 90 percent of the time and asked for the Teach / Study switch on all lesson plans. It is now on all 127. No slide was added, removed or reworded; Study shows the same slides as before.
+- `teach.js` divides a slide into parts by measuring it: large type, at most a few boxes at a time, the picture beside them. Steep Turns, Holding and Airspace keep the tables written by hand.
+- Each lesson family has its own rules: `teach-flight` (flight lessons and Airworthiness), `teach-foi` (instructor topics, Night Operations), `teach-deck` (Pilot Qualifications, Cross-Country, Flight Controls, Performance, Principles), `teach-panel` (the three instrument decks, Oxygen, Pressurization) and `teach-air` (Weather, Human Factors, Runway Incursion, Visual Scanning).
+- A lesson can correct single slides with one `teach-rules` line in its page (parts, hide, pic, svg and so on, listed at the top of `teach.js`).
+- `node tools/teach-check.js --only=<lesson> --size=1180x735` walks a lesson in Teach and lists text that is lost, cut off, overlapping or too small. Lost lines are often captions that take turns in an animation: look before changing anything. 1180x735 is an iPad on its side in Safari, with the toolbar.
+- Repairs made on the way: route table of IFR Cross-Country 35 (columns ran together); labels on the drawings of Steep Turns 1 and Chandelles 1; next and related lessons of Engine Failure After Liftoff (Pilot 100i) and Engine Failure Before VMC (Seminole), which pointed to the wrong airplane or order; the slide list said "AERO" for the knowledge slides; a quote box between steps was numbered like a step (Constant Rate Climbs and Descents 15, 16, 19, Constant Airspeed Climbs 18, Short-Field Landing in the Seminole 19).
+- Tested in Chromium with touch at iPad sizes, not on a real iPad.
+
 ## Lessons learned
 
 - "live" from one page is not proof. Compare every live file with `main`.
@@ -73,3 +83,6 @@ Owner's choices: every lesson may be found on Google and Bing; only the site nam
 - Teach view: "More on this slide" still touches text on a 667x375 phone (Airspace) and on about a dozen slides at 1280x720.
 - More drawing labels may touch lines; an automatic scan listed candidates in the six lessons repaired on Dec 25, not looked at one by one.
 - Small older item: title letters shuffle at the start of eight ground lessons.
+- Teach view, slides that stay small because the controls must stay with their read-outs: Flight Instruments 9, 29; IFR Cross-Country 13, 21, 27, 30, 34, 35; the third instrument deck 9, 10, 21; Oxygen 6, 18, 20, 25, 29; Pressurization 5, 13, 14, 25, 28, 30.
+- Spelling inside quotations, to compare with the original: Go-Around (Seminole) 22 "you my need", Emergency Equipment 33 "conduced", Maneuvering With One Engine Inoperative 26 "trapazoid".
+- Weather 25: the picture is cut off at the edge. The owner decides, because Weather pictures are not changed.

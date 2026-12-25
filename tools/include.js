@@ -14,7 +14,7 @@ const FAMILY = {
   panel: /^lessons\/(cfii-|high-altitude)/, air: /^lessons\/(weather|human-factors|runway|visual)/, flight: /^maneuvers\/|^lessons\/airworthiness/
 };
 const family = id => TABLE.includes(id) ? '' : Object.keys(FAMILY).find(f => FAMILY[f].test(id)), only = f => id => family(id) === f;
-const FILES = [['css/lesson-tools.css', 1], ['js/lesson-tools.js', 1], ['css/teach.css', 3],
+const FILES = [['css/lesson-tools.css', 1], ['js/lesson-tools.js', 2], ['css/teach.css', 3],
   ...Object.keys(FAMILY).flatMap(f => [[`css/teach-${f}.css`, 1, only(f)], [`js/teach-${f}.js`, 1, only(f)]]), ['js/teach.js', 3],
   ['css/read.css', 1], ['js/read.js', 3], ['js/handout.js', 1]]; // handout.js loads handout.css itself
 const lines = id => FILES.filter(f => !f[2] || f[2](id)).map(([f, v]) => f.endsWith('.css') ? `<link rel="stylesheet" href="../../assets/${f}?v=${v}">\n` : `<script src="../../assets/${f}?v=${v}"></script>\n`).join('');
