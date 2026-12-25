@@ -65,6 +65,8 @@ Owner's choices: every lesson may be found on Google and Bing; only the site nam
 - A lesson can correct single slides with one `teach-rules` line in its page (parts, hide, pic, svg and so on, listed at the top of `teach.js`).
 - `node tools/teach-check.js --only=<lesson> --size=1180x735` walks a lesson in Teach and lists text that is lost, cut off, overlapping or too small. Lost lines are often captions that take turns in an animation: look before changing anything. 1180x735 is an iPad on its side in Safari, with the toolbar.
 - Repairs made on the way: route table of IFR Cross-Country 35 (columns ran together); labels on the drawings of Steep Turns 1 and Chandelles 1; next and related lessons of Engine Failure After Liftoff (Pilot 100i) and Engine Failure Before VMC (Seminole), which pointed to the wrong airplane or order; the slide list said "AERO" for the knowledge slides; a quote box between steps was numbered like a step (Constant Rate Climbs and Descents 15, 16, 19, Constant Airspeed Climbs 18, Short-Field Landing in the Seminole 19).
+- Twelve agents (five families, seven groups of flight lessons) looked at the slides; the checker walked all 127 lessons at 1180x820 and 1180x735, and the ground lessons at 1024x690. What it still lists is moving tapes, compass cards and paper tabs that run off the edge on purpose. Study was compared with the version before: the same.
+- `include.js` keeps the `teach-rules` line in front of `teach.js`. Behind it, the corrections are silently ignored.
 - Tested in Chromium with touch at iPad sizes, not on a real iPad.
 
 ## Lessons learned
