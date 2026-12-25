@@ -83,7 +83,7 @@ Owner's choices: every lesson may be found on Google and Bing; only the site nam
 - "One-page handout" button on the first slide, at the end of the lesson and in the phone reading view. Searching handout, print or PDF says where it is.
 - Home page: on phones each subject is one row that opens with a tap (about 19 screens before, 1.4 now); "Checked against FAA sources, December 2026" under the title; TPA and PPL are understood by the search.
 - Certificate pages: lessons first, the FAA document at the bottom.
-- Owner's choice: the site does not mention price, cost or sign-up anywhere. Do not add such wording.
+- Owner's choice: descriptions on the site say what the lessons are and which sources they use, and nothing else.
 - No slide was added, removed or reworded: 4,417 before and after.
 
 ## Lessons learned
