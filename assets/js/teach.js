@@ -228,7 +228,7 @@ function mark() {
 function scope() {
   const note = el.querySelector('.tc-scope'); if (!note) return;
   const t = note.textContent, seen = () => [...el.children].filter(x => x !== note && x.offsetHeight).map(x => x.innerText).join(' ');
-  note.hidden = DRAWN.test(t) ? ![...el.querySelectorAll('svg')].some(x => x.clientWidth > 200) : /^example.*calculated/.test(t) && !/example|calculated/i.test(seen());
+  note.hidden = DRAWN.test(t) ? ![...el.querySelectorAll('svg')].some(x => x.clientWidth > 200) : /^(example.*)?calculated/.test(t) && !/example|calculated/i.test(seen());
   const pic = !note.hidden && [...el.querySelectorAll('.tc-pic')].find(x => x.offsetWidth > 500);
   el.classList.toggle('tc-under', !!pic); el.classList.toggle('tc-noted', !note.hidden && !pic);
   note.style.left = pic ? placeOf(pic)[1] + 'px' : ''; note.style.width = pic ? pic.offsetWidth + 'px' : '';

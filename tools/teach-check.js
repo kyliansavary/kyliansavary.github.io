@@ -67,7 +67,7 @@ async function lesson(ctx, id) {
     }
   } catch (e) { if (e) say(s, 'JS', String(e.message || e).split('\n')[0]); }
   await p.close();
-  const bad = Object.entries(rep); lines.push(`${id}: ${bad.length ? '' : 'ok'}` + bad.map(([k, set]) => `\n  ${k}: ` + [...set].filter(x => !opt('quiet') || !/^(SMALL|MANY)/.test(x)).slice(0, 8).join('\n     ')).join(''));
+  const bad = Object.entries(rep); lines.push(`${id}: ${bad.length ? '' : 'ok'}` + bad.map(([k, set]) => `\n  ${k}: ` + [...set].filter(x => !opt('quiet') || !/^(SMALL|MANY)/.test(x)).sort((x, y) => /^SMALL/.test(x) - /^SMALL/.test(y)).slice(0, 8).join('\n     ')).join(''));
   console.log(lines[lines.length - 1]);
 }
 server.listen(0, async () => {

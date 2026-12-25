@@ -42,7 +42,7 @@ body.teach .s.tcf .grid .card>svg{max-height:400px}
 html body.teach .s.tcf div.row>.tc-pic{min-height:360px;min-width:0;flex-shrink:1!important}
 body.teach .tcf :is(.draw-box.tc-pic,.tc-pic .draw-box)>svg:only-child{position:absolute;inset:0;width:100%;height:100%}
 /* a picture that stood above its text */
-body.teach .s.tcf.tcf-side>.tc-pic{position:absolute!important;left:104px;top:var(--tcf-y,250px);bottom:96px;width:var(--tcf-w,860px);margin:0}
+body.teach .s.tcf.tcf-side>.tc-pic{position:absolute!important;left:104px;top:var(--tcf-y,250px);bottom:96px;width:var(--tcf-w,860px)!important;margin:0}
 body.teach .s.tcf.tcf-side>:not(h2,.tc-pic,.kick,.src,.srcl,aside,.tc-scope){margin-left:calc(var(--tcf-w,860px) + 50px)!important}
 body.teach .s.tcf.tcf-side>table{width:calc(100% - var(--tcf-w,860px) - 50px)!important}
 body.teach .s.tcf.tcf-side>.row{flex-direction:column;align-items:stretch;justify-content:center;gap:30px}
@@ -59,3 +59,4 @@ body.teach .s.tcf.tcf-below.tc-under .tc-pic{margin-bottom:0}
 /* labels of the drawings, placed by teach-flight.js */
 body.teach .tcf.tcf-m :is(.step,.b){transform:none!important;transition:none!important}
 }
+body.teach .s.tcf.tcf-side>.tc-pic[style*="width"] img{width:100%!important;height:auto} /* a width written on the picture itself would let it cover the text */
