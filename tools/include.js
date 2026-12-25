@@ -25,9 +25,11 @@ for (const folder of ['lessons', 'maneuvers']) for (const slug of fs.readdirSync
   const id = folder + '/' + slug, file = path.join(ROOT, id, 'index.html');
   if (slug[0] === '_' || !fs.existsSync(file)) continue;
   seen++;
-  const was = fs.readFileSync(file, 'utf8'), t = was.replace(OLD, ''), first = was.search(OLD);
+  const was = fs.readFileSync(file, 'utf8'), rules = (/<script type="application\/json" id="teach-rules">[\s\S]*?<\/script>/.exec(was) || [''])[0],
+    old = rules ? was.replace(rules, '').replace(/\n\n+(<\/body>|<link|<script)/, '\n$1') : was, t = old.replace(OLD, ''), first = old.search(OLD);
   const at = first < 0 ? t.lastIndexOf('</body>') : first; // lines already there keep their place
-  const LINES = lines(id), now = at < 0 ? t.replace(/\n*$/, '\n') + LINES : t.slice(0, at) + (t[at - 1] === '\n' ? '' : '\n') + LINES + t.slice(at);
+  // the page's own Teach rules go first: teach.js reads them as it starts
+  const LINES = (rules ? rules + '\n' : '') + lines(id), now = at < 0 ? t.replace(/\n*$/, '\n') + LINES : t.slice(0, at) + (t[at - 1] === '\n' ? '' : '\n') + LINES + t.slice(at);
   if (now === was) continue;
   changed.push(id);
   if (!check) fs.writeFileSync(file, now);

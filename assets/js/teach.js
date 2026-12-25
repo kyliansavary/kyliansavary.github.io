@@ -139,7 +139,14 @@ const ID = location.pathname.replace(/index\.html$/, '').split('/').filter(Boole
 const FAM = window.__teachFamily || {};
 const LESSON = LESSONS[ID] || (FAM.units ? { cites: FAM.cites !== false, auto: true, slides: (() => { const s = document.getElementById('teach-rules'); return s ? JSON.parse(s.textContent) : {}; })() } : null);
 if (!LESSON) return;
-const TARGET = 40, SMALL = 26, SCALE = !!LESSON.auto && FAM.size === 'scale', BOTTOM = LESSON.auto && FAM.bottom || 984, RIGHT = LESSON.auto && FAM.right || 1850;
+const TARGET = 40, SMALL = 26, SCALE = !!LESSON.auto && FAM.size === 'scale', FLOOR = LESSON.auto && FAM.bottom || 984, RIGHT = LESSON.auto && FAM.right || 1850;
+/* the lowest line for text: above the row of buttons where it lies on the slide (an iPad on its side in Safari) */
+function floor() {
+  const n = document.getElementById('nav'), st = document.getElementById('stage'); if (!LESSON.auto || !n || !st) return FLOOR;
+  const a = n.getBoundingClientRect(), s = st.getBoundingClientRect(), y = (a.top - s.top) / (s.width / 1920) - 6;
+  return a.width > a.height && y > 760 && y < FLOOR ? y : FLOOR;
+}
+let BOTTOM = FLOOR;
 
 const KEY = 'slp:mode', SIDEWAYS = matchMedia('(max-height:500px) and (orientation:landscape) and (pointer:coarse)'), body = document.body, $ = s => document.querySelector(s);
 const make = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
@@ -373,9 +380,9 @@ function build() {
     window.__lessonTools.addAction('Teach or Study view (T)', flip);
     window.__lessonTools.addAction('Teach view: more on this slide (E)', more);
   }
-  body.classList.add('tc-on');
-  addEventListener('resize', () => requestAnimationFrame(place)); new ResizeObserver(place).observe(nav);
-  if (document.fonts) document.fonts.ready.then(() => { if (LESSON.auto && on() && el) { delete plans[at]; mark(); setPart(part); } fit(); place(); });
+  body.classList.add('tc-on'); BOTTOM = floor();
+  addEventListener('resize', () => requestAnimationFrame(() => { const was = BOTTOM; BOTTOM = floor(); if (Math.abs(BOTTOM - was) > 4 && LESSON.auto) { for (const k in plans) delete plans[k]; if (on() && el) { mark(); setPart(Math.min(part, Math.max(0, parts.length - 1))); fit(); } } place(); })); new ResizeObserver(place).observe(nav);
+  if (document.fonts) document.fonts.ready.then(() => { BOTTOM = floor(); if (LESSON.auto && on() && el) { delete plans[at]; mark(); setPart(part); } fit(); place(); });
 }
 /* is there more on the slide than Teach shows? A section slide shows everything already */
 const left = () => !!el && (parts.length > 1 || [...el.querySelectorAll('.tc-hide,.tc-cut,.codes,.src,.srcl,figcaption,.cap,.proc .co')].some(x => x.textContent.trim() && !x.closest('aside')));

@@ -249,6 +249,10 @@ window.__teachFamily = {
       if (w < 1050 && long > 46) n = 1; else if (w > 1500 && kids.length === 3 && (long < 125 || kids.every(k => k.querySelector('svg')))) n = 3; else if (w > 1500 && kids.length === 4 && long < 60) n = 4;
       g.style.setProperty('--tc-cols', n);
     });
+    { // numbers alone on their part fill it: four of them in two rows, larger
+      const st = [...el.children].filter(x => x.offsetHeight && !x.matches('h1,h2,aside,style,script,svg,.src,.srcl,.kick,.codes,.num,.tc-scope')), lone = st.length === 1 && st[0].matches('.stats');
+      all(el, '.stats').forEach(x => { x.classList.toggle('tcf-lone', lone); x.classList.toggle('tcf-four', lone && [...x.children].filter(c => c.offsetHeight).length === 4); });
+    }
     if (el.matches('.tcf-side')) el.style.setProperty('--tcf-w', Math.round(17.26 * Math.min(66, parseFloat(el.style.getPropertyValue('--tc-pic')) || 50)) + 'px');
     const h = el.matches('.tcf-side') && el.querySelector('h2'); if (h) el.style.setProperty('--tcf-y', h.offsetTop + h.offsetHeight + 26 + 'px');
     const v = el.style.getPropertyValue('--tc-lbl'); if (v) r.svg = parseFloat(v);
