@@ -73,6 +73,10 @@ Owner's choices: every lesson may be found on Google and Bing; only the site nam
 
 - The owner approved repairing the picture on Weather 25 (Gradient wind). The file was a cropped screenshot and no whole copy existed, so the same diagram was drawn again: `img/s019-full.avif`. Directions agree with FAA-H-8083-28B, sections 10.4 and 10.5; the handbook has no gradient wind figure. Text and notes did not change. The old file `img/s019.avif` is no longer used but still there.
 
+## Dec 25, 2026: Steep Turns (Pilot 100i) 21 and 23
+
+- ACS wording corrected: only the Private standard (FAA-S-ACS-6C, PA.V.A.S4) says "as specified by evaluator"; Commercial (ACS-7B) and CFI (ACS-25) say "Perform the Task in the opposite direction." Checked the same day against the PDFs on faa.gov. Slides 24 before and after; the Seminole lesson was already correct.
+
 ## Lessons learned
 
 - "live" from one page is not proof. Compare every live file with `main`.
