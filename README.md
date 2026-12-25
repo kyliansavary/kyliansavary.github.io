@@ -16,5 +16,6 @@ Run `node tools/check.js` (needs Node and Playwright with Chromium; about a minu
 - Warnings do not: dated items past or near their date, main text under 20 px, slides over 150 words, slides with no source line. Add `--all` to list them.
 
 Run `node tools/search-check.js` too after changing titles or search (a few seconds).
+Run `node tools/seo.js` last: it writes the search titles, descriptions, link previews and `sitemap.xml` from `tools/seo.json`. `node tools/cards.js --only=<slug>` redraws a preview card.
 
 `tools/dated-items.json` lists every dated chart, AIM, handbook and regulation date the lessons show, with lesson, slide and the day it expires. Update it when you change one, and go through it each chart cycle (every 28 days).

@@ -482,7 +482,7 @@ function shell() {
   bar.append(Object.assign(mk('i', 'rv-prog'), { ariaHidden: 'true' }));
   rv.append(bar);
   for (let i = 0; i < eng.total; i++) {
-    const a = mk('article', 'rv-s'), h = mk('h2', 'rv-t', eng.title(i) || `Slide ${i + 1}`); a.dataset.i = i; h.id = 'slp-t' + i; h.tabIndex = -1; a.setAttribute('aria-labelledby', h.id);
+    const a = mk('article', 'rv-s'), h = mk(i ? 'h2' : 'h1', 'rv-t', eng.title(i) || `Slide ${i + 1}`); a.dataset.i = i; h.id = 'slp-t' + i; h.tabIndex = -1; a.setAttribute('aria-labelledby', h.id);
     a.append(mk('p', 'rv-n', `Slide ${i + 1} of ${eng.total}`), h, mk('div', 'rv-c rv-wait')); rv.append(a); arts.push(a);
   }
   const foot = mk('div', 'rv-foot'); foot.append(mk('p', 'rv-p', 'End of lesson'));

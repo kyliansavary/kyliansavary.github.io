@@ -44,6 +44,19 @@ The review scored the site 79 of 100. These are its bug fixes; its larger sugges
 - Search: W&B, stall recovery, engine failure, left turning tendencies, light gun signals and emergency procedures find the right lessons; the chosen airplane comes first; the Maneuvers page forgives typing mistakes and says when nothing matches. `node tools/search-check.js` tests this.
 - Not a mistake: "RE 12-31-2026" in the sample endorsements is the wording of AC 61-65K. Leave it until the FAA changes the AC.
 
+## Dec 25, 2026: search engines and link previews
+
+Owner's choices: every lesson may be found on Google and Bing; only the site name is shown as the author; one designed card per lesson. The owner was not sure yet about a Share button, Google Search Console and an own web address, so none was added.
+
+- Every page (137) has its own title, description, address tag, preview card, tab icon and the data search engines read. The words are in `tools/seo.json`. No slide, note or picture was changed; Weather and Human Factors only got the hidden tags.
+- Preview cards are `assets/share/<slug>.jpg`, drawn by `node tools/cards.js` from each lesson's own drawing. `CROP` in that file says which slide the ground lessons use.
+- New: `sitemap.xml`, `robots.txt`, `404.html` with a search box, `favicon.ico` (Google does not read an icon written inside the page).
+- Five ground lessons (three CFII, two high-altitude) had their title outside the page head, where search engines may ignore it. Fixed.
+- Home: the lesson links are now in the page itself, not only built by JavaScript. Maneuvers page: a list of the 21 Seminole lessons at the bottom, which no page linked to directly.
+- Phone reading view: the lesson name is the page's main heading.
+- After any change to titles, first slides or lessons: `titles.js`, `include.js`, `cards.js --only=<slug>` if the card changes, then `node tools/seo.js`; `node tools/seo.js --check` before each publish. A new lesson needs its own line in `tools/seo.json`.
+- Google shows new titles only after it visits again, days to weeks; the position in the results cannot be promised.
+
 ## Lessons learned
 
 - "live" from one page is not proof. Compare every live file with `main`.
