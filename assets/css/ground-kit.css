@@ -34,6 +34,12 @@ body #ovClose{position:fixed;right:max(16px,2vw);left:auto;bottom:auto;top:14px;
   #bs{width:46px;padding:0;justify-content:center}
   #bs span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
+/* phone held upright: the whole row stays inside the screen. The narrowest have room for six buttons: Full screen goes, as sideways */
+@media (max-width:389px) and (orientation:portrait){
+  body #nav{gap:4px}
+  #nav .nv{width:44px;min-width:44px;height:44px}
+}
+@media (max-width:345px) and (orientation:portrait){#nav:has(.nv:nth-of-type(7)) #bf{display:none}}
 /* phone held sideways: a column in the free space beside the slide, not a row across its bottom */
 @media (max-height:500px) and (orientation:landscape){
   body #nav{flex-direction:column;right:6px;bottom:8px;gap:4px}

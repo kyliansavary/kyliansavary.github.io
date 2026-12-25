@@ -8,8 +8,8 @@ const ROOT = path.join(__dirname, '..');
 const check = process.argv.includes('--check');
 /* In load order. To add a shared script to every lesson, put its two lines here. */
 const TEACH = ['maneuvers/steep-turns', 'maneuvers/holding', 'lessons/national-airspace-system']; // lessons with a Teach / Study table in teach.js
-const FILES = [['css/lesson-tools.css', 1], ['js/lesson-tools.js', 1], ['css/teach.css', 1, TEACH], ['js/teach.js', 1, TEACH],
-  ['css/read.css', 1], ['js/read.js', 1], ['js/handout.js', 1]]; // handout.js loads handout.css itself
+const FILES = [['css/lesson-tools.css', 1], ['js/lesson-tools.js', 1], ['css/teach.css', 2, TEACH], ['js/teach.js', 2, TEACH],
+  ['css/read.css', 1], ['js/read.js', 2], ['js/handout.js', 1]]; // handout.js loads handout.css itself
 const lines = id => FILES.filter(f => !f[2] || f[2].includes(id)).map(([f, v]) => f.endsWith('.css') ? `<link rel="stylesheet" href="../../assets/${f}?v=${v}">\n` : `<script src="../../assets/${f}?v=${v}"></script>\n`).join('');
 const names = FILES.map(([f]) => 'assets/' + f.replace(/\./g, '\\.')).join('|');
 const OLD = new RegExp(`<link rel="stylesheet" href="[^"]*(?:${names})[^"]*">\\n?|<script src="[^"]*(?:${names})[^"]*"></script>\\n?`, 'g');

@@ -129,7 +129,7 @@ const ID = location.pathname.replace(/index\.html$/, '').split('/').filter(Boole
 const LESSON = LESSONS[ID];
 if (!LESSON) return;
 
-const KEY = 'slp:mode', body = document.body, $ = s => document.querySelector(s);
+const KEY = 'slp:mode', SIDEWAYS = matchMedia('(max-height:500px) and (orientation:landscape) and (pointer:coarse)'), body = document.body, $ = s => document.querySelector(s);
 const make = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
 let L, stage, nav, bar, said, mode = 'study', full = false, part = 0, parts = [], el = null, at = -1, printing = false, busy = false;
 try { if (localStorage.getItem(KEY) === 'teach') mode = 'teach'; } catch (e) { /* storage blocked: Study */ }
@@ -297,13 +297,24 @@ function paint() {
   const back = full && mode === 'teach' && !printing && !reading(); // the full slide, for a moment: the button leads back
   bar.hidden = !t && !back; bar.classList.toggle('tc-back', back);
   bar.querySelector('.tc-more').hidden = !back && !left();
-  bar.querySelector('.tc-more').firstChild.data = back ? 'Back to large type ' : 'More on this slide ';
-  bar.querySelector('.tc-count').innerHTML = t && parts.length > 1 ? `Part <b>${part + 1}</b> of ${parts.length}` : '';
+  label();
+  bar.querySelector('.tc-count').innerHTML = t && parts.length > 1 ? `<span>Part </span><b>${part + 1}</b> of ${parts.length}` : '';
+}
+function label() { // one short word where the button stands beside the slide
+  const b = bar.querySelector('.tc-more'), back = bar.matches('.tc-back'), name = back ? 'Back to large type' : 'More on this slide';
+  b.firstChild.data = (!bar.matches('.tc-beside') ? name : back ? 'Large type' : 'More') + ' '; b.setAttribute('aria-label', name);
 }
 /* the source line ends where the buttons begin; the bar starts at the slide's own left margin */
 function place() {
   const s = stage.getBoundingClientRect(), n = nav.getBoundingClientRect(), k = s.width / 1920, hit = n.top < s.bottom - 2 && n.left < s.right;
   stage.style.setProperty('--tc-room', (hit ? Math.ceil((s.right - n.left) / k) + 16 : 110) + 'px');
+  // phone sideways: in the free space left of the slide, else over the buttons if there is room, so it never lies on the text
+  const lead = SIDEWAYS.matches && s.left >= 40, over = SIDEWAYS.matches && !lead && n.top >= 60 && n.left >= s.right - 1;
+  bar.classList.toggle('tc-beside', lead || over); bar.classList.toggle('tc-over', over); label();
+  if (lead || over) {
+    bar.style.setProperty('--tc-left', (lead ? 2 : n.left) + 'px'); bar.style.setProperty('--tc-wide', (lead ? Math.min(66, Math.floor(s.left) - 4) : 48) + 'px');
+    bar.style.setProperty('--tc-bottom', (lead ? 8 : Math.ceil(innerHeight - n.top + 2)) + 'px'); return;
+  }
   // on a level with the buttons; on an upright phone above them
   const side = n.height > innerHeight / 2, above = innerWidth < 700;
   bar.style.setProperty('--tc-bottom', (side ? 0 : Math.round(above ? innerHeight - n.top + 8 : innerHeight - (n.top + n.bottom) / 2 - 22)) + 'px');

@@ -8,7 +8,7 @@ const rmk=(p,lab='KEY POINT')=>`<div class="rmk in d6"><b class="l">${lab}</b>${
 function fig(list,cap){/* one or more chart images; thumbnails switch between them */
   const main=list[0];
   return`<div class="frame reveal" tabindex="0" role="button" aria-label="Enlarge figure" data-src="${main.f}"><img src="${main.f}" alt="${esc(main.a||'Chart excerpt')}" width="${main.w}" height="${main.h}"></div>`+
-  (list.length>1?`<div class="thumbs">${list.map((m,i)=>`<button class="${i?'':'on'}" data-sw="${i}" aria-label="Show figure ${i+1}" style="background-image:url(${m.f})"></button>`).join('')}</div>`:'')+(cap?`<div class="cap">${cap}</div>`:'');
+  (list.length>1?`<div class="thumbs">${list.map((m,i)=>`<button class="${i?'':'on'}" data-sw="${m.f}" data-w="${m.w}" data-h="${m.h}" data-alt="${esc(m.a||'')}" aria-label="Show figure ${i+1}" style="background-image:url(${m.f})"></button>`).join('')}</div>`:'')+(cap?`<div class="cap">${cap}</div>`:'');
 }
 function table(rows,cls=''){const [h,...b]=rows;
   return`<div class="tw"><table class="tb ${cls}"><thead><tr>${h.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${b.map((r,i)=>{const k=(/Class ([A-G])/.exec(r[0])||[])[1]||'';return`<tr class="row" data-cls="${k}" style="animation-delay:${.25+i*.07}s${k?`;--acc:${CC[k]}`:''}">${r.map((c,j)=>`<td>${j===0&&k?`<span style="color:${CC[k]}">●</span> `:''}${esc(c)}</td>`).join('')}</tr>`}).join('')}</tbody></table></div>`}

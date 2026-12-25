@@ -24,15 +24,17 @@ const SAY=[
 ["lost comms","loss of communications"],["lost comm","loss of communications"],["lost communication","loss of communications"],["radio failure","loss of communications"],["nordo","loss of communications"],
 ["carb","carburetor"],["carb ice","carburetor icing"],["carburetor ice","carburetor icing"],
 ["multi","multiengine"],["multi engine","multiengine"],["multi engine","one engine inoperative"],["multiengine","one engine inoperative"],["twin","multiengine"],["twin","seminole"],
-["oei","one engine inoperative"],["engine out","engine failure"],["engine out","engine inoperative"],["single engine approach","approach inoperative engine"],
+["oei","one engine inoperative"],["engine out","engine failure"],["engine out","engine inoperative"],["engine failure","emergency approach landing"],["single engine approach","approach inoperative engine"],
 ["vmca","vmc"],["lazy 8","lazy eight"],["8","eight"],["pylon 8","eights on pylons"],
 ["forced landing","emergency approach landing"],["engine failure landing","emergency approach landing"],["power off landing","power-off 180"],
+["emergency procedure","emergency"],["emergency procedure","malfunction"],["recovery","recover"],["stall recovery","stall reduce aoa"],
+["left turning tendency","torque p-factor"],["left turning tendency","spiraling slipstream"],
 ["rejected landing","go-around"],["balked landing","go-around"],["go round","go-around"],
 ["run up","before takeoff check"],["runup","before takeoff check"],["walkaround","preflight assessment"],["walk around","preflight assessment"],["preflight inspection","preflight assessment"],["start up","engine starting"],["engine start","engine starting"],
-["light gun","light signals"],["radio call","communications"],["traffic circuit","traffic pattern"],
+["light gun","light signals"],["light gun signals","light signals"],["light gun signals","light gun"],["radio call","communications"],["traffic circuit","traffic pattern"],
 ["ils","precision approach"],["vor approach","nonprecision approach"],["circle to land","circling approach"],["non precision","nonprecision"],["partial panel","loss of primary flight instrument"],
 ["compass turn","magnetic compass"],["mag compass","magnetic compass"],["magneto","mags"],
-["xc","cross-country"],["bravo","class b"],["class bravo","class b"],["class charlie","class c"],["class delta","class d"],["class echo","class e"],["class golf","class g"],["w and b","weight balance"],["wb","weight balance"],["cg","center of gravity"],["aoa","angle of attack"],
+["xc","cross-country"],["bravo","class b"],["class bravo","class b"],["class charlie","class c"],["class delta","class d"],["class echo","class e"],["class golf","class g"],["w and b","weight balance"],["w b","weight balance"],["wb","weight balance"],["cg","center of gravity"],["aoa","angle of attack"],
 ["wx","weather"],["cockpit","flight deck"],["o2","oxygen"],["checkride","practical test"],["flight test","practical test"],["bfr","flight review"],["signoff","endorsement"],["sign off","endorsement"],
 ["manuever","maneuver"],["manoeuvre","maneuver"],["maneuver speed","maneuvering speed"],["ifr","instrument"]
 ];
@@ -71,7 +73,7 @@ function index(){
     return o});
   VOC=[...VOC];
 }
-/* every way to say the query: as typed, with the names above, and with two words joined (take off, takeoff) */
+/* every way to say the query: as typed (first), with the names above, and with two words joined (take off, takeoff) */
 function ways(q){
   q=clean(q).replace(/\b(pa|ca|ir|ai|fi|cfii)[ -]([ivx]+)[ -]([a-z])\b/g,'$1.$2.$3').replace(/\.[krs]\d+[a-z]?\b/g,'').replace(/(\d+\.\d+)\s*(\([a-z0-9]+\)\s*)+/g,'$1 ');
   let base=words(q);
@@ -79,7 +81,7 @@ function ways(q){
   const keep=a=>{const b=a.filter((w,i)=>!SMALL.has(w)||(w==='a'&&a[i-1]==='class'));return b.length?b:a};
   const out=[base],add=a=>{const k=a.join(' ');if(out.length<16&&!out.some(o=>o.join(' ')===k)) out.push(a)};
   for(const [from,to] of SAY_W) for(const v of out.slice()) for(let i=0;i+from.length<=v.length;i++)
-    if(from.every((w,j)=>v[i+j]===w)&&!(to.length&&to.every(w=>v.includes(w)))) add([...v.slice(0,i),...to,...v.slice(i+from.length)]);
+    if(from.every((w,j)=>v[i+j]===w)&&!(to.length>=from.length&&to.every(w=>v.includes(w)))) add([...v.slice(0,i),...to,...v.slice(i+from.length)]);
   for(const v of out.slice(0,6)) for(let i=0;i+1<v.length;i++){const j=v[i]+v[i+1];if(j.length>5&&!SMALL.has(v[i])&&!SMALL.has(v[i+1])&&VOC.includes(j)) add([...v.slice(0,i),j,...v.slice(i+2)])}
   return out.map(keep).filter(a=>a.length);
 }
@@ -102,7 +104,7 @@ function find(vs){
       else if(v.every(t=>has(t,o.T))) r=2;
       else if(v.every(t=>has(t,o.alt)||inCode(t))) r=3;
       const whole=v.every(w=>f.includes(w))?0:.5;
-      if(r<9) best=Math.min(best,r+(r>1?whole:0));
+      if(r<9) best=Math.min(best,r+(r>1?whole:v===vs[0]?0:.25)); /* a lesson called what was typed, before one found by another name */
       const named=v.filter(t=>has(t,o.alt));
       if(r===9) near=Math.max(near,named.length/v.length);
       for(const s of o.S){
@@ -114,7 +116,7 @@ function find(vs){
     }
     const S=[...slides.values()].sort((a,b)=>a.s.n-b.s.n);
     if(best<9||S.length) res.push({x:o.x,at:o.at,best,near,S,top:S.filter(s=>s.q===2).length,
-      exact:o.S.some(s=>vs[0].join(' ')===s.T.filter(w=>!SMALL.has(w)).join(' '))?1:0}); /* a slide called just that */
+      exact:o.S.some(s=>[s.t,s.t.split(':')[0]].some(t=>vs[0].join(' ')===words(t).filter(w=>!SMALL.has(w)).join(' ')))?1:0}); /* a slide called just that, or that and a colon */
   }
   return res.sort((a,b)=>a.best-b.best||(a.best<9?a.at-b.at:(b.near-a.near||b.exact-a.exact||Math.min(b.top,5)-Math.min(a.top,5)||b.S.length-a.S.length||a.at-b.at)));
 }
@@ -171,6 +173,17 @@ function spell(q){
     for(const w of VOC){if(/\d|\./.test(w)||w.length<4) continue;const d=dist(t,w,max)+(w[0]===t[0]?0:.5);if(d<bd){bd=d;b=w}}
     if(b){changed=true;return b}return t});
   return changed?out.join(' '):null;
+}
+/* the same lesson for both airplanes, equally good: the airplane chosen on this page first */
+const PAIR=new Set(D.filter(x=>x.g==='me').map(x=>x.s.slice(0,-5)));
+function chosen(res){
+  const at={};res.forEach((o,i)=>{at[o.x.s]=i});
+  for(const s of PAIR){
+    const a=at[s],b=at[s+'-pa44'];if(a===undefined||b===undefined) continue;
+    const [A,B]=[res[a],res[b]];
+    if(A.best===B.best&&A.near===B.near&&(a<b)===(ac==='me')){res[a]=B;res[b]=A}
+  }
+  return res;
 }
 function mark(s,ts){
   return s.split(/([\p{L}\p{N}]+(?:\.[\p{L}\p{N}]+)*)/u).map((p,i)=>{
@@ -235,6 +248,7 @@ function draw(){
     const p=plain(vs);
     if(p.length){R=find(p);if(!R.length){R=closest(p);near=R.length>0}if(R.length) vs=p}
   }
+  chosen(R);
   T=[...new Set(vs.flat())];
   const n=R.reduce((a,r)=>a+r.S.length,0),named=R.filter(r=>r.best<9).length;
   const msg=near?`No lesson or slide title has all these words${note&&' ('+note.trim()+')'}. Closest matches:`:R.length?[count(R.length,'lesson'),n?count(n,'matching slide'):''].filter(Boolean).join(', ')+note:'No lesson or slide title matches “'+q+'”';
@@ -244,7 +258,7 @@ function draw(){
   $('list').innerHTML=R.map((r,i)=>{
     const f=facts(r.x),p=place(r.x);
     return (i===named&&named?'<li class="div">More lessons with matching slides</li>':'')+
-    `<li class="res ${r.x.g==='me'?'man':r.x.g}"><h3><a href="${esc(href(r.x))}">${mark(r.x.t,T)}${r.x.g==='me'?' <span class="me">Seminole</span>':''}</a></h3><p>${esc(f.line)}${fin(p)}</p>${cont(r.x,p)}`+
+    `<li class="res ${r.x.g==='me'?'man':r.x.g}"><h3><a href="${esc(href(r.x))}">${mark(r.x.t,T)}${r.x.g==='me'?' <span class="me">Seminole</span>':ac==='me'&&PAIR.has(r.x.s)?' <span class="me">Pilot 100i</span>':''}</a></h3><p>${esc(f.line)}${fin(p)}</p>${cont(r.x,p)}`+
     (r.S.length?`<ul>${slidesOf(r)}</ul>`:'')+(r.S.length>FEW?`<button type="button" class="all" data-i="${i}">Show all ${r.S.length}<span class="vh"> matching slides in ${esc(name(r.x))}</span></button>`:'')+'</li>'}).join('');
 }
 
@@ -266,8 +280,10 @@ $('list').addEventListener('click',e=>{
 });
 document.querySelector('.acsw').addEventListener('click',e=>{
   const b=e.target.closest('button[data-ac]');if(!b) return;
-  ac=b.dataset.ac;try{localStorage.setItem(AC,ac)}catch(e){}cards();
+  ac=b.dataset.ac;try{localStorage.setItem(AC,ac)}catch(e){}cards();draw();
 });
+/* the airplane was changed in another tab */
+addEventListener('storage',e=>{if(e.key===AC){getAc();cards();draw()}});
 /* a link to a section that the search has hidden clears the search first */
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&$('browse').hidden) clear()});
 /* coming back from a lesson: show the new place */

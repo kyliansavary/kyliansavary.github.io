@@ -19,7 +19,7 @@ function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d||0,ma
         '<input type="range" min="45" max="130" step="1" value="100" aria-label="Airspeed in knots">'+
         '<div class="card cy math"></div>'+
         '<div class="ro"><div class="card"><small>C<sub>L</sub> NEEDED</small><b class="clv"></b></div><div class="card"><small>AOA (ILLUSTRATIVE)</small><b class="aov"></b></div></div>'+
-        '<div><div class="gauge"><i></i><s style="left:'+(CLMAX/1.9*100)+'%"></s></div><div class="lbl2" style="margin-top:6px"><span>C<sub>L</sub> 0</span><span>C<sub>Lmax</sub> ≈ 1.41</span></div></div>'+
+        '<div><div class="gauge" style="--ok:'+(0.7/1.9*100)+'%;--near:'+(1.1/1.9*100)+'%;--max:'+(CLMAX/1.9*100)+'%"><i></i><s style="left:'+(CLMAX/1.9*100)+'%"></s></div><div class="lbl2" style="margin-top:6px;position:relative"><span>C<sub>L</sub> 0</span><span style="position:absolute;left:'+(CLMAX/1.9*100)+'%;transform:translateX(-50%);white-space:nowrap">C<sub>Lmax</sub> ≈ 1.41</span></div></div>'+
         '<p class="msg"></p>'+
       '</div>'+
       '<div class="svgw"><svg viewBox="0 0 760 620" class="dg" role="img" aria-label="Wing at the angle of attack needed for the chosen airspeed">'+
@@ -38,7 +38,7 @@ function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d||0,ma
       m.innerHTML='V = '+V+' × 1.688 = '+fmt(f,1)+' ft/s<br>½ρV² = 0.0011885 × '+fmt(f2)+' = '+fmt(q,2)+'<br>× S 170 = '+fmt(qS)+' lb<br><b style="color:#fff">C<sub>L</sub> = 2,550 ÷ '+fmt(qS)+' = '+fmt(cl,2)+'</b>';
       clv.textContent=fmt(cl,2);clv.style.color=st?'#ff5a5a':'#fff';
       aov.textContent=st?'past 16°':'≈ '+fmt(aoa)+'°';aov.style.color=st?'#ff5a5a':'#fff';
-      gi.style.width=Math.min(100,cl/1.9*100)+'%';
+      gi.style.clipPath='inset(0 '+(100-Math.min(100,cl/1.9*100))+'% 0 0)';
       msg.textContent=st?'The wing cannot reach this C_L: it is past the critical AOA. Stall. Reduce AOA and accept the lower lift, or add speed.'.replace('C_L','CL'):
         cl>1.1?'Slow: the wing is working at a high AOA, close to critical.':cl>0.7?'Moderate AOA: the wing is working harder than at cruise speed.':'Fast: a small AOA is enough.';
       var a=st?18:aoa;
@@ -60,7 +60,7 @@ function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d||0,ma
         '<input type="range" min="0" max="80" step="1" value="30" aria-label="Bank angle in degrees">'+
         '<div class="ro"><div class="card"><small>LOAD FACTOR</small><b class="nv2"></b></div><div class="card"><small>STALL (CLEAN)</small><b class="vsv"></b></div></div>'+
         '<div class="card am math"></div>'+
-        '<div><div class="gauge"><i></i><s style="left:'+(LIM/6*100)+'%"></s></div><div class="lbl2" style="margin-top:6px"><span>1 G</span><span>+3.8 G limit</span></div></div>'+
+        '<div><div class="gauge" style="--ok:'+(1/6*100)+'%;--near:'+(2/6*100)+'%;--max:'+(LIM/6*100)+'%"><i></i><s style="left:'+(LIM/6*100)+'%"></s></div><div class="lbl2" style="margin-top:6px;position:relative"><span style="position:relative;left:'+(1/6*100)+'%;transform:translateX(-50%)">1 G</span><span style="position:absolute;left:'+(LIM/6*100)+'%;transform:translateX(-50%);white-space:nowrap">+3.8 G limit</span></div></div>'+
         '<p class="msg"></p>'+
       '</div>'+
       '<div class="svgw"><svg viewBox="0 0 760 620" class="dg" role="img" aria-label="Rear view of the airplane banked, with total lift, vertical and horizontal components, and weight">'+
@@ -74,7 +74,7 @@ function fmt(n,d){return n.toLocaleString('en-US',{minimumFractionDigits:d||0,ma
       bv.textContent=b+'°';nv.textContent=n.toFixed(2)+' G';vsv.textContent=Math.round(vs)+' KIAS';
       nv.style.color=n>LIM?'#ff5a5a':n>=1.9995?'#ffb21e':'#fff';
       m.innerHTML='n = 1 ÷ cos '+b+'° = 1 ÷ '+c.toFixed(3)+' = '+n.toFixed(2)+'<br>√n = '+sq.toFixed(3)+'<br>stall ≈ 50 × '+sq.toFixed(3)+' = '+vs.toFixed(1)+' KIAS';
-      gi.style.width=Math.min(100,n/6*100)+'%';
+      gi.style.clipPath='inset(0 '+(100-Math.min(100,n/6*100))+'% 0 0)';
       msg.textContent=n>LIM?'Past the +3.8 G limit load factor: structural damage possible.':n>=1.9995?'2 G or more: stall speed is at least 41 percent higher than wings level.':b>30?'Steeper than 30°: the AFH advises against this at low altitude.':'Shallow to medium bank: small change in load.';
       var cx=380,cy=420,k=110,L=Math.min(n,3.2)*k,ux=Math.sin(rad),uy=-Math.cos(rad);
       var ex=cx+ux*L,ey=cy+uy*L,vt=cy-k;

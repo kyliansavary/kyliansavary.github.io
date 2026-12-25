@@ -41,7 +41,7 @@ const server = http.createServer((q, r) => {
 
 /* ---- runs inside a lesson ---- */
 async function readLesson({ SMALL, dump }) {
-  const wait = ms => new Promise(r => setTimeout(r, ms)), hrefs = new Set();
+  const wait = ms => new Promise(r => setTimeout(r, ms)), hrefs = new Set(), pics = new Set();
   const links = () => document.querySelectorAll('a[href]').forEach(a => hrefs.add(a.href));
   let L, ov;
   for (let t = 0; t < 100; t++) {
@@ -66,6 +66,7 @@ async function readLesson({ SMALL, dump }) {
     if (!el) throw new Error('slide ' + (i + 1) + ' did not open');
     if (flat && L && !el.getBoundingClientRect().width) { L.go(i); await wait(0); } // closed slides have no size to measure
     last = el; links();
+    el.querySelectorAll('[data-sw]').forEach(b => pics.add(new URL(b.dataset.sw, document.baseURI).href)); // the other figures: the reading view loads them from here
     const src = [...el.querySelectorAll('.src')].map(e => e.textContent).join(' ').trim();
     let small = 0;
     for (const e of el.querySelectorAll('p,li,td,dd,h3')) {
@@ -85,7 +86,7 @@ async function readLesson({ SMALL, dump }) {
     if (dump) Object.assign(s, { text, source: src, notes: L ? String(L.notes(i) || '').replace(/<[^>]+>/g, ' ') : (document.getElementById('notes') || {}).textContent || '' });
     slides.push(s);
   }
-  return { n, slides, hrefs: [...hrefs] };
+  return { n, slides, hrefs: [...hrefs], pics: [...pics] };
 }
 
 /* ---- dated items ---- */
@@ -159,6 +160,10 @@ function dated() {
     const u = new URL(h), f = served(u.pathname), to = u.pathname.replace(/^\/|\/(index\.html)?$/g, ''), m = /^#s?(\d+)$/.exec(u.hash);
     if (!f) errors.push(`${from}: broken link ${u.pathname}`);
     else if (m && got.has(to) && (+m[1] < 1 || +m[1] > got.get(to).n)) errors.push(`${from}: link to slide ${m[1]} of ${to}, which has ${got.get(to).n}`);
+  }
+  for (const [d, r] of got) for (const h of r.pics) {
+    const f = h.startsWith(base) && served(new URL(h).pathname);
+    if (!f || !/^image\//.test(TYPES[path.extname(f)])) errors.push(`${d}: the reading view asks for a picture that is not there: ${h.replace(base, '')}`);
   }
   if (opt('dump')) fs.writeFileSync(opt('dump'), JSON.stringify(Object.fromEntries([...got].map(([d, r]) => [d, r.slides])), null, 1));
 

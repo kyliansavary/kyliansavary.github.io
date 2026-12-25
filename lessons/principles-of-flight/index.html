@@ -42,7 +42,7 @@ svg.dg .bx{fill:#0b1017;stroke:#2a3646;stroke-width:2}
 .lx .math{font:400 19px/1.55 "B612 Mono",monospace;color:#dfe6ee}
 .lx .msg{font-size:21px;color:#ffd790;min-height:58px;margin:0}
 .lx .gauge{height:26px;border-radius:13px;background:#1b2633;position:relative;overflow:hidden}
-.lx .gauge i{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#3dff8f,#ffb21e,#ff4545)}
+.lx .gauge i{position:absolute;inset:0;background:linear-gradient(90deg,#3dff8f var(--ok),#ffb21e var(--near),#ff4545 var(--max))} /* fixed to the full bar; the script uncovers it up to the value */
 .lx .gauge s{position:absolute;top:0;bottom:0;width:3px;background:#fff}
 .lx .svgw{position:relative;min-height:0}.lx .svgw svg{position:absolute;inset:0;width:100%;height:100%}
 .route-l{list-style:none;margin:0;padding:0;counter-reset:r;display:flex;flex-direction:column;gap:10px}
@@ -519,10 +519,10 @@ svg.dg .bx{fill:#0b1017;stroke:#2a3646;stroke-width:2}
         <path d="M110.0 191.7 L139.6 235.5 L169.2 267.6 L198.8 290.9 L228.4 307.4 L258.0 318.7 L287.6 325.7 L317.2 329.3 L346.8 329.9 L376.4 328.1 L406.0 324.2 L435.6 318.4 L465.2 311.0 L494.8 302.1 L524.4 291.8 L554.0 280.2 L583.6 267.5 L613.2 253.7 L642.8 238.9 L672.4 223.1 L702.0 206.4 L731.6 188.8 L761.2 170.3 L790.8 150.9 L805.6 140.9" fill="none" stroke="#ff4fd8" stroke-width="7"/>
         <text x="700" y="128" class="tm">TOTAL</text><text x="740" y="262" class="sm tm">parasite</text><text x="130" y="210" class="sm" style="fill:#c98bff">induced</text>
         <circle cx="339.4" cy="330" r="12" fill="#3dff8f"/><path d="M339.4 342 L339.4 560" class="gl"/>
-        <text x="300" y="296" class="tg">L/D MAX</text>
+        <text x="345" y="246" text-anchor="middle" class="tg">L/D MAX</text>
         <text x="339.4" y="586" text-anchor="middle" class="tg mo">76</text>
-        <text x="370" y="380" class="sm tg">best glide: 76 KIAS,</text><text x="370" y="402" class="sm tg">2,550 lb, flaps up</text>
-        <text x="130" y="470" class="sm td">slower: induced climbs</text><text x="560" y="470" class="sm td">faster: parasite climbs</text>
+        <text x="345" y="274" text-anchor="middle" class="sm tg">best glide: 76 KIAS,</text><text x="345" y="296" text-anchor="middle" class="sm tg">2,550 lb, flaps up</text>
+        <text x="130" y="548" class="sm td">slower: induced climbs</text><text x="560" y="548" class="sm td">faster: parasite climbs</text>
       </svg>
     </div>
   </div>
@@ -1054,13 +1054,13 @@ svg.dg .bx{fill:#0b1017;stroke:#2a3646;stroke-width:2}
 <div id="notesp"></div>
 <div id="ov"><h2>All slides</h2><div id="ovg"></div><button class="nv" id="ovClose" aria-label="Close">×</button></div>
 <div id="help">← → move · N notes · O overview · R replay · F fullscreen</div>
-<script src="../../assets/js/ground-kit.js?v=1"></script>
+<script src="../../assets/js/ground-kit.js?v=2"></script>
 <script src="../../maneuvers/_deck/deck.js?v=2"></script>
-<script src="extra.js"></script>
+<script src="extra.js?v=2"></script>
 <link rel="stylesheet" href="../../assets/css/lesson-tools.css?v=1">
 <script src="../../assets/js/lesson-tools.js?v=1"></script>
 <link rel="stylesheet" href="../../assets/css/read.css?v=1">
-<script src="../../assets/js/read.js?v=1"></script>
+<script src="../../assets/js/read.js?v=2"></script>
 <script src="../../assets/js/handout.js?v=1"></script>
 </body>
 </html>

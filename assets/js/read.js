@@ -212,7 +212,7 @@ function column(root) {
   /* ---------- live controls: their words are kept, the working copy is on the slide ---------- */
   function control(el, to) {
     if (!el.matches('[data-goto],.leg,.thumbs button')) live.add(el);
-    if (el.matches('[data-sw]')) { if (!el.matches('.on')) { const im = new Image(+el.dataset.w, +el.dataset.h); im.src = el.dataset.sw; im.alt = el.getAttribute('aria-label') || ''; frame(im, to, { light: true }); } return; }
+    if (el.matches('[data-sw]')) { if (!el.matches('.on')) { const im = new Image(+el.dataset.w, +el.dataset.h); im.src = el.dataset.sw; im.alt = el.dataset.alt || el.getAttribute('aria-label') || ''; frame(im, to, { light: true }); } return; }
     if (el.nodeName !== 'BUTTON' || !words(el)) return;
     const last = to.lastElementChild, o = mk('span'); el.childNodes.forEach(n => inline(n, o));
     if (words(el).length > 70) { const d = mk('div', 'rv-box'); walk(el, d); to.append(d); return; }

@@ -32,6 +32,18 @@ Read this with `CLAUDE.md` at the start of every session. Add a dated entry afte
 - Verification page and maneuvers footer corrected to say what was really checked.
 - New tools: `tools/titles.js`, `tools/check.js`, `tools/include.js`, `tools/dated-items.json`.
 
+## Dec 25, 2026: repairs from the second full review
+
+The review scored the site 79 of 100. These are its bug fixes; its larger suggestions wait for the owner.
+
+- Airspace 27, 35, 36, 37, 39: 11 figures were missing in the phone reading view. `data-sw` must hold the picture's address, not its number; `tools/check.js` now stops on this.
+- Principles of Flight 11 and 27: gauge colors and limit labels now sit at their true place on the bar.
+- Drawing labels moved off lines or back inside the slide: Principles 15, Airworthiness 21, Precision Approach 1, 2, 21, 25, 28, 30, 31, Holding 1, 6, 10, 13, 14, 15, 25, OEI Instrument Approach 1, 2, Flight Characteristics Demonstration 11. No wording or numbers changed.
+- Airworthiness 17: "TODAY" is now "EXAMPLE DAY", so the chart does not go out of date.
+- Teach view on a sideways phone: "More" sits beside the slide. The "?" button fits on phones 320 px wide and up.
+- Search: W&B, stall recovery, engine failure, left turning tendencies, light gun signals and emergency procedures find the right lessons; the chosen airplane comes first; the Maneuvers page forgives typing mistakes and says when nothing matches. `node tools/search-check.js` tests this.
+- Not a mistake: "RE 12-31-2026" in the sample endorsements is the wording of AC 61-65K. Leave it until the FAA changes the AC.
+
 ## Lessons learned
 
 - "live" from one page is not proof. Compare every live file with `main`.
@@ -45,5 +57,6 @@ Read this with `CLAUDE.md` at the start of every session. Add a dated entry afte
 - Report a mistake: no real report has been sent through the form yet.
 - Seminole figures that come only from the Paragon PA-44 supplement are not checked; the manual was not supplied.
 - Eight handouts cannot fit the whole procedure on one page; they say so and name the slide.
-- Airworthiness Requirements slide 17: the inspection chart has "today" fixed at December 22, 2026; review it by January 1, 2027.
-- Small older items: drawing labels run past the right edge on Flight Characteristics Demonstration 11, OEI Instrument Approach 2 and Precision Approach 2; title letters shuffle at the start of eight ground lessons.
+- Teach view: "More on this slide" still touches text on a 667x375 phone (Airspace) and on about a dozen slides at 1280x720.
+- More drawing labels may touch lines; an automatic scan listed candidates in the six lessons repaired on Dec 25, not looked at one by one.
+- Small older item: title letters shuffle at the start of eight ground lessons.
