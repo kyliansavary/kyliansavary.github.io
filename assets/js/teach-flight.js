@@ -196,6 +196,7 @@ function tables(el) {
 const placeOf = (x, el) => { let t = 0, l = 0; for (let q = x; q && q !== el; q = q.offsetParent) { t += q.offsetTop; l += q.offsetLeft; } return [t, l]; };
 function over(el) {
   const note = el.querySelector('.tc-scope'), room = note && !note.hidden ? note.offsetHeight + 14 : 0;
+  if (all(el, 'figure.tc-pic img,.tc-pic figure img').some(x => x.offsetHeight > x.closest('figure').offsetHeight + 4 && x.closest('figure').offsetHeight)) return true; // a photo taller than its place
   return all(el, '*').some(x => {
     if (!(x instanceof HTMLElement) || !x.offsetHeight || /^(B|I|SPAN|SMALL|TC-NB)$/.test(x.tagName) || x.closest('.src,.srcl,aside,.tc-scope') || x.closest('.tc-pic') && !x.matches('.tc-pic')) return false;
     const [t, l] = placeOf(x, el), low = room && (el.matches('.tc-noted') || el.matches('.tc-under') && x.matches('.tc-pic')) ? room : 0;
@@ -213,7 +214,8 @@ function enlarge(el) {
   while (hi > lo) { const m = Math.ceil((lo + hi) / 2); set(m); if (over(el)) hi = m - 1; else lo = m; }
   set(lo); el.tcfUp = lo; tables(el);
 }
-const later = el => { el.tcfUp = 0; if (!waiting) { waiting = el; queueMicrotask(() => { const x = waiting; waiting = null; enlarge(x); }); } };
+const drawings = el => { if (!document.body.classList.contains('teach') || !el.offsetHeight) return; const v = parseFloat(el.style.getPropertyValue('--tc-lbl')); all(el, 'svg').forEach(s => { if (!s.closest('.ai,aside,svg svg') && s.querySelector('text')) labels(el, s, v ? { svg: v } : {}); }); };
+const later = el => { el.tcfUp = 0; if (!waiting) { waiting = el; queueMicrotask(() => { const x = waiting; waiting = null; enlarge(x); drawings(x); }); } };
 
 window.__teachFamily = {
   size: 'var',

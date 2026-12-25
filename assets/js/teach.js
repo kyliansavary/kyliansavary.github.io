@@ -126,7 +126,7 @@ const LESSONS = {
 };
 
 /* a source reference in brackets or after a dot: hidden in Teach with the source line, unless it also carries a fact */
-const CITE = /\s*\((?:(?:AFH|AIM|IFH|IPPH|PHAK|AIH|RMH|POH|Paragon|step|FAA-|IFH)[\s-]|91\.)(?:[^()]|\([^()]*\))*\)|\s·\s(?:91\.\d+(?:\([a-z0-9]+\))*|AIM \d[\d-]*[a-z]?\d?)(?![\d.])/g;
+const CITE = /\s*\((?:(?:AFH|AIM|IFH|IPPH|PHAK|AIH|RMH|POH|Paragon|step|FAA-|IFH)[\s-]|91\.)(?:[^()]|\([^()]*\))*\)|\s·\s(?:91\.\d+(?:\([a-z0-9]+\))*|AIM \d[\d-]*(?:, \d-[\d-]+)*(?: ?[a-z]\d?(?:\.\d)?|\([a-z\d]\))*(?![a-z\d(,]))(?![\d.])/g;
 /* what the source line says about the numbers or the drawing, not about a book: it stays on the slide in Teach */
 const SCOPE = /illustrative|not to scale|\bexample\b|calculated|rounded|interpolated|decorative/i;
 /* a value stays on one line: "95–100 KIAS", "≈ 2.5 NM", "¾-scale", "14 CFR part 93", "Class D" */
