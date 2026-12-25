@@ -69,6 +69,10 @@ Owner's choices: every lesson may be found on Google and Bing; only the site nam
 - `include.js` keeps the `teach-rules` line in front of `teach.js`. Behind it, the corrections are silently ignored.
 - Tested in Chromium with touch at iPad sizes, not on a real iPad.
 
+## Dec 25, 2026: Weather 25
+
+- The owner approved repairing the picture on Weather 25 (Gradient wind). The file was a cropped screenshot and no whole copy existed, so the same diagram was drawn again: `img/s019-full.avif`. Directions agree with FAA-H-8083-28B, sections 10.4 and 10.5; the handbook has no gradient wind figure. Text and notes did not change. The old file `img/s019.avif` is no longer used but still there.
+
 ## Lessons learned
 
 - "live" from one page is not proof. Compare every live file with `main`.
@@ -87,4 +91,3 @@ Owner's choices: every lesson may be found on Google and Bing; only the site nam
 - Small older item: title letters shuffle at the start of eight ground lessons.
 - Teach view, slides that stay small because the controls must stay with their read-outs: Flight Instruments 9, 29; IFR Cross-Country 13, 21, 27, 30, 34, 35; the third instrument deck 9, 10, 21; Oxygen 6, 18, 20, 25, 29; Pressurization 5, 13, 14, 25, 28, 30.
 - Spelling inside quotations, to compare with the original: Go-Around (Seminole) 22 "you my need", Emergency Equipment 33 "conduced", Maneuvering With One Engine Inoperative 26 "trapazoid".
-- Weather 25: the picture is cut off at the edge. The owner decides, because Weather pictures are not changed.
