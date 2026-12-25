@@ -23,7 +23,7 @@ const write = (f, now, was) => { if (now === was) return; stale.push(f); if (!CH
 
 /* the lesson itself, without shared lines and version numbers, to know when its content really changed */
 function content(src) {
-  let t = src.replace(/\?v=\d+/g, '').replace(/<(?:script|link)[^>]*assets\/(?:js|css)\/(?:lesson-tools|teach|read|handout|ground-kit)\.[^>]*>(?:<\/script>)?/g, '').replace(/<html[^>]*>/, '');
+  let t = src.replace(/\?v=\d+/g, '').replace(/<(?:script|link)[^>]*assets\/(?:js|css)\/(?:lesson-tools|teach(?:-\w+)?|read|handout|ground-kit)\.[^>]*>(?:<\/script>)?/g, '').replace(/<html[^>]*>/, '');
   for (const m of src.matchAll(/assets\/js\/([0-9a-f]{20}|cfi-[\w-]+)\.js/g)) t += fs.readFileSync(path.join(ROOT, m[0]));
   return hash(t.replace(/\s+/g, '')).slice(0, 12);
 }

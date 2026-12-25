@@ -7,10 +7,17 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const check = process.argv.includes('--check');
 /* In load order. To add a shared script to every lesson, put its two lines here. */
-const TEACH = ['maneuvers/steep-turns', 'maneuvers/holding', 'lessons/national-airspace-system']; // lessons with a Teach / Study table in teach.js
-const FILES = [['css/lesson-tools.css', 1], ['js/lesson-tools.js', 1], ['css/teach.css', 2, TEACH], ['js/teach.js', 2, TEACH],
+/* Teach / Study: three lessons have a table in teach.js, the others the file of their family (see teach.js) */
+const TABLE = ['maneuvers/steep-turns', 'maneuvers/holding', 'lessons/national-airspace-system'];
+const FAMILY = {
+  foi: /^lessons\/(cfi-i-|cfi-ii-|night-operations)/, deck: /^lessons\/(cfi-iii-a|cross-country|flight-controls|performance|principles)/,
+  panel: /^lessons\/(cfii-|high-altitude)/, air: /^lessons\/(weather|human-factors|runway|visual)/, flight: /^maneuvers\/|^lessons\/airworthiness/
+};
+const family = id => TABLE.includes(id) ? '' : Object.keys(FAMILY).find(f => FAMILY[f].test(id)), only = f => id => family(id) === f;
+const FILES = [['css/lesson-tools.css', 1], ['js/lesson-tools.js', 1], ['css/teach.css', 3],
+  ...Object.keys(FAMILY).flatMap(f => [[`css/teach-${f}.css`, 1, only(f)], [`js/teach-${f}.js`, 1, only(f)]]), ['js/teach.js', 3],
   ['css/read.css', 1], ['js/read.js', 3], ['js/handout.js', 1]]; // handout.js loads handout.css itself
-const lines = id => FILES.filter(f => !f[2] || f[2].includes(id)).map(([f, v]) => f.endsWith('.css') ? `<link rel="stylesheet" href="../../assets/${f}?v=${v}">\n` : `<script src="../../assets/${f}?v=${v}"></script>\n`).join('');
+const lines = id => FILES.filter(f => !f[2] || f[2](id)).map(([f, v]) => f.endsWith('.css') ? `<link rel="stylesheet" href="../../assets/${f}?v=${v}">\n` : `<script src="../../assets/${f}?v=${v}"></script>\n`).join('');
 const names = FILES.map(([f]) => 'assets/' + f.replace(/\./g, '\\.')).join('|');
 const OLD = new RegExp(`<link rel="stylesheet" href="[^"]*(?:${names})[^"]*">\\n?|<script src="[^"]*(?:${names})[^"]*"></script>\\n?`, 'g');
 let seen = 0, changed = [];

@@ -15,7 +15,17 @@
      pic    width of the picture in percent    max    largest text size, in stage pixels
      show   for a slide with small pictures to choose from: which one goes with each part
      svg    size of the labels in a drawing     cls    an extra class on the slide, for teach.css
-   A limit, a warning or a condition stays on the same part as the number it belongs to. */
+   A limit, a warning or a condition stays on the same part as the number it belongs to.
+
+   Every other lesson works without a table. Its family file (teach-flight.js, teach-foi.js ..., loaded before this one)
+   sets window.__teachFamily, which says what a block of text is, and the slide is divided by measuring: as many blocks
+   as fit in large type go on each part, beside the picture. No text is left out except source references.
+     units  selector of the blocks, in reading order     heads   selector of units that never end a part
+     size   'var' (the css uses --tc-fs) or 'scale' (every text on the slide is enlarged here)
+     hide, pics, bottom, right, skip(el), prepare(el), layout(el)   all optional, see plan() and mark()
+   A page may correct single slides: <script type="application/json" id="teach-rules">{"7":{"hide":".x"}}</script>,
+   with the rules above, and also  auto:false (one part, whole slide),  keep:n (first n blocks stay together),
+   target (text size to divide by),  picOff:[2] (parts without the picture). */
 (() => {
 'use strict';
 
@@ -126,8 +136,10 @@ const DRAWN = /\bdrawing|side view|profile|decorative/i;
 const MIN = 34, MAX = 52; // text size, in pixels of the 1920 x 1080 stage
 
 const ID = location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean).slice(-2).join('/');
-const LESSON = LESSONS[ID];
+const FAM = window.__teachFamily || {};
+const LESSON = LESSONS[ID] || (FAM.units ? { cites: FAM.cites !== false, auto: true, slides: (() => { const s = document.getElementById('teach-rules'); return s ? JSON.parse(s.textContent) : {}; })() } : null);
 if (!LESSON) return;
+const TARGET = 40, SMALL = 26, SCALE = !!LESSON.auto && FAM.size === 'scale', BOTTOM = LESSON.auto && FAM.bottom || 984, RIGHT = LESSON.auto && FAM.right || 1850;
 
 const KEY = 'slp:mode', SIDEWAYS = matchMedia('(max-height:500px) and (orientation:landscape) and (pointer:coarse)'), body = document.body, $ = s => document.querySelector(s);
 const make = html => { const t = document.createElement('template'); t.innerHTML = html.trim(); return t.content.firstChild; };
@@ -187,6 +199,7 @@ function mark() {
     el.dataset.tc = '1';
     cutText(r);
     all(el, r.hide).forEach(x => x.classList.add('tc-hide'));
+    if (LESSON.auto) { if (r.hide !== '' ) all(el, FAM.hide).forEach(x => x.classList.add('tc-hide')); if (FAM.prepare) FAM.prepare(el, r); all(el, FAM.pics).forEach(x => x.classList.add('tc-pic')); }
     el.querySelectorAll('.er i').forEach(x => { if (/^(AIM|IFH|AFH)/.test(x.textContent)) x.classList.add('tc-hide'); }); // a reference in italics
     if (L.engine === 'flight') el.querySelectorAll('h2').forEach(h => { // keep "1-minute" on one line
       const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), t = []; while (w.nextNode()) t.push(w.currentNode);
@@ -202,7 +215,8 @@ function mark() {
     if (r.svg) el.style.setProperty('--tc-lbl', r.svg + 'px');
   }
   const p = r.parts;
-  if (!p) parts = [];
+  if (LESSON.auto && !p) parts = r.auto === false || FAM.skip && FAM.skip(el) ? [] : plan(r);
+  else if (!p) parts = [];
   else if (Array.isArray(p)) parts = p.map(s => all(el, s));
   else {
     const list = all(el, p.by), n = [].concat(p.n); parts = [];
@@ -219,22 +233,78 @@ function scope() {
   note.style.left = pic ? placeOf(pic)[1] + 'px' : ''; note.style.width = pic ? pic.offsetWidth + 'px' : '';
   el.style.setProperty('--tc-note', note.offsetHeight + 14 + 'px');
 }
+/* a box or column with nothing left in it goes too; grids get as many columns as they have boxes */
+function tidy() {
+  el.querySelectorAll('.tc-void').forEach(x => x.classList.remove('tc-void'));
+  el.querySelectorAll('.tc-hide,.tc-off,.tc-nopic').forEach(x => {
+    for (let q = x.parentElement; q && q !== el; q = q.parentElement) {
+      if (![...q.children].every(c => c.matches('.tc-hide,.tc-off,.tc-void,.tc-nopic,thead,h5') || LESSON.auto && c.matches('tr') && c.querySelector('th') && !c.querySelector('td'))) break;
+      q.classList.add('tc-void');
+    }
+  });
+  el.querySelectorAll('.grid,.errs,.grid2,.tc-cards').forEach(g => { const n = [...g.children].filter(c => c.offsetHeight).length; g.style.setProperty('--tc-cols', Math.max(1, Math.min(2, n))); });
+  if (LESSON.auto && FAM.layout) FAM.layout(el);
+}
+/* ---------- divide a slide by measuring ---------- */
+const plans = {}; // slide -> { cut: number of blocks on each part, fs: one text size for all its parts }
+function blocks() {
+  const list = all(el, rule().units || FAM.units).filter(x => !x.closest('.tc-hide,.tc-pic'));
+  return list.filter(x => (x.offsetHeight || x.closest('.tc-off,.tc-void')) && !list.some(y => y !== x && y.contains(x)));
+}
+function plan(r) {
+  const u = blocks(), done = plans[at];
+  const split = cut => { const out = []; let i = 0; cut.forEach(n => { out.push(u.slice(i, i + n)); i += n; }); return out; };
+  if (done && done.n === u.length) return done.cut.length > 1 ? split(done.cut) : [];
+  const show = set => { u.forEach(x => x.classList.toggle('tc-off', !set.includes(x))); tidy(); scope(); };
+  const target = r.target || TARGET, fits = set => { show(set); size(target); pictures(); return overflow() <= 0; };
+  let cut = [];
+  if (u.length < 2 || fits(u)) cut = [u.length];
+  else {
+    for (let i = 0; i < u.length;) {
+      let n = i ? 1 : Math.min(u.length, r.keep || 1);
+      while (i + n < u.length && fits(u.slice(i, i + n + 1))) n++;
+      while (n > 1 && i + n < u.length && FAM.heads && u[i + n - 1].matches(FAM.heads)) n--; // a heading goes with what follows
+      cut.push(n); i += n;
+    }
+    for (let k = cut.length - 1; k > 0 && cut[k] === 1 && cut[k - 1] > 2; k--) if (fits(split([...cut.slice(0, k - 1), cut[k - 1] - 1, 2])[k])) { cut[k - 1]--; cut[k]++; } // no lonely last block
+  }
+  let fs = r.max || MAX;
+  split(cut).forEach(set => { show(set); fs = Math.min(fs, best(fs)); });
+  u.forEach(x => x.classList.remove('tc-off')); tidy();
+  plans[at] = { n: u.length, cut, fs };
+  return cut.length > 1 ? split(cut) : [];
+}
+/* the text size, in stage pixels. 'scale' lessons: every text on the slide grows with the ordinary text, small print to SMALL */
+function size(v) {
+  el.style.setProperty('--tc-fs', v + 'px');
+  if (!SCALE) return;
+  const own = [...el.querySelectorAll('*')].filter(x => x instanceof HTMLElement && !x.closest('h1,h2,svg,aside,.src,.srcl,.tc-scope,.tc-fixed') && [...x.childNodes].some(n => n.nodeType === 3 && n.data.trim()));
+  own.forEach(x => { if (x.tcFs) return; const c = getComputedStyle(x), f = parseFloat(c.fontSize); x.tcFs = f; x.tcWas = x.getAttribute('style'); x.tcLh = parseFloat(c.lineHeight) / f || 1.3; });
+  if (!el.tcBase) { const w = []; own.forEach(x => { if (!x.closest('.tc-pic')) w.push([x.tcFs, x.textContent.length]); }); w.sort((a, b) => a[0] - b[0]); let sum = w.reduce((s, x) => s + x[1], 0) / 2; el.tcBase = (w.find(x => (sum -= x[1]) <= 0) || [28])[0]; }
+  const k = v / el.tcBase;
+  own.forEach(x => {
+    const f = x.tcFs, big = f > el.tcBase * 1.25, to = Math.max(SMALL, big ? Math.max(f, Math.min(f * k, f * (1 + (k - 1) * .5))) : f * k);
+    x.style.setProperty('font-size', to.toFixed(1) + 'px', 'important'); x.style.setProperty('line-height', Math.max(1.05, Math.min(x.tcLh, 1.32)).toFixed(2), 'important');
+  });
+}
+function unsize(root) { if (SCALE && root) root.querySelectorAll('*').forEach(x => { if (!x.tcFs) return; ['font-size', 'line-height'].forEach(p => x.style.removeProperty(p)); const w = x.tcWas; if (w) { const t = document.createElement('i'); t.setAttribute('style', w); ['font-size', 'line-height'].forEach(p => { const v = t.style.getPropertyValue(p); if (v) x.style.setProperty(p, v, t.style.getPropertyPriority(p)); }); } delete x.tcFs; }); if (root) delete root.tcBase; }
+function best(top) { // the largest size that fits, by halving
+  let lo = MIN, hi = top; const ok = v => { size(v); pictures(); return overflow() <= 0; };
+  if (ok(hi)) return hi;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (ok(m)) lo = m; else hi = m; }
+  return lo;
+}
+
 /* show one part: its elements stay, the other parts' go, and so does a box or column left empty */
 function setPart(i, moving) {
   part = Math.max(0, Math.min(parts.length - 1, i));
   if (moving) el.classList.add('tc-still'); // a later part is there at once: the entrance effects belong to the first
   const here = new Set(parts[part]); parts.forEach(list => list.forEach(x => x.classList.toggle('tc-off', !here.has(x))));
+  el.querySelectorAll('.tc-pic').forEach(x => x.classList.toggle('tc-nopic', (rule().picOff || []).includes(part + 1)));
   const pick = rule().show && el.querySelectorAll('.thumbs button')[rule().show[part]]; if (pick && !pick.matches('.on')) pick.click();
   // a hidden build step must not cost a click, and a later part arrives complete
   el.querySelectorAll('.step').forEach(x => { if (x.closest('.tc-hide,.tc-off') || part > 0) x.classList.add('vis'); });
-  el.querySelectorAll('.tc-void').forEach(x => x.classList.remove('tc-void'));
-  el.querySelectorAll('.tc-hide,.tc-off').forEach(x => {
-    for (let q = x.parentElement; q && q !== el; q = q.parentElement) {
-      if (![...q.children].every(c => c.matches('.tc-hide,.tc-off,.tc-void,thead,h5'))) break;
-      q.classList.add('tc-void');
-    }
-  });
-  el.querySelectorAll('.grid,.errs,.grid2,.tc-cards').forEach(g => { const n = [...g.children].filter(c => c.offsetHeight).length; g.style.setProperty('--tc-cols', Math.max(1, Math.min(2, n))); });
+  tidy();
   scope();
   fit(); paint(); place();
 }
@@ -246,7 +316,7 @@ function overflow() { // stage pixels past the free area; layout only, so runnin
   el.querySelectorAll('*').forEach(x => {
     if (!(x instanceof HTMLElement) || !x.offsetHeight || /^(B|I|SPAN|SMALL|TC-NB)$/.test(x.tagName) || x.closest('.src,.srcl,.pg,aside,.tc-pic,.ticker,.hud,.tc-scope') && !x.matches('.tc-pic')) return;
     const [t, l] = placeOf(x);
-    over = Math.max(over, t + x.offsetHeight - 984 + (room && (el.classList.contains('tc-noted') || el.classList.contains('tc-under') && x.matches('.tc-pic')) ? room : 0), l + x.offsetWidth - 1850, x.matches('td,th,.stat,.card,.call,.er') ? x.scrollWidth - x.clientWidth - 1 : 0);
+    over = Math.max(over, t + x.offsetHeight - BOTTOM + (room && (el.classList.contains('tc-noted') || el.classList.contains('tc-under') && x.matches('.tc-pic')) ? room : 0), l + x.offsetWidth - RIGHT, x.matches('td,th,.stat,.card,.call,.er') ? x.scrollWidth - x.clientWidth - 1 : 0);
   });
   return over;
 }
@@ -263,6 +333,7 @@ function pictures() { // enlarge each photo to its column, in its own proportion
 }
 function fit() {
   if (!on() || !el) return;
+  if (LESSON.auto) { const p = plans[at]; size(p ? p.fs : best(rule().max || MAX)); pictures(); return; }
   let fs = rule().max || MAX; const set = () => el.style.setProperty('--tc-fs', fs + 'px');
   set(); pictures();
   while (overflow() > 0 && fs > MIN) { fs--; set(); }
@@ -287,7 +358,7 @@ function build() {
   }
   body.classList.add('tc-on');
   addEventListener('resize', () => requestAnimationFrame(place)); new ResizeObserver(place).observe(nav);
-  if (document.fonts) document.fonts.ready.then(() => { fit(); place(); });
+  if (document.fonts) document.fonts.ready.then(() => { if (LESSON.auto && on() && el) { delete plans[at]; mark(); setPart(part); } fit(); place(); });
 }
 /* is there more on the slide than Teach shows? A section slide shows everything already */
 const left = () => !!el && (parts.length > 1 || [...el.querySelectorAll('.tc-hide,.tc-cut,.codes,.src,.srcl,figcaption,.cap,.proc .co')].some(x => x.textContent.trim() && !x.closest('aside')));
@@ -326,7 +397,7 @@ const tell = t => { said.textContent = t; };
 function sync() { // the slide changed, or the view did
   const want = mode === 'teach' && !full && !printing && !reading();
   body.classList.toggle('teach', want);
-  if (!want) { paint(); return; }
+  if (!want) { if (el) unsize(el); paint(); return; }
   if (!el) return;
   mark(); setPart(part, part > 0);
 }
