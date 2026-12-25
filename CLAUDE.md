@@ -1,7 +1,7 @@
 # Working on this site
 
 - This repository (`kyliansavary.github.io`) is the only source for the website. Start every session from the latest `main`; never rebuild from a live site, a zip, or the retired repositories `savary-lesson-plans` and `tranquil-melomakarona-91f8dd`.
-- GitHub Pages publishes `main` at https://kyliansavary.github.io. The two Netlify sites are old; ignore them. Keep the `.nojekyll` file: without it, folders starting with `_` are not served.
+- GitHub Pages publishes `main` at https://kyliansavary.github.io. This is the only website to work on (owner's instruction, Dec 25, 2026): do not spend time on, or bring up, the old Netlify sites or the retired repositories unless the owner asks. Keep the `.nojekyll` file: without it, folders starting with `_` are not served.
 - Slide numbers from the owner mean the numbers shown in the deck's page counter.
 - After removing slides, also update: the deck's roadmap slide, "next slide" and "slide N" references, jump buttons, speaker notes, and the lesson's `n` and `k` in the `data` block of `index.html`.
 - Three CFII decks in `lessons/` remove slides in code: `cfii-b` has a `CUT` list of slide ids; `cfii-a` and `cfii-c` splice by original slide number just before `DECK.start()`. The page counter shows numbers after those cuts.
