@@ -127,9 +127,19 @@ function studySize(t) {
   const q = t.closest('.lbl,.lbl-lg'); if (q) return q.matches('.lbl-lg') ? 30 : t.closest('.sn') ? 26 : 22;
   return parseFloat(getComputedStyle(t).fontSize) || 22;
 }
+/* where the drawing really is on the screen. Older Safari leaves the scaling of the stage out of getScreenCTM(),
+   so the matrix of the whole drawing comes from its box and those of its parts are put right with it */
+function matrices(svg) {
+  const raw = svg.getScreenCTM(), b = svg.getBoundingClientRect(), v = svg.viewBox.baseVal, keep = svg.getAttribute('preserveAspectRatio');
+  if (!raw || !v || !v.width || keep && !/^xMidYMid( meet)?$/.test(keep) || Math.abs(raw.b) > .001) return x => x.getScreenCTM();
+  const z = Math.min(b.width / v.width, b.height / v.height), e = b.left + (b.width - v.width * z) / 2 - v.x * z, f = b.top + (b.height - v.height * z) / 2 - v.y * z;
+  if (Math.abs(raw.a / z - 1) < .02 && Math.abs(raw.e - e) < 3 && Math.abs(raw.f - f) < 3) return x => x.getScreenCTM();
+  const fix = new DOMMatrix([z, 0, 0, z, e, f]).multiply(DOMMatrix.fromMatrix(raw).inverse());
+  return x => { const m = x.getScreenCTM(); return m && fix.multiply(DOMMatrix.fromMatrix(m)); };
+}
 function labels(el, svg, r) {
-  const st = stageBox(el), m0 = svg.getScreenCTM(); if (!m0 || svg.clientWidth < 80) return;
-  const zoom = Math.hypot(m0.a, m0.b) / st.k, key = Math.round(zoom * 24), done = svg.tcfDone || (svg.tcfDone = {});
+  const st = stageBox(el), ctm = matrices(svg), m0 = ctm(svg); if (!m0 || svg.clientWidth < 80) return;
+  const zoom = Math.hypot(m0.a, m0.b) / st.k, key = [zoom * 24, ((m0.e - st.l) / st.k) / 12, ((m0.f - st.t) / st.k) / 12].map(Math.round).join(), done = svg.tcfDone || (svg.tcfDone = {});
   if (svg.tcfNow === key) return;
   const list = svg.tcfTexts || (svg.tcfTexts = all(svg, 'text').filter(t => t.textContent.trim() && !t.closest('defs,symbol,marker,[aria-hidden=true]')));
   if (!list.length) { svg.tcfNow = key; return; }
@@ -140,16 +150,16 @@ function labels(el, svg, r) {
     const frame = (m, b, trim) => { const y0 = b.y + (trim ? b.height * .2 : 0), y1 = b.y + b.height * (trim ? .97 : 1), c = [[b.x, y0], [b.x + b.width, y0], [b.x, y1], [b.x + b.width, y1]].map(p => px(m, ...p)); return [Math.min(...c.map(p => p[0])), Math.min(...c.map(p => p[1])), Math.max(...c.map(p => p[0])), Math.max(...c.map(p => p[1]))]; };
     const pic = svg.closest('.tc-pic'), hold = pic && pic.getBoundingClientRect(), room = [34, 84, 1886, 992];
     if (hold && hold.width > 200) { const l = (hold.left - st.l) * inv, rr = (hold.right - st.l) * inv; if (l > 200) room[0] = l - 26; if (rr < 1700) room[2] = rr + 26; }
-    const boxes = all(svg, 'rect').filter(x => !x.closest('defs,symbol,marker,clipPath,mask')).map(x => { const m = x.getScreenCTM(); return m && frame(m, x.getBBox()); }).filter(b => b && b[2] - b[0] > 30 && b[3] - b[1] > 18 && b[2] - b[0] < 1000);
-    const posts = all(svg, 'line').filter(x => x.getAttribute('x1') === x.getAttribute('x2') && !x.closest('defs,symbol,marker')).map(x => { const m = x.getScreenCTM(); return m && frame(m, x.getBBox()); }).filter(b => b && b[3] - b[1] > 60);
+    const boxes = all(svg, 'rect').filter(x => !x.closest('defs,symbol,marker,clipPath,mask')).map(x => { const m = ctm(x); return m && frame(m, x.getBBox()); }).filter(b => b && b[2] - b[0] > 30 && b[3] - b[1] > 18 && b[2] - b[0] < 1000);
+    const posts = all(svg, 'line').filter(x => x.getAttribute('x1') === x.getAttribute('x2') && !x.closest('defs,symbol,marker')).map(x => { const m = ctm(x); return m && frame(m, x.getBBox()); }).filter(b => b && b[3] - b[1] > 60);
     const item = list.map(t => {
-      const m = t.getScreenCTM(), b = t.getBBox(), moves = !!t.closest('g:has(>animateMotion),g:has(>animateTransform)') || !!t.querySelector('animateTransform,animateMotion');
+      const m = ctm(t), b = t.getBBox(), moves = !!t.closest('g:has(>animateMotion),g:has(>animateTransform)') || !!t.querySelector('animateTransform,animateMotion');
       if (!m || !b.width) return null;
       const f = frame(m, b, true), bar = t.getAttribute('x') !== null || !t.querySelector('tspan[x]') ? [parseFloat(t.getAttribute('x')) || 0, parseFloat(t.getAttribute('y')) || 0] : [b.x, b.y];
       const z = Math.hypot(m.a, m.b) * inv, lg = !!t.closest('.lbl-lg'), lines = all(t, 'tspan[dy]').map(x => x.getAttribute('dy')).filter(v => /^\s*[\d.]+(px)?\s*$/.test(v) && +parseFloat(v) > t.tcf0 * .6).map(parseFloat);
       let top = Math.min(Math.max(t.tcf0, (r.svg || (lg ? 38 : 31)) / z), t.tcf0 * 1.9); if (lines.length) top = Math.min(top, Math.max(t.tcf0, Math.min(...lines) / 1.02));
       const home = boxes.filter(q => f[0] > q[0] - 2 && f[2] < q[2] + 2 && f[1] > q[1] - 4 && f[3] < q[3] + 4).sort((a, c) => (a[2] - a[0]) * (a[3] - a[1]) - (c[2] - c[0]) * (c[3] - c[1]))[0];
-      return { t, f, at: px(m, ...bar), k: 1, d: [0, 0], top: top / t.tcf0, z, home, moves, free: !t.hasAttribute('transform') && Math.abs(m.b) < .01 && m.a > 0 && !moves, tspans: all(t, 'tspan').filter(x => x.style.fontSize || x.getAttribute('font-size')).map(x => [x, parseFloat(getComputedStyle(x).fontSize)]) };
+      return { t, f, at: px(m, ...bar), k: 1, d: [0, 0], top: top / t.tcf0, z, home, moves, free: !t.hasAttribute('transform') && Math.abs(m.b) < .01 && m.a > 0 && !moves, tspans: all(t, 'tspan').filter(x => x.style.fontSize || x.getAttribute('font-size')).map(x => [x, x.tcf0 = x.tcf0 || parseFloat(getComputedStyle(x).fontSize)]) };
     }).filter(Boolean);
     const at = (i, k, d) => [0, 1, 2, 3].map(j => i.at[j % 2] + (i.f[j] - i.at[j % 2]) * k + d[j % 2]);
     const hit = (a, b) => { const x = Math.min(a[2], b[2]) - Math.max(a[0], b[0]) + 5, y = Math.min(a[3], b[3]) - Math.max(a[1], b[1]); return x > 0 && y > 1 ? x * y : 0; };

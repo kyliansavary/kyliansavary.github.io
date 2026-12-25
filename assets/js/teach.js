@@ -178,7 +178,8 @@ function values() {
   const soft = /^(B|STRONG|I|EM)$/, runs = new Map();
   const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('svg,aside,button,.src,.srcl,.pg,.v,.count,.tc-cut,h1,h2,[data-out],[data-ro],[data-res]') ? 2 : 1 });
   for (let n; (n = w.nextNode());) { let q = n.parentElement; while (soft.test(q.tagName)) q = q.parentElement; if (!runs.has(q)) runs.set(q, []); runs.get(q).push(n); }
-  runs.forEach(nodes => {
+  runs.forEach((nodes, q) => {
+    if (/flex|grid/.test(getComputedStyle(q).display)) return; // there a wrapped value would become a box of its own
     const text = nodes.map(n => n.data).join('').replace(/\u00a0/g, ' ').replace(/\u2011/g, '-');
     [...text.matchAll(VALUE)].filter(m => /[ –/-]/.test(m[0])).reverse().forEach(m => {
       const spot = k => { let i = 0; while (i < nodes.length - 1 && k > nodes[i].length) k -= nodes[i++].length; return [nodes[i], k]; };
@@ -244,6 +245,22 @@ function tidy() {
   });
   el.querySelectorAll('.grid,.errs,.grid2,.tc-cards').forEach(g => { const n = [...g.children].filter(c => c.offsetHeight).length; g.style.setProperty('--tc-cols', Math.max(1, Math.min(2, n))); });
   if (LESSON.auto && FAM.layout) FAM.layout(el);
+  number();
+}
+/* numbered steps keep their numbers: the browser does not count a hidden step, so the next one shown counts it as well */
+const unnumber = () => el.querySelectorAll('[data-tcn]').forEach(x => { x.style.removeProperty('counter-increment'); delete x.dataset.tcn; });
+function number() {
+  unnumber();
+  new Set([...el.querySelectorAll('.tc-off,.tc-hide')].map(x => x.parentElement)).forEach(p => {
+    if (getComputedStyle(p).getPropertyValue('--tc-n')) return; // the family file does it
+    const gone = {};
+    [...p.children].forEach(x => {
+      const own = getComputedStyle(x).counterIncrement, step = [x, ...x.children].flatMap(c => [getComputedStyle(c).counterIncrement, getComputedStyle(c, '::before').counterIncrement]).find(s => s && s !== 'none'); // in a table the first cell counts
+      const m = /^([\w-]+) (-?\d+)$/.exec(step || ''); if (!m) return;
+      if (x.matches('.tc-off,.tc-hide')) gone[m[1]] = (gone[m[1]] || 0) + +m[2];
+      else if (gone[m[1]]) { x.style.setProperty('counter-increment', `${m[1]} ${gone[m[1]] + (own !== 'none' ? +m[2] : 0)}`, 'important'); x.dataset.tcn = ''; gone[m[1]] = 0; }
+    });
+  });
 }
 /* ---------- divide a slide by measuring ---------- */
 const plans = {}; // slide -> { cut: number of blocks on each part, fs: one text size for all its parts }
@@ -397,7 +414,7 @@ const tell = t => { said.textContent = t; };
 function sync() { // the slide changed, or the view did
   const want = mode === 'teach' && !full && !printing && !reading();
   body.classList.toggle('teach', want);
-  if (!want) { if (el) unsize(el); paint(); return; }
+  if (!want) { if (el) { unsize(el); unnumber(); } paint(); return; }
   if (!el) return;
   mark(); setPart(part, part > 0);
 }
