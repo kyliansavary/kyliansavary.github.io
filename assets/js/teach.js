@@ -41,7 +41,7 @@ const LESSONS = {
     19: { hide: '.call.faa', max: 48 },
     21: { parts: ['.stats', 'table.t'], cls: 'tc-big' },
     22: { parts: { by: '.el', n: [3, 2] } },
-    23: { parts: { by: '.el,.call', n: [3, 2, 2] } },
+    23: { parts: { by: '.el,.call', n: [3, 4] } },
     24: { parts: { by: '.er', n: 2 } }
   }
 },
@@ -74,7 +74,7 @@ const LESSONS = {
     27: { hide: '.call.pf,.call.faa', parts: ['.proc', '.stats,.call.tip'] },
     29: { parts: ['.stats', 'table.t'], cls: 'tc-big' },
     30: { parts: ['.el:first-child', '.el:nth-child(2)', '.call.faa,.card', '.stats,.call.poh'] },
-    31: { parts: { by: '.el,.call', n: 1 } },
+    31: { parts: { by: '.el,.call', n: 2 } },
     32: { parts: { by: '.el', n: [2, 2, 3] } },
     33: { parts: { by: '.er', n: 2 } }
   }
@@ -83,7 +83,7 @@ const LESSONS = {
   cites: true,
   slides: {
     1: { hide: '.rmk' },
-    2: { parts: { by: '.el,.rmk', n: [3, 3, 3, 1] } },
+    2: { parts: { by: '.el,.rmk', n: 5 } },
     3: { pic: 62 },
     4: { parts: CLASS, pic: 52 }, 5: { parts: CLASS, pic: 52 }, 6: { parts: CLASS, pic: 52 },
     7: { parts: CLASS, pic: 52 }, 8: { parts: CLASS, pic: 52 }, 9: { parts: CLASS, pic: 52 },
@@ -96,19 +96,20 @@ const LESSONS = {
     15: { parts: { by: '.box', n: [1, 2, 1] } },
     // the exception for the minimum safe airspeed stays beside the finder
     16: { parts: ['.pts li', '.pic,.pts li:last-child'], cls: 'tc-dial' },
-    17: { parts: { by: 'tr.row,.rmk', n: [2, 2, 3, 1] }, cls: 'tc-sua' },
+    17: { parts: { by: 'tr.row,.rmk', n: 4 }, cls: 'tc-sua' },
     23: { parts: { by: '.box', n: 1 } },
     24: { parts: { by: '.box', n: 4 } },
     25: { parts: ['.pts', '.wg'], pic: 50 }, 26: { pic: 50 },
     28: { pic: 50, cls: 'tc-trsa' }, 29: { parts: { by: '.pts li', n: [3, 2] }, pic: 50 }, 30: { parts: { by: '.pts li', n: [2, 1] }, pic: 46 },
-    33: { parts: { by: 'tr.row,.rmk', n: [4, 3, 1] }, cls: 'tc-code' },
+    33: { parts: { by: 'tr.row,.rmk', n: 4 }, cls: 'tc-code' },
     34: { parts: { by: '.pts li', n: 3 }, pic: 56 },
     35: { parts: { by: '.pts li', n: [2, 1, 1, 1] }, show: [0, 2, 3, 4], pic: 48 },
     36: { parts: { by: '.pts li', n: [3, 2] }, pic: 48 },
     37: { parts: { by: '.pts li', n: [2, 2, 1] }, pic: 40 },
-    38: { parts: { by: '.pts li', n: [2, 2] }, pic: 46 },
+    // the picture is the TRSA legend: it is not shown beside military routes and part 93
+    38: { parts: ['.pts li:nth-child(-n+2),.pic', '.pts li:nth-child(n+3)'], pic: 46 },
     39: { parts: { by: '.pts li', n: [1, 1, 3] }, show: [0, 1, 2], pic: 44 },
-    40: { parts: ['.grid2', '.wg'], cls: 'tc-scale' }, 41: { parts: { by: '.pts li', n: [2, 1, 2] }, pic: 52 },
+    40: { cls: 'tc-scale' }, 41: { parts: { by: '.pts li', n: [2, 1, 2] }, pic: 52 },
     42: { parts: { by: 'tr.row', n: [2, 3] } }, 43: { parts: { by: 'tr.row', n: [2, 3] } }
   }
 }
@@ -118,6 +119,10 @@ const LESSONS = {
 const CITE = /\s*\((?:(?:AFH|AIM|IFH|IPPH|PHAK|AIH|RMH|POH|Paragon|step|FAA-|IFH)[\s-]|91\.)(?:[^()]|\([^()]*\))*\)|\s·\s(?:91\.\d+(?:\([a-z0-9]+\))*|AIM \d[\d-]*[a-z]?\d?)(?![\d.])/g;
 /* what the source line says about the numbers or the drawing, not about a book: it stays on the slide in Teach */
 const SCOPE = /illustrative|not to scale|\bexample\b|calculated|rounded|interpolated|decorative/i;
+/* a value stays on one line: "95–100 KIAS", "≈ 2.5 NM", "¾-scale", "14 CFR part 93", "Class D" */
+const VALUE = /e\.g\. [\w-]*\d|14 CFR (?:part )?\d+(?:\.\d+)?|part \d+\b|FL ?\d+|Class [A-G]\b|ACS-\w+|\d[a-z][–-]\d[a-z]\b|(?:[≈±≤≥<>] ?)*[\d½¼¾](?:[\d,.]*[\d½¼¾])?[°’'%]?(?: ?[–-] ?\d(?:[\d,.]*\d)?[°’'%]?)?(?:-scale|\/s)?(?: ?(?:KIAS|KTAS|kts?|knots|NM|SM|ft|feet|RPM|GPH|gal|lb|G|MSL|AGL|minutes?|min|seconds?|hours?|days?|miles?)(?![A-Za-z]))?(?: (?:MSL|AGL)(?![A-Za-z]))?/g;
+/* a note about the drawing is not needed on a part without the drawing */
+const DRAWN = /\bdrawing|side view|profile|decorative/i;
 const MIN = 34, MAX = 52; // text size, in pixels of the 1920 x 1080 stage
 
 const ID = location.pathname.replace(/index\.html$/, '').split('/').filter(Boolean).slice(-2).join('/');
@@ -156,6 +161,26 @@ function cutText(r) {
     }
   });
 }
+/* keep each value on one line; a value may run into bold, as in "≈ <b>2.5 NM" */
+function values() {
+  const soft = /^(B|STRONG|I|EM)$/, runs = new Map();
+  const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement.closest('svg,aside,button,.src,.srcl,.pg,.v,.count,.tc-cut,h1,h2,[data-out],[data-ro],[data-res]') ? 2 : 1 });
+  for (let n; (n = w.nextNode());) { let q = n.parentElement; while (soft.test(q.tagName)) q = q.parentElement; if (!runs.has(q)) runs.set(q, []); runs.get(q).push(n); }
+  runs.forEach(nodes => {
+    const text = nodes.map(n => n.data).join('').replace(/\u00a0/g, ' ').replace(/\u2011/g, '-');
+    [...text.matchAll(VALUE)].filter(m => /[ –/-]/.test(m[0])).reverse().forEach(m => {
+      const spot = k => { let i = 0; while (i < nodes.length - 1 && k > nodes[i].length) k -= nodes[i++].length; return [nodes[i], k]; };
+      let [a, i] = spot(m.index), [b, j] = spot(m.index + m[0].length);
+      if (i === a.length && a !== b) { a = nodes[nodes.indexOf(a) + 1]; i = 0; }
+      const range = document.createRange(), s = document.createElement('tc-nb'); // its own name, so that no rule for a span reaches it
+      range.setStart(a, i); range.setEnd(b, j);
+      if (a === b) { range.surroundContents(s); return; }
+      if (range.cloneContents().querySelector(':not(b,strong,i,em,tc-nb)')) return;
+      s.append(range.extractContents()); range.insertNode(s);
+      [s.previousSibling, s.nextSibling].forEach(x => { if (x && soft.test(x.nodeName) && !x.textContent) x.remove(); });
+    });
+  });
+}
 function mark() {
   const r = rule();
   if (!el.dataset.tc) {
@@ -167,6 +192,7 @@ function mark() {
       const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), t = []; while (w.nextNode()) t.push(w.currentNode);
       t.forEach(n => { if (/\w-\w/.test(n.data)) n.replaceWith(...n.data.split(/(\S*\w-\w\S*)/).map((x, i) => { if (!(i % 2)) return x; const s = document.createElement('span'); s.className = 'tc-nb'; s.textContent = x; return s; })); });
     });
+    values();
     if (r.cls) el.classList.add(r.cls);
     const scope = [...el.querySelectorAll('.src,.srcl')].flatMap(x => x.textContent.replace(/^\s*SOURCE\s*/, '').split(' · ')).filter(x => SCOPE.test(x))
       .map(x => { const m = /\(([^()]*)\)\s*$/.exec(x); return (m && SCOPE.test(m[1]) ? m[1] : x).trim(); });
@@ -182,6 +208,16 @@ function mark() {
     const list = all(el, p.by), n = [].concat(p.n); parts = [];
     for (let i = 0, k = 0; i < list.length; k++) { const c = n[Math.min(k, n.length - 1)]; parts.push(list.slice(i, i + c)); i += c; }
   }
+}
+/* the note "not to scale": under the drawing, else on a line of its own; only on the parts it is about */
+function scope() {
+  const note = el.querySelector('.tc-scope'); if (!note) return;
+  const t = note.textContent, seen = () => [...el.children].filter(x => x !== note && x.offsetHeight).map(x => x.innerText).join(' ');
+  note.hidden = DRAWN.test(t) ? ![...el.querySelectorAll('svg')].some(x => x.clientWidth > 200) : /^example.*calculated/.test(t) && !/example|calculated/i.test(seen());
+  const pic = !note.hidden && [...el.querySelectorAll('.tc-pic')].find(x => x.offsetWidth > 500);
+  el.classList.toggle('tc-under', !!pic); el.classList.toggle('tc-noted', !note.hidden && !pic);
+  note.style.left = pic ? placeOf(pic)[1] + 'px' : ''; note.style.width = pic ? pic.offsetWidth + 'px' : '';
+  el.style.setProperty('--tc-note', note.offsetHeight + 14 + 'px');
 }
 /* show one part: its elements stay, the other parts' go, and so does a box or column left empty */
 function setPart(i, moving) {
@@ -199,17 +235,18 @@ function setPart(i, moving) {
     }
   });
   el.querySelectorAll('.grid,.errs,.grid2,.tc-cards').forEach(g => { const n = [...g.children].filter(c => c.offsetHeight).length; g.style.setProperty('--tc-cols', Math.max(1, Math.min(2, n))); });
+  scope();
   fit(); paint(); place();
 }
 
 /* ---------- size: the largest type that fits, never under MIN ---------- */
 const placeOf = x => { let t = 0, l = 0; for (let q = x; q && q !== el; q = q.offsetParent) { t += q.offsetTop; l += q.offsetLeft; } return [t, l]; };
 function overflow() { // stage pixels past the free area; layout only, so running animations do not matter
-  let over = 0;
+  let over = 0; const note = el.querySelector('.tc-scope'), room = note ? note.offsetHeight + 14 : 0;
   el.querySelectorAll('*').forEach(x => {
-    if (!(x instanceof HTMLElement) || !x.offsetHeight || /^(B|I|SPAN|SMALL)$/.test(x.tagName) || x.closest('.src,.srcl,.pg,aside,.tc-pic,.ticker,.hud,.tc-scope') && !x.matches('.tc-pic')) return;
+    if (!(x instanceof HTMLElement) || !x.offsetHeight || /^(B|I|SPAN|SMALL|TC-NB)$/.test(x.tagName) || x.closest('.src,.srcl,.pg,aside,.tc-pic,.ticker,.hud,.tc-scope') && !x.matches('.tc-pic')) return;
     const [t, l] = placeOf(x);
-    over = Math.max(over, t + x.offsetHeight - 984, l + x.offsetWidth - 1850, x.matches('td,th,.stat,.card,.call,.er') ? x.scrollWidth - x.clientWidth - 1 : 0);
+    over = Math.max(over, t + x.offsetHeight - 984 + (room && (el.classList.contains('tc-noted') || el.classList.contains('tc-under') && x.matches('.tc-pic')) ? room : 0), l + x.offsetWidth - 1850, x.matches('td,th,.stat,.card,.call,.er') ? x.scrollWidth - x.clientWidth - 1 : 0);
   });
   return over;
 }
@@ -252,11 +289,14 @@ function build() {
   addEventListener('resize', () => requestAnimationFrame(place)); new ResizeObserver(place).observe(nav);
   if (document.fonts) document.fonts.ready.then(() => { fit(); place(); });
 }
+/* is there more on the slide than Teach shows? A section slide shows everything already */
+const left = () => !!el && (parts.length > 1 || [...el.querySelectorAll('.tc-hide,.tc-cut,.codes,.src,.srcl,figcaption,.cap,.proc .co')].some(x => x.textContent.trim() && !x.closest('aside')));
 function paint() {
   const t = on(), [a, b] = nav.querySelectorAll('.tc-switch button');
   a.setAttribute('aria-pressed', t); b.setAttribute('aria-pressed', !t);
   const back = full && mode === 'teach' && !printing && !reading(); // the full slide, for a moment: the button leads back
   bar.hidden = !t && !back; bar.classList.toggle('tc-back', back);
+  bar.querySelector('.tc-more').hidden = !back && !left();
   bar.querySelector('.tc-more').firstChild.data = back ? 'Back to large type ' : 'More on this slide ';
   bar.querySelector('.tc-count').innerHTML = t && parts.length > 1 ? `Part <b>${part + 1}</b> of ${parts.length}` : '';
 }
@@ -268,8 +308,6 @@ function place() {
   const side = n.height > innerHeight / 2, above = innerWidth < 700;
   bar.style.setProperty('--tc-bottom', (side ? 0 : Math.round(above ? innerHeight - n.top + 8 : innerHeight - (n.top + n.bottom) / 2 - 22)) + 'px');
   bar.style.setProperty('--tc-left', Math.max(8, Math.round(s.left + (L.engine === 'flight' ? 110 : 250) * k)) + 'px');
-  const b = bar.getBoundingClientRect(); // the note about the drawing sits between the bar and the buttons
-  stage.style.setProperty('--tc-scope', (b.width && b.top < s.bottom - 2 ? Math.ceil((b.right - s.left) / k) + 24 : L.engine === 'flight' ? 110 : 250) + 'px');
 }
 const tell = t => { said.textContent = t; };
 
@@ -295,7 +333,7 @@ function choose(m) {
 }
 const flip = () => choose(on() ? 'study' : 'teach');
 function more() {
-  if (mode !== 'teach' || reading()) return;
+  if (mode !== 'teach' || reading() || (!full && !left())) return;
   full = !full; rebuild(); tell(full ? 'The full slide. Press E, or go on, to return to large type.' : 'Teach view: large type.');
 }
 function moved(i) {

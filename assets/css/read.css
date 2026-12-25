@@ -2,7 +2,8 @@
 #slp-read,.rv-dlg,.rv-offer{--bg:#080e1a;--card:#152138;--line:#34435c;--ink:#eef3fa;--ink2:#d3dceb;--mut:#a9b7ca;--cy:#2ad8f0;
   font:400 17px/1.5 Barlow,"Segoe UI",system-ui,sans-serif;color:var(--ink2);letter-spacing:normal;text-align:left;text-transform:none}
 #slp-read{display:none;position:fixed;inset:0;z-index:21;overflow:hidden auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--bg);outline:0;
-  user-select:text;-webkit-user-select:text;cursor:auto;touch-action:auto;-webkit-text-size-adjust:100%}
+  user-select:text;-webkit-user-select:text;cursor:auto;touch-action:auto;-webkit-text-size-adjust:100%;
+  scroll-padding-top:70px} /* under the bar: the browser holds the reader's place by what is below it */
 .lt-read #slp-read{display:block}
 #slp-read *,.rv-dlg *{box-sizing:border-box}
 
@@ -73,6 +74,8 @@
 #slp-read .rv-key .rv-fig{margin:0}#slp-read .rv-key .rv-pic{padding:0;border:0;background:none}
 #slp-read .rv-zoom{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:6px 2px;border:0;background:none;font:600 16px/1.2 Barlow,system-ui,sans-serif;color:var(--cy);cursor:pointer}
 #slp-read .rv-zoom::before{content:"";width:16px;height:16px;border:2px solid;border-radius:50%;background:linear-gradient(currentColor 0 0) 50%/8px 2px no-repeat,linear-gradient(currentColor 0 0) 50%/2px 8px no-repeat}
+#slp-read .rv-cap+.rv-cap{margin-top:10px}
+#slp-read .rv-steps{margin:4px 0 0;font-size:16px;line-height:1.4}#slp-read .rv-steps>li{margin-bottom:4px}
 #slp-read .rv-cap{margin:4px 0 0;font-size:16px;line-height:1.4;color:var(--mut)}
 /* empty copies of the drawing's parents bring no shading of their own */
 .rv-sh::before,.rv-sh::after{content:none!important}

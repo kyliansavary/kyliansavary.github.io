@@ -24,7 +24,7 @@ const meta=$('#deck-meta')?JSON.parse($('#deck-meta').textContent):{};
 const slides=$$('#slides>section');
 slides.forEach((s,i)=>{s.classList.add('s');s.dataset.i=i});
 const stage=$('#stage'),vp=$('#vp');
-stage.insertAdjacentHTML('afterbegin',`<canvas id="amb"></canvas><div id="hud"><span class="nm">${meta.title||''}</span><span class="ac">· ${meta.aircraft||'Piper Pilot 100i · PA-28-181'}</span><span class="codes">${(meta.codes||[]).map(c=>`<span>${c}</span>`).join('')}</span></div><div id="pg"></div>`);
+stage.insertAdjacentHTML('afterbegin',`<canvas id="amb"></canvas><div id="hud"><span class="nm">${(meta.title||'').replace(/ \(Seminole\)$/,'')}</span><span class="ac">· ${meta.aircraft||'Piper Pilot 100i · PA-28-181'}</span><span class="codes">${(meta.codes||[]).map(c=>`<span>${c}</span>`).join('')}</span></div><div id="pg"></div>`);
 slides.forEach((s,i)=>{s.dataset.pg=`${meta.title||document.title} · ${i+1} / ${slides.length}`;stage.appendChild(s)});
 /* '100i' keeps its small i inside capitalised labels */
 (()=>{const w=document.createTreeWalker(stage,NodeFilter.SHOW_TEXT),hit=[];while(w.nextNode()){const n=w.currentNode;if(/100i/.test(n.data)&&n.parentElement&&!n.parentElement.closest('svg,script,style,aside'))hit.push(n)}

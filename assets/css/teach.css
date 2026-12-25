@@ -19,7 +19,7 @@ body.tc-on .s>.srcl{bottom:14px;right:var(--tc-room,530px);-webkit-line-clamp:no
 
 #tc-bar{position:fixed;left:var(--tc-left,14px);bottom:var(--tc-bottom,10px);z-index:21;display:flex;align-items:center;gap:16px;font:500 20px/1 Barlow,system-ui,sans-serif;color:#e8eef6}
 #tc-bar[hidden]{display:none}
-.tc-count:empty{display:none}
+.tc-count:empty,.tc-more[hidden]{display:none}
 .tc-count b{color:#3fe08f;font-weight:700}
 .tc-more{min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.34);border-radius:12px;background:#0a101c;color:#e8eef6;font:600 16px/1 Barlow,system-ui,sans-serif;cursor:pointer;touch-action:manipulation}
 .tc-more:hover{background:#1b2b4a}
@@ -60,8 +60,11 @@ html body.teach.tc-on #stage :is(.tc-hide,.tc-off,.tc-void,.tc-cut),body.teach #
 body.teach .s>.kick,body.teach .s.title .codes,body.teach .s>:is(.src,.srcl,.hd),body.teach .hero>.hd,body.teach #hud>:not(.nm),
 body.teach figcaption,body.teach .pic .cap,body.teach .proc .co{display:none!important}
 
-/* "not to scale", "example headings", "calculated for 90 KTAS": beside the buttons, never left out */
-body.teach .tc-scope{position:absolute;left:var(--tc-scope,640px);right:var(--tc-room,530px);bottom:26px;margin:0;font:500 24px/1.2 Barlow,sans-serif;color:#c6cfdd}
+/* "not to scale", "example headings", "calculated for 90 KTAS": on a line of its own above the buttons, never left out */
+body.teach .tc-scope{position:absolute;left:104px;bottom:96px;max-width:1720px;margin:0;font:500 34px/1.15 Barlow,sans-serif;color:#c6cfdd}
+body.teach .tc-scope[hidden]{display:none}
+body.teach .s.tc-noted:not(.title):not(.section):not(.ty-title){padding-bottom:calc(96px + var(--tc-note,54px))}
+body.teach .tc-under .tc-pic{margin-bottom:var(--tc-note,54px)}
 
 /* ---------- Teach: large type ---------- */
 body.teach .s{--tc-gap:calc(var(--tc-fs)*.55)}
@@ -122,7 +125,7 @@ body.teach .s.section h2{font-size:128px!important}
 body.teach .tc-stack .row{flex:none;margin-top:34px!important}
 body.teach .tc-wide .row>.col:first-child{flex-grow:1.45}
 body.teach .tc-big .stats{margin:auto 0}
-body.teach .tc-nb{white-space:nowrap}
+body.teach :is(.tc-nb,tc-nb){white-space:nowrap}
 /* drawings whose larger labels need a little more room */
 body.teach .tc-road .lbl:is([y="60"],[y="40"]){transform:translateY(-14px)}
 body.teach .tc-road .lbl:is([y="560"],[y="520"],[y="410"]){transform:translateY(8px)}
@@ -191,10 +194,12 @@ body.teach .tc-dial .tc-pic{flex:1 1 auto!important}
 body.teach .tc-dial .wg svg{max-width:560px!important}
 body.teach .tc-dial .wg svg [data-u]{font:600 24px Barlow,sans-serif;fill:#d6deea}
 body.teach [data-ro]{font-size:var(--tc-fs)!important}
-body.teach .tc-scale .box [style*="600 26px"]{font:600 44px Barlow,sans-serif!important}
+body.teach .tc-scale .grid2{flex:none!important}
+body.teach .tc-scale .box{gap:.25em!important;padding:20px 26px}
+body.teach .tc-scale .box [style*="600 26px"]{font:600 40px Barlow,sans-serif!important}
 body.teach .tc-scale .box [style*="600 18px"]{font:600 36px Barlow,sans-serif!important}
-body.teach .tc-scale .alt2k{font-size:72px}
-body.teach .tc-scale .wg{gap:34px}
+body.teach .tc-scale .alt2k{font-size:64px;line-height:1.05}
+body.teach .tc-scale .wg{gap:12px}
 body.teach .tc-scale .sl{grid-template-columns:auto 1fr 150px;font-size:var(--tc-fs)}
 body.teach .tc-scale .sl output{font:700 56px Barlow,sans-serif}
 body.teach .tc-scale [data-res]{font-size:var(--tc-fs)!important}

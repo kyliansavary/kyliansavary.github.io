@@ -32,7 +32,7 @@ const SAY=[
 ["light gun","light signals"],["radio call","communications"],["traffic circuit","traffic pattern"],
 ["ils","precision approach"],["vor approach","nonprecision approach"],["circle to land","circling approach"],["non precision","nonprecision"],["partial panel","loss of primary flight instrument"],
 ["compass turn","magnetic compass"],["mag compass","magnetic compass"],["magneto","mags"],
-["xc","cross-country"],["w and b","weight balance"],["wb","weight balance"],["cg","center of gravity"],["aoa","angle of attack"],
+["xc","cross-country"],["bravo","class b"],["class bravo","class b"],["class charlie","class c"],["class delta","class d"],["class echo","class e"],["class golf","class g"],["w and b","weight balance"],["wb","weight balance"],["cg","center of gravity"],["aoa","angle of attack"],
 ["wx","weather"],["cockpit","flight deck"],["o2","oxygen"],["checkride","practical test"],["flight test","practical test"],["bfr","flight review"],["signoff","endorsement"],["sign off","endorsement"],
 ["manuever","maneuver"],["manoeuvre","maneuver"],["maneuver speed","maneuvering speed"],["ifr","instrument"]
 ];
@@ -118,6 +118,44 @@ function find(vs){
   }
   return res.sort((a,b)=>a.best-b.best||(a.best<9?a.at-b.at:(b.near-a.near||b.exact-a.exact||Math.min(b.top,5)-Math.min(a.top,5)||b.S.length-a.S.length||a.at-b.at)));
 }
+/* Nothing has every word: the lessons and slides that have the most of them. A rare word counts
+   more than a common one, so "required documents" goes to documents. When only common words of
+   the search are found, nothing is shown. */
+const ASK=new Set('what whats how when where which who why do does did can could should i im my me we you your it if there need needs best good find explain tell about'.split(' '));
+/* a search that starts like a question */
+const asks=/^\s*(what|whats|how|when|where|which|who|why|do|does|did|can|could|should)[’'\s]/i;
+const plain=vs=>vs.map(v=>v.filter(t=>!ASK.has(t))).filter(v=>v.length);
+function closest(vs){
+  const same=(t,L)=>L.some(w=>t.length<3?w===t:hit(t,w)),
+    heavy={},all=IX.reduce((a,o)=>a+o.S.length,0);
+  for(const t of new Set(vs.flat())){
+    let n=0;for(const o of IX) for(const s of o.S) if(same(t,s.T)||same(t,s.W)) n++;
+    heavy[t]=n?Math.log(1+all/(n+1)):5;
+  }
+  const res=[];
+  for(const o of IX){
+    let score=0;const slides=new Map();
+    for(const v of vs){
+      const full=v.reduce((a,t)=>a+heavy[t],0),named=v.filter(t=>same(t,o.alt)),seen=new Set(named);let top=0;
+      for(const s of o.S){
+        let q=0;for(const t of v){const p=same(t,s.T)?1:same(t,s.W)||same(t,s.R)?.85:0;if(p){q+=p*heavy[t];seen.add(t)}}
+        if(!q) continue;
+        /* a slide called little else, such as "Documents to carry", first */
+        const own=s.T.filter(w=>!SMALL.has(w)&&!ASK.has(w));
+        q=q/full*(1+.4*own.filter(w=>v.some(t=>same(t,[w]))).length/(own.length||1));
+        top=Math.max(top,q);if(!(slides.has(s.n)&&slides.get(s.n).q>=q)) slides.set(s.n,{s,q,reg:[]});
+      }
+      const sum=a=>a.reduce((n,t)=>n+heavy[t],0)/full;
+      score=Math.max(score,sum([...seen])*.15+Math.max(top,sum(named))*.85);
+    }
+    if(score) res.push({x:o.x,at:o.at,score,best:9,S:[...slides.values()]});
+  }
+  const most=Math.max(0,...res.map(o=>o.score));
+  if(most<.35) return [];
+  const q=Math.max(0,...res.flatMap(o=>o.S.map(s=>s.q)));
+  for(const o of res) o.S=o.S.filter(s=>s.q>=q*.7).sort((a,b)=>a.s.n-b.s.n);
+  return res.filter(o=>o.score>=most*.65&&(o.S.length||o.score>=most*.9)).sort((a,b)=>b.score-a.score||b.S.length-a.S.length||a.at-b.at).slice(0,6);
+}
 /* one letter wrong, missing, extra or swapped (two in a long word) */
 function dist(a,b,max){
   if(Math.abs(a.length-b.length)>max) return 9;
@@ -189,11 +227,17 @@ function draw(){
   $('browse').hidden=on;$('results').hidden=!on;
   if(!on){clearTimeout(say);$('live').textContent='';return}
   index();
-  let vs=ways(q),note='';R=find(vs);
-  if(!R.length){const s=spell(q);if(s){vs=ways(s);R=find(vs);if(R.length)note=` for “${s}”`}}
+  let vs=ways(q),note='';if(asks.test(q)&&plain(vs).length) vs=plain(vs);R=find(vs);
+  if(!R.length){const s=spell(q);if(s){vs=ways(s);R=find(vs);note=` for “${s}”`}}
+  let near=false;
+  if(!R.length){
+    /* a question: "what is a stall" is a search for stall */
+    const p=plain(vs);
+    if(p.length){R=find(p);if(!R.length){R=closest(p);near=R.length>0}if(R.length) vs=p}
+  }
   T=[...new Set(vs.flat())];
   const n=R.reduce((a,r)=>a+r.S.length,0),named=R.filter(r=>r.best<9).length;
-  const msg=R.length?[count(R.length,'lesson'),n?count(n,'matching slide'):''].filter(Boolean).join(', ')+note:'No lessons match “'+q+'”';
+  const msg=near?`No lesson or slide title has all these words${note&&' ('+note.trim()+')'}. Closest matches:`:R.length?[count(R.length,'lesson'),n?count(n,'matching slide'):''].filter(Boolean).join(', ')+note:'No lesson or slide title matches “'+q+'”';
   $('count').textContent=msg;
   clearTimeout(say);say=setTimeout(()=>{$('live').textContent=msg},600);
   $('none').hidden=!!R.length;

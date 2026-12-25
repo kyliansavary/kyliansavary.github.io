@@ -10,7 +10,7 @@ The site is plain HTML with no build step. GitHub Pages publishes it at https://
 
 ## Before each publish
 
-Run `node tools/check.js` (needs Node and Playwright with Chromium; a few minutes, less on an idle computer). It opens all 127 lessons, 21 of them the Seminole versions, and walks every slide.
+Run `node tools/check.js` (needs Node and Playwright with Chromium; about a minute (or in halves: `--only=lessons/` and `--only=maneuvers/`), less on an idle computer). It opens all 127 lessons, 21 of them the Seminole versions, and walks every slide.
 
 - Errors stop the publish (exit 1): script errors, missing files, broken links, slide counts or titles that do not match the home page. `node tools/titles.js` puts counts and titles right.
 - Warnings do not: dated items past or near their date, main text under 20 px, slides over 150 words, slides with no source line. Add `--all` to list them.

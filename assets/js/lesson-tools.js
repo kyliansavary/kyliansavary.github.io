@@ -41,7 +41,8 @@ const button = (label, fn, cls = 'lt-btn') => { const b = make(`<button type="bu
 function dialog(cls, label) {
   const d = make(`<dialog class="lt-dialog ${cls}" aria-modal="true" aria-label="${label}"></dialog>`);
   // nothing done inside a panel may reach the slide engine
-  ['keydown', 'click', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'wheel'].forEach(t => d.addEventListener(t, e => e.stopPropagation(), { passive: true }));
+  d.addEventListener('keydown', e => { if (d.open) e.stopPropagation(); }); // just closed: focus can still be here for a frame, and the key belongs to the lesson
+  ['click', 'touchstart', 'touchmove', 'touchend', 'pointerdown', 'pointerup', 'wheel'].forEach(t => d.addEventListener(t, e => e.stopPropagation(), { passive: true }));
   d.addEventListener('cancel', e => { e.preventDefault(); close(); }); // Esc, and Back on Android
   d.addEventListener('close', shut);
   body.append(d);
@@ -51,7 +52,7 @@ function show(d) {
   close(); body.classList.add('lt-open'); d.showModal(); d.scrollTop = 0;
   (d.querySelector('h2') || d).focus({ preventScroll: true });
 }
-function close() { document.querySelectorAll('dialog.lt-dialog[open]').forEach(d => d.close()); shut(); }
+function close() { document.querySelectorAll('dialog.lt-dialog[open]').forEach(d => { d.close(); if (d.contains(document.activeElement)) document.activeElement.blur(); }); shut(); }
 // another script's panel (reading view, handout) may still be open underneath
 function shut() { if (!document.querySelector('dialog[open]')) body.classList.remove('lt-open'); }
 const closer = d => { d.onclick = e => { if (e.target === d) close(); }; return button('Close', close, 'lt-btn lt-x'); };

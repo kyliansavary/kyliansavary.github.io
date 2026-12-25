@@ -342,11 +342,14 @@ function column(root) {
   /* the attitude indicator of the flight lessons: shown at its steepest attitude, with every caption */
   function attitude(el, to) {
     const svg = el.querySelector('svg'); if (!svg) return;
-    if (el._ai) { const q = (el.dataset.seq || `${el.dataset.pitch || 0},${el.dataset.bank || 0}`).split(';').map(v => v.split(',').map(Number)); let j = 0; q.forEach((v, k) => { if (Math.abs(v[0]) + Math.abs(v[1]) > Math.abs(q[j][0]) + Math.abs(q[j][1])) j = k; }); el._ai.set(...q[j]); }
+    const q = (el.dataset.seq || `${el.dataset.pitch || 0},${el.dataset.bank || 0}`).split(';').map(v => v.split(',').map(Number)); let j = 0;
+    q.forEach((v, k) => { if (Math.abs(v[0]) + Math.abs(v[1]) > Math.abs(q[j][0]) + Math.abs(q[j][1])) j = k; });
+    if (el._ai) el._ai.set(...q[j]);
     const c = picture(svg); c.style.cssText = 'display:block;width:100%;height:auto;aspect-ratio:1';
-    const caps = [...new Set([el.dataset.cap, ...(el.dataset.caps || '').split('|')].map(tidy).filter(Boolean))];
+    const caps = (el.dataset.caps || '').split('|').map(tidy), now = tidy(el.dataset.cap) || caps[j] || '', steps = caps.filter(Boolean);
     const f = frame(shells(svg, c), to, { w: 400, h: 400, small: 18, tiny: { w: 260 } });
-    if (caps.length) f.append(mk('p', 'rv-cap', caps.join(' · ')));
+    if (now) f.append(mk('p', 'rv-cap', now)); // the words for the attitude in the drawing, then every step on its own line
+    if (steps.length > 1) { const u = mk('ol', 'rv-ol rv-steps'); steps.forEach(t => u.append(mk('li', '', t))); f.append(mk('p', 'rv-cap', 'In order:'), u); }
     if ((el.dataset.seq || '').includes(';')) live.add(el);
   }
   function frame(node, to, o) {
@@ -409,8 +412,11 @@ function zoom(fig) {
 }
 function dialog(d) {
   d.setAttribute('aria-modal', 'true'); body.append(d);
-  d.addEventListener('close', () => { if (!document.querySelector('dialog[open]')) body.classList.remove('lt-open'); });
-  ['click', 'touchstart', 'touchend', 'pointerdown', 'keydown'].forEach(t => d.addEventListener(t, e => e.stopPropagation(), { passive: true }));
+  const done = () => { if (!document.querySelector('dialog[open]')) body.classList.remove('lt-open'); }, close = d.close.bind(d);
+  d.close = () => { close(); done(); }; // at once: the close event comes a frame later, and a key pressed before it would be lost
+  d.addEventListener('close', done);
+  d.addEventListener('keydown', e => { if (d.open) e.stopPropagation(); });
+  ['click', 'touchstart', 'touchend', 'pointerdown'].forEach(t => d.addEventListener(t, e => e.stopPropagation(), { passive: true }));
 }
 function open(d) { body.classList.add('lt-open'); d.showModal(); }
 
@@ -429,10 +435,11 @@ function engine() {
   const cur = () => { const m = /^#s?(\d+)$/.exec(location.hash); return m ? m[1] - 1 : 0; };
   return { o: null, raw: { cur, go: D.go }, total: S.length, title: i => tidy(S[i].title), notes: i => String(S[i].notes || S[i].nt || '').split(/\n+/).filter(t => t.trim()).map(esc).join(''), el: i => cur() === i ? [...stage.querySelectorAll('section.s:not(.leaving)')].pop() : null, go: D.go };
 }
-let visiting = false, visited = false, line = Promise.resolve();
+let visiting = false, visited = false, cut = false, going = false, line = Promise.resolve();
 document.addEventListener('lesson:slide', e => { // visits are private; a slide change from outside becomes a scroll
+  if (mine) return; // the reader's own place, also while a slide is being visited
   if (visiting) e.stopImmediatePropagation();
-  else if (reading && !mine) { if (e.detail.i !== at) goto(e.detail.i); }
+  else if (reading) { if (e.detail.i !== at) goto(e.detail.i); }
 }, true);
 
 const rest = root => root.getAnimations && root.getAnimations({ subtree: true }).forEach(a => { try { if (a.effect.getComputedTiming().endTime !== Infinity) a.finish(); } catch (e) { /* endless: left alone */ } });
@@ -444,10 +451,10 @@ async function visit(i) {
     /* letters that spin into place and counters need a moment: wait until the words stop changing */
     let last = Date.now(); const start = last, mo = new MutationObserver(() => { last = Date.now(); });
     mo.observe(el, { childList: true, characterData: true, subtree: true });
-    do { await wait(60); rest(el); } while (Date.now() - last < 260 && Date.now() - start < 2200);
+    do { await wait(60); rest(el); } while (!cut && Date.now() - last < 260 && Date.now() - start < 2200);
     mo.disconnect(); heads.forEach(([n, t]) => { if (n.data !== t && n.data.length === t.length) n.data = t; }); // a heading caught half decoded
-    return el.isConnected ? el : null;
-  } finally { visiting = false; visited = true; if (reading) { still(true); address(); } }
+    return cut ? undefined : el.isConnected ? el : null; // undefined: the reader left part way, build it another time
+  } finally { visiting = false; visited = true; cut = false; if (reading) { still(true); address(); } }
 }
 const slide = i => (line = line.then(() => make(i), () => make(i))); // one at a time
 async function make(i) {
@@ -458,7 +465,7 @@ async function make(i) {
     (el._fp || []).forEach(f => f.set && f.set(1)); (el._pfd || []).forEach(p => p.set && p.set(1));
     try { return column(el); } finally { if (!had) el.classList.remove('on'); }
   }
-  el = await visit(i); return el ? column(el) : null;
+  el = await visit(i); return el ? column(el) : el;
 }
 
 /* ====================================================================
@@ -483,6 +490,8 @@ function shell() {
   foot.append(btn('rv-b', 'Back to the first slide', () => goto(0))); rv.append(foot);
   body.append(rv);
   let tick = 0; rv.addEventListener('scroll', () => { if (!tick) tick = RAF(() => { tick = 0; watch(); }); }, { passive: true });
+  ['touchstart', 'pointerdown', 'wheel', 'keydown'].forEach(t => rv.addEventListener(t, () => { pin = -1; }, { passive: true }));
+  rv.addEventListener('load', () => { if (pin >= 0 && pin === at) land(at); }, true); // a picture came in above it
   rv.addEventListener('click', e => { const p = e.target.closest('.rv-pic'); if (p && !p.parentNode.matches('.rv-tiny') && !e.target.closest('a')) zoom(p.parentNode); });
 }
 function fill(i, r) {
@@ -497,9 +506,10 @@ function fill(i, r) {
   const n = eng.notes(i), box = mk('section', 'rv-notes'); box.innerHTML = n;
   box.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); box.querySelectorAll('[style]').forEach(e => e.removeAttribute('style')); box.querySelectorAll('script,style').forEach(e => e.remove());
   if (tidy(box.textContent)) { box.prepend(mk('h3', 'rv-nh', 'Explanation')); c.append(box); }
-  if (above && !CSS.supports('overflow-anchor', 'auto')) rv.scrollTop += a.offsetHeight - before; // Safari does not hold the reader's place itself
+  if (pin === at) land(at); // the slide just jumped to stays under the bar while the ones above it fill in
+  else if (above && !CSS.supports('overflow-anchor', 'auto')) rv.scrollTop += a.offsetHeight - before; // Safari does not hold the reader's place itself
 }
-let busy = false;
+let busy = false, pin = -1; // pin: the slide jumped to, until the reader moves the page
 async function work() { // builds the slide being read, then the ones around it
   if (busy) return; busy = true;
   try {
@@ -509,7 +519,8 @@ async function work() { // builds the slide being read, then the ones around it
       if (next === undefined) break;
       built[next] = 1; let r = null;
       try { r = await slide(next); } catch (e) { console.error('reading view, slide', next + 1, e); }
-      if (reading || r) fill(next, r); await wait(0);
+      if (r === undefined) built[next] = 0; else fill(next, r);
+      await wait(0);
     }
   } finally { busy = false; }
 }
@@ -526,14 +537,15 @@ function mark() {
   rv.querySelector('.rv-where').setAttribute('aria-label', `Slide ${at + 1} of ${eng.total}. Choose a slide`);
   rv.querySelector('.rv-prog').style.transform = `scaleX(${(at + 1) / eng.total})`;
   work(); clearTimeout(quiet);
-  quiet = setTimeout(() => { if (!reading || told === at) return; told = at; // save the place once the reader has stopped here
-    mine = true; document.dispatchEvent(new CustomEvent('lesson:slide', { detail: { i: at } })); mine = false;
+  quiet = setTimeout(() => { if (!reading || told === at) return; place(); // save the place once the reader has stopped here
     if (!busy) address(); }, 500);
 }
+const place = () => { told = at; mine = true; document.dispatchEvent(new CustomEvent('lesson:slide', { detail: { i: at } })); mine = false; };
 const address = () => { try { history.replaceState(null, '', (/^#s\d/.test(location.hash) ? '#s' : '#') + (at + 1)); } catch (e) { /* too many in a short time */ } };
+const land = i => rv.scrollTo({ top: i ? arts[i].offsetTop - rv.querySelector('.rv-bar').offsetHeight - 6 : 0, behavior: 'instant' });
 function goto(i, focus) {
-  i = Math.max(0, Math.min(eng.total - 1, i | 0)); const bar = rv.querySelector('.rv-bar').offsetHeight;
-  rv.scrollTo({ top: i ? arts[i].offsetTop - bar - 6 : 0, behavior: 'instant' }); at = i; mark();
+  i = Math.max(0, Math.min(eng.total - 1, i | 0));
+  land(i); at = pin = i; mark();
   if (focus) arts[i].querySelector('.rv-t').focus({ preventScroll: true });
 }
 function jump() {
@@ -561,6 +573,15 @@ function still(on) {
     w.forEach(([n, f]) => freed.set(n, RAF(f)));
   }
 }
+/* the moving backdrop behind the slides is hidden while reading, so nothing slows it down: without this its frames pile up
+   in the graphics chip while slides are visited, and the page freezes when the slides come back */
+const GL = [window.WebGLRenderingContext, window.WebGL2RenderingContext].filter(Boolean).map(C => [C.prototype, {}]);
+function backdrops(on) {
+  GL.forEach(([p, was]) => ['drawArrays', 'drawElements', 'drawArraysInstanced', 'drawElementsInstanced'].forEach(k => {
+    if (on && p[k]) { const f = was[k] = p[k]; p[k] = function (...a) { if (this.canvas.parentNode !== stage) f.apply(this, a); }; }
+    else if (!on && was[k]) { p[k] = was[k]; delete was[k]; }
+  }));
+}
 const pill = document.getElementById('sndpill'); let AC = null, muted = false;
 function hush(on) { // no lesson music or slide sounds while reading; they come back with the slides
   if (!pill) return;
@@ -570,20 +591,23 @@ function hush(on) { // no lesson music or slide sounds while reading; they come 
 function enter() {
   if (reading || !eng) return;
   if (!rv) shell();
-  const i = eng.raw.cur(); reading = true; turned = false; hush(true); if (!visiting) still(true);
+  const i = going ? at : eng.raw.cur(); // going: turned back before the slides had caught up
+  reading = true; turned = false; hush(true); backdrops(true); if (!visiting) still(true);
   body.classList.add('lt-read'); vp.inert = true; vp.setAttribute('aria-hidden', 'true');
   if (eng.o) { eng.o.cur = () => at; eng.o.go = n => goto(n); }
   told = i; offered(); goto(i); rv.focus({ preventScroll: true });
 }
 function leave() {
   if (!reading) return Promise.resolve();
+  if (told !== at) place(); // left before the half second was up
   reading = false; clearTimeout(quiet); body.classList.remove('lt-read'); vp.inert = false; vp.removeAttribute('aria-hidden');
   if (eng.o) { eng.o.cur = eng.raw.cur; eng.o.go = eng.raw.go; }
   document.querySelectorAll('dialog.rv-dlg[open]').forEach(d => d.close());
-  hush(false); still(false); const i = at; let n = 0;
-  offered();
+  if (visiting) cut = true; // do not make the reader wait for a slide being built behind the page
+  hush(false); backdrops(false); still(false); const i = at; let n = 0;
+  offered(); going = true;
   return new Promise(done => { // done: the slide on the stage is the one that was being read
-    (function back() { if (visiting && n++ < 60) { setTimeout(back, 50); return; } if (!reading) { if (visited || eng.raw.cur() !== i) eng.raw.go(i); visited = false; } done(); })();
+    (function back() { if (visiting && n++ < 150) { setTimeout(back, 20); return; } if (!reading) { if (visited || eng.raw.cur() !== i) eng.raw.go(i); visited = false; } going = false; done(); })();
   });
 }
 function offered() { offer.hidden = reading || !PHONE.matches; if (item) item.style.display = offer.hidden ? 'none' : ''; }
@@ -608,7 +632,7 @@ function start() {
   PHONE.addEventListener('change', turn); turn();
   if (PHONE.matches && TOUCH && window.top === window && store.get() !== '0') enter();
 }
-window.__read = { open: enter, close: leave, get on() { return reading; }, build: async i => { if (!built[i]) { built[i] = 1; fill(i, await slide(i)); } return arts[i]; } };
+window.__read = { open: enter, close: leave, get on() { return reading; }, build: async i => { if (!built[i]) { built[i] = 1; let r; do r = await slide(i); while (r === undefined); fill(i, r); } return arts[i]; } };
 document.addEventListener('lesson:ready', () => start());
 start(); if (!eng) addEventListener('load', () => start());
 })();

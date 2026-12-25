@@ -54,6 +54,12 @@ function deck(o) {
   const ov = $('ov'), notes = $(o.notesId || 'notes'), last = () => o.total() - 1;
   const next = () => { if (o.step && o.step(1)) return; if (o.cur() < last()) o.go(o.cur() + 1); else fire('lesson:end'); };
   const prev = () => { if (o.step && o.step(-1)) return; if (o.cur() > 0) o.go(o.cur() - 1); };
+  let shutOv = $('ovClose');
+  if (!shutOv) {
+    shutOv = document.createElement('button'); shutOv.type = 'button'; shutOv.className = 'nv'; shutOv.id = 'ovClose';
+    shutOv.setAttribute('aria-label', 'Close'); shutOv.textContent = '×'; shutOv.onclick = () => overview(false);
+  }
+  if (ov.querySelector('h2')) ov.querySelector('h2').after(shutOv); else ov.prepend(shutOv);
   let live = false, back = null;
   function overview(on) {
     if (on === ov.classList.contains('on')) return;

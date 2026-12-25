@@ -19,6 +19,16 @@ body :is(#notes,#notesp){padding-bottom:78px}
 #lib-back::after{content:"";position:absolute;inset:-7px}
 body #toast,body #help{white-space:normal;bottom:84px;pointer-events:none}
 
+/* All slides: the heading clears "All lessons", and Close stays in the corner */
+body #ov{padding-top:0}
+body #ov>h2{margin:0 0 14px!important;padding:22px 70px 10px 150px}
+body #ovClose{position:fixed;right:max(16px,2vw);left:auto;bottom:auto;top:14px;z-index:1;min-width:44px;min-height:44px}
+/* large screens: notes and slide titles grow with the slide */
+@media (min-width:1700px) and (min-height:900px){
+  body :is(#notes,#notesp),body :is(#notes,#notesp) p{font-size:24px;line-height:1.45}
+  body #ovg .h{font-size:20px}
+}
+
 /* narrow: the picture of the speaker is enough, the label stays for screen readers */
 @media (max-width:760px),(max-height:500px){
   #bs{width:46px;padding:0;justify-content:center}
@@ -37,6 +47,6 @@ body #toast,body #help{white-space:normal;bottom:84px;pointer-events:none}
 
 /* where the buttons lie over the slide, the source line stops before them and wraps; it also sits a little
    lower to make room for the extra line. --fit is the zoom deck.js gives a slide that had to be shrunk. */
-#stage.nav-over :is(.src,.acs){right:calc(var(--nav-room)/var(--fit,1))!important}
+#stage.nav-over :is(.src,.acs:not(table)){right:calc(var(--nav-room)/var(--fit,1))!important}
 #stage.nav-over .srcl{right:max(104px,var(--nav-room));bottom:30px;-webkit-line-clamp:3}
 #stage.nav-over .src{margin-bottom:-18px}

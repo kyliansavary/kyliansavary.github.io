@@ -330,6 +330,7 @@ function paint(src, dst, area) {
     if (dash && dash !== 'none') keep['stroke-dasharray'] = dash;
     if (dst.dataset && dst.dataset.to !== undefined && cls.contains('count')) dst.textContent = dst.dataset.to;
   }
+  if (isText && /mono/i.test(keep['font-family'] || '')) keep['font-family'] = 'Barlow, sans-serif'; // narrower: the label stays clear of the lines beside it
   if (isText) { keep.stroke = 'none'; delete keep['stroke-width']; } // the dark edge around a label is not wanted on white
   if (name !== 'svg' && $$(':scope>animateMotion', src).length) { dst.remove(); return; } // it only makes sense while it moves
   if (name === 'use' && cls.contains('fly')) place(src, dst);
@@ -381,20 +382,29 @@ function picture(slide) {
   return null;
 }
 
-/* a label must be readable on what lies under it now */
+/* a label must be readable on what lies under it now, and a line that crosses it stops at an edge in the colour of the ground */
 function contrast(svg) {
   const lum = c => { const v = rgba(c); return v ? [.2126, .7152, .0722].reduce((s, k, i) => { const x = v[i] / 255; return s + k * (x <= .03928 ? x / 12.92 : Math.pow((x + .055) / 1.055, 2.4)); }, 0) : 1; };
+  const mix = (c, under, a) => under.map((u, i) => u * (1 - a) + c[i] * a), rgb = c => `rgb(${c.map(Math.round).join(' ')})`;
   const all = $$('text,rect,circle,ellipse,path,polygon', svg).filter(n => !n.closest('defs,marker,symbol'));
   all.forEach((n, at) => {
     if (n.nodeName !== 'text' || !n.textContent.trim()) return;
-    const b = n.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2; let under = 1;
+    const b = n.getBoundingClientRect(), x = b.left + b.width / 2, y = b.top + b.height / 2; let under = 1, ground = [255, 255, 255];
     for (let i = 0; i < at; i++) {
       const s = all[i]; if (s.nodeName === 'text') continue;
       const cs = getComputedStyle(s), v = rgba(cs.fill); if (!v) continue;
       const p = new DOMPoint(x, y).matrixTransform(s.getScreenCTM().inverse()); if (!s.isPointInFill(p)) continue;
-      const a = v[3] * parseFloat(cs.fillOpacity) * parseFloat(cs.opacity); under = under * (1 - a) + lum(cs.fill) * a;
+      const a = v[3] * parseFloat(cs.fillOpacity) * parseFloat(cs.opacity); under = under * (1 - a) + lum(cs.fill) * a; ground = mix(v, ground, a);
     }
-    [n, ...$$('tspan', n)].forEach(q => { const l = lum(getComputedStyle(q).fill), hi = Math.max(l, under), lo = Math.min(l, under); if ((hi + .05) / (lo + .05) < 4.5) q.style.setProperty('fill', under > .18 ? '#000' : '#fff'); });
+    [n, ...$$('tspan', n)].forEach(q => { const l = lum(getComputedStyle(q).fill), hi = Math.max(l, under), lo = Math.min(l, under); if ((hi + .05) / (lo + .05) < 4.5) q.style.setProperty('fill', under > .18 ? '#000' : '#fff');
+      for (const [k, x] of [['stroke', rgb(ground)], ['stroke-width', parseFloat(getComputedStyle(q).fontSize) * .3 + 'px'], ['stroke-linejoin', 'round'], ['paint-order', 'stroke']]) q.style.setProperty(k, x); });
+  });
+  /* labels last, so that nothing is drawn over them */
+  const root = svg.getScreenCTM().inverse();
+  all.filter(n => n.nodeName === 'text' && !n.querySelector('textPath')).forEach(n => {
+    for (let q = n.parentNode; q !== svg; q = q.parentNode) { const cs = getComputedStyle(q); if (cs.opacity !== '1' || cs.clipPath !== 'none' || cs.display === 'none') return; }
+    const m = root.multiply(n.getScreenCTM()); n.style.setProperty('transform', 'none'); n.style.removeProperty('transform');
+    n.setAttribute('transform', `matrix(${[m.a, m.b, m.c, m.d, m.e, m.f].map(v => +v.toFixed(4)).join(' ')})`); svg.append(n);
   });
 }
 

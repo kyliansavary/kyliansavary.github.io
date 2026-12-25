@@ -64,6 +64,7 @@ async function readLesson({ SMALL, dump }) {
       }
     }
     if (!el) throw new Error('slide ' + (i + 1) + ' did not open');
+    if (flat && L && !el.getBoundingClientRect().width) { L.go(i); await wait(0); } // closed slides have no size to measure
     last = el; links();
     const src = [...el.querySelectorAll('.src')].map(e => e.textContent).join(' ').trim();
     let small = 0;
@@ -72,11 +73,15 @@ async function readLesson({ SMALL, dump }) {
       const px = parseFloat(getComputedStyle(e).fontSize) * unit;
       if (px < SMALL - .1) small = small ? Math.min(small, px) : px;
     }
+    // a table or heading whose side runs off the slide, measured against the slide itself
+    const box = el.getBoundingClientRect(), off = [...el.querySelectorAll('table,h1,h2')].filter(e => {
+      const q = e.getBoundingClientRect(), k = box.width / 1920; return box.width && q.width && (q.left < box.left - 4 * k || q.right > box.right + 4 * k);
+    }).map(e => e.tagName.toLowerCase()).join(', ');
     const c = el.cloneNode(true);
     c.querySelectorAll('.src,.notes,.pg,style,script').forEach(e => e.remove());
     c.querySelectorAll('br,p,li,td,th,div,text,tspan,h1,h2,h3').forEach(e => e.after(' '));
     const text = c.textContent.replace(/\s+/g, ' ').trim();
-    const s = { small: Math.round(small), words: (text.match(/[\p{L}\p{N}][^\s]*/gu) || []).length, src: !!src };
+    const s = { small: Math.round(small), words: (text.match(/[\p{L}\p{N}][^\s]*/gu) || []).length, src: !!src, off };
     if (dump) Object.assign(s, { text, source: src, notes: L ? String(L.notes(i) || '').replace(/<[^>]+>/g, ' ') : (document.getElementById('notes') || {}).textContent || '' });
     slides.push(s);
   }
@@ -104,6 +109,7 @@ function dated() {
   for (const s of fs.readdirSync(path.join(ROOT, 'maneuvers'))) if (s.endsWith('-pa44') && !want.has('maneuvers/' + s)) want.set('maneuvers/' + s, null);
   let list = [...want.keys()];
   if (opt('only')) list = list.filter(d => d.includes(opt('only')));
+  if (!list.length) { console.error('No lesson matches. Write it as --only=steep-turns'); process.exit(1); }
 
   list.sort((a, b) => (want.get(b) || 0) - (want.get(a) || 0));      /* longest first, so no long one is left for the end */
 
@@ -114,7 +120,7 @@ function dated() {
     for (let d; (d = queue.shift()) !== undefined;) {
       let bad;
       for (let go = 1; go <= 2; go++) {                      /* a second try, in case the computer was busy */
-        const p = await browser.newPage({ viewport: { width: 640, height: 360 }, reducedMotion: 'reduce' }), name = d || 'home page';
+        const p = await browser.newPage({ viewport: { width: 912, height: 513 }, reducedMotion: 'reduce' }), name = d || 'home page';
         bad = new Set();
         p.on('pageerror', e => bad.add(`${name}: script error: ${e.message.split('\n')[0]}`));
         p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) bad.add(`${name}: ${m.text().slice(0, 200)}`); });
@@ -145,6 +151,7 @@ function dated() {
     r.slides.forEach((s, i) => {
       if (s.small) small.push(`${d} slide ${i + 1}: ${s.small} px`);
       if (s.words > WORDS) long.push(`${d} slide ${i + 1}: ${s.words} words`);
+      if (s.off) errors.push(`${d} slide ${i + 1}: ${s.off} runs off the side of the slide`);
       if (!s.src) nosrc.push(`${d} slide ${i + 1}`);
     });
   }
