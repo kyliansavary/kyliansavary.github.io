@@ -86,6 +86,10 @@ Owner's choices: every lesson may be found on Google and Bing; only the site nam
 - Owner's choice: descriptions on the site say what the lessons are and which sources they use, and nothing else.
 - No slide was added, removed or reworded: 4,417 before and after.
 
+## Dec 26, 2026: Human Factors 1
+
+- The name line on the title slide was removed, as the owner asked. Nothing else on the slide changed; 62 slides before and after.
+
 ## Lessons learned
 
 - "live" from one page is not proof. Compare every live file with `main`.
