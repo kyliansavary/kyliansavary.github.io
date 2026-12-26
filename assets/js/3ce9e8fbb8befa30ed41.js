@@ -98,11 +98,13 @@ function chrome(sl,i){let h='';
   if(sl.el||sl.part)h+=`<div class="kick in">${(sl.el||'').split(' ').filter(Boolean).map(c=>`<span class="el${/^\d/.test(c)?'':' pt'}">${c}</span>`).join('')}<span class="tx">${sl.part||''}</span></div>`;
   if(sl.src)h+=`<div class="src">${sl.src}</div>`;
   if(i>0)h+=`<div class="pg"><span>PG</span><b>${String(i+1).padStart(2,'0')}</b><span>/${S.length}</span></div>`;return h}
-function build(i){const sl=S[i],el=document.createElement('section');el.className='s '+(sl.cls||'');el.setAttribute('aria-label',`Slide ${i+1}: ${sl.title||''}`);if(sl.stamp)el.dataset.stamp=sl.stamp;el.innerHTML=chrome(sl,i)+sl.html();return el}
+/* Study shows larger type (STUDY_CSS); Teach has its own sizes, so there the class is left out. teach.js is loaded after this file. */
+const study=again=>{const T=window.__lessonTeach;if(T)return again?!document.body.classList.contains('teach'):T.mode()!=='teach';try{return localStorage.getItem('slp:mode')!=='teach'}catch(e){return true}};
+function build(i,again){const sl=S[i],el=document.createElement('section');el.className='s '+(sl.cls||'')+(study(again)?' st':'');el.dataset.id=sl.id||'';el.setAttribute('aria-label',`Slide ${i+1}: ${sl.title||''}`);if(sl.stamp)el.dataset.stamp=sl.stamp;el.innerHTML=chrome(sl,i)+sl.html();return el}
 function notes(i){const sl=S[i],n=sl.notes||'',box=$('#notes');box.innerHTML=`<h4>Speaker notes · slide ${i+1}: ${esc(sl.title||'')}</h4>`+(n?n.split(/\n+/).filter(x=>x.trim()).map(p=>`<p>${esc(p)}</p>`).join(''):'<p class="dim">No notes on this slide.</p>')}
 function go(n,dir,again){n=Math.max(0,Math.min(S.length-1,n));if(n===cur&&!again)return;if(pend)pend(true);dir=dir||(n>cur?1:-1);
   kill.forEach(f=>{try{f()}catch(e){}});kill=[];
-  const old=curEl,el=build(n);stage.appendChild(el);
+  const old=curEl,el=build(n,again);stage.appendChild(el);
   const fx=RMo||!old||again?'none':(dir<0?'back':(S[n].fx||'pan'));cur=n;curEl=el;
   try{if(location.hash!=='#s'+(n+1))history.replaceState(null,'','#s'+(n+1))}catch(e){}
   $('#barf').style.width=((n+1)/S.length*100)+'%';notes(n);markOv();
@@ -189,6 +191,59 @@ const WXT=(rows,cap,cls)=>`<figure class="wx${cls?" "+cls:""}"><table><thead><tr
 const CHK=(q,a,cls)=>`<details class="check${cls?" "+cls:""}"><summary>${q}</summary><p>${a}</p></details>`;
 /* flowchart: nodes {x,y,w,h,t,sub,c} and arrows {d,c,lb:[x,y,text,cls]} in a .ce SVG */
 const FLOW=(W,H,nodes,arrows,label)=>`<svg class="ce" viewBox="0 0 ${W} ${H}" role="img" aria-label="${label}">${arrows.map(a=>`<path class="ar ${a.c||""}" d="${a.d}"/>`).join("")}${nodes.map(n=>`<g class="nd ${n.c||""}"><rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="12"/><text x="${n.x+n.w/2}" y="${n.y+(n.sub?n.h/2-12:n.h/2)}">${n.t}</text>${n.sub?`<text class="sub" x="${n.x+n.w/2}" y="${n.y+n.h/2+16}">${n.sub}</text>`:""}</g>`).join("")}${arrows.filter(a=>a.lb).map(a=>{const[x,y,t,c]=a.lb,w=t.length*10+22;return `<g class="lb ${c||""}"><rect x="${x-w/2}" y="${y-15}" width="${w}" height="30" rx="6"/><text x="${x}" y="${y}">${t}</text></g>`}).join("")}</svg>`;
+/* ===================== STUDY VIEW: LARGER TYPE ===================== */
+const STUDY_CSS=`
+/* every text of a slide: 23 px on the stage is 14 px on an iPad; the source line 20 px is 12 px */
+.st :is(.card p,.pts.xs li,.btn,.lbl,.tag,.tb,.tb th,.hb,.chip,.kick .tx,.el,.ann,.mono:not(.dim)):not(.r23){font-size:23px}
+.st :is([style*="font-size:13px"],[style*="font-size:15px"],[style*="font-size:16px"],[style*="font-size:17px"],[style*="font-size:18px"],[style*="font-size:19px"],[style*="font-size:20px"],[style*="font-size:21px"],[style*="font-size:22px"]):not(svg *,.s3){font-size:23px!important}
+.st .src{font-size:20px;line-height:1.2}
+.st .pg span{font-size:23px}.st .hb .mono{font-size:21px}
+.st .tag{letter-spacing:.02em}
+.st .card p{line-height:1.34}
+.st .ttab{font-size:23px!important;padding:6px 16px!important}
+.st .recap .kn{color:var(--cy);font:700 24px "B612 Mono",monospace;white-space:nowrap}
+.kn{color:var(--cy);font-weight:700;white-space:nowrap}
+.tcp-u:has(.kn)+.tcp-u{margin-top:12px}
+.st .recap.keyp{max-width:1700px}.st .keyp>ol{gap:20px}.st .keyp li{font-size:32px!important}.st .recap .kn{font-size:27px}
+/* slides */
+.st[data-id=cfr] text[font-size="17"]{font-size:24.5px}.st[data-id=cfr] text[font-size="20"]{font-size:24.5px}.st[data-id=cfr] text[font-size="24"]{font-size:25px}.st[data-id=cfr] text[font-size="26"]{font-size:26px}
+.st[data-id=cfr] #tree text[font-size="17"]{transform:translateX(-30px)}.st[data-id=cfr] #tree svg{overflow:visible}
+.st[data-id=rule] text[font-size="16"]{font-size:23px}.st[data-id=rule] text[font-size="22"]{font-size:24px}
+.st[data-id=rule] #pipe text[font-size="16"]{transform:translateY(2px)}.st[data-id=rule] #pipe .rn:nth-of-type(even) text[font-size="16"]{transform:translateY(32px)}
+.st[data-id=p61] #cal>div{font-size:23px!important;line-height:1.15}.st[data-id=p61] #cal span{font-size:23px!important}.st[data-id=p61] #cal span[style*=absolute]{font-size:20px!important;top:-19px!important}
+.st[data-id=p65] text[font-size="17"]{font-size:20px}
+.st[data-id=p71] .row>.col{width:730px!important}.st[data-id=p71] .card{padding:14px 20px}.st[data-id=p71] .card p{line-height:1.27}
+.st[data-id=p71] text[font-size="14"]{font-size:20px}.st[data-id=p71] text[font-size="16"]{font-size:17px}.st[data-id=p71] text[font-size="18"]{font-size:23px}.st[data-id=p71] text[font-size="20"]{font-size:24px}.st[data-id=p71] text[font-size="22"]{font-size:26px}.st[data-id=p71] text[font-size="24"]{font-size:27px}
+.st[data-id=p91fuel] .paper,.st[data-id=p91fuel] .paper>div{font-size:23px!important}.st[data-id=p91fuel] .paper{line-height:1.35!important}
+.st[data-id=p91fuel] text[font-size="18"]{font-size:23.8px}.st[data-id=p91fuel] text[font-size="19"]{font-size:23.8px}
+.st[data-id=land] .tag{letter-spacing:-.02em;white-space:nowrap}
+.st[data-id=lost] .card{padding:13px 20px!important}.st[data-id=lost] .card p,.st[data-id=lost] #lcv{line-height:1.26}.st[data-id=lost] #lcf{flex-basis:455px!important}
+.st[data-id=lost] #lcf text[y="448"]{transform:translateY(6px)}
+.st[data-id=lost] text[font-size="14"]{font-size:23px}.st[data-id=lost] text[font-size="15"]{font-size:23px}.st[data-id=lost] text[font-size="16"]{font-size:23px}
+.st[data-id=p91alt] .row>.col:first-child{width:720px!important}.st[data-id=p91alt] #hd{flex-basis:300px!important;margin-bottom:0!important}.st[data-id=p91alt] #hv{padding:12px 20px;line-height:1.28}.st[data-id=p91alt] .grow{gap:10px}.st[data-id=p91alt] .grow>*{flex-shrink:0}
+.st[data-id=p91alt] text[font-size="22"]{font-size:36px}.st[data-id=p91alt] text[font-size="26"]{font-size:34px}
+.st[data-id=p95] .row>.card:last-child{width:1090px!important;padding:8px 14px!important}.st[data-id=p95] .tb :is(td,th){padding:5px 6px;white-space:nowrap}.st[data-id=p95] #pv{padding:12px 20px;line-height:1.26!important}
+.st[data-id=p95] text[font-size="13"]{font-size:24px}.st[data-id=p95] text[font-size="14"]{font-size:22px}.st[data-id=p95] text[font-size="15"]{font-size:23px}.st[data-id=p95] text[font-size="16"]{font-size:26px}.st[data-id=p95] text[font-size="18"]{font-size:28px}
+.st[data-id=p95] #pf text[fill="#26dcf2"]{transform:translateY(-22px)}.st[data-id=p95] #pf text[fill="#3dff8f"][font-size="16"]{font-size:24px;transform:translateX(22px)}.st[data-id=p95] #pf text[fill="#ff4545"]{font-size:20px;transform:translateX(-4px)}
+.st[data-id=p97] .lbl sub{font-size:19px}.st[data-id=p97] text[font-size="14"]{font-size:23px}.st[data-id=p97] text[font-size="16"]{font-size:26.5px}.st[data-id=p97] text[font-size="20"]{font-size:27px}.st[data-id=p97] text[font-size="22"]{font-size:24px}
+.st[data-id=ifh] .book .mono:nth-child(1){font-size:18px!important}.st[data-id=ifh] .book>div>.mono:last-child{font-size:17px!important}.st[data-id=ifh] .src{max-width:540px!important}.st[data-id=ifh] .hb{padding:3px 10px!important}.st[data-id=ifh] .col.grow>.card{padding:16px 24px}
+.st[data-id=aim] .spine{min-height:300px;padding:6px 0;white-space:nowrap}.st[data-id=aim] .spine span{font-size:19px!important}.st[data-id=aim] .spine span:first-child{font-size:20px!important}.st[data-id=aim] #atl svg{overflow:visible}
+.st[data-id=aim] text[font-size="15"]{font-size:23px}.st[data-id=aim] text[font-size="13"]{font-size:23px}
+.st[data-id=aim] #atl text[y="16"]{transform:translateY(-10px)}.st[data-id=aim] #atl text[y="132"]{transform:translateY(5px)}.st[data-id=aim] #atl text[y="148"]{transform:translateY(20px)}
+.st[data-id=aim] .spine[data-i="12"] span{font-size:17px!important}
+.st[data-id=pts] .col.grow>.card .tag{text-wrap:balance}
+.st[data-id=cycle] .mc>div:first-child{height:165px!important}.st[data-id=cycle] .mc .dim{font-family:B612,sans-serif;line-height:1.2}.st[data-id=cycle] #whc{padding:14px 20px}
+.st[data-id=cycle] text[font-size="15"]{font-size:24.4px}.st[data-id=cycle] text[font-size="16"]{font-size:24.4px}.st[data-id=cycle] text[font-size="14"]{font-size:23px}.st[data-id=cycle] text[font-size="20"]{font-size:24.4px}.st[data-id=cycle] text[font-size="18"]{font-size:20px}
+.st[data-id=dp] .grid2>.card{padding:10px 20px}.st[data-id=dp] .pts li{margin:0 0 5px;line-height:1.24}.st[data-id=dp] #cgv{padding:4px 18px!important;line-height:1.22}.st[data-id=dp] #cgv .big{font-size:42px!important}.st[data-id=dp] .row .col{gap:6px!important}.st[data-id=dp] .row .col>*{flex-shrink:0}.st[data-id=dp] input[type=range]{height:36px}
+.st[data-id=dp] text[font-size="13"]{font-size:20.6px}.st[data-id=dp] text[font-size="14"]{font-size:20.6px}.st[data-id=dp] text[font-size="15"]{font-size:20.6px}.st[data-id=dp] text[font-size="16"]{font-size:20.6px}
+.st[data-id=dp] #cg text[fill="#ff6b6b"]{transform:translate(25px,20px)}.st[data-id=dp] #cg text[fill="#3dff8f"]{transform:translate(-70px,-8px)}
+.st[data-id=iap] .hb{min-height:36px;padding:3px 12px}.st[data-id=iap] #hc{padding:16px 24px}.st[data-id=iap] #hc p{line-height:1.28}
+.st[data-id=enr] .card{padding:14px 20px}.st[data-id=enr] .card p{line-height:1.25}.st[data-id=enr] #enc{min-height:150px!important}.st[data-id=enr] .col.grow>.in:last-child{min-height:120px}.st[data-id=enr] #enc{flex-shrink:0}
+.st[data-id=enr] text[x="120"]{transform:translateX(18px)}.st[data-id=enr] text[x="840"]{transform:translateX(18px)}.st[data-id=enr] text[x="360"]{transform:translateX(10px)}.st[data-id=enr] text[y="306"]{font-size:19px!important}
+.st[data-id=enr] text[font-size="11"]{font-size:11.5px}.st[data-id=enr] text[font-size="13"]{font-size:20px}.st[data-id=enr] text[font-size="14"]{font-size:18px}.st[data-id=enr] text[font-size="15"]{font-size:17.5px}.st[data-id=enr] text[font-size="16"]{font-size:20px}.st[data-id=enr] text[font-size="17"]{font-size:20.5px}.st[data-id=enr] text[font-size="18"]{font-size:20.5px}
+.st[data-id=notam] text[font-size="15"]{font-size:23px}.st[data-id=notam] text[font-size="20"]{font-size:23.5px}
+`;
+document.head.insertAdjacentHTML("beforeend",`<style>${STUDY_CSS}</style>`);
 /* ===================== TASK C SHARED HELPERS ===================== */
 const reg=t=>`<span class="chip reg">§ ${t}</span>`,pub=t=>`<span class="chip pub">▤ ${t}</span>`,atc=t=>`<span class="chip atc">◈ ${t}</span>`;
 const NOW=new Date();
@@ -362,9 +417,9 @@ html:()=>`<h2 class="t sm">Instrument currency runs on <span class="a">calendar 
   <div class="ctl" style="gap:18px;font-size:18px"><span><b class="g">■</b> current</span><span><b class="a">■</b> grace: safety pilot, device, CFII or IPC</span><span><b class="r">■</b> IPC only</span><span><b class="m">▼</b> today</span></div>
   <div id="cv" style="font-size:24px;line-height:1.45"></div></div></div></div>`,
 init(el,k){const cal=$('#cal',el),s=$('#cm',el);const M0=2026,T=(NOW.getFullYear()-M0)*12+NOW.getMonth();
-  cal.innerHTML=Array.from({length:30},(_,i)=>`<div style="border-radius:6px;padding:8px 0;text-align:center;font:700 16px 'B612 Mono',monospace;border:2px solid transparent;position:relative">${MON[i%12]}<br><span style="font-size:12px;opacity:.7">${M0+Math.floor(i/12)}</span>${i===T?'<span style="position:absolute;top:-16px;left:50%;transform:translateX(-50%);color:#ff4fd8;font-size:14px">▼</span>':''}</div>`).join('');
+  cal.innerHTML=Array.from({length:30},(_,i)=>`<div style="border-radius:6px;padding:8px 0;text-align:center;font:700 16px 'B612 Mono',monospace;border:2px solid transparent;position:relative">${MON[i%12]}<br><span style="font-size:12px">${M0+Math.floor(i/12)}</span>${i===T?'<span style="position:absolute;top:-16px;left:50%;transform:translateX(-50%);color:#ff4fd8;font-size:14px">▼</span>':''}</div>`).join('');
   const cells=[...cal.children],ml=i=>`${MON[i%12]} ${M0+Math.floor(i/12)}`,last=i=>fmtD(new Date(M0,i+1,0));
-  const up=()=>{const m=+s.value;$('#cmv',el).textContent=ml(m);cells.forEach((c,i)=>{const col=i<m?['#0b1017','#4a5563']:i<=m+6?['#0a2a17','#3dff8f']:i<=m+12?['#2a1d03','#ffb21e']:['#2a0808','#ff4545'];c.style.background=col[0];c.style.color=col[1];c.style.borderColor=i===m?'#fff':'transparent'});
+  const up=()=>{const m=+s.value;$('#cmv',el).textContent=ml(m);cells.forEach((c,i)=>{const col=i<m?['#0b1017','#9aa7b6']:i<=m+6?['#0a2a17','#3dff8f']:i<=m+12?['#2a1d03','#ffb21e']:['#2a0808','#ff4545'];c.style.background=col[0];c.style.color=col[1];c.style.borderColor=i===m?'#fff':'transparent'});
     const st=T<=m+6?'<b class="g">current</b>':T<=m+12?'<b class="a">not current: grace period</b>':'<b class="r">not current: IPC required</b>';
     $('#cv',el).innerHTML=`IFR currency good through <b class="w">${last(m+6)}</b>.<br>Grace: ${ml(m+7)} to ${ml(m+12)}. Regain with the same tasks, using a safety pilot, an approved device or a CFII.<br>From <b class="w">${ml(m+13)}</b>: instrument proficiency check only. Today: ${st}.`};
   k.on(s,'input',up);up()},
@@ -554,7 +609,7 @@ init(el,k){const c=$('#lc',el),g=c.getContext('2d'),H=$('#lh',el),V=$('#lv',el);
     if(st!==lastV){lastV=st;flash=T;$('#lverd',el).style.borderLeftColor=col;$('#lverd',el).innerHTML=`<h3 style="color:${col};font-size:30px">${st}</h3><p style="font-size:20px">${why}</p>`}
     const big=$('#lbig',el);big.textContent=st==='MISSED APPROACH'&&h<=DA?'GO AROUND':'';big.style.color='#ff4545';big.style.opacity=(Math.floor(T*2)%2)?1:.55;
     const R=[['als','Approach light system'],['red','Red terminating / side-row bars'],['thr','Threshold lights'],['reil','REIL'],['mark','Threshold markings'],['papi','Visual glideslope indicator (PAPI)'],['rwy','Runway lights'],['rmark','Runway markings']];
-    $('#lrefs',el).innerHTML=R.map(([kk,n])=>`<div style="color:${seen[kk]?'#3dff8f':'#4a5666'}"><span class="mono">${seen[kk]?'●':'○'}</span> ${n}</div>`).join('');
+    $('#lrefs',el).innerHTML=R.map(([kk,n])=>`<div style="color:${seen[kk]?'#3dff8f':'#9aa7b6'}"><span class="mono">${seen[kk]?'●':'○'}</span> ${n}</div>`).join('');
     $('#lhud',el).innerHTML=`HAT ${Math.round(h)} FT · ${(dthr/6076).toFixed(2)} NM TO THR<br><span style="color:#ffb21e">DA 200 · PUBLISHED RVR ${pub.toLocaleString()}</span>`})},
 notes:`Run it live: pick a lighting system, set the visibility, then press Fly. The airplane descends on a 3° glidepath to a CAT I DA of 200 ft and stops the moment the rules say go missed.
 The demo: RVR 2400, No ALS. At DA the threshold is about 2,800 ft ahead and you see nothing but fog, so it's a missed approach (and without lights the approach would need ¾ SM anyway). Switch to ALSF-1 or ALSF-2 at the same visibility: the approach lights reach 2,400 ft out toward you, so they're in sight at DA. Keep descending and the red terminating bars (ALSF-1, last 200 ft) or red side-row bars (ALSF-2, last 1,000 ft) come into view: those let you continue below 100 ft on the approach lights. MALSR has no red lights, so its lights alone only take you to 100 ft; below that you need the runway environment.
@@ -760,7 +815,7 @@ html:()=>`<h2 class="t sm">The <span class="c">Aeronautical Information Manual</
   <div class="card"><h3 class="c">Method of revision</h3><p style="font-size:20px">Basic edition plus three changes, 168 days apart; revision bars.</p></div></div></div>`,
 init(el,k){$$('.spine',el).forEach(s=>k.on(s,'click',()=>{$$('.spine',el).forEach(x=>x.classList.toggle('on',x===s));const c=AIMC[+s.dataset.i];$('#aic',el).innerHTML=`<div class="tag">${/^\d+$/.test(c[0])?'CHAPTER '+c[0]:c[0]}</div><h3 class="c" style="margin-top:6px">${c[1]}</h3><p style="font-size:21px">${c[2]}</p>`;SND.page()}));
   const d=AIMR.map(([s,l])=>[new Date(s+'T00:00:00'),l]),t0=d[0][0].getTime(),t1=d[d.length-1][0].getTime(),W=900,X=t=>70+(t-t0)/(t1-t0)*(W-140);let ci=0;d.forEach((x,i)=>{if(x[0]<=NOW)ci=i});
-  let s=`<path d="M30 60H${W-30}" stroke="#334052" stroke-width="4"/>`;d.forEach(([dt,l],i)=>{const x=X(dt.getTime()),c=i===ci?'#3dff8f':i<ci?'#4a5563':'#26dcf2';s+=`<circle cx="${x}" cy="60" r="${i===ci?12:8}" fill="${c}"/>${tx(x,i%2?110:34,l,{s:15,c})}${tx(x,i%2?132:16,fmtD(dt).slice(3),{s:13,c:'#7d8898',mono:1})}`});
+  let s=`<path d="M30 60H${W-30}" stroke="#334052" stroke-width="4"/>`;d.forEach(([dt,l],i)=>{const x=X(dt.getTime()),c=i===ci?'#3dff8f':i<ci?'#8d9aab':'#26dcf2';s+=`<circle cx="${x}" cy="60" r="${i===ci?12:8}" fill="${c}"/>${tx(x,i%2?110:34,l,{s:15,c})}${tx(x,i%2?132:16,fmtD(dt).slice(3),{s:13,c:'#7d8898',mono:1})}`});
   const nx=X(clamp(NOW.getTime(),t0,t1));s+=`<path d="M${nx} 40V80" stroke="#ff4fd8" stroke-width="3"/>`+tx(nx,148,'TODAY',{s:13,c:'#ff4fd8'});
   $('#atl',el).innerHTML=svg(`0 0 ${W} 150`,s)},
 notes:`AIM purpose: in its own words, the official guide to basic flight information and ATC procedures for use in the National Airspace System. It isn't regulatory, but much of it describes how the regulations are applied, and examiners treat it as the standard of knowledge.
@@ -839,7 +894,7 @@ S.push({id:'cs',title:'The Chart Supplement',part:'Chart Supplement',fx:'flip',s
 src:'Chart Supplement Southeast U.S., 24 DEC 2026 to 18 FEB 2027 edition, page 110 (Page Fld), re-typeset · check the edition current on your flight date · AIM 9-1 · FAA Aeronautical Information Services',
 html:()=>`<h2 class="t sm" style="margin-bottom:12px">The <span class="g">Chart Supplement</span>: an airport in one block</h2>
 <div class="row" style="gap:30px"><div class="paper in d1" style="width:1010px;padding:20px 26px;font:16.5px/1.55 B612,sans-serif;overflow:hidden">
-<div style="display:flex;justify-content:space-between;border-bottom:2px solid #222;font-weight:700"><span>FLORIDA</span><span style="font-size:12px;color:#777">SOUTHEAST · 24 DEC 2026 – 18 FEB 2027</span><span>110</span></div>
+<div style="display:flex;justify-content:space-between;border-bottom:2px solid #222;font-weight:700"><span>FLORIDA</span><span style="font-size:12px;color:#5c5c5c">SOUTHEAST · 24 DEC 2026 – 18 FEB 2027</span><span>110</span></div>
 <div style="font-weight:700;font-size:20px;margin-top:6px">FORT MYERS</div>
 <div style="display:flex;justify-content:space-between"><div>&nbsp;&nbsp;<b>${csLine(0,'PAGE FLD (FMY)(KFMY)')}</b> &nbsp;${csLine(1,'3 S')} &nbsp;${csLine(2,'UTC–5(–4DT)')} &nbsp;${csLine(3,'N26°35.20´ W81°51.79´')}<br>&nbsp;&nbsp;&nbsp;${csLine(5,'17 &nbsp;B &nbsp;NOTAM FILE FMY')}</div><div style="text-align:right;font-weight:700;font-size:14px">${csLine(4,'MIAMI<br>H–8H, L–21D, 23B<br>IAP, AD')}</div></div>
 <div>&nbsp;&nbsp;${csLine(6,'<b>RWY 05–23:</b> H6406X150 (ASPH–GRVD) S–83, D–126 PCN 32 F/A/X/T MIRL')}</div>
@@ -1109,5 +1164,34 @@ notes:`Close with thanks and the reference list on screen.`});
 
 /* slides removed from the lesson, by original slide number of 40 */
 [10, 17, 22, 35, 36, 37, 38, 39].sort((a,b)=>b-a).forEach(n=>S.splice(n-1,1));
+/* added after the cuts above, so those original numbers stay right: the objective after the title, the key points before Questions */
+const NO=id=>S.findIndex(x=>x.id===id)+1;
+S.splice(1,0,{id:'obj',title:'Objective and completion standard',part:'Objective',fx:'scan',scene:['cruise','dusk',.4],el:'II.C',
+src:'FAA-S-8081-9E, Area of Operation II, Task C, p. 27 (objective) · p. 10 (standard) · pp. 15 and 16 (risk management and SRM)',
+html:()=>`<h2 class="t sm in" style="margin-bottom:22px">Task C: <span class="c">eight elements</span>, four things about each</h2>
+<div class="card in d1" style="border-left:4px solid var(--cy);margin-bottom:20px"><div class="tag">OBJECTIVE</div><p style="font-size:33px;color:#fff;margin-top:8px">“To determine that the applicant exhibits instructional knowledge of the elements related to regulations and publications, (related to instrument flight and instrument flight instruction) their purpose, general content, availability, and method of revision by describing” the eight elements.</p></div>
+<div class="grid2 in d2" style="gap:20px"><div class="card" style="border-left:4px solid var(--gn)"><div class="tag">COMPLETION STANDARD</div><p style="font-size:31px;color:#fff;margin-top:8px">“Any TASK selected for evaluation during a practical test shall be evaluated in its entirety.”</p></div>
+<div class="card" style="border-left:4px solid var(--am)"><div class="tag">RISK MANAGEMENT AND SRM</div><p style="font-size:31px;color:#fff;margin-top:8px">“SRM specifically refers to the management of all resources onboard the aircraft, as well as outside resources available to the single pilot.” In this lesson: the rules, the books, the charts and the NOTAMs.</p></div></div>`,
+notes:`FAA-S-8081-9E, Area of Operation II, Technical Subject Areas, Task C, page 27. Its references: 14 CFR parts 61, 71, 91, 95 and 97; FAA-H-8083-15; AIM.
+The eight elements, word for word: 1. 14 CFR parts 61, 71, 91, 95, and 97. 2. FAA-H-8083-15, Instrument Flying Handbook. 3. Aeronautical Information Manual. 4. Practical Test Standards. 5. Chart Supplement. 6. Standard Instrument Departures/Terminal Arrivals. 7. En Route Charts. 8. Standard Instrument Approach Procedure Charts. They are the eight tabs on the title slide.
+Completion standard, page 10: a task that is selected is evaluated in its entirety, so be ready to give the purpose, content, availability and method of revision of all eight. In Area II the evaluator must test Tasks A and D and at least one other task, and that can be this one.
+Risk management and SRM, pages 15 and 16: this task has no risk element of its own, but the PTS applies risk management throughout the test: "If an applicant fails to use ADM, including CRM/SRM, as applicable in any Task, the evaluator will note that Task as failed."
+In this lesson the resources are the rules, the books, the charts and the NOTAMs. The risk is old or unread information: check the dates of every chart, and the NOTAMs before every IFR flight (91.103).`});
+const KEYP=[[['rule','aim'],'14 CFR is binding. The AIM is the “official guide to basic flight information and ATC procedures” and is not regulatory.'],
+ [['p61'],'Instrument currency runs on calendar months: 6, then 6 more, then an IPC.'],
+ [['p91fuel'],'No alternate is required if the destination has an approach and the forecast from 1 h before to 1 h after ETA is at least 2,000 ft and 3 SM.'],
+ [['cycle'],'The d-TPP changes every 28 days; en route charts, the Chart Supplement and the paper TPP every 56. The margin dates decide.'],
+ [['notam'],'Between cycles, charts change by NOTAM.']];
+S.splice(S.length-1,0,{id:'keys',title:'Key points',part:'Key points',fx:'scan',scene:['cruise','dusk',.5],el:'II.C',
+src:'14 CFR part 11, 61.57(c) and (d), 91.103, 91.169(b) · AIM 5-1-3, 9-1 · FAA Aeronautical Information Services product schedule',
+html:()=>`<h2 class="t sm in" style="margin-bottom:22px">Key points: <span class="c">five to remember</span></h2>
+<div class="recap in d1 keyp"><ol>${KEYP.map(([ids,t])=>`<li>${t} <span class="kn">${ids.length>1?'Slides':'Slide'} ${ids.map(NO).join(' and ')}</span></li>`).join('')}</ol></div>`,
+notes:`One minute per point. Say the point, go back to the slide named beside it if the student wants to see it again, then move on.
+1. Rules and books. 14 CFR is the binding federal aviation rules and changes by rulemaking (Part 11). The AIM is not regulatory, but it explains how the rules are applied in practice. Every other publication in the lesson can be sorted the same way: is it a rule, or is it guidance?
+2. Currency, 61.57(c) and (d). Six approaches, holding, and intercepting and tracking, within the 6 calendar months before the month of the flight. In the next 6 months the same tasks restore it; after that, only an instrument proficiency check does. Common error: counting days instead of calendar months.
+3. Alternate, 91.169(b), the "1-2-3 rule". It takes both: a Part 97 approach at the destination and the forecast. If one is missing, file an alternate, and the alternate has its own weather minimums under 91.169(c).
+4. Chart cycles. The 5-digit date code on a procedure tells when it last changed; it is not an expiration date. The effective dates in the margin tell whether the page is current. The navigation database follows the 28-day cycle too.
+5. NOTAMs. A chart can be in date and still be changed. FDC NOTAMs amend approaches and charts between cycles, and 91.103 asks for all available information before an IFR flight.
+To close, tie it back to the objective: for each of the eight elements, the purpose, the general content, where to get it and how it is revised.`});
 DECK.start();
 }

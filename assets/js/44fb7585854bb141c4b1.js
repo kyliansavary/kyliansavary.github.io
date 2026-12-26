@@ -619,7 +619,7 @@ html:()=>`<canvas id="bcv" style="position:absolute;inset:0;width:100%;height:10
  <div class="kick in"><span class="el">K2d</span><span class="tx">Effects of rapid decompression on crew and passengers</span></div>
  <h2 class="t sm in" style="margin-top:14px">Press the button. <span class="r">Then count.</span></h2>
  <div class="ctl in d2"><button class="btn bad" id="bgo" style="font-size:26px;min-height:68px;padding:8px 34px">DECOMPRESS</button><button class="btn" id="brs">Reset</button></div>
- <div class="grid2 in d3" id="bph" style="margin-top:22px;gap:12px">${[['nz','Noise','A leaky door seal, a window departing, a breach of structural integrity, the alarm system.'],['fg','Fog','Sudden temperature drop and humidity change. On small airframes it can fill the cabin.'],['db','Flying debris','Anything not secured moves toward the opening.'],['wb','Wind blast','Air rushing out, felt by crew and passengers.'],['tc','Cold','When the air leaves, the temperature drops.'],['gs','Gas expansion','Most noticeable in the ears and GI tract. Air escapes from the lungs through nose and mouth.']].map(([i,h,p])=>`<div class="card" id="ph${i}" style="padding:14px 18px;opacity:.5;transition:opacity .4s,border-color .4s"><h3 style="font-size:23px">${h}</h3><p style="font-size:18px">${p}</p></div>`).join('')}</div></div>
+ <div class="grid2 in d3" id="bph" style="margin-top:22px;gap:12px">${[['nz','Noise','A leaky door seal, a window departing, a breach of structural integrity, the alarm system.'],['fg','Fog','Sudden temperature drop and humidity change. On small airframes it can fill the cabin.'],['db','Flying debris','Anything not secured moves toward the opening.'],['wb','Wind blast','Air rushing out, felt by crew and passengers.'],['tc','Cold','When the air leaves, the temperature drops.'],['gs','Gas expansion','Most noticeable in the ears and GI tract. Air escapes from the lungs through nose and mouth.']].map(([i,h,p])=>`<div class="card wait" id="ph${i}" style="padding:14px 18px;transition:border-color .4s"><h3 style="font-size:23px">${h}</h3><p style="font-size:18px">${p}</p></div>`).join('')}</div></div>
 <div style="position:absolute;right:110px;top:110px;display:flex;flex-direction:column;gap:12px;align-items:flex-end">
  <div id="bwarn" class="ann" style="font-size:30px;padding:12px 22px">CABIN ALTITUDE</div>
  <div style="background:#000c;border:1px solid #2a3340;border-radius:10px;padding:12px 20px;text-align:right"><div style="font-size:15px;color:#7d8898">CABIN ALT</div><div class="read g" id="bca" style="font-size:46px">8,000</div></div>
@@ -627,9 +627,9 @@ html:()=>`<canvas id="bcv" style="position:absolute;inset:0;width:100%;height:10
  <div style="background:#000c;border:1px solid #2a3340;border-radius:10px;padding:12px 20px;text-align:right"><div style="font-size:15px;color:#7d8898">TIME SINCE EVENT</div><div class="read a" id="bt" style="font-size:46px">--</div></div></div>`,
 init(el,k){const c=$('#bcv',el),g=c.getContext('2d');c.width=1920;c.height=1080;let ev=null,hornStop=null;const fog=[],deb=[],str=[];
   const HX=1480,HY=600;/* the breach */
-  const reset=()=>{ev=null;fog.length=deb.length=str.length=0;if(hornStop){hornStop();hornStop=null}$$('#bph .card',el).forEach(x=>{x.style.opacity=.5;x.style.borderColor=''});const w=$('#bwarn',el);w.className='ann';setT($('#bca',el),'8,000');setT($('#btc',el),'22°C');setT($('#bt',el),'--')};
+  const reset=()=>{ev=null;fog.length=deb.length=str.length=0;if(hornStop){hornStop();hornStop=null}$$('#bph .card',el).forEach(x=>{x.classList.add('wait');x.style.borderColor=''});const w=$('#bwarn',el);w.className='ann';setT($('#bca',el),'8,000');setT($('#btc',el),'22°C');setT($('#bt',el),'--')};
   k.add(()=>{if(hornStop)hornStop()});
-  const lit=i=>{const x=$('#ph'+i,el);if(x){x.style.opacity=1;x.style.borderColor='#ff4545'}};
+  const lit=i=>{const x=$('#ph'+i,el);if(x){x.classList.remove('wait');x.style.borderColor='#ff4545'}};
   k.on($('#brs',el),'click',reset);
   k.on($('#bgo',el),'click',()=>{if(ev)return;ev=performance.now();SND.bang(true);el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');lit('nz');
     for(let i=0;i<34;i++)deb.push({x:700+Math.random()*1100,y:380+Math.random()*560,vx:0,vy:0,r:Math.random()*TAU,w:20+Math.random()*30,h:14+Math.random()*20,c:['#e8eef5','#ffd27a','#9fc4ff'][i%3]});
@@ -704,15 +704,15 @@ html:()=>`<h2 class="t sm">The airplane <span class="a">warns you</span>. The re
  <div class="col grow" style="gap:10px">
   <div class="ctl"><button class="btn bad" id="wgo">Run a slow leak</button><button class="btn" id="wrs">Reset</button></div>
   <div id="wa" class="card" style="padding:14px 18px"><h3 class="g" style="font-size:24px">8,000 ft · normal</h3><p style="font-size:18px">A typical system holds about 8,000 ft at the max designed cruising altitude (PHAK).</p></div>
-  <div id="wb" class="card" style="opacity:.4;padding:14px 18px"><h3 class="a" style="font-size:24px">10,000 ft · warning</h3><p style="font-size:18px">Cabin altitude warning on aircraft meeting specific Part 23 or 25 requirements (AC).</p></div>
-  <div id="wc" class="card" style="opacity:.4;padding:14px 18px"><h3 class="r" style="font-size:24px">15,000 ft · masks</h3><p style="font-size:18px">Part 25: automatic passenger masks activate before exceeding 15,000 ft cabin (AC).</p></div>
+  <div id="wb" class="card wait" style="padding:14px 18px"><h3 class="a" style="font-size:24px">10,000 ft · warning</h3><p style="font-size:18px">Cabin altitude warning on aircraft meeting specific Part 23 or 25 requirements (AC).</p></div>
+  <div id="wc" class="card wait" style="padding:14px 18px"><h3 class="r" style="font-size:24px">15,000 ft · masks</h3><p style="font-size:18px">Part 25: automatic passenger masks activate before exceeding 15,000 ft cabin (AC).</p></div>
   </div></div></div>
  <div class="col grow">${slider('wfl','Flight level','18000','45000','1000','37000','')}
   <div class="col" id="wrules" style="gap:12px"></div></div></div>`,
 init(el,k){let run=null,ca=8000,hs=null;const M=$('#wmerc',el),setM=a=>{const h=a/25000*640;M.setAttribute('y',f1(670-h));M.setAttribute('height',f1(h));M.setAttribute('fill',a>15000?'#ff4545':a>10000?'#ffb21e':'#3dff8f')};
-  const reset=()=>{run=null;ca=8000;setM(ca);['wb','wc'].forEach(i=>$('#'+i,el).style.opacity=.4);if(hs){hs();hs=null}};reset();k.add(()=>{if(hs)hs()});
+  const reset=()=>{run=null;ca=8000;setM(ca);['wb','wc'].forEach(i=>$('#'+i,el).classList.add('wait'));if(hs){hs();hs=null}};reset();k.add(()=>{if(hs)hs()});
   k.on($('#wgo',el),'click',()=>{reset();run=performance.now()});k.on($('#wrs',el),'click',reset);
-  k.raf((t,dt)=>{if(!run)return;ca=Math.min(25000,ca+dt*2000);setM(ca);if(ca>10000){$('#wb',el).style.opacity=1;if(!hs)hs=SND.horn()}if(ca>15000&&$('#wc',el).style.opacity!=='1'){$('#wc',el).style.opacity=1;SND.pop()}});
+  k.raf((t,dt)=>{if(!run)return;ca=Math.min(25000,ca+dt*2000);setM(ca);if(ca>10000){$('#wb',el).classList.remove('wait');if(!hs)hs=SND.horn()}if(ca>15000&&$('#wc',el).matches('.wait')){$('#wc',el).classList.remove('wait');SND.pop()}});
   const sl=$('#wfl',el),up=()=>{const f=+sl.value;setT($('#wflv',el),'FL'+String(f/100).padStart(3,'0'));
     $('#wrules',el).innerHTML=R211.map(([a,h,p,c],i)=>{const on=i===2?(f>35000&&f<=41000):f>a;return `<div class="card" style="padding:14px 18px;opacity:${on?1:.28};border-color:${on?'#26dcf2':''}"><h3 style="font-size:22px"><span class="el" style="margin-right:10px">${c}</span>${h}</h3><p style="font-size:19px">${p}</p></div>`}).join('')+(f>41000?`<div class="card" style="padding:14px 18px;border-color:#ff4545"><h3 class="r" style="font-size:22px">Above FL410</h3><p style="font-size:19px">The quick-donning exception no longer applies: one pilot at the controls wears the mask.</p></div>`:'')};
   k.on(sl,'input',up);up()},
@@ -1117,12 +1117,14 @@ html:()=>`<h2 class="t sm">No pressurization? <span class="c">Still your task.</
 <div class="row" style="margin-top:20px"><div class="col" style="width:760px"><div class="grid3" id="qg">${ELS.map(([c,t])=>`<div class="card" data-c="${c}" style="padding:14px 18px;transition:all .4s"><span class="el">${c}</span><p style="margin-top:10px;font-size:19px">${t}</p></div>`).join('')}</div></div>
  <div class="col grow"><div class="card" id="qcap" style="min-height:200px"></div>
  <div class="card"><h3 class="a">Our airplane: 91.211(a)</h3><p style="font-size:20px">Oxygen rules start above 12,500 ft. That's Task N's territory.</p></div></div></div>`,
-init(el,k){const sel=q=>{$$('[data-q]',el).forEach(b=>b.classList.toggle('on',+b.dataset.q===q));$$('[data-c]',el).forEach(x=>{const cond=['R2','S1','S2'].includes(x.dataset.c);x.style.opacity=q===0&&cond?.3:1;x.style.borderColor=q===0&&cond?'#5b6878':'#26dcf288'});
+init(el,k){const sel=q=>{$$('[data-q]',el).forEach(b=>b.classList.toggle('on',+b.dataset.q===q));$$('[data-c]',el).forEach(x=>{const cond=['R2','S1','S2'].includes(x.dataset.c);x.classList.toggle('wait',q===0&&cond);x.style.borderColor='#26dcf288'});
     $('#qcap',el).innerHTML=q===0?`<h3 class="c">Pilot 100i: no pressurization system</h3><p style="font-size:21px">The POH lists a fuel-injected IO-360-B4A and describes no pressurization system. The ACS words R2, S1 and S2 "if equipment is installed." K1, K2 and R1 carry no such words. Teach the subject on the ground with AC 61-107B and the AFM of a pressurized airplane.</p>`:`<h3 class="g">Pressurized airplane: everything applies</h3><p style="font-size:21px">All nine elements. If the service ceiling or maximum operating altitude, whichever is lower, is above 25,000 ft MSL, 61.31(g) ground and flight training and endorsements are required before acting as PIC.</p>`;SND.click()};
   $$('[data-q]',el).forEach(b=>k.on(b,'click',()=>sel(+b.dataset.q)));sel(0)},
 notes:`Our Pilot 100i: the POH (Section 1) lists a Lycoming IO-360-B4A, four cylinder, direct drive, with fuel injection, and the POH describes no pressurization system. The ACS puts "if equipment is installed" on R2, S1 and S2; K1, K2 and R1 have no such qualifier, and as a CFI you still teach the whole subject.
 For a student who will act as PIC of a pressurized aircraft (service ceiling or maximum operating altitude, whichever is lower, above 25,000 ft MSL), 61.31(g) requires logged ground training, flight training in a pressurized aircraft or a full flight simulator or flight training device representative of one, and endorsements from an authorized instructor. AC 61-107B p. 38 says flight training to comply with 61.31(g) may be conducted in a simulator that meets 14 CFR 121.407 or a high-altitude airplane. The endorsement wording is AC 61-65K A.74.
 For our own flying, the boundary is 91.211(a): above 12,500 up to 14,000 ft cabin pressure altitude, the required crew uses oxygen for the part of the flight over 30 minutes; above 14,000 ft at all times; above 15,000 ft each occupant must be provided oxygen. That's Task N, supplemental oxygen.`});
 
+/* Study shows larger type (class sf, rules in the page); a slide built for Teach keeps the sizes its drawings were written for */
+S.forEach(s=>{const c=s.cls||'';Object.defineProperty(s,'cls',{get:()=>document.body.classList.contains('teach')?c:c+' sf sf-'+s.id})});
 DECK.start();
 }

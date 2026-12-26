@@ -111,7 +111,7 @@ function chrome(sl,i){let h='';
   if(sl.el||sl.part)h+=`<div class="kick in">${(sl.el||'').split(' ').filter(Boolean).map(c=>`<span class="el${/^\d/.test(c)?'':' pt'}">${c}</span>`).join('')}<span class="tx">${sl.part||''}</span></div>`;
   if(sl.src)h+=`<div class="src">${sl.src}</div>`;
   if(i>0)h+=`<div class="pg"><span>PG</span><b>${String(i+1).padStart(2,'0')}</b><span>/${S.length}</span></div>`;return h}
-function build(i){const sl=S[i],el=document.createElement('section');el.className='s '+(sl.cls||'');el.setAttribute('aria-label',`Slide ${i+1}: ${sl.title||''}`);el.innerHTML=chrome(sl,i)+sl.html();return el}
+function build(i){const sl=S[i],el=document.createElement('section');el.className='s '+(sl.cls||'');el.dataset.id=sl.id||'';if(!document.body.classList.contains('teach'))el.classList.add('study'); /* larger type in Study only: #study-type in the page */el.setAttribute('aria-label',`Slide ${i+1}: ${sl.title||''}`);el.innerHTML=chrome(sl,i)+sl.html();return el}
 function notes(i){const sl=S[i],n=sl.notes||'',box=$('#notes');box.innerHTML=`<h4>Speaker notes · slide ${i+1}: ${esc(sl.title||'')}</h4>`+(n?n.split(/\n+/).filter(x=>x.trim()).map(p=>`<p>${esc(p)}</p>`).join(''):'<p class="dim">No notes on this slide.</p>')}
 function go(n,dir,again){n=Math.max(0,Math.min(S.length-1,n));if(n===cur&&!again)return;if(pend)pend(true);dir=dir||(n>cur?1:-1);
   kill.forEach(f=>{try{f()}catch(e){}});kill=[];
@@ -1715,5 +1715,34 @@ notes:`Close with a thank-you and the reference list on screen.`});
 /* slides removed from the lesson, by original slide number of 77 */
 [7, 10, 12, 14, 19, 28, 31, 39, 41, 45, 47, 59, 60, 61, 62, 66, 67, 70, 72, 73, 74, 75, 76].sort((a,b)=>b-a).forEach(n=>S.splice(n-1,1));
 S.splice(S.findIndex(s=>s.id==='rc2'),1);
+/* ===================== ADDED DEC 26, 2026: after the cuts, so the original slide numbers above stay right ===================== */
+S.splice(1,0,{id:'obj',title:'Objective, standard and risk: Task II.A',part:'Objective',fx:'pan',scene:['cruise','dusk',.35],el:'II.A',
+src:'FAA-S-8081-9E, Flight Instructor Instrument PTS (Nov 2023): Area II, Task A, p. 26 · Satisfactory Performance, p. 14 · ADM, Risk Management, CRM, and SRM, p. 16',
+html:()=>`<h2 class="t sm">Know it well enough <span class="c">to teach it</span></h2>
+<div class="row"><div class="col" style="width:830px"><div class="card in d1" style="border-left:6px solid var(--cy)"><h3 class="c" style="font-size:32px">Objective</h3><p style="font-size:28px">“To determine that the applicant exhibits <b class="w">instructional knowledge</b> of aircraft:</p>
+ <ul class="pts" style="margin-top:20px"><li>Flight instrument systems and their operating characteristics …</li><li>Navigation equipment and their operating characteristics …</li><li>Anti-ice/deicing and weather detection equipment and their operating characteristics …”</li></ul></div></div>
+ <div class="col grow" style="gap:26px"><div class="card in d2" style="border-left:6px solid var(--gn)"><h3 class="g" style="font-size:32px">Completion standard</h3><p style="font-size:28px">“The practical test is passed if, in the judgment of the evaluator, the applicant demonstrates <b class="w">satisfactory performance</b> with regard to: … Knowledge of the technical subject areas”</p></div>
+ <div class="card in d3" style="border-left:6px solid var(--am)"><h3 class="a" style="font-size:32px">Risk management</h3><p style="font-size:28px">“If an applicant fails to use ADM, including CRM/SRM, as applicable in any Task, the evaluator will note that <b class="w">Task as failed</b>.”</p></div></div></div>`,
+notes:`Everything in quotation marks is the wording of FAA-S-8081-9E (November 2023). The dots mark where the lists are shortened: the Task goes on to name 9 flight instrument elements (1a to 1i), 11 navigation elements (2a to 2k) and 7 ice and weather elements (3a to 3g). The small blue tag at the top of each slide names the element it covers.
+Objective, p. 26: the Task asks for instructional knowledge. Explaining how an instrument works is half of it; the other half is how it behaves when something fails, and how the pilot notices.
+Completion standard, p. 14: this Task has no tolerances of its own. "Knowledge of the technical subject areas" is item 2 of the satisfactory performance list, and Area II is where those subjects are tested. The note at the top of Area II says the evaluator shall select Tasks A and D and at least one other Task, so this one is always tested.
+Risk management, pp. 15 to 16: the evaluator must assess the use of sound aeronautical decision-making "in order to identify hazards and mitigate risk". For this Task the hazard is an instrument that is wrong without saying so: a blocked static port, a vacuum failure with no flag, an iced pitot tube.
+SRM, p. 16: "the management of all resources onboard the aircraft, as well as outside resources available to the single pilot." Here that means the standby instrument, the autopilot, the electronic displays and ATC.`});
+{const at=id=>S.findIndex(s=>s.id===id)+1,KEY_=[
+ ['ps','Pitot feeds <b>one instrument</b>; static feeds <b>all three</b>.'],
+ ['vacce','A vacuum failure gives <b>no warning</b>: the disagreement does.'],
+ ['ap','Autopilot: <b>read the annunciator</b>, every time.'],
+ ['ilserr','False glide slopes sit above the real one: <b>intercept from below</b>.'],
+ ['iceact','Picking up ice? <b>Get out of visible moisture</b>: climb above the tops, descend below the bases, or turn around.']];
+S.push({id:'key',title:'Key points',part:'Key points',fx:'scan',scene:['cruise','dusk',.4],el:'II.A',
+src:'Taken from the slides named on each line, where the source is given',
+html:()=>`<h2 class="t">Key <span class="c">points</span></h2>
+<div class="recap"><ol>${KEY_.map(([id,t],i)=>`<li class="in d${i+1}" style="font-size:33px">${t} <span class="c" style="white-space:nowrap">Slide ${at(id)}</span></li>`).join('')}</ol></div>`,
+get notes(){return `Close with these five. Each is a sentence from the lesson; the number is the slide to go back to.
+Slide ${at('ps')}: the pitot tube serves the airspeed indicator only, and static air serves the airspeed indicator, the altimeter and the VSI. That one drawing explains every blockage on the failure simulator, slide ${at('pssim')}.
+Slide ${at('vacce')}: suction drops, the gyros spin down slowly and no flag appears. The attitude indicator and the electric turn coordinator disagree, and that is the warning. The Pilot 100i has no vacuum system in its POH; there the red X on the glass, slide ${at('psglass')}, does that job, and it covers only data the box knows is bad.
+Slide ${at('ap')}: green is active, white is armed. The button pressed is not proof of the mode; the annunciator is. The limits come first, slide ${at('aplim')}.
+Slide ${at('ilserr')}: false paths exist at higher angles, so an intercept from below at the published altitude never meets them. Check the glide slope against the altitude at the FAF.
+Slide ${at('iceact')}: leaving visible moisture is step 1. Warmer air is step 2, pitot heat before entering visible moisture at or below freezing is step 3, and flying with margin is step 4.`}});}
 DECK.start();
 }

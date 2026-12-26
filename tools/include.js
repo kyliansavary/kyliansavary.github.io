@@ -14,9 +14,9 @@ const FAMILY = {
   panel: /^lessons\/(cfii-|high-altitude)/, air: /^lessons\/(weather|human-factors|runway|visual)/, flight: /^maneuvers\/|^lessons\/airworthiness/
 };
 const family = id => TABLE.includes(id) ? '' : Object.keys(FAMILY).find(f => FAMILY[f].test(id)), only = f => id => family(id) === f;
-const FILES = [['css/lesson-tools.css', 2], ['js/lesson-tools.js', 3], ['css/teach.css', 3],
-  ...Object.keys(FAMILY).flatMap(f => [[`css/teach-${f}.css`, 1, only(f)], [`js/teach-${f}.js`, 1, only(f)]]), ['js/teach.js', 4],
-  ['css/read.css', 2], ['js/read.js', 4], ['js/handout.js', 2], ['js/pictures.js', 1]]; // handout.js loads handout.css itself
+const FILES = [['css/lesson-tools.css', 2], ['js/lesson-tools.js', 3], ['css/teach.css', 4],
+  ...Object.keys(FAMILY).flatMap(f => [[`css/teach-${f}.css`, 2, only(f)], [`js/teach-${f}.js`, 1, only(f)]]), ['js/teach.js', 5],
+  ['css/read.css', 2], ['js/read.js', 4], ['js/handout.js', 3], ['js/pictures.js', 1]]; // handout.js loads handout.css itself
 /* Engines that draw one slide at a time do not have their later pictures in the page: pictures.js fetches those listed in img/files.json */
 const ONE = /^lessons\/(cfi-i-|cfi-ii-|cfii-|night-|high-|weather|human-|national-|visual-|runway-)/, UNUSED = ['lessons/weather/img/s019.avif'];
 const pics = id => { const d = path.join(ROOT, id, 'img'); return ONE.test(id) && fs.existsSync(d) ? fs.readdirSync(d, { recursive: true }).map(f => f.split(path.sep).join('/')).filter(f => /\.(avif|webp|png|jpe?g|svg|gif)$/.test(f) && !UNUSED.includes(id + '/img/' + f)).sort() : []; };

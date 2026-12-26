@@ -20,7 +20,7 @@
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/share/icon-192.png">
 <link rel="apple-touch-icon" href="/assets/share/apple-touch-icon.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"CFI Endorsements and Logbook Lesson","alternateName":"Endorsements and Logbook Entries","description":"How to write solo, cross-country, practical test and flight review endorsements, log the training you give, and keep the right instructor records.","url":"https://kyliansavary.github.io/lessons/cfi-ii-k-endorsements/","image":"https://kyliansavary.github.io/assets/share/cfi-ii-k-endorsements.jpg?v=ba768014","inLanguage":"en-US","isAccessibleForFree":true,"learningResourceType":"Lesson plan","teaches":["Solo endorsements","Solo cross-country endorsements","Practical test endorsements","Flight review","Logging training","Instructor records"],"audience":{"@type":"EducationalAudience","educationalRole":["student","teacher"]},"educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"FAA Airman Certification Standards","targetName":"AI.II.K"}],"dateModified":"2026-12-25","isPartOf":{"@id":"https://kyliansavary.github.io/#site"},"publisher":{"@type":"Organization","@id":"https://kyliansavary.github.io/#org","name":"Savary Lesson Plans","url":"https://kyliansavary.github.io/","logo":"https://kyliansavary.github.io/assets/share/icon-512.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kyliansavary.github.io/"},{"@type":"ListItem","position":2,"name":"CFI Endorsements and Logbook Lesson","item":"https://kyliansavary.github.io/lessons/cfi-ii-k-endorsements/"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"LearningResource","name":"CFI Endorsements and Logbook Lesson","alternateName":"Endorsements and Logbook Entries","description":"How to write solo, cross-country, practical test and flight review endorsements, log the training you give, and keep the right instructor records.","url":"https://kyliansavary.github.io/lessons/cfi-ii-k-endorsements/","image":"https://kyliansavary.github.io/assets/share/cfi-ii-k-endorsements.jpg?v=ba768014","inLanguage":"en-US","isAccessibleForFree":true,"learningResourceType":"Lesson plan","teaches":["Solo endorsements","Solo cross-country endorsements","Practical test endorsements","Flight review","Logging training","Instructor records"],"audience":{"@type":"EducationalAudience","educationalRole":["student","teacher"]},"educationalAlignment":[{"@type":"AlignmentObject","alignmentType":"teaches","educationalFramework":"FAA Airman Certification Standards","targetName":"AI.II.K"}],"dateModified":"2026-12-26","isPartOf":{"@id":"https://kyliansavary.github.io/#site"},"publisher":{"@type":"Organization","@id":"https://kyliansavary.github.io/#org","name":"Savary Lesson Plans","url":"https://kyliansavary.github.io/","logo":"https://kyliansavary.github.io/assets/share/icon-512.png"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kyliansavary.github.io/"},{"@type":"ListItem","position":2,"name":"CFI Endorsements and Logbook Lesson","item":"https://kyliansavary.github.io/lessons/cfi-ii-k-endorsements/"}]}]}</script>
 <!-- /seo -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="../../fonts/fonts.css">
@@ -65,10 +65,12 @@ button{font:inherit;color:inherit}
 .pg{position:absolute;right:56px;top:28px;z-index:3;font:700 19px "B612 Mono",monospace;color:#cfd8d0;border:2px solid #3a5446;padding:6px 12px;border-radius:4px;background:#0b1511}
 .pg::before{content:"PAGE ";color:#7f9488}
 .kick{display:flex;align-items:center;gap:14px;font:700 20px "B612 Mono",monospace;color:#a6b6ac;letter-spacing:.05em;text-transform:uppercase}
-.kick .dot{width:16px;height:16px;border-radius:50%;border:3px solid var(--red)}
+.kick::before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid var(--red)}
+.kick .dim::before{content:"· "}
+.kick[data-p]::after{content:attr(data-p);color:var(--dim)}
 /* reg tab, top right */
 .tab{position:absolute;right:210px;top:0;z-index:3;min-width:170px;background:var(--paper);color:var(--pen);border-radius:0 0 8px 8px;box-shadow:0 12px 26px #000b;text-align:center;padding:10px 16px 12px;border-top:8px solid var(--red)}
-.tab small{display:block;font:700 14px "B612 Mono",monospace;color:#8a7c5c;letter-spacing:.12em}
+.tab small{display:block;font:700 20px/1.25 "B612 Mono",monospace;color:#6b5d3c;letter-spacing:.04em}
 .tab span{display:block;font:700 26px "B612 Mono",monospace;line-height:1.15;white-space:nowrap}
 /* paper */
 .paper{background:var(--paper);color:#2a2a26;border-radius:6px;padding:22px 30px 22px 64px;box-shadow:0 18px 40px #000b;position:relative;background-image:linear-gradient(90deg,transparent 0 44px,#b8322a 44px 46px,transparent 46px),repeating-linear-gradient(180deg,transparent 0 39px,#9fb8d880 39px 40px),linear-gradient(180deg,#f6f1e1,#ece3c9)}
@@ -158,6 +160,32 @@ select{font:700 22px B612,sans-serif;background:#11211a;color:#ecefe6;border:2px
 .exq-q{margin:8px 0 0;font-size:27px;line-height:1.35;color:#eef3f7}
 .exq-a{margin:10px 0 0;font-size:24px;line-height:1.4;color:#7fd0a0}
 .exq.sm{padding:12px 18px 14px}.exq.sm .exq-k{font-size:13px}.exq.sm .exq-q{font-size:22px}.exq.sm .exq-a{font-size:21px}
+/* STUDY VIEW: ordinary text at least 23 stage pixels (14 on an iPad 1180 wide), source lines 20 (12).
+   .kb is put on the slide by the deck in Study only; Teach works out its own sizes from the rules above */
+.kb .kick{font-size:23px}
+.kb .src{font-size:20px;color:#9aaba1}.kb .src::before{color:#9aaba1}
+.kb .pg{font-size:20px}
+.kb :is(.paper p,.paper li,.card p,.tbl,.ink,.verdict small){font-size:23.5px}
+.kb :is(.chip,.tag,.lbl,.btn.sm,.tbl th,.exq-k,.pts.xs li){font-size:23px}
+.kb :is(.btn,.tbl td.n,select){font-size:23.5px}
+.kb .exq-k{letter-spacing:.08em}
+.kb .exq.sm .exq-k{font-size:23px}.kb .exq.sm .exq-q{font-size:24px}.kb .exq.sm .exq-a{font-size:23.5px}
+.kb .wx thead th,.kb .wx.sm table{font-size:23.5px}.kb .wx td.op,.kb .wx.sm td.op{font-size:23.5px}
+.kb .wx figcaption{font-size:23px;color:#93a1b1}
+.kb :is([style*="font-size:16px"],[style*="font-size:17px"],[style*="font-size:18px"],[style*="font-size:19px"],[style*="font-size:20px"],[style*="font-size:21px"],[style*="font-size:22px"]){font-size:23px!important}
+.kb .ce .nd text{font-size:24px}.kb .ce .nd .sub,.kb .ce .note{font-size:23.5px;fill:#a3b0bf}
+.kb .ce .lb text{font-size:23px;letter-spacing:0}
+.kb-k87 .ce .nd .sub{font-size:21.5px}
+.kb-title .row>.col{flex-basis:720px!important}.kb-title .fig text[font-size="25"]{letter-spacing:-.5px}
+.kb-k1 .paper>div{grid-template-columns:106px 180px 160px 84px 164px 126px 1fr 112px 330px!important}.kb-k1 .paper .ink{line-height:1.3!important}
+.kb-anat #tk-sig{font-size:44px!important}
+.kb-acs .mono[style*="width:150px"]{width:172px!important}
+.kb-flow .ce .lb text{font-size:24px}
+.kb-classb [style*="font:700 15px"]{font-size:20px!important}
+.kb-k39 .fig>svg{overflow:visible}.kb-k39 .row>.col{gap:10px}.kb-k39 .verdict{padding:10px 22px}
+.kb-k189 .row>.col:last-child{flex-basis:600px!important}
+.kb-worked .row>.col{gap:12px}.kb-worked .card{padding:16px 22px}
+.kb-worked .paper{padding-top:12px!important;padding-bottom:12px}.kb-worked .paper .ink{line-height:30px!important}.kb-worked .paper .sig{margin-bottom:6px!important}.kb-worked .tag{padding:1px 10px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
 </style></head>
 <body>
@@ -172,17 +200,17 @@ select{font:700 22px B612,sans-serif;background:#11211a;color:#ecefe6;border:2px
 <div id="toast">→ next · ← back · N speaker notes · O overview · F fullscreen</div>
 <script src="../../assets/js/ground-kit.js?v=2"></script>
 <script src="../../assets/js/cfi-ii-k-endorsements-notes.js"></script>
-<script src="../../assets/js/cfi-ii-k-endorsements-deck.js?v=2"></script>
+<script src="../../assets/js/cfi-ii-k-endorsements-deck.js?v=3"></script>
 <a href='/' id='lib-back' style='position:fixed;left:10px;top:10px;z-index:2147483647;font:600 14px/1 system-ui,sans-serif;color:#fff;background:rgba(10,14,22,.72);padding:10px 14px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,255,255,.25)'>&larr; All lessons</a>
 <script type="application/json" id="teach-rules">{"2":{"max":40},"7":{"cls":"tc-log","parts":[".paper>div>:nth-child(9n+1),.paper>div>:nth-child(9n+2),.paper>div>:nth-child(9n+3),.paper>div>:nth-child(9n+4),.paper>div>:nth-child(9n+5),#tk-c",".paper>div>:nth-child(9n+6),.paper>div>:nth-child(9n+7),.paper>div>:nth-child(9n+8),.paper>div>:nth-child(9n+9),#tk-c",".card"]},"14":{"cls":"tc-down","parts":["label,.verdict",".card"]},"17":{"max":35,"pic":60},"24":{"target":36},"25":{"target":35},"26":{"target":36},"31":{"parts":[".lbl,.ctl,.verdict",".card"]},"32":{"free":".ctl"},"33":{"under":"","parts":["label:nth-of-type(-n+6),.verdict","label:nth-of-type(n+7),.verdict"]},"41":{"max":35,"pic":60},"49":{"cls":"tc-down","free":"#tk-wb"}}</script>
 <link rel="stylesheet" href="../../assets/css/lesson-tools.css?v=2">
 <script src="../../assets/js/lesson-tools.js?v=3"></script>
-<link rel="stylesheet" href="../../assets/css/teach.css?v=3">
-<link rel="stylesheet" href="../../assets/css/teach-foi.css?v=1">
+<link rel="stylesheet" href="../../assets/css/teach.css?v=4">
+<link rel="stylesheet" href="../../assets/css/teach-foi.css?v=2">
 <script src="../../assets/js/teach-foi.js?v=1"></script>
-<script src="../../assets/js/teach.js?v=4"></script>
+<script src="../../assets/js/teach.js?v=5"></script>
 <link rel="stylesheet" href="../../assets/css/read.css?v=2">
 <script src="../../assets/js/read.js?v=4"></script>
-<script src="../../assets/js/handout.js?v=2"></script>
+<script src="../../assets/js/handout.js?v=3"></script>
 <script src="../../assets/js/pictures.js?v=1"></script>
 </body></html>

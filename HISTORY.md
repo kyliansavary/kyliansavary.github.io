@@ -90,6 +90,15 @@ Owner's choices: every lesson may be found on Google and Bing; only the site nam
 
 - The name line on the title slide was removed, as the owner asked. Nothing else on the slide changed; 62 slides before and after.
 
+## Dec 26, 2026: second round of the design review
+
+- Owner's choice: CFI candidates come first on the home page. The opening line and the certificate buttons start with CFI and CFII.
+- 13 new slides, 4,417 to 4,430. Objective, standard and risk slide(s) near the start and a "Key points" slide at the end: Flight Instruments 53 to 55, IFR Cross-Country 50 to 53, Regulations and Publications 32 to 34, Departure, En Route and Arrival 24 to 26, Instrument Flight Deck Check 19 to 21. Steep Turns (Pilot 100i) 24 to 26: common errors 7 to 13 (AFH p. 10-3) and "Key points". Quotes checked against FAA-S-8081-9E and FAA-S-ACS-8C.
+- "Key points" on Steep Turns 26 is the pattern for the other flight lessons: copy that section, take both sentences from the slide named, add "key points" to the last roadmap leg. Only add it elsewhere after the owner approves it.
+- Larger Study text, same words: Flight Instruments, Regulations and Publications, Endorsements, Oxygen, Pressurization. Labels inside drawings were not enlarged.
+- Teach: a picture that no part shows at 75 percent or more of its Study width gets a last part of its own (`teach.js`; `"alone": false` or `true` in teach-rules). 47 slides gained a part.
+- Still open: small pictures in Teach on Flight Instruments 16, 28, 36, 43; IFR Cross-Country 4, 26, 36, 46; Oxygen 22; Pressurization 6. The controls share the space, so each needs its own arrangement. Lesson times: waiting for the owner's own numbers.
+
 ## Lessons learned
 
 - "live" from one page is not proof. Compare every live file with `main`.
@@ -106,5 +115,5 @@ Owner's choices: every lesson may be found on Google and Bing; only the site nam
 - Teach view: "More on this slide" still touches text on a 667x375 phone (Airspace) and on about a dozen slides at 1280x720.
 - More drawing labels may touch lines; an automatic scan listed candidates in the six lessons repaired on Dec 25, not looked at one by one.
 - Small older item: title letters shuffle at the start of eight ground lessons.
-- Teach view, slides that stay small because the controls must stay with their read-outs: Flight Instruments 9, 29; IFR Cross-Country 13, 21, 27, 30, 34, 35; the third instrument deck 9, 10, 21; Oxygen 6, 18, 20, 25, 29; Pressurization 5, 13, 14, 25, 28, 30.
+- Teach view, slides that stay small because the controls must stay with their read-outs: Flight Instruments 10, 30; IFR Cross-Country 15, 23, 29, 32, 36, 37; Regulations and Publications 10, 11, 22; Oxygen 6, 18, 20, 25, 29; Pressurization 5, 13, 14, 25, 28, 30.
 - Spelling inside quotations, to compare with the original: Go-Around (Seminole) 22 "you my need", Emergency Equipment 33 "conduced", Maneuvering With One Engine Inoperative 26 "trapazoid".

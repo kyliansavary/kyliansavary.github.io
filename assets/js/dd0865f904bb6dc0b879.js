@@ -785,9 +785,9 @@ const BRF=[['Where it is','Show where the oxygen equipment is and how to reach i
 S.push({id:'s1',title:'S1: the oxygen briefing',part:'AI.II.N.S1 · Provide an adequate briefing on use of supplemental oxygen equipment.',fx:'pan',scene:['cruise','dusk',.4],el:'S1',
 src:'FAA-S-ACS-25 AI.II.N.S1 · PHAK FAA-H-8083-25C pp. 7-37 to 7-39, 17-4 · AIM 8-1-2a(6) · the seven-point outline is an instructor\'s order, not an FAA list',
 html:()=>`<h2 class="t sm">Brief it like they've <span class="g">never seen one</span></h2>
-<div class="row"><div class="col" style="width:820px;gap:7px">${BRF.map((b,i)=>`<div class="card brf" data-b="${i}" style="padding:8px 18px;display:flex;gap:18px;align-items:center;opacity:.3;transition:all .4s"><span class="read g" style="font-size:34px;width:44px">${i+1}</span><div><h3 style="font-size:21px;margin:0">${b[0]}</h3><p style="font-size:17px">${b[1]}</p></div></div>`).join('')}</div>
+<div class="row"><div class="col" style="width:820px;gap:7px">${BRF.map((b,i)=>`<div class="card brf wait" data-b="${i}" style="padding:8px 18px;display: flex;gap:18px;align-items:center;transition:all .4s"><span class="read g" style="font-size:34px;width:44px">${i+1}</span><div><h3 style="font-size:21px;margin:0">${b[0]}</h3><p style="font-size:17px">${b[1]}</p></div></div>`).join('')}</div>
  <div class="col grow"><div class="ctl"><button class="btn" id="bgo">▶ Deliver the briefing</button><button class="btn" id="bspk">🔊 Speak it</button></div><div class="fig" style="flex:1"><canvas id="bcv"></canvas></div></div></div>`,
-init(el,k){let cur=-1;const show=i=>{cur=i;$$('.brf',el).forEach((b,j)=>{b.style.opacity=j<=i?1:.3;b.style.borderColor=j===i?'#3dff8f':''})};
+init(el,k){let cur=-1;const show=i=>{cur=i;$$('.brf',el).forEach((b,j)=>{b.classList.toggle('wait',j>i);b.style.borderColor=j===i?'#3dff8f':''})};
   k.on($('#bgo',el),'click',()=>{show(-1);BRF.forEach((_,i)=>k.after(i*1400+100,()=>{show(i);SND.click()}))});
   k.on($('#bspk',el),'click',()=>{SND.speak(BRF.map(b=>b[0]+'. '+b[1]).join(' '))});$$('.brf',el).forEach(b=>k.on(b,'click',()=>show(+b.dataset.b)));show(BRF.length-1);
   const c=$('#bcv',el),g=c.getContext('2d');let W,H;const rs=()=>{W=c.width=c.clientWidth;H=c.height=c.clientHeight};rs();
@@ -896,5 +896,7 @@ notes:`Our Pilot 100i: the POH (VB-2960) describes no pressurization and no oxyg
 Where it comes up: a night flight above 5,000 ft, where the AIM encourages oxygen; any flight planned above 12,500 ft; and every student who will later fly higher. Confirm with dispatch before bringing a portable system.
 Portable kit points from the FAA material: oxygen marked aviator's breathing oxygen meeting SAE AS8010; readily accessible; inspected and tested before flight; the flow detector in the scan; a pulse oximeter, which PHAK says is useful above 12,500 ft in nonpressurized aircraft; and the quantity determined before takeoff.`});
 
+/* Study shows larger type (class sf, rules in the page); a slide built for Teach keeps the sizes its drawings were written for */
+S.forEach(s=>{const c=s.cls||'';Object.defineProperty(s,'cls',{get:()=>document.body.classList.contains('teach')?c:c+' sf sf-'+s.id})});
 DECK.start();
 }

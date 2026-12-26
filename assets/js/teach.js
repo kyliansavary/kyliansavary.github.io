@@ -15,6 +15,7 @@
      pic    width of the picture in percent    max    largest text size, in stage pixels
      show   for a slide with small pictures to choose from: which one goes with each part
      svg    size of the labels in a drawing     cls    an extra class on the slide, for teach.css
+     alone  false: no extra part for the picture; true: always one (see "the picture on its own" below)
    A limit, a warning or a condition stays on the same part as the number it belongs to.
 
    Every other lesson works without a table. Its family file (teach-flight.js, teach-foi.js ..., loaded before this one)
@@ -52,7 +53,9 @@ const LESSONS = {
     21: { parts: ['.stats', 'table.t'], cls: 'tc-big' },
     22: { parts: { by: '.el', n: [3, 2] } },
     23: { parts: { by: '.el,.call', n: [3, 4] } },
-    24: { parts: { by: '.er', n: 2 } }
+    24: { parts: { by: '.er', n: 2 } },
+    25: { parts: { by: '.er', n: 2 } },
+    26: { parts: { by: '.el', n: [3, 2] } }
   }
 },
 'maneuvers/holding': {
@@ -203,8 +206,10 @@ function values() {
 }
 function mark() {
   const r = rule();
+  whole(false);
   if (!el.dataset.tc) {
     el.dataset.tc = '1';
+    studyWidths();
     cutText(r);
     all(el, r.hide).forEach(x => x.classList.add('tc-hide'));
     if (LESSON.auto) { if (r.hide !== '' ) all(el, FAM.hide).forEach(x => x.classList.add('tc-hide')); if (FAM.prepare) FAM.prepare(el, r); all(el, FAM.pics).forEach(x => x.classList.add('tc-pic')); }
@@ -230,12 +235,69 @@ function mark() {
     const list = all(el, p.by), n = [].concat(p.n); parts = [];
     for (let i = 0, k = 0; i < list.length; k++) { const c = n[Math.min(k, n.length - 1)]; parts.push(list.slice(i, i + c)); i += c; }
   }
+  if (r.alone !== false && !el.matches('.tcp-on')) extra(r); // teach-panel.js scales its pictures itself
+}
+/* ---------- the picture on its own ----------
+   Beside large type a wide picture can be much narrower than in Study. When no part shows it at three quarters of that width
+   or more, the slide gets one part more, the last, with the title and the picture alone. The other parts stay as they are. */
+const PICT = 'img,svg', LEASTW = 240, fulls = {}; // slide -> true / false, once it is known
+function drawn(x) { // the width a photo or drawing really has, without the empty edges of its box, in stage pixels
+  if (!x.clientWidth || !x.clientHeight) return 0;
+  const c = getComputedStyle(x), w = x.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight), h = x.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom);
+  const v = x.tagName === 'IMG' ? c.objectFit === 'contain' && x.naturalWidth && { width: x.naturalWidth, height: x.naturalHeight } : !/none|slice/.test(x.getAttribute('preserveAspectRatio') || '') && x.viewBox.baseVal;
+  return v && v.width ? Math.min(w, h * v.width / v.height) : w;
+}
+const figures = () => all(el, PICT).filter(x => !x.parentElement.closest('svg'));
+function studyWidths() { // before anything on the slide is moved
+  const t = on(); if (t) body.classList.remove('teach');
+  figures().forEach(x => { x.tcStudy = drawn(x); });
+  if (t) body.classList.add('teach');
+}
+let small = []; // the pictures shown on the extra part
+function extra(r) {
+  const list = figures().filter(x => x.tcStudy >= LEASTW && !x.closest('.tc-hide'));
+  if (!list.length || fulls[at] === false && !r.alone) return;
+  const sets = parts.length ? parts : [[]], most = new Map(list.map(x => [x, 0])), short = () => list.filter(x => most.get(x) < x.tcStudy * .75);
+  const labels = figures().map(x => [x, { ...x.tcfDone }]); // teach-flight.js remembers where it put the labels: not those of this trial
+  for (let i = 0; i < sets.length && short().length; i++) {
+    sets.forEach(s => s.forEach(x => x.classList.toggle('tc-off', !sets[i].includes(x))));
+    el.querySelectorAll('.tc-pic').forEach(x => x.classList.toggle('tc-nopic', (r.picOff || []).includes(i + 1)));
+    tidy(); scope(); fit(); list.forEach(x => most.set(x, Math.max(most.get(x), drawn(x))));
+  }
+  sets.flat().forEach(x => x.classList.remove('tc-off')); el.querySelectorAll('.tc-nopic').forEach(x => x.classList.remove('tc-nopic'));
+  labels.forEach(([x, d]) => { if (x.tcfDone) { x.tcfDone = d; x.tcfNow = ''; } });
+  small = r.alone ? list : short().filter(x => most.get(x)); fulls[at] = !!small.length;
+  if (small.length) { parts = parts.length ? parts.slice() : [[]]; parts.push(PICTURE); }
+}
+const PICTURE = []; // stands for the extra part in the list of parts
+let shut = [], way = [];
+function whole(yes) {
+  shut.forEach(x => x.classList.remove('tc-off')); way.forEach(([x, c]) => x.classList.remove(c)); shut = []; way = [];
+  if (!yes) return;
+  const mark1 = (x, c) => { if (!x.classList.contains(c)) { x.classList.add(c); way.push([x, c]); } };
+  mark1(el, 'tc-full');
+  const rest = figures().filter(x => x.tcStudy >= LEASTW && !small.includes(x) && !x.closest('.tc-hide')); // a photo and a drawing in one column: only the one that was too narrow
+  const hold = [...new Set(small.map(x => { const p = x.closest('.tc-pic'); return p && (!rest.some(y => p.contains(y)) || x.tagName === 'IMG' && rest.every(y => y.tagName === 'IMG' || !p.contains(y))) ? p : x.closest('figure,.fig,.draw-box') || x; }))];
+  hold.forEach(p => {
+    mark1(p, 'tc-pic');
+    const two = [...p.children].filter(x => x.offsetHeight && x.querySelector('img'));
+    if (two.length > 1) { mark1(p, 'tc-abreast'); two.forEach(x => { const im = x.querySelector('img'); x.style.setProperty('--tc-share', ((+im.getAttribute('width') || im.naturalWidth || 3) / (+im.getAttribute('height') || im.naturalHeight || 2)).toFixed(3)); }); }
+    if (p.matches('.tc-figcol')) { // the controls stay with it, a longer text beside them does not
+      const by = [...p.children].filter(x => !x.matches('.tc-inpic,.tc-hide')), out = by.filter(x => x.textContent.trim().length > 130 && !x.querySelector('button,input,select'));
+      out.forEach(x => { x.classList.add('tc-off'); shut.push(x); }); if (out.length === by.length) mark1(p, 'tc-lone');
+    }
+    for (let q = p; q !== el; q = q.parentElement) {
+      q.classList.remove('tc-off'); if (q !== p) mark1(q, 'tc-way');
+      [...q.parentElement.children].forEach(x => { if (!hold.some(y => x.contains(y)) && !x.matches('h1,h2,aside,style,script,.src,.srcl,.kick,.pg,.tb,.ro,.tc-scope,.tc-off,.tc-hide')) { x.classList.add('tc-off'); shut.push(x); } });
+    }
+  });
 }
 /* the note "not to scale": under the drawing, else on a line of its own; only on the parts it is about */
 function scope() {
   const note = el.querySelector('.tc-scope'); if (!note) return;
   const t = note.textContent, seen = () => [...el.children].filter(x => x !== note && x.offsetHeight).map(x => x.innerText).join(' ');
   note.hidden = DRAWN.test(t) ? ![...el.querySelectorAll('svg')].some(x => x.clientWidth > 200) : /^(example.*)?calculated/.test(t) && !/example|calculated/i.test(seen());
+  if (el.matches('.tc-full') && !small.some(x => x.tagName !== 'IMG')) note.hidden = true; // a photo on its own: the note is about the text or another drawing
   const pic = !note.hidden && [...el.querySelectorAll('.tc-pic')].find(x => x.offsetWidth > 500);
   el.classList.toggle('tc-under', !!pic); el.classList.toggle('tc-noted', !note.hidden && !pic);
   note.style.left = pic ? placeOf(pic)[1] + 'px' : ''; note.style.width = pic ? pic.offsetWidth + 'px' : '';
@@ -323,8 +385,10 @@ function best(top) { // the largest size that fits, by halving
 function setPart(i, moving) {
   part = Math.max(0, Math.min(parts.length - 1, i));
   if (moving) el.classList.add('tc-still'); // a later part is there at once: the entrance effects belong to the first
+  whole(false);
   const here = new Set(parts[part]); parts.forEach(list => list.forEach(x => x.classList.toggle('tc-off', !here.has(x))));
   el.querySelectorAll('.tc-pic').forEach(x => x.classList.toggle('tc-nopic', (rule().picOff || []).includes(part + 1)));
+  if (parts[part] === PICTURE) whole(true);
   const pick = rule().show && el.querySelectorAll('.thumbs button')[rule().show[part]]; if (pick && !pick.matches('.on')) pick.click();
   // a hidden build step must not cost a click, and a later part arrives complete
   el.querySelectorAll('.step').forEach(x => { if (x.closest('.tc-hide,.tc-off') || part > 0) x.classList.add('vis'); });
@@ -346,12 +410,12 @@ function overflow() { // stage pixels past the free area; layout only, so runnin
 }
 function pictures() { // enlarge each photo to its column, in its own proportions
   el.querySelectorAll('.tc-pic img').forEach(im => {
-    const pic = im.closest('.tc-pic'), figs = pic.querySelectorAll('figure').length || 1;
+    const pic = im.closest('.tc-pic'), side = pic.matches('.tc-abreast'), figs = side ? 1 : pic.querySelectorAll('figure').length || 1;
     const nw = +im.getAttribute('width') || im.naturalWidth, nh = +im.getAttribute('height') || im.naturalHeight;
     if (!pic.clientHeight) return;
     if (!nw) { im.addEventListener('load', () => { if (on()) pictures(); }, { once: true }); return; }
     const extra = 40 + ['.tabs', '.thumbs'].reduce((s, q) => s + (pic.querySelector(q) ? pic.querySelector(q).offsetHeight + 18 : 0), 0);
-    const s = Math.min((pic.clientWidth - 30) / nw, ((pic.clientHeight - 24 * (figs - 1)) / figs - extra) / nh);
+    const s = Math.min(((side ? im.closest('.tc-abreast>*').clientWidth : pic.clientWidth) - 30) / nw, ((pic.clientHeight - 24 * (figs - 1)) / figs - extra) / nh);
     im.style.setProperty('--tw', Math.round(nw * s) + 'px'); im.style.setProperty('--th', Math.round(nh * s) + 'px');
   });
 }
@@ -381,7 +445,7 @@ function build() {
     window.__lessonTools.addAction('Teach view: more on this slide (E)', more);
   }
   body.classList.add('tc-on'); BOTTOM = floor();
-  addEventListener('resize', () => requestAnimationFrame(() => { const was = BOTTOM; BOTTOM = floor(); if (Math.abs(BOTTOM - was) > 4 && LESSON.auto) { for (const k in plans) delete plans[k]; if (on() && el) { mark(); setPart(Math.min(part, Math.max(0, parts.length - 1))); fit(); } } place(); })); new ResizeObserver(place).observe(nav);
+  addEventListener('resize', () => requestAnimationFrame(() => { const was = BOTTOM; BOTTOM = floor(); if (Math.abs(BOTTOM - was) > 4 && LESSON.auto) { for (const k in plans) delete plans[k]; for (const k in fulls) delete fulls[k]; if (on() && el) { mark(); setPart(Math.min(part, Math.max(0, parts.length - 1))); fit(); } } place(); })); new ResizeObserver(place).observe(nav);
   if (document.fonts) document.fonts.ready.then(() => { BOTTOM = floor(); if (LESSON.auto && on() && el) { delete plans[at]; mark(); setPart(part); } fit(); place(); });
 }
 /* is there more on the slide than Teach shows? A section slide shows everything already */
