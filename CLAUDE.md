@@ -17,6 +17,8 @@
 - Owner decisions (Dec 25, 2026): the site is for everybody, students and instructors alike; do not show the owner's name or certificates; no student progress marks.
 - After pushing, compare the live site with `main`, then tell the owner what changed, the slide counts before and after, and the lesson link.
 
+- Owner's plan (Dec 29, 2026): the owner reviews every slide personally and says what to remove. Before each removal, check whether the slide is the only one in the lesson that covers an ACS or PTS element, and say so. After that comes a final review together: every lesson can be presented (Teach) and studied from (Study), every fact is current and from the FAA, and every ACS topic is covered.
+
 ## How the owner likes to work
 
 Act as a senior website designer and editor.
