@@ -207,6 +207,7 @@ function values() {
 function mark() {
   const r = rule();
   whole(false);
+  if (L.engine === 'flight' && el.dataset.tc && figures().some(x => x.tagName === 'IMG' && !x.tcStudy && x.naturalWidth)) studyWidths(true);
   if (!el.dataset.tc) {
     el.dataset.tc = '1';
     studyWidths();
@@ -240,7 +241,7 @@ function mark() {
 /* ---------- the picture on its own ----------
    Beside large type a wide picture can be much narrower than in Study. When no part shows it at three quarters of that width
    or more, the slide gets one part more, the last, with the title and the picture alone. The other parts stay as they are. */
-const PICT = 'img,svg', LEASTW = 240, fulls = {}; // slide -> true / false, once it is known
+const PICT = 'img,svg', LEASTW = 240, remade = {}, fulls = {}; // slide -> true / false, once it is known
 function drawn(x) { // the width a photo or drawing really has, without the empty edges of its box, in stage pixels
   if (!x.clientWidth || !x.clientHeight) return 0;
   const c = getComputedStyle(x), w = x.clientWidth - parseFloat(c.paddingLeft) - parseFloat(c.paddingRight), h = x.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom);
@@ -248,10 +249,21 @@ function drawn(x) { // the width a photo or drawing really has, without the empt
   return v && v.width ? Math.min(w, h * v.width / v.height) : w;
 }
 const figures = () => all(el, PICT).filter(x => !x.parentElement.closest('svg'));
-function studyWidths() { // before anything on the slide is moved
+function studyWidths(again) { // before anything on the slide is moved; again: only for photos that had not come in yet
   const t = on(); if (t) body.classList.remove('teach');
-  figures().forEach(x => { x.tcStudy = drawn(x); });
+  figures().forEach(x => { if (!again || !x.tcStudy) x.tcStudy = drawn(x); });
   if (t) body.classList.add('teach');
+  if (again) { delete fulls[at]; return; }
+  figures().filter(x => x.tagName === 'IMG' && !x.naturalWidth).forEach(x => { // measured as nothing: once more when it is there
+    x.tcStudy = 0;
+    x.addEventListener('load', () => {
+      if (!on() || reading() || !el || !el.contains(x)) return;
+      if (L.engine === 'flight') { delete plans[at]; mark(); setPart(part); return; }
+      if (/\/(weather|human-factors)\//.test(location.pathname) || rule().alone === false || el.matches('.tcp-on')) return; // no slide there gets the extra part
+      if (part || full || remade[at] || figures().some(y => y.tagName === 'IMG' && !y.complete)) return; // the family file has moved things already: build the slide once more, now with its photos
+      remade[at] = true; delete plans[at]; delete fulls[at]; rebuild();
+    }, { once: true });
+  });
 }
 let small = []; // the pictures shown on the extra part
 function extra(r) {

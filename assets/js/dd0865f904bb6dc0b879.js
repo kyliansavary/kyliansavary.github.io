@@ -858,7 +858,7 @@ init(el,k){const I={d:$('#qd',el),n:$('#qn',el),p:$('#qp',el),f:$('#qf',el),t:$(
   k.raf(t=>{const{dur,L,ok,frac,pc}=res;ds+=(dur-ds)*.1;g.clearRect(0,0,W,H);const x0=40,x1=W-30,X=h=>x0+Math.min(1,h/8)*(x1-x0);
     g.fillStyle='#1b2633';g.fillRect(x0,H*.3,x1-x0,60);g.fillStyle=ok?'#3dff8f':'#ff4545';g.fillRect(x0,H*.3,X(ds)-x0,60);
     g.strokeStyle='#ffb21e';g.lineWidth=4;g.beginPath();g.moveTo(X(L),H*.3-20);g.lineTo(X(L),H*.3+80);g.stroke();g.fillStyle='#ffb21e';g.font='700 18px B612';g.textAlign='center';g.fillText('needed '+fr(L,1)+' h',X(L),H*.3-28);
-    g.fillStyle='#fff';g.font='700 54px "B612 Mono"';g.textAlign='left';g.fillText(fr(ds,2)+' h',x0,H*.2);g.fillStyle=ok?'#3dff8f':'#ff4545';g.font='700 26px B612';g.textAlign='right';g.fillText(ok?'ENOUGH':'NOT ENOUGH',x1,H*.2);
+    g.fillStyle='#fff';g.font='700 54px "B612 Mono"';g.textAlign='left';const hy=Math.max(48,Math.min(H*.2,H*.3-60));g.fillText(fr(ds,2)+' h',x0,hy);g.fillStyle=ok?'#3dff8f':'#ff4545';g.font='700 26px B612';g.textAlign='right';g.fillText(ok?'ENOUGH':'NOT ENOUGH',x1,hy);
     g.fillStyle='#9fb0c2';g.font='17px B612';g.textAlign='left';g.fillText('temperature-corrected pressure: '+fA(Math.round(pc))+' psi → '+Math.round(frac*100)+'% of full',x0,H*.3+110);
     g.fillText('duration = chart (1 person) ÷ people × fraction of full charge',x0,H*.3+138);g.fillStyle='#7d8898';g.font='15px B612';g.fillText('assumes each person uses the same flow; the POH/AFM or manufacturer chart governs',x0,H*.3+166);
     for(let h=0;h<=8;h++){g.fillStyle='#7d8898';g.font='14px B612';g.textAlign='center';g.fillText(h+'h',X(h),H*.3+84)}})},

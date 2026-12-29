@@ -403,7 +403,7 @@ S.push({title:'Distance from home decides which solo endorsements apply', part:'
     <circle class="tk-x hot" data-v="2" cx="380" cy="350" r="330" fill="#6fa3d81a" stroke="#6fa3d8" stroke-width="3" stroke-dasharray="12 10"/>
     <circle class="tk-x hot" data-v="1" cx="380" cy="350" r="220" fill="#d89a2b1f" stroke="#d89a2b" stroke-width="4"/>
     <circle class="tk-x hot" data-v="0" cx="380" cy="350" r="110" fill="#3f9e6a33" stroke="#3f9e6a" stroke-width="4"/>
-    <circle cx="380" cy="350" r="14" fill="#f4eedc"/>${txt(380,330,'HOME',{s:18,b:26,mono:true})}
+    <circle cx="380" cy="350" r="14" fill="#f4eedc"/>${txt(380,394,'HOME',{s:18,b:26,mono:true})}
     ${txt(380,270,'25 NM',{s:24,b:27,mono:true,c:'#7fd0a0'})}${txt(380,160,'50 NM',{s:24,b:27,mono:true,c:'#e6b45a'})}${txt(380,50,'cross-country',{s:24,b:27,mono:true,c:'#9cc3ec'})}
     <circle cx="460" cy="300" r="9" fill="#7fd0a0"/><circle cx="560" cy="210" r="9" fill="#e6b45a"/><path d="M380 350L460 300M380 350L560 210" stroke="#ecefe6" stroke-width="2" stroke-dasharray="6 6"/>`)}</div>
   <div class="col grow"><div class="ctl"><button class="btn sm tk-xb on" data-v="0">Within 25 NM</button><button class="btn sm tk-xb" data-v="1">Repeated, within 50 NM</button><button class="btn sm tk-xb" data-v="2">Solo cross-country</button></div>

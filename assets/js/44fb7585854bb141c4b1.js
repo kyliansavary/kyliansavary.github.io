@@ -492,7 +492,7 @@ init(el,k){const c=$('#dpc',el),g=c.getContext('2d');let W,H;const rs=()=>{W=c.w
     g.lineWidth=5;g.strokeStyle='#fff';g.beginPath();g.moveTo(X(0),Y(C));g.lineTo(X(T),Y(F));g.stroke();
     g.strokeStyle=cr>600?'#ff4545':cr>500?'#ffb21e':'#3dff8f';g.setLineDash([12,8]);g.beginPath();g.moveTo(X(0),Y(K));g.lineTo(X(T),Y(F));g.stroke();g.setLineDash([]);
     g.fillStyle='#8c5a2c';g.fillRect(x0,Y(F),x1-x0,3);g.textAlign='left';g.font='700 18px B612';g.fillStyle='#fff';g.fillText('Airplane',X(0)+8,Y(C)-10);g.fillStyle=g.strokeStyle;g.fillText('Cabin',X(0)+8,Y(K)-10);
-    g.fillStyle='#ffb21e';g.textAlign='right';g.fillText('Touchdown: cabin = field',X(T)-16,Y(F)-44)};
+    g.fillStyle='#ffb21e';g.textAlign='right';const tl=g.measureText('Touchdown: cabin = field').width;g.fillText('Touchdown: cabin = field',Math.min(x1,X(T)+tl/2),y0+8);g.fillRect(X(T)-1,y0+18,2,Y(F)-y0-26)};
   Object.values(I).forEach(i=>k.on(i,'input',draw));draw();
   k.on($('#datc',el),'click',()=>{I.r.value=2500;draw();SND.alert()});
   k.on($('#dok',el),'click',()=>{const C=+I.c.value,K=+I.k.value,F=+I.f.value;I.r.value=Math.min(3000,Math.max(500,Math.floor((C-F)/((K-F)/500)/100)*100));draw();SND.chime()})},

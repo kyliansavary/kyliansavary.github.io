@@ -99,6 +99,16 @@ Owner's choices: every lesson may be found on Google and Bing; only the site nam
 - Teach: a picture that no part shows at 75 percent or more of its Study width gets a last part of its own (`teach.js`; `"alone": false` or `true` in teach-rules). 47 slides gained a part.
 - Still open: small pictures in Teach on Flight Instruments 16, 28, 36, 43; IFR Cross-Country 4, 26, 36, 46; Oxygen 22; Pressurization 6. The controls share the space, so each needs its own arrangement. Lesson times: waiting for the owner's own numbers.
 
+## Dec 29, 2026: after the second round
+
+- The second round went live (143 files compared). Four reviewers checked it: no wrong fact, quotation or page number on the 13 new slides. Small faults repaired:
+  - Teach: a photo that came in late did not get its extra large part (`teach.js` measures again when it arrives).
+  - Regulations and Publications: the handout printed an empty Objective.
+  - IFR Cross-Country 53: "five factors" was labelled 91.177, which sets only minimum altitudes; the line now names the five factors. Slides 2 and 3: larger labels, wider number boxes, and plain cards on phones.
+  - Overlapping labels: Flight Instruments 8, Oxygen 30, Pressurization 8, Endorsements 18.
+  - Departure, En Route and Arrival 3 (spacing in Teach, notes) and 26 (notes); Instrument Flight Deck Check 2 (route labels) and 21 (notes).
+- No slide added or removed: 4,430.
+
 ## Lessons learned
 
 - "live" from one page is not proof. Compare every live file with `main`.

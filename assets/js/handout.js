@@ -473,7 +473,7 @@ function compose(G) {
   const { P, S } = G, used = new Set(), of = p => (P[p] || []).map(x => S[x.i]).filter(Boolean);
   const limit = page.clientHeight - parseFloat(getComputedStyle(page).paddingTop) - parseFloat(getComputedStyle(page).paddingBottom);
   const obj = of('o')[0], nums = of('n'), steps = of('s'), points = of('k').filter(s => s.b.length), errs = of('e'), risks = of('r');
-  const said = obj && obj.b.map(b => /[“"]?To determine\b[^”"]*?\b(?:instruction|rules|skills)\.[”"]?/i.exec(b.t.replace(/^&quot;|&quot;/g, '"'))).find(Boolean); // the ground lessons quote the FAA objective in full
+  const said = obj && obj.b.map(b => /[“"]?To determine\b[^”"]*?\b(?:instruction|rules|skills)\.[”"]?|[“"]?To determine\b.*?[”"] the eight elements\./i.exec(b.t.replace(/^&quot;|&quot;/g, '"'))).find(Boolean); // the ground lessons quote the FAA objective in full
   const plan = obj && /objective|lesson plan/i.test(obj.title);
   const objBlock = said ? { k: 'p', h: esc(said[0].replace(/^"|"$/g, '')), t: said[0] } : obj && (obj.b.find(b => b.k === 'p' && b.t.length > 40) || obj.b.find(b => b.k === 'note' && b.t.length < 420) || obj.b.find(b => b.k === 'list'));
   /* what must travel with a slide, and what may stay behind */

@@ -335,8 +335,8 @@ init(el,k){const sv=$('#altsv',el),g=$('.gauge',el),I=['kw','loc','isa'].map(i=>
     let s=`<defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a4a3a"/><stop offset="1" stop-color="#1b1510"/></linearGradient></defs>`;
     for(let a=0;a<=6000;a+=1000)s+=ln(60,Y(a),850,Y(a),'#1d2733',1.5)+tx(40,Y(a)+8,a/1000+'k',{s:18,c:'#6f7e90',a:'end'});
     s+=`<path d="M60 ${Y(0)} L 260 ${Y(1800)} L 380 ${Y(3200)} L 470 ${Y(RIDGE)} L 560 ${Y(3000)} L 700 ${Y(1400)} L 850 ${Y(600)} V 690 H 60Z" fill="url(#mt)" stroke="#8a7560" stroke-width="2"/>${tx(470,Y(RIDGE)+150,'RIDGE 4,600',{s:18,c:'#f0e2cf'})}`;
-    s+=ln(60,Y(IND),850,Y(IND),'#26dcf2',3,'12 10')+tx(840,Y(IND)-12,'INDICATED 5,000',{s:20,c:'#26dcf2',a:'end'});
-    s+=ln(60,Y(ta),850,Y(ta),bad?'#ff4545':'#3dff8f',4)+tx(840,Y(ta)+30,'TRUE '+Math.round(ta).toLocaleString(),{s:22,c:bad?'#ff4545':'#3dff8f',a:'end'});
+    s+=ln(60,Y(IND),850,Y(IND),'#26dcf2',3,'12 10')+tx(840,ta>IND?Y(IND)+28:Y(IND)-12,'INDICATED 5,000',{s:20,c:'#26dcf2',a:'end'});
+    s+=ln(60,Y(ta),850,Y(ta),bad?'#ff4545':'#3dff8f',4)+tx(840,ta>IND?Y(ta)-12:Y(ta)+30,'TRUE '+Math.round(ta).toLocaleString(),{s:22,c:bad?'#ff4545':'#3dff8f',a:'end'});
     s+=`<g transform="translate(470 ${Y(ta)})"><path d="M-46 0 L 30 -6 L 46 0 L 30 6 Z M -6 -4 L 4 -34 L 14 -34 L 10 -4 Z M -6 4 L 4 30 L 14 30 L 10 4Z M -46 0 L -54 -16 L -44 -16 L -36 -2Z" fill="${bad?'#ff4545':'#fff'}"/></g>`;
     sv.innerHTML=s;$('#altread',el).innerHTML=`<p>True altitude</p><div class="read ${bad?'r':'g'}">${Math.round(ta).toLocaleString()} ft</div><p style="margin-top:8px">Ridge clearance</p><div class="read ${bad?'r':'g'}">${Math.round(clr).toLocaleString()} ft</div>`};
   I.forEach(i=>k.on(i,'input',up));

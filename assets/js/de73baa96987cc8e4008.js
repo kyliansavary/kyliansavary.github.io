@@ -321,13 +321,13 @@ Direct distance is about 61 NM; the airway route is about 63 NM. The map is draw
 
 /* ===================== OBJECTIVE ===================== */
 const TB=[['1','Regulatory requirements for instrument flight within various types of airspace','air'],['2','Computation of estimated time en route and total fuel requirement for an IFR cross-country flight','navlog'],['3','Selection and correct interpretation of the current and applicable en route charts, RNAV, DPs, STARs, and standard IAP','route'],['4','Procurement and interpretation of the applicable NOTAM information','notam'],['5','Completes and files an IFR flight plan that accurately reflects the conditions of the proposed flight. (Does not have to be filed with ATC.)','fpl'],['6','Demonstrates adequate knowledge of GPS and RAIM capability, when aircraft is so equipped','gps'],['7','Demonstrates the ability to recognize wing contamination due to airframe icing','ice'],['8','Demonstrates adequate knowledge of the adverse effects of airframe icing during landing phases of flight and corrective actions: pretakeoff, takeoff, and cruise','icephase'],['9','Demonstrates familiarity with any icing procedures and/or information published by the manufacturer that is specific to the aircraft used on the practical test','icepoh']];
-const TBX=(a,b)=>TB.slice(a,b).map(([n,t,go])=>`<button class="card tbo" data-go="${go}" style="text-align:left;cursor:pointer;display:flex;gap:22px;align-items:center;padding:14px 24px;color:inherit;font:inherit"><span class="el" style="font-size:26px;flex:none">${n}</span><span class="tbt" style="font-size:26px;line-height:1.32;color:#fff">${/[.)]$/.test(t)?t:t+'.'}</span></button>`).join('');
+const TBX=(a,b)=>TB.slice(a,b).map(([n,t,go])=>`<button class="card tbo" data-go="${go}" style="text-align:left;cursor:pointer;display:flex;gap:22px;align-items:center;padding:14px 24px;color:inherit;font:inherit"><span class="el" style="font-size:26px;flex:none;min-width:1.9em;text-align:center">${n}</span><span class="tbt" style="font-size:26px;line-height:1.32;color:#fff">${/[.)]$/.test(t)?t:t+'.'}</span></button>`).join('');
 const TBGO=(el,k)=>$$('.tbo',el).forEach(b=>k.on(b,'click',()=>goto(b.dataset.go)));
 S.push({id:'obj',title:'Objective and completion standard',part:'Objective',fx:'scan',scene:['cruise','dusk',.4],el:'III.B',
 src:'FAA-S-8081-9E, Area of Operation III, Task B, p. 29 (objective, elements 1 to 5) · Use of the PTS, p. 10 (standard)',
 html:()=>`<h2 class="t sm" style="margin-bottom:18px">Task B: <span class="m">nine elements</span> to teach</h2>
-<div class="grid2 in d1" style="gap:18px;margin-bottom:18px"><div class="card" style="border-left:4px solid var(--mg)"><div class="tag">OBJECTIVE</div><p style="font-size:25px;color:#fff;margin-top:8px">“To determine that the applicant exhibits instructional knowledge of cross-country flight planning by describing the:”</p></div>
-<div class="card" style="border-left:4px solid var(--gn)"><div class="tag">COMPLETION STANDARD</div><p style="font-size:25px;color:#fff;margin-top:8px">“Any TASK selected for evaluation during a practical test shall be evaluated in its entirety.”</p></div></div>
+<div class="grid2 in d1" style="gap:18px;margin-bottom:18px"><div class="card" style="border-left:4px solid var(--mg)"><div class="tag" style="font-size:20px">OBJECTIVE</div><p style="font-size:25px;color:#fff;margin-top:8px">“To determine that the applicant exhibits instructional knowledge of cross-country flight planning by describing the:”</p></div>
+<div class="card" style="border-left:4px solid var(--gn)"><div class="tag" style="font-size:20px">COMPLETION STANDARD</div><p style="font-size:25px;color:#fff;margin-top:8px">“Any TASK selected for evaluation during a practical test shall be evaluated in its entirety.”</p></div></div>
 <div class="col in d2" style="gap:12px">${TBX(0,5)}</div>`,
 init:TBGO,
 notes:`FAA-S-8081-9E, Area of Operation III, Task B, Cross-Country Flight Planning, page 29. Elements 1 to 5 are here, 6 to 9 are on the next slide, all word for word. Each one jumps to the slide where the lesson teaches it.
@@ -336,8 +336,8 @@ The completion standard is on page 10: a task that is selected is evaluated in i
 S.push({id:'obj2',title:'Risk management, and elements 6 to 9',part:'Objective',fx:'pan',scene:['cruise','dusk',.4],el:'III.B',
 src:'FAA-S-8081-9E, Area of Operation III, Task B, p. 29 (elements 6 to 9) · ADM, Risk Management, CRM, and SRM, pp. 15 and 16',
 html:()=>`<h2 class="t sm" style="margin-bottom:18px">The decisions, then <span class="c">the GPS and the ice</span></h2>
-<div class="grid2 in d1" style="gap:18px;margin-bottom:18px"><div class="card" style="border-left:4px solid var(--am)"><div class="tag">RISK MANAGEMENT · P. 15</div><p style="font-size:25px;color:#fff;margin-top:8px">“...the evaluator may develop a scenario that incorporates weather decisions and performance planning.”</p></div>
-<div class="card" style="border-left:4px solid var(--rd)"><div class="tag">SRM · P. 16</div><p style="font-size:25px;color:#fff;margin-top:8px">“If an applicant fails to use ADM, including CRM/SRM, as applicable in any Task, the evaluator will note that Task as failed.”</p></div></div>
+<div class="grid2 in d1" style="gap:18px;margin-bottom:18px"><div class="card" style="border-left:4px solid var(--am)"><div class="tag" style="font-size:20px">RISK MANAGEMENT · P. 15</div><p style="font-size:25px;color:#fff;margin-top:8px">“...the evaluator may develop a scenario that incorporates weather decisions and performance planning.”</p></div>
+<div class="card" style="border-left:4px solid var(--rd)"><div class="tag" style="font-size:20px">SRM · P. 16</div><p style="font-size:25px;color:#fff;margin-top:8px">“If an applicant fails to use ADM, including CRM/SRM, as applicable in any Task, the evaluator will note that Task as failed.”</p></div></div>
 <div class="col in d2" style="gap:12px">${TBX(5,9)}</div>`,
 init:TBGO,
 notes:`Risk management, page 15: the evaluator assesses aeronautical decision-making through scenarios, and the example the PTS gives, weather decisions and performance planning, is what this lesson does.
@@ -1378,10 +1378,10 @@ const NO=id=>S.findIndex(x=>x.id===id)+1;
 const KEYP=[['air','IFR in controlled airspace needs a filed plan and a clearance.','91.173'],
  ['altn','File an alternate unless the destination has an instrument approach and, from 1 hour before to 1 hour after the ETA, the forecast is a ceiling of at least 2,000 ft and visibility of at least 3 SM.','91.169'],
  ['icepoh','The Pilot 100i is not approved for flight into icing: avoid ice; if you meet it, get out.','91.9'],
- ['altmx','Five factors decide the altitude, and one factor can overrule all the others.','91.177'],
+ ['altmx','Regulations, airspace, performance, gliding distance and freezing level decide the altitude, and one can overrule all the others.','FIVE'],
  ['fuel','Carry fuel to the destination, then to the alternate if one is required, then for 45 minutes at normal cruising speed.','91.167']];
 S.push({id:'keys',title:'Key points',part:'Key points',fx:'scan',scene:['cruise','dusk',.5],el:'III.B',
-src:'14 CFR 91.9, 91.167, 91.169, 91.173, 91.177 · Piper Pilot PA-28-181 POH (VB-2960) § 2.21, p. 2-6',
+src:'14 CFR 91.9, 91.167, 91.169, 91.173 · Piper Pilot PA-28-181 POH (VB-2960) § 2.21, p. 2-6',
 html:()=>`<h2 class="t sm" style="margin-bottom:22px">Key points: <span class="m">five to remember</span></h2>
 <div class="col in d1" style="gap:16px">${KEYP.map(([g,t,r])=>`<button class="card tbo" data-go="${g}" style="text-align:left;cursor:pointer;display:flex;gap:26px;align-items:center;padding:20px 26px;color:inherit;font:inherit"><span class="el" style="font-size:24px;flex:none;min-width:5.2em;text-align:center">${r}</span><span class="tbt" style="font-size:29px;line-height:1.32;color:#fff;flex:1">${t}</span><span class="m mono" style="font-size:22px;flex:none;white-space:nowrap">slide ${NO(g)}</span></button>`).join('')}</div>`,
 init:TBGO,
